@@ -43,6 +43,16 @@
   </header>
 
   <main class="flex-1 max-w-6xl w-full mx-auto p-4">
+
+    <div class="mb-3 p-2.5 rounded-xl bg-[#1a1529] border border-[#3a2e5c] flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs text-[#d6cde8] font-medium">1:9 白模骨骼牵引实测（仅保留已验证 S0 站姿 + V3 解析 IK 零滑步 S1 猫步）：</div>
+      <div class="flex flex-wrap gap-1.5" id="tractionModeBar">
+        <button id="btnModeDual" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[#3b2667] text-white border border-[#8b5cf6]">同屏双人同步牵引 (#110 → #111)</button>
+        <button id="btnMode111" type="button" class="px-3 py-1 rounded-lg text-xs font-medium bg-[#221c35] text-[#c4b5fd] border border-[#3d325c]">单独看 #111 夜澜 (新女角)</button>
+        <button id="btnMode110" type="button" class="px-3 py-1 rounded-lg text-xs font-medium bg-[#221c35] text-[#c4b5fd] border border-[#3d325c]">单独看 #110 素体白模</button>
+      </div>
+    </div>
+
     <!-- TAB 0 (DEFAULT): ALL 32 FACINGS LIVE MATRIX WALL -->
     <section id="panelMatrix" class="hidden space-y-4">
       <div class="bg-[#181524] border border-[#2c2540] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
@@ -52,17 +62,7 @@
           <select id="matClipSelect" aria-label="选择已完成的12项32面动作" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#251e38] text-[#efeafa] border border-[#5a4694]">
             <option value="idle">01 · 原地自然站姿 (S0)</option>
             <option value="walk" selected>02 · 常规移动走路 (S1)</option>
-            <option value="sprint">03 · 疾行冲刺 (S2)</option>
-            <option value="brake">04 · 急停折返收步 (S3/S4)</option>
-            <option value="dodge">05 · 招牌闪避 (S6)</option>
-            <option value="guard">06 · 防御架势 (S37)</option>
-            <option value="parry">07 · 弹反防反 (S38)</option>
-            <option value="atk1">08 · 轻击1段·正手斜劈 (S14)</option>
-            <option value="atk2">09 · 轻击2段·反手横扫 (S15)</option>
-            <option value="atk3">10 · 轻击3段·腾跃重劈 (S17)</option>
-            <option value="charge">11 · 单指蓄力 (S5)</option>
-            <option value="burst">12 · 重击双指爆发 (S16/S23)</option>
-          </select>
+            </select>
           <button id="matPlayBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#262038] hover:bg-[#362d4f] text-[#e2d9f3] border border-[#3e345c]">暂停逐帧</button>
         </div>
 
@@ -364,7 +364,7 @@
         downTs: 0,
         downPx: 0, downPy: 0,
         blockedNoticeTimer: 0,
-        gateTier: 3,
+        gateTier: 1,
         wasSprinting: false,
         comboStep: 0,
         activeClip: null,
@@ -375,6 +375,8 @@
       }
     };
 
+    state.tractionMode = 'dual'; // 'dual' | '111' | '110'
+
     const PAL = {
       1: [124, 114, 148],
       2: [186, 178, 204],
@@ -384,13 +386,127 @@
       6: [212, 234, 250]
     };
 
+    const YELAN_C = {
+      SKIN_HI: [253, 236, 226], SKIN_MID: [238, 204, 190], SKIN_SHD: [202, 156, 144],
+      SHEER_MID: [176, 136, 146], SHEER_SHD: [125, 90, 104],
+      VELV_HI: [204, 66, 104], VELV_MID: [143, 36, 71], VELV_SHD: [79, 20, 45],
+      BOOT_HI: [69, 72, 102], BOOT_SHD: [30, 32, 52],
+      HAIR_HI: [251, 245, 234], HAIR_MID: [220, 210, 220], HAIR_SHD: [158, 144, 172],
+      GOLD_HI: [255, 226, 138], GOLD_SHD: [201, 146, 56]
+    };
+
+    function shadeYelan(mat, lit) {
+      if (mat === 'skin') return lit >= 0.16 ? YELAN_C.SKIN_HI : (lit >= -0.24 ? YELAN_C.SKIN_MID : YELAN_C.SKIN_SHD);
+      if (mat === 'sheer') return lit >= -0.05 ? YELAN_C.SHEER_MID : YELAN_C.SHEER_SHD;
+      if (mat === 'velvet') return lit >= 0.22 ? YELAN_C.VELV_HI : (lit >= -0.22 ? YELAN_C.VELV_MID : YELAN_C.VELV_SHD);
+      if (mat === 'velvet_rim') return lit >= -0.15 ? YELAN_C.VELV_HI : YELAN_C.VELV_MID;
+      if (mat === 'boot') return lit >= 0.18 ? YELAN_C.BOOT_HI : YELAN_C.BOOT_SHD;
+      if (mat === 'hair') return lit >= 0.15 ? YELAN_C.HAIR_HI : (lit >= -0.24 ? YELAN_C.HAIR_MID : YELAN_C.HAIR_SHD);
+      if (mat === 'gold') return lit >= -0.08 ? YELAN_C.GOLD_HI : YELAN_C.GOLD_SHD;
+      if (mat === 'eye_dark') return YELAN_C.BOOT_SHD;
+      return YELAN_C.HAIR_HI;
+    }
+
+    function classifyYelanPart(part, vx, vy, vz) {
+      if (part === 'head') {
+        const inFace = vz >= 0.55 && vy < 86.2 && Math.abs(vx) <= 2.95;
+        const inBangs = vy >= 84.8 && vx < 1.30 - (vy - 84.8) * 1.35 && vz >= 1.2;
+        if (inFace && !inBangs) {
+          const ax = Math.abs(vx);
+          if (vy >= 81.9 && vy <= 83.3 && ax >= 1.05 && ax <= 2.35 && vz >= 2.3) {
+            return (vy >= 82.7 && ax >= 1.6) ? 'eye_spec' : 'eye_dark';
+          }
+          return 'skin';
+        }
+        return 'hair';
+      }
+      if (part === 'neck') {
+        if (vy >= 75.1 && vy <= 76.1 && vx*vx + vz*vz <= 10.5) return (Math.abs(vx) <= 0.75 && vz > 0.9) ? 'gold' : 'boot';
+        return 'skin';
+      }
+      if (part === 'thorax') {
+        const lineY = vz >= 0 ? (68.4 + 0.48 * Math.abs(vx)) : (67.9 + 0.56 * Math.abs(vx));
+        if (vy >= 70.8 || vy >= lineY + 0.55) return 'skin';
+        if (vy >= lineY - 0.55) return 'velvet_rim';
+        return 'velvet';
+      }
+      if (part === 'pelvis') {
+        if (vy >= 61.8 && vy <= 62.9) return 'gold';
+        if (vx > 1.05 && vz > -1.7) {
+          const slitY = 59.3 - 1.15 * (vx - 1.05);
+          if (vy < slitY - 0.55) return Math.abs(vy - (54.3 - 0.40 * vx)) <= 0.55 ? 'gold' : 'skin';
+          if (vy < slitY + 0.45) return 'gold';
+        }
+        return 'velvet';
+      }
+      if (part === 'upper_arm_l' || part === 'upper_arm_r') return vy >= 62.1 ? 'skin' : (vy >= 60.9 ? 'gold' : 'boot');
+      if (part === 'forearm_l' || part === 'forearm_r') return 'boot';
+      if (part === 'thigh_l') return vy >= 37.1 ? 'skin' : (vy >= 35.8 ? 'gold' : 'boot');
+      if (part === 'thigh_r') return vy >= 35.5 ? 'sheer' : (vy >= 34.2 ? 'gold' : 'boot');
+      if (part === 'shin_l' || part === 'shin_r') return (vy >= 5.9 && vy <= 7.0) ? 'gold' : 'boot';
+      return (vz <= -0.9 && vy <= 4.5) ? 'gold' : 'boot';
+    }
+
+    const YELAN_HEAD_HAIR = (() => {
+      const out = [];
+      const push = (x, y, z, nx, ny, nz, mat) => {
+        const l = Math.hypot(nx, ny, nz) || 1;
+        out.push({ x, y, z, nx: nx/l, ny: ny/l, nz: nz/l, mat });
+      };
+      for (let y = 76.8; y <= 90.3; y += 0.85) {
+        const u = (y - 83.5) / 7.2;
+        const rx = 4.35 * Math.sqrt(Math.max(0.14, 1 - u*u*0.76));
+        const rz = 4.65 * Math.sqrt(Math.max(0.14, 1 - u*u*0.72));
+        for (let deg = 0; deg < 360; deg += 10) {
+          const rad = deg * Math.PI / 180, sx = Math.sin(rad), cz = Math.cos(rad);
+          if (y < 78.5 && cz > -0.25) continue;
+          const x = sx * rx, z = cz * rz + 0.45;
+          const inFront = z > 1.30 && y < 86.6 && Math.abs(x) < 3.05;
+          const keepBang = y >= 84.9 && x <= 1.35 - (y - 84.9) * 1.3 && z > 1.30;
+          if (inFront && !keepBang) continue;
+          for (let dr = -0.5; dr <= 0.3; dr += 0.8) push(x + sx*dr, y, z + cz*dr, sx, u*0.65, cz, 'hair');
+        }
+      }
+      for (const side of [-1, 1]) {
+        for (let y = 75.2; y <= 84.5; y += 0.85) {
+          const t = (y - 75.2) / 9.3, hw = 0.42 + 0.58 * t;
+          const cx = side * (3.22 + 0.48 * Math.sin(t * Math.PI)), cz = 1.30 + 0.72 * t;
+          for (let dx = -hw; dx <= hw; dx += 0.75)
+            for (let dz = -0.6; dz <= 0.6; dz += 0.75) push(cx + dx, y, cz + dz, side*0.85, 0.1, 0.45, 'hair');
+        }
+      }
+      for (let y = 85.0; y <= 86.5; y += 0.75)
+        for (let z = 1.5; z <= 3.0; z += 0.75) push(4.05, y, z, 0.9, 0.25, 0.35, 'gold');
+      return out;
+    })();
+
+    const YELAN_SKIRT = (() => {
+      const out = [];
+      for (let y = 38.5; y <= 52.0; y += 0.85) {
+        const tDown = (52.0 - y) / 13.5, flare = 0.35 + 0.95 * Math.pow(tDown, 1.2);
+        const rx = 7.25 + flare, rz = 4.85 + flare * 0.75, isGoldHem = y <= 39.7;
+        for (let deg = 138; deg <= 284; deg += 7) {
+          const rad = deg * Math.PI / 180, sx = Math.sin(rad), cz = Math.cos(rad);
+          const lift = 3.4 * Math.max(0, sx*0.55 + cz*0.65);
+          if (y < 38.5 + lift) continue;
+          const isTrim = isGoldHem || y < 39.7 + lift || deg <= 144 || deg >= 278;
+          const l = Math.hypot(sx, 0.15, cz) || 1;
+          out.push({ x: sx*rx, y, z: cz*rz + 0.25, nx: sx/l, ny: 0.15/l, nz: cz/l, mat: isTrim ? 'gold' : 'velvet', follow: Math.max(0, -sx) * tDown });
+        }
+      }
+      return out;
+    })();
+
     const CW = 128, CH = 128;
     const offBuf = new Uint8ClampedArray(CW * CH * 4);
     const zBuf = new Float32Array(CW * CH);
     const offCanvas = document.createElement('canvas');
-    offCanvas.width = CW;
-    offCanvas.height = CH;
+    offCanvas.width = CW; offCanvas.height = CH;
     const offCtx = offCanvas.getContext('2d');
+
+    const offCanvas111 = document.createElement('canvas');
+    offCanvas111.width = CW; offCanvas111.height = CH;
+    const offCtx111 = offCanvas111.getContext('2d');
 
     function rotX(p, a) { const c = Math.cos(a), s = Math.sin(a); return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; }
     function rotY(p, a) { const c = Math.cos(a), s = Math.sin(a); return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c]; }
@@ -399,12 +515,11 @@
     function sub3(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
     function angleDiff(a, b) { return Math.atan2(Math.sin(a - b), Math.cos(a - b)); }
     function lerp3(a, b, u) { return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; }
-
-    const STANCE_FRAC = 0.53;
-    const HALF_STRIDE_RIG_PX = 16.5;
     function clampVal(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
     function smoothstep(e0, e1, x) { const t = clampVal((x - e0) / Math.max(1e-6, e1 - e0), 0, 1); return t * t * (3 - 2 * t); }
     function lerp1(a, b, t) { return a + (b - a) * t; }
+
+    const STANCE_FRAC = 0.53, HALF_STRIDE_RIG_PX = 16.5;
 
     function applyChain(pt, pivots, rots, shift) {
       let p = [pt[0], pt[1], pt[2]];
@@ -419,6 +534,17 @@
       return add3(p, shift);
     }
 
+    function rotNorm(nx, ny, nz, rots) {
+      let v = [nx, ny, nz];
+      for (let i = rots.length - 1; i >= 0; i--) {
+        const rt = rots[i];
+        if (rt[2]) v = rotZ(v, rt[2]);
+        if (rt[0]) v = rotX(v, rt[0]);
+        if (rt[1]) v = rotY(v, rt[1]);
+      }
+      return v;
+    }
+
     function invRotJoint(d, rt) {
       let v = [d[0], d[1], d[2]];
       if (rt[1]) v = rotY(v, -rt[1]);
@@ -428,11 +554,8 @@
     }
 
     function solveExactLegIK(side, targetAnkleWorld, thighYaw, footWorldPitch, footWorldRoll, pelvisRot, pelvisShift) {
-      const J = RIG_DATA.joints;
-      const pRoot = J.pelvis_root;
-      const hip = side > 0 ? J.hip_l : J.hip_r;
-      const knee = side > 0 ? J.knee_l : J.knee_r;
-      const ankle = side > 0 ? J.ankle_l : J.ankle_r;
+      const J = RIG_DATA.joints, pRoot = J.pelvis_root;
+      const hip = side > 0 ? J.hip_l : J.hip_r, knee = side > 0 ? J.knee_l : J.knee_r, ankle = side > 0 ? J.ankle_l : J.ankle_r;
       const dRootWorld = sub3(targetAnkleWorld, add3(pRoot, pelvisShift));
       const anklePelvisLocal = add3(pRoot, invRotJoint(dRootWorld, pelvisRot));
       const delta = sub3(anklePelvisLocal, hip);
@@ -461,264 +584,87 @@
       ];
     }
 
-    function computeV3IdlePose(th) {
-      const br = Math.sin(th), brLag = Math.sin(th - 0.95);
-      const pelvisShift = [2.10 + 0.16 * br, -0.34, -1.06];
-      const pelvisRot = [0.036, 0.13, 0.112 + 0.008 * br];
-      const thoraxRot = [-0.126 + 0.014 * br, -0.15, -0.124 - 0.009 * br];
-      const headRot = [0.050 - 0.010 * brLag, 0.08, -0.044 - 0.008 * brLag];
-      const L = solveExactLegIK(1, [0.95, 5.0, -0.70], -0.04, 0.0, 0.0, pelvisRot, pelvisShift);
-      const R = solveExactLegIK(-1, [-2.45, 5.6, 2.40], -0.11, 0.14, 0.0, pelvisRot, pelvisShift);
-      return {
-        pelvisShift, pelvisRot, thoraxRot, headRot,
-        thighL: L[0], shinL: L[1], footL: L[2],
-        thighR: R[0], shinR: R[1], footR: R[2],
-        uArmL: [0.05 + 0.015 * brLag, 0.05, 0.115 + 0.012 * br], fArmL: [-0.24 + 0.018 * brLag, 0.0, -0.085],
-        uArmR: [0.02 - 0.015 * brLag, -0.05, -0.125 - 0.012 * br], fArmR: [-0.20 - 0.018 * brLag, 0.0, 0.065],
-        flightLift: 0
-      };
-    }
-    const IDLE0_V3 = computeV3IdlePose(0);
-
     function computePoseAngles(motion, phase01) {
       const u0 = ((phase01 % 1) + 1) % 1;
       const th = u0 * Math.PI * 2;
-      if (motion === 'idle') return computeV3IdlePose(th);
-      if (motion === 'walk') {
-        const settlePhase = th - 0.10;
-        const hipWave = 0.90 * Math.sin(settlePhase) + 0.10 * Math.sin(3.0 * settlePhase);
-        const pelvisShift = [2.45 * hipWave, -0.58 * Math.cos(2.0 * (th - 0.52)) - 0.85, -1.08];
-        const pelvisRot = [0.038, -0.24 * Math.cos(th + 0.08), 0.132 * hipWave];
-        const thoraxRot = [-0.130 - 0.014 * Math.sin(2.0 * th - 0.44), 0.245 * Math.cos(th - 0.26), -0.144 * Math.sin(settlePhase - 0.30)];
-        const headRot = [0.052 + 0.009 * Math.sin(2.0 * th - 0.74), -0.065 * Math.cos(th - 0.38), -0.048 * Math.sin(settlePhase - 0.58)];
-        const CROSS_X = 1.35, HALF_Z = HALF_STRIDE_RIG_PX;
-        function sampleLegIK(uLeg, side) {
-          let ankleX, ankleY, ankleZ, footPitch, footRoll;
-          if (uLeg < STANCE_FRAC) {
-            ankleZ = uLeg <= 0.50 ? HALF_Z * (1.0 - 2.0 * (uLeg / 0.50)) : -HALF_Z - 1.15 * Math.sin(((uLeg - 0.50) / (STANCE_FRAC - 0.50)) * Math.PI * 0.5);
-            ankleX = -side * CROSS_X + side * 0.55 * smoothstep(0.42, STANCE_FRAC, uLeg);
-            if (uLeg < 0.06) { const td = 1.0 - smoothstep(0.0, 0.06, uLeg); ankleY = 5.0 + 0.45 * td; footPitch = 0.09 * td; }
-            else if (uLeg < 0.35) { ankleY = 5.0; footPitch = 0.0; }
-            else { const pU = clampVal((uLeg - 0.35) / (STANCE_FRAC - 0.35), 0, 1), peel = pU * pU * (2.2 - 1.2 * pU); ankleY = 5.0 + 4.5 * peel; footPitch = 0.46 * peel; }
-            footRoll = 0.0;
-          } else {
-            const sw = (uLeg - STANCE_FRAC) / (1.0 - STANCE_FRAC);
-            const zCurve = sw * sw * (3.0 - 2.0 * sw);
-            ankleZ = lerp1(-HALF_Z - 1.15, HALF_Z, zCurve) - 4.0 * sw * Math.pow(1.0 - sw, 2.2) * 4.2;
-            ankleY = 5.0 + 4.5 * Math.pow(1.0 - sw, 2.6) + 8.4 * (6.75 * sw * Math.pow(1.0 - sw, 2.15)) + 1.25 * Math.sin(sw * Math.PI) * smoothstep(0.35, 0.90, sw);
-            footPitch = 0.46 * Math.pow(1.0 - smoothstep(0.08, 0.76, sw), 1.15) + 0.09 * smoothstep(0.60, 1.0, sw);
-            const startX = -side * CROSS_X + side * 0.55 * Math.pow(1.0 - sw, 2.2), outArc = Math.sin(sw * Math.PI);
-            const peakOut = (CROSS_X + 2.55) * Math.sin(Math.pow(sw, 0.82) * Math.PI) * Math.pow(1.0 - 0.35 * sw, 0.7);
-            ankleX = startX + side * peakOut * Math.pow(outArc, 0.35);
-            footRoll = -side * 0.08 * outArc;
-          }
-          const thighYaw = -side * (0.055 + 0.060 * Math.cos(uLeg * Math.PI * 2));
-          return solveExactLegIK(side, [ankleX, ankleY, ankleZ], thighYaw, footPitch, footRoll, pelvisRot, pelvisShift);
-        }
-        const L = sampleLegIK(u0, 1), R = sampleLegIK((u0 + 0.5) % 1.0, -1);
-        const apL = th + Math.PI - 0.38, apR = th - 0.38;
+      if (motion !== 'walk') {
+        const br = Math.sin(th), brLag = Math.sin(th - 0.95);
+        const pelvisShift = [2.10 + 0.16 * br, -0.34, -1.06];
+        const pelvisRot = [0.036, 0.13, 0.112 + 0.008 * br];
+        const thoraxRot = [-0.126 + 0.014 * br, -0.15, -0.124 - 0.009 * br];
+        const headRot = [0.050 - 0.010 * brLag, 0.08, -0.044 - 0.008 * brLag];
+        const L = solveExactLegIK(1, [0.95, 5.0, -0.70], -0.04, 0.0, 0.0, pelvisRot, pelvisShift);
+        const R = solveExactLegIK(-1, [-2.45, 5.6, 2.40], -0.11, 0.14, 0.0, pelvisRot, pelvisShift);
         return {
           pelvisShift, pelvisRot, thoraxRot, headRot,
           thighL: L[0], shinL: L[1], footL: L[2],
           thighR: R[0], shinR: R[1], footR: R[2],
-          uArmL: [0.05 - 0.20 * Math.cos(apL), 0.07 * Math.sin(apL), 0.112 + 0.034 * Math.max(0, hipWave)],
-          fArmL: [-0.22 - 0.17 * Math.max(0, -Math.cos(apL - 0.46)), 0, -0.068],
-          uArmR: [0.05 - 0.20 * Math.cos(apR), -0.07 * Math.sin(apR), -0.112 - 0.034 * Math.max(0, -hipWave)],
-          fArmR: [-0.22 - 0.17 * Math.max(0, -Math.cos(apR - 0.46)), 0, 0.068],
-          flightLift: 0
+          uArmL: [0.05 + 0.015 * brLag, 0.05, 0.115 + 0.012 * br], fArmL: [-0.24 + 0.018 * brLag, 0.0, -0.085],
+          uArmR: [0.02 - 0.015 * brLag, -0.05, -0.125 - 0.012 * br], fArmR: [-0.20 - 0.018 * brLag, 0.0, 0.065]
         };
       }
-      function easeClean(e0, e1, x) {
-        const t = Math.max(0, Math.min(1, (x - e0) / Math.max(1e-6, e1 - e0)));
-        return 0.45 * t + 0.55 * (0.5 - 0.5 * Math.cos(t * Math.PI));
-      }
-      function multiKey(keys, u) {
-        for (let i = 0; i < keys.length - 1; i++) {
-          const t0 = keys[i][0], p0 = keys[i][1], t1 = keys[i + 1][0], p1 = keys[i + 1][1];
-          if (u <= t1 || i === keys.length - 2) {
-            const k = easeClean(t0, t1, u);
-            const out = blendPoseAngles(p0, p1, k);
-            out.flightLift = (p0.flightLift || 0) + ((p1.flightLift || 0) - (p0.flightLift || 0)) * k;
-            return out;
-          }
+      const settlePhase = th - 0.10;
+      const hipWave = 0.90 * Math.sin(settlePhase) + 0.10 * Math.sin(3.0 * settlePhase);
+      const pelvisShift = [2.45 * hipWave, -0.58 * Math.cos(2.0 * (th - 0.52)) - 0.85, -1.08];
+      const pelvisRot = [0.038, -0.24 * Math.cos(th + 0.08), 0.132 * hipWave];
+      const thoraxRot = [-0.130 - 0.014 * Math.sin(2.0 * th - 0.44), 0.245 * Math.cos(th - 0.26), -0.144 * Math.sin(settlePhase - 0.30)];
+      const headRot = [0.052 + 0.009 * Math.sin(2.0 * th - 0.74), -0.065 * Math.cos(th - 0.38), -0.048 * Math.sin(settlePhase - 0.58)];
+      const CROSS_X = 1.35, HALF_Z = HALF_STRIDE_RIG_PX;
+      function sampleLegIK(uLeg, side) {
+        let ankleX, ankleY, ankleZ, footPitch, footRoll;
+        if (uLeg < STANCE_FRAC) {
+          ankleZ = uLeg <= 0.50 ? HALF_Z * (1.0 - 2.0 * (uLeg / 0.50)) : -HALF_Z - 1.15 * Math.sin(((uLeg - 0.50) / (STANCE_FRAC - 0.50)) * Math.PI * 0.5);
+          ankleX = -side * CROSS_X + side * 0.55 * smoothstep(0.42, STANCE_FRAC, uLeg);
+          if (uLeg < 0.06) { const td = 1.0 - smoothstep(0.0, 0.06, uLeg); ankleY = 5.0 + 0.45 * td; footPitch = 0.09 * td; }
+          else if (uLeg < 0.35) { ankleY = 5.0; footPitch = 0.0; }
+          else { const pU = clampVal((uLeg - 0.35) / (STANCE_FRAC - 0.35), 0, 1), peel = pU * pU * (2.2 - 1.2 * pU); ankleY = 5.0 + 4.5 * peel; footPitch = 0.46 * peel; }
+          footRoll = 0.0;
+        } else {
+          const sw = (uLeg - STANCE_FRAC) / (1.0 - STANCE_FRAC), zCurve = sw * sw * (3.0 - 2.0 * sw);
+          ankleZ = lerp1(-HALF_Z - 1.15, HALF_Z, zCurve) - 4.0 * sw * Math.pow(1.0 - sw, 2.2) * 4.2;
+          ankleY = 5.0 + 4.5 * Math.pow(1.0 - sw, 2.6) + 8.4 * (6.75 * sw * Math.pow(1.0 - sw, 2.15)) + 1.25 * Math.sin(sw * Math.PI) * smoothstep(0.35, 0.90, sw);
+          footPitch = 0.46 * Math.pow(1.0 - smoothstep(0.08, 0.76, sw), 1.15) + 0.09 * smoothstep(0.60, 1.0, sw);
+          const startX = -side * CROSS_X + side * 0.55 * Math.pow(1.0 - sw, 2.2), outArc = Math.sin(sw * Math.PI);
+          const peakOut = (CROSS_X + 2.55) * Math.sin(Math.pow(sw, 0.82) * Math.PI) * Math.pow(1.0 - 0.35 * sw, 0.7);
+          ankleX = startX + side * peakOut * Math.pow(outArc, 0.35);
+          footRoll = -side * 0.08 * outArc;
         }
-        return keys[keys.length - 1][1];
+        const thighYaw = -side * (0.055 + 0.060 * Math.cos(uLeg * Math.PI * 2));
+        return solveExactLegIK(side, [ankleX, ankleY, ankleZ], thighYaw, footPitch, footRoll, pelvisRot, pelvisShift);
       }
-      const IDLE0 = IDLE0_V3;
-      if (motion === 'sprint') {
-        const c = Math.cos(th), s2 = Math.sin(th);
-        const bob = -1.25 + 0.95 * Math.cos(2.0 * th - 0.45), lat = 0.50 * Math.sin(th + 0.25);
-        function sLeg(ph, side) {
-          const cg = Math.cos(ph), sg = Math.sin(ph);
-          const thighP = -0.41 * cg - 0.06 * Math.max(0, -sg);
-          const dCu = angleDiff(ph, 0.75), dSw = angleDiff(ph, 4.25), dPo = angleDiff(ph, 2.75);
-          const cuB = 0.18 * Math.exp(-(dCu * dCu) / 0.30), swB = 0.70 * Math.exp(-(dSw * dSw) / 0.62);
-          const shinP = 0.08 + cuB + swB;
-          const ankleP = 0.26 * Math.exp(-(dPo * dPo) / 0.34) - 0.22 * swB;
-          const add = -0.025 * side * (0.5 + 0.5 * sg);
-          return [[thighP, 0, add], [shinP, 0, 0], [ankleP, 0, 0]];
-        }
-        const L = sLeg(th % (Math.PI * 2), 1), R = sLeg((th + Math.PI) % (Math.PI * 2), -1);
-        const apL = th - 0.14, apR = th + Math.PI - 0.14;
-        return {
-          pelvisShift: [lat, bob, 0.85], pelvisRot: [0.11, -0.17 * c, -0.045 * s2], thoraxRot: [0.13, 0.20 * c, 0.042 * s2], headRot: [-0.19, -0.04 * c, 0],
-          thighL: L[0], shinL: L[1], footL: L[2], thighR: R[0], shinR: R[1], footR: R[2],
-          uArmL: [0.40 * Math.cos(apL) + 0.08, 0, 0.085], fArmL: [-0.62 - 0.16 * Math.max(0, -Math.cos(apL)), 0.04, -0.05],
-          uArmR: [0.40 * Math.cos(apR) + 0.08, 0, -0.085], fArmR: [-0.62 - 0.16 * Math.max(0, -Math.cos(apR)), -0.04, 0.05],
-          flightLift: Math.max(0, Math.cos(2.0 * th - 0.55)) * 0.95
-        };
-      }
-      if (motion === 'brake') {
-        const RUN0 = computePoseAngles('sprint', 0.05);
-        const tw = Math.sin(easeClean(0.10, 0.72, phase01) * Math.PI) * 0.22;
-        const BRK = {
-          pelvisShift: [-0.45, -2.35, -1.15], pelvisRot: [-0.08, -0.18 - tw * 0.5, 0.05], thoraxRot: [0.15, 0.22 + tw, -0.06], headRot: [-0.08, -0.08 - tw * 0.4, 0],
-          thighL: [-0.36, 0.04, 0.06], shinL: [0.42, 0, 0], footL: [-0.08, 0, 0],
-          thighR: [0.26, -0.05, -0.06], shinR: [0.28, 0, 0], footR: [-0.18, 0, 0],
-          uArmL: [-0.28, 0, 0.22], fArmL: [-0.38, 0, 0], uArmR: [0.24, 0, -0.24], fArmR: [-0.42, 0, 0], flightLift: 0
-        };
-        return multiKey([[0.0, RUN0], [0.28, BRK], [0.36, BRK], [0.96, IDLE0], [1.0, IDLE0]], phase01);
-      }
-      if (motion === 'dodge') {
-        const COIL = {
-          pelvisShift: [0.2, -3.2, -0.5], pelvisRot: [0.14, -0.20, -0.05], thoraxRot: [0.18, -0.25, 0.06], headRot: [-0.16, 0.25, 0],
-          thighL: [-0.52, 0, 0.10], shinL: [0.72, 0, 0], footL: [-0.18, 0, 0], thighR: [-0.42, 0, -0.10], shinR: [0.68, 0, 0], footR: [-0.16, 0, 0],
-          uArmL: [0.35, 0, 0.32], fArmL: [-0.65, 0, 0], uArmR: [0.38, 0, -0.32], fArmR: [-0.65, 0, 0], flightLift: 0
-        };
-        const GLIDE = {
-          pelvisShift: [-1.6, -1.0, -2.6], pelvisRot: [-0.18, -0.26, 0.12], thoraxRot: [-0.16, -0.20, 0.10], headRot: [0.20, 0.34, -0.06],
-          thighL: [-0.58, 0.05, 0.12], shinL: [0.36, 0, 0], footL: [0.25, 0, 0], thighR: [0.36, -0.08, -0.08], shinR: [1.05, 0, 0], footR: [0.32, 0, 0],
-          uArmL: [0.48, 0.15, 0.78], fArmL: [-0.32, 0, 0], uArmR: [0.52, -0.15, -0.82], fArmR: [-0.32, 0, 0], flightLift: 4.8
-        };
-        const LAND = {
-          pelvisShift: [-0.5, -2.8, -1.0], pelvisRot: [0.10, -0.12, 0.04], thoraxRot: [0.14, -0.10, -0.04], headRot: [-0.12, 0.14, 0],
-          thighL: [-0.44, 0, 0.08], shinL: [0.58, 0, 0], footL: [-0.14, 0, 0], thighR: [0.22, 0, -0.08], shinR: [0.42, 0, 0], footR: [-0.16, 0, 0],
-          uArmL: [0.22, 0, 0.34], fArmL: [-0.40, 0, 0], uArmR: [0.20, 0, -0.36], fArmR: [-0.42, 0, 0], flightLift: 0
-        };
-        return multiKey([[0.0, IDLE0], [0.18, COIL], [0.46, GLIDE], [0.60, GLIDE], [0.82, LAND], [1.0, IDLE0]], phase01);
-      }
-      if (motion === 'guard') {
-        const br = Math.sin(th);
-        return {
-          pelvisShift: [0.5, -2.6 + 0.14 * br, -0.5], pelvisRot: [0.06, -0.32, -0.04], thoraxRot: [0.10 + 0.015 * br, -0.38, 0.05], headRot: [-0.08, 0.42, -0.02],
-          thighL: [-0.46, 0.05, 0.14], shinL: [0.56, 0, 0], footL: [-0.10, 0, 0.02], thighR: [0.34, -0.06, -0.14], shinR: [0.36, 0, 0], footR: [-0.22, 0, -0.02],
-          uArmR: [-1.12 + 0.02 * br, 0.38, 0.18], fArmR: [-1.32, 0.45, 0.25], uArmL: [-1.02 + 0.02 * br, -0.32, -0.14], fArmL: [-1.22, -0.38, -0.22], flightLift: 0
-        };
-      }
-      if (motion === 'parry') {
-        const ABSORB = {
-          pelvisShift: [0.3, -3.1, -0.9], pelvisRot: [0.08, -0.38, -0.05], thoraxRot: [0.14, -0.48, 0.06], headRot: [-0.10, 0.48, 0],
-          thighL: [-0.52, 0.05, 0.14], shinL: [0.64, 0, 0], footL: [-0.12, 0, 0], thighR: [0.38, -0.06, -0.14], shinR: [0.42, 0, 0], footR: [-0.24, 0, 0],
-          uArmR: [-1.18, 0.56, 0.26], fArmR: [-1.38, 0.48, 0.20], uArmL: [-1.05, -0.34, -0.12], fArmL: [-1.26, -0.36, -0.18], flightLift: 0
-        };
-        const PARRY = {
-          pelvisShift: [-0.5, -2.1, 1.1], pelvisRot: [-0.04, 0.30, 0.06], thoraxRot: [-0.08, 0.46, -0.08], headRot: [0.06, -0.36, 0.02],
-          thighL: [-0.48, 0, 0.12], shinL: [0.48, 0, 0], footL: [0, 0, 0], thighR: [0.36, 0, -0.12], shinR: [0.28, 0, 0], footR: [-0.22, 0, 0],
-          uArmR: [-1.15, -0.52, -0.96], fArmR: [-0.22, 0, 0], uArmL: [0.52, 0.22, 0.78], fArmL: [-0.36, 0, 0], flightLift: 0
-        };
-        return multiKey([[0.0, IDLE0], [0.24, ABSORB], [0.60, PARRY], [0.74, PARRY], [1.0, IDLE0]], phase01);
-      }
-      if (motion === 'atk1') {
-        const WIND = {
-          pelvisShift: [0.5, -1.8, -0.8], pelvisRot: [0.04, 0.30, -0.04], thoraxRot: [-0.08, 0.44, -0.05], headRot: [0.04, -0.36, 0],
-          thighL: [-0.28, 0, 0.10], shinL: [0.36, 0, 0], footL: [-0.08, 0, 0], thighR: [0.24, 0, -0.10], shinR: [0.30, 0, 0], footR: [-0.16, 0, 0],
-          uArmR: [-1.92, -0.28, -0.48], fArmR: [-0.68, 0, 0], uArmL: [-0.58, 0.25, 0.34], fArmL: [-0.55, 0, 0], flightLift: 0
-        };
-        const SLASH = {
-          pelvisShift: [-0.4, -2.8, 2.1], pelvisRot: [0.10, -0.32, 0.05], thoraxRot: [0.16, -0.48, -0.06], headRot: [-0.10, 0.38, 0],
-          thighL: [-0.62, 0, 0.12], shinL: [0.66, 0, 0], footL: [-0.04, 0, 0], thighR: [0.46, 0, -0.12], shinR: [0.24, 0, 0], footR: [-0.26, 0, 0],
-          uArmR: [-1.28, 0.68, 0.32], fArmR: [-0.18, 0, 0], uArmL: [0.58, -0.22, 0.56], fArmL: [-0.42, 0, 0], flightLift: 0
-        };
-        return multiKey([[0.0, IDLE0], [0.25, WIND], [0.60, SLASH], [0.74, SLASH], [1.0, IDLE0]], phase01);
-      }
-      if (motion === 'atk2') {
-        const COIL = {
-          pelvisShift: [-0.4, -2.4, 0.6], pelvisRot: [0.08, -0.34, 0.04], thoraxRot: [0.10, -0.48, 0.05], headRot: [-0.06, 0.40, 0],
-          thighL: [-0.46, 0, 0.10], shinL: [0.52, 0, 0], footL: [-0.06, 0, 0], thighR: [0.34, 0, -0.10], shinR: [0.32, 0, 0], footR: [-0.18, 0, 0],
-          uArmR: [-1.15, 0.72, 0.30], fArmR: [-0.82, 0.25, 0], uArmL: [0.42, -0.18, 0.42], fArmL: [-0.52, 0, 0], flightLift: 0
-        };
-        const SWEEP = {
-          pelvisShift: [0.6, -2.6, 1.9], pelvisRot: [0.08, 0.34, -0.06], thoraxRot: [0.10, 0.50, -0.08], headRot: [-0.08, -0.40, 0],
-          thighL: [0.40, 0, 0.12], shinL: [0.28, 0, 0], footL: [-0.24, 0, 0], thighR: [-0.58, 0, -0.12], shinR: [0.62, 0, 0], footR: [-0.04, 0, 0],
-          uArmR: [-1.32, -0.48, -0.92], fArmR: [-0.14, 0, 0], uArmL: [-1.08, 0.36, 0.62], fArmL: [-0.26, 0, 0], flightLift: 0
-        };
-        return multiKey([[0.0, IDLE0], [0.24, COIL], [0.60, SWEEP], [0.74, SWEEP], [1.0, IDLE0]], phase01);
-      }
-      if (motion === 'atk3') {
-        const COIL = {
-          pelvisShift: [0.3, -3.4, -0.8], pelvisRot: [0.14, 0.32, -0.04], thoraxRot: [0.12, 0.44, -0.05], headRot: [-0.12, -0.36, 0],
-          thighL: [-0.52, 0, 0.10], shinL: [0.68, 0, 0], footL: [-0.16, 0, 0], thighR: [0.38, 0, -0.10], shinR: [0.56, 0, 0], footR: [-0.20, 0, 0],
-          uArmR: [-1.75, -0.25, -0.40], fArmR: [-0.65, 0, 0], uArmL: [-1.45, 0.22, 0.34], fArmL: [-0.58, 0, 0], flightLift: 0
-        };
-        const APEX = {
-          pelvisShift: [0.0, -0.5, 0.6], pelvisRot: [-0.10, 0.18, 0], thoraxRot: [-0.16, 0.24, 0], headRot: [0.12, -0.16, 0],
-          thighL: [-0.86, 0, 0.08], shinL: [1.12, 0, 0], footL: [0.22, 0, 0], thighR: [0.38, 0, -0.08], shinR: [0.52, 0, 0], footR: [0.28, 0, 0],
-          uArmR: [-2.28, -0.15, -0.32], fArmR: [-0.36, 0, 0], uArmL: [-2.12, 0.15, 0.32], fArmL: [-0.36, 0, 0], flightLift: 6.0
-        };
-        const CLEAVE = {
-          pelvisShift: [-0.3, -4.2, 2.4], pelvisRot: [0.20, -0.32, 0.05], thoraxRot: [0.28, -0.46, -0.06], headRot: [-0.22, 0.34, 0],
-          thighL: [-0.82, 0, 0.12], shinL: [0.90, 0, 0], footL: [-0.08, 0, 0], thighR: [0.58, 0, -0.12], shinR: [0.38, 0, 0], footR: [-0.30, 0, 0],
-          uArmR: [-0.98, 0.32, -0.18], fArmR: [-0.16, 0, 0], uArmL: [0.72, -0.24, 0.64], fArmL: [-0.28, 0, 0], flightLift: 0
-        };
-        return multiKey([[0.0, IDLE0], [0.18, COIL], [0.38, APEX], [0.66, CLEAVE], [0.78, CLEAVE], [1.0, IDLE0]], phase01);
-      }
-      if (motion === 'charge') {
-        const pulse = Math.sin(2.0 * th), br = Math.sin(th);
-        return {
-          pelvisShift: [-0.6, -3.8 + 0.16 * br, -0.9], pelvisRot: [0.12, 0.36, 0.05], thoraxRot: [0.16 + 0.025 * pulse, 0.48 + 0.03 * pulse, -0.06], headRot: [-0.14, -0.44, 0.02],
-          thighL: [-0.56, 0.06, 0.18], shinL: [0.68, 0, 0], footL: [-0.12, 0, 0.04], thighR: [0.40, -0.08, -0.18], shinR: [0.56, 0, 0], footR: [-0.24, 0, -0.04],
-          uArmR: [0.62 + 0.03 * pulse, -0.28, -0.52], fArmR: [-1.28 + 0.03 * pulse, 0.22, 0.16],
-          uArmL: [-0.82 + 0.03 * pulse, 0.68, 0.22], fArmL: [-1.02 + 0.03 * pulse, -0.25, -0.12], flightLift: 0
-        };
-      }
-      if (motion === 'burst') {
-        const GATHER = computePoseAngles('charge', 0.0);
-        const ASCEND = {
-          pelvisShift: [0.0, -0.4, -0.4], pelvisRot: [-0.12, 0.06, 0], thoraxRot: [-0.24, 0.08, 0], headRot: [-0.16, -0.04, 0],
-          thighL: [-0.78, 0, 0.10], shinL: [1.08, 0, 0], footL: [0.26, 0, 0], thighR: [0.22, 0, -0.08], shinR: [0.20, 0, 0], footR: [0.32, 0, 0],
-          uArmR: [-2.18, -0.22, -0.78], fArmR: [-0.24, 0, 0], uArmL: [-2.18, 0.22, 0.78], fArmL: [-0.24, 0, 0], flightLift: 6.8
-        };
-        const SLAM = {
-          pelvisShift: [-0.4, -4.8, 2.5], pelvisRot: [0.22, -0.34, 0.06], thoraxRot: [0.32, -0.48, -0.08], headRot: [-0.24, 0.36, 0],
-          thighL: [-0.88, 0, 0.14], shinL: [0.96, 0, 0], footL: [-0.08, 0, 0], thighR: [0.64, 0, -0.14], shinR: [0.46, 0, 0], footR: [-0.32, 0, 0],
-          uArmR: [-0.88, 0.30, -0.22], fArmR: [-0.14, 0, 0], uArmL: [0.82, -0.26, 0.76], fArmL: [-0.22, 0, 0], flightLift: 0
-        };
-        return multiKey([[0.0, IDLE0], [0.19, GATHER], [0.40, ASCEND], [0.45, ASCEND], [0.74, SLAM], [0.78, SLAM], [1.0, IDLE0]], phase01);
-      }
-      return computePoseAngles('idle', phase01);
+      const L = sampleLegIK(u0, 1), R = sampleLegIK((u0 + 0.5) % 1.0, -1);
+      const apL = th + Math.PI - 0.38, apR = th - 0.38;
+      return {
+        pelvisShift, pelvisRot, thoraxRot, headRot,
+        thighL: L[0], shinL: L[1], footL: L[2],
+        thighR: R[0], shinR: R[1], footR: R[2],
+        uArmL: [0.05 - 0.20 * Math.cos(apL), 0.07 * Math.sin(apL), 0.112 + 0.034 * Math.max(0, hipWave)],
+        fArmL: [-0.22 - 0.17 * Math.max(0, -Math.cos(apL - 0.46)), 0, -0.068],
+        uArmR: [0.05 - 0.20 * Math.cos(apR), -0.07 * Math.sin(apR), -0.112 - 0.034 * Math.max(0, -hipWave)],
+        fArmR: [-0.22 - 0.17 * Math.max(0, -Math.cos(apR - 0.46)), 0, 0.068]
+      };
     }
 
     function buildTransformsFromAngles(A, motionName, phase01) {
-      const J = RIG_DATA.joints;
-      const P = RIG_DATA.parts;
-      const pRoot = J.pelvis_root, pWaist = J.waist, pNeck = J.neck;
+      const J = RIG_DATA.joints, P = RIG_DATA.parts, pRoot = J.pelvis_root, pWaist = J.waist, pNeck = J.neck;
       let minFy = 1e9;
-      if (motionName === 'walk' && typeof phase01 === 'number') {
-        const u0 = ((phase01 % 1) + 1) % 1, uR = (u0 + 0.5) % 1.0;
-        if (u0 < STANCE_FRAC) {
-          for (let i = 0; i < P.foot_l.length; i += 2) {
-            const r = applyChain(P.foot_l[i], [pRoot, J.hip_l, J.knee_l, J.ankle_l], [A.pelvisRot, A.thighL, A.shinL, A.footL], A.pelvisShift);
-            if (r[1] < minFy) minFy = r[1];
-          }
-        }
-        if (uR < STANCE_FRAC) {
-          for (let i = 0; i < P.foot_r.length; i += 2) {
-            const r = applyChain(P.foot_r[i], [pRoot, J.hip_r, J.knee_r, J.ankle_r], [A.pelvisRot, A.thighR, A.shinR, A.footR], A.pelvisShift);
-            if (r[1] < minFy) minFy = r[1];
-          }
-        }
-      } else {
-        for (let i = 0; i < P.foot_l.length; i += 1) {
+      const u0 = typeof phase01 === 'number' ? ((phase01 % 1) + 1) % 1 : 0;
+      const uR = (u0 + 0.5) % 1.0;
+      const checkL = motionName !== 'walk' || u0 < STANCE_FRAC;
+      const checkR = motionName === 'walk' && uR < STANCE_FRAC;
+      if (checkL) {
+        for (let i = 0; i < P.foot_l.length; i += 2) {
           const r = applyChain(P.foot_l[i], [pRoot, J.hip_l, J.knee_l, J.ankle_l], [A.pelvisRot, A.thighL, A.shinL, A.footL], A.pelvisShift);
           if (r[1] < minFy) minFy = r[1];
         }
-        for (let i = 0; i < P.foot_r.length; i += 1) {
+      }
+      if (checkR) {
+        for (let i = 0; i < P.foot_r.length; i += 2) {
           const r = applyChain(P.foot_r[i], [pRoot, J.hip_r, J.knee_r, J.ankle_r], [A.pelvisRot, A.thighR, A.shinR, A.footR], A.pelvisShift);
           if (r[1] < minFy) minFy = r[1];
         }
       }
-      const shift = [A.pelvisShift[0], A.pelvisShift[1] - (minFy < 1e8 ? minFy : 0) + (A.flightLift || 0), A.pelvisShift[2]];
-
+      const shift = [A.pelvisShift[0], A.pelvisShift[1] - (minFy < 1e8 ? minFy : 0), A.pelvisShift[2]];
       return {
         pelvis:      (p) => applyChain(p, [pRoot], [A.pelvisRot], shift),
         thorax:      (p) => applyChain(p, [pRoot, pWaist], [A.pelvisRot, A.thoraxRot], shift),
@@ -741,109 +687,120 @@
       if (u <= 0.001) return A;
       if (u >= 0.999) return B;
       const out = {};
-      for (const k in A) {
-        if (k === 'flightLift' || !Array.isArray(A[k])) continue;
-        out[k] = lerp3(A[k], B[k], u);
-      }
-      out.flightLift = (A.flightLift || 0) + ((B.flightLift || 0) - (A.flightLift || 0)) * u;
+      for (const k in A) if (Array.isArray(A[k])) out[k] = lerp3(A[k], B[k], u);
       return out;
     }
 
-    function buildDummyPropVoxels() {
-      const props = [];
-      const bm = RIG_DATA.sockets.back_mount.pos;
-      for (let dy = -5; dy <= 5; dy++) {
-        for (let dx = -6; dx <= 6; dx++) {
-          for (let dz = -8; dz <= 0; dz++) {
-            const cz = dz + 4;
-            if (dx * dx + cz * cz <= 36) {
-              props.push({ part: 'thorax', pt: [bm[0] + dx, bm[1] + dy, bm[2] + dz], tone: dy >= 3 ? 6 : (dx < 0 ? 5 : 4) });
-            }
-          }
-        }
-      }
-      const hr = RIG_DATA.sockets.hand_r_prop.pos;
-      for (let dz = 0; dz <= 16; dz++) {
-        if (dz <= 4) props.push({ part: 'forearm_r', pt: [hr[0], hr[1], hr[2] + dz], tone: 5 });
-        else {
-          const cz = dz - 10;
-          for (let dx = -7; dx <= 7; dx++) {
-            const r2 = dx * dx + cz * cz;
-            if (r2 <= 46) props.push({ part: 'forearm_r', pt: [hr[0] + dx, hr[1] + (r2 > 30 ? 1 : 0), hr[2] + dz], tone: r2 > 30 ? 6 : 4 });
-          }
-        }
-      }
-      const hl = RIG_DATA.sockets.hand_l_prop.pos;
-      for (let dz = -2; dz <= 15; dz++) props.push({ part: 'forearm_l', pt: [hl[0], hl[1] + dz * 0.25, hl[2] + dz], tone: dz > 12 ? 6 : 5 });
-      return props;
+    function partRotChain(part, A) {
+      if (part === 'pelvis') return [A.pelvisRot];
+      if (part === 'thorax' || part === 'neck') return [A.pelvisRot, A.thoraxRot];
+      if (part === 'head') return [A.pelvisRot, A.thoraxRot, A.headRot];
+      if (part === 'upper_arm_l') return [A.pelvisRot, A.thoraxRot, A.uArmL];
+      if (part === 'forearm_l') return [A.pelvisRot, A.thoraxRot, A.uArmL, A.fArmL];
+      if (part === 'upper_arm_r') return [A.pelvisRot, A.thoraxRot, A.uArmR];
+      if (part === 'forearm_r') return [A.pelvisRot, A.thoraxRot, A.uArmR, A.fArmR];
+      if (part === 'thigh_l') return [A.pelvisRot, A.thighL];
+      if (part === 'shin_l') return [A.pelvisRot, A.thighL, A.shinL];
+      if (part === 'foot_l') return [A.pelvisRot, A.thighL, A.shinL, A.footL];
+      if (part === 'thigh_r') return [A.pelvisRot, A.thighR];
+      if (part === 'shin_r') return [A.pelvisRot, A.thighR, A.shinR];
+      return [A.pelvisRot, A.thighR, A.shinR, A.footR];
     }
-    const DUMMY_PROPS = buildDummyPropVoxels();
 
-    function rasterizeToOffCanvas(xform, dirIdx, squash, withProps, withOutline) {
+    function rasterizeHeroToCtx(heroId, xform, poseAngles, motionName, phase01, dirIdx, squash, targetCtx) {
       offBuf.fill(0);
       zBuf.fill(-1e9);
       const yaw = (dirIdx / 32) * Math.PI * 2;
       const ca = Math.cos(yaw), sa = Math.sin(yaw);
-      const ox = 64, oy = 116;
+      const ox = 64, oy = 112;
 
-      function splat(wx, wy, wz, tone) {
-        const rx = wx * ca + wz * sa;
-        const rz = -wx * sa + wz * ca;
-        const sx = Math.round(ox + rx);
-        const sy = Math.round(oy - wy + rz * squash);
-        const depth = rz + wy * 0.04;
+      function splatRgb(wx, wy, wz, rgb, bias) {
+        const rx = wx * ca + wz * sa, rz = -wx * sa + wz * ca;
+        const sx = Math.round(ox + rx), sy = Math.round(oy - wy + rz * squash);
+        const depth = rz + wy * 0.04 + (bias || 0);
         for (let oyOff = 0; oyOff <= 1; oyOff++) {
           const py = sy + oyOff;
           if (py < 1 || py >= CH - 1 || sx < 1 || sx >= CW - 1) continue;
-          const idx = py * CW + sx;
-          const dVal = depth - oyOff * 0.15;
+          const idx = py * CW + sx, dVal = depth - oyOff * 0.15;
           if (dVal >= zBuf[idx]) {
             zBuf[idx] = dVal;
-            const c = PAL[tone];
             const p4 = idx * 4;
-            offBuf[p4] = c[0]; offBuf[p4 + 1] = c[1]; offBuf[p4 + 2] = c[2]; offBuf[p4 + 3] = 255;
+            offBuf[p4] = rgb[0]; offBuf[p4 + 1] = rgb[1]; offBuf[p4 + 2] = rgb[2]; offBuf[p4 + 3] = 255;
           }
         }
       }
 
       const parts = RIG_DATA.parts;
       for (const pName in parts) {
-        const fn = xform[pName];
-        const list = parts[pName];
+        const fn = xform[pName], list = parts[pName];
+        const rots = heroId === 111 && poseAngles ? partRotChain(pName, poseAngles) : null;
         for (let i = 0; i < list.length; i++) {
-          const v = list[i];
-          const wp = fn(v);
-          const nx = v[3] * 0.01, ny = v[4] * 0.01, nz = v[5] * 0.01;
-          const rnx = nx * ca + nz * sa;
-          const rnz = -nx * sa + nz * ca;
+          const v = list[i], wp = fn(v);
+          let nx = v[3] * 0.01, ny = v[4] * 0.01, nz = v[5] * 0.01;
+          if (rots) { const rn = rotNorm(nx, ny, nz, rots); nx = rn[0]; ny = rn[1]; nz = rn[2]; }
+          const rnx = nx * ca + nz * sa, rnz = -nx * sa + nz * ca;
           const lit = -0.44 * rnx + 0.40 * ny + 0.64 * rnz;
-          splat(wp[0], wp[1], wp[2], lit >= 0.16 ? 3 : (lit >= -0.24 ? 2 : 1));
+          const rgb = heroId === 111
+            ? shadeYelan(classifyYelanPart(pName, v[0], v[1], v[2]), lit)
+            : PAL[lit >= 0.16 ? 3 : (lit >= -0.24 ? 2 : 1)];
+          splatRgb(wp[0], wp[1], wp[2], rgb, 0);
         }
       }
 
-      if (withProps) {
-        for (let i = 0; i < DUMMY_PROPS.length; i++) {
-          const dp = DUMMY_PROPS[i];
-          const wp = xform[dp.part](dp.pt);
-          splat(wp[0], wp[1], wp[2], dp.tone);
+      if (heroId === 111 && poseAngles) {
+        const th = (((phase01 || 0) % 1) + 1) % 1 * Math.PI * 2;
+        const headRots = partRotChain('head', poseAngles);
+        for (let i = 0; i < YELAN_HEAD_HAIR.length; i++) {
+          const hv = YELAN_HEAD_HAIR[i], wp = xform.head([hv.x, hv.y, hv.z]);
+          const wn = rotNorm(hv.nx, hv.ny, hv.nz, headRots);
+          const lit = -0.44 * (wn[0]*ca + wn[2]*sa) + 0.40 * wn[1] + 0.64 * (-wn[0]*sa + wn[2]*ca);
+          splatRgb(wp[0], wp[1], wp[2], shadeYelan(hv.mat, lit), 0.18);
         }
-      }
-
-      if (withOutline) {
-        const aCopy = new Uint8Array(CW * CH);
-        for (let i = 0; i < CW * CH; i++) aCopy[i] = offBuf[i * 4 + 3];
-        for (let y = 1; y < CH - 1; y++) {
-          for (let x = 1; x < CW - 1; x++) {
-            const k = y * CW + x;
-            if (!aCopy[k] && (aCopy[k - 1] || aCopy[k + 1] || aCopy[k - CW] || aCopy[k + CW])) {
-              const p4 = k * 4;
-              offBuf[p4] = 52; offBuf[p4 + 1] = 43; offBuf[p4 + 2] = 74; offBuf[p4 + 3] = 255;
+        const crownWorld = xform.head([0, 86.2, -3.2]);
+        const swayX = motionName === 'walk' ? -1.85 * Math.sin(th - 0.78) : 0.38 * Math.sin(th - 1.1);
+        const bounceZ = motionName === 'walk' ? -0.85 - 0.65 * Math.cos(2.0 * th - 0.55) : -0.25 - 0.15 * Math.sin(th);
+        for (let st = 0; st <= 18; st++) {
+          const s = st / 18, isCuff = st <= 1;
+          const yOff = -20.2 * Math.pow(s, 0.96);
+          const zArc = -2.15 * Math.sin(s * Math.PI * 0.68) + bounceZ * s * s;
+          const xLag = swayX * Math.pow(s, 1.45);
+          const split = s > 0.70 ? ((s - 0.70) / 0.30) * 1.45 : 0;
+          const radW = isCuff ? 1.35 : (1.30 + 1.55 * Math.sin(Math.pow(s, 0.8) * Math.PI)) * (split > 0 ? 0.62 : 1.0);
+          const branches = split > 0 ? [-split, split] : [0];
+          for (let bi = 0; bi < branches.length; bi++) {
+            const bx = branches[bi];
+            for (let dx = -radW; dx <= radW; dx += 0.75) {
+              for (let dz = -0.9; dz <= 0.9; dz += 0.75) {
+                if ((dx*dx)/(radW*radW + 0.01) + (dz*dz)/1.0 > 1.05) continue;
+                const nl = Math.hypot(dx, 0.35, dz - 0.35) || 1;
+                const nx = dx/nl, ny = 0.35/nl, nz = (dz - 0.35)/nl;
+                const lit = -0.44 * (nx*ca + nz*sa) + 0.40 * ny + 0.64 * (-nx*sa + nz*ca);
+                splatRgb(crownWorld[0] + xLag + bx + dx, crownWorld[1] + yOff, crownWorld[2] + zArc + dz, shadeYelan(isCuff ? 'gold' : 'hair', lit), 0.12);
+              }
             }
           }
         }
+        const pelvRots = partRotChain('pelvis', poseAngles);
+        const rSwing = poseAngles.thighR[0];
+        const breezeZ = motionName === 'walk' ? -0.45 - 0.35 * Math.sin(2.0 * th) : -0.10 * Math.sin(th - 0.6);
+        for (let i = 0; i < YELAN_SKIRT.length; i++) {
+          const sv = YELAN_SKIRT[i];
+          const dynZ = sv.z + sv.follow * (-rSwing * 2.1 + breezeZ);
+          const wp = xform.pelvis([sv.x, sv.y, dynZ]);
+          const wn = rotNorm(sv.nx, sv.ny, sv.nz, pelvRots);
+          const lit = -0.44 * (wn[0]*ca + wn[2]*sa) + 0.40 * wn[1] + 0.64 * (-wn[0]*sa + wn[2]*ca);
+          splatRgb(wp[0], wp[1], wp[2], shadeYelan(sv.mat, lit), 0.22);
+        }
       }
-      offCtx.putImageData(new ImageData(offBuf, CW, CH), 0, 0);
+
+      targetCtx.putImageData(new ImageData(offBuf, CW, CH), 0, 0);
       return { ca, sa, ox, oy };
+    }
+
+    function rasterizeToOffCanvas(xform, dirIdx, squash, withProps, withOutline, poseAngles, motionName, phase01) {
+      const r110 = rasterizeHeroToCtx(110, xform, poseAngles, motionName, phase01, dirIdx, squash, offCtx);
+      rasterizeHeroToCtx(111, xform, poseAngles, motionName, phase01, dirIdx, squash, offCtx111);
+      return r110;
     }
 
     // === RENDER ALL 32 FACINGS MATRIX WALL ===
@@ -855,69 +812,20 @@
       ctx.fillRect(0, 0, cv.width, cv.height);
 
       // Compute bone transforms ONCE per frame and project across all 32 directions -> 60fps ultra-fast!
-      const A = computePoseAngles(state.matClip, state.matPhase);
-      const xform = buildTransformsFromAngles(A, state.matClip, state.matPhase);
-
-      // Pre-transform all voxels into character world pose once!
-      const worldVox = [];
-      const parts = RIG_DATA.parts;
-      for (const pName in parts) {
-        const fn = xform[pName];
-        const list = parts[pName];
-        for (let i = 0; i < list.length; i++) {
-          const v = list[i];
-          const wp = fn(v);
-          worldVox.push([wp[0], wp[1], wp[2], v[3] * 0.01, v[4] * 0.01, v[5] * 0.01]);
-        }
-      }
+      const matMotion = state.matClip === 'walk' ? 'walk' : 'idle';
+      const A = computePoseAngles(matMotion, state.matPhase);
+      const xform = buildTransformsFromAngles(A, matMotion, state.matPhase);
 
       const cellW = 120, cellH = 136;
-      const imgData = ctx.getImageData(0, 0, cv.width, cv.height);
-      const pix = imgData.data;
-      const W_ALL = cv.width;
-      const cellZ = new Float32Array(cellW * cellH);
-
+      const showHero = state.tractionMode === '110' ? 110 : 111;
       for (let d = 0; d < 32; d++) {
         const col = d % 8, row = Math.floor(d / 8);
         const x0 = col * cellW, y0 = row * cellH;
-        cellZ.fill(-1e9);
-
-        const yaw = (d / 32) * Math.PI * 2;
-        const ca = Math.cos(yaw), sa = Math.sin(yaw);
-        const ox = 60, oy = 122;
-
-        // Ground shadow bar & subtle cell border
-        for (let gx = 36; gx <= 84; gx++) {
-          const idx4 = ((y0 + oy + 1) * W_ALL + (x0 + gx)) * 4;
-          pix[idx4] = 52; pix[idx4 + 1] = 44; pix[idx4 + 2] = 78; pix[idx4 + 3] = 255;
-        }
-
-        for (let i = 0; i < worldVox.length; i++) {
-          const v = worldVox[i];
-          const rx = v[0] * ca + v[2] * sa;
-          const rz = -v[0] * sa + v[2] * ca;
-          const sx = Math.round(ox + rx);
-          const sy = Math.round(oy - v[1] + rz * 0.24);
-          const depth = rz + v[1] * 0.04;
-          const rnx = v[3] * ca + v[5] * sa;
-          const rnz = -v[3] * sa + v[5] * ca;
-          const lit = -0.44 * rnx + 0.40 * v[4] + 0.64 * rnz;
-          const c = PAL[lit >= 0.16 ? 3 : (lit >= -0.24 ? 2 : 1)];
-
-          for (let dy = 0; dy <= 1; dy++) {
-            const py = sy + dy;
-            if (sx < 2 || sx >= cellW - 2 || py < 2 || py >= cellH - 2) continue;
-            const zi = py * cellW + sx;
-            const dv = depth - dy * 0.15;
-            if (dv >= cellZ[zi]) {
-              cellZ[zi] = dv;
-              const p4 = ((y0 + py) * W_ALL + (x0 + sx)) * 4;
-              pix[p4] = c[0]; pix[p4 + 1] = c[1]; pix[p4 + 2] = c[2]; pix[p4 + 3] = 255;
-            }
-          }
-        }
+        ctx.fillStyle = '#2b2442';
+        ctx.fillRect(x0 + 36, y0 + 115, 48, 1);
+        rasterizeHeroToCtx(showHero, xform, A, matMotion, state.matPhase, d, 0.24, showHero === 111 ? offCtx111 : offCtx);
+        ctx.drawImage(showHero === 111 ? offCanvas111 : offCanvas, x0 - 4, y0 + 2);
       }
-      ctx.putImageData(imgData, 0, 0);
 
       // Cell dividers & D00..D31 labels
       ctx.strokeStyle = '#221c33';
@@ -945,7 +853,7 @@
 
       const mag = Math.hypot(ix, iy);
       const inputMag = Math.min(1, mag);
-      const isSprinting = (A.gateTier >= 2) && (inputMag > 0.82) && !A.activeClip;
+      const isSprinting = false; A.activeClip = null; A.charging = false;
       if (A.activeClip) {
         A.activeClipT += dt;
         if (A.activeClip === 'dodge') {
@@ -978,8 +886,7 @@
         A.dirIdx = Math.round(normYaw * 32) % 32;
         A.walkBlend = Math.min(1, A.walkBlend + dt * 10.5);
         const worldSpd = Math.hypot(A.vx, A.vy) / Math.max(1, A.scale);
-        const fullCycleRigPx = isSprinting ? 72.0 : 66.0;
-        A.gaitPhase = (A.gaitPhase + (worldSpd * dt) / fullCycleRigPx) % 1.0;
+        A.gaitPhase = (A.gaitPhase + (worldSpd * dt) / 66.0) % 1.0;
         A.wasSprinting = isSprinting;
       } else {
         if (A.wasSprinting && A.gateTier >= 2) {
@@ -1026,9 +933,9 @@
         blended = blendPoseAngles(poseIdle, poseLoco, A.walkBlend);
         blended.flightLift = (poseLoco.flightLift || 0) * A.walkBlend;
       }
-      const activeMotionForGround = (!A.activeClip && !A.charging && !A.keys['KeyK'] && A.walkBlend > 0.55 && !isSprinting) ? 'walk' : (A.activeClip || 'idle');
-      const xf = buildTransformsFromAngles(blended, activeMotionForGround, A.gaitPhase);
-      rasterizeToOffCanvas(xf, A.dirIdx, 0.24, false, false);
+      const mMode = A.walkBlend > 0.5 ? 'walk' : 'idle';
+      const xf = buildTransformsFromAngles(blended, mMode, A.gaitPhase);
+      rasterizeToOffCanvas(xf, A.dirIdx, 0.24, false, false, blended, mMode, A.walkBlend > 0.5 ? A.gaitPhase : A.idlePhase);
 
       const cv = document.getElementById('arenaPlayCanvas');
       const ctx = cv.getContext('2d');
@@ -1077,12 +984,20 @@
       const sx = Math.round(cxView + (A.x - A.camX));
       const sy = Math.round(cyView + (A.y - A.camY));
       const sc = A.scale;
-      ctx.fillStyle = '#08060e';
-      ctx.fillRect(sx - 11 * sc, sy - 2 * sc, 22 * sc, 5 * sc);
-      ctx.fillRect(sx - 8 * sc, sy - 3 * sc, 16 * sc, 7 * sc);
-
-      // Draw crisp character anchored at bottom-center feet pivot (ox=64, oy=108 in 128x128)
-      ctx.drawImage(offCanvas, sx - 64 * sc, sy - 116 * sc, 128 * sc, 128 * sc);
+      if (state.tractionMode === 'dual') {
+        const sep = 26 * sc;
+        ctx.fillStyle = '#08060e';
+        ctx.fillRect(sx - sep - 11 * sc, sy - 2 * sc, 22 * sc, 5 * sc);
+        ctx.fillRect(sx + sep - 11 * sc, sy - 2 * sc, 22 * sc, 5 * sc);
+        ctx.drawImage(offCanvas, sx - sep - 64 * sc, sy - 112 * sc, 128 * sc, 128 * sc);
+        ctx.drawImage(offCanvas111, sx + sep - 64 * sc, sy - 112 * sc, 128 * sc, 128 * sc);
+      } else {
+        ctx.fillStyle = '#08060e';
+        ctx.fillRect(sx - 11 * sc, sy - 2 * sc, 22 * sc, 5 * sc);
+        ctx.fillRect(sx - 8 * sc, sy - 3 * sc, 16 * sc, 7 * sc);
+        const srcCv = state.tractionMode === '110' ? offCanvas : offCanvas111;
+        ctx.drawImage(srcCv, sx - 64 * sc, sy - 112 * sc, 128 * sc, 128 * sc);
+      }
 
       // Floating Voidwalker One-Thumb Touch Ring
       ctx.strokeStyle = A.joyActive ? 'rgba(196, 181, 253, 0.65)' : 'rgba(183, 148, 244, 0.25)';
@@ -1106,16 +1021,22 @@
       const CYCLE_MAP = { idle: 2.4, walk: 0.88, sprint: 0.56, brake: 0.72, dodge: 0.78, guard: 1.2, parry: 0.86, atk1: 0.76, atk2: 0.80, atk3: 0.98, charge: 0.80, burst: 1.18 };
       const cycleSec = CYCLE_MAP[state.motion] || 0.9;
       const ph01 = (state.timeSec / cycleSec) % 1.0;
-      const A = computePoseAngles(state.motion, ph01);
-      const xform = buildTransformsFromAngles(A, state.motion, ph01);
-      const { ca, sa, ox, oy } = rasterizeToOffCanvas(xform, state.dirIndex, state.squash, state.showDummyProps, state.showOutline);
+      const mName = state.motion === 'walk' ? 'walk' : 'idle';
+      const A = computePoseAngles(mName, ph01);
+      const xform = buildTransformsFromAngles(A, mName, ph01);
+      const { ca, sa, ox, oy } = rasterizeToOffCanvas(xform, state.dirIndex, state.squash, false, false, A, mName, ph01);
 
       const c1 = document.getElementById('rigCanvas1x');
       const ctx1 = c1.getContext('2d');
       ctx1.imageSmoothingEnabled = false;
       ctx1.fillStyle = '#181524';
       ctx1.fillRect(0, 0, 128, 128);
-      ctx1.drawImage(offCanvas, 0, 0);
+      if (state.tractionMode === 'dual') {
+        ctx1.drawImage(offCanvas, -22, 0);
+        ctx1.drawImage(offCanvas111, 22, 0);
+      } else {
+        ctx1.drawImage(state.tractionMode === '110' ? offCanvas : offCanvas111, 0, 0);
+      }
 
       const cm = document.getElementById('rigCanvasMain');
       const ctx = cm.getContext('2d');
@@ -1143,7 +1064,12 @@
         }
       }
 
-      ctx.drawImage(offCanvas, 0, 0, 512, 512);
+      if (state.tractionMode === 'dual') {
+        ctx.drawImage(offCanvas, -92, 0, 512, 512);
+        ctx.drawImage(offCanvas111, 92, 0, 512, 512);
+      } else {
+        ctx.drawImage(state.tractionMode === '110' ? offCanvas : offCanvas111, 0, 0, 512, 512);
+      }
 
       if (state.showJoints) {
         function projectPt(wp) {
@@ -1386,7 +1312,21 @@
         const row = Math.max(0, Math.min(3, Math.floor(cy / 136)));
         state.dirIndex = row * 8 + col;
         state.motion = state.matClip;
-        syncDirReadout();
+        function setTractionMode(mode) {
+        state.tractionMode = mode;
+        const map = { dual: 'btnModeDual', '111': 'btnMode111', '110': 'btnMode110' };
+        for (const k in map) {
+          const el = document.getElementById(map[k]);
+          if (!el) continue;
+          el.className = k === mode
+            ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#3b2667] text-white border border-[#8b5cf6]'
+            : 'px-3 py-1 rounded-lg text-xs font-medium bg-[#221c35] text-[#c4b5fd] border border-[#3d325c]';
+        }
+      }
+      document.getElementById('btnModeDual').addEventListener('click', () => setTractionMode('dual'));
+      document.getElementById('btnMode111').addEventListener('click', () => setTractionMode('111'));
+      document.getElementById('btnMode110').addEventListener('click', () => setTractionMode('110'));
+      syncDirReadout();
         document.querySelectorAll('.motionBtn').forEach((b) => {
           const on = b.dataset.motion === state.motion;
           b.className = 'motionBtn px-3 py-2 rounded-lg text-xs font-medium text-left border ' +
@@ -1421,7 +1361,6 @@
       document.getElementById('gateTier1').addEventListener('click', () => setGateTier(1));
       document.getElementById('gateTier2').addEventListener('click', () => setGateTier(2));
       document.getElementById('gateTier3').addEventListener('click', () => setGateTier(3));
-      setGateTier(3);
       function triggerArenaClip(name, dur) {
         state.arena.activeClip = name;
         state.arena.activeClipT = 0;
