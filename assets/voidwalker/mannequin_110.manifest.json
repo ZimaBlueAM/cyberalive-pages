@@ -48,9 +48,11 @@
     },
     "S1": {
       "startCol": 16,
-      "frames": 24,
-      "fps": 24,
+      "frames": 32,
+      "fps": 32,
       "loop": true
     }
-  }
+  },
+  "atlasWidth": 6144,
+  "atlasHeight": 4096
 }

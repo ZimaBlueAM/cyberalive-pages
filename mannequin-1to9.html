@@ -318,7 +318,7 @@
         gaitPhase: 0,
         idlePhase: 0,
         scale: 2,
-        walkSpeed: 108,
+        walkSpeed: 70,
         turnRate: 18,
         stopBlendRate: 8.5,
         joyActive: false,
@@ -369,81 +369,165 @@
       return add3(p, shift);
     }
 
+    function clampVal(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+    function smoothstepVal(e0, e1, x) {
+      const t = clampVal((x - e0) / Math.max(1e-6, e1 - e0), 0, 1);
+      return t * t * (3 - 2 * t);
+    }
+    function lerpVal(a, b, t) { return a + (b - a) * t; }
+    function invRotJoint(d, rt) {
+      let v = [d[0], d[1], d[2]];
+      if (rt[1]) v = rotY(v, -rt[1]);
+      if (rt[0]) v = rotX(v, -rt[0]);
+      if (rt[2]) v = rotZ(v, -rt[2]);
+      return v;
+    }
+    function solveExactLegIK(side, targetAnkleWorld, thighYaw, footWorldPitch, footWorldRoll, pelvisRot, pelvisShift) {
+      const J = RIG_DATA.joints;
+      const pRoot = J.pelvis_root;
+      const hip = side > 0 ? J.hip_l : J.hip_r;
+      const knee = side > 0 ? J.knee_l : J.knee_r;
+      const ankle = side > 0 ? J.ankle_l : J.ankle_r;
+      const dRootWorld = sub3(targetAnkleWorld, add3(pRoot, pelvisShift));
+      const anklePelvisLocal = add3(pRoot, invRotJoint(dRootWorld, pelvisRot));
+      const delta = sub3(anklePelvisLocal, hip);
+      const v1 = sub3(knee, hip);
+      const v2 = sub3(ankle, knee);
+      const L1 = Math.hypot(v1[0], v1[1], v1[2]);
+      const L2 = Math.hypot(v2[0], v2[1], v2[2]);
+      const rawDist = Math.hypot(delta[0], delta[1], delta[2]);
+      const maxReach = (L1 + L2) * 0.998;
+      const minReach = Math.abs(L1 - L2) + 2.0;
+      const D = clampVal(rawDist, minReach, maxReach);
+      const scaleD = rawDist > 1e-5 ? D / rawDist : 1.0;
+      const dtgt = [delta[0] * scaleD, delta[1] * scaleD, delta[2] * scaleD];
+      const baseConst = v1[0]*v1[0] + v1[1]*v1[1] + v1[2]*v1[2] + v2[0]*v2[0] + v2[1]*v2[1] + v2[2]*v2[2] + 2*v1[0]*v2[0];
+      const B = 2 * (v1[1]*v2[1] + v1[2]*v2[2]);
+      const C = 2 * (v1[2]*v2[1] - v1[1]*v2[2]);
+      const R = Math.hypot(B, C);
+      const phi = Math.atan2(C, B);
+      const cosArg = clampVal((D*D - baseConst) / Math.max(1e-6, R), -1, 1);
+      const shinPitch = Math.max(0.012, phi + Math.acos(cosArg));
+      const w = add3(v1, rotX(v2, shinPitch));
+      const dUnYaw = rotY(dtgt, -thighYaw);
+      const rXY = Math.hypot(w[0], w[1]);
+      const psi = Math.atan2(w[0], -w[1]);
+      const thighRoll = Math.asin(clampVal(dUnYaw[0] / Math.max(1e-6, rXY), -0.85, 0.85)) - psi;
+      const wRolled = rotZ(w, thighRoll);
+      let thighPitch = Math.atan2(dUnYaw[2], dUnYaw[1]) - Math.atan2(wRolled[2], wRolled[1]);
+      while (thighPitch > Math.PI) thighPitch -= Math.PI * 2;
+      while (thighPitch < -Math.PI) thighPitch += Math.PI * 2;
+      const footPitch = footWorldPitch - (pelvisRot[0] + thighPitch + shinPitch);
+      const footRoll = footWorldRoll - (pelvisRot[2] + thighRoll);
+      return [[thighPitch, thighYaw, thighRoll], [shinPitch, 0, 0], [footPitch, -thighYaw * 0.45, footRoll]];
+    }
+
+    const HALF_STRIDE_Z = 16.5;
+    const STANCE_FRAC = 0.53;
+
     function computePoseAngles(motion, phase01) {
-      const th0 = phase01 * Math.PI * 2;
+      const u0 = ((phase01 % 1) + 1) % 1;
+      const th = u0 * Math.PI * 2;
       if (motion === 'idle') {
-        const br = Math.sin(th0);
-        const brLag = Math.sin(th0 - 0.90);
-        const hipPopX = 2.05 + 0.18 * br;
-        const pelvRoll = -0.112 - 0.010 * br;
-        const thL_roll = -pelvRoll - (3.4 + hipPopX) / 47.0;
-        const thR_roll = -pelvRoll - (-2.2 + hipPopX * 0.55) / 47.0;
+        const br = Math.sin(th);
+        const brLag = Math.sin(th - 0.95);
+        const hipPopX = 2.10 + 0.16 * br;
+        const pelvRoll = +0.112 + 0.008 * br;
+        const pelvisShift = [hipPopX, -0.34, -1.06];
+        const pelvisRot = [0.036, 0.13, pelvRoll];
+        const thoraxRot = [-0.126 + 0.014 * br, -0.15, -0.124 - 0.009 * br];
+        const headRot = [0.050 - 0.010 * brLag, 0.08, -0.044 - 0.008 * brLag];
+        const L = solveExactLegIK(1, [0.95, 5.0, -0.70], -0.04, 0.0, 0.0, pelvisRot, pelvisShift);
+        const R = solveExactLegIK(-1, [-2.45, 5.6, 2.40], -0.11, 0.14, 0.0, pelvisRot, pelvisShift);
         return {
-          pelvisShift: [hipPopX, -0.28, -1.05],
-          pelvisRot:   [0.034, 0.14, pelvRoll],
-          thoraxRot:   [-0.124 + 0.015 * br, -0.16, 0.132 + 0.010 * br],
-          headRot:     [0.048 - 0.012 * brLag, 0.08, -0.046 - 0.008 * brLag],
-          thighL: [-0.028, 0.0, thL_roll], shinL: [0.018, 0.0, 0.0], footL: [0.010, 0.0, -(pelvRoll + thL_roll)],
-          thighR: [-0.175, -0.10, thR_roll], shinR: [0.295, 0.0, 0.0], footR: [-0.120, 0.0, -(pelvRoll + thR_roll) * 0.7],
-          uArmL: [0.06 + 0.015 * brLag, 0.05, 0.105 + 0.012 * br], fArmL: [-0.22 + 0.018 * brLag, 0.0, -0.095],
-          uArmR: [0.03 - 0.015 * brLag, -0.04, -0.115 - 0.012 * br], fArmR: [-0.19 - 0.018 * brLag, 0.0, 0.065]
+          pelvisShift, pelvisRot, thoraxRot, headRot,
+          thighL: L[0], shinL: L[1], footL: L[2],
+          thighR: R[0], shinR: R[1], footR: R[2],
+          uArmL: [0.05 + 0.015 * brLag, 0.05, 0.115 + 0.012 * br], fArmL: [-0.24 + 0.018 * brLag, 0.0, -0.085],
+          uArmR: [0.02 - 0.015 * brLag, -0.05, -0.125 - 0.012 * br], fArmR: [-0.20 - 0.018 * brLag, 0.0, 0.065]
         };
       }
       if (motion === 'walk') {
-        const th = th0 + 0.14 * Math.sin(2.0 * th0);
-        const c = Math.cos(th);
-        const swaySin = Math.sin(th + 0.32);
-        const bob = -1.05 * Math.sin(2.0 * th - 0.38) - 0.58;
-        const lat = 2.20 * swaySin;
-        const pelvRoll = -0.122 * swaySin;
-        function legGait(ph, sideSign) {
-          const cg = Math.cos(ph), sg = Math.sin(ph);
-          const thighP = -0.325 * cg - 0.055 * Math.max(0, -sg);
-          const dCu = angleDiff(ph, 0.85), dSw = angleDiff(ph, 4.48);
-          const cushionB = 0.11 * Math.exp(-(dCu * dCu) / 0.22);
-          const swingB   = 0.62 * Math.exp(-(dSw * dSw) / 0.38);
-          const shinP    = 0.03 + cushionB + swingB;
-          const dHs = angleDiff(ph, 0.05), dPo = angleDiff(ph, 2.95);
-          const ankleP = -0.16 * Math.exp(-(dHs * dHs) / 0.22) + 0.32 * Math.exp(-(dPo * dPo) / 0.28) - 0.32 * swingB;
-          const stanceLock = 0.68 + 0.32 * Math.max(0, sg);
-          const targetFootX = sideSign * (0.55 + 0.75 * (1.0 - stanceLock));
-          const thRoll = -pelvRoll - (sideSign * 4.2 + lat * stanceLock - targetFootX) / 47.0;
-          const ftRoll = -(pelvRoll + thRoll) * 0.82;
-          const thighYaw = -0.075 * sideSign * cg;
-          return [[thighP, thighYaw, thRoll], [shinP, 0, 0], [ankleP, 0, ftRoll]];
+        const settlePhase = th - 0.10;
+        const s1 = Math.sin(settlePhase);
+        const hipWave = 0.90 * s1 + 0.10 * Math.sin(3.0 * settlePhase);
+        const lat = 2.45 * hipWave;
+        const pelvRoll = +0.132 * hipWave;
+        const bob = -0.58 * Math.cos(2.0 * (th - 0.52)) - 0.85;
+        const pelvisShift = [lat, bob, -1.08];
+        const pelvYaw = -0.24 * Math.cos(th + 0.08);
+        const pelvisRot = [0.038, pelvYaw, pelvRoll];
+        const chestWave = Math.sin(settlePhase - 0.30);
+        const thoraxRot = [-0.130 - 0.014 * Math.sin(2.0 * th - 0.44), +0.245 * Math.cos(th - 0.26), -0.144 * chestWave];
+        const headWave = Math.sin(settlePhase - 0.58);
+        const headRot = [0.052 + 0.009 * Math.sin(2.0 * th - 0.74), -0.065 * Math.cos(th - 0.38), -0.048 * headWave];
+        const CROSS_X = 1.35;
+        function sampleLegIK(uLeg, side) {
+          let ankleX, ankleY, ankleZ, footPitch, footRoll;
+          if (uLeg < STANCE_FRAC) {
+            if (uLeg <= 0.50) ankleZ = HALF_STRIDE_Z * (1.0 - 2.0 * (uLeg / 0.50));
+            else ankleZ = -HALF_STRIDE_Z - 1.15 * Math.sin(((uLeg - 0.50) / (STANCE_FRAC - 0.50)) * Math.PI * 0.5);
+            const peelLat = smoothstepVal(0.42, STANCE_FRAC, uLeg);
+            ankleX = -side * CROSS_X + side * 0.55 * peelLat;
+            if (uLeg < 0.06) { const td = 1.0 - smoothstepVal(0.0, 0.06, uLeg); ankleY = 5.0 + 0.45 * td; footPitch = 0.09 * td; }
+            else if (uLeg < 0.35) { ankleY = 5.0; footPitch = 0.0; }
+            else { const pU = clampVal((uLeg - 0.35) / (STANCE_FRAC - 0.35), 0, 1); const peel = pU * pU * (2.2 - 1.2 * pU); ankleY = 5.0 + 4.5 * peel; footPitch = 0.46 * peel; }
+            footRoll = 0.0;
+          } else {
+            const sw = (uLeg - STANCE_FRAC) / (1.0 - STANCE_FRAC);
+            const zCurve = sw * sw * (3.0 - 2.0 * sw);
+            const backFoldHold = -4.0 * sw * Math.pow(1.0 - sw, 2.2) * 4.2;
+            ankleZ = lerpVal(-HALF_STRIDE_Z - 1.15, HALF_STRIDE_Z, zCurve) + backFoldHold;
+            const carryFromPeel = 4.5 * Math.pow(1.0 - sw, 2.6);
+            const c1BackCalfBell = 8.4 * (6.75 * sw * Math.pow(1.0 - sw, 2.15));
+            const lowFrontGlide = 1.25 * Math.sin(sw * Math.PI) * smoothstepVal(0.35, 0.90, sw);
+            ankleY = 5.0 + carryFromPeel + c1BackCalfBell + lowFrontGlide;
+            footPitch = 0.46 * Math.pow(1.0 - smoothstepVal(0.08, 0.76, sw), 1.15) + 0.09 * smoothstepVal(0.60, 1.0, sw);
+            const startX = -side * CROSS_X + side * 0.55 * Math.pow(1.0 - sw, 2.2);
+            const outArc = Math.sin(sw * Math.PI);
+            const peakOut = (CROSS_X + 2.55) * Math.sin(Math.pow(sw, 0.82) * Math.PI) * Math.pow(1.0 - 0.35 * sw, 0.7);
+            ankleX = startX + side * peakOut * Math.pow(outArc, 0.35);
+            footRoll = -side * 0.08 * outArc;
+          }
+          const thighYaw = -side * (0.055 + 0.060 * Math.cos(uLeg * Math.PI * 2));
+          return solveExactLegIK(side, [ankleX, ankleY, ankleZ], thighYaw, footPitch, footRoll, pelvisRot, pelvisShift);
         }
-        const L = legGait(((th % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2), 1.0);
-        const R = legGait((((th + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2), -1.0);
-        const apL = th - 0.42, apR = th + Math.PI - 0.42;
+        const L = sampleLegIK(u0, 1.0);
+        const R = sampleLegIK((u0 + 0.5) % 1.0, -1.0);
+        const apL = th + Math.PI - 0.38, apR = th - 0.38;
         return {
-          pelvisShift: [lat, bob, -1.05],
-          pelvisRot:   [0.036, -0.23 * c, pelvRoll],
-          thoraxRot:   [-0.128 - 0.016 * Math.cos(2.0 * th), 0.25 * c, -pelvRoll * 1.12],
-          headRot:     [0.052, -0.05 * c, -0.044 * swaySin],
+          pelvisShift, pelvisRot, thoraxRot, headRot,
           thighL: L[0], shinL: L[1], footL: L[2],
           thighR: R[0], shinR: R[1], footR: R[2],
-          uArmL: [0.06 + 0.17 * Math.cos(apL), 0.06 * Math.sin(apL), 0.095 + 0.030 * Math.max(0, swaySin)],
-          fArmL: [-0.20 - 0.14 * Math.max(0, -Math.cos(apL - 0.28)), 0, -0.060],
-          uArmR: [0.06 + 0.17 * Math.cos(apR), -0.06 * Math.sin(apR), -0.095 - 0.030 * Math.max(0, -swaySin)],
-          fArmR: [-0.20 - 0.14 * Math.max(0, -Math.cos(apR - 0.28)), 0, 0.060]
+          uArmL: [0.05 - 0.20 * Math.cos(apL), 0.07 * Math.sin(apL), 0.112 + 0.034 * Math.max(0, hipWave)],
+          fArmL: [-0.22 - 0.17 * Math.max(0, -Math.cos(apL - 0.46)), 0, -0.068],
+          uArmR: [0.05 - 0.20 * Math.cos(apR), -0.07 * Math.sin(apR), -0.112 - 0.034 * Math.max(0, -hipWave)],
+          fArmR: [-0.22 - 0.17 * Math.max(0, -Math.cos(apR - 0.46)), 0, 0.068]
         };
       }
       return computePoseAngles('idle', phase01);
     }
 
-    function buildTransformsFromAngles(A) {
+    function buildTransformsFromAngles(A, motion = 'idle', phase01 = 0) {
       const J = RIG_DATA.joints;
       const P = RIG_DATA.parts;
       const pRoot = J.pelvis_root, pWaist = J.waist, pNeck = J.neck;
-      // Ground-clamp lowest foot voxel so feet NEVER float or sink!
+      const u0 = ((phase01 % 1) + 1) % 1;
+      const uR = (u0 + 0.5) % 1.0;
+      const checkL = motion === 'idle' || u0 < STANCE_FRAC;
+      const checkR = motion !== 'idle' && uR < STANCE_FRAC;
       let minFy = 1e9;
-      for (let i = 0; i < P.foot_l.length; i += 3) {
-        const r = applyChain(P.foot_l[i], [pRoot, J.hip_l, J.knee_l, J.ankle_l], [A.pelvisRot, A.thighL, A.shinL, A.footL], A.pelvisShift);
-        if (r[1] < minFy) minFy = r[1];
+      if (checkL) {
+        for (let i = 0; i < P.foot_l.length; i += 2) {
+          const r = applyChain(P.foot_l[i], [pRoot, J.hip_l, J.knee_l, J.ankle_l], [A.pelvisRot, A.thighL, A.shinL, A.footL], A.pelvisShift);
+          if (r[1] < minFy) minFy = r[1];
+        }
       }
-      for (let i = 0; i < P.foot_r.length; i += 3) {
-        const r = applyChain(P.foot_r[i], [pRoot, J.hip_r, J.knee_r, J.ankle_r], [A.pelvisRot, A.thighR, A.shinR, A.footR], A.pelvisShift);
-        if (r[1] < minFy) minFy = r[1];
+      if (checkR) {
+        for (let i = 0; i < P.foot_r.length; i += 2) {
+          const r = applyChain(P.foot_r[i], [pRoot, J.hip_r, J.knee_r, J.ankle_r], [A.pelvisRot, A.thighR, A.shinR, A.footR], A.pelvisShift);
+          if (r[1] < minFy) minFy = r[1];
+        }
       }
       const shift = [A.pelvisShift[0], A.pelvisShift[1] - (minFy < 1e8 ? minFy : 0), A.pelvisShift[2]];
 
@@ -682,8 +766,8 @@
         const normYaw = ((A.yawRad / (Math.PI * 2)) % 1 + 1) % 1;
         A.dirIdx = Math.round(normYaw * 32) % 32;
         A.walkBlend = Math.min(1, A.walkBlend + dt * 10.5);
-        const cadenceScale = (A.walkSpeed / 108) * Math.max(0.55, inputMag);
-        A.gaitPhase = (A.gaitPhase + dt * 1.32 * cadenceScale) % 1.0;
+        const rawStepSpd = Math.hypot(A.vx, A.vy / 0.84);
+        A.gaitPhase = (A.gaitPhase + (rawStepSpd * dt) / (66.0 * A.scale)) % 1.0;
       } else {
         A.vx *= Math.pow(0.0005, dt);
         A.vy *= Math.pow(0.0005, dt);
@@ -714,7 +798,7 @@
       const poseIdle = computePoseAngles('idle', A.idlePhase);
       const poseWalk = computePoseAngles('walk', A.gaitPhase);
       const blended = blendPoseAngles(poseIdle, poseWalk, A.walkBlend);
-      const xf = buildTransformsFromAngles(blended);
+      const xf = buildTransformsFromAngles(blended, A.walkBlend > 0.25 ? 'walk' : 'idle', A.gaitPhase);
       rasterizeToOffCanvas(xf, A.dirIdx, 0.24, false, false);
 
       const cv = document.getElementById('arenaPlayCanvas');
