@@ -44,7 +44,7 @@
         touch-action: none;
       }
     </style>
-      <script>
+    <script>
       (function () {
         function syncAppHeight() {
           var standalone =
@@ -68,7 +68,7 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-BgrjorQE.js"></script>
+    <script type="module" crossorigin src="/assets/index-BDziE6_B.js"></script>
   </head>
   <body>
     <div id="root"></div>
@@ -81,7 +81,17 @@
           window.location.reload();
         });
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(() => {});
+          navigator.serviceWorker
+            .register('./sw.js', { scope: './', updateViaCache: 'none' })
+            .then((reg) => {
+              reg.update().catch(() => {});
+              document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                  reg.update().catch(() => {});
+                }
+              });
+            })
+            .catch(() => {});
         });
       }
     </script>

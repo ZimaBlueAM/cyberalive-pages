@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'voidwalker-pwa-20261218050211';
+const CACHE_VERSION = 'voidwalker-pwa-20261218052610';
 const ASSET_CACHE = CACHE_VERSION + '-assets';
 
 self.addEventListener('install', (event) => {
@@ -34,6 +34,11 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  if (url.pathname === '/sw.js') {
+    event.respondWith(fetch(new Request(req, { cache: 'no-store' })));
+    return;
+  }
+
   if (url.pathname.startsWith('/icons/') || url.pathname.startsWith('/assets/')) {
     event.respondWith(
       caches.open(ASSET_CACHE).then(async (cache) => {
@@ -48,7 +53,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  const fetchReq = req.mode === 'navigate' ? new Request(req, { cache: 'no-cache' }) : req;
+  const fetchReq = req.mode === 'navigate' ? new Request(req.url, { cache: 'reload' }) : req;
   event.respondWith(
     fetch(fetchReq)
       .then((res) => {
