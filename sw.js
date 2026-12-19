@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'voidwalker-shell-20261219163940';
-const MEDIA_CACHE = 'voidwalker-media-v2';
+const SHELL_CACHE = 'voidwalker-shell-20261219172105';
+const MEDIA_CACHE = 'voidwalker-media-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -52,16 +52,40 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Persistent pixel atlases, manifests & GLB rigs: Stale-While-Revalidate in MEDIA_CACHE
+  // Content-hashed pixel atlases, manifests & GLB rigs ():
+  // Immutable Cache-First on exact  match + automatic eviction of superseded  entries (ZERO manifest/PNG desync!)
   if (url.pathname.startsWith('/assets/voidwalker/') || url.pathname.startsWith('/icons/')) {
     event.respondWith(
       caches.open(MEDIA_CACHE).then(async (cache) => {
-        const cached = await cache.match(req);
-        const net = fetch(req).then((res) => {
-          if (res && res.ok) cache.put(req, res.clone());
+        if (url.searchParams.has('v')) {
+          const exact = await cache.match(req);
+          if (exact) return exact;
+          const freshReq = new Request(req.url, { cache: 'reload' });
+          const res = await fetch(freshReq);
+          if (res && res.ok) {
+            const keys = await cache.keys();
+            await Promise.all(
+              keys
+                .filter((k) => {
+                  const ku = new URL(k.url);
+                  return ku.pathname === url.pathname && ku.search !== url.search;
+                })
+                .map((k) => cache.delete(k))
+            );
+            await cache.put(req, res.clone());
+          }
           return res;
-        }).catch(() => cached);
-        return cached || net;
+        }
+        // Unversioned fallback (icons / static assets): Network-First so updates never serve stale half-pairs
+        try {
+          const res = await fetch(req);
+          if (res && res.ok) await cache.put(req, res.clone());
+          return res;
+        } catch {
+          const cached = await cache.match(req);
+          if (cached) return cached;
+          throw new Error('Offline');
+        }
       })
     );
     return;
