@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'voidwalker-shell-20261219172105';
+const SHELL_CACHE = 'voidwalker-shell-20261219172207';
 const MEDIA_CACHE = 'voidwalker-media-v3';
 
 self.addEventListener('install', (event) => {
@@ -52,8 +52,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Content-hashed pixel atlases, manifests & GLB rigs ():
-  // Immutable Cache-First on exact  match + automatic eviction of superseded  entries (ZERO manifest/PNG desync!)
+  // Content-hashed pixel atlases, manifests & GLB rigs ('?v=<sha12>'):
+  // Immutable Cache-First on exact '?v=' match + automatic eviction of superseded '?v=' entries (ZERO manifest/PNG desync!)
   if (url.pathname.startsWith('/assets/voidwalker/') || url.pathname.startsWith('/icons/')) {
     event.respondWith(
       caches.open(MEDIA_CACHE).then(async (cache) => {
