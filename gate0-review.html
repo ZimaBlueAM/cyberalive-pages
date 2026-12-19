@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><script>(function(){try{var s=JSON.parse(localStorage.getItem("voidwalker:accounts:v1")||"{}");var a=s.accounts&&s.accounts[s.activeUserId];var p=a&&a.profile;if(!p||(p.authProvider!=="apple_passkey"&&p.authProvider!=="apple_id")||p.appleIdentityHash!=="0f0b049677b0800eb2b07f71fba45b2b927d30c75251387d243028a4b8ade10c"){location.replace("/");}}catch(e){location.replace("/");}})();</script>
+<head><script>(function(){try{var u=[];var s=JSON.parse(localStorage.getItem("voidwalker:accounts:v1")||"{}");var a=s.accounts&&s.accounts[s.activeUserId];var p=a&&a.profile;var byUid=p&&p.uid&&u.indexOf(String(p.uid))>=0;var byApple=p&&(p.authProvider==="apple_passkey"||p.authProvider==="apple_id")&&p.appleIdentityHash==="0f0b049677b0800eb2b07f71fba45b2b927d30c75251387d243028a4b8ade10c";if(!byUid&&!byApple){location.replace("/");}}catch(e){location.replace("/");}})();</script>
   <meta charset="utf-8" />
   <meta http-equiv="refresh" content="0;url=./?workbench=1" />
   <title>正在进入 #113 绫真机角色工坊...</title>
