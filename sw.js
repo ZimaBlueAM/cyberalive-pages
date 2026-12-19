@@ -1,17 +1,30 @@
-const CACHE_VERSION = 'voidwalker-pwa-20261219082435';
-const ASSET_CACHE = CACHE_VERSION + '-assets';
+const SHELL_CACHE = 'voidwalker-shell-20261219082916';
+const MEDIA_CACHE = 'voidwalker-media-v1';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(ASSET_CACHE).then((cache) =>
-      cache.addAll([
+    caches.open(SHELL_CACHE).then(async (cache) => {
+      await cache.addAll([
         '/',
         '/manifest.webmanifest',
         '/icons/icon-192.png',
         '/icons/icon-512.png',
         '/icons/apple-touch-icon.png',
-      ]).catch(() => {})
-    )
+      ]);
+      try {
+        const indexRes = await cache.match('/');
+        if (indexRes) {
+          const html = await indexRes.clone().text();
+          const matches = [...html.matchAll(/(?:src|href)=["']([^"']*assets\/[^"']+\.(?:js|css))["']/g)];
+          const bundleUrls = matches
+            .map((m) => new URL(m[1], self.location.origin).href)
+            .filter((u) => new URL(u).origin === self.location.origin);
+          if (bundleUrls.length > 0) {
+            await cache.addAll([...new Set(bundleUrls)]);
+          }
+        }
+      } catch {}
+    }).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -21,7 +34,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => k.startsWith('voidwalker-pwa-') && k !== ASSET_CACHE)
+          .filter((k) => (k.startsWith('voidwalker-pwa-') || k.startsWith('voidwalker-shell-')) && k !== SHELL_CACHE)
           .map((k) => caches.delete(k))
       )
     ).then(() => self.clients.claim())
@@ -39,9 +52,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname.startsWith('/icons/') || url.pathname.startsWith('/assets/')) {
+  // Persistent pixel atlases, manifests & GLB rigs: Stale-While-Revalidate in MEDIA_CACHE
+  if (url.pathname.startsWith('/assets/voidwalker/') || url.pathname.startsWith('/icons/')) {
     event.respondWith(
-      caches.open(ASSET_CACHE).then(async (cache) => {
+      caches.open(MEDIA_CACHE).then(async (cache) => {
         const cached = await cache.match(req);
         const net = fetch(req).then((res) => {
           if (res && res.ok) cache.put(req, res.clone());
@@ -53,13 +67,27 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Hashed Vite JS/CSS chunks: Cache-First in SHELL_CACHE
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.open(SHELL_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        const res = await fetch(req);
+        if (res && res.ok) cache.put(req, res.clone());
+        return res;
+      })
+    );
+    return;
+  }
+
   const fetchReq = req.mode === 'navigate' ? new Request(req.url, { cache: 'reload' }) : req;
   event.respondWith(
     fetch(fetchReq)
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
-          caches.open(ASSET_CACHE).then((cache) => cache.put(req, copy));
+          caches.open(SHELL_CACHE).then((cache) => cache.put(req, copy));
         }
         return res;
       })
