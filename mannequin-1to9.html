@@ -944,15 +944,17 @@ window.__VW_ANALYTIC_RIG__ = __VW_ANALYTIC_RIG__;
           ['pelvis_root', 'hip_l'], ['hip_l', 'knee_l'], ['knee_l', 'ankle_l'],
           ['pelvis_root', 'hip_r'], ['hip_r', 'knee_r'], ['knee_r', 'ankle_r']
         ];
-        ctx.strokeStyle = 'rgba(167, 139, 250, 0.65)';
-        ctx.lineWidth = 1.5;
+        const sideCol = (name) => name.endsWith('_l') ? '#38bdf8' : name.endsWith('_r') ? '#fb7185' : '#fde047';
+        ctx.lineWidth = 2.0;
         for (let i = 0; i < bones.length; i++) {
-          const a = projectPt(jMap[bones[i][0]]), b = projectPt(jMap[bones[i][1]]);
+          const nA = bones[i][0], nB = bones[i][1];
+          const a = projectPt(jMap[nA]), b = projectPt(jMap[nB]);
+          ctx.strokeStyle = sideCol(nB.endsWith('_l') || nB.endsWith('_r') ? nB : nA);
           ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
         }
         for (const k in jMap) {
           const p = projectPt(jMap[k]);
-          ctx.fillStyle = '#c4b5fd';
+          ctx.fillStyle = sideCol(k);
           ctx.fillRect(p[0] - 2.5, p[1] - 2.5, 5, 5);
         }
         const S = RIG_DATA.sockets;
