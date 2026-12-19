@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'voidwalker-shell-20261219155747';
-const MEDIA_CACHE = 'voidwalker-media-v1';
+const SHELL_CACHE = 'voidwalker-shell-20261219160005';
+const MEDIA_CACHE = 'voidwalker-media-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -34,7 +34,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => (k.startsWith('voidwalker-pwa-') || k.startsWith('voidwalker-shell-')) && k !== SHELL_CACHE)
+          .filter((k) => ((k.startsWith('voidwalker-pwa-') || k.startsWith('voidwalker-shell-')) && k !== SHELL_CACHE) || (k.startsWith('voidwalker-media-') && k !== MEDIA_CACHE))
           .map((k) => caches.delete(k))
       )
     ).then(() => self.clients.claim())
