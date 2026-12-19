@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5" />
+<title>Voidwalker Gate 0（第 1 层：1 面先行）Smooth-SDF 真引擎验收台</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b0f17;
+    color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    padding: 14px;
+  }
+  .hdr {
+    background: linear-gradient(180deg, #131c2b 0%, #0e1522 100%);
+    border: 1px solid #263852;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  h1 { font-size: 17px; margin: 0 0 8px; color: #f4f8ff; letter-spacing: 0.02em; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .badge {
+    background: #132a20;
+    color: #69db7c;
+    border: 1px solid #2b6e44;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a {
+    display: inline-block;
+    background: #1c3557;
+    color: #8ce0ff;
+    border: 1px solid #356299;
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 15, 23, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 8px 0;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    border-bottom: 1px solid #1d293b;
+  }
+  .toolbar button {
+    background: #151f2e;
+    color: #c6d4e6;
+    border: 1px solid #2b3d59;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toolbar button.active {
+    background: #23589c;
+    color: #ffffff;
+    border-color: #5ca8ff;
+  }
+  .card {
+    background: #111824;
+    border: 1px solid #223147;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .card h2 { font-size: 14.5px; margin: 0 0 4px; color: #f0f6fc; }
+  .card p { font-size: 12px; color: #93a6bd; margin: 0 0 10px; line-height: 1.5; }
+  .viewport {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #070a10;
+    border: 1px solid #1c283a;
+    border-radius: 8px;
+    padding: 8px;
+  }
+  img.px {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    max-width: 100%;
+    height: auto;
+  }
+  body.z-1x img.px { max-width: none; width: auto; }
+  body.z-2x img.px { max-width: none;}
+  body.z-4x img.px { max-width: none;}
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>Voidwalker Gate 0（第 1 层：1 面先行）Smooth-SDF 真引擎直出验收台</h1>
+    <div class="badges">
+      <span class="badge">7,209 体素 3D 欧氏距离场 + smin</span>
+      <span class="badge">--outline none · 1px 材质有色菲涅尔收边</span>
+      <span class="badge">K4 pelvisShift[2]=-9.5 · edge=0 · 右臂伸展 96.9%</span>
+      <span class="badge">R2 上背肩胛着地 · 头顶悬空 minHeadY=5.74 &ge; 5.5</span>
+      <span class="badge">R3 腰臀贴地折胫收跟滚出 · edge=0</span>
+      <span class="badge">5D Body-DNA 三体型握杆误差 0.000mm · 脚底 0.00px</span>
+      <span class="badge">陆家嘴第二人称 GIS 零篡改 · &le;15色 · &lt;0.8ms · 13棵路缘行道树</span>
+    </div>
+    <div class="links">
+      <a href="./lab.html?lab=character&scheme=ik">进入实时交互 Smooth-SDF 双骨 IK 测试台 (方案 D) &rarr;</a>
+      <a href="./lab.html?lab=worlds">进入第二人称陆家嘴实时三维街景台 &rarr;</a>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="active" onclick="setZoom('fit', this)">自适应手机/屏幕宽</button>
+    <button onclick="setZoom('1x', this)">1:1 原始像素 (~202px Retina)</button>
+    <button onclick="setZoom('2x', this)">2x 像素放大检视</button>
+    <button onclick="setZoom('4x', this)">4x 逐像素硬切检视</button>
+  </div>
+
+  <div class="card">
+    <h2>1. 持枪格挡回击（K1~K5 · K4 后移防裁边 edge=0 + 96.9% 送肩直臂一线贯刺）</h2>
+    <p>上排：modular_anime_base 零外扩肉色底衣+短发剪影帽母模（花岗岩错缝砖底）；下排：#111 夜澜同骨换皮（白昼雪地底，1px 冷钢蓝枪头菲涅尔收边不糊亮底）。</p>
+    <div class="viewport"><img class="px" src="./assets/voidwalker/gate0/gate0_spear_parry_riposte.png?v=1797680513" alt="K1-K5 Spear Parry Riposte" /></div>
+  </div>
+
+  <div class="card">
+    <h2>2. 战术斜肩团身前滚翻（R1~R5 · R2 上背肩胛真实贴地 a&approx;4.32rad · 收颌护头悬空 · R3 腰臀贴地滚出）</h2>
+    <p>彻底消除头顶杵地与膝盖跪地：R2 上背肩胛直接着地（minBodyY=0.80），折胫收跟抱胸成团且头顶离地 minHeadY=5.74；#111 倒置长马尾沿后脑切线弧拖曳防穿地。</p>
+    <div class="viewport"><img class="px" src="./assets/voidwalker/gate0/gate0_dive_roll.png?v=1797680513" alt="R1-R5 Tactical Dive Roll" /></div>
+  </div>
+
+  <div class="card">
+    <h2>3. 第二人称陆家嘴（对标 IMG_1042）GIS 硬骨架锁定 &times; 错缝石板盲道/车辙柏油 Noise &times; 路缘 EZ-Tree 行道树</h2>
+    <p>三件套地标、裙房碰撞体与东泰路 [1190..1710] / 花园石桥路 [1220..1660] 红线 100% 零篡改；人行道 64&times;32px 错缝石板与 x=1132/1768 黄铜盲道，路牙内侧行道树列与角色 1:1 像素密度统一。</p>
+    <div class="viewport"><img class="px" src="./assets/voidwalker/gate0/gate0_lujiazui_second_person_noise_trees.png?v=1797680513" alt="Lujiazui Second-Person GIS Noise & Street Trees" /></div>
+  </div>
+
+  <div class="card">
+    <h2>4. 三态同骨零穿模母模换皮（pure_sculpt_base 雕塑白模 / modular_anime_base 肉色底衣短发母模 / #111 夜澜 + 4x 宝石眼特写）</h2>
+    <p>0.0mm 零体积外扩贴头短发剪影帽根除动漫大头骨光头恐怖谷，lockEy 共享整数行 3&times;3 四面暗像素包裹高光红宝石眼，直立 idle/walk 像素零回归。</p>
+    <div class="viewport"><img class="px" src="./assets/voidwalker/gate0/gate0_compare_bare_vs_yelan.png?v=1797680513" alt="3-State Homologous Skinning" /></div>
+  </div>
+
+  <div class="card">
+    <h2>5. 15 核心锚点 &times; 5 维 Body-DNA 无量纲比例重标定（1:7.3 标准 / 1:5.9 娇小 0.82x / 1:8.0 猿臂 1.20x）</h2>
+    <p>solveSlidingOffhandGrip 副手沿枪杆自动滑移握距求解（K1 span: 21.6 / 17.7 / 25.9），三体型脚底贴地 0.00px、双手握杆脱把误差恒为 0.000mm、K4 直臂伸展恒为 96.9%。</p>
+    <div class="viewport"><img class="px" src="./assets/voidwalker/gate0/gate0_body_dna_retarget.png?v=1797680513" alt="5D Body-DNA Retargeting" /></div>
+  </div>
+
+<script>
+const imgs = Array.from(document.querySelectorAll('img.px'));
+imgs.forEach(img => {
+  img.addEventListener('load', () => {
+    img.dataset.nw = String(img.naturalWidth);
+  });
+});
+function setZoom(mode, btn) {
+  document.body.className = mode === 'fit' ? '' : 'z-' + mode;
+  document.querySelectorAll('.toolbar button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const mult = mode === '2x' ? 2 : mode === '4x' ? 4 : mode === '1x' ? 1 : 0;
+  imgs.forEach(img => {
+    const nw = Number(img.dataset.nw || img.naturalWidth || 0);
+    if (mult > 0 && nw > 0) {
+      img.style.width = (nw * mult) + 'px';
+    } else {
+      img.style.width = '';
+    }
+  });
+}
+</script>
+</body>
+</html>
