@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'voidwalker-pwa-20261219065344';
+const CACHE_VERSION = 'voidwalker-pwa-20261219082435';
 const ASSET_CACHE = CACHE_VERSION + '-assets';
 
 self.addEventListener('install', (event) => {
