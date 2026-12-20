@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T10:08:02.464Z",
+  "generatedAt": "2026-12-20T10:43:44.591Z",
   "anfuSceneParam": "jingan",
   "clips": [
     {
@@ -8,9 +8,9 @@
       "title": "07 · 8大握持姿态 360° 零穿模验收（加特林拎持/单手/双持/肩扛/冷兵）",
       "liveUrl": "/?autostart=1&scene=grid&hero=141&weapon=cyber_heavy_hmg&weapon2=crimson_odachi",
       "metrics": {
-        "durationSec": 15.4,
-        "avgFps": 59,
-        "maxFrameGapMs": 100.1,
+        "durationSec": 15.47,
+        "avgFps": 58.8,
+        "maxFrameGapMs": 99.9,
         "freezeCount": 0,
         "uniqueGripFamilies": 8,
         "gripFamiliesSeen": [
@@ -41,23 +41,23 @@
         "pixFmt": "yuv420p",
         "width": 390,
         "height": 844,
-        "durationSec": 15.4,
-        "sizeBytes": 1405074,
-        "sizeKb": 1372
+        "durationSec": 15.47,
+        "sizeBytes": 1409585,
+        "sizeKb": 1377
       }
     },
     {
       "id": "06",
       "file": "06_gold_whitemodel_141_qa.mp4",
-      "title": "06 · Gate-0 金样 #141 素体金样 · 55%大长腿八头身 + 零穿胸枪托 + 紧追物理尾 + ≤45°转腰",
+      "title": "06 · Gate-0 金样 #141 · 100%无黑边 + 真九头身(9.0头) + 59.5%长腿 + 120向云台",
       "liveUrl": "/?autostart=1&scene=grid&hero=141&weapon=cyber_power_rifle",
       "metrics": {
-        "durationSec": 12.17,
-        "avgFps": 59.8,
-        "maxFrameGapMs": 33.3,
+        "durationSec": 12.2,
+        "avgFps": 60.1,
+        "maxFrameGapMs": 33.2,
         "freezeCount": 0,
-        "act1Fps": 59.8,
-        "act2Fps": 59.9,
+        "act1Fps": 60.2,
+        "act2Fps": 60,
         "mainFrameNavigations": 1
       },
       "pageErrors": [],
@@ -67,9 +67,9 @@
         "pixFmt": "yuv420p",
         "width": 390,
         "height": 844,
-        "durationSec": 12.17,
-        "sizeBytes": 1075313,
-        "sizeKb": 1050
+        "durationSec": 12.2,
+        "sizeBytes": 1080824,
+        "sizeKb": 1055
       }
     },
     {
