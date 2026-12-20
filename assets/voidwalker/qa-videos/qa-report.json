@@ -1,20 +1,45 @@
 {
-  "generatedAt": "2026-12-20T07:55:46.019Z",
+  "generatedAt": "2026-12-20T08:39:36.539Z",
   "anfuSceneParam": "jingan",
   "clips": [
+    {
+      "id": "06",
+      "file": "06_gold_whitemodel_141_qa.mp4",
+      "title": "06 · Gate-0 金样 #141 素体金样 · 2.5x全高旋转 + 物理尾带 + AAA ±105°转腰",
+      "liveUrl": "/?autostart=1&scene=grid&hero=141&weapon=cyber_power_rifle",
+      "metrics": {
+        "durationSec": 12.1,
+        "avgFps": 60,
+        "maxFrameGapMs": 33.4,
+        "freezeCount": 0,
+        "act1Fps": 60.1,
+        "act2Fps": 59.9
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "video": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "durationSec": 12.1,
+        "sizeBytes": 1024466,
+        "sizeKb": 1000
+      }
+    },
     {
       "id": "01",
       "file": "01_aim_move_backpedal_turn.mp4",
       "title": "01 · 瞄准转腰 · 双脚垫步 · 往后倒车射击 · 横移急停",
       "liveUrl": "/?autostart=1&scene=grid&hero=133&weapon=cyber_power_rifle",
       "metrics": {
-        "durationSec": 10.92,
-        "frameCount": 640,
-        "avgFps": 58.6,
-        "maxFrameGapMs": 66.7,
+        "durationSec": 10.71,
+        "frameCount": 642,
+        "avgFps": 60,
+        "maxFrameGapMs": 33.4,
         "freezeCount": 0,
-        "canvasSamples": 43,
-        "uniqueCanvasStates": 43
+        "canvasSamples": 42,
+        "uniqueCanvasStates": 42
       },
       "pageErrors": [],
       "consoleErrors": [],
@@ -23,8 +48,8 @@
         "pixFmt": "yuv420p",
         "width": 420,
         "height": 740,
-        "durationSec": 9.97,
-        "sizeBytes": 1056101,
+        "durationSec": 10,
+        "sizeBytes": 1055972,
         "sizeKb": 1031
       }
     },
@@ -84,16 +109,16 @@
       "title": "04 · 选人页面 60fps 极速滑动 + Wave-3 角色秒开",
       "liveUrl": "/",
       "metrics": {
-        "durationSec": 8.8,
-        "frameCount": 409,
-        "avgFps": 46.5,
-        "maxFrameGapMs": 133.3,
+        "durationSec": 8.54,
+        "frameCount": 408,
+        "avgFps": 47.8,
+        "maxFrameGapMs": 116.7,
         "freezeCount": 0,
-        "canvasSamples": 33,
-        "uniqueCanvasStates": 12,
-        "cardCount": 22,
-        "portraitImgCount": 21,
-        "portraitRequests": 21,
+        "canvasSamples": 32,
+        "uniqueCanvasStates": 11,
+        "cardCount": 23,
+        "portraitImgCount": 22,
+        "portraitRequests": 22,
         "atlasDownloadsDuringScroll": 0
       },
       "pageErrors": [],
@@ -103,9 +128,9 @@
         "pixFmt": "yuv420p",
         "width": 390,
         "height": 844,
-        "durationSec": 9.5,
-        "sizeBytes": 405446,
-        "sizeKb": 396
+        "durationSec": 9.43,
+        "sizeBytes": 417244,
+        "sizeKb": 407
       }
     },
     {
