@@ -93,16 +93,16 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-BszWcIc7.js"></script>
+    <script type="module" crossorigin src="/assets/index-Cg-YVnIg.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-BqH9RPIO.js">
-    <link rel="modulepreload" crossorigin href="/assets/cohabitationNicheEmergence-BK2eO3Vi.js">
+    <link rel="modulepreload" crossorigin href="/assets/cohabitationNicheEmergence-j9PcMud7.js">
     <link rel="modulepreload" crossorigin href="/assets/companySkillTrace-DQBl4M_0.js">
     <link rel="modulepreload" crossorigin href="/assets/pixelStyleContract-Cc8IBXiu.js">
-    <link rel="modulepreload" crossorigin href="/assets/firearmVirtualHandsOverlay-ClErIADJ.js">
+    <link rel="modulepreload" crossorigin href="/assets/firearmVirtualHandsOverlay-BqKNHIXH.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-three-BQElM7yb.js">
-    <link rel="modulepreload" crossorigin href="/assets/realtimeHandDrawnGlb-Bf_wWrTR.js">
-    <link rel="modulepreload" crossorigin href="/assets/nisekoPropArt-neDVskoo.js">
-    <link rel="modulepreload" crossorigin href="/assets/motionRehearsal-BfXAhs7j.js">
+    <link rel="modulepreload" crossorigin href="/assets/realtimeHandDrawnGlb-anQ0HA3p.js">
+    <link rel="modulepreload" crossorigin href="/assets/nisekoPropArt-uWRLANCI.js">
+    <link rel="modulepreload" crossorigin href="/assets/motionRehearsal-DKfl4Fow.js">
     <link rel="modulepreload" crossorigin href="/assets/combatAudio-B-0Ivz9t.js">
   </head>
   <body>
@@ -116,19 +116,37 @@
     </div>
     <script>
       if ("serviceWorker" in navigator) {
+        const hadController = Boolean(navigator.serviceWorker.controller);
         let refreshed = false;
+        const canSafeReload = () => {
+          try {
+            const last = Number(sessionStorage.getItem("vw_sw_reload_ts") || "0");
+            const now = Date.now();
+            if (now - last < 15000) return false;
+            sessionStorage.setItem("vw_sw_reload_ts", String(now));
+          } catch {}
+          return true;
+        };
         navigator.serviceWorker.addEventListener("controllerchange", () => {
-          if (refreshed) return;
+          // NEVER reload on initial first-visit claim (`null -> SW`), and enforce 15s circuit breaker!
+          if (!hadController || refreshed) return;
+          if (!canSafeReload()) return;
           refreshed = true;
+          window.location.reload();
+        });
+        window.addEventListener("vite:preloadError", (ev) => {
+          if (!canSafeReload()) return;
+          if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
           window.location.reload();
         });
         window.addEventListener("load", () => {
           navigator.serviceWorker
             .register("./sw.js", { scope: "./", updateViaCache: "none" })
             .then((reg) => {
-              reg.update().catch(() => {});
+              let lastCheck = Date.now();
               document.addEventListener("visibilitychange", () => {
-                if (document.visibilityState === "visible") {
+                if (document.visibilityState === "visible" && Date.now() - lastCheck > 300000) {
+                  lastCheck = Date.now();
                   reg.update().catch(() => {});
                 }
               });

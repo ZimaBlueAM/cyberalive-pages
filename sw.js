@@ -1,20 +1,14 @@
-const SHELL_CACHE = 'voidwalker-shell-20261220084313';
+const SHELL_CACHE = 'voidwalker-shell-20261220091303';
 const MEDIA_CACHE = 'voidwalker-media-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(async (cache) => {
-      await cache.addAll([
-        '/',
-        '/manifest.webmanifest',
-        '/icons/icon-192.png',
-        '/icons/icon-512.png',
-        '/icons/apple-touch-icon.png',
-      ]);
       try {
-        const indexRes = await cache.match('/');
-        if (indexRes) {
-          const html = await indexRes.clone().text();
+        const freshIndex = await fetch(new Request('/', { cache: 'no-store' }));
+        if (freshIndex && freshIndex.ok) {
+          await cache.put('/', freshIndex.clone());
+          const html = await freshIndex.text();
           const matches = [...html.matchAll(/(?:src|href)=["']([^"']*assets\/[^"']+\.(?:js|css))["']/g)];
           const bundleUrls = matches
             .map((m) => new URL(m[1], self.location.origin).href)
@@ -24,6 +18,12 @@ self.addEventListener('install', (event) => {
           }
         }
       } catch {}
+      await cache.addAll([
+        '/manifest.webmanifest',
+        '/icons/icon-192.png',
+        '/icons/icon-512.png',
+        '/icons/apple-touch-icon.png',
+      ]).catch(() => {});
     }).catch(() => {})
   );
   self.skipWaiting();
@@ -91,14 +91,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Hashed Vite JS/CSS chunks: Cache-First in SHELL_CACHE
+  // Hashed Vite JS/CSS chunks: Cache-First in SHELL_CACHE (NEVER cache HTML 404 fallback as JS/CSS!)
   if (url.pathname.startsWith('/assets/')) {
     event.respondWith(
       caches.open(SHELL_CACHE).then(async (cache) => {
         const cached = await cache.match(req);
         if (cached) return cached;
         const res = await fetch(req);
-        if (res && res.ok) cache.put(req, res.clone());
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (res && res.ok && !ct.includes('text/html')) cache.put(req, res.clone());
         return res;
       })
     );

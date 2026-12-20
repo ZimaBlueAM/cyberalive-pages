@@ -1,19 +1,20 @@
 {
-  "generatedAt": "2026-12-20T08:39:36.539Z",
+  "generatedAt": "2026-12-20T09:09:47.788Z",
   "anfuSceneParam": "jingan",
   "clips": [
     {
       "id": "06",
       "file": "06_gold_whitemodel_141_qa.mp4",
-      "title": "06 · Gate-0 金样 #141 素体金样 · 2.5x全高旋转 + 物理尾带 + AAA ±105°转腰",
+      "title": "06 · Gate-0 金样 #141 素体金样 · 48.5%黄金比 + 零穿胸枪托 + 紧追物理尾 + ≤45°转腰",
       "liveUrl": "/?autostart=1&scene=grid&hero=141&weapon=cyber_power_rifle",
       "metrics": {
-        "durationSec": 12.1,
+        "durationSec": 12.17,
         "avgFps": 60,
-        "maxFrameGapMs": 33.4,
+        "maxFrameGapMs": 33.3,
         "freezeCount": 0,
         "act1Fps": 60.1,
-        "act2Fps": 59.9
+        "act2Fps": 59.9,
+        "mainFrameNavigations": 1
       },
       "pageErrors": [],
       "consoleErrors": [],
@@ -22,9 +23,9 @@
         "pixFmt": "yuv420p",
         "width": 390,
         "height": 844,
-        "durationSec": 12.1,
-        "sizeBytes": 1024466,
-        "sizeKb": 1000
+        "durationSec": 12.17,
+        "sizeBytes": 1075463,
+        "sizeKb": 1050
       }
     },
     {
@@ -33,9 +34,9 @@
       "title": "01 · 瞄准转腰 · 双脚垫步 · 往后倒车射击 · 横移急停",
       "liveUrl": "/?autostart=1&scene=grid&hero=133&weapon=cyber_power_rifle",
       "metrics": {
-        "durationSec": 10.71,
+        "durationSec": 10.73,
         "frameCount": 642,
-        "avgFps": 60,
+        "avgFps": 59.8,
         "maxFrameGapMs": 33.4,
         "freezeCount": 0,
         "canvasSamples": 42,
@@ -48,9 +49,9 @@
         "pixFmt": "yuv420p",
         "width": 420,
         "height": 740,
-        "durationSec": 10,
-        "sizeBytes": 1055972,
-        "sizeKb": 1031
+        "durationSec": 9.97,
+        "sizeBytes": 1093860,
+        "sizeKb": 1068
       }
     },
     {
