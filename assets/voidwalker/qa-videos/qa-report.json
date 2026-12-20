@@ -1,0 +1,140 @@
+{
+  "generatedAt": "2026-12-20T07:55:46.019Z",
+  "anfuSceneParam": "jingan",
+  "clips": [
+    {
+      "id": "01",
+      "file": "01_aim_move_backpedal_turn.mp4",
+      "title": "01 · 瞄准转腰 · 双脚垫步 · 往后倒车射击 · 横移急停",
+      "liveUrl": "/?autostart=1&scene=grid&hero=133&weapon=cyber_power_rifle",
+      "metrics": {
+        "durationSec": 10.92,
+        "frameCount": 640,
+        "avgFps": 58.6,
+        "maxFrameGapMs": 66.7,
+        "freezeCount": 0,
+        "canvasSamples": 43,
+        "uniqueCanvasStates": 43
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "video": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "width": 420,
+        "height": 740,
+        "durationSec": 9.97,
+        "sizeBytes": 1056101,
+        "sizeKb": 1031
+      }
+    },
+    {
+      "id": "02",
+      "file": "02_muzzle_ballistics_alignment.mp4",
+      "title": "02 · 三身高 × 三枪械 × 多角度枪口弹道 0.0px 对准",
+      "liveUrl": "/?autostart=1&scene=grid&hero=114&weapon=cyber_power_pistol",
+      "metrics": {
+        "durationSec": 9.73,
+        "avgFps": 57.6,
+        "maxFrameGapMs": 150.1,
+        "freezeCount": 0,
+        "subTakes": 3
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "video": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "width": 420,
+        "height": 740,
+        "durationSec": 9.73,
+        "sizeBytes": 1030530,
+        "sizeKb": 1006
+      }
+    },
+    {
+      "id": "03",
+      "file": "03_charge_attack_elastic_vfx.mp4",
+      "title": "03 · 连续 4 次蓄力走位重击 · 零卡死与 Gen-0 Q弹特效",
+      "liveUrl": "/?autostart=1&scene=grid&hero=133&weapon=cyber_power_rifle&weapon2=cyber_tech_rifle",
+      "metrics": {
+        "durationSec": 10.06,
+        "frameCount": 600,
+        "avgFps": 59.6,
+        "maxFrameGapMs": 66.7,
+        "freezeCount": 0,
+        "canvasSamples": 39,
+        "uniqueCanvasStates": 39
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "video": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "width": 420,
+        "height": 740,
+        "durationSec": 10.17,
+        "sizeBytes": 970392,
+        "sizeKb": 948
+      }
+    },
+    {
+      "id": "04",
+      "file": "04_character_select_60fps_scroll.mp4",
+      "title": "04 · 选人页面 60fps 极速滑动 + Wave-3 角色秒开",
+      "liveUrl": "/",
+      "metrics": {
+        "durationSec": 8.8,
+        "frameCount": 409,
+        "avgFps": 46.5,
+        "maxFrameGapMs": 133.3,
+        "freezeCount": 0,
+        "canvasSamples": 33,
+        "uniqueCanvasStates": 12,
+        "cardCount": 22,
+        "portraitImgCount": 21,
+        "portraitRequests": 21,
+        "atlasDownloadsDuringScroll": 0
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "video": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "durationSec": 9.5,
+        "sizeBytes": 405446,
+        "sizeKb": 396
+      }
+    },
+    {
+      "id": "05",
+      "file": "05_anfu_scene_collision_destruct.mp4",
+      "title": "05 · 安福路 300-322 实景碰撞 · 遮挡透视 · 道具击碎破坏",
+      "liveUrl": "/?autostart=1&scene=jingan&agentScene=anfu_300_322&hero=133&weapon=cyber_power_rifle&weapon2=crimson_odachi",
+      "sceneParam": "jingan",
+      "baseMode": "shanghai_jingan",
+      "metrics": {
+        "durationSec": 11.76,
+        "frameCount": 705,
+        "avgFps": 60,
+        "maxFrameGapMs": 33.4,
+        "freezeCount": 0,
+        "canvasSamples": 46,
+        "uniqueCanvasStates": 46
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "video": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "width": 420,
+        "height": 740,
+        "durationSec": 11.4,
+        "sizeBytes": 1360940,
+        "sizeKb": 1329
+      }
+    }
+  ]
+}
