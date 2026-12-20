@@ -1,7 +1,41 @@
 {
-  "generatedAt": "2026-12-20T10:43:44.591Z",
+  "generatedAt": "2026-12-20T11:34:07.351Z",
   "anfuSceneParam": "jingan",
   "clips": [
+    {
+      "id": "08",
+      "file": "08_traction_coaxial_shock_qa.mp4",
+      "title": "08 · 6大线上修复实机全验收（零悬空尾/军械无黑边/头手枪牵引/蹲走落尾/肩冲击0滑脚/多身高共轴）",
+      "liveUrl": "/?autostart=1&scene=grid&hero=141&weapon=cyber_power_rifle",
+      "metrics": {
+        "durationSec": 16.5,
+        "avgFps": 53.2,
+        "maxFrameGapMs": 200,
+        "freezeCount": 0,
+        "atlasRequestOrder": [
+          "p5",
+          "p4",
+          "p0",
+          "p1",
+          "p3",
+          "p2",
+          "p6",
+          "p7"
+        ],
+        "firstAtlasPage": "p5"
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "video": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "durationSec": 16.5,
+        "sizeBytes": 1462199,
+        "sizeKb": 1428
+      }
+    },
     {
       "id": "07",
       "file": "07_multi_grip_8postures_qa.mp4",
