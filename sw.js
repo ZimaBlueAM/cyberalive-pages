@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'voidwalker-shell-20261220031854';
+const SHELL_CACHE = 'voidwalker-shell-20261220041036';
 const MEDIA_CACHE = 'voidwalker-media-v3';
 
 self.addEventListener('install', (event) => {
