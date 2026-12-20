@@ -486,7 +486,7 @@
       <section class="summary-banner" aria-label="录屏验收总览">
         <div class="stat-box">
           <label>实机验收视频</label>
-          <strong class="gold" id="statClips">6 / 6 项</strong>
+          <strong class="gold" id="statClips">7 / 7 项</strong>
         </div>
         <div class="stat-box">
           <label>主循环与报错监控</label>
@@ -505,18 +505,42 @@
       <main class="grid" id="videoGrid"></main>
 
       <section class="strip-section">
-        <h2>全 6 条实机视频 36 帧关键抽帧全景图（Contact Strip）</h2>
-        <p>每行对应一条视频（06 金样 → 01 → 02 → 03 → 04 → 05），均匀抽取 6 个时间点，方便快速横向扫视 #141 素体金样 48.5% 黄金比例、枪托零穿胸、紧追不断裂物理尾、≤45° 生理转腰、真后退倒车步与安福路实景破坏。</p>
+        <h2>全 7 条实机视频 42 帧关键抽帧全景图（Contact Strip）</h2>
+        <p>每行对应一条视频（07 八大握姿 → 06 金样 → 01 → 02 → 03 → 04 → 05），均匀抽取 6 个时间点，方便快速横向扫视 8 大零穿模握姿、#141 素体金样 48.5% 比例、紧追物理尾、≤45° 生理转腰与安福路实景破坏。</p>
         <img
           id="contactStripImg"
           src="./assets/voidwalker/qa-videos/qa-contact-strip.png"
-          alt="Voidwalker 6 条实机视频 36 帧全景抽帧图"
+          alt="Voidwalker 7 条实机视频 42 帧全景抽帧图"
         />
       </section>
     </div>
 
     <script>
       const DEFAULT_CLIPS = [
+        {
+          id: '07',
+          featured: true,
+          file: '07_multi_grip_8postures_qa.mp4',
+          badge: '8大握姿主推',
+          title: '07 · 8大握持姿态 360° 零穿模验收（加特林拎持/单手/双持/肩扛/冷兵）',
+          heroLabel: '#141 素体金样 · 8大握持家族（单手下垂/单手平举/双持/双托短枪/长枪抵肩/低位拎加特林/肩扛重炮/双手冷兵）',
+          liveUrl: './?autostart=1&scene=grid&hero=141&weapon=cyber_heavy_hmg&weapon2=crimson_odachi',
+          aspect: 'iphone',
+          timestamps: [
+            { sec: 0.3, label: 'Act1 8握姿轮播' },
+            { sec: 2.5, label: '双持/单手360°' },
+            { sec: 5.2, label: '低位拎加特林' },
+            { sec: 7.2, label: '肩扛/冷兵架势' },
+            { sec: 8.6, label: 'Act2 实机拎加特林' },
+            { sec: 11.2, label: '单手/肩扛/长枪实战' },
+          ],
+          checks: [
+            'Act 1 (2.5x Vista 360°)：轻点舞台遍历全部 8 大握持家族（单手下垂拎持 / 单手平举 / 双持双枪 / 双托短枪 / 长枪抵肩 / 低位拎加特林 / 肩扛重炮 / 双手冷兵），全角度手/胸/腿/头零穿模',
+            '单手下垂与单手平举：左青色臂完全自由平衡（绝不粘死在武器上），拎持武器稳落右大腿外侧零穿腿',
+            '低位拎持加特林与肩扛重炮：重机枪提把双臂稳拎右髋外侧带真实负重侧倾，肩扛炮管稳落右肩顶远离头盔',
+            'Act 2 (Arena 60fps)：实机操控低位加特林扫射、双手野太刀横斩、单手手枪、肩扛重物与长枪抵肩丝滑切换零报错',
+          ],
+        },
         {
           id: '06',
           featured: true,

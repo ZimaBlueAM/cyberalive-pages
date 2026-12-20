@@ -1,7 +1,51 @@
 {
-  "generatedAt": "2026-12-20T09:09:47.788Z",
+  "generatedAt": "2026-12-20T09:35:35.048Z",
   "anfuSceneParam": "jingan",
   "clips": [
+    {
+      "id": "07",
+      "file": "07_multi_grip_8postures_qa.mp4",
+      "title": "07 · 8大握持姿态 360° 零穿模验收（加特林拎持/单手/双持/肩扛/冷兵）",
+      "liveUrl": "/?autostart=1&scene=grid&hero=141&weapon=cyber_heavy_hmg&weapon2=crimson_odachi",
+      "metrics": {
+        "durationSec": 15.43,
+        "avgFps": 58.8,
+        "maxFrameGapMs": 100,
+        "freezeCount": 0,
+        "uniqueGripFamilies": 8,
+        "gripFamiliesSeen": [
+          "2h_rifle_shoulder",
+          "1h_hang",
+          "1h_aim",
+          "dual_wield",
+          "2h_pistol_cup",
+          "2h_heavy_carry",
+          "2h_shoulder_mount",
+          "melee_2h_guard"
+        ],
+        "gripLabelsSeen": [
+          "长枪抵肩",
+          "单手下垂拎持",
+          "单手平举",
+          "双持双枪",
+          "双托短枪",
+          "低位拎加特林",
+          "肩扛重炮",
+          "双手冷兵架势"
+        ]
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "video": {
+        "codec": "h264",
+        "pixFmt": "yuv420p",
+        "width": 390,
+        "height": 844,
+        "durationSec": 15.43,
+        "sizeBytes": 1389530,
+        "sizeKb": 1357
+      }
+    },
     {
       "id": "06",
       "file": "06_gold_whitemodel_141_qa.mp4",
