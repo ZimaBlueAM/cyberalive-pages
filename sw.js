@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'voidwalker-shell-20261220051148';
+const SHELL_CACHE = 'voidwalker-shell-20261220053840';
 const MEDIA_CACHE = 'voidwalker-media-v3';
 
 self.addEventListener('install', (event) => {
@@ -52,8 +52,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Content-hashed pixel atlases, manifests & GLB rigs ('?v=<sha12>'):
-  // Immutable Cache-First on exact '?v=' match + automatic eviction of superseded '?v=' entries (ZERO manifest/PNG desync!)
   if (url.pathname.startsWith('/assets/voidwalker/') || url.pathname.startsWith('/icons/')) {
     event.respondWith(
       caches.open(MEDIA_CACHE).then(async (cache) => {
@@ -76,7 +74,6 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         }
-        // Unversioned fallback (icons / static assets): Network-First so updates never serve stale half-pairs
         try {
           const res = await fetch(req);
           if (res && res.ok) await cache.put(req, res.clone());
@@ -91,7 +88,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Hashed Vite JS/CSS chunks: Cache-First in SHELL_CACHE
   if (url.pathname.startsWith('/assets/')) {
     event.respondWith(
       caches.open(SHELL_CACHE).then(async (cache) => {
