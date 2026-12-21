@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'voidwalker-shell-20261221063308';
+const SHELL_CACHE = 'voidwalker-shell-20261221065506';
 const MEDIA_CACHE = 'voidwalker-media-v3';
 const STALE_PRUNE_DEBOUNCE_MS = 12000;
 const latestVersionByPath = new Map();
@@ -114,7 +114,8 @@ self.addEventListener('fetch', (event) => {
         const exact = await cache.match(req);
         if (exact) return exact;
         const res = await fetch(req);
-        if (res && res.ok) {
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (res && res.ok && !ct.includes('text/html')) {
           const copy = res.clone();
           bgWrite = cache
             .put(req, copy)
@@ -126,7 +127,8 @@ self.addEventListener('fetch', (event) => {
       // Unversioned fallback (icons / static assets): Network-First so updates never serve stale half-pairs
       try {
         const res = await fetch(req);
-        if (res && res.ok) {
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (res && res.ok && !ct.includes('text/html')) {
           const copy = res.clone();
           bgWrite = cache.put(req, copy).catch(() => {});
         }
