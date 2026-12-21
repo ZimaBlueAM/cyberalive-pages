@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#080c12" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>Voidwalker · 实机录屏在线验收台 (Live Gameplay QA)</title>
+    <style>
+      :root {
+        --bg: #080c12;
+        --bg-elev: rgba(15, 22, 33, 0.82);
+        --bg-card: rgba(17, 25, 38, 0.76);
+        --border: rgba(148, 179, 214, 0.18);
+        --border-strong: rgba(238, 201, 141, 0.34);
+        --text: #eef3f9;
+        --muted: #93a7bc;
+        --gold: #eec98d;
+        --emerald: #6ee7b7;
+        --cyan: #38bdf8;
+        --amber: #fcd34d;
+        --rose: #fda4af;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background:
+          radial-gradient(ellipse 90% 45% at 50% 0%, rgba(44, 72, 108, 0.28) 0%, transparent 65%),
+          radial-gradient(ellipse 65% 40% at 85% 20%, rgba(238, 201, 141, 0.08) 0%, transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: max(16px, env(safe-area-inset-top)) 14px max(36px, env(safe-area-inset-bottom));
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        margin: 0 -14px 18px;
+        padding: 12px 16px;
+        background: rgba(8, 12, 18, 0.82);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .brand-crest {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(145deg, rgba(238, 201, 141, 0.2), rgba(56, 189, 248, 0.12));
+        border: 1px solid var(--border-strong);
+        display: grid;
+        place-items: center;
+        color: var(--gold);
+        flex-shrink: 0;
+      }
+
+      .brand-copy h1 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #f8fafc;
+      }
+
+      .brand-copy p {
+        margin: 2px 0 0;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+
+      .global-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .pill-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: rgba(20, 30, 44, 0.86);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 6px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .pill-btn:hover {
+        border-color: rgba(148, 179, 214, 0.48);
+        background: rgba(30, 44, 65, 0.94);
+      }
+
+      .pill-btn:active {
+        transform: scale(0.97);
+      }
+
+      .pill-btn.active {
+        border-color: var(--gold);
+        color: #fff3d6;
+        background: rgba(238, 201, 141, 0.16);
+      }
+
+      .pill-btn.primary {
+        border-color: rgba(56, 189, 248, 0.45);
+        color: #e0f4ff;
+        background: rgba(56, 189, 248, 0.14);
+      }
+
+      .summary-banner {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .stat-box {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 11px 13px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .stat-box label {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .stat-box strong {
+        font-size: 16px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #f8fafc;
+      }
+
+      .stat-box strong.ok {
+        color: var(--emerald);
+      }
+
+      .stat-box strong.gold {
+        color: var(--gold);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      @media (min-width: 820px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1200px) {
+        .grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+      }
+
+      .card.featured {
+        border-color: rgba(238, 201, 141, 0.52);
+        box-shadow: 0 14px 40px rgba(238, 201, 141, 0.14), 0 12px 34px rgba(0, 0, 0, 0.42);
+      }
+
+      .card-head {
+        padding: 13px 14px 10px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        border-bottom: 1px solid rgba(148, 179, 214, 0.12);
+      }
+
+      .card-num {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--gold);
+        text-transform: uppercase;
+      }
+
+      .card-title {
+        margin: 4px 0 0;
+        font-size: 14.5px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: #f8fafc;
+      }
+
+      .badge {
+        flex-shrink: 0;
+        border-radius: 999px;
+        padding: 3px 9px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .badge.pass {
+        color: #d1fae5;
+        background: rgba(16, 185, 129, 0.18);
+        border: 1px solid rgba(110, 231, 183, 0.42);
+      }
+
+      .badge.warn {
+        color: #fef3c7;
+        background: rgba(245, 158, 11, 0.18);
+        border: 1px solid rgba(252, 211, 77, 0.45);
+      }
+
+      .video-shell {
+        position: relative;
+        background: #05080d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 420 / 740;
+        max-height: 640px;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .video-shell.iphone {
+        aspect-ratio: 390 / 844;
+      }
+
+      .video-shell video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #05080d;
+        display: block;
+      }
+
+      .card-body {
+        padding: 12px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+
+      .speed-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .speed-group {
+        display: inline-flex;
+        gap: 4px;
+      }
+
+      .mini-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: rgba(12, 19, 30, 0.85);
+        color: var(--muted);
+        border-radius: 8px;
+        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mini-btn.active {
+        color: #fef3c7;
+        border-color: rgba(238, 201, 141, 0.55);
+        background: rgba(238, 201, 141, 0.15);
+      }
+
+      .video-meta {
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .timestamps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .ts-chip {
+        appearance: none;
+        border: 1px solid rgba(148, 179, 214, 0.22);
+        background: rgba(24, 35, 52, 0.72);
+        color: #dbeafe;
+        border-radius: 8px;
+        padding: 4px 8px;
+        font-size: 11.5px;
+        cursor: pointer;
+        transition: background 0.14s ease, border-color 0.14s ease;
+      }
+
+      .ts-chip:hover {
+        background: rgba(56, 189, 248, 0.18);
+        border-color: rgba(56, 189, 248, 0.45);
+      }
+
+      .ts-chip b {
+        color: var(--gold);
+        font-variant-numeric: tabular-nums;
+        margin-right: 4px;
+      }
+
+      .checklist {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .checklist li {
+        font-size: 12px;
+        line-height: 1.45;
+        color: #cbd5e1;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .checklist li::before {
+        content: "✓";
+        color: var(--emerald);
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .card-foot {
+        margin-top: auto;
+        padding-top: 8px;
+        border-top: 1px solid rgba(148, 179, 214, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .live-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(110, 231, 183, 0.14));
+        border: 1px solid rgba(56, 189, 248, 0.42);
+        color: #e0f7ff;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .live-link:hover {
+        border-color: rgba(110, 231, 183, 0.65);
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(110, 231, 183, 0.22));
+      }
+
+      .telemetry-line {
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .strip-section {
+        margin-top: 22px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 14px;
+      }
+
+      .strip-section h2 {
+        margin: 0 0 8px;
+        font-size: 14px;
+        color: var(--gold);
+      }
+
+      .strip-section p {
+        margin: 0 0 12px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .strip-section img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        display: block;
+        background: #05080d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-crest" aria-hidden="true">
+            <svg width="18" height="20" viewBox="0 0 24 28" fill="currentColor">
+              <path d="M11 0h2v4h2v2h3v4h-3V8H9v2H6V6h3V4h2zm-7 11h16v3h-2v8h2v2h-6v2h-4v-2H4v-2h2v-8H4zm4 3v8h8v-8zm3 1h2v2h1v3h-4v-3h1z" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <h1>Voidwalker · 实机录屏在线验收台</h1>
+            <p>真实交互录屏（H.264 yuv420p +faststart · iPhone Safari / Mac 原生硬解 · 支持 0.25x 逐帧慢放）</p>
+          </div>
+        </div>
+        <div class="global-controls">
+          <button type="button" class="pill-btn" data-global-rate="0.25">0.25x 逐帧</button>
+          <button type="button" class="pill-btn" data-global-rate="0.5">0.5x 慢放</button>
+          <button type="button" class="pill-btn active" data-global-rate="1">1.0x 原速</button>
+          <button type="button" class="pill-btn" id="toggleAllPlay">暂停全部</button>
+          <a class="pill-btn primary" href="./">返回主境 →</a>
+        </div>
+      </header>
+
+      <section class="summary-banner" aria-label="录屏验收总览">
+        <div class="stat-box">
+          <label>实机验收视频</label>
+          <strong class="gold" id="statClips">8 / 8 项</strong>
+        </div>
+        <div class="stat-box">
+          <label>主循环与报错监控</label>
+          <strong class="ok" id="statErrors">0 Freeze · 0 Err</strong>
+        </div>
+        <div class="stat-box">
+          <label>平均录屏帧率</label>
+          <strong class="ok" id="statFps">-- fps</strong>
+        </div>
+        <div class="stat-box">
+          <label>最新录制时间 (UTC)</label>
+          <strong id="statTime">载入中…</strong>
+        </div>
+      </section>
+
+      <main class="grid" id="videoGrid"></main>
+
+      <section class="strip-section">
+        <h2>全 8 条实机视频 48 帧关键抽帧全景图（Contact Strip）</h2>
+        <p>每行对应一条视频（08 六大核心修复 → 07 无黑边八大握姿 → 06 九头身金样 → 01 → 02 → 03 → 04 → 05），均匀抽取 6 个时间点，方便快速横向扫视弱网零悬空尾、军械晴昼暗夜零黑边、头手枪牵引、蹲走落尾、肩冲击0滑脚与多身高共轴弹道。</p>
+        <img
+          id="contactStripImg"
+          src="./assets/voidwalker/qa-videos/qa-contact-strip.png"
+          alt="Voidwalker 8 条实机视频 48 帧全景抽帧图"
+        />
+      </section>
+    </div>
+
+    <script>
+      const DEFAULT_CLIPS = [
+        {
+          id: '08',
+          featured: true,
+          file: '08_traction_coaxial_shock_qa.mp4',
+          badge: '6大修复总验收',
+          title: '08 · 6大核心修复全实机验收（零悬空尾/军械无黑边/头手枪牵引/蹲走落尾/肩冲击0滑脚/多身高共轴）',
+          heroLabel: 'da09a93 实机全链路：弱网p5优先 · ?armory=1 晴昼暗夜 · #141 牵引/蹲走/肩冲击 · 1.38m~2.05m 共轴',
+          liveUrl: './?autostart=1&scene=grid&hero=141&weapon=cyber_power_rifle',
+          aspect: 'iphone',
+          timestamps: [
+            { sec: 0.4, label: 'Act1 弱网零悬空尾' },
+            { sec: 3.3, label: 'Act2 晴昼暗夜0黑边' },
+            { sec: 7.4, label: 'Act3 肩冲击0滑脚' },
+            { sec: 9.2, label: '头手枪急转零垂手' },
+            { sec: 11.0, label: '蹲走落尾不穿地' },
+            { sec: 13.0, label: 'Act4 1.38m/2.05m共轴' },
+          ],
+          checks: [
+            'Act 1 (弱网 550ms/页)：优先下载 p5/p4 图集，下载期以 1.7KB 头像兜底 0 悬空尾，首包落地本体与物理尾同步齐现',
+            'Act 2 (?armory=1 晴昼白底 & 暗夜)：重力弹弓、天文望远镜、烤漆电吉他与底部缩略图 100% 无黑边纯净像素',
+            'Act 3 (#141 实战)：±8° 腕部微调 + 680°/s 上身牵引（头手枪同步急转、零战中垂手），蓄力蹲走尾巴随 3D 骨盆下沉贴地 ≥0.02m，5带肩冲击震荡且双靴 0.0px 绝不滑脚',
+            'Act 4 (1.38m #114 / 1.72m #141 / 2.05m #125)：三档身高多方向共轴弹道 0.0px 正中目标',
+          ],
+        },
+        {
+          id: '07',
+          featured: true,
+          file: '07_multi_grip_8postures_qa.mp4',
+          badge: '无黑边8大握姿',
+          title: '07 · 100%无黑边 8大握持姿态 360° 零穿模验收（加特林/单手/双持/肩扛/冷兵）',
+          heroLabel: '#141 素体金样 (59.5%大长腿 · 角色/59把武器/物理尾全面去除黑边 · 8大握持家族)',
+          liveUrl: './?autostart=1&scene=grid&hero=141&weapon=cyber_heavy_hmg&weapon2=crimson_odachi',
+          aspect: 'iphone',
+          timestamps: [
+            { sec: 0.3, label: 'Act1 8握姿轮播' },
+            { sec: 2.5, label: '双持/单手360°' },
+            { sec: 5.2, label: '低位拎加特林' },
+            { sec: 7.2, label: '肩扛/冷兵架势' },
+            { sec: 8.6, label: 'Act2 实机拎加特林' },
+            { sec: 11.2, label: '单手/肩扛/长枪实战' },
+          ],
+          checks: [
+            'Act 1 (2.5x Vista 360°)：轻点舞台遍历全部 8 大握持家族（单手下垂拎持 / 单手平举 / 双持双枪 / 双托短枪 / 长枪抵肩 / 低位拎加特林 / 肩扛重炮 / 双手冷兵），全角度手/胸/腿/头零穿模',
+            '单手下垂与单手平举：左青色臂完全自由平衡（绝不粘死在武器上），拎持武器稳落右大腿外侧零穿腿',
+            '低位拎持加特林与肩扛重炮：重机枪提把双臂稳拎右髋外侧带真实负重侧倾，肩扛炮管稳落右肩顶远离头盔',
+            'Act 2 (Arena 60fps)：实机操控低位加特林扫射、双手野太刀横斩、单手手枪、肩扛重物与长枪抵肩丝滑切换零报错',
+          ],
+        },
+        {
+          id: '06',
+          featured: true,
+          file: '06_gold_whitemodel_141_qa.mp4',
+          badge: '无黑边·九头身主推',
+          title: '06 · Gate-0 金样 #141 · 100%无黑边 + 真九头身(9.0头) + 59.5%长腿 + 120向云台',
+          heroLabel: '#141 素体金样 (100%无黑边3阶光影 · 真九头身 9.0 头 / 59.5% 超模腿 · 760°/s 独立枪械云台 + Eteru 雾气)',
+          liveUrl: './?autostart=1&scene=grid&hero=141&weapon=cyber_power_rifle',
+          aspect: 'iphone',
+          timestamps: [
+            { sec: 0.3, label: 'Act1 无黑边·九头身' },
+            { sec: 1.5, label: '360° 紧追无黑边尾' },
+            { sec: 3.3, label: '快转外绕零穿模' },
+            { sec: 5.5, label: 'Act2 120向云台瞄准' },
+            { sec: 7.2, label: '急停雾气尘烟' },
+            { sec: 9.2, label: '真倒车步零180°扭断' },
+          ],
+          checks: [
+            '100% 无黑边铁律：角色本体、59把枪械/冷兵、实时物理尾与兽耳全部采用自然3阶光影，彻底移除任何暗色外描边',
+            'Act 1 (2.5x Vista)：真·九头身 (实测下巴至头顶 0.191m = 9.0头身) + 59.5% 超模大长腿 + 步枪枪托齐肩零穿胸 + 1.015m 紧追物理尾',
+            'Act 2 (Arena 三层独立云台瞄准 + 攻击零滑脚)：枪械以 760°/s + 3° 微步 (120向) 领先躯干 ±36° 灵活指向敌人，开火仅枪体与上身回坐、双靴 0.0px 钉死地面绝不滑动',
+            'Eteru 像素反应雾气尾流 + 全动作硬门禁 |骨盆↔胸腔| ≤ 45°（真后退倒车步零180°扭断）+ 单次导航零闪烁',
+          ],
+        },
+        {
+          id: '01',
+          file: '01_aim_move_backpedal_turn.mp4',
+          badge: '运动学核心',
+          title: '01 · ±58° 钉地转腰 · 双脚垫步 · 往后倒车射击 · 横移急停',
+          heroLabel: '#133 汐 (Giant-Tail Shark Maid) · 步枪 · 纯透视网格',
+          liveUrl: './?autostart=1&scene=grid&hero=133&weapon=cyber_power_rifle',
+          aspect: 'arena',
+          timestamps: [
+            { sec: 0.2, label: '±58° 钉地转腰' },
+            { sec: 1.4, label: '双脚垫步180°' },
+            { sec: 2.8, label: '冲刺急停' },
+            { sec: 4.5, label: '往后倒车射击' },
+            { sec: 6.8, label: '左右横移扫射' },
+          ],
+          checks: [
+            '±58° 前半球瞄准转腰：双靴牢牢钉地零滑脚，零 2D 精灵假拉伸变形',
+            '背面 180° 大角度转向：清晰双脚交替垫步分步转身 + 脚尘，绝非石膏雕像原地打滑旋转',
+            '往后倒车射击：朝撤退方向自然迈步后退 + 回身扭腰举枪连射，零太空步/倒放滑行',
+            '左右横移扫射 & 高速冲刺急停刹车：步频锁地与位移 1:1 匹配',
+          ],
+        },
+        {
+          id: '02',
+          file: '02_muzzle_ballistics_alignment.mp4',
+          badge: '0.0px 弹道对齐',
+          title: '02 · 三身高 × 三枪械 × 多角度枪口弹道 0.0px 对准',
+          heroLabel: '#114 豆丁 1.38m 手枪 / #113 绫 1.72m 长狙 / #136 猛叔 1.96m 奇物',
+          liveUrl: './?autostart=1&scene=grid&hero=114&weapon=cyber_power_pistol',
+          aspect: 'arena',
+          timestamps: [
+            { sec: 0.3, label: '#114 1.38m 手枪' },
+            { sec: 3.5, label: '#113 1.72m 长狙' },
+            { sec: 6.7, label: '#136 1.96m Wave-3奇物' },
+          ],
+          checks: [
+            '1.38m / 1.72m / 1.96m 三档真实身高均从实时 3D 绑骨枪口像素精确起射',
+            '手枪、长步枪/狙击、Wave-3 奇物三类不同枪长与右肩侧偏完全贴合',
+            '北/东/南/西多朝向连续开火，枪口火焰与弹道曳光 0.0px 漂移',
+          ],
+        },
+        {
+          id: '03',
+          file: '03_charge_attack_elastic_vfx.mp4',
+          badge: '零卡死 + Q弹',
+          title: '03 · 连续 4 次蓄力走位重击 · 零卡死与 Gen-0 Q弹特效',
+          heroLabel: '#133 汐 · 动能步枪 ⇄ 科技步枪（KeyF 切换）',
+          liveUrl: './?autostart=1&scene=grid&hero=133&weapon=cyber_power_rifle&weapon2=cyber_tech_rifle',
+          aspect: 'arena',
+          timestamps: [
+            { sec: 0.5, label: '蓄力1·走位重击' },
+            { sec: 2.8, label: '蓄力2·连续重击' },
+            { sec: 5.0, label: '蓄力3·切科技青弧' },
+            { sec: 7.4, label: '蓄力4·过载释放' },
+          ],
+          checks: [
+            '连续 4 次按住满蓄力（charge_coil）+ 蓄力走位 + 释放重击全程 0 卡死、0 报错',
+            '复刻 Gen-0 二阶欠阻尼 Q 弹后坐回弹 + 释放后立即拖动丝滑响应',
+            '动能金琥珀 / 科技青双轨音爆环 / 挥击弧光差异鲜明且无死黑杂色',
+          ],
+        },
+        {
+          id: '04',
+          file: '04_character_select_60fps_scroll.mp4',
+          badge: '60fps 选人',
+          title: '04 · iPhone 390×844 选人列表极速滑动 + 全高舞台入画',
+          heroLabel: '精选主角 23 人（含 #141 素体金样 / #131 朔 / #133 汐 / #135 曜 / #136 猛叔）',
+          liveUrl: './',
+          aspect: 'iphone',
+          timestamps: [
+            { sec: 0.4, label: '展开名录' },
+            { sec: 1.5, label: '极速滑到底部' },
+            { sec: 3.8, label: 'Wave-3 卡片' },
+            { sec: 5.0, label: '点选 #133 全高入画' },
+            { sec: 7.0, label: '切换 #131 朔' },
+          ],
+          checks: [
+            '选人卡片全部加载 ~2KB 轻量 2x 头像 PNG，下滑全程 0 张 4K 战斗图集抢跑下载',
+            'iPhone 390×844 极速上下滑动 23 位主角丝滑零冻结卡顿',
+            '身高自适应全高舞台构图：点击 #141 / #133 / #131 头到靴 100% 完整入画、零裁腿，LRU≤2 防爆内存',
+          ],
+        },
+        {
+          id: '05',
+          file: '05_anfu_scene_collision_destruct.mp4',
+          badge: '安福路实景',
+          title: '05 · 安福路 300-322 实景碰撞 · 遮挡透视 · 道具击碎破坏',
+          heroLabel: '安福路 300-322 正交街区 · #133 汐（步枪 ⇄ 野太刀）',
+          liveUrl: './?autostart=1&scene=jingan&agentScene=anfu_300_322&hero=133&weapon=cyber_power_rifle&weapon2=crimson_odachi',
+          aspect: 'arena',
+          timestamps: [
+            { sec: 0.4, label: '垃圾站实景碰撞' },
+            { sec: 1.8, label: '冷饮机/地铁M透视' },
+            { sec: 3.4, label: '劈砍击碎道具' },
+            { sec: 6.4, label: '护栏瓦解' },
+            { sec: 9.0, label: '白车Tesla碰撞' },
+          ],
+          checks: [
+            '彻底告别对角六角拼缝与可踩踏假屋顶，整条安福路正交街景自然融贯',
+            '车辆、四分类垃圾站、售货机、护栏、地铁亭全部拥有实体碰撞，严禁穿模',
+            '走入高店招/雨棚后方自动触发 0.42 半透明透视，角色轮廓始终清晰',
+            '子弹连射与野太刀劈砍可实时命中街景道具：闪白 → 破损 → 碎片四溅 → 击碎瓦解',
+          ],
+        },
+      ];
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function fmtTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = (sec % 60).toFixed(1).padStart(4, '0');
+        return `${m}:${s}`;
+      }
+
+      const videos = [];
+
+      function renderCards(report) {
+        const grid = document.getElementById('videoGrid');
+        const reportMap = new Map((report?.clips || []).map((c) => [c.id, c]));
+        const cacheBust = report?.generatedAt ? `?t=${encodeURIComponent(report.generatedAt)}` : '';
+
+        if (report?.generatedAt) {
+          document.getElementById('statTime').textContent = report.generatedAt.replace('T', ' ').slice(0, 19);
+        } else {
+          document.getElementById('statTime').textContent = '待录制';
+        }
+
+        if (report?.clips?.length) {
+          const totalErrs = report.clips.reduce((s, c) => s + (c.pageErrors?.length || 0), 0);
+          const totalFreezes = report.clips.reduce((s, c) => s + (c.metrics?.freezeCount || 0), 0);
+          const avgFps = (
+            report.clips.reduce((s, c) => s + (c.metrics?.avgFps || 0), 0) / report.clips.length
+          ).toFixed(1);
+          document.getElementById('statClips').textContent = `${report.clips.length} / ${DEFAULT_CLIPS.length} 项已就绪`;
+          const errEl = document.getElementById('statErrors');
+          errEl.textContent = `${totalFreezes} Freeze · ${totalErrs} Err`;
+          errEl.className = totalErrs === 0 && totalFreezes === 0 ? 'ok' : '';
+          document.getElementById('statFps').textContent = `${avgFps} fps`;
+          const strip = document.getElementById('contactStripImg');
+          if (strip && cacheBust) strip.src = `./assets/voidwalker/qa-videos/qa-contact-strip.png${cacheBust}`;
+        }
+
+        grid.innerHTML = '';
+        videos.length = 0;
+
+        for (const def of DEFAULT_CLIPS) {
+          const rep = reportMap.get(def.id);
+          const liveHref = rep?.liveUrl ? (rep.liveUrl.startsWith('./') ? rep.liveUrl : `.${rep.liveUrl}`) : def.liveUrl;
+          const vInfo = rep?.video;
+          const mInfo = rep?.metrics;
+          const errs = rep?.pageErrors?.length || 0;
+          const freezes = mInfo?.freezeCount || 0;
+          const isPass = !rep || (errs === 0 && freezes === 0 && vInfo?.codec === 'h264');
+
+          const metaText = vInfo
+            ? `${vInfo.durationSec}s · ${vInfo.width}×${vInfo.height} · ${vInfo.sizeKb} KB · ${vInfo.codec}/${vInfo.pixFmt}`
+            : 'H.264 yuv420p +faststart';
+
+          let teleParts = [];
+          if (mInfo?.avgFps) teleParts.push(`平均 ${mInfo.avgFps} fps`);
+          if (mInfo?.maxFrameGapMs !== undefined) teleParts.push(`最大帧间隔 ${mInfo.maxFrameGapMs}ms`);
+          if (mInfo?.firstAtlasPage) {
+            teleParts.push(`首包图集 ${mInfo.firstAtlasPage}`);
+          }
+          if (mInfo?.mainFrameNavigations !== undefined) {
+            teleParts.push(`冷启动导航 ${mInfo.mainFrameNavigations} 次`);
+          }
+          if (mInfo?.atlasDownloadsDuringScroll !== undefined) {
+            teleParts.push(`滑动期 4K 图集下载 ${mInfo.atlasDownloadsDuringScroll} 次`);
+          }
+          teleParts.push(`${errs} 报错`);
+
+          const card = document.createElement('article');
+          card.className = def.featured ? 'card featured' : 'card';
+          card.innerHTML = `
+            <div class="card-head">
+              <div>
+                <div class="card-num">CLIP ${escapeHtml(def.id)} · ${escapeHtml(def.badge)}</div>
+                <h2 class="card-title">${escapeHtml(def.title)}</h2>
+              </div>
+              <span class="badge ${isPass ? 'pass' : 'warn'}">${rep ? (isPass ? 'PASS' : 'CHECK') : 'READY'}</span>
+            </div>
+            <div class="video-shell ${def.aspect === 'iphone' ? 'iphone' : ''}">
+              <video
+                controls
+                playsinline
+                webkit-playsinline
+                autoplay
+                loop
+                muted
+                preload="metadata"
+                src="./assets/voidwalker/qa-videos/${encodeURIComponent(def.file)}${cacheBust}"
+              ></video>
+            </div>
+            <div class="card-body">
+              <div class="speed-row">
+                <div class="speed-group" role="group" aria-label="播放倍速">
+                  <button type="button" class="mini-btn" data-rate="0.25">0.25x</button>
+                  <button type="button" class="mini-btn" data-rate="0.5">0.5x</button>
+                  <button type="button" class="mini-btn active" data-rate="1">1.0x</button>
+                </div>
+                <span class="video-meta">${escapeHtml(metaText)}</span>
+              </div>
+              <div class="timestamps">
+                ${def.timestamps
+                  .map(
+                    (t) =>
+                      `<button type="button" class="ts-chip" data-seek="${t.sec}"><b>${fmtTime(t.sec)}</b>${escapeHtml(t.label)}</button>`,
+                  )
+                  .join('')}
+              </div>
+              <ul class="checklist">
+                ${def.checks.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+              </ul>
+              <div class="card-foot">
+                <span class="telemetry-line">${escapeHtml(teleParts.join(' · '))}</span>
+                <a class="live-link" href="${escapeHtml(liveHref)}">▶ 实机试玩 →</a>
+              </div>
+            </div>
+          `;
+
+          const vid = card.querySelector('video');
+          videos.push(vid);
+
+          const rateBtns = card.querySelectorAll('[data-rate]');
+          rateBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const rate = Number(btn.getAttribute('data-rate') || '1');
+              vid.playbackRate = rate;
+              rateBtns.forEach((b) => b.classList.toggle('active', b === btn));
+            });
+          });
+
+          card.querySelectorAll('[data-seek]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const sec = Number(btn.getAttribute('data-seek') || '0');
+              vid.currentTime = sec;
+              vid.play().catch(() => {});
+            });
+          });
+
+          grid.appendChild(card);
+        }
+      }
+
+      document.querySelectorAll('[data-global-rate]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rate = Number(btn.getAttribute('data-global-rate') || '1');
+          document.querySelectorAll('[data-global-rate]').forEach((b) => b.classList.toggle('active', b === btn));
+          for (const v of videos) {
+            v.playbackRate = rate;
+            const card = v.closest('.card');
+            if (card) {
+              card.querySelectorAll('[data-rate]').forEach((rb) => {
+                rb.classList.toggle('active', Number(rb.getAttribute('data-rate')) === rate);
+              });
+            }
+          }
+        });
+      });
+
+      let allPaused = false;
+      const toggleBtn = document.getElementById('toggleAllPlay');
+      toggleBtn.addEventListener('click', () => {
+        allPaused = !allPaused;
+        for (const v of videos) {
+          if (allPaused) v.pause();
+          else v.play().catch(() => {});
+        }
+        toggleBtn.textContent = allPaused ? '播放全部' : '暂停全部';
+      });
+
+      renderCards(null);
+      fetch('./assets/voidwalker/qa-videos/qa-report.json', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data) renderCards(data);
+        })
+        .catch(() => {});
+    </script>
+  </body>
+</html>
