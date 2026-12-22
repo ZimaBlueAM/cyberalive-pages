@@ -7,8 +7,8 @@
   "lockedPrimaryWeaponId": "cyber_smart_pistol",
   "signatureUrbanPostureId": "mouth_blow_hold",
   "vwaFile": "zzz_597_feisi_v2.vwa",
-  "vwaBytes": 836659,
-  "vwaSha256": "a1972ffdbcf3d133",
+  "vwaBytes": 815699,
+  "vwaSha256": "6e4406d002689c38",
   "pixelScale": "1x",
   "cellW": 138,
   "cellH": 129,
@@ -157,15 +157,15 @@
   ],
   "appendageAnchorsM": null,
   "codecStats": {
-    "encodedBytes": 836659,
-    "uncompressedRleBytes": 1025341,
+    "encodedBytes": 815699,
+    "uncompressedRleBytes": 998545,
     "rawRgbaBytes": 136719360,
-    "compressionRatio": 163.41,
-    "savingsPct": 99.39,
+    "compressionRatio": 167.61,
+    "savingsPct": 99.4,
     "storedFrameCount": 1080,
     "synthesizedFrameCount": 1920,
-    "keyframeCount": 525,
-    "xorDeltaFrameCount": 555
+    "keyframeCount": 528,
+    "xorDeltaFrameCount": 552
   },
   "roundtripAudit": {
     "verifiedStoredFrames": 1080,
@@ -178,15 +178,15 @@
       "storedDirCount": 9
     },
     "bakedDir2Luma": {
-      "leftAvgL": 114.69,
-      "rightAvgL": 116.84,
+      "leftAvgL": 115.65,
+      "rightAvgL": 117.04,
       "deadBlack": 0,
       "minL": 45.66,
       "uniqueColors": 14
     },
     "mirroredDir14Luma": {
-      "leftAvgL": 123.18,
-      "rightAvgL": 106.76,
+      "leftAvgL": 122.73,
+      "rightAvgL": 107.18,
       "deadBlack": 0,
       "minL": 45.66,
       "uniqueColors": 12
