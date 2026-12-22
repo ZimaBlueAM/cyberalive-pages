@@ -399,6 +399,67 @@
           </div>
         </article>
       </div>
+
+      <div class="section-title">三、#597 脚步接地 &amp; 翻滚实测对比（iPhone 390×844 · 120Hz 实机验收）</div>
+      <article class="card">
+        <div class="card-head">
+          <h2>#597 绯丝 · 单指轻划翻滚 0..480ms 实机 6 联帧 + 5 槽 GPU 残影</h2>
+          <span class="tag-style">16向×12帧 p0 · 12/12 帧 · 5 残影 · 0 报错</span>
+        </div>
+        <div class="img-wrap dark" data-zoom="#597 绯丝 实机单指轻划翻滚 0..480ms（12/12 帧 · 5 GPU 残影 · 零回退）" data-src="/assets/voidwalker/concepts/feisi_597_live_roll_strip.png?v=1">
+          <img src="/assets/voidwalker/concepts/feisi_597_live_roll_strip.png?v=1" alt="#597 实机单指翻滚 6 联对比条" loading="lazy" />
+          <span class="zoom-hint">点击放大</span>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <label>脚步接地 &amp; 急停实测（p0 全常驻）</label>
+            <div><code>pistol_walk</code> / <code>pistol_run</code> 均为 <code>16d×12f</code>（实测 <code>12/12</code> 帧全出、滑步 <code>0.00%</code>、CL-1 步幅误差 <code>1.59% / 1.70%</code>），松手即锁 <code>gun_brake</code>（<code>19</code> 帧、待机滑行 <code>0.00px</code>、停距 <code>2.61px</code>）</div>
+          </div>
+          <div class="meta-box">
+            <label>翻滚闪避可读性（ZZZ / Hades 低姿肩滚）</label>
+            <div>修复 <code>heroMotionSlot</code> 后 <code>31/31</code> 帧 <code>100%</code> 锁定 <code>roll</code>（零 <code>gun_run</code> 回退），配 5 槽零 GC GPU 缓存残影 + 1px 速度线 + 起跳/落地微尘</div>
+          </div>
+          <div class="meta-box">
+            <label>iPhone 120Hz 性能回归门禁</label>
+            <div><code>calm3</code> <code>p50=3.0–3.35ms</code>（<code>85%</code> 满足 120Hz），<code>stress100</code> 命中率 <code>98.7%</code>，<code>putImageDataMain=0</code>，<code>0</code> 报错</div>
+          </div>
+        </div>
+      </article>
+
+      <div class="proof-grid">
+        <article class="card">
+          <div class="card-head">
+            <h2>#597 实机走跑接地 6 联帧（1px 青色地线）</h2>
+            <span class="tag-style">12/12 帧 · 5 次落脚微尘 · 0% 滑步</span>
+          </div>
+          <div class="img-wrap dark" data-zoom="#597 绯丝 安福路实机 Walk + Run 脚步接地 6 联帧（1px 青色地线对齐靴底）" data-src="/assets/voidwalker/concepts/feisi_597_live_walk_run_strip.png?v=1">
+            <img src="/assets/voidwalker/concepts/feisi_597_live_walk_run_strip.png?v=1" alt="#597 实机走跑接地 6 联帧" loading="lazy" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>#597 翻滚 16向×12帧 4 方向动作拆解表</h2>
+            <span class="tag-style">蓄力前扑 → 低姿肩滚 → 滑步稳落</span>
+          </div>
+          <div class="img-wrap dark" data-zoom="#597 绯丝 16d×12f 低姿翻滚动作拆解表（东/东南/南/西 2x 放大）" data-src="/assets/voidwalker/concepts/feisi_597_roll_action_proof.png?v=1">
+            <img src="/assets/voidwalker/concepts/feisi_597_roll_action_proof.png?v=1" alt="#597 翻滚 12 帧动作拆解表" loading="lazy" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>#597 走 / 跑 / 急停 32 帧像素级接地校核表</h2>
+            <span class="tag-style">pistol_walk 12f · pistol_run 12f · gun_brake 8f</span>
+          </div>
+          <div class="img-wrap dark" data-zoom="#597 绯丝 走/跑/急停 像素级 1px 地线校核表（minY=0.000m）" data-src="/assets/voidwalker/concepts/feisi_597_gait_grounding_proof.png?v=1">
+            <img src="/assets/voidwalker/concepts/feisi_597_gait_grounding_proof.png?v=1" alt="#597 走跑急停像素接地校核表" loading="lazy" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+        </article>
+      </div>
     </main>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
