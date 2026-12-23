@@ -250,12 +250,89 @@
           max-height: 88vh;
         }
       }
+    
+      .pick-bar {
+        position: sticky;
+        bottom: 12px;
+        z-index: 30;
+        margin: 18px auto 0;
+        max-width: 1080px;
+        background: rgba(19, 23, 34, 0.96);
+        border: 1px solid rgba(231, 194, 125, 0.45);
+        border-radius: 14px;
+        padding: 10px 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      }
+      .pick-bar small { color: var(--muted); font-size: 12px; }
+      .pick-btn {
+        background: var(--gold);
+        color: #111319;
+        border: none;
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .pick-btn.secondary {
+        background: var(--surface-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .pick-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .pick-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-size: 12px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .pick-chip input { accent-color: #e7c27d; margin: 0; }
+      .pick-chip.selected {
+        background: rgba(231, 194, 125, 0.16);
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .datum-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .datum-mini img { width: 100%; border-radius: 8px; display: block; cursor: zoom-in; }
+      .card img.zoomable { width: 100%; height: auto; display: block; cursor: zoom-in; }
+      .datum-mini figcaption { font-size: 11px; color: var(--muted); margin-top: 6px; }
+      .sheet-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+      .sheet-table th, .sheet-table td {
+        border-bottom: 1px solid var(--border);
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .sheet-table th { color: var(--gold); font-weight: 600; }
+
     </style>
   </head>
   <body>
     <header>
       <div class="brand">
-        VOIDWALKER · LOOKBOOK 全角色设计图鉴 V13（精修 4 角色三视图 + V12 8.2–8.5 头身定型）
+        VOIDWALKER · LOOKBOOK 全角色设计图鉴 V14（新 30 种创意角色挑选 + V13 8基准线校核 + 双管线动作包）
         <small>#634 网球 / #633 高尔夫 / #637 便携大音箱 / P-03 金属溜溜球 正·侧·背三视图已同步 · #597/#630/#631/#632/#636 已实机上线</small>
       </div>
       <a class="play-btn" href="/">返回选人厅试玩 →</a>
@@ -272,6 +349,261 @@
           <span class="pill">MOBA / 百人大逃杀 / CRPG / POE</span>
         </div>
       </section>
+
+      <!-- CREATIVE30_START -->
+      <h2 class="section-title">蜂群新提案 · 30 种形态各异创意角色（C-01～C-30 · 可勾选挑选）</h2>
+      <section class="intro">
+        <p>共 <strong>10 张高清单排图鉴 × 3 位 = 30 名全新成人角色</strong>（零重复旧人设、零幼态童感、全员满足无死黑 &amp; BT.601 <code>L ≥ 42</code> &amp; 武器微巨化 <code>1.25×–1.65×</code>）。直接点选下方编号标签即可加入本机挑选清单，点底部按钮一键复制发回给我进入三视图与 3D 烘焙流水线。</p>
+        <div class="pill-row">
+          <span class="pill">30 位全新创意（C-01～C-30）</span>
+          <span class="pill">1.45m 轮椅 ～ 2.02m 超模</span>
+          <span class="pill">6 份结构化 JSON 规格已落盘</span>
+          <span class="pill">含银发奶奶 / 64 岁爷叔 / 大码超模 / 轮椅黑客</span>
+        </div>
+      </section>
+
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Batch 1 · C-01～C-03｜重装厚实与力量巨型组（阿姨 / 魁梧烘焙师 / 大码沙漏超模）</h2>
+          <p>体格跨度 1.66m 丰腴阿姨 → 1.96m 宽肩巨汉 → 1.74m 曲线大码超模。</p>
+        </div>
+        <img class="zoomable" src="/assets/voidwalker/concepts/creative30_01_03.jpg" alt="Batch 1 · C-01～C-03｜重装厚实与力量巨型组（阿姨 / 魁梧烘焙师 / 大码沙漏超模）" loading="lazy" />
+        <div style="padding:12px 16px 16px;">
+          <table class="sheet-table">
+            <thead><tr><th>编号</th><th>角色 / 武器</th><th>身形体态</th><th>微巨化</th><th>战斗定位 / 双距离技能</th></tr></thead>
+            <tbody><tr><td><strong>C-01</strong></td><td>高压洗车水枪·重装阿姨</td><td>1.66m · 丰腴强壮中年女</td><td><code>1.45×</code></td><td>水枪近砸 + 12.5m 穿透高压泡沫流</td></tr>
+<tr><td><strong>C-02</strong></td><td>烤炉木铲·魁梧烘焙师</td><td>1.96m · 巨型宽肩大块头男</td><td><code>1.35×</code></td><td>木铲重击击飞 + 飞盘烤面团</td></tr>
+<tr><td><strong>C-03</strong></td><td>交通锥盾·大码潮女</td><td>1.74m · 丰腴沙漏大码超模</td><td><code>1.50×</code></td><td>锥枪盾冲锋 + 磁力反震护盾</td></tr></tbody>
+          </table>
+          <div class="pick-chips"><label class="pick-chip" data-cid="C-01"><input type="checkbox" value="C-01 高压洗车水枪·重装阿姨" /><span><strong>C-01</strong> 高压洗车水枪·重装阿姨</span></label>
+<label class="pick-chip" data-cid="C-02"><input type="checkbox" value="C-02 烤炉木铲·魁梧烘焙师" /><span><strong>C-02</strong> 烤炉木铲·魁梧烘焙师</span></label>
+<label class="pick-chip" data-cid="C-03"><input type="checkbox" value="C-03 交通锥盾·大码潮女" /><span><strong>C-03</strong> 交通锥盾·大码潮女</span></label></div>
+        </div>
+      </article>
+
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Batch 2 · C-04～C-06｜极致身高反差组（银发健美奶奶 / 敦实外卖大叔 / 2.02m 极瘦超模）</h2>
+          <p>同地线从 1.62m 筋肉奶奶直接跳升到 2.02m 竹节超模，40cm 戏剧性身高差！</p>
+        </div>
+        <img class="zoomable" src="/assets/voidwalker/concepts/creative30_04_06.jpg" alt="Batch 2 · C-04～C-06｜极致身高反差组（银发健美奶奶 / 敦实外卖大叔 / 2.02m 极瘦超模）" loading="lazy" />
+        <div style="padding:12px 16px 16px;">
+          <table class="sheet-table">
+            <thead><tr><th>编号</th><th>角色 / 武器</th><th>身形体态</th><th>微巨化</th><th>战斗定位 / 双距离技能</th></tr></thead>
+            <tbody><tr><td><strong>C-04</strong></td><td>六角铸铁哑铃·银发奶奶</td><td>1.62m · 雕塑肌肉熟龄女</td><td><code>1.40×</code></td><td>360° 旋风挥砸 + 4.4m 震地冲击波</td></tr>
+<tr><td><strong>C-05</strong></td><td>外卖保温箱·敦实大叔</td><td>1.84m · 宽胸粗犷中年男</td><td><code>1.32×</code></td><td>箱盾撞击 + 热汤罐抛物线迫击</td></tr>
+<tr><td><strong>C-06</strong></td><td>伸缩晾衣叉杆·冷面男模</td><td>2.02m · 极瘦竹节超模男</td><td><code>1.35×</code></td><td>长杆横扫捅刺 + 撑杆飞砸</td></tr></tbody>
+          </table>
+          <div class="pick-chips"><label class="pick-chip" data-cid="C-04"><input type="checkbox" value="C-04 六角铸铁哑铃·银发奶奶" /><span><strong>C-04</strong> 六角铸铁哑铃·银发奶奶</span></label>
+<label class="pick-chip" data-cid="C-05"><input type="checkbox" value="C-05 外卖保温箱·敦实大叔" /><span><strong>C-05</strong> 外卖保温箱·敦实大叔</span></label>
+<label class="pick-chip" data-cid="C-06"><input type="checkbox" value="C-06 伸缩晾衣叉杆·冷面男模" /><span><strong>C-06</strong> 伸缩晾衣叉杆·冷面男模</span></label></div>
+        </div>
+      </article>
+
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Batch 3 · C-07～C-09｜几何廓形与建筑感组（铂金骨感女 / 绅士长柄伞 / 梨形建筑师）</h2>
+          <p>直角纸片肩 vs 儒雅中老年窄肩 vs 梨形极细腰宽胯建筑师。</p>
+        </div>
+        <img class="zoomable" src="/assets/voidwalker/concepts/creative30_07_09.jpg" alt="Batch 3 · C-07～C-09｜几何廓形与建筑感组（铂金骨感女 / 绅士长柄伞 / 梨形建筑师）" loading="lazy" />
+        <div style="padding:12px 16px 16px;">
+          <table class="sheet-table">
+            <thead><tr><th>编号</th><th>角色 / 武器</th><th>身形体态</th><th>微巨化</th><th>战斗定位 / 双距离技能</th></tr></thead>
+            <tbody><tr><td><strong>C-07</strong></td><td>五合一反光板·清冷女模</td><td>1.81m · 高挑直角肩纸片人</td><td><code>1.45×</code></td><td>强光格挡致盲 + 日光折射射线</td></tr>
+<tr><td><strong>C-08</strong></td><td>透明建筑长柄伞·绅士</td><td>1.88m · 熟龄瘦长绅士男</td><td><code>1.30×</code></td><td>强风近扫 + 滑翔旋风突进</td></tr>
+<tr><td><strong>C-09</strong></td><td>黄铜巨型圆规·建筑师女</td><td>1.76m · 梨形细腰宽胯女</td><td><code>1.42×</code></td><td>双刃剪式斩 + 弧线震波</td></tr></tbody>
+          </table>
+          <div class="pick-chips"><label class="pick-chip" data-cid="C-07"><input type="checkbox" value="C-07 五合一反光板·清冷女模" /><span><strong>C-07</strong> 五合一反光板·清冷女模</span></label>
+<label class="pick-chip" data-cid="C-08"><input type="checkbox" value="C-08 透明建筑长柄伞·绅士" /><span><strong>C-08</strong> 透明建筑长柄伞·绅士</span></label>
+<label class="pick-chip" data-cid="C-09"><input type="checkbox" value="C-09 黄铜巨型圆规·建筑师女" /><span><strong>C-09</strong> 黄铜巨型圆规·建筑师女</span></label></div>
+        </div>
+      </article>
+
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Batch 4 · C-10～C-12｜摇滚乐手与娇小双持组（落地灯中性人 / 双擀面杖 / 无线电熨斗）</h2>
+          <p>1.86m 颓废极瘦中性人对比 1.55m–1.60m 紧凑敏捷成人（严格 7.3–7.5H，零幼态）。</p>
+        </div>
+        <img class="zoomable" src="/assets/voidwalker/concepts/creative30_10_12.jpg" alt="Batch 4 · C-10～C-12｜摇滚乐手与娇小双持组（落地灯中性人 / 双擀面杖 / 无线电熨斗）" loading="lazy" />
+        <div style="padding:12px 16px 16px;">
+          <table class="sheet-table">
+            <thead><tr><th>编号</th><th>角色 / 武器</th><th>身形体态</th><th>微巨化</th><th>战斗定位 / 双距离技能</th></tr></thead>
+            <tbody><tr><td><strong>C-10</strong></td><td>弧形落地灯·中性乐手</td><td>1.86m · 极瘦中性成人</td><td><code>1.32×</code></td><td>巨灯重锤砸击 + 琥珀爆闪锥</td></tr>
+<tr><td><strong>C-11</strong></td><td>双持擀面杖·面点师女</td><td>1.55m · 娇小梨形健美女</td><td><code>1.55×</code></td><td>高速鼓点连打 + 面粉旋风冲刺</td></tr>
+<tr><td><strong>C-12</strong></td><td>无线蒸汽电熨斗·紧凑男</td><td>1.60m · 紧凑敏捷青年男</td><td><code>1.50×</code></td><td>烫雾突刺 + 平压僵直（无电源拖线）</td></tr></tbody>
+          </table>
+          <div class="pick-chips"><label class="pick-chip" data-cid="C-10"><input type="checkbox" value="C-10 弧形落地灯·中性乐手" /><span><strong>C-10</strong> 弧形落地灯·中性乐手</span></label>
+<label class="pick-chip" data-cid="C-11"><input type="checkbox" value="C-11 双持擀面杖·面点师女" /><span><strong>C-11</strong> 双持擀面杖·面点师女</span></label>
+<label class="pick-chip" data-cid="C-12"><input type="checkbox" value="C-12 无线蒸汽电熨斗·紧凑男" /><span><strong>C-12</strong> 无线蒸汽电熨斗·紧凑男</span></label></div>
+        </div>
+      </article>
+
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Batch 5 · C-13～C-15｜娇小爆发力组（巨型订书机 / 气动跳跳杆 / 旋转拖把桶盾）</h2>
+          <p>圆润甜酷 vs 矮壮筋肉跑酷 vs 矫健短发清洁超人，全员 1.57m–1.65m。</p>
+        </div>
+        <img class="zoomable" src="/assets/voidwalker/concepts/creative30_13_15.jpg" alt="Batch 5 · C-13～C-15｜娇小爆发力组（巨型订书机 / 气动跳跳杆 / 旋转拖把桶盾）" loading="lazy" />
+        <div style="padding:12px 16px 16px;">
+          <table class="sheet-table">
+            <thead><tr><th>编号</th><th>角色 / 武器</th><th>身形体态</th><th>微巨化</th><th>战斗定位 / 双距离技能</th></tr></thead>
+            <tbody><tr><td><strong>C-13</strong></td><td>复古巨型订书机·卷发女</td><td>1.57m · 娇小圆润甜酷女</td><td><code>1.60×</code></td><td>金属咬合重夹 + 订书钉连射</td></tr>
+<tr><td><strong>C-14</strong></td><td>气动跳跳杆·跑酷男</td><td>1.65m · 矮壮筋肉成人男</td><td><code>1.35×</code></td><td>垂直弹跳重砸 + 超音速踏地环</td></tr>
+<tr><td><strong>C-15</strong></td><td>离心旋转拖把·矫健女</td><td>1.59m · 爆发力短发女</td><td><code>1.45×</code></td><td>水龙卷旋风 + 肥皂滑步击飞</td></tr></tbody>
+          </table>
+          <div class="pick-chips"><label class="pick-chip" data-cid="C-13"><input type="checkbox" value="C-13 复古巨型订书机·卷发女" /><span><strong>C-13</strong> 复古巨型订书机·卷发女</span></label>
+<label class="pick-chip" data-cid="C-14"><input type="checkbox" value="C-14 气动跳跳杆·跑酷男" /><span><strong>C-14</strong> 气动跳跳杆·跑酷男</span></label>
+<label class="pick-chip" data-cid="C-15"><input type="checkbox" value="C-15 离心旋转拖把·矫健女" /><span><strong>C-15</strong> 离心旋转拖把·矫健女</span></label></div>
+        </div>
+      </article>
+
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Batch 6 · C-16～C-18｜载具与大件异形轮廓组（竞速轮椅女黑客 / 独轮平衡车 / 折叠餐桌盾）</h2>
+          <p>打破站立人形模板：碳纤外倾轮椅、独轮 EUC 骑乘体态、背部大尺寸折叠铝桌。</p>
+        </div>
+        <img class="zoomable" src="/assets/voidwalker/concepts/creative30_16_18.jpg" alt="Batch 6 · C-16～C-18｜载具与大件异形轮廓组（竞速轮椅女黑客 / 独轮平衡车 / 折叠餐桌盾）" loading="lazy" />
+        <div style="padding:12px 16px 16px;">
+          <table class="sheet-table">
+            <thead><tr><th>编号</th><th>角色 / 武器</th><th>身形体态</th><th>微巨化</th><th>战斗定位 / 双距离技能</th></tr></thead>
+            <tbody><tr><td><strong>C-16</strong></td><td>碳纤竞速轮椅·女黑客</td><td>1.45m 坐 / 1.70m 等效</td><td><code>1.35×</code></td><td>涡轮漂移撞击 + 双电弧脉冲</td></tr>
+<tr><td><strong>C-17</strong></td><td>独轮平衡车·微胖潮男</td><td>1.72m · 结实微胖梨形男</td><td><code>1.40×</code></td><td>曲线高速漂移冲撞 + 陀螺震波</td></tr>
+<tr><td><strong>C-18</strong></td><td>折叠野餐桌盾·女木匠</td><td>1.78m · 宽背大骨架女</td><td><code>1.30×</code></td><td>展开掩体桌墙 + 木槌击退重砸</td></tr></tbody>
+          </table>
+          <div class="pick-chips"><label class="pick-chip" data-cid="C-16"><input type="checkbox" value="C-16 碳纤竞速轮椅·女黑客" /><span><strong>C-16</strong> 碳纤竞速轮椅·女黑客</span></label>
+<label class="pick-chip" data-cid="C-17"><input type="checkbox" value="C-17 独轮平衡车·微胖潮男" /><span><strong>C-17</strong> 独轮平衡车·微胖潮男</span></label>
+<label class="pick-chip" data-cid="C-18"><input type="checkbox" value="C-18 折叠野餐桌盾·女木匠" /><span><strong>C-18</strong> 折叠野餐桌盾·女木匠</span></label></div>
+        </div>
+      </article>
+
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Batch 7 · C-19～C-21｜机械背负与海派烟火组（复古电风扇 / 金色买菜车爷叔 / 铜锣女高音）</h2>
+          <p>跨代际上海群像：机械师背负式涡扇、64 岁蓬头银发爷叔、圆润新中式女高音。</p>
+        </div>
+        <img class="zoomable" src="/assets/voidwalker/concepts/creative30_19_21.jpg" alt="Batch 7 · C-19～C-21｜机械背负与海派烟火组（复古电风扇 / 金色买菜车爷叔 / 铜锣女高音）" loading="lazy" />
+        <div style="padding:12px 16px 16px;">
+          <table class="sheet-table">
+            <thead><tr><th>编号</th><th>角色 / 武器</th><th>身形体态</th><th>微巨化</th><th>战斗定位 / 双距离技能</th></tr></thead>
+            <tbody><tr><td><strong>C-19</strong></td><td>背负式复古电风扇·机械师</td><td>1.79m · 瘦削前倾男</td><td><code>1.45×</code></td><td>飓风吹飞推离 + 滞空滑翔冲刺</td></tr>
+<tr><td><strong>C-20</strong></td><td>金色折叠买菜车·上海爷叔</td><td>1.68m · 圆润发福 64 岁爷叔</td><td><code>1.40×</code></td><td>金车冲撞 + 弹跳柑橘/莲藕散射</td></tr>
+<tr><td><strong>C-21</strong></td><td>巨型黄铜街锣·女高音</td><td>1.64m · 丰腴富态女高音</td><td><code>1.48×</code></td><td>音波环震碎 + 共鸣弹反护罩</td></tr></tbody>
+          </table>
+          <div class="pick-chips"><label class="pick-chip" data-cid="C-19"><input type="checkbox" value="C-19 背负式复古电风扇·机械师" /><span><strong>C-19</strong> 背负式复古电风扇·机械师</span></label>
+<label class="pick-chip" data-cid="C-20"><input type="checkbox" value="C-20 金色折叠买菜车·上海爷叔" /><span><strong>C-20</strong> 金色折叠买菜车·上海爷叔</span></label>
+<label class="pick-chip" data-cid="C-21"><input type="checkbox" value="C-21 巨型黄铜街锣·女高音" /><span><strong>C-21</strong> 巨型黄铜街锣·女高音</span></label></div>
+        </div>
+      </article>
+
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Batch 8 · C-22～C-24｜都市感官与早点烟火组（钛筋膜枪 / 霓虹灯管鞭 / 蒸笼塔大叔）</h2>
+          <p>沙漏健美 vs 瘦长非对称酷飒 vs 敦实厚腹早点大师傅。</p>
+        </div>
+        <img class="zoomable" src="/assets/voidwalker/concepts/creative30_22_24.jpg" alt="Batch 8 · C-22～C-24｜都市感官与早点烟火组（钛筋膜枪 / 霓虹灯管鞭 / 蒸笼塔大叔）" loading="lazy" />
+        <div style="padding:12px 16px 16px;">
+          <table class="sheet-table">
+            <thead><tr><th>编号</th><th>角色 / 武器</th><th>身形体态</th><th>微巨化</th><th>战斗定位 / 双距离技能</th></tr></thead>
+            <tbody><tr><td><strong>C-22</strong></td><td>钛合金筋膜枪·理疗女</td><td>1.71m · 沙漏健美女</td><td><code>1.55×</code></td><td>双头高频钻击 + 破甲震荡拳</td></tr>
+<tr><td><strong>C-23</strong></td><td>弯管霓虹灯管·涂鸦女</td><td>1.77m · 瘦长非对称酷女</td><td><code>1.38×</code></td><td>电弧长鞭抽击 + 爆闪横扫</td></tr>
+<tr><td><strong>C-24</strong></td><td>三层蒸笼塔·早点师大叔</td><td>1.75m · 憨厚壮实圆腹男</td><td><code>1.42×</code></td><td>热雾致盲 + 钢盖回旋镖投掷</td></tr></tbody>
+          </table>
+          <div class="pick-chips"><label class="pick-chip" data-cid="C-22"><input type="checkbox" value="C-22 钛合金筋膜枪·理疗女" /><span><strong>C-22</strong> 钛合金筋膜枪·理疗女</span></label>
+<label class="pick-chip" data-cid="C-23"><input type="checkbox" value="C-23 弯管霓虹灯管·涂鸦女" /><span><strong>C-23</strong> 弯管霓虹灯管·涂鸦女</span></label>
+<label class="pick-chip" data-cid="C-24"><input type="checkbox" value="C-24 三层蒸笼塔·早点师大叔" /><span><strong>C-24</strong> 三层蒸笼塔·早点师大叔</span></label></div>
+        </div>
+      </article>
+
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Batch 9 · C-25～C-27｜文创植物与超现实组（打字机炮 / 铜喷壶琴叶榕 / 金鱼缸背包）</h2>
+          <p>将日常器物与伴生植物/水族玻璃生态直接融合为可辨识剪影。</p>
+        </div>
+        <img class="zoomable" src="/assets/voidwalker/concepts/creative30_25_27.jpg" alt="Batch 9 · C-25～C-27｜文创植物与超现实组（打字机炮 / 铜喷壶琴叶榕 / 金鱼缸背包）" loading="lazy" />
+        <div style="padding:12px 16px 16px;">
+          <table class="sheet-table">
+            <thead><tr><th>编号</th><th>角色 / 武器</th><th>身形体态</th><th>微巨化</th><th>战斗定位 / 双距离技能</th></tr></thead>
+            <tbody><tr><td><strong>C-25</strong></td><td>复古机械打字机·编辑女</td><td>1.63m · 柔和梨形眼镜女</td><td><code>1.45×</code></td><td>墨键连射弹幕 + 回车横向击飞</td></tr>
+<tr><td><strong>C-26</strong></td><td>锤纹铜喷壶与龟背竹·花艺师</td><td>1.80m · 高挑丰腴大骨架女</td><td><code>1.45×</code></td><td>水雾友军回复区 + 活藤缠绕鞭</td></tr>
+<tr><td><strong>C-27</strong></td><td>鱼缸背包气泡枪·水产青年</td><td>1.83m · 极瘦漂浮感男</td><td><code>1.50×</code></td><td>弹射水泡球 + 潮汐击退巨浪</td></tr></tbody>
+          </table>
+          <div class="pick-chips"><label class="pick-chip" data-cid="C-25"><input type="checkbox" value="C-25 复古机械打字机·编辑女" /><span><strong>C-25</strong> 复古机械打字机·编辑女</span></label>
+<label class="pick-chip" data-cid="C-26"><input type="checkbox" value="C-26 锤纹铜喷壶与龟背竹·花艺师" /><span><strong>C-26</strong> 锤纹铜喷壶与龟背竹·花艺师</span></label>
+<label class="pick-chip" data-cid="C-27"><input type="checkbox" value="C-27 鱼缸背包气泡枪·水产青年" /><span><strong>C-27</strong> 鱼缸背包气泡枪·水产青年</span></label></div>
+        </div>
+      </article>
+
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Batch 10 · C-28～C-30｜工地梯 / 迪斯科 / 救生圈组（橙铝人字梯 / 镜球手杖 / 泳圈哨）</h2>
+          <p>高能大开大合的剪影收官：肌肉长臂维修女、1.90m 复古舞者、健康壮实救生员。</p>
+        </div>
+        <img class="zoomable" src="/assets/voidwalker/concepts/creative30_28_30.jpg" alt="Batch 10 · C-28～C-30｜工地梯 / 迪斯科 / 救生圈组（橙铝人字梯 / 镜球手杖 / 泳圈哨）" loading="lazy" />
+        <div style="padding:12px 16px 16px;">
+          <table class="sheet-table">
+            <thead><tr><th>编号</th><th>角色 / 武器</th><th>身形体态</th><th>微巨化</th><th>战斗定位 / 双距离技能</th></tr></thead>
+            <tbody><tr><td><strong>C-28</strong></td><td>橙铝折叠人字梯·维修女</td><td>1.73m · 宽背长臂肌肉女</td><td><code>1.35×</code></td><td>剪刀开合陷阱 + 登梯俯冲重砸</td></tr>
+<tr><td><strong>C-29</strong></td><td>迪斯科镜球手杖·摩登男</td><td>1.90m · 高挑歌舞剧男</td><td><code>1.45×</code></td><td>棱镜激光散射 + 旋舞横扫</td></tr>
+<tr><td><strong>C-30</strong></td><td>珊瑚充气泳圈·救生员女</td><td>1.69m · 晒黑壮实运动女</td><td><code>1.55×</code></td><td>弹性反弹盾 + 超声口哨眩晕</td></tr></tbody>
+          </table>
+          <div class="pick-chips"><label class="pick-chip" data-cid="C-28"><input type="checkbox" value="C-28 橙铝折叠人字梯·维修女" /><span><strong>C-28</strong> 橙铝折叠人字梯·维修女</span></label>
+<label class="pick-chip" data-cid="C-29"><input type="checkbox" value="C-29 迪斯科镜球手杖·摩登男" /><span><strong>C-29</strong> 迪斯科镜球手杖·摩登男</span></label>
+<label class="pick-chip" data-cid="C-30"><input type="checkbox" value="C-30 珊瑚充气泳圈·救生员女" /><span><strong>C-30</strong> 珊瑚充气泳圈·救生员女</span></label></div>
+        </div>
+      </article>
+
+
+      <div class="pick-bar" id="pickBar">
+        <div>
+          <strong id="pickCount">已挑选 0 / 30 个角色</strong><br />
+          <small id="pickPreview">勾选上方任意 C-01～C-30，本机自动记忆。</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pick-btn secondary" type="button" id="pickClearBtn">清空</button>
+          <button class="pick-btn" type="button" id="pickCopyBtn">复制挑选清单</button>
+        </div>
+      </div>
+      <!-- CREATIVE30_END -->
+
+      <!-- V13_DATUM_START -->
+      <h2 class="section-title">V13 4 角色 8 基准线横向对比验收（1.72m = 112px 固定流程）</h2>
+      <article class="card">
+        <div class="card-head">
+          <h2>CROWN / SHOULDER / BUST / WAIST / HIP-GLUTE / CROTCH / KNEE / GROUND 全员同比例校核</h2>
+          <p>按固定角色设计流程叠加 8 条解剖基准线并归一化至真实物理身高（<code>#634 1.74m</code> / <code>#633 1.73m</code> / <code>#637 1.77m</code> / <code>P-03 1.58m</code>）。#634/#633/#637 裆线位于 45.7%–49.5%；<strong>P-03 概念图因长衬衫压低视觉腰线、裆线为 40.8%，已在 3D 规范中标注抬升至 46%</strong>。</p>
+        </div>
+        <img class="zoomable" src="/assets/voidwalker/concepts/turnaround_v13_datum_compare_all4.png" alt="V13 4角色同比例8基准线对比图" loading="lazy" />
+        <div style="padding:12px 16px 16px;">
+          <table class="sheet-table">
+            <thead><tr><th>角色</th><th>身高 / px</th><th>腰 / 臀 / 裆 / 膝</th><th>武器微巨化</th><th>双距离 / 光环战斗机制</th></tr></thead>
+            <tbody>
+              <tr><td><strong>#634 网球拍</strong></td><td>1.74m / 113px</td><td>68.3% / 54.8% / 49.5% / 30.7%</td><td><code>1.38×</code></td><td>挥拍近战 + 中距离重击抽球（9.5m，高击退）</td></tr>
+              <tr><td><strong>#633 高尔夫 1 号木</strong></td><td>1.73m / 113px</td><td>63.3% / 51.7% / 47.0% / 28.8%</td><td><code>1.32×</code></td><td>球杆挥击近战 + 超远高尔夫开球打击（18.0m）</td></tr>
+              <tr><td><strong>#637 便携大音箱</strong></td><td>1.77m / 115px</td><td>60.0% / 50.2% / 45.7% / 27.9%</td><td><code>1.28×</code></td><td>近距低音击退脉冲 + 守望先锋 DJ 式附近友军移速/回复光环（6.5m）</td></tr>
+              <tr><td><strong>P-03 金属溜溜球</strong></td><td>1.58m / 103px</td><td>60.5% / 46.2% / 40.8%* / 24.8%</td><td><code>1.60×</code></td><td>蝶形球中距甩击回旋 + 牵引定身（*3D 烘焙抬升至 46%）</td></tr>
+            </tbody>
+          </table>
+          <div class="datum-grid">
+            <figure class="datum-mini"><img class="zoomable" src="/assets/voidwalker/concepts/turnaround_v13_datum_634.png" alt="#634 8基准线校核" loading="lazy" /><figcaption>#634 网球拍（手胶 3D 统一白色）</figcaption></figure>
+            <figure class="datum-mini"><img class="zoomable" src="/assets/voidwalker/concepts/turnaround_v13_datum_633.png" alt="#633 8基准线校核" loading="lazy" /><figcaption>#633 高尔夫 1 号木</figcaption></figure>
+            <figure class="datum-mini"><img class="zoomable" src="/assets/voidwalker/concepts/turnaround_v13_datum_637.png" alt="#637 8基准线校核" loading="lazy" /><figcaption>#637 无线大音箱温润 T</figcaption></figure>
+            <figure class="datum-mini"><img class="zoomable" src="/assets/voidwalker/concepts/turnaround_v13_datum_p03.png" alt="P-03 8基准线校核" loading="lazy" /><figcaption>P-03 金属溜溜球（已标裆线抬升项）</figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <!-- V13_DATUM_END -->
+
+
 
       <div class="section-title">V13-精修三视图（正 FRONT / 侧 SIDE / 背 BACK + 道具细节 · 供 3D 建模与全员同步）</div>
 
@@ -1047,5 +1379,59 @@
         if (e.target === lb || e.target.classList.contains('lightbox-body')) lb.classList.remove('open');
       });
     </script>
+  
+      <script>
+        (() => {
+          const KEY = 'vw_creative30_picks_v1';
+          const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+          const save = (arr) => { try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch {} };
+          const chips = Array.from(document.querySelectorAll('.pick-chip'));
+          const countEl = document.getElementById('pickCount');
+          const previewEl = document.getElementById('pickPreview');
+          const copyBtn = document.getElementById('pickCopyBtn');
+          const clearBtn = document.getElementById('pickClearBtn');
+          const syncUI = (picks) => {
+            const set = new Set(picks);
+            for (const ch of chips) {
+              const inp = ch.querySelector('input');
+              const on = set.has(inp.value);
+              inp.checked = on;
+              ch.classList.toggle('selected', on);
+            }
+            if (countEl) countEl.textContent = '已挑选 ' + picks.length + ' / 30 个角色';
+            if (previewEl) previewEl.textContent = picks.length ? picks.map(s => s.split(' ')[0]).join('、') : '勾选上方任意 C-01～C-30，本机自动记忆。';
+          };
+          syncUI(load());
+          for (const ch of chips) {
+            ch.querySelector('input').addEventListener('change', () => {
+              const picks = chips.filter(c => c.querySelector('input').checked).map(c => c.querySelector('input').value);
+              save(picks);
+              syncUI(picks);
+            });
+          }
+          clearBtn?.addEventListener('click', () => { save([]); syncUI([]); });
+          copyBtn?.addEventListener('click', async () => {
+            const picks = load();
+            const txt = picks.length ? '我从 30 个创意角色里挑了：' + picks.join('，') : '暂未勾选角色。';
+            try { await navigator.clipboard.writeText(txt); copyBtn.textContent = '已复制 ✓'; setTimeout(() => copyBtn.textContent = '复制挑选清单', 1600); }
+            catch { window.prompt('复制挑选清单：', txt); }
+          });
+          // Ensure newly inserted .zoomable images work with existing lightbox if present
+          const lb = document.querySelector('.lightbox');
+          const lbImg = lb?.querySelector('img');
+          const lbTitle = lb?.querySelector('.lightbox-bar span');
+          if (lb && lbImg) {
+            for (const im of document.querySelectorAll('img.zoomable')) {
+              im.style.cursor = 'zoom-in';
+              im.addEventListener('click', () => {
+                lbImg.src = im.src;
+                if (lbTitle) lbTitle.textContent = im.alt || '';
+                lb.classList.add('open');
+              });
+            }
+          }
+        })();
+      </script>
+
   </body>
 </html>

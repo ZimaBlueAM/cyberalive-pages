@@ -1,9 +1,0 @@
-{
-  "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=139.7110,35.6641,139.7134,35.6662",
-  "entrance": 1124835384,
-  "ref": "B4",
-  "sha256": "6d5f734ca65677b8ff944ef957ab13ebd2edb5a13d0e60832c2b95e41299d28a",
-  "attribution": "© OpenStreetMap contributors",
-  "license": "https://www.openstreetmap.org/copyright",
-  "derived": "Ground features, projected on a metric grid. Entrances other than the anchor, interiors and game routes are inferred."
-}
