@@ -1,0 +1,129 @@
+{
+  "heroId": 597,
+  "source": "tools/voidwalker-assets/vendor/mixamo_xbot_locomotion.glb",
+  "hashes": {
+    "rig": "3a69ce55e8a8659b9545f8423cf74f4cee08519bab5cf21646924dbd76b693a8",
+    "source": "002f8d269de68e5dce3d25195caf390d1aa359bbfaae3fcf4c8dc78ec36c3ba5",
+    "baker": "3fdce15529c856a796dd1e5dd528669e1a1056d273c3f54a66a54cc82cb1137b"
+  },
+  "clip": "walk",
+  "pipeline": "Mixamo XBot to town_walk",
+  "fps": 20,
+  "holds": [
+    3,
+    1,
+    4,
+    2,
+    3,
+    1,
+    4,
+    2
+  ],
+  "frameMap": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7
+  ],
+  "normalizedTimes": [
+    0,
+    0.15,
+    0.2,
+    0.4,
+    0.5,
+    0.65,
+    0.7,
+    0.9
+  ],
+  "frameDurationsMs": [
+    150,
+    50,
+    200,
+    100,
+    150,
+    50,
+    200,
+    100
+  ],
+  "directions": [
+    0,
+    11.25,
+    22.5,
+    33.75,
+    45,
+    56.25,
+    67.5,
+    78.75,
+    90,
+    101.25,
+    112.5,
+    123.75,
+    135,
+    146.25,
+    157.5,
+    168.75,
+    180,
+    191.25,
+    202.5,
+    213.75,
+    225,
+    236.25,
+    247.5,
+    258.75,
+    270,
+    281.25,
+    292.5,
+    303.75,
+    315,
+    326.25,
+    337.5,
+    348.75
+  ],
+  "halfCircle": false,
+  "width": 608,
+  "height": 3552,
+  "cellW": 76,
+  "cellH": 111,
+  "pivotX": 38,
+  "pivotY": 102,
+  "layout": "row=direction, column=frameMap[tick]. Mask from color alpha.",
+  "format": "RG8_UNORM view space +Y up. XY=RG/127.5-1. Z=sqrt(max(0,1-dot(XY,XY))). Top row first.",
+  "rendered": 256,
+  "checkedTicks": 640,
+  "opaque": 403045,
+  "tilted": 397219,
+  "files": {
+    "p0.vwa": {
+      "bytes": 248690,
+      "sha256": "ba6557a8bf4574b6d507db0ca93a0bf1ada4c7dade449ef96170e0ef95fd7e77"
+    },
+    "p0.normal.rg8.gz": {
+      "bytes": 884410,
+      "sha256": "092804a75e6a0ce65b73f7e4e6a74a83561cd2e17e369684a371bfa281a47dc2"
+    },
+    "p0.color.png": {
+      "bytes": 235885,
+      "sha256": "aa0970589c3f781d5a555c471ea811b6fc2f627d6a220a9ff2c0c00ecdec3bdf"
+    },
+    "p0.normal.png": {
+      "bytes": 1365980,
+      "sha256": "b8f6e73145ecbc9f43514f2589d345a0321c3b5263b2c2a2bee11b4f34480f10"
+    }
+  }
+}

@@ -509,6 +509,15 @@
         font-size: 11.5px;
         color: var(--text-soft);
       }
+      #p0Walk { color:#e5edf3; font-size:13px; background:#111d30; }
+      #p0Walk summary { color:#f4ce8e; }
+      #p0Walk canvas { display:block; width:min(100%,456px); image-rendering:pixelated; margin:12px auto 5px; background:#273344; border-radius:6px; }
+      #p0Walk .p0-line { display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; margin:9px 0; }
+      #p0Walk .p0-line>* { min-width:0; }
+      #p0Walk input { flex:1; accent-color:#74dbc3; max-width:320px; }
+      #p0Walk output { text-align:center; display:block; font:12px/1.6 ui-monospace,monospace; color:#a8f2de; }
+      #p0Walk a { color:#a1ccea; }
+      #p0Walk p { line-height:1.6; color:#b5c3d7; }
       .cb-protocol summary {
         cursor: pointer;
         font-weight: 800;
@@ -663,7 +672,10 @@
         justify-content: space-between;
         gap: 6px;
       }
-      .cb-urls { display: flex; flex-wrap: wrap; gap: 5px; }
+      .cb-urls { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+      .cb-card { overflow-wrap: anywhere; scroll-margin-top: 64px; }
+      .cb-card:target { outline: 2px solid var(--sky); }
+      .cb-urls .cb-url { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
       .cb-url {
         text-decoration: none;
         font-size: 11px;
@@ -700,6 +712,16 @@
         display: none;
         white-space: nowrap;
       }
+      #kick597 { display:grid; gap:9px; padding:16px; border-radius:13px; background:#162333;
+        border:1px solid #365169; margin-bottom:12px; scroll-margin-top:70px; color:#f0f4fb; }
+      #kick597 small { letter-spacing:1px; color:#7fdbc8; font-size:11px; font-weight:700; }
+      #kick597 h2 { margin:0; font-size:19px; }
+      #kick597 p { font-size:12px; line-height:1.65; color:#c1cfe1; margin:0; }
+      #kick597 .tracks { display:grid; grid-template-columns:repeat(auto-fit,minmax(142px,1fr)); gap:7px; }
+      #kick597 a { text-decoration:none; line-height:1.55; padding:10px; font-size:13px; font-weight:bold;
+        border-radius:8px; background:#263c51; color:#dbedff; }
+      #kick597 a:first-child { background:#a7ecd7; color:#102937; }
+      #kick597 a span { display:block; font-size:11px; font-weight:500; opacity:.86; }
       #cbToast.show { display: block; }
     </style>
   </head>
@@ -720,6 +742,17 @@
         <button type="button" class="f-chip" data-filter="rejected">已打回/归档 <span class="cnt" id="c-rejected">0</span></button>
       </nav>
 
+      <section id="kick597" aria-labelledby="kick597Title">
+        <small>动作候选　·　M1 / 01　·　待你验收</small>
+        <h2 id="kick597Title">#597 绯丝 · 一字马踢</h2>
+        <p>先看原速，再慢放看肩胯、触碰和收腿。横版是 90° 单招试片，32 向试片只展示步行。</p>
+        <div class="tracks">
+          <a href="./side-combat-review.html?review=split_kick&amp;v=m1-01">横版攻击与受击<span>两组动作独立播放</span></a>
+          <a href="./action-lab.html?review=split_kick&amp;v=m1-01">踢击接触对照<span>原版与候选 · 265 ms</span></a>
+          <a href="#p0Walk" id="showWalk">32 向步行<span>逐帧 · 切方向 · 法线</span></a>
+        </div>
+        <p>受击原片还缺空中飞行、撞地和撞墙。正式游戏角色未替换。</p>
+      </section>
       <!-- Three-Party Cloud Collaboration Review Board -->
       <section class="cb-wrap" id="collabBoard" data-sec="collab" aria-label="三方云端协同评审板">
         <div class="cb-head">
@@ -728,18 +761,40 @@
             <div class="cb-meta" id="cbMeta">正在读取 <code>collab_review_board.json</code>…</div>
           </div>
           <div class="cb-actions">
+            <button type="button" class="cb-btn ghost" id="cbReload">刷新评审</button>
             <button type="button" class="cb-btn" id="cbCopyTpl">复制 Codex / Gemini 评审模板</button>
             <button type="button" class="cb-btn ghost" id="cbToggle" aria-expanded="true">收起</button>
           </div>
         </div>
         <div class="cb-stats" id="cbStats"></div>
         <div class="cb-body" id="cbBody">
+          <details class="cb-protocol" id="p0Walk">
+            <summary>#597 · 32 向走路试片　色彩图与法线</summary>
+            <p>Mixamo 步行重定向。左图为角色，右图为同姿态法线。每拍 50 毫秒，按三、一、四、二循环。尚未替换正式游戏角色。</p>
+            <canvas width="152" height="111" aria-label="角色与法线同步逐帧预览"></canvas>
+            <output id="p0Info">展开后读取图集</output>
+            <label class="p0-line">朝向 <input id="p0Yaw" type="range" min="0" max="31" value="0" /></label>
+            <div class="p0-line">
+              <button class="cb-btn ghost" id="p0Prev" type="button">上一帧</button>
+              <button class="cb-btn" id="p0Play" type="button">播放</button>
+              <button class="cb-btn ghost" id="p0Next" type="button">下一帧</button>
+              <button class="cb-btn ghost" id="p0Speed" type="button">1×</button>
+            </div>
+            <div class="p0-line">
+              <a href="./side-combat-review.html?review=split_kick">攻击与受击</a>
+              <a href="./action-lab.html?review=split_kick">接触判定</a>
+              <a href="./assets/voidwalker/motion_audit/preview_597/p0/p0.manifest.json">烘焙记录</a>
+            </div>
+          </details>
           <details class="cb-protocol" id="cbProtocol">
             <summary><span>红线与同步协议</span><span id="cbProtoCount">展开查看</span></summary>
             <div id="cbProtocolBody"></div>
           </details>
           <div class="cb-filters" id="cbFilters" role="group" aria-label="评审板筛选">
             <button type="button" class="cb-chip active" data-cbf="all">全部</button>
+            <button type="button" class="cb-chip" data-cbf="m1">R5.3 · M1</button>
+            <button type="button" class="cb-chip" data-cbf="open">待处理</button>
+            <button type="button" class="cb-chip" data-cbf="approved">已通过</button>
             <button type="button" class="cb-chip" data-cbf="codex">Codex</button>
             <button type="button" class="cb-chip" data-cbf="gemini">Gemini</button>
             <button type="button" class="cb-chip" data-cbf="antigravity">Antigravity</button>
@@ -1071,7 +1126,9 @@
         });
 
         copyBtn.addEventListener('click', async () => {
-          const nextIdx = (boardData?.entries?.length || 0) + 1;
+          const used = new Set((boardData?.entries || []).map(e => e.id));
+          let nextIdx = 1;
+          while (used.has('VW-' + String(nextIdx).padStart(3, '0'))) nextIdx++;
           const tpl = {
             id: 'VW-' + String(nextIdx).padStart(3, '0'),
             author: 'codex | gemini',
@@ -1123,9 +1180,11 @@
           const entries = boardData?.entries || [];
           const filtered = entries.filter((e) => {
             if (cbFilter === 'all') return true;
+            if (cbFilter === 'm1') return e.milestone === 'M1' || [e.id, e.replyTo].some(id => /^VW-10[1-5]$/.test(id));
             if (cbFilter === 'codex' || cbFilter === 'gemini' || cbFilter === 'antigravity') return e.author === cbFilter;
             return e.status === cbFilter;
           });
+          filtered.sort((a,b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
           if (!filtered.length) {
             listEl.innerHTML = `<div class="cb-empty">当前筛选（${esc(cbFilter)}）暂无评审条目。</div>`;
             return;
@@ -1134,7 +1193,7 @@
             const auCls = ['antigravity', 'codex', 'gemini', 'user'].includes(e.author) ? `au-${e.author}` : 'au-user';
             const stCls = ['open', 'in_progress', 'needs_rework', 'fixed_pending_qa', 'approved'].includes(e.status) ? `sb-${e.status}` : 'sb-open';
             const files = (e.exactFiles || []).map((f) => `<span class="cb-file">${esc(f)}</span>`).join('');
-            const urls = (e.targetUrls || []).map((u) => `<a class="cb-url" href="${esc(u)}" target="_blank" rel="noopener">↗ ${esc(shortUrlLabel(u))}</a>`).join('');
+            const urls = (e.targetUrls || []).filter(u => /^https?:\/\//i.test(u)).map((u) => `<a class="cb-url" href="${esc(u)}" target="_blank" rel="noopener">↗ ${esc(shortUrlLabel(u))}</a>`).join('');
             const reply = e.replyTo ? `<a class="cb-reply" href="#cb-entry-${esc(e.replyTo)}">↳ 回复 ${esc(e.replyTo)}</a>` : '';
             const ts = e.timestamp ? String(e.timestamp).replace('T', ' ').slice(0, 16) + ' UTC' : '';
             return `<article class="cb-card st-${esc(e.status)}" id="cb-entry-${esc(e.id)}" data-cb-entry="${esc(e.id)}">
@@ -1166,25 +1225,137 @@
           });
         });
 
-        fetch('./assets/voidwalker/collab_review_board.json?t=' + Date.now(), { cache: 'no-store' })
+        function focusEntry(hash) {
+          if (!/^#cb-entry-VW-\d+$/.test(hash) || !boardData) return;
+          const id = hash.slice(1);
+          if (!document.getElementById(id)) filterChips[0].click();
+          if (bodyEl.classList.contains('collapsed')) toggleBtn.click();
+          document.getElementById(id)?.scrollIntoView({block:'start'});
+        }
+        listEl.addEventListener('click', event => {
+          const link = event.target.closest('.cb-reply');
+          if (!link) return;
+          event.preventDefault();
+          const hash = link.hash;
+          location.hash = hash;
+          focusEntry(hash);
+        });
+        window.addEventListener('hashchange', () => focusEntry(location.hash));
+        const reload = document.getElementById('cbReload');
+        function loadReviewBoard() {
+          reload.disabled = true;
+          return fetch('./assets/voidwalker/collab_review_board.json?t=' + Date.now(), { cache: 'no-store' })
           .then((r) => {
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
             return r.json();
           })
           .then((data) => {
+            const entries = data.entries;
+            if (!Array.isArray(entries) || entries.some(e => !e?.id || !e.author || !e.status) ||
+                new Set(entries.map(e => e.id)).size !== entries.length) throw new Error('格式异常或 ID 重复');
             boardData = data;
-            const entries = Array.isArray(data.entries) ? data.entries : [];
             const upd = data.updatedAt ? String(data.updatedAt).replace('T', ' ').slice(0, 16) + ' UTC' : '';
             metaEl.textContent = `共 ${entries.length} 条 · 分支 ${data.branch || 'main'} · 更新于 ${upd}`;
             renderStats(entries);
             renderProtocol(data.syncProtocol);
             renderEntries();
+            if (cbFilter === 'all') focusEntry(location.hash);
           })
           .catch((err) => {
+            if (boardData) {
+              metaEl.textContent = '刷新失败，保留上次的 ' + boardData.entries.length + ' 条记录 · ' + err.message;
+              return;
+            }
             metaEl.textContent = '离线或暂未获取到云端评审数据';
             statsEl.innerHTML = '';
             listEl.innerHTML = `<div class="cb-empty">无法读取 <code>./assets/voidwalker/collab_review_board.json</code>（${esc(err.message)}）。请确认文件已随站发布或刷新重试。</div>`;
-          });
+          }).finally(() => { reload.disabled = false; });
+        }
+        reload.addEventListener('click', loadReviewBoard);
+        loadReviewBoard();
+      })();
+    </script>
+    <script>
+      (() => {
+        const panel = document.getElementById('p0Walk');
+        const info = panel.querySelector('output'), yaw = panel.querySelector('input');
+        const canvas = panel.querySelector('canvas'), ctx = canvas.getContext('2d');
+        const play = document.getElementById('p0Play'), speed = document.getElementById('p0Speed');
+        let asset, loading = false, raf = 0, phase = 0, rate = 1, last = 0;
+        async function loadPilot() {
+          const base = './assets/voidwalker/motion_audit/preview_597/p0/';
+          const res = await fetch(base+'p0.manifest.json', {cache:'no-store'});
+          if (!res.ok) throw new Error('manifest');
+          const m = await res.json();
+          const images = await Promise.all(['p0.color.png','p0.normal.png'].map(async file => {
+            const a = new Image();
+            a.src = base + file + '?v=' + m.files[file].sha256;
+            await a.decode();
+            if (a.naturalWidth !== m.width || a.naturalHeight !== m.height) throw new Error('atlas');
+            return a;
+          }));
+          return { m, images };
+        }
+        function draw() {
+          if (!asset) return;
+          const { m, images } = asset, d = Number(yaw.value), tick = Math.floor(phase), pose = m.frameMap[tick];
+          const w = m.cellW, h = m.cellH;
+          ctx.clearRect(0,0,2*w,h);
+          images.forEach((img,i) => ctx.drawImage(img,pose*w,d*h,w,h,i*w,0,w,h));
+          info.textContent = 'd'+d+' · '+m.directions[d]+'° · 第 '+(tick+1)+'/'+m.frameMap.length+' 帧 · 姿态 '+(pose+1);
+        }
+        function stop() {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          play.textContent = '播放';
+        }
+        function advance(now) {
+          phase = (phase + (now-last)*rate*asset.m.fps/1000) % asset.m.frameMap.length;
+          last = now;
+          draw();
+          raf = requestAnimationFrame(advance);
+        }
+        panel.addEventListener('toggle', async () => {
+          if (!panel.open) return stop();
+          if (loading || asset) return;
+          loading = true;
+          info.textContent = '正在读取两张图集…';
+          try {
+            asset = await loadPilot();
+            canvas.width = asset.m.cellW*2;
+            canvas.height = asset.m.cellH;
+            draw();
+          } catch {
+            info.textContent = '图集缺失或尺寸不符，收起再展开重试';
+          } finally { loading = false; }
+        });
+        function showWalk() {
+          const body = document.getElementById('cbBody');
+          if (body.classList.contains('collapsed')) document.getElementById('cbToggle').click();
+          panel.open = true;
+          panel.style.scrollMarginTop = '64px';
+          requestAnimationFrame(() => panel.scrollIntoView({block:'start'}));
+        }
+        document.getElementById('showWalk').addEventListener('click', showWalk);
+        if (location.hash === '#p0Walk') showWalk();
+        yaw.addEventListener('input', draw);
+        play.onclick = () => {
+          if (!asset || raf) return stop();
+          last = performance.now();
+          play.textContent = '暂停';
+          raf = requestAnimationFrame(advance);
+        };
+        speed.onclick = () => { rate = rate===1 ? .25 : 1; speed.textContent = rate+'×'; };
+        for (const [id,delta] of [['p0Prev',-1],['p0Next',1]]) {
+          document.getElementById(id).onclick = () => {
+            if (!asset) return;
+            stop();
+            const n = asset.m.frameMap.length;
+            phase = (Math.floor(phase)+delta+n)%n;
+            draw();
+          };
+        }
+        document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
       })();
     </script>
     <div id="cbToast" role="status" aria-live="polite"></div>

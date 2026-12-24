@@ -721,6 +721,14 @@
           right: 10px;
         }
       }
+      .move-chip:disabled { opacity: .5; cursor: default; }
+      .first-kick :is(#toggle-flash, #toggle-vfx, #launch-lab-row, #hero-bar) { display: none; }
+      .first-kick .move-strip.atk-grid { grid-template-columns: 1fr; }
+      .first-kick .move-strip.hit-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .first-kick .move-chip { padding-block: 8px; }
+      .first-kick .ctrl-readout { color: var(--text); }
+      .first-kick .micro-foot { font-size: 12px; }
+      .review-link { color: var(--cyan); text-decoration: none; font-weight: 700; }
     </style>
   </head>
   <body>
@@ -822,11 +830,13 @@
       </section>
 
       <footer class="micro-foot">
+        <a class="review-link" href="?review=split_kick">#597 新版一字马踢腿 →</a>
         <span id="foot-status">纯横版 d=4 · 加载 .vwa 中…</span>
         <span>Stage 1 横版先验收 · 签收后再扩 32 面 · 默认 <code>泛白:关</code> / <code>launch_air</code> 纯单弧不悬空</span>
       </footer>
     </main>
 
+    <script src="assets/voidwalker/actionReviewTimeline.js"></script>
     <script>
       (() => {
         'use strict';
@@ -834,6 +844,7 @@
         // =====================================================================
         // 1. Constants, 14-Clip V4 Contract & Hero Roster (Pure d=4, L >= 42)
         // =====================================================================
+        const firstKick = new URLSearchParams(location.search).get('review') === 'split_kick';
         const STAGE_W = 280;
         const STAGE_H = 200;
         const GROUND_Y = 166;
@@ -1630,6 +1641,36 @@
         }
 
         // Pack storage & preload all 5 packs (townFile only fetched for legacy v2 packs)
+        if (firstKick) {
+          document.body.classList.add('first-kick');
+          document.title = '#597 绯丝 · 一字马踢腿 · 横版动作验收';
+          document.querySelectorAll('.brand-mobile, .brand-desktop').forEach(el => el.textContent = '#597 绯丝 · 横版 d4');
+          const back = document.querySelector('.review-link');
+          back.href = location.pathname;
+          back.textContent = '返回常规轮播';
+          document.querySelector('.top-controls').append(back);
+          document.querySelector('.micro-foot span:last-child').textContent = '攻受独立播放 · 仅展示动作，不判定命中';
+          ATTACK_MOVES.splice(0, ATTACK_MOVES.length, { clip: 'split_kick', label: '一字马踢腿 · 重新播放' });
+          HIT_MOVES.splice(0, HIT_MOVES.length, ...[
+            ['hit_light', '轻受击'], ['hit_interrupt', '打断'], ['knockdown', '倒地'],
+            ['getup', '起身'], ['air_recover_land', '受身落地'],
+          ].map(([clip, label]) => ({ clip, label })));
+          for (const mv of [...ATTACK_MOVES, ...HIT_MOVES]) {
+            mv.heroStartX = STAGE_W / 2;
+            mv.expectedFrames = 1;
+          }
+          document.getElementById('atk-prev').title = '上一帧';
+          document.getElementById('atk-next').title = '下一帧';
+          document.getElementById('atk-prev').setAttribute('aria-label', '上一帧');
+          document.getElementById('atk-next').setAttribute('aria-label', '下一帧');
+          vfxMode = 'off';
+        } else {
+          // Older packs have their own clip names. Show only those native actions,
+          // without claiming they are the V4 kicks, weapon swings or named getups.
+          const native = ([clip, label]) => ({ clip, label, raw: true, heroStartX: STAGE_W / 2, expectedFrames: 1 });
+          ATTACK_MOVES.push(...[['atk_combo_1', '连招一'], ['atk_combo_2', '连招二'], ['atk_heavy_finisher', '终结']].map(native));
+          HIT_MOVES.push(...[['launch_fly', '击飞'], ['knockdown', '倒地'], ['getup', '起身'], ['death', '死亡']].map(native));
+        }
         const packs = new Map();
         const spriteScratch = document.createElement('canvas');
         const tintScratch = document.createElement('canvas');
@@ -1652,6 +1693,10 @@
             entry.town = townBuf ? decodeVwaAtlas(new Uint8Array(townBuf)) : null;
             entry.sockets = sockets;
             entry.status = 'ready';
+            if (hero.key === activeHeroKey) {
+              resetAttackMove(atkSim.moveIdx);
+              resetHitMove(hitSim.moveIdx);
+            }
           } catch (err) {
             entry.status = 'error';
             entry.err = String(err && err.message ? err.message : err);
@@ -1661,54 +1706,90 @@
           renderBoth();
         }
 
-        // Honest clip resolver for BOTH V4 (14 native clips) and legacy v2 (9 clips, clamped safely!)
-        function resolveClip(pack, logicalClip, frameHint) {
-          const action = pack?.action;
-          if (!action) {
-            return { atlas: null, name: logicalClip, isProxy: true, forcedFrame: -1, maxFrame: 5, note: 'loading' };
-          }
-          if (action.clipByName.has(logicalClip)) {
-            const cm = action.clipByName.get(logicalClip);
-            return { atlas: action, name: logicalClip, isProxy: false, forcedFrame: -1, maxFrame: cm.frameCount - 1, note: 'native' };
-          }
-          // Legacy v2 Attack proxies
-          if (logicalClip === 'charge_loop') {
-            return { atlas: action, name: 'atk_heavy_finisher', isProxy: true, forcedFrame: 0, maxFrame: 0, note: 'v2_proxy' };
-          }
-          if (logicalClip === 'atk_ranged' || logicalClip === 'atk_punch_combo') {
-            const cm = action.clipByName.get('atk_combo_1');
-            return { atlas: action, name: 'atk_combo_1', isProxy: true, forcedFrame: -1, maxFrame: (cm?.frameCount ?? 6) - 1, note: 'v2_proxy' };
-          }
-          if (logicalClip === 'atk_weapon_swing' || logicalClip === 'atk_kick') {
-            const cm = action.clipByName.get('atk_combo_2');
-            return { atlas: action, name: 'atk_combo_2', isProxy: true, forcedFrame: -1, maxFrame: (cm?.frameCount ?? 6) - 1, note: 'v2_proxy' };
-          }
-          if (logicalClip === 'atk_weapon_smash' || logicalClip === 'atk_leg_sweep') {
-            const cm = action.clipByName.get('atk_heavy_finisher');
-            return { atlas: action, name: 'atk_heavy_finisher', isProxy: true, forcedFrame: -1, maxFrame: (cm?.frameCount ?? 8) - 1, note: 'v2_proxy' };
-          }
-          if (logicalClip === 'dash_attack') {
-            if (frameHint <= 1 && pack?.town?.clipByName.has('run')) {
-              return { atlas: pack.town, name: 'run', isProxy: true, forcedFrame: frameHint === 0 ? 1 : 3, maxFrame: 5, note: 'v2_proxy' };
+        // The single-clip sample and existing reactions have independent pivots and clocks.
+        async function loadReviewTrack(dir, moves, isAttack) {
+          const base = 'assets/voidwalker/' + dir + '/action_597_v6_d4';
+          const entry = { status: 'loading', stage1SideOnly: true };
+          if (isAttack) packs.set('597', entry);
+          else packs.get('597').reactions = entry;
+          try {
+            const [raw, json] = await Promise.all([fetch(base + '.vwa'), fetch(base + '.manifest.json')]);
+            if (!raw.ok || !json.ok) throw new Error('缺少原片或清单');
+            const [bytes, manifest] = await Promise.all([raw.arrayBuffer(), json.json()]);
+            const atlas = decodeVwaAtlas(new Uint8Array(bytes));
+            if (manifest.heroId !== 597 || manifest.renderedDirectionIdx !== SIDE_DIR_IDX ||
+                manifest.file !== 'action_597_v6_d4.vwa' || manifest.bytes !== bytes.byteLength ||
+                atlas.heroId !== 597 || atlas.storedDirCount !== 1) throw new Error('原片与清单不符');
+            if (crypto.subtle) {
+              const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+              if (Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') !== manifest.sha256) {
+                throw new Error('原片版本与清单不符');
+              }
             }
-            return { atlas: action, name: 'atk_combo_1', isProxy: true, forcedFrame: frameHint <= 3 ? 2 : 3, maxFrame: 5, note: 'v2_proxy' };
+            for (const move of moves) {
+              const clip = manifest.clips[move.clip];
+              if (!clip || atlas.clipByName.get(move.clip)?.frameCount !== clip.frameCount) {
+                throw new Error('缺少原片 ' + move.clip);
+              }
+              move.timeline = actionReviewTimeline.compile(clip);
+              move.expectedFrames = clip.frameCount;
+            }
+            entry.action = atlas;
+            entry.status = 'ready';
+            if (isAttack) resetAttackMove(0);
+            else resetHitMove(0);
+          } catch (err) {
+            entry.status = 'error';
+            entry.err = err.message;
           }
-          // Legacy v2 Hit proxies:
-          // STRICTLY clamp launch_fly to f0..f4 so flat corpse f5 NEVER lifts into mid-air!
-          if (logicalClip === 'launch_air' && action.clipByName.has('launch_fly')) {
-            const cm = action.clipByName.get('launch_fly');
-            return { atlas: action, name: 'launch_fly', isProxy: true, forcedFrame: -1, maxFrame: Math.min(4, Math.max(0, cm.frameCount - 2)), note: 'v2_clamp_no_f5' };
+          updateChrome();
+          renderBoth();
+        }
+
+        function resolveClip(pack, logicalClip) {
+          const action = firstKick && logicalClip !== 'split_kick' ? pack?.reactions?.action : pack?.action;
+          const clip = action?.clipByName.get(logicalClip);
+          const blocked = (action?.heroId === 631 && ATTACK_MOVES.some(m => m.clip === logicalClip) && logicalClip !== 'atk_ranged') ||
+            (action?.heroId === 597 && ['atk_weapon_smash', 'atk_weapon_swing'].includes(logicalClip));
+          if (!clip || blocked) return { atlas: null, name: null, isProxy: false, note: blocked ? 'blocked' : 'missing' };
+          return { atlas: action, name: logicalClip, isProxy: false, forcedFrame: -1, maxFrame: clip.frameCount - 1 };
+        }
+
+        function availableIndex(moves, requested, current, key) {
+          const pack = packs.get(key);
+          const direction = requested < current ? -1 : 1;
+          const wrap = n => ((n % moves.length) + moves.length) % moves.length;
+          if (pack?.status !== 'ready' || firstKick) return wrap(requested);
+          for (let i = 0; i < moves.length; i++) {
+            const index = wrap(requested + direction * i);
+            if (resolveClip(pack, moves[index].clip).atlas) return index;
           }
-          if (logicalClip === 'knockdown_ground' && action.clipByName.has('knockdown')) {
-            const cm = action.clipByName.get('knockdown');
-            return { atlas: action, name: 'knockdown', isProxy: true, forcedFrame: -1, maxFrame: cm.frameCount - 1, note: 'v2_proxy' };
+          return 0;
+        }
+
+        function advanceNative(sim, rawDt, heroKey, next) {
+          const clip = packs.get(heroKey)?.action?.clipByName.get(sim.sourceClip);
+          if (!clip) return;
+          sim.t += rawDt * sim.speed;
+          sim.frameIdx = Math.min(clip.frameCount - 1, Math.floor(sim.t * clip.fps));
+          if (next && sim.t * clip.fps >= clip.frameCount) next(sim.moveIdx + 1);
+        }
+
+        function advanceReview(sim, moves, dt) {
+          const entry = packs.get('597');
+          if ((sim === atkSim ? entry : entry?.reactions)?.status !== 'ready') return;
+          const cycle = moves.reduce((n, move) => n + move.timeline.durationMs, 0);
+          let ms = (sim.t * 1000 + dt * sim.speed * 1000) % cycle;
+          while (ms >= moves[sim.moveIdx].timeline.durationMs) {
+            ms -= moves[sim.moveIdx].timeline.durationMs;
+            sim.moveIdx = (sim.moveIdx + 1) % moves.length;
           }
-          if ((logicalClip === 'getup_push' || logicalClip === 'getup_kipup') && action.clipByName.has('getup')) {
-            const cm = action.clipByName.get('getup');
-            return { atlas: action, name: 'getup', isProxy: true, forcedFrame: -1, maxFrame: cm.frameCount - 1, note: 'v2_proxy' };
-          }
-          const fallback = action.clips[0];
-          return { atlas: action, name: fallback.name, isProxy: true, forcedFrame: 0, maxFrame: 0, note: 'v2_fallback' };
+          const mv = moves[sim.moveIdx];
+          sim.sourceClip = mv.clip;
+          sim.frameCount = mv.expectedFrames;
+          sim.maxFrameClamp = sim.frameCount - 1;
+          sim.t = ms / 1000;
+          sim.frameIdx = mv.timeline.frameAt(ms, false);
         }
 
         // =====================================================================
@@ -1734,6 +1815,24 @@
             if (e2 > -dy) { err -= dy; ix0 += sx; }
             if (e2 < dx) { err += dx; iy0 += sy; }
           }
+        }
+
+        // Keep the centre empty. Integer stamps avoid both a blurred outline and fill over the boots.
+        function pxRing(ctx, cx, cy, rx, ry, col) {
+          const count = Math.ceil(Math.max(rx, ry) * Math.PI * 2);
+          for (let i = 0; i < count; i++) {
+            const a = i * Math.PI * 2 / count;
+            pxRect(ctx, cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, 1, 1, col);
+          }
+        }
+
+        function drawContactCore(ctx, x, y, radius, life01) {
+          if (life01 <= 0.6) return;
+          ctx.filter = 'none';
+          ctx.shadowBlur = 0;
+          ctx.shadowColor = 'transparent';
+          ctx.globalAlpha = 1;
+          pxEllipse(ctx, x, y, radius, radius, '#fff4cb');
         }
 
         function pxEllipse(ctx, cx, cy, rx, ry, col) {
@@ -1849,13 +1948,8 @@
           // Subtle ground wind ring stays pinned on floor, never obscuring legs/torso
           const rx = 24 + ((tick % 3) * 3);
           ctx.save();
-          if (subtle) ctx.globalAlpha = 0.6;
-          for (let a = 0; a < 20; a++) {
-            const ang = (a / 20) * Math.PI * 2;
-            const px = Math.round(cx + Math.cos(ang) * rx);
-            const py = Math.round(fy - 1 + Math.sin(ang) * 5);
-            pxRect(ctx, px, py, (a % 4 === 0) ? 3 : 2, 1, a % 2 === 0 ? colors.mid : colors.outer);
-          }
+          ctx.globalAlpha = subtle ? 0.74 : 1;
+          pxRing(ctx, cx, fy - 1, rx, 5, colors.mid);
           ctx.restore();
           if (subtle) {
             // Only 2 tiny trailing motes far behind her back
@@ -1898,10 +1992,7 @@
             if (len < 2) continue;
             pxLine(ctx, x + Math.cos(ang) * 2, y + Math.sin(ang) * 2, x + Math.cos(ang) * len, y + Math.sin(ang) * len, i % 2 === 0 ? colors.core : colors.mid, subtle ? 1 : (i % 2 === 0 ? 3 : 2));
           }
-          if (!subtle && life01 > 0.3) {
-            const cr = Math.max(2, Math.round((isCrit ? 6 : 4) * shrink));
-            pxEllipse(ctx, x, y, cr, cr, '#f7fbff');
-          }
+          drawContactCore(ctx, x, y, subtle ? 2 : isCrit ? 4 : 3, life01);
           ctx.restore();
         }
 
@@ -1913,6 +2004,7 @@
             const ang = (a / 12) * Math.PI * 2;
             pxRect(ctx, x + Math.cos(ang) * r, y + Math.sin(ang) * r, 2, 2, a % 2 === 0 ? colors.core : colors.mid);
           }
+          drawContactCore(ctx, x, y, subtle ? 2 : 3, life01);
           ctx.restore();
         }
 
@@ -1996,7 +2088,8 @@
           if (!ok) return false;
           const srcCanvas = solidTint ? tintScratch : spriteScratch;
           const dx = Math.round(anchorX - atlas.pivotX);
-          const footLift = atlas.storedDirCount === 1 ? 3 : 6;
+          // V6 already carries the ground pivot. Keep it fixed across every pose.
+          const footLift = firstKick ? 0 : atlas.storedDirCount === 1 ? 3 : 6;
           const dy = Math.round(anchorY - footLift - atlas.pivotY);
           ctx.save();
           if (alpha < 0.999) ctx.globalAlpha = alpha;
@@ -2149,7 +2242,7 @@
         let frozenForProof = false;
 
         function resetAttackMove(idx) {
-          atkSim.moveIdx = ((idx % ATTACK_MOVES.length) + ATTACK_MOVES.length) % ATTACK_MOVES.length;
+          atkSim.moveIdx = availableIndex(ATTACK_MOVES, idx, atkSim.moveIdx, activeHeroKey);
           const mv = ATTACK_MOVES[atkSim.moveIdx];
           atkSim.t = 0;
           atkSim.frameIdx = 0;
@@ -2187,7 +2280,7 @@
         }
 
         function resetHitMoveInto(sim, idx, heroKey, opts = {}) {
-          sim.moveIdx = ((idx % HIT_MOVES.length) + HIT_MOVES.length) % HIT_MOVES.length;
+          sim.moveIdx = availableIndex(HIT_MOVES, idx, sim.moveIdx, heroKey);
           const mv = HIT_MOVES[sim.moveIdx];
           const usePinball = typeof opts.pinballMode === 'boolean' ? opts.pinballMode : pinballMode;
           const hPx = typeof opts.launchHeightPx === 'number' ? opts.launchHeightPx : launchHeightPx;
@@ -2289,6 +2382,9 @@
         }
 
         function stepAttackSim(rawDt) {
+          if (firstKick) return advanceReview(atkSim, ATTACK_MOVES, rawDt);
+          if (!atkSim.sourceClip) return;
+          if (ATTACK_MOVES[atkSim.moveIdx].raw) return advanceNative(atkSim, rawDt, activeHeroKey, resetAttackMove);
           const dt = Math.min(0.05, rawDt) * atkSim.speed;
           const hero = HERO_MAP.get(activeHeroKey) || HEROES[0];
           const mv = ATTACK_MOVES[atkSim.moveIdx];
@@ -2598,6 +2694,9 @@
         }
 
         function stepHitSimInto(sim, rawDt, heroKey, allowAutoNext) {
+          if (firstKick) return advanceReview(sim, HIT_MOVES, rawDt);
+          if (!sim.sourceClip) return;
+          if (HIT_MOVES[sim.moveIdx].raw) return advanceNative(sim, rawDt, heroKey, allowAutoNext && resetHitMove);
           const dt = Math.min(0.05, rawDt) * sim.speed;
           const mv = HIT_MOVES[sim.moveIdx];
 
@@ -2855,7 +2954,7 @@
 
           const hX = Math.round(atkSim.heroX);
           const hY = GROUND_Y;
-          pxEllipse(ctx, hX, GROUND_Y + 1, 18, 3, '#2b354b');
+          if (atkSim.sourceClip) pxEllipse(ctx, hX, firstKick ? GROUND_Y - 1 : GROUND_Y + 1, 18, 3, '#2b354b');
 
           if (vfxMode !== 'off' && mv.clip === 'charge_loop') {
             drawChargeWindAndRing(ctx, hX, GROUND_Y, atkSim.tick, hero.colors, subtle);
@@ -2876,7 +2975,7 @@
             }
           }
 
-          drawHitDummy(ctx, atkSim.dummy, atkSim.tick);
+          if (!firstKick && !mv.raw && atkSim.sourceClip) drawHitDummy(ctx, atkSim.dummy, atkSim.tick);
 
           // Main hero sprite (pure d=4 side view, raw crisp colors always!)
           const res = resolveClip(pack, mv.clip, atkSim.frameIdx);
@@ -2884,7 +2983,9 @@
             const f = res.forcedFrame >= 0 ? res.forcedFrame : Math.min(res.maxFrame, atkSim.frameIdx);
             drawVwaSprite(ctx, res.atlas, res.name, f, hX, hY, null, 1);
           } else {
-            pxRect(ctx, hX - 10, hY - 72, 20, 72, '#4f5d78');
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#c5d0e4';
+            ctx.fillText('暂无可播放原片', STAGE_W / 2, STAGE_H / 2);
           }
 
           if (vfxMode !== 'off') {
@@ -2901,13 +3002,13 @@
                 drawMultiBandCrescent(ctx, atkSim.slash.x, atkSim.slash.y, atkSim.slash.r, atkSim.slash.a0, atkSim.slash.a1, atkSim.slash.thick, hero.colors, l01, subtle);
               }
             }
+            for (const p of atkSim.particles) {
+              pxRect(ctx, p.x, p.y, p.size, p.size, p.col);
+            }
             if (atkSim.star.active) {
               const l01 = atkSim.star.life / atkSim.star.maxLife;
               if (atkSim.star.kind === 'ring') drawImpactRing(ctx, atkSim.star.x, atkSim.star.y, l01, hero.colors, subtle);
               else drawStarburst(ctx, atkSim.star.x, atkSim.star.y, l01, hero.colors, atkSim.star.crit, subtle);
-            }
-            for (const p of atkSim.particles) {
-              pxRect(ctx, p.x, p.y, p.size, p.size, p.col);
             }
           }
 
@@ -3043,15 +3144,17 @@
             const f = res.forcedFrame >= 0 ? res.forcedFrame : Math.min(res.maxFrame, hitSim.frameIdx);
             drawVwaSprite(ctx, res.atlas, res.name, f, hX, hY, flashCol, 1);
           } else {
-            pxRect(ctx, hX - 10, hY - 72, 20, 72, '#4f5d78');
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#c5d0e4';
+            ctx.fillText('暂无可播放原片', STAGE_W / 2, STAGE_H / 2);
           }
 
           if (vfxMode !== 'off') {
-            if (hitSim.star.active) {
-              drawStarburst(ctx, hitSim.star.x, hitSim.star.y, hitSim.star.life / hitSim.star.maxLife, { mid: '#f27a72', core: '#fff7e8' }, hitSim.star.crit, subtle);
-            }
             for (const p of hitSim.particles) {
               pxRect(ctx, p.x, p.y, p.size, p.size, p.col);
+            }
+            if (hitSim.star.active) {
+              drawStarburst(ctx, hitSim.star.x, hitSim.star.y, hitSim.star.life / hitSim.star.maxLife, { mid: '#f27a72', core: '#fff7e8' }, hitSim.star.crit, subtle);
             }
           }
 
@@ -3097,6 +3200,7 @@
             btn.dataset.idx = String(idx);
             btn.textContent = mv.label;
             btn.addEventListener('click', () => {
+              if (firstKick) atkSim.playing = true;
               resetAttackMove(idx);
               renderAttackStage();
             });
@@ -3120,7 +3224,7 @@
         }
 
         function selectHero(key) {
-          if (!HERO_MAP.has(key)) return;
+          if (firstKick || !HERO_MAP.has(key)) return;
           activeHeroKey = key;
           document.querySelectorAll('.hero-pill').forEach((el) => el.classList.toggle('active', el.dataset.hero === key));
           resetAttackMove(atkSim.moveIdx);
@@ -3147,14 +3251,20 @@
           document.querySelectorAll('#atk-strip .move-chip').forEach((btn, i) => {
             btn.classList.toggle('active', i === atkSim.moveIdx);
             const mv = ATTACK_MOVES[i];
-            const isReal = Boolean(pack?.action?.clipByName.has(mv.clip));
-            btn.innerHTML = isReal ? mv.label : `${mv.label}<span class="proxy-dot" title="v2旧包暂代·待重烘V4">*</span>`;
+            const res = resolveClip(pack, mv.clip);
+            btn.disabled = !res.atlas;
+            btn.hidden = !firstKick && (res.note === 'blocked' || (!res.atlas && (mv.raw || pack?.status === 'ready') &&
+              !(activeHeroKey === '631' && mv.clip === 'atk_ranged')));
+            btn.title = res.atlas ? mv.clip : '暂无原片';
           });
           document.querySelectorAll('#hit-strip .move-chip').forEach((btn, i) => {
             btn.classList.toggle('active', i === hitSim.moveIdx);
             const mv = HIT_MOVES[i];
-            const isReal = Boolean(pack?.action?.clipByName.has(mv.clip));
-            btn.innerHTML = isReal ? mv.label : `${mv.label}<span class="proxy-dot" title="v2旧包暂代·待重烘V4">*</span>`;
+            const res = resolveClip(pack, mv.clip);
+            btn.disabled = !res.atlas;
+            btn.hidden = !firstKick && (res.note === 'blocked' || (!res.atlas && (mv.raw || pack?.status === 'ready') &&
+              !(activeHeroKey === '631' && mv.clip === 'atk_ranged')));
+            btn.title = res.atlas ? mv.clip : '暂无原片';
           });
 
           const atkSrc = document.getElementById('atk-source-pill');
@@ -3206,6 +3316,33 @@
 
           document.querySelectorAll('#atk-speeds .speed').forEach((x) => x.classList.toggle('active', Number(x.dataset.speed) === atkSim.speed));
           document.querySelectorAll('#hit-speeds .speed').forEach((x) => x.classList.toggle('active', Number(x.dataset.speed) === hitSim.speed));
+
+          if (firstKick) {
+            for (const [id, entry, sim, mv] of [['atk', pack, atkSim, atkMv], ['hit', pack?.reactions, hitSim, hitMv]]) {
+              const ready = entry?.status === 'ready';
+              const src = document.getElementById(id + '-source-pill');
+              src.textContent = ready ? (id === 'atk' ? 'V6 新样 · 循环预览' : 'V6 既有受击 · 轮播') : entry?.err || '载入中';
+              src.className = 'card-meta-pill ' + (ready ? (id === 'atk' ? 'pill-real' : 'pill-hit') : 'pill-proxy');
+              document.getElementById(id + '-hud-move').textContent = ready ? mv.clip + ' · f' + sim.frameIdx : mv.clip;
+              document.getElementById(id + '-hud-timing').textContent = ready ? mv.timeline.durationMs + ' ms' : '';
+              document.getElementById(id + '-readout').textContent = ready ? mv.timeline.perFrame[sim.frameIdx].durationMs + ' ms / 帧' : '';
+            }
+            document.getElementById('foot-status').textContent = pack?.status === 'ready' ?
+              actionReviewTimeline.elbowLabel(atkMv.timeline.perFrame[atkSim.frameIdx]) : '等待攻击原片';
+            return;
+          }
+          for (const [id, sim, mv] of [['atk', atkSim, atkMv], ['hit', hitSim, hitMv]]) {
+            if (!mv.raw || !sim.sourceClip) continue;
+            const clip = pack.action.clipByName.get(sim.sourceClip);
+            document.getElementById(id + '-hud-timing').textContent = clip.fps + 'fps';
+            document.getElementById(id + '-source-pill').textContent = 'v2 原片';
+          }
+          document.getElementById('launch-lab-row').style.display = pack?.action?.clipByName.has('launch_air') ? '' : 'none';
+          if (pack?.status === 'ready' && !atkSim.sourceClip) {
+            atkSrc.textContent = activeHeroKey === '631' ? '暂无闪光原片' : '暂无对应原片';
+            document.getElementById('atk-hud-move').textContent = '暂无可用动作';
+            document.getElementById('atk-hud-timing').textContent = '';
+          }
 
           // Sync launch-height presets, slider, juggle button, and pinball controls
           document.querySelectorAll('.preset-btn').forEach((btn) => {
@@ -3292,8 +3429,19 @@
           renderHitStage();
         });
 
-        document.getElementById('atk-prev').addEventListener('click', () => { resetAttackMove(atkSim.moveIdx - 1); renderAttackStage(); });
-        document.getElementById('atk-next').addEventListener('click', () => { resetAttackMove(atkSim.moveIdx + 1); renderAttackStage(); });
+        function stepAttackControl(direction) {
+          if (firstKick) {
+            const track = ATTACK_MOVES[0].timeline;
+            if (!track) return;
+            atkSim.playing = false;
+            atkSim.frameIdx = (atkSim.frameIdx + direction + atkSim.frameCount) % atkSim.frameCount;
+            atkSim.t = track.edges[atkSim.frameIdx] / 1000;
+            updateChrome();
+          } else resetAttackMove(atkSim.moveIdx + direction);
+          renderAttackStage();
+        }
+        document.getElementById('atk-prev').addEventListener('click', () => stepAttackControl(-1));
+        document.getElementById('atk-next').addEventListener('click', () => stepAttackControl(1));
         document.getElementById('atk-play').addEventListener('click', () => {
           atkSim.playing = !atkSim.playing;
           updateChrome();
@@ -3323,21 +3471,25 @@
         resetAttackMove(0);
         resetHitMove(0);
         updateChrome();
-        HEROES.forEach((h) => { void loadPack(h); });
+        if (firstKick) {
+          void loadReviewTrack('motion_audit/preview_597', ATTACK_MOVES, true);
+          void loadReviewTrack('v2', HIT_MOVES, false);
+        } else HEROES.forEach((h) => { void loadPack(h); });
 
         // Main loop
         let lastTs = performance.now();
         let domAcc = 0;
 
+        document.addEventListener('visibilitychange', () => { lastTs = performance.now(); });
         function loop(ts) {
-          const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+          const dt = Math.min(firstKick ? Infinity : 0.05, Math.max(0, (ts - lastTs) / 1000));
           lastTs = ts;
-          if (!frozenForProof) {
+          if (!frozenForProof && !document.hidden) {
             if (atkSim.playing) stepAttackSim(dt);
             if (hitSim.playing) stepHitSim(dt);
             renderBoth();
             domAcc += dt;
-            if (domAcc >= 0.05) {
+            if (firstKick || domAcc >= 0.05) {
               domAcc = 0;
               updateChrome();
             }
@@ -3355,7 +3507,9 @@
               out[h.key] = p ? {
                 status: p.status,
                 err: p.err,
-                v4: h.v4,
+                v4: !firstKick && h.v4,
+                v6: firstKick,
+                reactions: p.reactions?.status,
                 bytes: p.action?.encodedBytes ?? 0,
                 fullDirCount: p.action?.fullDirCount ?? 0,
                 storedDirCount: p.action?.storedDirCount ?? 0,
@@ -3363,7 +3517,7 @@
                 clips: p.action ? p.action.clips.map((c) => c.name) : [],
                 deadBlack: p.action?.deadBlack ?? -1,
                 minLuma: p.action ? Number(p.action.minLuma.toFixed(2)) : -1,
-                stage1SideOnly: Boolean(p.sockets?.stage1SideOnly),
+                stage1SideOnly: Boolean(p.stage1SideOnly || p.sockets?.stage1SideOnly),
                 pivotY: p.action?.pivotY ?? 0,
                 cellW: p.action?.cellW ?? 0,
                 cellH: p.action?.cellH ?? 0,
@@ -3384,9 +3538,9 @@
               actorCollisions: hitSim.actorCollisions,
               wallBouncesA: hitSim.wallBouncesA,
               wallBouncesB: hitSim.dummyB.wallBounces,
-              atkMoves: ATTACK_MOVES.map((m) => m.clip),
-              hitMoves: HIT_MOVES.map((m) => m.clip),
-              atkMove: ATTACK_MOVES[atkSim.moveIdx].clip,
+              atkMoves: ATTACK_MOVES.filter(m => resolveClip(packs.get(activeHeroKey), m.clip).atlas).map(m => m.clip),
+              hitMoves: HIT_MOVES.filter(m => resolveClip(packs.get(activeHeroKey), m.clip).atlas).map(m => m.clip),
+              atkMove: atkSim.sourceClip,
               atkSourceClip: atkSim.sourceClip,
               atkFrame: atkSim.frameIdx,
               atkFrameCount: atkSim.frameCount,
@@ -3395,7 +3549,7 @@
               atkSlash: atkSim.slash.active,
               atkShot: atkSim.shot.active,
               atkProxy: atkSim.isProxy,
-              hitMove: HIT_MOVES[hitSim.moveIdx].clip,
+              hitMove: hitSim.sourceClip,
               hitSourceClip: hitSim.sourceClip,
               hitFrame: hitSim.frameIdx,
               hitFrameCount: hitSim.frameCount,
@@ -3529,6 +3683,8 @@
             };
           },
           poseAndFreeze(heroKey, atkClip, atkSec, hitClip, hitSec, opts = {}) {
+            if (!resolveClip(packs.get(heroKey), atkClip).atlas || !resolveClip(packs.get(heroKey), hitClip).atlas) return null;
+            if (!ATTACK_MOVES.some(m => m.clip === atkClip) || !HIT_MOVES.some(m => m.clip === hitClip)) return null;
             frozenForProof = true;
             if (typeof opts.whiteFlash === 'boolean') whiteFlash = opts.whiteFlash;
             if (opts.vfxMode && VFX_CYCLE.includes(opts.vfxMode)) vfxMode = opts.vfxMode;
@@ -3542,6 +3698,13 @@
             const hi = Math.max(0, HIT_MOVES.findIndex((m) => m.clip === hitClip));
             resetAttackMove(ai);
             resetHitMove(hi);
+            if (firstKick) {
+              advanceReview(atkSim, ATTACK_MOVES, atkSec / atkSim.speed);
+              advanceReview(hitSim, HIT_MOVES, hitSec / hitSim.speed);
+              renderBoth();
+              updateChrome();
+              return this.getState();
+            }
             const dtStep = HITSTOP_DT;
             const aSteps = Math.max(0, Math.round((atkSec / atkSim.speed) / dtStep));
             for (let i = 0; i < aSteps; i++) stepAttackSim(dtStep);

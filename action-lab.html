@@ -1028,6 +1028,39 @@
       .hidden {
         display: none !important;
       }
+
+      /* A single take in the existing lab, with the same simulation and camera. */
+      body.take-mode { min-height: 100vh; background: #10151e; }
+      .take-mode .studio-header, .take-mode .studio-shell > :not(#stages-wrap, .take-tools),
+      .take-mode .stage-card-head, .take-mode .stage-overlay-badge { display:none; }
+      .take-mode .studio-shell { max-width: 850px; margin: auto; padding:clamp(14px,3.5vw,30px); gap:16px; }
+      .take-mode .stage-card { border-radius:6px; border-color:#374254; }
+      .take-mode .stages-wrap { grid-template-columns:minmax(0,1fr); }
+      .take-tools { display:none; }
+      .take-mode .take-tools { display:grid; gap:12px; }
+      .take-tools h1 { font-size:22px; font-weight:650; margin:0; }
+      .take-tools .take-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+      .take-tools small { font-size:12px; color:#aeb9c9; letter-spacing:.06em; }
+      .take-tools #take-label { color:#7ee3cd; }
+      .take-tools button { font:inherit; color:#dfe6f2; background:#1d2736; border:1px solid #344155; border-radius:7px; min-height:42px; padding:6px 10px; cursor:pointer; }
+      .take-tools button[aria-pressed=true] { color:#87eed0; border-color:#4eab98; background:#1c3537; }
+      .take-tools button:hover { border-color:#8eaccf; }
+      .take-tools button:disabled { cursor:default; opacity:.5; }
+      .take-tools .take-row button { min-width:0; flex:1; padding:4px; }
+      .take-tools #take-peak { background:#85e4ca; border-color:#85e4ca; color:#102521; font-weight:bold; }
+      .take-tools #take-frames { display:flex; gap:4px; }
+      .take-tools .take-row > div { display:flex; gap:6px; }
+      .take-tools .take-row > div > button { min-width:64px; }
+      .take-tools #take-frames button { flex:1; min-width:0; padding:0; height:44px; font-variant-numeric:tabular-nums; }
+      .take-tools #take-frames [data-peak] { border-bottom:3px solid #f6bc79; }
+      .take-tools #take-frames [aria-pressed=true] { background:#91dfcd; color:#12232b; }
+      .take-tools #take-readout { font-size:clamp(13px,3.6vw,15px); font-variant-numeric:tabular-nums; color:#cbd7e6; min-height:3.2em; white-space:pre-line; line-height:1.6; }
+      .take-tools #take-readout strong { color:#ffce91; }
+      .take-tools hr { border:0; border-top:1px solid #303b4c; margin:2px 0; }
+      @media (min-width:760px) and (max-height:850px) {
+        .take-mode .studio-shell { padding-block:12px; gap:10px; }
+        .take-mode .take-tools { gap:9px; }
+      }
     </style>
   </head>
   <body>
@@ -1066,10 +1099,18 @@
         <span class="rule-badge ranged" id="hero-ranged-badge">远程特异功能：香水喷雾 / 爆香迷雾</span>
         <span class="hdr-pill" id="hero-gap-pill" style="margin-left:auto;">接触 GAP: --</span>
         <div class="rule-honest-note" id="hero-honest-clip-note" style="width:100%;">
-          ⚠ 诚实标注：V2 现役 `.vwa` 图集尚未烘焙专用踢击帧（实测 `atk_combo_1` 最远像素仍位于手臂/瓶身高度）；此处以突进近身 + 腿击实触指示线预演真实接触（gapPx≤4px），非已烘踢击剪辑。
+          正在读取动作清单…
         </div>
+        <div class="rule-honest-note" id="clip-sample" style="width:100%;overflow-wrap:anywhere"></div>
       </section>
 
+      <div class="take-tools">
+        <div class="take-row"><small>绯丝　/　#597　　横版动作</small><small id="take-label">加载中</small></div>
+        <div class="take-row"><h1>一字马踢腿</h1><div>
+          <button type="button" id="take-base" disabled>原版</button>
+          <button type="button" id="take-new" disabled>修订版</button>
+        </div></div>
+      </div>
       <section class="stages-wrap compare" id="stages-wrap">
         <article class="stage-card good-card" id="card-good">
           <div class="stage-card-head">
@@ -1104,6 +1145,20 @@
       </section>
 
       <!-- Live telemetry strip -->
+      <div class="take-tools" id="take-panel">
+        <div class="take-row">
+          <button type="button" id="take-play" disabled>暂停</button>
+          <button type="button" id="take-replay" disabled>重播</button>
+          <button type="button" id="take-slow" disabled>慢放 ¼×</button>
+          <button type="button" id="take-peak" disabled>看峰值</button>
+        </div>
+        <div class="take-row"><small>选帧看姿势</small><small id="take-clock"></small></div>
+        <div id="take-frames" role="group" aria-label="按清单选帧"></div>
+        <div id="take-readout" role="status">正在核对侧面动作包和帧时间。</div>
+        <hr />
+        <div class="take-row"><small>橙线标记峰值 · 循环预览</small><div><button type="button" id="take-box" disabled>判定框</button></div></div>
+      </div>
+
       <section class="telemetry-strip" aria-label="实时战斗与像素合同遥测">
         <div class="tm-cell">
           <div class="tm-k">状态 STATE</div>
@@ -1368,25 +1423,26 @@
           已从 Google Drive 完整下载并逐帧解析 19 份真实动图：纯蓄力/呼吸 <code>#03 1FAB0738 (8f×130ms=7.7fps)</code>、能量护盾 <code>#11 7F7FE1C4 (6.0fps)</code>、走射 <code>#02 0DD2FB29 (16.7fps)</code>、变速切换 <code>#08 61C950A7 (70→60ms)</code>。
         </div>
         <div class="ref-pill">
-          <strong>真实物理接触 · 拒绝空挥光效</strong><br />
-          攻击帧先突进拉近，直到真实出腿 / 放大白吸管 / 拍面 / 杆头 / 音箱 / 球盘重叠敌身（<code>gapPx ≤ 4px</code>）才允许触发顿帧、星芒、白闪与击飞。
+          <strong>近战判定框</strong><br />
+          只在攻击有效帧且双方判定框相距不超过 4px 时触发近战反馈。开启判定框可以检查位置和时机。
         </div>
         <div class="ref-pill">
           <strong>器物近战适格性分级（PROP_MELEE_REGISTRY）</strong><br />
-          <code>#597/#631/#632/#636</code> 强制 <code>近战靠腿</code>；<code>#630</code> 为 <code>特异放大白吸管五段（非兵器）</code>；V14 XL 4 位全部 <code>器具可近战实撞</code>。
+          <code>#597</code> 近战只用腿，香水用于雾盾和喷雾。<code>#631</code> 无近战，通用攻击改为中距闪光和后撤。<code>#630 / #632 / #636</code> 分别使用放大吸管五段、电线甩鞭四段和黑胶盾五段。
         </div>
       </section>
 
       <footer class="studio-footer">
         <div>
-          <strong>实测依据（已更新）：</strong>Google Drive 目录 <code>1YeAGW9JU_pWv4TsP0TUtCGCu0UKhnLQ5</code> 全部 19 份真实多帧 <code>.GIF</code>（8–93f，<code>60/70/130/160/170/200/400ms</code>）已完成逐帧提取与分析，重塑了 <code>charge_loop</code> 8 拍 <code>7.7fps</code>（<code>130ms</code>）节律与三层风飘滞后波；<code>一拍二 / 一拍三 / 一拍四</code>（<code>0–16fps</code>）锁定为 <strong>已确认标准节奏</strong>。
+          <strong>节奏依据</strong> · 六张早期单帧参考（<code>n_frames=1</code>）只用于观察姿态。蓄力参考另取自 19 份多帧 GIF 的第 03 份（8 帧，每帧 130ms）。V6 的实际时长以动作清单为准。
         </div>
         <div>
-          <code>#597/#630/#631/#632/#636</code> 实时解码 <code>action_*_v2.vwa</code>（诚实标注：V2 图集尚未烘焙新腿击、放大吸管 5 段、一字马翻滚或圆球加特林帧，创意招式均标注 <strong>待3D烘焙预演</strong>）；<code>#634/#633/#637/P-03</code> 为 <strong>V14 XL 剪影预演 · 待3D烘焙</strong>；已修复 <code>action_597_v2.vwa</code> <code>knockdown f0</code> 站立帧引发的双起身穿帮。
+          <code>#597</code> 使用 V6 侧面清单，其他动作标明实际来源或缺片。<code>#630/#631/#632/#636</code> 为 V2 配合技能预演。<code>#634/#633/#637/P-03</code> 为剪影预演。踢技命中还要检查靴区像素与靶位轮廓的间距。
         </div>
       </footer>
     </main>
 
+    <script src="assets/voidwalker/actionReviewTimeline.js"></script>
     <script>
       (() => {
         'use strict';
@@ -1423,7 +1479,7 @@
           'run', 'atk_recover', 'launch_fly', 'knockdown', 'getup', 'death',
         ];
 
-        // 4 leg_martial V2 + #630 superpower_expand_prop V2 + 4 V14 XL melee-capable previews
+        // Static review route uses the existing hero table for melee eligibility.
         const HEROES = [
           {
             key: '597', heroId: 597, kind: 'vwa', label: '#597', name: '绯丝',
@@ -1432,7 +1488,7 @@
             meleeBadge: '🦵 器具禁砸 · V6 实烘腿技（零贴纸/零假剑光）',
             rangedSuperpower: '香水雾盾（按住持续） / 边走边喷雾',
             bakedKickClipReady: true,
-            honestClipNote: '✓ 已接入实烘 action_597_v6_d4.vwa（12 段真骨骼腿技/蓄力/受击 + 镜像同角受击靶位，无假贴纸矩形条；雾盾/喷雾 VFX 为独立运行层）。',
+            honestClipNote: 'V6 侧面按清单取帧，根位移只应用一次，离地高度已烘入画面。雾盾和喷雾是独立特效。峰值帧另测靴区到靶位轮廓的距离。',
             colors: { outer: '#5b6ce0', mid: '#78e8d2', core: '#f4fffc', echo: ['#464c78', '#5c6ae0', '#8c9aff', '#dff7ff'] },
           },
           {
@@ -1448,7 +1504,7 @@
           {
             key: '631', heroId: 631, kind: 'vwa', label: '#631', name: '岚镜',
             weapon: '600mm 长焦相机 · 无传统近战（中距闪光连拍）', auraType: 'sigil',
-            meleeCapable: false, meleeStyle: 'mid_range_flash_only', contactLimb: 'foot_or_leg',
+            meleeCapable: false, meleeStyle: 'mid_range_flash_only', contactLimb: null,
             meleeBadge: '📷 无传统近战 · 中距多姿势闪光连拍（零砸镜/零踢击）',
             rangedSuperpower: '多姿势扭动抓拍(参考102林澈) / 蓄力长焦伸长+闪电蓝光 / 全景显影分身(1击消散)',
             bakedKickClipReady: false,
@@ -1892,6 +1948,32 @@
         const badSpriteScratch = document.createElement('canvas');
         const defenderScratch = document.createElement('canvas');
 
+        const reviewSplit = new URLSearchParams(location.search).get('review') === 'split_kick';
+        let useCandidate = reviewSplit;
+
+        async function checkedSideAtlas(heroId, bytes, manifest) {
+          if (!bytes || manifest?.heroId !== heroId || manifest.renderedDirectionIdx !== 4 ||
+              manifest.bytes !== bytes.byteLength) throw new Error('V6 侧面图集与清单缺失或不匹配');
+          if (window.crypto?.subtle) {
+            const hash = await crypto.subtle.digest('SHA-256', bytes);
+            const hex = Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2, '0')).join('');
+            if (hex !== manifest.sha256) throw new Error('V6 图集与清单 SHA-256 不符');
+          }
+          const atlas = decodeVwaAtlas(new Uint8Array(bytes));
+          for (const [name, meta] of atlas.clipByName) {
+            const clip = manifest.clips[name];
+            if (meta.frameCount !== clip?.frameCount) throw new Error('V6 帧数不符 ' + name);
+            meta.timeline = actionReviewTimeline.compile(clip);
+          }
+          return atlas;
+        }
+
+        // Only the isolated review can substitute an explicitly selected take.
+        // All other moves and the opponent keep their original clip sources.
+        function mappedAtlas(pack, mapping) {
+          return useCandidate && mapping.name === 'split_kick' ? pack.split : pack[mapping.packKind];
+        }
+
         async function loadHeroVwa(heroId) {
           const entry = { action: null, town: null, v6: null, sockets: null, status: 'loading', err: null };
           vwaPacks.set(heroId, entry);
@@ -1902,23 +1984,32 @@
               fetch(`assets/voidwalker/v2/action_${heroId}_v2.sockets.json`),
             ];
             if (heroId === 597) {
-              reqs.push(fetch('assets/voidwalker/v2/action_597_v6_d4.vwa'));
+              reqs.push(fetch('assets/voidwalker/v2/action_597_v6_d4.vwa'),
+                fetch('assets/voidwalker/v2/action_597_v6_d4.manifest.json'));
             }
             const res = await Promise.all(reqs);
-            const [aRes, tRes, sRes, v6Res] = res;
+            const [aRes, tRes, sRes, v6Res, manifestRes] = res;
             if (!aRes.ok) throw new Error(`action_${heroId}_v2.vwa HTTP ${aRes.status}`);
             if (!tRes.ok) throw new Error(`town_${heroId}_v2.vwa HTTP ${tRes.status}`);
             const bufs = await Promise.all([
               aRes.arrayBuffer(),
               tRes.arrayBuffer(),
               sRes.ok ? sRes.json() : Promise.resolve(null),
-              v6Res && v6Res.ok ? v6Res.arrayBuffer() : Promise.resolve(null),
+              v6Res?.ok ? v6Res.arrayBuffer() : null,
+              manifestRes?.ok ? manifestRes.json() : null,
             ]);
             entry.action = decodeVwaAtlas(new Uint8Array(bufs[0]));
             entry.town = decodeVwaAtlas(new Uint8Array(bufs[1]));
             entry.sockets = bufs[2];
-            if (bufs[3]) {
-              entry.v6 = decodeVwaAtlas(new Uint8Array(bufs[3]));
+            if (heroId === 597) {
+              entry.v6 = await checkedSideAtlas(heroId, bufs[3], bufs[4]);
+              if (reviewSplit) {
+                const base = 'assets/voidwalker/motion_audit/preview_597/action_597_v6_d4';
+                const [sprite, meta] = await Promise.all([fetch(base + '.vwa'), fetch(base + '.manifest.json')]);
+                if (!sprite.ok || !meta.ok) throw new Error('缺少一字马踢腿样包');
+                entry.split = await checkedSideAtlas(heroId, await sprite.arrayBuffer(), await meta.json());
+                if (!entry.split.clipByName.has('split_kick')) throw new Error('样包缺少 split_kick');
+              }
             }
             entry.status = 'ready';
           } catch (e) {
@@ -1968,6 +2059,24 @@
             if (e2 > -dy) { err -= dy; ix0 += sx; }
             if (e2 < dx) { err += dx; iy0 += sy; }
           }
+        }
+
+        // Keep the centre empty. Integer stamps avoid both a blurred outline and fill over the boots.
+        function pxRing(ctx, cx, cy, rx, ry, col) {
+          const count = Math.ceil(Math.max(rx, ry) * Math.PI * 2);
+          for (let i = 0; i < count; i++) {
+            const a = i * Math.PI * 2 / count;
+            pxRect(ctx, cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, 1, 1, col);
+          }
+        }
+
+        function drawContactCore(ctx, x, y, radius, life01) {
+          if (life01 <= 0.6) return;
+          ctx.filter = 'none';
+          ctx.shadowBlur = 0;
+          ctx.shadowColor = 'transparent';
+          ctx.globalAlpha = 1;
+          pxEllipse(ctx, x, y, radius, radius, '#fff4cb');
         }
 
         function pxEllipse(ctx, cx, cy, rx, ry, col) {
@@ -2032,7 +2141,9 @@
           if (enemy.state === 'knockdown') {
             return { x: enemy.x - 28, y: fy - 24, w: 56, h: 22 };
           }
-          return { x: enemy.x - 15, y: fy - 68, w: 30, h: 64 };
+          // The 597 profile reaches ~100px above its pivot. Include the head for a high kick.
+          const height = HERO_MAP.get(activeHeroKey)?.meleeStyle === 'leg_martial' ? 100 : 68;
+          return { x: enemy.x - 15, y: fy - height, w: 30, h: height - 4 };
         }
 
         function getHeroHurtbox(hero) {
@@ -2164,71 +2275,50 @@
           };
         }
 
+        // d4 boot bounds at activePeakFrame, relative to the VWA pivot (y up).
+        // The corrected split has ankle/toe joints and a higher, unobstructed boot.
         function getLegMartialSpec(clipName) {
           if (clipName === 'feisi_vertical_split_kick') {
-            return { id: 'split_kick', label: '一字马踢腿 · V6实烘', reachPx: 49, yFromGround: 72, boxW: 26, boxH: 34, hipYOff: 44 };
+            const timeline = timelineFor(clipName);
+            const corrected = timeline?.perFrame[timeline.activePeakFrame].jointsM?.toeR;
+            return { id: 'split_kick', label: '一字马踢腿 · V6实烘',
+              bounds: corrected ? [8, 18, 85, 96] : [6, 13, 70, 82], stance: 25 };
           }
           if (clipName === 'feisi_axe_kick') {
-            return { id: 'axe_kick', label: '腿刀劈落 · V6实烘', reachPx: 48, yFromGround: 46, boxW: 24, boxH: 32, hipYOff: 44 };
+            return { id: 'axe_kick', label: '腿刀劈落 · V6实烘', bounds: [29, 37, 4, 18], stance: 44 };
           }
           if (clipName === 'feisi_flying_side_kick') {
-            return { id: 'flying_side_kick', label: '单腿横踹 · V6实烘', reachPx: 54, yFromGround: 46, boxW: 28, boxH: 18, hipYOff: 44 };
+            return { id: 'flying_side_kick', label: '单腿横踹 · V6实烘', bounds: [53, 64, 53, 64], stance: 156 };
           }
           if (clipName === 'feisi_double_dropkick') {
-            return { id: 'double_dropkick', label: '双腿飞踹 · V6实烘', reachPx: 58, yFromGround: 42, boxW: 32, boxH: 20, hipYOff: 44 };
+            return { id: 'double_dropkick', label: '双腿飞踹 · V6实烘', bounds: [56, 66, 70, 87], stance: 154 };
           }
-          if (clipName === 'boba_giant_straw_combo5') {
-            return { id: 'giant_straw', label: '放大白吸管棍棒 · 非兵器', reachPx: 68, yFromGround: 44, boxW: 40, boxH: 26, hipYOff: 44 };
-          }
-          if (clipName === 'vinyl_shield_combo5') {
-            return { id: 'vinyl_shield', label: '放大黑胶圆盘盾 · 非兵器', reachPx: 66, yFromGround: 44, boxW: 46, boxH: 30, hipYOff: 44 };
-          }
-          if (clipName === 'dryer_cord_whip_combo4') {
-            return { id: 'cord_whip', label: '电线四段甩鞭 · 非兵器', reachPx: 74, yFromGround: 42, boxW: 44, boxH: 24, hipYOff: 44 };
-          }
-          if (clipName === 'dryer_jet_aoe_slam') {
-            return { id: 'aoe_slam', label: '电击 AOE 砸地', reachPx: 42, yFromGround: 28, boxW: 72, boxH: 48, hipYOff: 38 };
-          }
-          if (clipName === 'atk_combo_2') {
-            return { id: 'sweep', label: '扫堂腿 (sweep)', reachPx: 50, yFromGround: 14, boxW: 26, boxH: 15, hipYOff: 38 };
-          }
-          if (clipName === 'atk_heavy_finisher') {
-            return { id: 'rising_launch_kick', label: '撩踢浮空 (kick)', reachPx: 46, yFromGround: 56, boxW: 24, boxH: 20, hipYOff: 42 };
-          }
-          if (clipName === 'dash_attack') {
-            return { id: 'side_kick', label: '飞踹突进 (kick)', reachPx: 50, yFromGround: 42, boxW: 24, boxH: 16, hipYOff: 42 };
-          }
-          return { id: 'side_kick', label: '侧踹 (kick)', reachPx: 48, yFromGround: 40, boxW: 24, boxH: 16, hipYOff: 42 };
+          return null;
         }
 
         function getLegMartialHitboxAndMeta(heroObj, sim) {
           const h = sim.hero;
           const fy = GROUND_Y - Math.max(0, h.launchZ);
+          if (h.phase !== 'snap' || !timelineFor(h.clip)) return null;
           const spec = getLegMartialSpec(h.clip);
-          const bootTipX = h.x + spec.reachPx;
-          const bootTipY = fy - spec.yFromGround;
-          const hitbox = {
-            x: bootTipX - spec.boxW,
-            y: bootTipY - spec.boxH * 0.5,
-            w: spec.boxW,
-            h: spec.boxH,
-          };
+          if (!spec) return null;
+          const [left, right, low, high] = spec.bounds;
           return {
-            hitbox,
-            reachFromHeroX: spec.reachPx,
-            moveId: spec.id,
-            moveLabel: spec.label,
-            bootTipX,
-            bootTipY,
-            hipAnchorX: h.x + 4,
-            hipAnchorY: fy - spec.hipYOff,
+            hitbox: { x: h.x + left, y: fy - high, w: right - left + 1, h: high - low + 1 },
+            moveId: spec.id, moveLabel: spec.label,
           };
         }
 
         function getAttackerHitboxAndMeta(heroObj, sim) {
           const h = sim.hero;
-          if (!heroObj.meleeCapable || heroObj.meleeStyle === 'superpower_expand_prop' || (heroObj.kind === 'vwa' && heroObj.key === '632')) {
-            const meta = getLegMartialHitboxAndMeta(heroObj, sim);
+          if (heroObj.meleeStyle === 'mid_range_flash_only') return null;
+          if (sim.routine === 'creative') {
+            if (!getLegMartialSpec(h.clip) && !['boba_giant_straw_combo5', 'dryer_cord_whip_combo4',
+                'dryer_jet_aoe_slam', 'vinyl_shield_combo5'].includes(sim.creativeMove.moveId)) return null;
+          } else if (!['combo', 'launch', 'dash'].includes(sim.routine)) return null;
+          if (heroObj.meleeStyle === 'leg_martial') return getLegMartialHitboxAndMeta(heroObj, sim);
+          if (!heroObj.meleeCapable) return null;
+          if (heroObj.meleeStyle === 'superpower_expand_prop' || (heroObj.kind === 'vwa' && heroObj.key === '632')) {
             if (heroObj.key === '636' && heroObj.meleeStyle === 'superpower_expand_prop') {
               const fy = GROUND_Y - Math.max(0, h.launchZ);
               const cHit = sim.creativeMove?.comboHit || sim.comboStep || 1;
@@ -2290,7 +2380,7 @@
                 hipAnchorY: fy - 40,
               };
             }
-            return meta;
+            return null;
           }
           const fy = GROUND_Y - Math.max(0, h.launchZ);
           const geom = computePreviewHeroGeom(heroObj, {
@@ -2314,9 +2404,8 @@
         }
 
         function getSnapContactReach(heroObj, clipName) {
-          if (!heroObj.meleeCapable) {
-            return getLegMartialSpec(clipName).reachPx;
-          }
+          if (heroObj.meleeStyle === 'mid_range_flash_only') return null;
+          if (heroObj.meleeStyle === 'leg_martial') return null;
           if (heroObj.meleeStyle === 'superpower_expand_prop') {
             return 68;
           }
@@ -2527,11 +2616,6 @@
           if (!showContactBoxes) return;
           const hurtbox = getEnemyHurtbox(sim.enemy);
           const atkMeta = getAttackerHitboxAndMeta(heroObj, sim);
-          const hitbox = atkMeta.hitbox;
-          const isSnap = sim.hero.phase === 'snap';
-          const liveEval = evaluateBoxContact(hitbox, hurtbox);
-          const isActiveContact = isSnap && liveEval.isTouching;
-
           // Blue/Cyan enemy hurtbox
           drawPixelBoxOutline(
             ctx,
@@ -2541,30 +2625,21 @@
             false,
           );
 
-          const isNonMeleeCreative = sim.routine === 'creative' && [
-            'feisi_perfume_shield', 'feisi_mist_strafe',
-            'boba_split_cartwheel_roll', 'boba_pearl_burst_reload', 'boba_puff_gatling',
-            'cam_linche_pose_flash', 'cam_telescope_lightning_charge', 'cam_panoramic_clone_ult',
-            'dryer_continuous_wind', 'dryer_locked_charge_reticle',
-            'vinyl_slow_domain', 'vinyl_20hit_release',
-          ].includes(sim.creativeMove?.moveId || '');
-          const showAttackerMeleeBox = sim.routine !== 'charge' && sim.routine !== 'idle' && sim.routine !== 'hurt'
-            && heroObj.meleeStyle !== 'mid_range_flash_only'
-            && !isNonMeleeCreative;
-
-          // Red/Amber attacker hitbox (solid bright when active contact overlaps!)
-          if (showAttackerMeleeBox) {
-            drawPixelBoxOutline(
-              ctx,
-              hitbox,
-              isActiveContact ? '#ffda6b' : isSnap ? '#ff7c6e' : '#ff9d76',
-              isActiveContact ? 'rgba(255, 198, 92, 0.30)' : isSnap ? 'rgba(255, 124, 110, 0.18)' : 'rgba(255, 157, 118, 0.08)',
-              !isSnap,
-            );
-          }
+          if (!atkMeta) return;
+          const hitbox = atkMeta.hitbox;
+          const isSnap = sim.hero.phase === 'snap';
+          const liveEval = evaluateBoxContact(hitbox, hurtbox);
+          const isActiveContact = isSnap && liveEval.isTouching &&
+            (heroObj.meleeStyle !== 'leg_martial' || sim.bootProbe?.gapPx <= MAX_CONTACT_GAP_PX);
+          drawPixelBoxOutline(
+            ctx, hitbox,
+            isActiveContact ? '#ffda6b' : isSnap ? '#ff7c6e' : '#ff9d76',
+            isActiveContact ? 'rgba(255, 198, 92, 0.30)' : isSnap ? 'rgba(255, 124, 110, 0.18)' : 'rgba(255, 157, 118, 0.08)',
+            !isSnap,
+          );
 
           // Contact crosshair strictly at overlap coordinate `(cx, cy)`
-          if (showAttackerMeleeBox && (isActiveContact || (sim.starburst.active && sim.lastContact.active))) {
+          if (isActiveContact || (sim.starburst.active && sim.lastContact.active)) {
             const cx = Math.round(isActiveContact ? liveEval.contactX : sim.lastContact.x);
             const cy = Math.round(isActiveContact ? liveEval.contactY : sim.lastContact.y);
             pxRect(ctx, cx - 7, cy, 15, 1, '#fff8db');
@@ -2577,22 +2652,18 @@
           ctx.save();
           ctx.font = 'bold 9px ui-monospace, Menlo, monospace';
           const gapNum = isSnap ? liveEval.gapPx : (sim.lastContact.active && sim.starburst.active ? sim.lastContact.gapPx : liveEval.gapPx);
-          const lbl = (showAttackerMeleeBox && isActiveContact)
+          const lbl = isActiveContact
             ? `CONTACT gap=${Math.round(gapNum)}px OK`
-            : (!showAttackerMeleeBox && isNonMeleeCreative)
-              ? 'RANGED / SKILL'
-              : sim.routine === 'idle' || sim.routine === 'charge'
-                ? 'HURT/HIT BOX ON'
-                : `gap=${Math.round(gapNum)}px`;
+            : `gap=${Math.round(gapNum)}px`;
           const tw = Math.ceil(ctx.measureText(lbl).width) + 8;
           const bx = STAGE_W - tw - 6;
           const by = STAGE_H - 17;
-          ctx.fillStyle = (showAttackerMeleeBox && isActiveContact) ? 'rgba(32, 74, 64, 0.90)' : 'rgba(26, 33, 49, 0.85)';
+          ctx.fillStyle = isActiveContact ? 'rgba(32, 74, 64, 0.90)' : 'rgba(26, 33, 49, 0.85)';
           ctx.fillRect(bx, by, tw, 13);
-          ctx.fillStyle = (showAttackerMeleeBox && isActiveContact) ? '#8af2d4' : '#c6d4ea';
+          ctx.fillStyle = isActiveContact ? '#8af2d4' : '#c6d4ea';
           ctx.fillText(lbl, bx + 4, by + 10);
           // Tiny move/limb caption above active hitbox (never duplicate 待烘 suffix!)
-          if (showAttackerMeleeBox && isSnap && sim.routine !== 'hurt') {
+          if (isSnap && sim.routine !== 'hurt') {
             const hasPending = atkMeta.moveLabel.includes('待3D烘焙') || atkMeta.moveLabel.includes('待烘') || atkMeta.moveLabel.includes('V6实烘');
             const tag = (heroObj.meleeCapable || hasPending) ? atkMeta.moveLabel : `${atkMeta.moveLabel} · 待烘`;
             const mtw = Math.ceil(ctx.measureText(tag).width) + 8;
@@ -2944,29 +3015,10 @@
           const isPulsePeak = beat === 4 || beat === 5;
 
           ctx.save();
-          // 1. Tasteful grounded breathing ring beneath planted feet (muted cinematic opacity, zero neon blocks)
           const rx = Math.round(22 + breath01 * 7);
           const ry = Math.round(5 + breath01 * 1.5);
-          ctx.globalAlpha = smoothMode ? 0.22 : (0.16 + breath01 * 0.14);
-          ctx.fillStyle = colors.outer;
-          ctx.beginPath();
-          ctx.ellipse(Math.round(cx), Math.round(fy + 1), rx, ry, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Crisp thin pixel perimeter rim on floor ring
-          ctx.globalAlpha = smoothMode ? 0.34 : (isPulsePeak ? 0.62 : 0.42);
-          for (let a = 0; a < 24; a++) {
-            const ang = (a / 24) * Math.PI * 2 + beat * 0.08;
-            const px = Math.round(cx + Math.cos(ang) * rx);
-            const py = Math.round(fy + 1 + Math.sin(ang) * ry);
-            pxRect(ctx, px, py, 2, 1, (a % 6 === 0 && isPulsePeak) ? colors.core : colors.mid);
-          }
-
-          // Subtle inner ankle mist sheen
-          if (!smoothMode) {
-            ctx.globalAlpha = 0.08 + breath01 * 0.07;
-            pxEllipse(ctx, cx, fy - 14, Math.round(14 + breath01 * 5), 14, colors.mid);
-          }
+          ctx.globalAlpha = smoothMode ? 0.55 : 0.85;
+          pxRing(ctx, cx, fy + 1, rx, ry, isPulsePeak ? colors.core : colors.mid);
 
           // 2. Ultra-fine 1px tapering low-opacity wind streaks streaming backward (-X)
           // (Lets the REAL 21-bone wind-whipped hair be the unmistakable visual star!)
@@ -3037,9 +3089,7 @@
           // #597: Iridescent Perfume Mist Shield Dome (hold) + full-body mist sheen (`#11 7F7FE1C4 f22`)
           if (cm.moveId === 'feisi_perfume_shield' && cm.shieldUp) {
             ctx.save();
-            // Full-body shimmering aura wrap
-            ctx.fillStyle = 'rgba(130, 232, 224, 0.16)';
-            pxEllipse(ctx, hX, hY - 40, 26, 44, 'rgba(165, 220, 255, 0.18)');
+            pxRing(ctx, hX, hY - 40, 26, 44, 'rgba(165, 220, 255, 0.64)');
             for (let i = 0; i < 16; i++) {
               const ang = (i / 16) * Math.PI * 2 + st * 0.25;
               const col = i % 3 === 0 ? '#f0a8d0' : i % 3 === 1 ? '#82f0e0' : '#c0b0ff';
@@ -3279,18 +3329,16 @@
             const ry = Math.round(rx * 0.20);
             ctx.save();
             // Outer grooved vinyl record floor field
-            pxEllipse(ctx, hX, GROUND_Y + 2, rx, ry, 'rgba(68, 63, 107, 0.50)');
-            for (let g = 0.88; g >= 0.36; g -= 0.16) {
+            pxRing(ctx, hX, GROUND_Y + 2, rx, ry, '#c4f06b');
+            for (let g = 0.94; g >= 0.89; g -= 0.05) {
               const gx = Math.round(rx * g), gy = Math.round(ry * g);
               for (let a = 0; a < 32; a++) {
                 const ang = (a / 32) * Math.PI * 2 + cm.timer * 1.9;
                 if (a % 2 === 0) {
-                  pxRect(ctx, hX + Math.cos(ang) * gx, GROUND_Y + 2 + Math.sin(ang) * gy, 3, 2, g > 0.65 ? '#6d5cd6' : '#9fb8ff');
+                  pxRect(ctx, hX + Math.cos(ang) * gx, GROUND_Y + 2 + Math.sin(ang) * gy, 3, 2, g > 0.9 ? '#6d5cd6' : '#9fb8ff');
                 }
               }
             }
-            // Lime center label ring at feet
-            pxEllipse(ctx, hX, GROUND_Y + 2, Math.round(rx * 0.18), Math.round(ry * 0.22), 'rgba(196, 240, 107, 0.62)');
             // Slow-mo projectile badge next to crawling enemy orb
             if (cm.projectiles && cm.projectiles.length) {
               for (const pr of cm.projectiles) {
@@ -3333,10 +3381,7 @@
             if (len < 3) continue;
             pxLine(ctx, x + Math.cos(ang) * 3, y + Math.sin(ang) * 3, x + Math.cos(ang) * len, y + Math.sin(ang) * len, i % 2 === 0 ? colors.core : colors.mid, i % 2 === 0 ? 3 : 2);
           }
-          if (life01 > 0.35) {
-            const cr = Math.max(3, Math.round((isCrit ? 7 : 5) * shrink));
-            pxEllipse(ctx, x, y, cr, cr, '#f7fbff');
-          }
+          drawContactCore(ctx, x, y, isCrit ? 4 : 3, life01);
           ctx.restore();
         }
 
@@ -3500,6 +3545,7 @@
           if (!opts.keepRoutine) {
             sim.routine = 'atomic';
             sim.routineTimer = 0;
+            resetContactState(sim);
             sim.creativeMove.moveId = '';
             sim.creativeMove.shieldUp = false;
             sim.creativeMove.projectiles.length = 0;
@@ -3552,12 +3598,12 @@
           } else if (id === 'launch_fly') {
             h.x = Math.max(WALL_LEFT_X + 90, Math.min(WALL_RIGHT_X - 90, h.x || 175));
             h.vx = opts.vx ?? -250; h.launchVz = opts.vz ?? 270; h.launchZ = Math.max(4, h.launchZ);
-            h.clip = 'launch_fly'; sim.cadencePhase = 'launch_fly';
+            h.clip = h.state; sim.cadencePhase = 'launch_fly';
             h.bounceCount = 0; h.hasBounced = false;
             // 半空不顿: ZERO hitstop on launch_fly!
           } else if (id === 'launch_air') {
             h.vx = opts.vx ?? -30; h.launchVz = opts.vz ?? 345; h.launchZ = Math.max(10, h.launchZ);
-            h.clip = 'launch_fly'; sim.cadencePhase = 'launch_fly';
+            h.clip = h.state; sim.cadencePhase = 'launch_fly';
             h.bounceCount = 0; h.hasBounced = false;
             // 半空不顿: ZERO hitstop on launch_air!
           } else if (id === 'bounce_ground') {
@@ -3568,7 +3614,7 @@
               spawnDustBurst(sim, h.x, GROUND_Y, 10, '#c8d2e2');
               if (!isBad) sim.shakeAmp = Math.max(sim.shakeAmp, 3.6);
             }
-            h.clip = 'launch_fly'; sim.cadencePhase = 'launch_fly';
+            h.clip = h.state; sim.cadencePhase = 'launch_fly';
           } else if (id === 'bounce_wall') {
             h.x = WALL_LEFT_X + 22;
             h.wallBounceCount += 1;
@@ -3576,20 +3622,26 @@
             h.secondaryDamage += Math.round(10 + 280 * 0.05);
             sim.wallWave = { active: true, x: WALL_LEFT_X, y: GROUND_Y - 40 - h.launchZ, life: 0.34 };
             spawnDustBurst(sim, WALL_LEFT_X + 4, GROUND_Y - 34 - h.launchZ, 12, '#f5d27a');
-            h.clip = 'launch_fly'; sim.cadencePhase = 'launch_fly';
+            h.clip = h.state; sim.cadencePhase = 'launch_fly';
             if (!isBad) { sim.shakeAmp = Math.max(sim.shakeAmp, 5.8); triggerHitstopSim(sim, 4, false); }
           } else if (id === 'getup') {
             // UNIQUE standard standing recovery — fires EXACTLY once per call!
             h.vx = 0; h.launchVz = 0; h.launchZ = 0;
             h.staysSupine = false; h.enteredFromAirborne = false;
             h.getupEntriesCount += 1;
-            h.clip = 'getup'; sim.cadencePhase = 'getup';
+            h.clip = h.state; sim.cadencePhase = 'getup';
             h.stateTimer = spec.dur;
           } else if (id === 'air_recover_land') {
             h.vx = 85; h.launchZ = Math.max(46, h.launchZ); h.launchVz = -40;
             h.staysSupine = false; h.enteredFromAirborne = false;
-            h.clip = 'getup'; sim.cadencePhase = 'getup';
+            h.clip = h.state; sim.cadencePhase = 'getup';
             h.stateTimer = spec.dur;
+          }
+          h.progress01 = 0;
+          const timeline = timelineFor(h.clip);
+          if (timeline && !h.staysSupine) {
+            h.stateTimer = timeline.durationMs / 1000;
+            if (id === 'air_recover_land') h.launchZ = h.launchVz = 0;
           }
         }
 
@@ -3623,8 +3675,8 @@
           sim.hero.x = 112;
           sim.hero.lungeStartX = 112;
           sim.enemy.x = 250;
-          if (moveId === 'feisi_flying_side_kick' || moveId === 'feisi_double_dropkick') {
-            sim.hero.x = 64; sim.hero.lungeStartX = 64; sim.enemy.x = 248;
+          if (getLegMartialSpec(moveId)) {
+            stageKickPractice(sim, moveId);
           } else if (moveId === 'feisi_perfume_shield') {
             sim.hero.x = 118; sim.enemy.x = 290;
             sim.creativeMove.projectiles.push({ kind: 'enemy_probe', x: 274, y: 124, vx: -165 });
@@ -3644,16 +3696,38 @@
           }
         }
 
-        function applyActionToSim(sim, actionName) {
-          sim.routine = actionName;
-          sim.routineTimer = 0;
+        function resetContactState(sim) {
+          sim.contactCount = 0;
+          sim.hitstopAcc = 0;
+          sim.hitstopSec = 0;
+          sim.bootProbe = null;
+          sim.enemy.impactPose = null;
           sim.hitstopFrames = 0;
           sim.hitstopTotal = 0;
+          sim.slash.active = false;
+          sim.starburst.active = false;
+          sim.liveGapPx = 999;
+          sim.lastContact = { active: false, x: 0, y: 0, gapPx: 999, moveLabel: '', time: -1 };
+        }
+
+        function applyActionToSim(sim, actionName) {
+          const style = HERO_MAP.get(activeHeroKey)?.meleeStyle;
+          if (style === 'mid_range_flash_only' && ['combo', 'dash', 'launch', 'charge'].includes(actionName)) {
+            triggerCreativeMoveOnSim(sim, activeHeroKey, actionName === 'charge' ? 'cam_telescope_lightning_charge' : 'cam_linche_pose_flash');
+            sim.creativeMove.retreat = actionName === 'dash' || actionName === 'launch';
+            return;
+          }
+          resetContactState(sim);
+          sim.hero.echoTimer = 0;
+          sim.hero.kickOrigin = null;
+          sim.hero.clip = 'idle';
+          sim.hero.phase = 'idle';
+          sim.hero.progress01 = 0;
+          sim.routine = actionName;
+          sim.routineTimer = 0;
           sim.shakeAmp = 0; sim.shakeX = 0; sim.shakeY = 0;
           sim.comboStep = 1;
           sim.comboHitFlags = { h1: false, h2: false, h3: false, dash: false, launch: false, hurt: false };
-          sim.slash.active = false;
-          sim.starburst.active = false;
           sim.wallWave.active = false;
           sim.proj.active = false;
           sim.particles.length = 0;
@@ -3666,8 +3740,6 @@
           sim.creativeMove.shieldUp = false;
           sim.creativeMove.projectiles.length = 0;
           sim.creativeMove.clones.length = 0;
-          sim.liveGapPx = 999;
-          sim.lastContact = { active: false, x: 0, y: 0, gapPx: 999, moveLabel: '', time: -1 };
 
           if (actionName === 'dash') {
             sim.hero.x = 64; sim.enemy.x = 252; sim.cadencePhase = 'run';
@@ -3685,16 +3757,83 @@
             sim.hero.x = 118; sim.enemy.x = 250; sim.cadencePhase = 'idle';
           }
           sim.hero.lungeStartX = sim.hero.x;
+          if (style === 'leg_martial' && feisiActions[actionName]) stageKickPractice(sim, feisiActions[actionName][0]);
+        }
+
+        function stageKickPractice(sim, move) {
+          // Fixed starting marks only. From here the defender follows its own physics.
+          const spacing = getLegMartialSpec(move).stance;
+          sim.hero.x = sim.routine === 'combo' ? 120 : Math.round((STAGE_W - spacing) / 2);
+          sim.enemy.x = sim.hero.x + spacing;
+          sim.hero.kickOrigin = sim.hero.x;
+          sim.hero.clip = move;
+          sim.hero.phase = 'windup';
+        }
+
+        function defenderPose(sim) {
+          const enemy = sim.enemy;
+          if (sim.hitstopFrames > 0 && enemy.impactPose) return enemy.impactPose;
+          return { clip: enemy.state, progress: enemy.state === 'idle' ? (sim.timeSec * 0.65) % 1 : enemy.stateProg,
+            z: enemy.launchZ };
+        }
+
+        // At the peak only, test the actual boot pixels against the mirrored target
+        // before it changes to a hit reaction. Echoes, effects and camera shake are excluded.
+        function measureBootContact(sim, heroObj, box, target) {
+          const pack = vwaPacks.get(heroObj.heroId);
+          if (!pack?.v6) return null;
+          const attack = sampleVwaFrame(pack, sim.hero.clip, sim.hero.progress01, sim.hero);
+          const defense = sampleVwaFrame(pack, target.clip, target.progress, sim.enemy);
+          if (!attack?.timeline || attack.frame !== attack.timeline.activePeakFrame || !defense) return null;
+          const a = mappedAtlas(pack, attack), b = mappedAtlas(pack, defense);
+          decodeVwaFrameToCanvas(a, attack.name, 0, attack.frame, enemyScratch);
+          const boot = [];
+          for (let y = box.y; y < box.y + box.h; y++) {
+            for (let x = box.x; x < box.x + box.w; x++) {
+              const index = (a.pivotY + y - GROUND_Y) * a.cellW + a.pivotX + x - sim.hero.x;
+              if (a.scratch[index]) boot.push([x, y]);
+            }
+          }
+          if (!boot.length) return null;
+          decodeVwaFrameToCanvas(b, defense.name, viewDirIdx, defense.frame, enemyScratch);
+          const left = Math.round(sim.enemy.x) + b.pivotX - 1;
+          const top = Math.round(GROUND_Y - target.z) - b.pivotY;
+          let best = Infinity, x, y;
+          for (let i = 0; i < b.scratch.length; i++) {
+            if (!b.scratch[i]) continue;
+            const tx = left - (i % b.cellW), ty = top + Math.floor(i / b.cellW);
+            for (const [bx, by] of boot) {
+              // Distance between unit pixel squares, not between pixel centres.
+              const dx = Math.max(0, Math.abs(tx - bx) - 1);
+              const dy = Math.max(0, Math.abs(ty - by) - 1);
+              const dist = dx * dx + dy * dy;
+              if (dist < best) {
+                best = dist; x = (tx + bx + 1) / 2; y = (ty + by + 1) / 2;
+                if (!best) return { x, y, gapPx: 0 };
+              }
+            }
+          }
+          return Number.isFinite(best) ? { x, y, gapPx: Math.sqrt(best) } : null;
         }
 
         // Strict contact-gated melee impact: REFUSES to fire unless gapPx <= MAX_CONTACT_GAP_PX!
         function tryFireContactHit(sim, heroObj, cfg, isBad) {
           const hurtbox = getEnemyHurtbox(sim.enemy);
           const atkMeta = getAttackerHitboxAndMeta(heroObj, sim);
+          if (!atkMeta || sim.hero.phase !== 'snap') return false;
           const contact = evaluateBoxContact(atkMeta.hitbox, hurtbox, MAX_CONTACT_GAP_PX);
           sim.liveGapPx = contact.gapPx;
-          if (!contact.isTouching) return false;
+          if (heroObj.meleeStyle === 'leg_martial') {
+            const target = defenderPose(sim);
+            const probe = measureBootContact(sim, heroObj, atkMeta.hitbox, target);
+            sim.bootProbe = probe;
+            if (!probe || probe.gapPx > MAX_CONTACT_GAP_PX || !contact.isTouching) return false;
+            contact.contactX = probe.x;
+            contact.contactY = probe.y;
+            if (!isBad) sim.enemy.impactPose = target;
+          } else if (!contact.isTouching) return false;
 
+          sim.contactCount++;
           const isHeavy = Boolean(cfg.heavy);
           const cx = contact.contactX;
           const cy = contact.contactY;
@@ -3723,7 +3862,7 @@
             sim.enemy.stateTimer = 0.7;
           } else {
             sim.enemy.state = isHeavy ? 'hit_interrupt' : 'hit_light';
-            sim.enemy.stateTimer = isHeavy ? 0.34 : 0.20;
+            sim.enemy.stateTimer = (timelineFor(sim.enemy.state)?.durationMs ?? (isHeavy ? 340 : 200)) / 1000;
           }
           sim.shakeAmp = isBad ? 0.5 : (cfg.shake ?? 4);
           sim.shakePhase = 0;
@@ -3734,7 +3873,8 @@
 
         function stepBallisticActor(actor, dt, sim, isHero, isBad) {
           if (actor.flashFrames > 0) actor.flashFrames--;
-          const isAirState = actor.state === 'launch_fly' || actor.state === 'launch_air' || actor.state === 'bounce_ground' || actor.state === 'bounce_wall' || actor.state === 'air_recover_land';
+          const isAirState = actor.state === 'launch_fly' || actor.state === 'launch_air' || actor.state === 'bounce_ground' || actor.state === 'bounce_wall' ||
+            (actor.state === 'air_recover_land' && !timelineFor(actor.state));
           if (isAirState || actor.launchZ > 0 || actor.launchVz !== 0) {
             actor.launchVz -= DEFAULT_GRAVITY * dt;
             actor.launchZ += actor.launchVz * dt;
@@ -3780,17 +3920,17 @@
                 actor.stateTimer = 0;
                 actor.staysSupine = true;
                 actor.enteredFromAirborne = true;
-              } else if (actor.state === 'hit' || actor.state === 'hit_light' || actor.state === 'stagger' || actor.state === 'hit_interrupt' || actor.state === 'getup') {
+              } else if (actor.state === 'hit' || actor.state === 'hit_light' || actor.state === 'stagger' || actor.state === 'hit_interrupt' || actor.state === 'getup' || actor.state === 'air_recover_land') {
                 actor.state = isHero ? 'grounded' : 'idle';
                 actor.stateTimer = 0;
-                if (isHero && sim.reactionSeq.active && sim.reactionSeq.getupFired) {
+                if (isHero && sim.reactionSeq.active && (sim.reactionSeq.getupFired || sim.reactionSeq.kind === 'launch_air_recover')) {
                   sim.reactionSeq.done = true;
                   sim.reactionSeq.log.push('idle');
                 }
               }
             }
           }
-          const refDur = actor.state === 'getup' ? 0.34 : actor.state === 'knockdown' ? 0.44 : actor.state === 'air_recover_land' ? 0.42 : 0.36;
+          const refDur = timelineFor(actor.state)?.durationMs / 1000 || (actor.state === 'getup' ? 0.34 : actor.state === 'knockdown' ? 0.44 : actor.state === 'air_recover_land' ? 0.42 : 0.36);
           actor.stateProg = actor.staysSupine && actor.state === 'knockdown'
             ? 1
             : (actor.stateTimer > 0 ? Math.max(0, Math.min(1, 1 - actor.stateTimer / refDur)) : 0);
@@ -3830,9 +3970,56 @@
         function lungeTowardContactX(sim, heroObj, clipName, frac, isBad, targetOverlapPx = 7) {
           const hurtbox = getEnemyHurtbox(sim.enemy);
           const reach = getSnapContactReach(heroObj, clipName);
+          if (reach == null) return;
           const targetX = Math.max(WALL_LEFT_X + 26, Math.min(WALL_RIGHT_X - 38, computeLungeHeroXForContact(hurtbox.x, reach, targetOverlapPx)));
           const eased = isBad ? frac : Math.min(1, 1 - Math.pow(1 - Math.min(1, frac), 3));
           sim.hero.x = sim.hero.lungeStartX + (targetX - sim.hero.lungeStartX) * eased;
+        }
+
+        const feisiActions = {
+          combo: ['feisi_vertical_split_kick', 'feisi_axe_kick', 'feisi_double_dropkick'],
+          dash: ['feisi_flying_side_kick'],
+          launch: ['feisi_double_dropkick'],
+        };
+
+        function stepFeisiKick(sim, heroObj, mv, elapsedMs, dt, isBad) {
+          const h = sim.hero;
+          const timeline = timelineFor(mv);
+          if (!timeline) {
+            h.clip = mv;
+            h.phase = 'idle';
+            sim.routineTimer = sim.creativeMove.timer = 0;
+            return;
+          }
+          const frame = timeline.frameAt(elapsedMs);
+          const pose = timeline.perFrame[frame];
+          h.clip = mv;
+          h.progress01 = Math.min(1, elapsedMs / timeline.durationMs);
+          h.x = h.kickOrigin + pose.rootOffsetX;
+          h.launchZ = 0; // airLiftMm is baked into the cell.
+          h.phase = frame < timeline.activePeakFrame ? 'windup' : frame === timeline.activePeakFrame ? 'snap' : 'recover';
+          sim.cadencePhase = h.phase === 'windup' ? 'atk_windup' : h.phase === 'snap' ? 'atk_active_snap' : 'atk_recover';
+          if (pose.rootOffsetX > 0 && h.phase !== 'recover') {
+            h.echoTimer += dt;
+            if (h.echoTimer >= 0.045) {
+              h.echoTimer -= 0.045;
+              h.echoes.unshift({ x: h.x, clip: mv, p01: h.progress01, life: 0.24, maxLife: 0.24 });
+              if (h.echoes.length > 4) h.echoes.pop();
+            }
+          }
+          if (h.phase !== 'snap' || sim.comboHitFlags[mv]) return;
+          sim.comboHitFlags[mv] = true;
+          const hitCfg = mv === 'feisi_double_dropkick'
+            ? { kind: 'lance', radius: 42, kbVx: 440, launchVz: 285, hitstop: 5, shake: 7.2, heavy: true }
+            : mv === 'feisi_flying_side_kick'
+              ? { kind: 'lance', radius: 36, kbVx: 320, launchVz: 240, hitstop: 4, shake: 5.5, heavy: true }
+              : mv === 'feisi_axe_kick'
+                ? { radius: 32, a0: -1.5, a1: 0.9, thick: 10, kbVx: sim.routine === 'combo' ? 615 : 140, launchVz: sim.routine === 'combo' ? 0 : 185, hitstop: 5, shake: 6.2, heavy: true }
+                : { radius: 30, a0: -1.4, a1: 0.4, thick: 10, kbVx: sim.routine === 'combo' ? 106 : 90, hitstop: 4, shake: 4.5, heavy: true };
+          if (tryFireContactHit(sim, heroObj, hitCfg, isBad)) {
+            sim.lastContact.clipMs = timeline.peakStart;
+            sim.lastContact.frame = frame;
+          }
         }
 
         function stepCreativeMove(sim, heroObj, dt, isBad) {
@@ -3841,62 +4028,11 @@
           cm.timer += dt;
           const mv = cm.moveId;
 
-          if (mv === 'feisi_vertical_split_kick' || mv === 'feisi_axe_kick' || mv === 'feisi_flying_side_kick' || mv === 'feisi_double_dropkick') {
-            h.clip = mv;
-            const isFlyingDash = mv === 'feisi_flying_side_kick' || mv === 'feisi_double_dropkick';
-            const cycle = 1.45;
-            const u = cm.timer % cycle;
-            h.progress01 = Math.min(0.99, u / 0.85);
-            if (cm.timer >= cycle && !isDemoAuto) {
-              cm.hitDone = false; sim.enemy.x = isFlyingDash ? 248 : 250; sim.enemy.state = 'idle';
-              h.x = isFlyingDash ? 64 : 112; h.lungeStartX = h.x; h.echoes.length = 0; cm.timer = 0;
-            }
-            if (u < 0.24) {
-              sim.cadencePhase = isFlyingDash ? 'run' : 'atk_windup';
-              h.phase = 'windup'; h.launchZ = 0;
-              if (isFlyingDash) {
-                const su0 = u / 0.24;
-                h.x = 64 + su0 * 44; // real sprint drive forward: 64 -> 108px!
-                h.lungeStartX = h.x;
-                h.echoTimer += dt;
-                if (h.echoTimer >= 0.06) {
-                  h.echoTimer = 0;
-                  h.echoes.unshift({ x: h.x - 10, clip: mv, p01: h.progress01, life: 0.20, maxLife: 0.20 });
-                  if (h.echoes.length > 3) h.echoes.pop();
-                }
-              } else {
-                h.lungeStartX = h.x;
-              }
-            } else if (u < 0.50) {
-              const su = (u - 0.24) / 0.26;
-              sim.cadencePhase = 'atk_active_snap'; h.phase = 'snap';
-              if (mv === 'feisi_flying_side_kick') h.launchZ = Math.sin(su * Math.PI) * 32;
-              if (mv === 'feisi_double_dropkick') h.launchZ = Math.sin(su * Math.PI) * 42;
-              if (isFlyingDash) {
-                h.echoTimer += dt;
-                if (h.echoTimer >= 0.048) {
-                  h.echoTimer = 0;
-                  h.echoes.unshift({ x: h.x - 12, clip: mv, p01: h.progress01, life: 0.24, maxLife: 0.24 });
-                  if (h.echoes.length > 4) h.echoes.pop();
-                }
-              }
-              if (!cm.hitDone) {
-                lungeTowardContactX(sim, heroObj, mv, Math.min(1, su / 0.45), isBad, 8);
-                const hitCfg = mv === 'feisi_double_dropkick'
-                  ? { kind: 'lance', radius: 42, kbVx: 440, launchVz: 285, hitstop: 5, shake: 7.2, heavy: true }
-                  : mv === 'feisi_flying_side_kick'
-                    ? { kind: 'lance', radius: 36, kbVx: 320, launchVz: 240, hitstop: 4, shake: 5.5, heavy: true }
-                    : mv === 'feisi_axe_kick'
-                      ? { radius: 32, a0: -1.5, a1: 0.9, thick: 10, kbVx: 140, launchVz: 185, hitstop: 5, shake: 6.2, heavy: true }
-                      : { radius: 30, a0: -1.4, a1: 0.4, thick: 10, kbVx: 90, hitstop: 4, shake: 4.5, heavy: true };
-                if (tryFireContactHit(sim, heroObj, hitCfg, isBad)) cm.hitDone = true;
-              }
-            } else {
-              sim.cadencePhase = 'atk_recover'; h.phase = 'recover'; h.launchZ = Math.max(0, h.launchZ - 140 * dt);
-            }
+          if (getLegMartialSpec(mv)) {
+            stepFeisiKick(sim, heroObj, mv, cm.timer * 1000, dt, isBad);
           } else if (mv === 'feisi_perfume_shield') {
             h.clip = 'feisi_perfume_shield'; h.phase = 'windup'; sim.cadencePhase = 'charge_loop';
-            h.progress01 = (cm.timer / 1.04) % 1;
+            h.progress01 = (cm.timer * 1000 / (timelineFor(mv)?.durationMs || 1)) % 1;
             cm.shieldUp = true;
             cm.probeTimer -= dt;
             if (cm.probeTimer <= 0) {
@@ -3905,11 +4041,11 @@
             }
           } else if (mv === 'feisi_mist_strafe') {
             h.clip = 'feisi_mist_strafe'; h.phase = 'recover'; sim.cadencePhase = 'run';
-            h.progress01 = (cm.timer / 0.80) % 1;
+            h.progress01 = (cm.timer * 1000 / (timelineFor(mv)?.durationMs || 1)) % 1;
             h.x = 108 + Math.sin(cm.timer * 1.9) * 32;
             if (Math.floor(cm.timer * 5) !== Math.floor((cm.timer - dt) * 5)) {
               sim.enemy.flashFrames = isBad ? 0 : 1;
-              sim.enemy.state = 'hit_light'; sim.enemy.stateTimer = 0.14;
+              sim.enemy.state = 'hit_light'; sim.enemy.stateTimer = (timelineFor('hit_light')?.durationMs ?? 140) / 1000;
               spawnDustBurst(sim, sim.enemy.x - 10, 122, 2, '#f0a8d0');
             }
           } else if (mv === 'boba_split_cartwheel_roll') {
@@ -3976,15 +4112,16 @@
               }
             }
           } else if (mv === 'cam_linche_pose_flash') {
-            h.clip = 'atk_combo_1'; h.phase = 'snap'; sim.cadencePhase = 'atk_active_snap';
+            if (cm.retreat) h.x = h.lungeStartX - Math.min(1, cm.timer / 0.25) * 36;
+            h.clip = 'idle'; h.phase = 'snap'; sim.cadencePhase = 'atk_active_snap';
             if (Math.floor(cm.timer / 0.34) !== Math.floor((cm.timer - dt) / 0.34)) {
               cm.projectiles.push({ kind: 'flash_wave', x: h.x + 44, y: 124, vx: 290 });
               sim.shakeAmp = isBad ? 0.4 : 2.2;
             }
           } else if (mv === 'cam_telescope_lightning_charge') {
-            h.clip = 'charge_loop'; h.phase = 'windup'; sim.cadencePhase = 'charge_loop';
+            h.clip = 'idle'; h.phase = 'windup'; sim.cadencePhase = 'charge_loop';
           } else if (mv === 'cam_panoramic_clone_ult') {
-            h.clip = 'atk_heavy_finisher'; h.phase = cm.timer < 0.3 ? 'snap' : 'recover';
+            h.clip = 'idle'; h.phase = cm.timer < 0.3 ? 'snap' : 'recover';
             sim.cadencePhase = cm.timer < 0.3 ? 'atk_active_snap' : 'idle';
             // After 1.5s, enemy hits front clone demonstrating 1-hit shatter!
             if (cm.timer > 1.5 && cm.clones[0] && cm.clones[0].hp > 0) {
@@ -4026,7 +4163,7 @@
             h.clip = 'charge_loop'; h.phase = 'recover'; sim.cadencePhase = 'atk_active_snap';
             if (Math.floor(cm.timer * 6) !== Math.floor((cm.timer - dt) * 6)) {
               sim.enemy.flashFrames = isBad ? 0 : 1;
-              sim.enemy.state = 'hit_light'; sim.enemy.stateTimer = 0.14;
+              sim.enemy.state = 'hit_light'; sim.enemy.stateTimer = (timelineFor('hit_light')?.durationMs ?? 140) / 1000;
               spawnDustBurst(sim, sim.enemy.x - 10, 122, 2, '#7ee6ff');
             }
           } else if (mv === 'dryer_locked_charge_reticle') {
@@ -4131,7 +4268,7 @@
         }
 
         function stepSim(sim, rawDt, isBad) {
-          const dt = Math.min(0.05, rawDt) * playbackSpeed;
+          let dt = rawDt * playbackSpeed;
           const heroObj = HERO_MAP.get(activeHeroKey) || HEROES[0];
           sim.timeSec += dt;
 
@@ -4145,16 +4282,17 @@
           }
 
           if (!isBad && sim.hitstopFrames > 0) {
-            sim.hitstopAcc += dt;
-            while (sim.hitstopFrames > 0 && sim.hitstopAcc >= HITSTOP_REF_FRAME_SEC) {
-              sim.hitstopAcc -= HITSTOP_REF_FRAME_SEC;
+            const held = Math.min(dt, sim.hitstopFrames * HITSTOP_REF_FRAME_SEC - sim.hitstopAcc);
+            sim.hitstopSec += held;
+            sim.hitstopAcc += held;
+            dt -= held;
+            while (sim.hitstopFrames > 0 && sim.hitstopAcc + 1e-10 >= HITSTOP_REF_FRAME_SEC) {
+              sim.hitstopAcc = Math.max(0, sim.hitstopAcc - HITSTOP_REF_FRAME_SEC);
               sim.hitstopFrames--;
             }
             sim.cadencePhase = 'hitstop';
-            const hurt = getEnemyHurtbox(sim.enemy);
-            const atk = getAttackerHitboxAndMeta(heroObj, sim);
-            sim.liveGapPx = evaluateBoxContact(atk.hitbox, hurt).gapPx;
-            return;
+            if (!sim.hitstopFrames) sim.enemy.impactPose = null;
+            if (dt <= 1e-10) return;
           }
 
           sim.routineTimer += dt;
@@ -4189,11 +4327,11 @@
               }
             }
             if (h.state === 'launch_fly' || h.state === 'launch_air' || h.state === 'bounce_ground' || h.state === 'bounce_wall') {
-              h.clip = 'launch_fly'; sim.cadencePhase = 'launch_fly'; h.progress01 = Math.min(0.99, h.atomicElapsed / 0.68);
+              h.clip = h.state; sim.cadencePhase = 'launch_fly'; h.progress01 = Math.min(0.99, h.atomicElapsed / 0.68);
             } else if (h.state === 'knockdown') {
               h.clip = 'knockdown'; sim.cadencePhase = 'knockdown'; h.progress01 = h.staysSupine ? 1 : h.stateProg;
             } else if (h.state === 'getup' || h.state === 'air_recover_land') {
-              h.clip = 'getup'; sim.cadencePhase = 'getup'; h.progress01 = h.stateProg;
+              h.clip = h.state; sim.cadencePhase = 'getup'; h.progress01 = h.stateProg;
             } else if (h.state === 'hit_light' || h.state === 'hit') {
               h.clip = 'hit'; sim.cadencePhase = 'atk_recover'; h.progress01 = h.stateProg;
             } else if (h.state === 'hit_interrupt' || h.state === 'stagger') {
@@ -4203,12 +4341,24 @@
             }
           } else if (sim.routine === 'creative') {
             stepCreativeMove(sim, heroObj, dt, isBad);
+          } else if (heroObj.meleeStyle === 'leg_martial' && feisiActions[sim.routine]) {
+            const moves = feisiActions[sim.routine];
+            let ms = Math.round(t * 1e9) / 1e6;
+            for (const [i, mv] of moves.entries()) {
+              const timeline = timelineFor(mv);
+              if (!timeline || ms < timeline.durationMs || i === moves.length - 1) {
+                sim.comboStep = i + 1;
+                stepFeisiKick(sim, heroObj, mv, ms, dt, isBad);
+                break;
+              }
+              ms -= timeline.durationMs;
+            }
           } else if (sim.routine === 'idle') {
             sim.cadencePhase = 'idle'; h.clip = 'idle'; h.phase = 'idle'; h.progress01 = (t * 0.8) % 1;
           } else if (sim.routine === 'charge') {
             sim.cadencePhase = 'charge_loop'; h.clip = 'charge_loop'; h.phase = 'windup';
             // Measured Duelyst #03 1FAB0738 8f x 130ms = 1.04s cycle!
-            h.progress01 = (t / 1.04) % 1;
+            h.progress01 = (t * 1000 / (timelineFor(h.clip)?.durationMs || 1040)) % 1;
           } else if (sim.routine === 'dash') {
             if (t < 0.14) {
               sim.cadencePhase = 'atk_windup'; h.clip = 'charge_loop'; h.phase = 'windup'; h.progress01 = t / 0.14; h.lungeStartX = h.x;
@@ -4307,9 +4457,9 @@
                 triggerAtomicReactionOnSim(sim, 'getup', { keepRoutine: true, keepSeq: true }, isBad);
               }
             }
-            if (h.state === 'launch_fly' || h.state === 'bounce_ground' || h.state === 'bounce_wall') { h.clip = 'launch_fly'; sim.cadencePhase = 'launch_fly'; h.progress01 = Math.min(0.99, (t - 0.25) / 0.7); }
+            if (h.state === 'launch_fly' || h.state === 'bounce_ground' || h.state === 'bounce_wall') { h.clip = h.state; sim.cadencePhase = 'launch_fly'; h.progress01 = Math.min(0.99, (t - 0.25) / 0.7); }
             else if (h.state === 'knockdown') { h.clip = 'knockdown'; sim.cadencePhase = 'knockdown'; h.progress01 = 1; }
-            else if (h.state === 'getup') { h.clip = 'getup'; sim.cadencePhase = 'getup'; h.progress01 = h.stateProg; }
+            else if (h.state === 'getup') { h.clip = h.state; sim.cadencePhase = 'getup'; h.progress01 = h.stateProg; }
             else { h.clip = 'idle'; sim.cadencePhase = 'idle'; h.progress01 = (t * 0.8) % 1; }
           }
 
@@ -4321,12 +4471,17 @@
           if (isBad || sim.hitstopFrames <= 0) {
             stepBallisticActor(sim.hero, dt, sim, true, isBad);
             stepBallisticActor(sim.enemy, dt, sim, false, isBad);
+            if (sim.routine === 'atomic' || sim.routine === 'hurt') {
+              if (h.state === 'grounded') h.clip = 'idle';
+              else if (h.state !== 'hit_light' && h.state !== 'hit_interrupt') h.clip = h.state;
+              if (timelineFor(h.clip)) h.progress01 = h.stateProg;
+            }
           }
 
           if (sim.routine !== 'hurt' && sim.routine !== 'atomic') {
             const hurt = getEnemyHurtbox(sim.enemy);
             const atk = getAttackerHitboxAndMeta(heroObj, sim);
-            sim.liveGapPx = evaluateBoxContact(atk.hitbox, hurt).gapPx;
+            sim.liveGapPx = atk ? evaluateBoxContact(atk.hitbox, hurt).gapPx : 999;
           }
 
           const spec = CADENCE_MATRIX[sim.cadencePhase] || CADENCE_MATRIX.idle;
@@ -4410,26 +4565,19 @@
             knockdown: 'knockdown',
             getup: 'getup',
             air_recover_land: 'air_recover_land',
-            launch_fly: 'flying_side_kick',
-            launch_air: 'axe_kick',
-            bounce_ground: 'knockdown',
-            bounce_wall: 'hit_interrupt',
-            atk_combo_1: 'split_kick',
-            atk_combo_2: 'axe_kick',
-            atk_heavy_finisher: 'double_dropkick',
-            dash_attack: 'flying_side_kick',
-            idle: 'perfume_shield_hold',
-            run: 'mist_strafe',
           };
           const target = map[logicalClip];
           if (!target || !v6Atlas.clipByName.has(target)) return null;
           if (logicalClip === 'knockdown' && actorOpts && (actorOpts.enteredFromAirborne || actorOpts.staysSupine)) {
-            return { packKind: 'v6', name: 'knockdown', forcedFrame: 7, note: 'V6躺平定格(f7)' };
-          }
-          if (logicalClip === 'idle') {
-            return { packKind: 'v6', name: 'charge_loop', forcedFrame: 0, note: 'V6待机呼吸帧' };
+            return { packKind: 'v6', name: target, forcedFrame: v6Atlas.clipByName.get(target).frameCount - 1, note: 'V6 躺平定格' };
           }
           return { packKind: 'v6', name: target, forcedFrame: -1, note: `V6实烘:${target}` };
+        }
+
+        function timelineFor(logicalClip) {
+          const pack = vwaPacks.get(HERO_MAP.get(activeHeroKey)?.heroId);
+          const mapping = mapClipForV6(pack?.v6, logicalClip);
+          return mapping ? mappedAtlas(pack, mapping)?.clipByName.get(mapping.name)?.timeline : null;
         }
 
         function mapClipForVwa(pack, logicalClip, actorOpts = null) {
@@ -4444,9 +4592,6 @@
           if (logicalClip === 'knockdown' && actorOpts && (actorOpts.enteredFromAirborne || actorOpts.staysSupine)) {
             return { packKind: 'action', name: 'knockdown', forcedFrame: 4, note: '躺平定格(f4 防站起穿帮)' };
           }
-          if (logicalClip === 'feisi_vertical_split_kick' || logicalClip === 'feisi_axe_kick' || logicalClip === 'feisi_flying_side_kick' || logicalClip === 'feisi_double_dropkick') {
-            return { packKind: 'action', name: 'atk_heavy_finisher', forcedFrame: 0, note: 'V2防砸底帧(待3D烘焙预演)' };
-          }
           if (logicalClip === 'boba_giant_straw_combo5' || logicalClip === 'dryer_cord_whip_combo4' || logicalClip === 'vinyl_shield_combo5') {
             return { packKind: 'action', name: 'atk_combo_1', forcedFrame: 0, note: 'V2底帧(待3D烘焙预演)' };
           }
@@ -4458,19 +4603,45 @@
           if (logicalClip === 'atk_heavy_finisher') return { packKind: 'action', name: 'atk_heavy_finisher', forcedFrame: 1, note: 'V2蓄势底帧(待烘撩踢)' };
           if (logicalClip === 'idle') return { packKind: 'town', name: 'idle', forcedFrame: -1 };
           if (logicalClip === 'run') return { packKind: 'town', name: 'run', forcedFrame: -1 };
+          if (logicalClip === 'hit_light' || logicalClip === 'hit_interrupt') {
+            const name = logicalClip === 'hit_light' ? 'hit' : 'stagger';
+            return pack.action?.clipByName.has(name) ? { packKind: 'action', name, forcedFrame: -1 } : null;
+          }
           if (pack.action?.clipByName.has(logicalClip)) return { packKind: 'action', name: logicalClip, forcedFrame: -1 };
-          return { packKind: 'action', name: 'atk_combo_1', forcedFrame: 0 };
+          return null;
+        }
+
+        function sampleVwaFrame(pack, logicalClip, progress01, actorOpts) {
+          const mapping = mapClipForVwa(pack, logicalClip, actorOpts);
+          if (!mapping) return null;
+          const atlas = mappedAtlas(pack, mapping);
+          const clip = atlas?.clipByName.get(mapping.name);
+          if (!clip) return null;
+          const progress = Math.max(0, Math.min(1, progress01));
+          const timeline = clip.timeline;
+          const elapsedMs = timeline ? progress * timeline.durationMs : null;
+          const frame = mapping.forcedFrame >= 0
+            ? Math.min(clip.frameCount - 1, mapping.forcedFrame)
+            : timeline ? timeline.frameAt(elapsedMs) : Math.min(clip.frameCount - 1, Math.floor(progress * clip.frameCount));
+          return { ...mapping, frame, elapsedMs, timeline, pose: timeline?.perFrame[frame] };
         }
 
         function drawVwaActor(ctx, pack, logicalClip, progress01, dirIdx, anchorX, anchorY, solidTint, alpha, smoothMode, actorOpts = null, customScratch = null) {
-          const mapping = mapClipForVwa(pack, logicalClip, actorOpts);
-          const atlas = mapping.packKind === 'v6' ? pack.v6 : (mapping.packKind === 'town' ? pack.town : pack.action);
-          if (!atlas) return false;
-          const clipMeta = atlas.clipByName.get(mapping.name);
-          if (!clipMeta) return false;
-          const fi = mapping.forcedFrame >= 0
-            ? Math.min(clipMeta.frameCount - 1, mapping.forcedFrame)
-            : Math.min(clipMeta.frameCount - 1, Math.floor(Math.max(0, Math.min(0.9999, progress01)) * clipMeta.frameCount));
+          const mapping = sampleVwaFrame(pack, logicalClip, progress01, actorOpts);
+          if (!mapping) {
+            // No substitution. Keep a visible position marker even during airborne motion.
+            ctx.save();
+            ctx.translate(anchorX, anchorY - 32);
+            if (customScratch === defenderScratch) ctx.scale(-1, 1);
+            ctx.fillStyle = '#ffad78';
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 10px monospace';
+            ctx.fillText('缺片', 0, 0);
+            ctx.restore();
+            return false;
+          }
+          const atlas = mappedAtlas(pack, mapping);
+          const fi = mapping.frame;
           const canvasTarget = solidTint ? tintScratch : (customScratch || (smoothMode ? badSpriteScratch : spriteScratch));
           const effectiveDir = mapping.packKind === 'v6' ? 0 : dirIdx;
           const ok = decodeVwaFrameToCanvas(atlas, mapping.name, effectiveDir, fi, canvasTarget, solidTint);
@@ -4488,38 +4659,18 @@
         function drawMirroredHeroDefender(ctx, sim, heroObj, vwaPack, hasVwa, isBad) {
           const enemy = sim.enemy;
           const cx = isBad ? enemy.x : Math.round(enemy.x);
-          const fy = isBad ? (GROUND_Y - Math.max(0, enemy.launchZ)) : Math.round(GROUND_Y - Math.max(0, enemy.launchZ));
+          const { clip: defClip, progress: defProg, z } = defenderPose(sim);
+          const fy = isBad ? GROUND_Y - Math.max(0, z) : Math.round(GROUND_Y - Math.max(0, z));
           const flashCol = enemy.flashFrames > 0 ? '#f5fbff' : null;
           const shScale = Math.max(0.35, 1 - enemy.launchZ / 130);
 
           // Ground contact shadow anchored at GROUND_Y (cooler slate-cyan tint differentiates target)
           pxEllipse(ctx, cx, GROUND_Y + 1, Math.round(18 * shScale), Math.round(4 * shScale), '#324258');
 
-          let defClip = 'idle';
-          let defProg = (sim.timeSec * 0.65) % 1;
-          let extraRot = 0;
-          if (enemy.state === 'hit' || enemy.state === 'hit_light') {
-            defClip = 'hit'; defProg = Math.min(0.99, enemy.stateProg);
-          } else if (enemy.state === 'stagger' || enemy.state === 'hit_interrupt') {
-            defClip = 'stagger'; defProg = Math.min(0.99, enemy.stateProg);
-          } else if (enemy.state === 'launch_fly' || enemy.state === 'launch_air' || enemy.state === 'bounce_wall' || enemy.state === 'bounce_ground') {
-            defClip = 'launch_fly'; defProg = 0.45;
-            if (!vwaPack?.v6) extraRot = 0.38;
-            else extraRot = 0.85 + Math.sin(sim.steppedTick * 0.6) * 0.25;
-          } else if (enemy.state === 'knockdown') {
-            defClip = 'knockdown'; defProg = 1.0;
-          } else if (enemy.state === 'getup' || enemy.state === 'air_recover_land') {
-            defClip = 'getup'; defProg = Math.min(0.99, enemy.stateProg);
-          }
 
           ctx.save();
           ctx.translate(cx, fy);
           ctx.scale(-1, 1); // Mirror horizontally so defender faces LEFT toward attacker!
-          if (Math.abs(extraRot) > 0.02) {
-            ctx.translate(0, -40);
-            ctx.rotate(extraRot);
-            ctx.translate(0, 40);
-          }
           if (hasVwa) {
             // Subtle cool shadow-ring tint distinguishes identical defender silhouette from attacker
             const defAlpha = flashCol ? 1.0 : 0.94;
@@ -4544,7 +4695,7 @@
           const lbl = `${heroObj.label} 靶位·同角`;
           const lw = Math.ceil(ctx.measureText(lbl).width) + 6;
           const bx = Math.max(4, Math.min(STAGE_W - lw - 4, Math.round(cx - lw / 2)));
-          const by = Math.max(26, Math.round(fy - 102));
+          const by = Math.max(18, Math.round(fy - 120));
           ctx.fillStyle = enemy.flashFrames > 0 ? 'rgba(196, 240, 107, 0.90)' : 'rgba(22, 30, 46, 0.78)';
           ctx.fillRect(bx, by, lw, 11);
           ctx.fillStyle = enemy.flashFrames > 0 ? '#182436' : '#8fd8ff';
@@ -4623,13 +4774,9 @@
             }
           }
 
-          // Suppress ALL fake pasted kick rectangle bars for #597 once real V6 skeletal atlas is loaded!
-          const showLegOrSpecialOverlay =
-            (!hasRealV6 && !heroObj.meleeCapable && heroObj.meleeStyle !== 'mid_range_flash_only')
-            || (sim.routine === 'creative' && (sim.creativeMove.moveId === 'boba_giant_straw_combo5' || sim.creativeMove.moveId === 'dryer_cord_whip_combo4' || sim.creativeMove.moveId === 'dryer_jet_aoe_slam' || sim.creativeMove.moveId === 'vinyl_shield_combo5'))
-            || (heroObj.meleeStyle === 'superpower_expand_prop' || (heroObj.kind === 'vwa' && heroObj.key === '632'));
-          if (showLegOrSpecialOverlay && sim.routine !== 'hurt' && sim.routine !== 'charge' && sim.routine !== 'idle' && sim.routine !== 'atomic' && !(sim.routine === 'creative' && (sim.creativeMove.moveId === 'feisi_perfume_shield' || sim.creativeMove.moveId === 'feisi_mist_strafe' || sim.creativeMove.moveId === 'boba_split_cartwheel_roll' || sim.creativeMove.moveId === 'boba_pearl_burst_reload' || sim.creativeMove.moveId === 'boba_puff_gatling' || sim.creativeMove.moveId === 'dryer_continuous_wind' || sim.creativeMove.moveId === 'dryer_locked_charge_reticle' || sim.creativeMove.moveId === 'vinyl_slow_domain' || sim.creativeMove.moveId === 'vinyl_20hit_release'))) {
-            const legMeta = getAttackerHitboxAndMeta(heroObj, sim);
+          // Only the prop previews need a drawn extension. V6 kicks use the baked pixels alone.
+          const legMeta = heroObj.kind === 'vwa' && heroObj.meleeCapable && getAttackerHitboxAndMeta(heroObj, sim);
+          if (legMeta) {
             const liveContact = evaluateBoxContact(legMeta.hitbox, getEnemyHurtbox(sim.enemy));
             drawLegMartialIndicator(ctx, heroObj, legMeta, sim.hero.phase, sim.hero.phase === 'snap' && liveContact.isTouching, sim.steppedTick, isBad, sim);
           }
@@ -4650,10 +4797,6 @@
 
           drawVoidProjectile(ctx, sim.proj, isBad);
 
-          if (sim.starburst.active) {
-            drawImpactStarburst(ctx, sim.starburst.x, sim.starburst.y, sim.starburst.life / sim.starburst.maxLife, heroObj.colors, sim.starburst.crit);
-          }
-
           for (const p of sim.particles) {
             if (isBad) {
               ctx.save(); ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
@@ -4664,9 +4807,8 @@
             }
           }
 
-          if (!isBad && sim.hitstopFrames >= 4) {
-            ctx.fillStyle = 'rgba(232, 244, 255, 0.14)';
-            ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+          if (sim.starburst.active) {
+            drawImpactStarburst(ctx, sim.starburst.x, sim.starburst.y, sim.starburst.life / sim.starburst.maxLife, heroObj.colors, sim.starburst.crit);
           }
 
           // Contact overlay (skip noisy attack box during atomic self-reaction or non-melee ranged creative skills)
@@ -4746,7 +4888,9 @@
               <div class="cad-bar-track"><div class="cad-bar-fill" style="width:${pct}%;${c.targetFps === 0 ? 'background:var(--coral);' : ''}"></div></div>
             `;
             div.addEventListener('click', () => {
-              document.getElementById('cadence-desc').textContent = `[已确认标准节奏] ${c.id} (${c.minFps}–${c.maxFps}fps · ${c.holdLabel})：${c.desc}`;
+              document.getElementById('cadence-desc').textContent = sample.frameMs
+            ? `${sample.name} · f${sample.frame} 持续 ${hold} · 片段 ${sample.durationMs}ms · 命中停顿另计`
+            : `[已确认标准节奏] ${c.id} (${c.minFps}–${c.maxFps}fps · ${c.holdLabel})：${c.desc}`;
               if (id === 'charge_loop') triggerAction('charge');
               else if (id === 'launch_fly') triggerAtomic('launch_fly');
               else if (id === 'knockdown') triggerAtomic('knockdown');
@@ -4760,7 +4904,9 @@
 
         function selectHero(key) {
           if (!HERO_MAP.has(key)) return;
+          const changed = activeHeroKey !== key;
           activeHeroKey = key;
+          if (changed) triggerAction('idle');
           const h = HERO_MAP.get(key);
           document.querySelectorAll('.hero-btn').forEach((b) => b.classList.toggle('active', b.dataset.hero === key));
           document.getElementById('hero-weapon-note').textContent = h.weapon;
@@ -4786,9 +4932,9 @@
           const mBadge = document.getElementById('hero-melee-badge');
           const rBadge = document.getElementById('hero-ranged-badge');
           const noteEl = document.getElementById('hero-honest-clip-note');
-          bar.classList.toggle('is-leg', !h.meleeCapable);
+          bar.classList.toggle('is-leg', h.meleeStyle === 'leg_martial');
           bar.classList.toggle('is-prop', Boolean(h.meleeCapable));
-          mBadge.className = h.meleeCapable ? 'rule-badge prop' : 'rule-badge leg';
+          mBadge.className = h.meleeCapable ? 'rule-badge prop' : h.meleeStyle === 'leg_martial' ? 'rule-badge leg' : 'rule-badge ranged';
           mBadge.textContent = h.meleeBadge;
           rBadge.textContent = h.meleeCapable ? h.rangedSuperpower : `远程特异功能：${h.rangedSuperpower}`;
           noteEl.textContent = h.honestClipNote;
@@ -4837,9 +4983,18 @@
             dash: '冲刺斩 Dash · 贴身实触 + 4段纯色实心剪影残影',
             charge: '蓄力循环 Charge · Duelyst #03 实测 8f×130ms (7.7fps) + 三层风飘滞后波',
             launch: '重击击飞 Launch · 实触浮空 + 撞墙反弹回弹',
-            hurt: '受击链 (单次起身) · launch_fly → bounce 1× → knockdown(f4定格) → getup 1×',
+            hurt: '受击链 (单次起身) · launch_fly → bounce 1× → knockdown(末帧定格) → getup 1×',
             idle: '呼吸静立 Idle · 5fps (4s)',
           };
+          if (HERO_MAP.get(activeHeroKey)?.meleeStyle === 'mid_range_flash_only') {
+            labelMap.combo = '中距闪光连拍 · 无近战';
+            labelMap.dash = labelMap.launch = '后撤拉距 + 闪光 · 无近战';
+            labelMap.charge = '长焦蓄力 · 中距闪光';
+          } else if (HERO_MAP.get(activeHeroKey)?.meleeStyle === 'leg_martial') {
+            labelMap.combo = '一字马踢腿 → 腿刀劈落 → 双腿飞踹';
+            labelMap.dash = '单腿横踹';
+            labelMap.launch = '双腿飞踹';
+          }
           document.getElementById('action-note').textContent = isDemoAuto ? '全演示轮播中 · ' + labelMap[effective] : (labelMap[effective] || effective);
           updateTelemetryDOM();
         }
@@ -4864,6 +5019,9 @@
         }
 
         function triggerCreative(heroKey, moveId) {
+          if (![...document.querySelectorAll('.mv-btn')].some(b => b.dataset.heroKit === heroKey && b.dataset.move === moveId)) {
+            throw new Error('角色与专属招式不匹配');
+          }
           isDemoAuto = false;
           if (activeHeroKey !== heroKey) selectHero(heroKey);
           setKitTab(heroKey);
@@ -4871,31 +5029,63 @@
           triggerCreativeMoveOnSim(badSim, heroKey, moveId);
           clearActiveSubButtons();
           document.querySelectorAll('.mv-btn').forEach((b) => b.classList.toggle('active', b.dataset.move === moveId));
-          document.getElementById('creative-status-note').textContent = `预演中: ${moveId}（待3D烘焙预演 · gapPx≤4px）`;
+          document.getElementById('creative-status-note').textContent = `预演中 · ${moveId} · ${timelineFor(moveId) ? 'V6 侧面' : '待3D烘焙'}`;
           updateTelemetryDOM();
+        }
+
+        function readClipSample(sim, defender = false) {
+          const actor = defender ? sim.enemy : sim.hero;
+          const logicalClip = defender ? defenderPose(sim).clip : actor.clip;
+          const pack = vwaPacks.get(HERO_MAP.get(activeHeroKey)?.heroId);
+          if (!pack || pack.status !== 'ready') return { logicalClip, source: pack?.status || 'preview' };
+          const progress = defender ? defenderPose(sim).progress : actor.progress01;
+          const sample = sampleVwaFrame(pack, logicalClip, progress, actor);
+          if (!sample) return { logicalClip, source: 'missing', name: null };
+          const { name, frame, timeline, pose, elapsedMs, packKind } = sample;
+          const source = packKind === 'v6' ? 'V6-d4' : 'V2-' + packKind;
+          const info = { logicalClip, name, frame, source: useCandidate && name === 'split_kick' ? 'V6-d4-preview' : source };
+          if (!timeline) return info;
+          return {
+            ...info, elapsedMs: Number(elapsedMs.toFixed(6)), durationMs: timeline.durationMs,
+            frameMs: pose.durationMs, peak: frame === timeline.activePeakFrame,
+            rootOffsetX: pose.rootOffsetX, airLiftMm: pose.airLiftMm,
+            elbowR: pose.elbowR, elbowL: pose.elbowL, elbowWarning: actionReviewTimeline.elbowWarning(pose),
+          };
         }
 
         function updateTelemetryDOM() {
           const heroObj = HERO_MAP.get(activeHeroKey) || HEROES[0];
           const spec = CADENCE_MATRIX[goodSim.cadencePhase] || CADENCE_MATRIX.idle;
+          const sample = readClipSample(goodSim);
+          const defender = readClipSample(goodSim, true);
+          const describe = clip => clip.source === 'missing' ? `${clip.logicalClip} 缺片`
+            : clip.name ? `${clip.source} ${clip.name} f${clip.frame}` : clip.source;
+          const sampleEl = document.getElementById('clip-sample');
+          sampleEl.textContent = heroObj.kind !== 'vwa' ? '' :
+            `主角 ${describe(sample)} · 靶位 ${describe(defender)}` +
+            (sample.frameMs ? ` · ${Math.floor(sample.elapsedMs)}/${sample.durationMs}ms · 根移 ${sample.rootOffsetX}px · 离地 ${sample.airLiftMm}mm · ${actionReviewTimeline.elbowLabel(sample)}` : '');
+          sampleEl.style.color = sample.elbowWarning || sample.source === 'missing' || defender.source === 'missing' ? '#ffab85' : '';
+          const rate = sample.frameMs ? '清单变帧' : `${spec.targetFps}fps`;
+          const hold = sample.frameMs ? `${sample.frameMs}ms` : `${spec.holdLabel} (${spec.holdFrames60Hz}f)`;
           document.getElementById('tm-state').textContent = goodSim.routine === 'atomic' ? goodSim.hero.state : spec.id;
-          document.getElementById('tm-fps').textContent = `${spec.targetFps} fps`;
-          document.getElementById('tm-hold').textContent = `${spec.holdLabel} (${spec.holdFrames60Hz}f)`;
+          document.getElementById('tm-fps').textContent = rate;
+          document.getElementById('tm-hold').textContent = hold;
           document.getElementById('tm-hitstop').textContent = `${goodSim.hitstopFrames}f / 60Hz`;
           document.getElementById('tm-enemy-z').textContent = `${goodSim.enemy.launchZ.toFixed(1)} px`;
           document.getElementById('tm-hero-z').textContent = `${goodSim.hero.launchZ.toFixed(1)} px`;
-          document.getElementById('badge-good-state').textContent = `${(goodSim.routine === 'atomic' ? goodSim.hero.state : spec.id).toUpperCase()} · ${spec.targetFps}fps`;
-          document.getElementById('hdr-fps-pill').textContent = `${spec.targetFps}fps · ${spec.holdLabel}`;
+          document.getElementById('badge-good-state').textContent = `${(goodSim.routine === 'atomic' ? goodSim.hero.state : spec.id).toUpperCase()} · ${rate}`;
+          document.getElementById('hdr-fps-pill').textContent = `${rate} · ${hold}`;
 
           document.getElementById('rx-stat-getup').textContent = `getup×${goodSim.hero.getupEntriesCount}`;
           document.getElementById('rx-stat-bounce').textContent = `bounce×${goodSim.hero.bounceCount}`;
           document.getElementById('rx-stat-wall').textContent = `wall×${goodSim.hero.wallBounceCount}`;
-          document.getElementById('rx-stat-supine').textContent = `躺平定格: ${goodSim.hero.staysSupine ? '是(f4)' : '否'}`;
+          document.getElementById('rx-stat-supine').textContent = `躺平定格: ${goodSim.hero.staysSupine ? '是(f' + sample.frame + ')' : '否'}`;
           document.getElementById('rx-stat-dmg').textContent = `二次伤害: ${goodSim.hero.secondaryDamage}`;
 
           const gapPill = document.getElementById('hero-gap-pill');
           if (goodSim.lastContact.active && (goodSim.hitstopFrames > 0 || goodSim.starburst.active)) {
-            gapPill.textContent = `实触 GAP: ${Math.round(goodSim.lastContact.gapPx)}px ✓`;
+            gapPill.textContent = `判定框 ${Math.round(goodSim.lastContact.gapPx)}px` +
+              (goodSim.bootProbe ? ` · 靴距 ${goodSim.bootProbe.gapPx.toFixed(1)}px` : '') + ' ✓';
             gapPill.style.color = '#8af2d4';
             gapPill.style.borderColor = 'rgba(108,229,194,0.55)';
           } else if (goodSim.liveGapPx < 900) {
@@ -4924,7 +5114,9 @@
             document.getElementById('tm-luma').textContent = 'L≥42 ✓';
           }
 
-          document.getElementById('cadence-desc').textContent = `[已确认标准节奏] ${spec.id} (${spec.minFps}–${spec.maxFps}fps · ${spec.holdLabel})：${spec.desc}`;
+          document.getElementById('cadence-desc').textContent = sample.frameMs
+            ? `${sample.name} · f${sample.frame} 持续 ${hold} · 片段 ${sample.durationMs}ms · 命中停顿另计`
+            : `[已确认标准节奏] ${spec.id} (${spec.minFps}–${spec.maxFps}fps · ${spec.holdLabel})：${spec.desc}`;
           document.querySelectorAll('.cad-item').forEach((el) => el.classList.toggle('active', el.dataset.phase === spec.id));
         }
 
@@ -4996,8 +5188,8 @@
         selectHero('597');
         triggerAction('combo');
 
-        for (const id of [597, 630, 631, 632, 636]) {
-          void loadHeroVwa(id);
+        if (!reviewSplit) {
+          for (const id of [597, 630, 631, 632, 636]) void loadHeroVwa(id);
         }
 
         // =========================================================================
@@ -5006,11 +5198,13 @@
         let lastTs = performance.now();
         let domTickAcc = 0;
         let pausedForProof = false;
+        let refreshTake = null;
 
         function tickDemoReel(dt) {
           if (!isDemoAuto) return;
           const cur = DEMO_SEQUENCE[goodSim.demoStageIdx % DEMO_SEQUENCE.length];
-          if (goodSim.routineTimer >= (DEMO_DURATIONS[cur] || 2.0) - 0.04) {
+          const sequenceMs = feisiActions[cur]?.reduce((sum, mv) => sum + (timelineFor(mv)?.durationMs || 0), 0) || 0;
+          if (goodSim.routineTimer >= Math.max(sequenceMs / 1000, DEMO_DURATIONS[cur] || 2.0)) {
             const nextIdx = (goodSim.demoStageIdx + 1) % DEMO_SEQUENCE.length;
             goodSim.demoStageIdx = nextIdx;
             badSim.demoStageIdx = nextIdx;
@@ -5023,18 +5217,31 @@
           renderStage(canvasBad, badSim, true);
         }
 
+        // Substep the existing simulation, retaining the fractional tail of a long frame.
+        // This also visits peak frames skipped by requestAnimationFrame during a hitch.
+        function advanceSimulation(seconds) {
+          if (!Number.isFinite(seconds)) return;
+          for (let remaining = seconds; remaining > 1e-10;) {
+            const step = Math.min(1 / 60, remaining);
+            tickDemoReel(step);
+            stepSim(goodSim, step, false);
+            stepSim(badSim, step, true);
+            remaining -= step;
+          }
+        }
+
+        document.addEventListener('visibilitychange', () => { lastTs = performance.now(); });
         function frameLoop(ts) {
-          const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+          const dt = Math.max(0, (ts - lastTs) / 1000);
           lastTs = ts;
-          if (!pausedForProof) {
-            tickDemoReel(dt);
-            stepSim(goodSim, dt, false);
-            stepSim(badSim, dt, true);
+          if (!pausedForProof && !document.hidden) {
+            advanceSimulation(dt);
             renderAll();
             domTickAcc += dt;
             if (domTickAcc >= 0.06) {
               domTickAcc = 0;
               updateTelemetryDOM();
+              refreshTake?.();
             }
           }
           requestAnimationFrame(frameLoop);
@@ -5059,19 +5266,24 @@
             const heroObj = HERO_MAP.get(activeHeroKey) || HEROES[0];
             const atk = getAttackerHitboxAndMeta(heroObj, goodSim);
             const hurt = getEnemyHurtbox(goodSim.enemy);
-            const evalNow = evaluateBoxContact(atk.hitbox, hurt);
+            const evalNow = atk ? evaluateBoxContact(atk.hitbox, hurt) : null;
             return {
+              sample: readClipSample(goodSim), defender: readClipSample(goodSim, true),
+              hitstopMs: Number((goodSim.hitstopSec * 1000).toFixed(6)),
+              lastContactClipMs: goodSim.lastContact.clipMs ?? null,
+              bootGapPx: goodSim.bootProbe?.gapPx ?? null,
+              enemyX: Number(goodSim.enemy.x.toFixed(1)),
               hero: activeHeroKey, viewMode, routine: goodSim.routine, cadencePhase: goodSim.cadencePhase,
               cadenceStandard: '已确认标准节奏', hitstopFrames: goodSim.hitstopFrames,
               enemyLaunchZ: Number(goodSim.enemy.launchZ.toFixed(2)), heroLaunchZ: Number(goodSim.hero.launchZ.toFixed(2)),
               slashActive: goodSim.slash.active, echoCount: goodSim.hero.echoes.length,
               meleeCapable: Boolean(heroObj.meleeCapable), meleeStyle: heroObj.meleeStyle,
-              contactLimb: heroObj.contactLimb, meleeBadge: heroObj.meleeBadge,
+              contactLimb: atk ? heroObj.contactLimb : null, contactCount: goodSim.contactCount, meleeBadge: heroObj.meleeBadge,
               bakedKickClipReady: Boolean(heroObj.bakedKickClipReady), showContactBoxes,
               v6Ready: Boolean(vwaPacks.get(heroObj.heroId)?.v6),
               defenderMirroredHero: true,
               heroX: Number(goodSim.hero.x.toFixed(1)),
-              gapPx: Number(evalNow.gapPx.toFixed(2)),
+              gapPx: evalNow ? Number(evalNow.gapPx.toFixed(2)) : null,
               lastContactActive: goodSim.lastContact.active, lastContactGapPx: goodSim.lastContact.gapPx,
               lastContactX: Number(goodSim.lastContact.x.toFixed(1)), lastContactY: Number(goodSim.lastContact.y.toFixed(1)),
               lastContactMove: goodSim.lastContact.moveLabel,
@@ -5085,6 +5297,8 @@
             return {
               routine: goodSim.routine,
               activeReaction: goodSim.hero.state,
+              sample: readClipSample(goodSim),
+              contactCount: goodSim.contactCount,
               getupEntriesCount: goodSim.hero.getupEntriesCount,
               bounceCount: goodSim.hero.bounceCount,
               wallBounceCount: goodSim.hero.wallBounceCount,
@@ -5112,16 +5326,14 @@
           triggerReaction(id, advanceSec = 0) {
             pausedForProof = true;
             triggerAtomic(id);
-            const steps = Math.max(0, Math.round(advanceSec / (1 / 60)));
-            for (let i = 0; i < steps; i++) { stepSim(goodSim, 1 / 60, false); stepSim(badSim, 1 / 60, true); }
+            advanceSimulation(advanceSec);
             renderAll(); updateTelemetryDOM();
             return this.getReactionTelemetry();
           },
           runReactionChain(chainId, advanceSec = 0) {
             pausedForProof = true;
             triggerChain(chainId);
-            const steps = Math.max(0, Math.round(advanceSec / (1 / 60)));
-            for (let i = 0; i < steps; i++) { stepSim(goodSim, 1 / 60, false); stepSim(badSim, 1 / 60, true); }
+            advanceSimulation(advanceSec);
             renderAll(); updateTelemetryDOM();
             return this.getReactionTelemetry();
           },
@@ -5129,8 +5341,7 @@
             pausedForProof = true;
             triggerCreative(heroKey, moveId);
             if (moveId === 'feisi_perfume_shield') { shieldHoldLocked = true; goodSim.creativeMove.shieldUp = true; }
-            const steps = Math.max(0, Math.round(advanceSec / (1 / 60)));
-            for (let i = 0; i < steps; i++) { stepSim(goodSim, 1 / 60, false); stepSim(badSim, 1 / 60, true); }
+            advanceSimulation(advanceSec);
             renderAll(); updateTelemetryDOM();
             return this.getReactionTelemetry();
           },
@@ -5138,8 +5349,7 @@
           poseAndFreeze(heroKey, mode, action, advanceSec) {
             pausedForProof = true; playbackSpeed = 1.0;
             selectHero(heroKey); setViewMode(mode); triggerAction(action);
-            const steps = Math.max(0, Math.round(advanceSec / (1 / 60)));
-            for (let i = 0; i < steps; i++) { stepSim(goodSim, 1 / 60, false); stepSim(badSim, 1 / 60, true); }
+            advanceSimulation(advanceSec);
             renderAll(); updateTelemetryDOM();
             return this.getState();
           },
@@ -5154,8 +5364,106 @@
             renderAll(); updateTelemetryDOM();
             return this.getState();
           },
+          advance(advanceSec) {
+            pausedForProof = true;
+            advanceSimulation(advanceSec);
+            renderAll(); updateTelemetryDOM();
+            return this.getState();
+          },
           resume() { pausedForProof = false; lastTs = performance.now(); },
         };
+        // Dedicated single-take view. Seek by replaying the same collision and reaction
+        // code, including any actual hitstop, not by drawing detached pose images.
+        if (reviewSplit) {
+          const move = 'feisi_vertical_split_kick';
+          const el = key => document.getElementById('take-' + key);
+          document.body.classList.add('take-mode');
+          document.title = '绯丝 · 一字马踢腿';
+          setViewMode('stepped');
+          setContactBoxesVisible(false);
+          viewDirIdx = 4;
+          pausedForProof = true;
+          let timeline;
+          const pressed = (button, on) => button.setAttribute('aria-pressed', String(on));
+          function readTake() {
+            const sample = readClipSample(goodSim);
+            const f = sample.name === 'split_kick' ? sample.frame : 0;
+            const pose = timeline.perFrame[f];
+            const result = goodSim.contactCount ? '接触 ' + goodSim.contactCount + ' 次' :
+              f < timeline.activePeakFrame ? '准备' : '未接触';
+            el('play').textContent = pausedForProof ? '继续' : '暂停';
+            el('clock').textContent = '第 ' + (f+1) + ' 帧 · ' + timeline.edges[f] + '–' + timeline.edges[f+1] + ' ms';
+            el('readout').textContent = result + ' · ' +
+              (goodSim.contactCount ? '框距 ' + goodSim.lastContact.gapPx + ' px · 靴距 ' +
+                goodSim.bootProbe.gapPx.toFixed(1) + ' px · 顿帧 ' + goodSim.hitstopTotal + '/60 秒' :
+                goodSim.bootProbe ? '靴距 ' + goodSim.bootProbe.gapPx.toFixed(1) + ' px' : '峰值 ' + timeline.peakStart + ' ms') +
+              '\n' + actionReviewTimeline.elbowLabel(pose);
+            [...el('frames').children].forEach((button, n) => pressed(button, f === n));
+          }
+          function seek(f, pause) {
+            triggerCreative('597', move);
+            const speed = playbackSpeed;
+            playbackSpeed = 1;
+            const ms = timeline.edges[f];
+            advanceSimulation(Math.min(ms, timeline.peakStart) / 1000);
+            if (ms > timeline.peakStart) {
+              advanceSimulation((ms - timeline.peakStart) / 1000 + goodSim.hitstopFrames / 60);
+            }
+            playbackSpeed = speed;
+            pausedForProof = pause;
+            lastTs = performance.now();
+            renderAll();
+            readTake();
+          }
+          function showTake(candidate) {
+            const keepFrame = pausedForProof && timeline ? readClipSample(goodSim).frame : null;
+            useCandidate = candidate;
+            timeline = timelineFor(move);
+            if (!timeline) throw new Error('缺少对应帧表');
+            el('label').textContent = candidate ? '修订样张　/　待确认' : '原版　/　V6';
+            pressed(el('new'), candidate);
+            pressed(el('base'), !candidate);
+            el('frames').replaceChildren(...timeline.perFrame.map((pose, f) => {
+              const button = document.createElement('button');
+              button.type = 'button';
+              button.textContent = String(f+1);
+              button.title = '第 ' + (f+1) + ' 帧，' + pose.durationMs + ' ms';
+              if (f === timeline.activePeakFrame) button.dataset.peak = '';
+              button.onclick = () => seek(f, true);
+              return button;
+            }));
+            seek(keepFrame ?? 0, keepFrame != null);
+          }
+          el('new').onclick = () => showTake(true);
+          el('base').onclick = () => showTake(false);
+          el('play').onclick = () => { pausedForProof = !pausedForProof; lastTs = performance.now(); readTake(); };
+          el('replay').onclick = () => seek(0, false);
+          el('slow').onclick = () => {
+            playbackSpeed = playbackSpeed === 1 ? .25 : 1;
+            pressed(el('slow'), playbackSpeed === .25);
+            seek(0, false);
+          };
+          el('peak').onclick = () => seek(timeline.activePeakFrame, true);
+          el('box').onclick = () => {
+            setContactBoxesVisible(!showContactBoxes);
+            pressed(el('box'), showContactBoxes);
+            renderAll();
+          };
+          loadHeroVwa(597).then(() => {
+            const pack = vwaPacks.get(597);
+            if (pack.status !== 'ready') throw new Error(pack.err);
+            showTake(true);
+            document.querySelectorAll('.take-tools button').forEach(b => b.disabled = false);
+            refreshTake = () => {
+              if (goodSim.routineTimer > timeline.durationMs / 1000 + .75) seek(0, false);
+              else readTake();
+            };
+          }).catch(error => {
+            pausedForProof = true;
+            el('label').textContent = '无法预览';
+            el('readout').textContent = error.message;
+          });
+        }
       })();
     </script>
   </body>
