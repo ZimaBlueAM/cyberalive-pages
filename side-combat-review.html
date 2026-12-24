@@ -9,18 +9,17 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23141822'/%3E%3Cpath d='M3 12L10 3l3 3-7 9z' fill='%236ce5c2'/%3E%3C/svg%3E"
     />
-    <title>Voidwalker · 横版打斗验收轮播台 (d=4)</title>
+    <title>Voidwalker · 横版打斗验收台 V4 (d=4)</title>
     <style>
       :root {
         --bg: #0d1118;
-        --panel: #131823;
         --card: #161c28;
         --arena: #141822;
         --surface: #1d2433;
-        --surface-hi: #252e42;
         --border: rgba(226, 236, 255, 0.09);
-        --border-cyan: rgba(108, 229, 194, 0.42);
-        --border-coral: rgba(242, 122, 114, 0.42);
+        --border-cyan: rgba(108, 229, 194, 0.44);
+        --border-coral: rgba(242, 122, 114, 0.44);
+        --border-gold: rgba(240, 201, 120, 0.48);
         --text: #eef3fb;
         --muted: #8b98b0;
         --cyan: #6ce5c2;
@@ -42,7 +41,7 @@
         color: var(--text);
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
         font-size: 13px;
-        line-height: 1.35;
+        line-height: 1.3;
         overflow-x: hidden;
       }
 
@@ -53,7 +52,7 @@
         z-index: 40;
         height: 46px;
         max-height: 48px;
-        padding: 0 10px;
+        padding: 0 6px;
         background: rgba(13, 17, 24, 0.96);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
@@ -61,7 +60,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 4px;
         flex-wrap: nowrap;
         overflow: hidden;
       }
@@ -69,15 +68,15 @@
       .brand {
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: 5px;
         min-width: 0;
-        flex: 0 1 auto;
+        flex: 0 0 auto;
         white-space: nowrap;
       }
 
       .brand-mark {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 2px;
         background: linear-gradient(135deg, var(--cyan), var(--indigo));
         box-shadow: 0 0 8px rgba(108, 229, 194, 0.48);
@@ -93,12 +92,12 @@
 
       .brand-mobile {
         display: inline;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 800;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.01em;
       }
 
-      .hero-bar {
+      .top-controls {
         display: flex;
         align-items: center;
         gap: 4px;
@@ -106,14 +105,23 @@
         flex-wrap: nowrap;
       }
 
-      .hero-pill {
+      .hero-bar {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+      }
+
+      .hero-pill,
+      .opt-pill {
         appearance: none;
         border: 1px solid var(--border);
         background: var(--surface);
         color: var(--muted);
-        border-radius: 7px;
-        padding: 4px 6px;
-        font-size: 11px;
+        border-radius: 6px;
+        padding: 4px 5px;
+        font-size: 10px;
         font-weight: 700;
         line-height: 1.1;
         cursor: pointer;
@@ -122,24 +130,31 @@
         align-items: center;
         gap: 3px;
         font-variant-numeric: tabular-nums;
-        transition: background 110ms ease, border-color 110ms ease, color 110ms ease;
       }
 
       .hero-pill .hero-name {
         display: none;
         font-weight: 500;
-        color: inherit;
         opacity: 0.85;
       }
 
-      .hero-pill .v3-badge {
+      .hero-pill .v4-badge {
         font-size: 9px;
         font-weight: 800;
         padding: 1px 3px;
         border-radius: 3px;
-        background: rgba(108, 229, 194, 0.2);
+        background: rgba(108, 229, 194, 0.22);
         color: var(--cyan);
-        letter-spacing: 0.02em;
+      }
+
+      .hero-pill .v2-badge {
+        display: none;
+        font-size: 9px;
+        font-weight: 700;
+        padding: 1px 3px;
+        border-radius: 3px;
+        background: rgba(240, 201, 120, 0.14);
+        color: var(--gold);
       }
 
       .hero-pill.active {
@@ -148,9 +163,42 @@
         color: var(--text);
       }
 
-      .hero-pill.active .v3-badge {
+      .hero-pill.active.legacy {
+        background: rgba(240, 201, 120, 0.12);
+        border-color: var(--border-gold);
+      }
+
+      .hero-pill.active .v4-badge {
         background: var(--cyan);
         color: #141822;
+      }
+
+      .opt-pill.on {
+        background: rgba(240, 201, 120, 0.18);
+        border-color: var(--border-gold);
+        color: var(--gold);
+      }
+
+      .opt-pill.subtle {
+        background: rgba(108, 229, 194, 0.12);
+        border-color: rgba(108, 229, 194, 0.3);
+        color: var(--cyan);
+      }
+
+      .opt-pill.off {
+        color: var(--muted);
+      }
+
+      .opt-pill.full {
+        background: rgba(136, 150, 255, 0.18);
+        border-color: rgba(136, 150, 255, 0.45);
+        color: #b7c2ff;
+      }
+
+      .opt-pill.compact {
+        padding: 2px 6px;
+        font-size: 10px;
+        border-radius: 999px;
       }
 
       .shell {
@@ -188,13 +236,13 @@
 
       .card-head {
         height: 32px;
-        padding: 0 10px;
+        padding: 0 8px;
         background: #181f2e;
         border-bottom: 1px solid var(--border);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 6px;
         min-width: 0;
       }
 
@@ -207,6 +255,13 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+      }
+
+      .card-head-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex: 0 0 auto;
       }
 
       .dot {
@@ -272,20 +327,19 @@
         image-rendering: pixelated;
       }
 
-      /* Minimal honest HUD badge tucked cleanly in top-left/top-right corner */
       .hud-label {
         position: absolute;
         top: 6px;
         left: 8px;
         padding: 2px 7px;
         border-radius: 6px;
-        background: rgba(20, 24, 34, 0.82);
+        background: rgba(20, 24, 34, 0.84);
         border: 1px solid rgba(226, 236, 255, 0.12);
         font-size: 10px;
         font-weight: 700;
         color: var(--text);
         pointer-events: none;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.01em;
         font-variant-numeric: tabular-nums;
       }
 
@@ -296,20 +350,21 @@
         border-color: rgba(240, 201, 120, 0.28);
       }
 
-      /* Direct-jump move tabs */
+      /* Crisp 2x4 (Attack) and 2x3 (Hit) compact grids — ZERO horizontal scroll on 390px mobile */
       .move-strip {
-        display: flex;
-        align-items: center;
+        display: grid;
         gap: 4px;
-        padding: 5px 8px 4px;
+        padding: 5px 8px;
         background: #141a26;
         border-top: 1px solid var(--border);
-        overflow-x: auto;
-        scrollbar-width: none;
       }
 
-      .move-strip::-webkit-scrollbar {
-        display: none;
+      .move-strip.atk-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .move-strip.hit-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .move-chip {
@@ -318,13 +373,16 @@
         background: var(--surface);
         color: var(--muted);
         border-radius: 6px;
-        padding: 3px 6px;
-        font-size: 10px;
+        padding: 4px 3px;
+        font-size: 11px;
         font-weight: 700;
+        line-height: 1.15;
         cursor: pointer;
         white-space: nowrap;
-        flex: 1 0 auto;
+        overflow: hidden;
+        text-overflow: ellipsis;
         text-align: center;
+        min-width: 0;
       }
 
       .atk-card .move-chip.active {
@@ -341,7 +399,7 @@
 
       .move-chip .proxy-dot {
         color: var(--gold);
-        margin-left: 2px;
+        margin-left: 1px;
       }
 
       /* Clean per-carousel controls row: Prev / Play-Pause / Next + Speed */
@@ -370,8 +428,8 @@
         color: var(--text);
         border-radius: 6px;
         height: 24px;
-        min-width: 28px;
-        padding: 0 7px;
+        min-width: 26px;
+        padding: 0 6px;
         font-size: 11px;
         font-weight: 700;
         cursor: pointer;
@@ -404,7 +462,128 @@
         overflow: hidden;
         text-overflow: ellipsis;
         font-variant-numeric: tabular-nums;
+        text-align: center;
+        flex: 1 1 auto;
+      }
+
+      /* Compact interactive launch-height / juggle / pinball bar inside Hit Carousel */
+      .launch-lab-row {
+        padding: 4px 8px;
+        background: #131925;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 6px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .lab-sub {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+
+      .lab-label {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .preset-btn,
+      .lab-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        border-radius: 5px;
+        height: 21px;
+        padding: 0 5px;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1;
+        cursor: pointer;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .preset-btn.active {
+        background: rgba(240, 201, 120, 0.16);
+        border-color: var(--border-gold);
+        color: var(--gold);
+      }
+
+      .lab-btn.juggle {
+        border-color: rgba(242, 122, 114, 0.44);
+        background: rgba(242, 122, 114, 0.14);
+        color: #ffaaa3;
+        padding: 0 7px;
+      }
+
+      .lab-btn.juggle:active {
+        transform: scale(0.95);
+        background: rgba(242, 122, 114, 0.28);
+      }
+
+      .lab-btn.juggle:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+
+      .lab-btn.pinball.on {
+        border-color: rgba(108, 229, 194, 0.48);
+        background: rgba(108, 229, 194, 0.15);
+        color: var(--cyan);
+      }
+
+      .lab-slider {
+        flex: 1 1 52px;
+        min-width: 44px;
+        max-width: 96px;
+        height: 14px;
+        margin: 0 2px;
+        accent-color: #f0c978;
+        cursor: pointer;
+      }
+
+      .lab-val {
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--gold);
+        min-width: 30px;
         text-align: right;
+        white-space: nowrap;
+      }
+
+      .juggle-badge {
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--muted);
+        white-space: nowrap;
+        padding: 0 2px;
+      }
+
+      .juggle-badge.hot {
+        color: var(--coral);
+      }
+
+      .dmg-badge {
+        display: none;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--gold);
+        white-space: nowrap;
+        margin-left: auto;
+      }
+
+      .dmg-badge.show {
+        display: inline;
       }
 
       .micro-foot {
@@ -424,10 +603,42 @@
         font-size: 10px;
       }
 
-      /* Desktop wide layout: both giant carousels side-by-side above the fold on 1280x720 */
+      @media (max-width: 639px) {
+        .shell {
+          padding: 5px 6px 10px;
+          gap: 6px;
+        }
+        .carousels {
+          gap: 6px;
+        }
+        .stage-wrap {
+          aspect-ratio: 280 / 184;
+        }
+        .card-head {
+          height: 28px;
+        }
+        .move-strip {
+          padding: 4px 6px;
+          gap: 3px;
+        }
+        .move-chip {
+          padding: 3px 2px;
+          font-size: 10px;
+        }
+        .controls-row {
+          height: 32px;
+          padding: 0 6px;
+        }
+        .launch-lab-row {
+          padding: 3px 6px;
+          gap: 3px 5px;
+        }
+      }
+
       @media (min-width: 640px) {
         .topbar {
           padding: 0 16px;
+          gap: 10px;
         }
         .brand-desktop {
           display: inline;
@@ -435,12 +646,20 @@
         .brand-mobile {
           display: none;
         }
-        .hero-pill {
-          padding: 5px 10px;
-          gap: 5px;
-          font-size: 12px;
+        .top-controls {
+          gap: 8px;
         }
-        .hero-pill .hero-name {
+        .hero-bar {
+          gap: 5px;
+        }
+        .hero-pill,
+        .opt-pill:not(.compact) {
+          padding: 5px 9px;
+          gap: 5px;
+          font-size: 11px;
+        }
+        .hero-pill .hero-name,
+        .hero-pill .v2-badge {
           display: inline;
         }
       }
@@ -453,6 +672,7 @@
         .carousels {
           grid-template-columns: 1fr 1fr;
           gap: 14px;
+          align-items: start;
         }
         .card-head {
           height: 36px;
@@ -462,16 +682,26 @@
           font-size: 13px;
         }
         .move-strip {
-          padding: 7px 10px 6px;
+          padding: 7px 10px;
           gap: 6px;
         }
         .move-chip {
-          padding: 4px 8px;
+          padding: 5px 6px;
           font-size: 11px;
         }
         .controls-row {
           height: 42px;
           padding: 0 12px;
+        }
+        .launch-lab-row {
+          padding: 6px 10px;
+          gap: 6px 8px;
+        }
+        .preset-btn,
+        .lab-btn {
+          height: 23px;
+          padding: 0 7px;
+          font-size: 11px;
         }
         .ctrl-btn {
           height: 28px;
@@ -498,35 +728,41 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-desktop">横版打斗验收台 · d=4</span>
-        <span class="brand-mobile">横版 d=4</span>
+        <span class="brand-mobile">d=4</span>
       </div>
-      <nav class="hero-bar" id="hero-bar" aria-label="角色切换"></nav>
+      <div class="top-controls">
+        <nav class="hero-bar" id="hero-bar" aria-label="角色切换"></nav>
+        <button class="opt-pill off" id="toggle-flash" type="button" aria-pressed="false" title="切换受击泛白闪光（默认关以看清像素轮廓）">泛白: 关</button>
+      </div>
     </header>
 
     <main class="shell">
       <section class="carousels" aria-label="两大横版动作轮播">
-        <!-- 轮播 1：打斗动作轮播 -->
+        <!-- 轮播 1：打斗动作轮播（8招，2x4） -->
         <article class="carousel-card atk-card" id="card-attack">
           <div class="card-head">
             <div class="card-title">
               <span class="dot atk" aria-hidden="true"></span>
               <span>打斗动作轮播</span>
             </div>
-            <span class="card-meta-pill pill-real" id="atk-source-pill">V3 实烘</span>
+            <div class="card-head-right">
+              <button class="opt-pill compact subtle" id="toggle-vfx" type="button" title="切换刀光与烟尘特效（简 / 关 / 全）">特效: 简</button>
+              <span class="card-meta-pill pill-real" id="atk-source-pill">V4 实烘</span>
+            </div>
           </div>
           <div class="stage-wrap">
             <canvas id="canvas-attack" class="pixel-canvas" width="280" height="200"></canvas>
             <div class="hud-label" id="atk-hud-move">charge_loop · 1/8</div>
-            <div class="hud-label right" id="atk-hud-timing">7fps · 3s</div>
+            <div class="hud-label right" id="atk-hud-timing">7fps · loop</div>
           </div>
-          <div class="move-strip" id="atk-strip" role="tablist" aria-label="打斗动作列表"></div>
+          <div class="move-strip atk-grid" id="atk-strip" role="tablist" aria-label="打斗动作列表"></div>
           <div class="controls-row">
             <div class="ctrl-group">
               <button class="ctrl-btn" id="atk-prev" type="button" aria-label="上一个动作">‹</button>
               <button class="ctrl-btn playing" id="atk-play" type="button" aria-label="播放或暂停">暂停</button>
               <button class="ctrl-btn" id="atk-next" type="button" aria-label="下一个动作">›</button>
             </div>
-            <span class="ctrl-readout" id="atk-readout">d=4 · 0f hitstop</span>
+            <span class="ctrl-readout" id="atk-readout">d=4 · 0f顿帧</span>
             <div class="ctrl-group" id="atk-speeds" aria-label="打斗播放倍速">
               <button class="ctrl-btn speed active" data-speed="1" type="button">1×</button>
               <button class="ctrl-btn speed" data-speed="0.5" type="button">0.5×</button>
@@ -535,21 +771,23 @@
           </div>
         </article>
 
-        <!-- 轮播 2：被击打轮播 -->
+        <!-- 轮播 2：被击打轮播（6段，2x3，纯单弧击飞 + 独立倒地 + 双起身） -->
         <article class="carousel-card hit-card" id="card-hit">
           <div class="card-head">
             <div class="card-title">
               <span class="dot hit" aria-hidden="true"></span>
               <span>被击打轮播</span>
             </div>
-            <span class="card-meta-pill pill-hit" id="hit-source-pill">零2D压扁</span>
+            <div class="card-head-right">
+              <span class="card-meta-pill pill-hit" id="hit-source-pill">V4 实烘 · 纯单弧</span>
+            </div>
           </div>
           <div class="stage-wrap">
             <canvas id="canvas-hit" class="pixel-canvas" width="280" height="200"></canvas>
             <div class="hud-label" id="hit-hud-move">hit · 1/4</div>
-            <div class="hud-label right" id="hit-hud-timing">16fps · 1s</div>
+            <div class="hud-label right" id="hit-hud-timing">14fps · Z=0px</div>
           </div>
-          <div class="move-strip" id="hit-strip" role="tablist" aria-label="被击打状态列表"></div>
+          <div class="move-strip hit-grid" id="hit-strip" role="tablist" aria-label="被击打状态列表"></div>
           <div class="controls-row">
             <div class="ctrl-group">
               <button class="ctrl-btn" id="hit-prev" type="button" aria-label="上一个受击状态">‹</button>
@@ -563,12 +801,29 @@
               <button class="ctrl-btn speed" data-speed="0.25" type="button">0.25×</button>
             </div>
           </div>
+          <div class="launch-lab-row" id="launch-lab-row" aria-label="击飞高度、浮空追击与撞击反弹测试">
+            <div class="lab-sub">
+              <span class="lab-label">高度</span>
+              <button class="preset-btn" data-h="36" type="button">低36</button>
+              <button class="preset-btn active" data-h="68" type="button">中68</button>
+              <button class="preset-btn" data-h="112" type="button">高112</button>
+              <button class="preset-btn" data-h="168" type="button">超168</button>
+              <input class="lab-slider" id="launch-h-slider" type="range" min="24" max="180" step="2" value="68" aria-label="自定义击飞高度" />
+              <span class="lab-val" id="launch-h-val">68px</span>
+            </div>
+            <div class="lab-sub">
+              <button class="lab-btn juggle" id="btn-juggle" type="button" title="浮空时点击可多次追击重挑 (0.86^n 衰减, 上限6次)">+浮空追击</button>
+              <span class="juggle-badge" id="juggle-badge">连击×0</span>
+              <button class="lab-btn pinball" id="btn-pinball" type="button" aria-pressed="false" title="开启右侧石柱与人靶B碰撞反弹与二次伤害测试">反弹测试: 关</button>
+              <span class="dmg-badge" id="pinball-dmg-badge"></span>
+            </div>
+          </div>
         </article>
       </section>
 
       <footer class="micro-foot">
         <span id="foot-status">纯横版 d=4 · 加载 .vwa 中…</span>
-        <span>Stage 1 横版先验收 · 签收后再扩 32 面 · <code>#597 V3</code> 含 11 段实烘；v2 包缺蓄力/冲刺标「暂代」</span>
+        <span>Stage 1 横版先验收 · 签收后再扩 32 面 · 默认 <code>泛白:关</code> / <code>launch_air</code> 纯单弧不悬空</span>
       </footer>
     </main>
 
@@ -577,7 +832,7 @@
         'use strict';
 
         // =====================================================================
-        // 1. Constants & Hero Roster (Pure d=4 Side View, Borderless L>=42)
+        // 1. Constants, 14-Clip V4 Contract & Hero Roster (Pure d=4, L >= 42)
         // =====================================================================
         const STAGE_W = 280;
         const STAGE_H = 200;
@@ -587,20 +842,77 @@
         const SIDE_DIR_IDX = 4; // Pure horizontal side view (90° right)
         const VWA_MAGIC = 0x31415756;
         const HITSTOP_DT = 1 / 60;
-        const GRAVITY = 940;
 
-        // Note: All sprite/VFX/dummy colors stay strictly L >= 42 (BT.601), zero #000000.
-        // Stage backdrop uses Duelyst cool slate (#141822) for razor silhouette pop.
+        // Global review toggles (USER RULE: zero white flash mixed into motion review by default!)
+        let whiteFlash = false;
+        // 'subtle' (default: crisp thin VFX clear of limbs) | 'off' (raw pixels only) | 'full' (full Duelyst flair)
+        let vfxMode = 'subtle';
+        const VFX_CYCLE = ['subtle', 'off', 'full'];
+        const VFX_LABEL = { subtle: '特效: 简', off: '特效: 关', full: '特效: 全' };
+
+        // Exact physics constants mirrored 1:1 from src/games/voidwalker/engine/pixelActionHitFeel.ts
+        const BALLISTIC_GRAVITY = 980;
+        const LAUNCH_HEIGHT_PRESETS = [36, 68, 112, 168];
+        const MIN_LAUNCH_HEIGHT_PX = 24;
+        const MAX_LAUNCH_HEIGHT_PX = 180;
+        const JUGGLE_HEIGHT_DECAY = 0.86;
+        const MAX_JUGGLE_HITS = 6;
+        const JUGGLE_HANG_TIME_SEC = 0.09;
+        const JUGGLE_GRAVITY_SCALE = 0.62;
+        const WALL_BOUNCE_RESTITUTION = 0.58;
+        const ACTOR_BOUNCE_RESTITUTION = 0.62;
+        const PINBALL_SELF_REBOUND_FRAC = 0.48;
+        const COLLISION_BASE_DAMAGE = 8;
+        const COLLISION_SPEED_SCALE = 0.06;
+        const WALL_SLAM_BASE_DAMAGE = 6;
+        const WALL_SLAM_SPEED_SCALE = 0.055;
+        const WALL_SLAM_MIN_SPEED = 140;
+        const BOWLING_MIN_SPEED = 110;
+        const ACTOR_PAIR_COOLDOWN_SEC = 0.22;
+        const LAUNCH_POP_THRESHOLD_SPEED = 195;
+        const LAUNCH_POP_HEIGHT_PX = 42;
+        const Z_VISUAL_SCALE = 0.40; // Maps 36/68/112/168px & air-juggles cleanly inside 200px stage!
+        const PINBALL_LEFT_WALL_X = 20;
+        const PINBALL_PILLAR_X = 236; // Right-side stone pillar inner rebound face
+        const PINBALL_PILLAR_W = 20;
+
+        let launchHeightPx = 68; // Default: 中 68
+        let pinballMode = false; // Default OFF for pristine single-target silhouette review
+
+        function computeLaunchVzForHeight(heightPx, gravity = BALLISTIC_GRAVITY) {
+          const safeG = Math.max(100, gravity);
+          const safeH = Math.max(18, Math.min(240, heightPx));
+          return Math.sqrt(2 * safeG * safeH);
+        }
+
+        function computeSecondaryCollisionDamage(impactSpeedPx, massKg, opts = {}) {
+          const minSpeed = opts.minSpeedPx ?? BOWLING_MIN_SPEED;
+          if (!Number.isFinite(impactSpeedPx) || impactSpeedPx < minSpeed) return 0;
+          const base = opts.baseDamage ?? COLLISION_BASE_DAMAGE;
+          const scale = opts.speedScale ?? COLLISION_SPEED_SCALE;
+          const massFactor = Math.max(0.45, Math.min(2.5, massKg / 70));
+          return Math.max(1, Math.min(180, Math.round((base + impactSpeedPx * scale) * massFactor)));
+        }
+
+        function getLaunchFlightDurSec(heightPx) {
+          const vz = computeLaunchVzForHeight(heightPx);
+          return (2 * vz) / BALLISTIC_GRAVITY;
+        }
+
+        function getLaunchTotalDurSec(heightPx) {
+          return 0.08 + getLaunchFlightDurSec(heightPx) + 0.12;
+        }
+
         const HEROES = [
           {
             key: '597',
             heroId: 597,
             label: '#597',
             name: '香水',
-            v3: true,
-            actionFile: 'assets/voidwalker/v2/action_597_v3.vwa',
-            socketsFile: 'assets/voidwalker/v2/action_597_v3.sockets.json',
-            townFile: 'assets/voidwalker/v2/town_597_v2.vwa',
+            v4: true,
+            actionFile: 'assets/voidwalker/v2/action_597_v4_d4.vwa',
+            socketsFile: 'assets/voidwalker/v2/action_597_v4_d4.sockets.json',
+            townFile: null,
             colors: { outer: '#5e6ee6', mid: '#72ebd4', core: '#f4fffc', echo: ['#424a78', '#5c6ae0', '#8fa2ff', '#e4faff'] },
           },
           {
@@ -608,7 +920,7 @@
             heroId: 630,
             label: '#630',
             name: '波霸',
-            v3: false,
+            v4: false,
             actionFile: 'assets/voidwalker/v2/action_630_v2.vwa',
             socketsFile: 'assets/voidwalker/v2/action_630_v2.sockets.json',
             townFile: 'assets/voidwalker/v2/town_630_v2.vwa',
@@ -619,7 +931,7 @@
             heroId: 631,
             label: '#631',
             name: '胶片',
-            v3: false,
+            v4: false,
             actionFile: 'assets/voidwalker/v2/action_631_v2.vwa',
             socketsFile: 'assets/voidwalker/v2/action_631_v2.sockets.json',
             townFile: 'assets/voidwalker/v2/town_631_v2.vwa',
@@ -630,7 +942,7 @@
             heroId: 632,
             label: '#632',
             name: '吹风',
-            v3: false,
+            v4: false,
             actionFile: 'assets/voidwalker/v2/action_632_v2.vwa',
             socketsFile: 'assets/voidwalker/v2/action_632_v2.sockets.json',
             townFile: 'assets/voidwalker/v2/town_632_v2.vwa',
@@ -641,7 +953,7 @@
             heroId: 636,
             label: '#636',
             name: '黑胶',
-            v3: false,
+            v4: false,
             actionFile: 'assets/voidwalker/v2/action_636_v2.vwa',
             socketsFile: 'assets/voidwalker/v2/action_636_v2.sockets.json',
             townFile: 'assets/voidwalker/v2/town_636_v2.vwa',
@@ -650,235 +962,334 @@
         ];
         const HERO_MAP = new Map(HEROES.map((h) => [h.key, h]));
 
-        // Carousel 1: Combat Moves (ordered per directive)
+        // Carousel 1: EXACTLY 8 crisp grounded attack moves matching action_597_v4_d4.vwa
         const ATTACK_MOVES = [
           {
             clip: 'charge_loop',
             label: '蓄力',
             fps: 7,
-            hold: '3s',
-            dur: 1.55,
-            frameTimes: null,
+            expectedFrames: 8,
+            hold: 'loop',
+            dur: 1.48,
+            heroStartX: 118,
+            dummyStartX: 214,
+            framePlan: null,
           },
           {
-            clip: 'atk_combo_1',
-            label: '轻击1',
-            fps: 16,
+            clip: 'atk_ranged',
+            label: '远程',
+            fps: 14,
+            expectedFrames: 6,
             hold: '1s',
-            dur: 0.72,
-            peakFrame: 2,
-            hitstop: 2,
-            shake: 2.5,
-            slash: { xOff: 18, yOff: 52, r: 52, a0: -1.35, a1: 0.72, thick: 12, life: 0.2, kind: 'arc' },
-            kbVx: 90,
-            launchVz: 0,
-            heavy: false,
-            // Duelyst anticipation hold -> 1f snap -> crisp follow-through settle
+            dur: 0.88,
+            heroStartX: 78,
+            dummyStartX: 212,
+            impacts: [
+              { frame: 2, kind: 'bolt', xOff: 44, yOff: 56, hitstop: 2, kbVx: 95, apexZ: 0, heavy: false },
+            ],
             framePlan: [
-              { f: 0, dur: 0.13 },
-              { f: 1, dur: 0.10 },
-              { f: 2, dur: 0.08, snap: true },
-              { f: 3, dur: 0.09 },
-              { f: 4, dur: 0.12 },
+              { f: 0, dur: 0.14 },
+              { f: 1, dur: 0.12 },
+              { f: 2, dur: 0.12 },
+              { f: 3, dur: 0.14 },
+              { f: 4, dur: 0.16 },
               { f: 5, dur: 0.20 },
             ],
           },
           {
-            clip: 'atk_combo_2',
-            label: '轻击2',
+            clip: 'atk_weapon_swing',
+            label: '挥击',
             fps: 14,
+            expectedFrames: 6,
             hold: '1s',
-            dur: 0.76,
-            peakFrame: 2,
-            hitstop: 3,
-            shake: 3.5,
-            slash: { xOff: 22, yOff: 58, r: 58, a0: -0.52, a1: 1.48, thick: 13, life: 0.21, kind: 'arc' },
-            kbVx: 135,
-            launchVz: 0,
-            heavy: false,
+            dur: 0.82,
+            heroStartX: 102,
+            dummyStartX: 196,
+            impacts: [
+              {
+                frame: 2,
+                kind: 'arc',
+                xOff: 34,
+                yOff: 54,
+                r: 42,
+                a0: -1.12,
+                a1: 0.86,
+                thick: 10,
+                life: 0.19,
+                hitstop: 2,
+                kbVx: 115,
+                apexZ: 0,
+                heavy: false,
+              },
+            ],
             framePlan: [
-              { f: 0, dur: 0.12 },
+              { f: 0, dur: 0.13 },
               { f: 1, dur: 0.11 },
-              { f: 2, dur: 0.09, snap: true },
-              { f: 3, dur: 0.10 },
-              { f: 4, dur: 0.13 },
+              { f: 2, dur: 0.10 },
+              { f: 3, dur: 0.12 },
+              { f: 4, dur: 0.15 },
               { f: 5, dur: 0.21 },
             ],
           },
           {
-            clip: 'atk_heavy_finisher',
-            label: '重击终结',
+            clip: 'atk_weapon_smash',
+            label: '扣杀',
             fps: 12,
+            expectedFrames: 8,
             hold: '2s',
-            dur: 1.18,
-            peakFrame: 3,
-            hitstop: 5,
-            shake: 5.5,
-            slash: { xOff: 18, yOff: 62, r: 58, a0: -1.72, a1: 1.08, thick: 15, life: 0.26, kind: 'arc' },
-            kbVx: 235,
-            launchVz: 240,
-            heavy: true,
+            dur: 1.12,
+            heroStartX: 100,
+            dummyStartX: 196,
+            impacts: [
+              {
+                frame: 3,
+                kind: 'arc',
+                xOff: 34,
+                yOff: 62,
+                r: 46,
+                a0: -1.48,
+                a1: 0.72,
+                thick: 12,
+                life: 0.22,
+                hitstop: 3,
+                kbVx: 155,
+                apexZ: 34,
+                heavy: true,
+              },
+            ],
             framePlan: [
-              { f: 0, dur: 0.15 },
-              { f: 1, dur: 0.12 },
-              { f: 2, dur: 0.11 },
-              { f: 3, dur: 0.09, snap: true },
-              { f: 4, dur: 0.10 },
-              { f: 5, dur: 0.12 },
+              { f: 0, dur: 0.14 },
+              { f: 1, dur: 0.13 },
+              { f: 2, dur: 0.12 },
+              { f: 3, dur: 0.11 },
+              { f: 4, dur: 0.12 },
+              { f: 5, dur: 0.14 },
               { f: 6, dur: 0.16 },
-              { f: 7, dur: 0.33 },
+              { f: 7, dur: 0.20 },
+            ],
+          },
+          {
+            clip: 'atk_punch_combo',
+            label: '拳击',
+            fps: 15,
+            expectedFrames: 6,
+            hold: '1s',
+            dur: 0.86,
+            heroStartX: 118,
+            dummyStartX: 186,
+            impacts: [
+              { frame: 2, kind: 'punch', xOff: 38, yOff: 56, hitstop: 1, kbVx: 55, apexZ: 0, heavy: false },
+              { frame: 4, kind: 'punch', xOff: 42, yOff: 54, hitstop: 2, kbVx: 120, apexZ: 0, heavy: true },
+            ],
+            framePlan: [
+              { f: 0, dur: 0.12 },
+              { f: 1, dur: 0.11 },
+              { f: 2, dur: 0.11 },
+              { f: 3, dur: 0.12 },
+              { f: 4, dur: 0.14 },
+              { f: 5, dur: 0.26 },
+            ],
+          },
+          {
+            clip: 'atk_kick',
+            label: '踢击',
+            fps: 14,
+            expectedFrames: 6,
+            hold: '1s',
+            dur: 0.88,
+            heroStartX: 114,
+            dummyStartX: 184,
+            impacts: [
+              { frame: 2, kind: 'kick', xOff: 42, yOff: 46, hitstop: 2, kbVx: 140, apexZ: 0, heavy: true },
+            ],
+            framePlan: [
+              { f: 0, dur: 0.14 },
+              { f: 1, dur: 0.12 },
+              { f: 2, dur: 0.14 },
+              { f: 3, dur: 0.13 },
+              { f: 4, dur: 0.14 },
+              { f: 5, dur: 0.21 },
+            ],
+          },
+          {
+            clip: 'atk_leg_sweep',
+            label: '扫腿',
+            fps: 13,
+            expectedFrames: 7,
+            hold: '1s',
+            dur: 1.02,
+            heroStartX: 116,
+            dummyStartX: 188,
+            impacts: [
+              { frame: 3, kind: 'sweep', xOff: 28, yOff: 10, r: 44, life: 0.20, hitstop: 2, kbVx: 105, apexZ: 22, heavy: true },
+            ],
+            framePlan: [
+              { f: 0, dur: 0.13 },
+              { f: 1, dur: 0.12 },
+              { f: 2, dur: 0.12 },
+              { f: 3, dur: 0.14 },
+              { f: 4, dur: 0.15 },
+              { f: 5, dur: 0.16 },
+              { f: 6, dur: 0.20 },
             ],
           },
           {
             clip: 'dash_attack',
-            label: '冲刺突击',
+            label: '冲刺',
             fps: 14,
+            expectedFrames: 6,
             hold: '1s',
             dur: 0.96,
-            peakFrame: 2,
-            hitstop: 4,
-            shake: 4.8,
-            slash: { xOff: 26, yOff: 68, r: 56, life: 0.22, kind: 'lance' },
-            kbVx: 215,
-            launchVz: 165,
-            heavy: true,
+            heroStartX: 58,
+            dummyStartX: 208,
+            lunge: { t0: 0.12, t1: 0.36, x0: 58, x1: 148 },
+            impacts: [
+              { frame: 2, kind: 'lance', xOff: 42, yOff: 56, r: 36, life: 0.20, hitstop: 3, kbVx: 155, apexZ: 28, heavy: true },
+            ],
             framePlan: [
-              { f: 0, dur: 0.14 },
-              { f: 1, dur: 0.09 },
-              { f: 2, dur: 0.11, snap: true },
-              { f: 3, dur: 0.12 },
-              { f: 4, dur: 0.16 },
-              { f: 5, dur: 0.34 },
+              { f: 0, dur: 0.12 },
+              { f: 1, dur: 0.10 },
+              { f: 2, dur: 0.14 },
+              { f: 3, dur: 0.15 },
+              { f: 4, dur: 0.19 },
+              { f: 5, dur: 0.26 },
             ],
           },
         ];
 
-        // Carousel 2: Hit / Reaction States (ordered per directive, ZERO 2D sprite squashing)
+        // Carousel 2: EXACTLY 6 crisp clips matching action_597_v4_d4.vwa (NO duplicate death!)
         const HIT_MOVES = [
           {
             clip: 'hit',
             label: '受击',
-            fps: 16,
-            hold: '1s',
+            fps: 14,
+            expectedFrames: 4,
             dur: 0.72,
+            heroStartX: 146,
+            heroEndX: 132,
             flashFrames: 2,
             hitstop: 2,
-            kbVx: -115,
-            launchVz: 0,
+            parabola: null,
             hasBolt: true,
-            boltAt: 0.07,
+            boltAt: 0.08,
             framePlan: [
-              { f: 0, dur: 0.08 },
-              { f: 1, dur: 0.13 },
-              { f: 2, dur: 0.17 },
-              { f: 3, dur: 0.34 },
+              { f: 0, dur: 0.10 },
+              { f: 1, dur: 0.16 },
+              { f: 2, dur: 0.20 },
+              { f: 3, dur: 0.26 },
             ],
           },
           {
             clip: 'stagger',
             label: '硬直',
             fps: 12,
-            hold: '2s',
-            dur: 0.92,
+            expectedFrames: 4,
+            dur: 0.90,
+            heroStartX: 158,
+            heroEndX: 128,
             flashFrames: 2,
-            hitstop: 3,
-            kbVx: -165,
-            launchVz: 0,
+            hitstop: 2,
+            parabola: null,
             hasBolt: true,
-            boltAt: 0.08,
+            boltAt: 0.09,
             framePlan: [
-              { f: 0, dur: 0.10 },
+              { f: 0, dur: 0.12 },
               { f: 1, dur: 0.24 },
-              { f: 2, dur: 0.24 },
-              { f: 3, dur: 0.34 },
+              { f: 2, dur: 0.26 },
+              { f: 3, dur: 0.28 },
             ],
           },
           {
-            clip: 'launch_fly',
-            label: '击飞弹地',
-            fps: 14,
-            hold: '2s',
-            dur: 1.28,
+            clip: 'launch_air',
+            label: '击飞·空中',
+            fps: 12,
+            expectedFrames: 6,
+            dur: 1.12,
+            heroStartX: 178,
+            heroEndX: 118,
             flashFrames: 2,
-            hitstop: 4,
-            kbVx: -150,
-            launchVz: 275,
+            // STRICTLY 0 hitstop inside launch_air -> ZERO mid-air freeze at 0.25x!
+            hitstop: 0,
+            // Single smooth monotonic closed-form parabola: 0 -> apexZ -> 0 (ZERO bounce, ZERO lying corpse!)
+            parabola: { t0: 0.10, t1: 1.00, apexZ: 48 },
             hasBolt: true,
-            boltAt: 0.07,
+            boltAt: 0.10,
+            framePlan: null,
+          },
+          {
+            clip: 'knockdown_ground',
+            label: '倒地·触地',
+            fps: 10,
+            expectedFrames: 6,
+            dur: 1.18,
+            heroStartX: 146,
+            heroEndX: 134,
+            slideDur: 0.34,
+            flashFrames: 0,
+            hitstop: 0,
+            // Strictly pinned to Z = 0 the ENTIRE clip!
+            parabola: null,
+            hasBolt: false,
             framePlan: [
-              { f: 0, dur: 0.08 },
+              { f: 0, dur: 0.14 },
               { f: 1, dur: 0.14 },
               { f: 2, dur: 0.16 },
-              { f: 3, dur: 0.20 },
-              { f: 4, dur: 0.26 },
-              { f: 5, dur: 0.44 },
+              { f: 3, dur: 0.18 },
+              { f: 4, dur: 0.24 },
+              { f: 5, dur: 0.32 },
             ],
           },
           {
-            clip: 'knockdown',
-            label: '倒地',
-            fps: 12,
-            hold: '3s',
-            dur: 1.15,
+            clip: 'getup_push',
+            label: '撑地蹲起',
+            fps: 11,
+            expectedFrames: 8,
+            dur: 1.30,
+            heroStartX: 140,
+            heroEndX: 140,
             flashFrames: 0,
             hitstop: 0,
-            kbVx: -42,
-            launchVz: 0,
+            parabola: null,
             hasBolt: false,
             framePlan: [
-              { f: 0, dur: 0.10 },
-              { f: 1, dur: 0.10 },
-              { f: 2, dur: 0.11 },
-              { f: 3, dur: 0.14 },
-              { f: 4, dur: 0.26 },
-              { f: 5, dur: 0.44 },
-            ],
-          },
-          {
-            clip: 'getup',
-            label: '起身',
-            fps: 12,
-            hold: '2s',
-            dur: 0.96,
-            flashFrames: 0,
-            hitstop: 0,
-            kbVx: 0,
-            launchVz: 0,
-            hasBolt: false,
-            framePlan: [
-              { f: 0, dur: 0.18 },
+              { f: 0, dur: 0.16 },
               { f: 1, dur: 0.14 },
               { f: 2, dur: 0.14 },
-              { f: 3, dur: 0.14 },
-              { f: 4, dur: 0.14 },
-              { f: 5, dur: 0.22 },
+              { f: 3, dur: 0.16 },
+              { f: 4, dur: 0.22 }, // clear grounded low squat hold
+              { f: 5, dur: 0.14 },
+              { f: 6, dur: 0.14 },
+              { f: 7, dur: 0.20 },
             ],
           },
           {
-            clip: 'death',
-            label: '战败',
-            fps: 10,
-            hold: '3s',
-            dur: 1.32,
-            flashFrames: 2,
-            hitstop: 4,
-            kbVx: -115,
-            launchVz: 145,
-            hasBolt: true,
-            boltAt: 0.08,
+            clip: 'getup_kipup',
+            label: '鲤鱼打挺',
+            fps: 13,
+            expectedFrames: 8,
+            dur: 1.18,
+            heroStartX: 140,
+            heroEndX: 140,
+            flashFrames: 0,
+            hitstop: 0,
+            // Baker already bakes +0.22m whip arch into f3 -> Z === 0 here (never double-lift!)
+            parabola: null,
+            hasBolt: false,
             framePlan: [
-              { f: 0, dur: 0.10 },
-              { f: 1, dur: 0.14 },
-              { f: 2, dur: 0.16 },
-              { f: 3, dur: 0.20 },
-              { f: 4, dur: 0.22 },
-              { f: 5, dur: 0.50 },
+              { f: 0, dur: 0.15 },
+              { f: 1, dur: 0.13 },
+              { f: 2, dur: 0.11 },
+              { f: 3, dur: 0.13 }, // explosive whip arch
+              { f: 4, dur: 0.14 }, // feet snap down to squat
+              { f: 5, dur: 0.18 }, // springy squat absorption
+              { f: 6, dur: 0.14 },
+              { f: 7, dur: 0.20 },
             ],
           },
         ];
 
         // =====================================================================
-        // 2. Pure-JS Lossless .vwa Binary Decoder (reused from action-lab.html)
+        // 2. Pure-JS Lossless .vwa Decoder (Supports storedDirCount: 1 OR 9+)
         // =====================================================================
         const utf8Decoder = new TextDecoder();
         const IS_LE = new Uint8Array(new Uint32Array([0x11223344]).buffer)[0] === 0x44;
@@ -976,8 +1387,8 @@
           const cellH = dv.getUint16(10, true);
           const pivotX = dv.getUint16(12, true);
           const pivotY = dv.getUint16(14, true);
-          const fullDirCount = bytes[16];
-          const storedDirCount = bytes[17];
+          const fullDirCount = Math.max(1, bytes[16]);
+          const storedDirCount = Math.max(1, bytes[17]);
           const clipCount = bytes[19];
           const totalStoredFrames = dv.getUint32(20, true);
           const rawPayloadLen = dv.getUint32(24, true);
@@ -1146,14 +1557,22 @@
           }
         }
 
-        function decodeVwaFrameToCanvas(atlas, clipName, dirIdx, frameIdx, targetCanvas, tintHex) {
-          const clip = atlas.clipByName.get(clipName);
-          if (!clip) return false;
-          const fullN = atlas.fullDirCount;
+        function resolveStoredDir(atlas, dirIdx) {
+          // Cleanly handles storedDirCount === 1 (Stage 1 pure d=4 pack) AND storedDirCount >= 9
+          if (atlas.storedDirCount <= 1) return { storedDir: 0, mirrored: false };
+          const fullN = Math.max(1, atlas.fullDirCount || 1);
           const normDir = ((dirIdx % fullN) + fullN) % fullN;
           const half = fullN >> 1;
           const mirrored = atlas.halfCircle && normDir > half;
-          const storedDir = mirrored ? fullN - normDir : Math.min(normDir, atlas.storedDirCount - 1);
+          const rawStored = mirrored ? fullN - normDir : normDir;
+          const storedDir = Math.max(0, Math.min(rawStored, atlas.storedDirCount - 1));
+          return { storedDir, mirrored };
+        }
+
+        function decodeVwaFrameToCanvas(atlas, clipName, dirIdx, frameIdx, targetCanvas, tintHex) {
+          const clip = atlas.clipByName.get(clipName);
+          if (!clip) return false;
+          const { storedDir, mirrored } = resolveStoredDir(atlas, dirIdx);
           const f = ((frameIdx % clip.frameCount) + clip.frameCount) % clip.frameCount;
           const trackBase = clip.firstFrameIndex + storedDir * clip.frameCount;
           const scr = atlas.scratch;
@@ -1210,8 +1629,8 @@
           return true;
         }
 
-        // Pack storage & preload all 5 .vwa packs
-        const packs = new Map(); // heroKey -> { action, town, sockets, status, err }
+        // Pack storage & preload all 5 packs (townFile only fetched for legacy v2 packs)
+        const packs = new Map();
         const spriteScratch = document.createElement('canvas');
         const tintScratch = document.createElement('canvas');
 
@@ -1219,20 +1638,18 @@
           const entry = { action: null, town: null, sockets: null, status: 'loading', err: null };
           packs.set(hero.key, entry);
           try {
-            const [aRes, tRes, sRes] = await Promise.all([
-              fetch(hero.actionFile),
-              fetch(hero.townFile),
-              fetch(hero.socketsFile),
-            ]);
+            const reqs = [fetch(hero.actionFile), fetch(hero.socketsFile)];
+            if (hero.townFile) reqs.push(fetch(hero.townFile));
+            const resList = await Promise.all(reqs);
+            const aRes = resList[0];
+            const sRes = resList[1];
+            const tRes = hero.townFile ? resList[2] : null;
             if (!aRes.ok) throw new Error(`${hero.actionFile} HTTP ${aRes.status}`);
-            if (!tRes.ok) throw new Error(`${hero.townFile} HTTP ${tRes.status}`);
-            const [aBuf, tBuf, sockets] = await Promise.all([
-              aRes.arrayBuffer(),
-              tRes.arrayBuffer(),
-              sRes.ok ? sRes.json() : Promise.resolve(null),
-            ]);
+            const aBuf = await aRes.arrayBuffer();
+            const sockets = sRes.ok ? await sRes.json() : null;
+            const townBuf = tRes && tRes.ok ? await tRes.arrayBuffer() : null;
             entry.action = decodeVwaAtlas(new Uint8Array(aBuf));
-            entry.town = decodeVwaAtlas(new Uint8Array(tBuf));
+            entry.town = townBuf ? decodeVwaAtlas(new Uint8Array(townBuf)) : null;
             entry.sockets = sockets;
             entry.status = 'ready';
           } catch (err) {
@@ -1241,23 +1658,57 @@
             console.error('[SideCombatReview]', hero.key, entry.err);
           }
           updateChrome();
+          renderBoth();
         }
 
-        // Honest clip resolver: uses real baked clip when present, clearly flags proxy fallback on v2 packs
+        // Honest clip resolver for BOTH V4 (14 native clips) and legacy v2 (9 clips, clamped safely!)
         function resolveClip(pack, logicalClip, frameHint) {
-          if (pack?.action?.clipByName.has(logicalClip)) {
-            return { atlas: pack.action, name: logicalClip, isProxy: false, forcedFrame: -1 };
+          const action = pack?.action;
+          if (!action) {
+            return { atlas: null, name: logicalClip, isProxy: true, forcedFrame: -1, maxFrame: 5, note: 'loading' };
           }
+          if (action.clipByName.has(logicalClip)) {
+            const cm = action.clipByName.get(logicalClip);
+            return { atlas: action, name: logicalClip, isProxy: false, forcedFrame: -1, maxFrame: cm.frameCount - 1, note: 'native' };
+          }
+          // Legacy v2 Attack proxies
           if (logicalClip === 'charge_loop') {
-            return { atlas: pack?.action, name: 'atk_heavy_finisher', isProxy: true, forcedFrame: 0 };
+            return { atlas: action, name: 'atk_heavy_finisher', isProxy: true, forcedFrame: 0, maxFrame: 0, note: 'v2_proxy' };
+          }
+          if (logicalClip === 'atk_ranged' || logicalClip === 'atk_punch_combo') {
+            const cm = action.clipByName.get('atk_combo_1');
+            return { atlas: action, name: 'atk_combo_1', isProxy: true, forcedFrame: -1, maxFrame: (cm?.frameCount ?? 6) - 1, note: 'v2_proxy' };
+          }
+          if (logicalClip === 'atk_weapon_swing' || logicalClip === 'atk_kick') {
+            const cm = action.clipByName.get('atk_combo_2');
+            return { atlas: action, name: 'atk_combo_2', isProxy: true, forcedFrame: -1, maxFrame: (cm?.frameCount ?? 6) - 1, note: 'v2_proxy' };
+          }
+          if (logicalClip === 'atk_weapon_smash' || logicalClip === 'atk_leg_sweep') {
+            const cm = action.clipByName.get('atk_heavy_finisher');
+            return { atlas: action, name: 'atk_heavy_finisher', isProxy: true, forcedFrame: -1, maxFrame: (cm?.frameCount ?? 8) - 1, note: 'v2_proxy' };
           }
           if (logicalClip === 'dash_attack') {
             if (frameHint <= 1 && pack?.town?.clipByName.has('run')) {
-              return { atlas: pack.town, name: 'run', isProxy: true, forcedFrame: frameHint === 0 ? 1 : 3 };
+              return { atlas: pack.town, name: 'run', isProxy: true, forcedFrame: frameHint === 0 ? 1 : 3, maxFrame: 5, note: 'v2_proxy' };
             }
-            return { atlas: pack?.action, name: 'atk_combo_1', isProxy: true, forcedFrame: frameHint <= 3 ? 2 : 3 };
+            return { atlas: action, name: 'atk_combo_1', isProxy: true, forcedFrame: frameHint <= 3 ? 2 : 3, maxFrame: 5, note: 'v2_proxy' };
           }
-          return { atlas: pack?.action, name: 'atk_combo_1', isProxy: true, forcedFrame: 0 };
+          // Legacy v2 Hit proxies:
+          // STRICTLY clamp launch_fly to f0..f4 so flat corpse f5 NEVER lifts into mid-air!
+          if (logicalClip === 'launch_air' && action.clipByName.has('launch_fly')) {
+            const cm = action.clipByName.get('launch_fly');
+            return { atlas: action, name: 'launch_fly', isProxy: true, forcedFrame: -1, maxFrame: Math.min(4, Math.max(0, cm.frameCount - 2)), note: 'v2_clamp_no_f5' };
+          }
+          if (logicalClip === 'knockdown_ground' && action.clipByName.has('knockdown')) {
+            const cm = action.clipByName.get('knockdown');
+            return { atlas: action, name: 'knockdown', isProxy: true, forcedFrame: -1, maxFrame: cm.frameCount - 1, note: 'v2_proxy' };
+          }
+          if ((logicalClip === 'getup_push' || logicalClip === 'getup_kipup') && action.clipByName.has('getup')) {
+            const cm = action.clipByName.get('getup');
+            return { atlas: action, name: 'getup', isProxy: true, forcedFrame: -1, maxFrame: cm.frameCount - 1, note: 'v2_proxy' };
+          }
+          const fallback = action.clips[0];
+          return { atlas: action, name: fallback.name, isProxy: true, forcedFrame: 0, maxFrame: 0, note: 'v2_fallback' };
         }
 
         // =====================================================================
@@ -1296,7 +1747,6 @@
         }
 
         function drawArenaBackdrop(ctx, accentHex, kind) {
-          // Cool Duelyst slate backdrop (#141822) — crisp readability, zero #000000
           const g = ctx.createLinearGradient(0, 0, 0, STAGE_H);
           g.addColorStop(0, '#141822');
           g.addColorStop(0.76, '#1a202f');
@@ -1304,21 +1754,19 @@
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, STAGE_W, STAGE_H);
 
-          // Subtle Duelyst-style background architectural monoliths (low contrast)
           for (let x = 22; x < STAGE_W; x += 58) {
             pxRect(ctx, x, 26, 16, GROUND_Y - 26, '#181d2a');
             pxRect(ctx, x, 26, 1, GROUND_Y - 26, '#232b3d');
           }
 
-          // Subtle rim glow band behind hero center so dark clothes pop cleanly
-          const rimX = kind === 'attack' ? 96 : 140;
+          const rimX = kind === 'attack' ? 104 : 140;
           const rg = ctx.createRadialGradient(rimX, GROUND_Y - 56, 8, rimX, GROUND_Y - 56, 92);
           rg.addColorStop(0, kind === 'attack' ? 'rgba(108, 229, 194, 0.11)' : 'rgba(242, 122, 114, 0.10)');
           rg.addColorStop(1, 'rgba(20, 24, 34, 0)');
           ctx.fillStyle = rg;
           ctx.fillRect(0, 0, STAGE_W, GROUND_Y);
 
-          // Subtle floor deck & tactical Duelyst lane ticks
+          // Crisp floor datum line & subtle tactical ticks
           pxRect(ctx, 0, GROUND_Y, STAGE_W, STAGE_H - GROUND_Y, '#1d2434');
           pxRect(ctx, 0, GROUND_Y, STAGE_W, 1, '#586a8c');
           pxRect(ctx, 0, GROUND_Y + 1, STAGE_W, 1, '#313d56');
@@ -1327,31 +1775,38 @@
             pxRect(ctx, x + 7, GROUND_Y - 2, 1, 2, '#3a4763');
           }
 
-          // Subtle accent pillar edges (wall-bounce boundary cue)
           pxRect(ctx, 0, GROUND_Y - 82, 2, 82, '#2d3850');
           pxRect(ctx, STAGE_W - 2, GROUND_Y - 82, 2, 82, '#2d3850');
           pxRect(ctx, kind === 'attack' ? 0 : STAGE_W - 2, GROUND_Y - 28, 2, 28, accentHex);
         }
 
-        function drawMultiBandCrescent(ctx, cx, cy, r, a0, a1, thick, colors, life01) {
-          const steps = 40;
-          const bands = [
-            { col: colors.outer, wMul: 1.0, rOff: -1 },
-            { col: colors.mid, wMul: 0.62, rOff: 1 },
-            { col: colors.core, wMul: 0.30, rOff: 3 },
-          ];
+        function drawMultiBandCrescent(ctx, cx, cy, r, a0, a1, thick, colors, life01, subtle) {
+          const steps = subtle ? 30 : 40;
+          const scaleW = subtle ? 0.52 : 1.0;
+          const bands = subtle
+            ? [
+                { col: colors.outer, wMul: 0.9, rOff: 0 },
+                { col: colors.mid, wMul: 0.55, rOff: 1 },
+                { col: colors.core, wMul: 0.28, rOff: 2 },
+              ]
+            : [
+                { col: colors.outer, wMul: 1.0, rOff: -1 },
+                { col: colors.mid, wMul: 0.62, rOff: 1 },
+                { col: colors.core, wMul: 0.30, rOff: 3 },
+              ];
           const fadeScale = Math.min(1, life01 * 1.45);
           ctx.save();
+          if (subtle) ctx.globalAlpha = 0.72;
           ctx.translate(Math.round(cx), Math.round(cy));
           for (const band of bands) {
             ctx.fillStyle = band.col;
             for (let i = 0; i <= steps; i++) {
               const t = i / steps;
               const taper = Math.sin(t * Math.PI);
-              if (taper < 0.08) continue;
+              if (taper < 0.1) continue;
               const ang = a0 + (a1 - a0) * t;
-              const rad = r + band.rOff + taper * 2;
-              const w = Math.max(1, Math.round(thick * band.wMul * taper * fadeScale));
+              const rad = r + band.rOff;
+              const w = Math.max(1, Math.round(thick * scaleW * band.wMul * taper * fadeScale));
               const px = Math.round(Math.cos(ang) * rad);
               const py = Math.round(Math.sin(ang) * rad);
               ctx.fillRect(px - Math.floor(w / 2), py - Math.floor(w / 2), w, w);
@@ -1360,82 +1815,123 @@
           ctx.restore();
         }
 
-        function drawDashLance(ctx, x, y, len, colors, tick) {
-          const jit = (tick % 2) ? 1 : -1;
-          for (let i = 0; i < len; i += 2) {
-            const t = i / len;
-            const hh = Math.max(1, Math.round((1 - t) * 7));
-            pxRect(ctx, x + i, y - hh, 2, hh * 2, colors.outer);
-            if (hh >= 3) pxRect(ctx, x + i, y - Math.floor(hh * 0.55), 2, Math.max(2, hh), colors.mid);
-            if (t > 0.22 && hh >= 2) pxRect(ctx, x + i, y - 1, 2, 2, colors.core);
-          }
-          pxRect(ctx, x + 14, y - 8 + jit, 9, 2, colors.mid);
-          pxRect(ctx, x + 14, y + 7 - jit, 9, 2, colors.mid);
-          pxRect(ctx, x + len - 3, y - 2, 8, 4, colors.core);
+        function drawSweepGroundArc(ctx, x, y, len, colors, life01, subtle) {
+          const w = Math.round(len * (0.65 + 0.35 * (1 - life01)));
+          ctx.save();
+          if (subtle) ctx.globalAlpha = 0.72;
+          pxRect(ctx, x, y - 1, w, subtle ? 2 : 3, colors.outer);
+          pxRect(ctx, x + 6, y, Math.max(6, w - 8), subtle ? 1 : 2, colors.mid);
+          pxRect(ctx, x + w - 12, y, 10, 1, colors.core);
+          ctx.restore();
         }
 
-        function drawChargeWindAndRing(ctx, cx, fy, tick, colors) {
-          // Ground wind ring
-          const rx = 26 + ((tick % 3) * 4);
-          for (let a = 0; a < 24; a++) {
-            const ang = (a / 24) * Math.PI * 2;
-            const px = Math.round(cx + Math.cos(ang) * rx);
-            const py = Math.round(fy - 1 + Math.sin(ang) * 6);
-            pxRect(ctx, px, py, (a % 3 === 0) ? 4 : 2, 2, a % 2 === 0 ? colors.mid : colors.outer);
+        function drawDashLance(ctx, x, y, len, colors, tick, subtle) {
+          const jit = (tick % 2) ? 1 : -1;
+          ctx.save();
+          if (subtle) ctx.globalAlpha = 0.72;
+          const maxH = subtle ? 3 : 6;
+          for (let i = 0; i < len; i += 2) {
+            const t = i / len;
+            const hh = Math.max(1, Math.round((1 - t) * maxH));
+            pxRect(ctx, x + i, y - hh, 2, hh * 2, colors.outer);
+            if (hh >= 2) pxRect(ctx, x + i, y - Math.floor(hh * 0.5), 2, Math.max(1, hh), colors.mid);
+            if (t > 0.25 && hh >= 1) pxRect(ctx, x + i, y, 2, 1, colors.core);
           }
-          // Orbiting diamond sigils behind/around torso
+          if (!subtle) {
+            pxRect(ctx, x + 10, y - 6 + jit, 7, 2, colors.mid);
+            pxRect(ctx, x + 10, y + 5 - jit, 7, 2, colors.mid);
+          }
+          pxRect(ctx, x + len - 2, y - 1, 6, 3, colors.core);
+          ctx.restore();
+        }
+
+        function drawChargeWindAndRing(ctx, cx, fy, tick, colors, subtle) {
+          // Subtle ground wind ring stays pinned on floor, never obscuring legs/torso
+          const rx = 24 + ((tick % 3) * 3);
+          ctx.save();
+          if (subtle) ctx.globalAlpha = 0.6;
+          for (let a = 0; a < 20; a++) {
+            const ang = (a / 20) * Math.PI * 2;
+            const px = Math.round(cx + Math.cos(ang) * rx);
+            const py = Math.round(fy - 1 + Math.sin(ang) * 5);
+            pxRect(ctx, px, py, (a % 4 === 0) ? 3 : 2, 1, a % 2 === 0 ? colors.mid : colors.outer);
+          }
+          ctx.restore();
+          if (subtle) {
+            // Only 2 tiny trailing motes far behind her back
+            for (let r = 0; r < 2; r++) {
+              const ry = fy - 42 - r * 26;
+              const phase = ((tick * 12 + r * 19) % 28);
+              const sx = cx - 26 - phase;
+              if (sx > 14) pxRect(ctx, sx - 12, ry, 10, 1, colors.mid);
+            }
+            return;
+          }
           for (let m = 0; m < 4; m++) {
             const ang = (m / 4) * Math.PI * 2 + tick * 0.42;
             const mx = Math.round(cx + Math.cos(ang) * 38);
             const my = Math.round(fy - 54 + Math.sin(ang) * 26);
-            pxRect(ctx, mx - 2, my - 2, 5, 5, colors.mid);
+            pxRect(ctx, mx - 2, my - 2, 4, 4, colors.mid);
             pxRect(ctx, mx - 1, my - 1, 2, 2, colors.core);
           }
-          // Horizontal billowing wind ribbons flying backward (-X)
-          for (let r = 0; r < 5; r++) {
-            const ry = fy - 18 - r * 17 + ((tick + r) % 3) * 2 - 2;
-            const len = 24 + (r % 3) * 14;
-            const phase = ((tick * 15 + r * 23) % 40);
-            const sx = cx - 4 - phase;
+          for (let r = 0; r < 4; r++) {
+            const ry = fy - 22 - r * 18 + ((tick + r) % 3) * 2 - 2;
+            const len = 20 + (r % 3) * 12;
+            const phase = ((tick * 14 + r * 23) % 36);
+            const sx = cx - 20 - phase;
             if (sx < 12) continue;
             pxRect(ctx, Math.max(6, sx - len), ry, Math.min(len, sx - 6), 2, r % 2 === 0 ? colors.core : colors.mid);
-            pxRect(ctx, Math.max(6, sx - Math.round(len * 0.65)), ry + 2, Math.round(len * 0.42), 1, colors.outer);
-          }
-          // Rising energy pixel motes
-          for (let m = 0; m < 6; m++) {
-            const mx = cx - 28 + ((m * 11 + tick * 5) % 56);
-            const my = fy - 6 - ((tick * 9 + m * 14) % 92);
-            pxRect(ctx, mx, my, 2, 4, m % 2 === 0 ? colors.core : colors.mid);
           }
         }
 
-        function drawStarburst(ctx, x, y, life01, colors, isCrit) {
+        function drawStarburst(ctx, x, y, life01, colors, isCrit, subtle) {
           if (life01 <= 0) return;
           const shrink = Math.min(1, life01 * 1.3);
-          const r = Math.round((isCrit ? 24 : 16) * (0.55 + (1 - life01) * 0.55));
-          const rays = isCrit ? 8 : 6;
+          const base = subtle ? (isCrit ? 11 : 8) : (isCrit ? 22 : 14);
+          const r = Math.round(base * (0.55 + (1 - life01) * 0.55));
+          const rays = subtle ? 4 : (isCrit ? 8 : 6);
+          ctx.save();
+          if (subtle) ctx.globalAlpha = 0.78;
           for (let i = 0; i < rays; i++) {
             const ang = (i / rays) * Math.PI * 2 + 0.16;
-            const len = r * (i % 2 === 0 ? 1.0 : 0.52) * shrink;
-            if (len < 3) continue;
-            pxLine(ctx, x + Math.cos(ang) * 3, y + Math.sin(ang) * 3, x + Math.cos(ang) * len, y + Math.sin(ang) * len, i % 2 === 0 ? colors.core : colors.mid, i % 2 === 0 ? 3 : 2);
+            const len = r * (i % 2 === 0 ? 1.0 : 0.56) * shrink;
+            if (len < 2) continue;
+            pxLine(ctx, x + Math.cos(ang) * 2, y + Math.sin(ang) * 2, x + Math.cos(ang) * len, y + Math.sin(ang) * len, i % 2 === 0 ? colors.core : colors.mid, subtle ? 1 : (i % 2 === 0 ? 3 : 2));
           }
-          if (life01 > 0.3) {
-            const cr = Math.max(3, Math.round((isCrit ? 7 : 5) * shrink));
+          if (!subtle && life01 > 0.3) {
+            const cr = Math.max(2, Math.round((isCrit ? 6 : 4) * shrink));
             pxEllipse(ctx, x, y, cr, cr, '#f7fbff');
           }
+          ctx.restore();
+        }
+
+        function drawImpactRing(ctx, x, y, life01, colors, subtle) {
+          const r = Math.round((subtle ? 6 : 10) + (1 - life01) * (subtle ? 6 : 10));
+          ctx.save();
+          if (subtle) ctx.globalAlpha = 0.75;
+          for (let a = 0; a < 12; a++) {
+            const ang = (a / 12) * Math.PI * 2;
+            pxRect(ctx, x + Math.cos(ang) * r, y + Math.sin(ang) * r, 2, 2, a % 2 === 0 ? colors.core : colors.mid);
+          }
+          ctx.restore();
+        }
+
+        function drawRangedShot(ctx, x, y, colors, subtle) {
+          pxRect(ctx, x - (subtle ? 6 : 12), y - 2, subtle ? 14 : 22, 3, colors.outer);
+          pxRect(ctx, x - (subtle ? 2 : 5), y - 1, subtle ? 12 : 18, 2, colors.mid);
+          pxRect(ctx, x + (subtle ? 7 : 10), y - 1, 5, 2, colors.core);
         }
 
         function drawHitDummy(ctx, d, tick) {
           const cx = Math.round(d.x);
           const fy = Math.round(GROUND_Y - Math.max(0, d.launchZ));
-          const flash = d.flashFrames > 0;
+          // Strictly honor global whiteFlash toggle!
+          const flash = whiteFlash && d.flashFrames > 0;
           const colA = flash ? '#f5fbff' : '#5e6b87';
           const colB = flash ? '#d8f4ff' : '#444e66';
           const colHi = flash ? '#ffffff' : '#94a5c2';
           const core = flash ? '#fff6de' : '#f27a72';
 
-          // Contact shadow pinned to floor
           const sh = Math.max(0.35, 1 - d.launchZ / 120);
           pxEllipse(ctx, cx, GROUND_Y + 1, Math.round(15 * sh), Math.round(3 * sh), '#2c364d');
 
@@ -1444,7 +1940,7 @@
           let crouch = 0;
           if (d.state === 'hit') { lean = 6; crouch = 2; }
           else if (d.state === 'stagger') { lean = 10; crouch = 4; }
-          else if (d.state === 'launch_fly') { rot = 0.8 + Math.sin(tick * 0.8) * 0.35; }
+          else if (d.state === 'launch_air') { rot = 0.72; }
           else { crouch = tick % 2; }
 
           ctx.save();
@@ -1459,13 +1955,11 @@
           const shY = hipY - 24;
           const shX = cx + lean;
 
-          // Legs (borderless, crisp L>=42)
           pxLine(ctx, cx - 5, hipY, cx - 9, fy - 4, colB, 6);
           pxLine(ctx, cx + 5, hipY, cx + 9, fy - 4, colA, 6);
           pxRect(ctx, cx - 13, fy - 5, 9, 5, colB);
           pxRect(ctx, cx + 5, fy - 5, 10, 5, colA);
 
-          // Torso armor
           pxRect(ctx, shX - 10, shY, 20, 25, colA);
           pxRect(ctx, shX - 10, shY, 20, 4, colHi);
           pxRect(ctx, shX + 2, shY + 2, 8, 21, colB);
@@ -1473,19 +1967,22 @@
           pxRect(ctx, shX + 8, shY - 2, 7, 10, colA);
           pxRect(ctx, shX - 4, shY + 8, 8, 5, core);
 
-          // Visor head
           pxRect(ctx, shX - 6, shY - 13, 13, 12, colA);
           pxRect(ctx, shX - 6, shY - 13, 13, 3, colHi);
           pxRect(ctx, shX - 5, shY - 8, 6, 3, core);
 
-          // Arms
-          const flail = d.state === 'launch_fly' || d.state === 'stagger';
+          const flail = d.state === 'launch_air' || d.state === 'stagger';
           pxLine(ctx, shX - 12, shY + 6, shX - (flail ? 20 : 16), shY + (flail ? -8 : 16), colB, 5);
           pxLine(ctx, shX + 12, shY + 6, shX + (flail ? 19 : 14), shY + (flail ? -6 : 15), colA, 5);
           ctx.restore();
         }
 
-        function drawIncomingStrikeBolt(ctx, x, y) {
+        function drawIncomingStrikeBolt(ctx, x, y, subtle) {
+          if (subtle) {
+            pxRect(ctx, x - 6, y - 2, 16, 4, '#f27a72');
+            pxRect(ctx, x - 10, y - 1, 8, 2, '#fff4e0');
+            return;
+          }
           pxRect(ctx, x - 6, y - 5, 22, 10, '#cf5c6e');
           pxRect(ctx, x - 11, y - 3, 24, 6, '#f27a72');
           pxRect(ctx, x - 13, y - 1, 10, 2, '#fff4e0');
@@ -1499,8 +1996,8 @@
           if (!ok) return false;
           const srcCanvas = solidTint ? tintScratch : spriteScratch;
           const dx = Math.round(anchorX - atlas.pivotX);
-          // Slight 5px lift keeps baked soles seated squarely on the crisp floor strip
-          const dy = Math.round(anchorY - 5 - atlas.pivotY);
+          const footLift = atlas.storedDirCount === 1 ? 3 : 6;
+          const dy = Math.round(anchorY - footLift - atlas.pivotY);
           ctx.save();
           if (alpha < 0.999) ctx.globalAlpha = alpha;
           ctx.drawImage(srcCanvas, dx, dy);
@@ -1513,16 +2010,37 @@
         // =====================================================================
         function spawnDust(list, x, y, count, col) {
           for (let i = 0; i < count; i++) {
+            const spread = ((i / Math.max(1, count - 1)) - 0.5) * 16;
             list.push({
-              x: x + (Math.random() - 0.5) * 14,
-              y: y - Math.random() * 4,
-              vx: (Math.random() - 0.5) * 72,
-              vy: -16 - Math.random() * 42,
-              size: (i % 2 === 0) ? 3 : 2,
+              x: x + spread,
+              y: y - (i % 3),
+              vx: spread * 4.2 + (i % 2 === 0 ? -12 : 12),
+              vy: -16 - (i % 4) * 9,
+              size: (i % 2 === 0) ? 2 : 3,
               col,
-              life: 0.28 + Math.random() * 0.2,
+              life: 0.24 + (i % 3) * 0.06,
             });
           }
+        }
+
+        function evalSingleParabola(para, t) {
+          if (!para) return 0;
+          if (t <= para.t0 || t >= para.t1) return 0;
+          const u = (t - para.t0) / (para.t1 - para.t0);
+          return para.apexZ * 4 * u * (1 - u);
+        }
+
+        function pickPlannedFrame(plan, t, frameCount, fps) {
+          const safeCount = Math.max(1, frameCount);
+          if (!plan) {
+            return Math.floor(t * fps) % safeCount;
+          }
+          let acc = 0;
+          for (let i = 0; i < plan.length; i++) {
+            acc += plan[i].dur;
+            if (t < acc) return Math.min(safeCount - 1, plan[i].f);
+          }
+          return Math.min(safeCount - 1, plan[plan.length - 1].f);
         }
 
         function createAttackSim() {
@@ -1533,6 +2051,7 @@
             t: 0,
             frameIdx: 0,
             frameCount: 8,
+            sourceClip: 'charge_loop',
             isProxy: false,
             hitstopFrames: 0,
             hitstopAcc: 0,
@@ -1542,13 +2061,24 @@
             shakeY: 0,
             tick: 0,
             tickAcc: 0,
-            hitFired: false,
-            heroX: 102,
+            firedImpacts: new Set(),
+            heroX: 118,
             echoes: [],
             echoTimer: 0,
-            dummy: { x: 196, vx: 0, launchZ: 0, launchVz: 0, state: 'idle', stateTimer: 0, flashFrames: 0, hasBounced: false },
-            slash: { active: false, life: 0, maxLife: 0.2, x: 0, y: 0, r: 50, a0: -1.2, a1: 0.8, thick: 12, kind: 'arc' },
-            star: { active: false, life: 0, maxLife: 0.2, x: 0, y: 0, crit: false },
+            shot: { active: false, x: 0, y: 0, targetX: 0 },
+            dummy: {
+              x: 214,
+              startX: 214,
+              vx: 0,
+              launchZ: 0,
+              parabola: null,
+              paraT: 0,
+              state: 'idle',
+              stateTimer: 0,
+              flashFrames: 0,
+            },
+            slash: { active: false, life: 0, maxLife: 0.2, x: 0, y: 0, r: 42, a0: -1.1, a1: 0.8, thick: 10, kind: 'arc' },
+            star: { active: false, life: 0, maxLife: 0.16, x: 0, y: 0, crit: false, kind: 'star' },
             particles: [],
           };
         }
@@ -1559,8 +2089,12 @@
             playing: true,
             speed: 1,
             t: 0,
+            settleT: 0,
             frameIdx: 0,
             frameCount: 4,
+            sourceClip: 'hit',
+            isProxy: false,
+            maxFrameClamp: 3,
             hitstopFrames: 0,
             hitstopAcc: 0,
             shakeAmp: 0,
@@ -1570,14 +2104,41 @@
             tick: 0,
             tickAcc: 0,
             hitFired: false,
+            landDustFired: false,
+            kipDustFired: false,
             heroX: 146,
-            vx: 0,
+            heroVx: 0,
             launchZ: 0,
             launchVz: 0,
-            hasBounced: false,
+            targetHeightPx: launchHeightPx,
+            eulerMode: false,
+            juggleCount: 0,
+            airHangTimerSec: 0,
             flashFrames: 0,
-            bolt: { active: false, x: 242, y: 112 },
-            star: { active: false, life: 0, maxLife: 0.2, x: 0, y: 0, crit: false },
+            wallSlamCooldownA: 0,
+            secondaryDmgA: 0,
+            wallBouncesA: 0,
+            pairCooldown: 0,
+            actorCollisions: 0,
+            pinballActive: false,
+            pillarFlash: 0,
+            dummyB: {
+              x: 158,
+              vx: 0,
+              launchZ: 0,
+              launchVz: 0,
+              radius: 16,
+              massKg: 70,
+              state: 'idle',
+              stateTimer: 0,
+              flashFrames: 0,
+              wallSlamCooldown: 0,
+              secondaryDmg: 0,
+              wallBounces: 0,
+            },
+            popups: [],
+            bolt: { active: false, x: 248, y: GROUND_Y - 54, dir: -1 },
+            star: { active: false, life: 0, maxLife: 0.18, x: 0, y: 0, crit: false },
             particles: [],
           };
         }
@@ -1592,61 +2153,139 @@
           const mv = ATTACK_MOVES[atkSim.moveIdx];
           atkSim.t = 0;
           atkSim.frameIdx = 0;
+          atkSim.frameCount = mv.expectedFrames;
           atkSim.hitstopFrames = 0;
           atkSim.hitstopAcc = 0;
           atkSim.shakeAmp = 0;
           atkSim.shakeX = 0;
           atkSim.shakeY = 0;
-          atkSim.hitFired = false;
+          atkSim.firedImpacts.clear();
           atkSim.echoes.length = 0;
           atkSim.echoTimer = 0;
+          atkSim.shot.active = false;
           atkSim.slash.active = false;
           atkSim.star.active = false;
           atkSim.particles.length = 0;
-          atkSim.heroX = mv.clip === 'dash_attack' ? 56 : mv.clip === 'charge_loop' ? 124 : 102;
+          atkSim.heroX = mv.heroStartX;
           atkSim.dummy = {
-            x: mv.clip === 'dash_attack' ? 204 : mv.clip === 'charge_loop' ? 214 : 184,
-            vx: 0, launchZ: 0, launchVz: 0, state: 'idle', stateTimer: 0, flashFrames: 0, hasBounced: false,
+            x: mv.dummyStartX,
+            startX: mv.dummyStartX,
+            vx: 0,
+            launchZ: 0,
+            parabola: null,
+            paraT: 0,
+            state: 'idle',
+            stateTimer: 0,
+            flashFrames: 0,
           };
+          const pack = packs.get(activeHeroKey);
+          const res = resolveClip(pack, mv.clip, 0);
+          atkSim.sourceClip = res.name;
+          atkSim.isProxy = res.isProxy;
+          atkSim.frameCount = res.atlas ? Math.max(1, res.maxFrame + 1) : mv.expectedFrames;
           updateChrome();
+        }
+
+        function resetHitMoveInto(sim, idx, heroKey, opts = {}) {
+          sim.moveIdx = ((idx % HIT_MOVES.length) + HIT_MOVES.length) % HIT_MOVES.length;
+          const mv = HIT_MOVES[sim.moveIdx];
+          const usePinball = typeof opts.pinballMode === 'boolean' ? opts.pinballMode : pinballMode;
+          const hPx = typeof opts.launchHeightPx === 'number' ? opts.launchHeightPx : launchHeightPx;
+          sim.t = 0;
+          sim.settleT = 0;
+          sim.frameIdx = 0;
+          sim.hitstopFrames = 0;
+          sim.hitstopAcc = 0;
+          sim.shakeAmp = 0;
+          sim.shakeX = 0;
+          sim.shakeY = 0;
+          sim.hitFired = false;
+          sim.landDustFired = false;
+          sim.kipDustFired = false;
+          sim.targetHeightPx = Math.max(MIN_LAUNCH_HEIGHT_PX, Math.min(MAX_LAUNCH_HEIGHT_PX, hPx));
+          sim.pinballActive = Boolean(usePinball && mv.parabola);
+          sim.eulerMode = sim.pinballActive;
+          sim.heroX = sim.pinballActive ? 74 : mv.heroStartX;
+          sim.heroVx = 0;
+          sim.launchZ = 0;
+          sim.launchVz = 0;
+          sim.juggleCount = 0;
+          sim.airHangTimerSec = 0;
+          sim.flashFrames = 0;
+          sim.wallSlamCooldownA = 0;
+          sim.secondaryDmgA = 0;
+          sim.wallBouncesA = 0;
+          sim.pairCooldown = 0;
+          sim.actorCollisions = 0;
+          sim.pillarFlash = 0;
+          sim.dummyB = {
+            x: 158,
+            vx: 0,
+            launchZ: 0,
+            launchVz: 0,
+            radius: 16,
+            massKg: 70,
+            state: 'idle',
+            stateTimer: 0,
+            flashFrames: 0,
+            wallSlamCooldown: 0,
+            secondaryDmg: 0,
+            wallBounces: 0,
+          };
+          sim.popups.length = 0;
+          sim.bolt = {
+            active: Boolean(mv.hasBolt),
+            x: sim.pinballActive ? 22 : 248,
+            y: GROUND_Y - 54,
+            dir: sim.pinballActive ? 1 : -1,
+          };
+          sim.star.active = false;
+          sim.particles.length = 0;
+          const pack = packs.get(heroKey);
+          const res = resolveClip(pack, mv.clip, 0);
+          sim.sourceClip = res.name;
+          sim.isProxy = res.isProxy;
+          sim.maxFrameClamp = res.atlas ? res.maxFrame : mv.expectedFrames - 1;
+          sim.frameCount = res.atlas ? Math.max(1, res.maxFrame + 1) : mv.expectedFrames;
         }
 
         function resetHitMove(idx) {
-          hitSim.moveIdx = ((idx % HIT_MOVES.length) + HIT_MOVES.length) % HIT_MOVES.length;
-          const mv = HIT_MOVES[hitSim.moveIdx];
-          hitSim.t = 0;
-          hitSim.frameIdx = 0;
-          hitSim.hitstopFrames = 0;
-          hitSim.hitstopAcc = 0;
-          hitSim.shakeAmp = 0;
-          hitSim.shakeX = 0;
-          hitSim.shakeY = 0;
-          hitSim.hitFired = false;
-          hitSim.heroX = mv.clip === 'launch_fly' || mv.clip === 'death' ? 164 : 146;
-          hitSim.vx = 0;
-          hitSim.launchZ = 0;
-          hitSim.launchVz = 0;
-          hitSim.hasBounced = false;
-          hitSim.flashFrames = 0;
-          hitSim.bolt = { active: Boolean(mv.hasBolt), x: 248, y: GROUND_Y - 54 };
-          hitSim.star.active = false;
-          hitSim.particles.length = 0;
-          if (mv.clip === 'knockdown' || mv.clip === 'getup') {
-            hitSim.heroX = 140;
-          }
+          resetHitMoveInto(hitSim, idx, activeHeroKey);
           updateChrome();
         }
 
-        function pickPlannedFrame(plan, t, fallbackCount, fps) {
-          if (!plan) {
-            return Math.floor(t * fps) % Math.max(1, fallbackCount);
+        function triggerDummyHit(imp, hero) {
+          const d = atkSim.dummy;
+          d.flashFrames = imp.heavy ? 3 : 2;
+          d.vx = imp.kbVx;
+          if (imp.apexZ > 0) {
+            d.parabola = { t0: 0, t1: 0.56, apexZ: imp.apexZ };
+            d.paraT = 0;
+            d.state = 'launch_air';
+          } else {
+            d.state = imp.heavy ? 'stagger' : 'hit';
+            d.stateTimer = 0.24;
           }
-          let acc = 0;
-          for (let i = 0; i < plan.length; i++) {
-            acc += plan[i].dur;
-            if (t < acc) return Math.min(fallbackCount - 1, plan[i].f);
+          atkSim.star = {
+            active: true,
+            life: imp.heavy ? 0.2 : 0.14,
+            maxLife: imp.heavy ? 0.2 : 0.14,
+            x: d.x - 8,
+            y: GROUND_Y - (imp.kind === 'sweep' ? 14 : imp.kind === 'kick' ? 46 : 54),
+            crit: imp.heavy,
+            kind: imp.kind === 'punch' ? 'ring' : 'star',
+          };
+          if (vfxMode !== 'off') {
+            spawnDust(atkSim.particles, d.x, GROUND_Y, imp.heavy ? 6 : 3, imp.kind === 'sweep' ? '#c6d2e8' : hero.colors.mid);
           }
-          return Math.min(fallbackCount - 1, plan[plan.length - 1].f);
+          if (vfxMode === 'full' && imp.heavy) {
+            atkSim.shakeAmp = 3.2;
+            atkSim.shakePhase = 0;
+          }
+          if (imp.hitstop > 0) {
+            atkSim.hitstopFrames = imp.hitstop;
+            atkSim.hitstopAcc = 0;
+          }
         }
 
         function stepAttackSim(rawDt) {
@@ -1663,7 +2302,6 @@
             atkSim.shakeAmp = 0; atkSim.shakeX = 0; atkSim.shakeY = 0;
           }
 
-          // Crisp 0fps hitstop freeze (2f-5f @ 60Hz)
           if (atkSim.hitstopFrames > 0) {
             atkSim.hitstopAcc += dt;
             while (atkSim.hitstopFrames > 0 && atkSim.hitstopAcc >= HITSTOP_DT) {
@@ -1681,10 +2319,10 @@
             const p = atkSim.particles[i];
             p.life -= dt;
             if (p.life <= 0) { atkSim.particles.splice(i, 1); continue; }
-            p.vy += 240 * dt;
+            p.vy += 220 * dt;
             p.x += p.vx * dt;
             p.y += p.vy * dt;
-            if (p.y > GROUND_Y) { p.y = GROUND_Y; p.vy *= -0.3; p.vx *= 0.6; }
+            if (p.y > GROUND_Y) { p.y = GROUND_Y; p.vy *= -0.25; p.vx *= 0.6; }
           }
 
           for (let i = atkSim.echoes.length - 1; i >= 0; i--) {
@@ -1692,7 +2330,6 @@
             if (atkSim.echoes[i].life <= 0) atkSim.echoes.splice(i, 1);
           }
 
-          // Stepped pixel cadence tick
           atkSim.tickAcc += dt;
           const stepInt = 1 / Math.max(4, mv.fps);
           while (atkSim.tickAcc >= stepInt) {
@@ -1701,100 +2338,100 @@
           }
 
           const pack = packs.get(activeHeroKey);
-          const realClip = pack?.action?.clipByName.get(mv.clip);
-          const fc = realClip ? realClip.frameCount : (mv.clip === 'charge_loop' ? 8 : 6);
+          const res = resolveClip(pack, mv.clip, atkSim.frameIdx);
+          atkSim.sourceClip = res.name;
+          atkSim.isProxy = res.isProxy;
+          const fc = res.atlas ? Math.max(1, res.maxFrame + 1) : mv.expectedFrames;
           atkSim.frameCount = fc;
-          atkSim.isProxy = !realClip;
 
           if (mv.clip === 'charge_loop') {
             atkSim.frameIdx = Math.floor(atkSim.t * mv.fps) % fc;
           } else {
             atkSim.frameIdx = pickPlannedFrame(mv.framePlan, atkSim.t, fc, mv.fps);
-            if (mv.clip === 'dash_attack') {
-              if (atkSim.t >= 0.14 && atkSim.t < 0.36) {
-                const u = (atkSim.t - 0.14) / 0.22;
-                atkSim.heroX = 64 + (1 - Math.pow(1 - u, 3)) * 88;
-                atkSim.echoTimer += dt;
-                if (atkSim.echoTimer >= 0.024 || atkSim.echoes.length === 0) {
-                  atkSim.echoTimer = 0;
-                  atkSim.echoes.unshift({ x: atkSim.heroX - 10, frame: atkSim.frameIdx, life: 0.32 });
-                  if (atkSim.echoes.length > 4) atkSim.echoes.pop();
+            if (mv.lunge) {
+              const { t0, t1, x0, x1 } = mv.lunge;
+              if (atkSim.t >= t0 && atkSim.t < t1) {
+                const u = (atkSim.t - t0) / (t1 - t0);
+                atkSim.heroX = x0 + (1 - Math.pow(1 - u, 3)) * (x1 - x0);
+                if (vfxMode !== 'off') {
+                  atkSim.echoTimer += dt;
+                  const maxEcho = vfxMode === 'full' ? 4 : 1;
+                  if (atkSim.echoTimer >= 0.032 || atkSim.echoes.length === 0) {
+                    atkSim.echoTimer = 0;
+                    atkSim.echoes.unshift({ x: atkSim.heroX - (vfxMode === 'full' ? 10 : 18), frame: atkSim.frameIdx, life: 0.24 });
+                    while (atkSim.echoes.length > maxEcho) atkSim.echoes.pop();
+                  }
                 }
-              } else if (atkSim.t >= 0.36) {
-                atkSim.heroX = 152;
+              } else if (atkSim.t >= t1) {
+                atkSim.heroX = x1;
               }
             }
-            if (!atkSim.hitFired && atkSim.frameIdx >= (mv.peakFrame ?? 2)) {
-              atkSim.hitFired = true;
-              const s = mv.slash;
-              atkSim.slash = {
-                active: true,
-                life: s.life,
-                maxLife: s.life,
-                x: atkSim.heroX + s.xOff,
-                y: GROUND_Y - s.yOff,
-                r: s.r,
-                a0: s.a0,
-                a1: s.a1,
-                thick: s.thick,
-                kind: s.kind,
-              };
-              atkSim.star = {
-                active: true,
-                life: mv.heavy ? 0.24 : 0.16,
-                maxLife: mv.heavy ? 0.24 : 0.16,
-                x: atkSim.dummy.x - 6,
-                y: GROUND_Y - 52,
-                crit: mv.heavy,
-              };
-              atkSim.dummy.flashFrames = mv.heavy ? 4 : 2;
-              atkSim.dummy.vx = mv.kbVx;
-              if (mv.launchVz > 0) {
-                atkSim.dummy.launchVz = mv.launchVz;
-                atkSim.dummy.launchZ = 2;
-                atkSim.dummy.state = 'launch_fly';
-                atkSim.dummy.hasBounced = false;
-              } else {
-                atkSim.dummy.state = mv.heavy ? 'stagger' : 'hit';
-                atkSim.dummy.stateTimer = 0.28;
-              }
-              atkSim.shakeAmp = mv.shake;
-              atkSim.shakePhase = 0;
-              atkSim.hitstopFrames = mv.hitstop;
-              atkSim.hitstopAcc = 0;
-              spawnDust(atkSim.particles, atkSim.dummy.x, GROUND_Y, mv.heavy ? 9 : 5, hero.colors.mid);
+
+            if (mv.impacts) {
+              mv.impacts.forEach((imp, ii) => {
+                if (atkSim.firedImpacts.has(ii) || atkSim.frameIdx < imp.frame) return;
+                atkSim.firedImpacts.add(ii);
+                if (imp.kind === 'bolt') {
+                  atkSim.shot = { active: true, x: atkSim.heroX + imp.xOff, y: GROUND_Y - imp.yOff, targetX: atkSim.dummy.x - 10, imp };
+                } else {
+                  if (imp.kind === 'arc' || imp.kind === 'lance' || imp.kind === 'sweep') {
+                    atkSim.slash = {
+                      active: true,
+                      life: imp.life,
+                      maxLife: imp.life,
+                      x: atkSim.heroX + imp.xOff,
+                      y: GROUND_Y - imp.yOff,
+                      r: imp.r,
+                      a0: imp.a0 ?? 0,
+                      a1: imp.a1 ?? 0,
+                      thick: imp.thick ?? 8,
+                      kind: imp.kind,
+                    };
+                  }
+                  triggerDummyHit(imp, hero);
+                }
+              });
             }
           }
 
-          // Step hit dummy ballistics (ZERO 2D squashing)
+          // Advance ranged bolt cleanly to dummy
+          if (atkSim.shot.active) {
+            atkSim.shot.x += 520 * dt;
+            if (atkSim.shot.x >= atkSim.shot.targetX) {
+              const imp = atkSim.shot.imp;
+              atkSim.shot.active = false;
+              if (imp) triggerDummyHit(imp, hero);
+            }
+          }
+
+          // Single smooth closed-form dummy parabola (ZERO mid-air bounce!)
           const d = atkSim.dummy;
           if (d.flashFrames > 0) d.flashFrames--;
-          if (d.state === 'launch_fly' || d.launchZ > 0 || d.launchVz !== 0) {
-            d.launchVz -= GRAVITY * dt;
-            d.launchZ += d.launchVz * dt;
-            if (d.launchZ <= 0) {
-              const imp = Math.abs(d.launchVz);
+          if (d.parabola) {
+            d.paraT += dt;
+            if (d.paraT >= d.parabola.t1) {
               d.launchZ = 0;
-              if (!d.hasBounced && imp > 110) {
-                d.launchVz = imp * 0.36;
-                d.hasBounced = true;
-                spawnDust(atkSim.particles, d.x, GROUND_Y, 6, '#c6d2e8');
-              } else {
-                d.launchVz = 0;
-                d.state = 'hit';
-                d.stateTimer = 0.2;
-              }
+              d.parabola = null;
+              d.state = 'hit';
+              d.stateTimer = 0.16;
+              if (vfxMode !== 'off') spawnDust(atkSim.particles, d.x, GROUND_Y, 4, '#c6d2e8');
+            } else {
+              d.launchZ = evalSingleParabola(d.parabola, d.paraT);
             }
-          } else if (d.stateTimer > 0) {
-            d.stateTimer -= dt;
-            if (d.stateTimer <= 0) d.state = 'idle';
+          } else {
+            d.launchZ = 0;
+            if (d.stateTimer > 0) {
+              d.stateTimer -= dt;
+              if (d.stateTimer <= 0) d.state = 'idle';
+            }
           }
+
           if (Math.abs(d.vx) > 4) {
             d.x += d.vx * dt;
-            d.vx *= Math.max(0, 1 - (d.launchZ > 0 ? 1.0 : 5.6) * dt);
+            d.vx *= Math.max(0, 1 - (d.launchZ > 0 ? 1.4 : 5.6) * dt);
             if (d.x > WALL_RIGHT - 16) {
               d.x = WALL_RIGHT - 16;
-              d.vx = d.vx > 90 ? -d.vx * 0.4 : 0;
+              d.vx = 0;
             }
           }
 
@@ -1803,109 +2440,399 @@
           }
         }
 
-        function stepHitSim(rawDt) {
-          const dt = Math.min(0.05, rawDt) * hitSim.speed;
-          const mv = HIT_MOVES[hitSim.moveIdx];
+        function spawnPopup(sim, x, y, text, col) {
+          sim.popups.push({ x, y, vy: -34, text, col, life: 0.92, maxLife: 0.92 });
+          if (sim.popups.length > 8) sim.popups.shift();
+        }
 
-          if (hitSim.shakeAmp > 0.05) {
-            hitSim.shakePhase += dt * 165;
-            hitSim.shakeAmp *= Math.exp(-11 * dt);
-            hitSim.shakeX = Math.cos(hitSim.shakePhase) * hitSim.shakeAmp;
-            hitSim.shakeY = Math.sin(hitSim.shakePhase * 1.35) * hitSim.shakeAmp * 0.55;
+        function triggerAirJuggleInto(sim) {
+          const mv = HIT_MOVES[sim.moveIdx];
+          if (!mv.parabola) return false;
+          if (sim.launchZ <= 0.5 || sim.juggleCount >= MAX_JUGGLE_HITS) return false;
+          // If currently in closed-form parabola, seamlessly convert to Euler mode at exact live state
+          if (!sim.eulerMode) {
+            const flightDur = getLaunchFlightDurSec(sim.targetHeightPx);
+            const u = Math.max(0, Math.min(1, (sim.t - 0.08) / Math.max(0.01, flightDur)));
+            const { heroStartX, heroEndX } = mv;
+            sim.heroVx = (heroEndX - heroStartX) / Math.max(0.2, flightDur);
+            sim.eulerMode = true;
+            sim.launchZ = Math.max(2, sim.launchZ);
+            // keep position smooth
+            sim.heroX = heroStartX + (heroEndX - heroStartX) * u;
+          }
+          sim.juggleCount += 1;
+          sim.settleT = 0;
+          const decayFactor = Math.pow(JUGGLE_HEIGHT_DECAY, Math.max(0, sim.juggleCount - 1));
+          const baseVz = computeLaunchVzForHeight(sim.targetHeightPx);
+          const minPopVz = computeLaunchVzForHeight(26);
+          const popVz = Math.max(minPopVz, baseVz * decayFactor);
+          sim.launchVz = popVz;
+          sim.airHangTimerSec = JUGGLE_HANG_TIME_SEC;
+          sim.flashFrames = 2;
+          sim.frameIdx = 1 + ((sim.juggleCount - 1) % 3);
+          const vyPx = GROUND_Y - Math.round(sim.launchZ * Z_VISUAL_SCALE) - 42;
+          spawnPopup(sim, sim.heroX, Math.max(26, vyPx), `追击×${sim.juggleCount}`, '#ffaaa3');
+          sim.star = {
+            active: true,
+            life: 0.14,
+            maxLife: 0.14,
+            x: sim.heroX + 4,
+            y: Math.max(28, GROUND_Y - Math.round(sim.launchZ * Z_VISUAL_SCALE) - 28),
+            crit: true,
+          };
+          if (vfxMode !== 'off') spawnDust(sim.particles, sim.heroX, GROUND_Y, 4, '#f27a72');
+          return true;
+        }
+
+        function stepWallBounce(sim, x, vx, z, radius, massKg, isHero) {
+          const minX = (sim.pinballActive ? PINBALL_LEFT_WALL_X : WALL_LEFT + 12) + radius;
+          const maxX = (sim.pinballActive ? PINBALL_PILLAR_X : WALL_RIGHT - 12) - radius;
+          let nextX = x;
+          let nextVx = vx;
+          let hitSide = 0;
+          if (x < minX) { nextX = minX; hitSide = 1; }
+          else if (x > maxX) { nextX = maxX; hitSide = -1; }
+          if (hitSide !== 0) {
+            const spd = Math.abs(vx);
+            const cd = isHero ? sim.wallSlamCooldownA : sim.dummyB.wallSlamCooldown;
+            if (sim.pinballActive && spd >= WALL_SLAM_MIN_SPEED && cd <= 0) {
+              const dmg = computeSecondaryCollisionDamage(spd * 0.9, massKg, {
+                minSpeedPx: WALL_SLAM_MIN_SPEED * 0.5,
+                baseDamage: WALL_SLAM_BASE_DAMAGE,
+                speedScale: WALL_SLAM_SPEED_SCALE,
+              });
+              const rebound = Math.max(85, spd * WALL_BOUNCE_RESTITUTION);
+              nextVx = hitSide * rebound;
+              const py = Math.max(28, GROUND_Y - Math.round(z * Z_VISUAL_SCALE) - 52);
+              if (isHero) {
+                sim.wallSlamCooldownA = 0.25;
+                sim.secondaryDmgA += dmg;
+                sim.wallBouncesA += 1;
+              } else {
+                sim.dummyB.wallSlamCooldown = 0.25;
+                sim.dummyB.secondaryDmg += dmg;
+                sim.dummyB.wallBounces += 1;
+              }
+              if (hitSide < 0) sim.pillarFlash = 0.22;
+              spawnPopup(sim, hitSide < 0 ? maxX - 2 : minX + 20, Math.max(30, py - 34), `墙撞-${dmg}`, '#f0c978');
+              if (vfxMode !== 'off') spawnDust(sim.particles, hitSide < 0 ? PINBALL_PILLAR_X - 2 : PINBALL_LEFT_WALL_X + 2, Math.max(40, GROUND_Y - Math.round(z * Z_VISUAL_SCALE) - 24), 6, '#f0c978');
+            } else {
+              nextVx = 0;
+            }
+          }
+          return { x: nextX, vx: nextVx };
+        }
+
+        function resolvePinballActorCollision(sim) {
+          if (!sim.pinballActive || !sim.hitFired) return;
+          const b = sim.dummyB;
+          const dz = Math.abs(sim.launchZ - b.launchZ);
+          if (dz > 180) return;
+          const dx = b.x - sim.heroX;
+          const minDist = 16 + b.radius;
+          const dist = Math.abs(dx);
+          if (dist >= minDist) return;
+
+          const spdA = Math.abs(sim.heroVx);
+          const spdB = Math.abs(b.vx);
+          if (spdA < BOWLING_MIN_SPEED && spdB < BOWLING_MIN_SPEED) return;
+
+          const nx = dx >= 0 ? 1 : -1;
+          const overlap = minDist - dist;
+          if (overlap > 0.01) {
+            sim.heroX -= nx * (overlap * 0.5);
+            b.x += nx * (overlap * 0.5);
+          }
+          if (sim.pairCooldown > 0) return;
+          sim.pairCooldown = ACTOR_PAIR_COOLDOWN_SEC;
+
+          const closing = -(b.vx - sim.heroVx) * nx;
+          const impactSpeed = Math.max(closing, Math.max(spdA, spdB) * 0.85);
+          if (impactSpeed < BOWLING_MIN_SPEED) return;
+
+          // Arcade pinball: flying mover visibly bounces BACK, bystander rockets forward!
+          const aIsFaster = spdA >= spdB;
+          const dirX = aIsFaster ? nx : -nx;
+          const selfBounce = Math.max(95, impactSpeed * PINBALL_SELF_REBOUND_FRAC * ACTOR_BOUNCE_RESTITUTION);
+          const transferSpeed = Math.max(120, impactSpeed * (0.72 + ACTOR_BOUNCE_RESTITUTION * 0.18));
+
+          if (aIsFaster) {
+            sim.heroVx = -dirX * selfBounce;
+            b.vx += dirX * transferSpeed;
           } else {
-            hitSim.shakeAmp = 0; hitSim.shakeX = 0; hitSim.shakeY = 0;
+            b.vx = -dirX * selfBounce;
+            sim.heroVx += dirX * transferSpeed;
           }
 
-          if (hitSim.hitstopFrames > 0) {
-            hitSim.hitstopAcc += dt;
-            while (hitSim.hitstopFrames > 0 && hitSim.hitstopAcc >= HITSTOP_DT) {
-              hitSim.hitstopAcc -= HITSTOP_DT;
-              hitSim.hitstopFrames--;
+          const dmg = computeSecondaryCollisionDamage(impactSpeed, 70, {
+            minSpeedPx: BOWLING_MIN_SPEED,
+            baseDamage: COLLISION_BASE_DAMAGE,
+            speedScale: COLLISION_SPEED_SCALE,
+          });
+          sim.secondaryDmgA += dmg;
+          b.secondaryDmg += dmg;
+          sim.actorCollisions += 1;
+          sim.flashFrames = 2;
+          b.flashFrames = 3;
+
+          if (impactSpeed >= LAUNCH_POP_THRESHOLD_SPEED) {
+            const target = aIsFaster ? b : null;
+            if (target && target.state !== 'launch_air') {
+              target.state = 'launch_air';
+              target.launchVz = Math.max(target.launchVz, computeLaunchVzForHeight(LAUNCH_POP_HEIGHT_PX));
+              if (target.launchZ <= 0.5) target.launchZ = 2;
+            } else if (!target) {
+              sim.launchVz = Math.max(sim.launchVz, computeLaunchVzForHeight(LAUNCH_POP_HEIGHT_PX));
+            }
+          } else if (b.state === 'idle') {
+            b.state = 'stagger';
+            b.stateTimer = 0.36;
+          }
+
+          const midX = (sim.heroX + b.x) * 0.5;
+          const midY = Math.max(28, GROUND_Y - Math.round(Math.max(sim.launchZ, b.launchZ) * Z_VISUAL_SCALE) - 52);
+          spawnPopup(sim, sim.heroX - 6, midY - 4, `-${dmg}`, '#ff938b');
+          spawnPopup(sim, b.x - 10, midY + 12, `-${dmg}`, '#6ce5c2');
+          sim.star = { active: true, life: 0.16, maxLife: 0.16, x: midX, y: Math.max(30, GROUND_Y - Math.round(b.launchZ * Z_VISUAL_SCALE) - 36), crit: true };
+          if (vfxMode !== 'off') spawnDust(sim.particles, midX, GROUND_Y, 6, '#6ce5c2');
+        }
+
+        function stepHitSimInto(sim, rawDt, heroKey, allowAutoNext) {
+          const dt = Math.min(0.05, rawDt) * sim.speed;
+          const mv = HIT_MOVES[sim.moveIdx];
+
+          if (sim.shakeAmp > 0.05) {
+            sim.shakePhase += dt * 165;
+            sim.shakeAmp *= Math.exp(-11 * dt);
+            sim.shakeX = Math.cos(sim.shakePhase) * sim.shakeAmp;
+            sim.shakeY = Math.sin(sim.shakePhase * 1.35) * sim.shakeAmp * 0.55;
+          } else {
+            sim.shakeAmp = 0; sim.shakeX = 0; sim.shakeY = 0;
+          }
+
+          // Only grounded hits (hit/stagger) may hitstop; launch_air STRICTLY has hitstop === 0!
+          if (!mv.parabola && sim.hitstopFrames > 0) {
+            sim.hitstopAcc += dt;
+            while (sim.hitstopFrames > 0 && sim.hitstopAcc >= HITSTOP_DT) {
+              sim.hitstopAcc -= HITSTOP_DT;
+              sim.hitstopFrames--;
             }
             return;
           }
 
-          hitSim.t += dt;
-          if (hitSim.star.active) { hitSim.star.life -= dt; if (hitSim.star.life <= 0) hitSim.star.active = false; }
-          if (hitSim.flashFrames > 0) hitSim.flashFrames--;
+          sim.t += dt;
+          if (sim.star.active) { sim.star.life -= dt; if (sim.star.life <= 0) sim.star.active = false; }
+          if (sim.flashFrames > 0) sim.flashFrames--;
+          if (sim.wallSlamCooldownA > 0) sim.wallSlamCooldownA = Math.max(0, sim.wallSlamCooldownA - dt);
+          if (sim.pairCooldown > 0) sim.pairCooldown = Math.max(0, sim.pairCooldown - dt);
+          if (sim.pillarFlash > 0) sim.pillarFlash = Math.max(0, sim.pillarFlash - dt);
 
-          for (let i = hitSim.particles.length - 1; i >= 0; i--) {
-            const p = hitSim.particles[i];
+          for (let i = sim.particles.length - 1; i >= 0; i--) {
+            const p = sim.particles[i];
             p.life -= dt;
-            if (p.life <= 0) { hitSim.particles.splice(i, 1); continue; }
-            p.vy += 240 * dt;
+            if (p.life <= 0) { sim.particles.splice(i, 1); continue; }
+            p.vy += 220 * dt;
             p.x += p.vx * dt;
             p.y += p.vy * dt;
-            if (p.y > GROUND_Y) { p.y = GROUND_Y; p.vy *= -0.3; p.vx *= 0.6; }
+            if (p.y > GROUND_Y) { p.y = GROUND_Y; p.vy *= -0.25; p.vx *= 0.6; }
           }
 
-          hitSim.tickAcc += dt;
+          for (let i = sim.popups.length - 1; i >= 0; i--) {
+            const pp = sim.popups[i];
+            pp.life -= dt;
+            if (pp.life <= 0) { sim.popups.splice(i, 1); continue; }
+            pp.y += pp.vy * dt;
+            pp.vy *= Math.max(0, 1 - 2.6 * dt);
+          }
+
+          sim.tickAcc += dt;
           const stepInt = 1 / Math.max(4, mv.fps);
-          while (hitSim.tickAcc >= stepInt) {
-            hitSim.tickAcc -= stepInt;
-            hitSim.tick++;
+          while (sim.tickAcc >= stepInt) {
+            sim.tickAcc -= stepInt;
+            sim.tick++;
           }
 
-          const pack = packs.get(activeHeroKey);
-          const realClip = pack?.action?.clipByName.get(mv.clip);
-          const fc = realClip ? realClip.frameCount : 6;
-          hitSim.frameCount = fc;
+          const pack = packs.get(heroKey);
+          const res = resolveClip(pack, mv.clip, sim.frameIdx);
+          sim.sourceClip = res.name;
+          sim.isProxy = res.isProxy;
+          sim.maxFrameClamp = res.atlas ? res.maxFrame : mv.expectedFrames - 1;
+          const fc = res.atlas ? Math.max(1, res.maxFrame + 1) : mv.expectedFrames;
+          sim.frameCount = fc;
 
-          if (hitSim.bolt.active && !hitSim.hitFired) {
-            hitSim.bolt.x -= 640 * dt;
+          // Incoming bolt visual lead-in
+          const boltDur = mv.boltAt || 0.08;
+          if (sim.bolt.active && !sim.hitFired) {
+            const uBolt = Math.min(1, sim.t / Math.max(0.01, boltDur));
+            const bStart = sim.pinballActive ? 18 : 248;
+            const bEnd = sim.pinballActive ? sim.heroX - 12 : sim.heroX + 12;
+            sim.bolt.x = bStart + (bEnd - bStart) * uBolt;
           }
-          if (mv.hasBolt && !hitSim.hitFired && (hitSim.t >= mv.boltAt || hitSim.bolt.x <= hitSim.heroX + 16)) {
-            hitSim.hitFired = true;
-            hitSim.bolt.active = false;
-            hitSim.flashFrames = mv.flashFrames;
-            hitSim.vx = mv.kbVx;
-            hitSim.launchVz = mv.launchVz;
-            if (mv.launchVz > 0) hitSim.launchZ = 2;
-            hitSim.star = {
+          if (mv.hasBolt && !sim.hitFired && sim.t >= boltDur) {
+            sim.hitFired = true;
+            sim.bolt.active = false;
+            sim.flashFrames = mv.flashFrames || 0;
+            sim.star = {
               active: true,
-              life: 0.18,
-              maxLife: 0.18,
-              x: hitSim.heroX + 10,
+              life: 0.16,
+              maxLife: 0.16,
+              x: sim.heroX + (sim.pinballActive ? -8 : 10),
               y: GROUND_Y - 52,
-              crit: mv.clip === 'launch_fly' || mv.clip === 'death',
+              crit: Boolean(mv.parabola),
             };
-            hitSim.shakeAmp = mv.clip === 'launch_fly' || mv.clip === 'death' ? 4.8 : 2.8;
-            hitSim.shakePhase = 0;
-            hitSim.hitstopFrames = mv.hitstop;
-            hitSim.hitstopAcc = 0;
-            spawnDust(hitSim.particles, hitSim.heroX, GROUND_Y, 8, '#f27a72');
+            if (mv.parabola && sim.pinballActive) {
+              sim.launchVz = computeLaunchVzForHeight(sim.targetHeightPx);
+              sim.launchZ = 2;
+              sim.heroVx = 278; // Fast horizontal launch right into 人靶B & stone pillar!
+            }
+            if (vfxMode === 'full' && mv.parabola) {
+              sim.shakeAmp = 3.0;
+              sim.shakePhase = 0;
+            }
+            if (!mv.parabola && mv.hitstop > 0) {
+              sim.hitstopFrames = mv.hitstop;
+              sim.hitstopAcc = 0;
+            }
+            if (vfxMode !== 'off') spawnDust(sim.particles, sim.heroX, GROUND_Y, 5, '#f27a72');
           }
 
-          // Hero parabolic bounce & knockback (ZERO 2D squashing!)
-          if (hitSim.launchZ > 0 || hitSim.launchVz !== 0) {
-            hitSim.launchVz -= GRAVITY * dt;
-            hitSim.launchZ += hitSim.launchVz * dt;
-            if (hitSim.launchZ <= 0) {
-              const imp = Math.abs(hitSim.launchVz);
-              hitSim.launchZ = 0;
-              if (!hitSim.hasBounced && imp > 115) {
-                hitSim.launchVz = imp * 0.36;
-                hitSim.hasBounced = true;
-                spawnDust(hitSim.particles, hitSim.heroX, GROUND_Y, 7, '#cfd8ea');
+          if (mv.parabola) {
+            const t0 = boltDur;
+            if (!sim.eulerMode) {
+              // Standard pristine single-arc closed-form parabola driven by vz = sqrt(2 * g * h)
+              // ZERO mid-air freeze, ZERO ground bounce, identical curve at 1x / 0.5x / 0.25x!
+              const flightDur = getLaunchFlightDurSec(sim.targetHeightPx);
+              const t1 = t0 + flightDur;
+              if (sim.t <= t0 || sim.t >= t1) {
+                sim.launchZ = 0;
               } else {
-                hitSim.launchVz = 0;
+                const u = (sim.t - t0) / flightDur;
+                sim.launchZ = sim.targetHeightPx * 4 * u * (1 - u);
+              }
+              const uPos = Math.max(0, Math.min(1, (sim.t - t0) / Math.max(0.01, flightDur)));
+              sim.heroX = mv.heroStartX + (mv.heroEndX - mv.heroStartX) * uPos;
+              sim.frameIdx = sim.t < t0 ? 0 : Math.min(fc - 1, Math.floor(uPos * fc));
+              if (sim.t >= t1 && !sim.landDustFired) {
+                sim.landDustFired = true;
+                if (vfxMode !== 'off') spawnDust(sim.particles, sim.heroX, GROUND_Y, 6, '#cfd8ea');
+              }
+              if (allowAutoNext && sim.t >= t1 + 0.14) {
+                resetHitMove(sim.moveIdx + 1);
+              }
+            } else {
+              // Euler physics mode for air-juggle chains AND arcade_pinball collision/rebound!
+              if (sim.hitFired) {
+                const effG = sim.airHangTimerSec > 0 ? BALLISTIC_GRAVITY * JUGGLE_GRAVITY_SCALE : BALLISTIC_GRAVITY;
+                if (sim.airHangTimerSec > 0) sim.airHangTimerSec = Math.max(0, sim.airHangTimerSec - dt);
+                if (sim.launchZ > 0 || sim.launchVz !== 0) {
+                  sim.launchVz -= effG * dt;
+                  sim.launchZ += sim.launchVz * dt;
+                  if (sim.launchZ <= 0) {
+                    sim.launchZ = 0;
+                    sim.launchVz = 0;
+                    if (!sim.landDustFired) {
+                      sim.landDustFired = true;
+                      if (vfxMode !== 'off') spawnDust(sim.particles, sim.heroX, GROUND_Y, 6, '#cfd8ea');
+                    }
+                  }
+                }
+                if (Math.abs(sim.heroVx) > 2) {
+                  sim.heroX += sim.heroVx * dt;
+                  const drag = sim.launchZ > 0 ? 0.55 : 4.6;
+                  sim.heroVx *= Math.max(0, 1 - drag * dt);
+                  const wA = stepWallBounce(sim, sim.heroX, sim.heroVx, sim.launchZ, 16, 70, true);
+                  sim.heroX = wA.x;
+                  sim.heroVx = wA.vx;
+                }
+                // Update frame cleanly by flight phase (ascending/apex/descending pure airborne!)
+                if (sim.launchZ > 0) {
+                  if (sim.launchVz > 120) sim.frameIdx = Math.min(fc - 1, 0);
+                  else if (sim.launchVz > 0) sim.frameIdx = Math.min(fc - 1, 1 + (Math.floor(sim.t * 8) % 2));
+                  else if (sim.launchVz > -160) sim.frameIdx = Math.min(fc - 1, Math.min(3, fc - 1));
+                  else sim.frameIdx = Math.min(fc - 1, fc - 1);
+                } else {
+                  sim.frameIdx = Math.min(fc - 1, fc - 1);
+                }
+              }
+
+              // Step bystander dummy B in pinball mode
+              if (sim.pinballActive) {
+                const b = sim.dummyB;
+                if (b.flashFrames > 0) b.flashFrames--;
+                if (b.wallSlamCooldown > 0) b.wallSlamCooldown = Math.max(0, b.wallSlamCooldown - dt);
+                if (b.state === 'launch_air' || b.launchZ > 0 || b.launchVz !== 0) {
+                  b.launchVz -= BALLISTIC_GRAVITY * dt;
+                  b.launchZ += b.launchVz * dt;
+                  if (b.launchZ <= 0) {
+                    b.launchZ = 0;
+                    b.launchVz = 0;
+                    b.state = 'stagger';
+                    b.stateTimer = 0.25;
+                    if (vfxMode !== 'off') spawnDust(sim.particles, b.x, GROUND_Y, 5, '#cfd8ea');
+                  }
+                } else if (b.stateTimer > 0) {
+                  b.stateTimer -= dt;
+                  if (b.stateTimer <= 0) b.state = 'idle';
+                }
+                if (Math.abs(b.vx) > 2) {
+                  b.x += b.vx * dt;
+                  const dragB = b.launchZ > 0 ? 0.55 : 4.2;
+                  b.vx *= Math.max(0, 1 - dragB * dt);
+                  const wB = stepWallBounce(sim, b.x, b.vx, b.launchZ, b.radius, b.massKg, false);
+                  b.x = wB.x;
+                  b.vx = wB.vx;
+                }
+                resolvePinballActorCollision(sim);
+              }
+
+              const bothDown = sim.hitFired && sim.launchZ <= 0 && (!sim.pinballActive || sim.dummyB.launchZ <= 0);
+              if (bothDown) {
+                sim.settleT += dt;
+              } else {
+                sim.settleT = 0;
+              }
+              const minHold = sim.pinballActive ? 0.55 : 0.22;
+              if (allowAutoNext && bothDown && sim.settleT >= minHold) {
+                if (sim.pinballActive) resetHitMove(sim.moveIdx);
+                else resetHitMove(sim.moveIdx + 1);
+              } else if (allowAutoNext && sim.t >= (sim.pinballActive ? 3.2 : 4.0)) {
+                resetHitMove(sim.pinballActive ? sim.moveIdx : sim.moveIdx + 1);
               }
             }
-          }
-          if (Math.abs(hitSim.vx) > 3) {
-            hitSim.heroX += hitSim.vx * dt;
-            hitSim.vx *= Math.max(0, 1 - (hitSim.launchZ > 0 ? 1.0 : 5.2) * dt);
-            if (hitSim.heroX < WALL_LEFT + 34) {
-              hitSim.heroX = WALL_LEFT + 34;
-              hitSim.vx = 0;
+          } else {
+            // STRICTLY pinned to floor Z === 0 for hit, stagger, knockdown_ground, getup_push, getup_kipup!
+            sim.launchZ = 0;
+            const slideEnd = mv.slideDur || (mv.dur * 0.48);
+            const startT = mv.hasBolt ? boltDur : 0;
+            if (mv.heroStartX !== mv.heroEndX && sim.t > startT) {
+              const uSlide = Math.max(0, Math.min(1, (sim.t - startT) / slideEnd));
+              const ease = 1 - Math.pow(1 - uSlide, 2);
+              sim.heroX = mv.heroStartX + (mv.heroEndX - mv.heroStartX) * ease;
+            } else {
+              sim.heroX = mv.heroStartX;
+            }
+            sim.frameIdx = pickPlannedFrame(mv.framePlan, sim.t, fc, mv.fps);
+
+            if (mv.clip === 'knockdown_ground' && !sim.landDustFired && sim.frameIdx === 0 && sim.t >= 0.02) {
+              sim.landDustFired = true;
+              if (vfxMode !== 'off') spawnDust(sim.particles, sim.heroX, GROUND_Y, 5, '#cfd8ea');
+            }
+            if (mv.clip === 'getup_kipup' && !sim.kipDustFired && sim.frameIdx >= 4) {
+              sim.kipDustFired = true;
+              if (vfxMode !== 'off') spawnDust(sim.particles, sim.heroX, GROUND_Y, 4, '#cfd8ea');
+            }
+            if (allowAutoNext && sim.t >= mv.dur) {
+              resetHitMove(sim.moveIdx + 1);
             }
           }
 
-          hitSim.frameIdx = pickPlannedFrame(mv.framePlan, hitSim.t, fc, mv.fps);
+          const minClamp = sim.pinballActive ? PINBALL_LEFT_WALL_X + 16 : WALL_LEFT + 28;
+          const maxClamp = sim.pinballActive ? PINBALL_PILLAR_X - 16 : WALL_RIGHT - 28;
+          sim.heroX = Math.max(minClamp, Math.min(maxClamp, sim.heroX));
+        }
 
-          if (hitSim.t >= mv.dur) {
-            resetHitMove(hitSim.moveIdx + 1);
-          }
+        function stepHitSim(rawDt) {
+          stepHitSimInto(hitSim, rawDt, activeHeroKey, true);
         }
 
         // =====================================================================
@@ -1920,6 +2847,7 @@
           const hero = HERO_MAP.get(activeHeroKey) || HEROES[0];
           const pack = packs.get(activeHeroKey);
           const mv = ATTACK_MOVES[atkSim.moveIdx];
+          const subtle = vfxMode === 'subtle';
 
           ctx.save();
           ctx.translate(Math.round(atkSim.shakeX), Math.round(atkSim.shakeY));
@@ -1929,56 +2857,135 @@
           const hY = GROUND_Y;
           pxEllipse(ctx, hX, GROUND_Y + 1, 18, 3, '#2b354b');
 
-          if (mv.clip === 'charge_loop') {
-            drawChargeWindAndRing(ctx, hX, GROUND_Y, atkSim.tick, hero.colors);
+          if (vfxMode !== 'off' && mv.clip === 'charge_loop') {
+            drawChargeWindAndRing(ctx, hX, GROUND_Y, atkSim.tick, hero.colors, subtle);
           }
 
-          // Stepped solid-color dash echoes (4 crisp tiers, zero blurry alpha smear)
-          const echoCols = hero.colors.echo;
-          for (let i = atkSim.echoes.length - 1; i >= 0; i--) {
-            const e = atkSim.echoes[i];
-            const colIdx = Math.max(0, echoCols.length - 1 - i);
-            const res = resolveClip(pack, mv.clip, e.frame);
-            if (res.atlas) {
-              const f = res.forcedFrame >= 0 ? res.forcedFrame : e.frame;
-              drawVwaSprite(ctx, res.atlas, res.name, f, Math.round(e.x), GROUND_Y, echoCols[colIdx], i === 0 ? 0.92 : 0.78);
+          // Trailing dash echoes only when vfxMode !== 'off'
+          if (vfxMode !== 'off' && atkSim.echoes.length > 0) {
+            const echoCols = hero.colors.echo;
+            for (let i = atkSim.echoes.length - 1; i >= 0; i--) {
+              const e = atkSim.echoes[i];
+              const colIdx = Math.max(0, echoCols.length - 1 - i);
+              const res = resolveClip(pack, mv.clip, e.frame);
+              if (res.atlas) {
+                const f = res.forcedFrame >= 0 ? res.forcedFrame : Math.min(res.maxFrame, e.frame);
+                const alpha = vfxMode === 'full' ? (i === 0 ? 0.86 : 0.65) : 0.42;
+                drawVwaSprite(ctx, res.atlas, res.name, f, Math.round(e.x), GROUND_Y, echoCols[colIdx], alpha);
+              }
             }
           }
 
           drawHitDummy(ctx, atkSim.dummy, atkSim.tick);
 
-          // Main hero sprite (pure d=4 side view)
+          // Main hero sprite (pure d=4 side view, raw crisp colors always!)
           const res = resolveClip(pack, mv.clip, atkSim.frameIdx);
           if (res.atlas) {
-            const bob = mv.clip === 'charge_loop' && (atkSim.tick % 2 === 0) ? 1 : 0;
-            const f = res.forcedFrame >= 0 ? res.forcedFrame : atkSim.frameIdx;
-            drawVwaSprite(ctx, res.atlas, res.name, f, hX, hY + bob, null, 1);
+            const f = res.forcedFrame >= 0 ? res.forcedFrame : Math.min(res.maxFrame, atkSim.frameIdx);
+            drawVwaSprite(ctx, res.atlas, res.name, f, hX, hY, null, 1);
           } else {
             pxRect(ctx, hX - 10, hY - 72, 20, 72, '#4f5d78');
           }
 
-          // Sweeping 3-band crescent slash OR dash piercing lance
-          if (atkSim.slash.active) {
-            const l01 = Math.max(0, atkSim.slash.life / atkSim.slash.maxLife);
-            if (atkSim.slash.kind === 'lance') {
-              drawDashLance(ctx, atkSim.slash.x, atkSim.slash.y, atkSim.slash.r, hero.colors, atkSim.tick);
-            } else {
-              drawMultiBandCrescent(ctx, atkSim.slash.x, atkSim.slash.y, atkSim.slash.r, atkSim.slash.a0, atkSim.slash.a1, atkSim.slash.thick, hero.colors, l01);
+          if (vfxMode !== 'off') {
+            if (atkSim.shot.active) {
+              drawRangedShot(ctx, atkSim.shot.x, atkSim.shot.y, hero.colors, subtle);
+            }
+            if (atkSim.slash.active) {
+              const l01 = Math.max(0, atkSim.slash.life / atkSim.slash.maxLife);
+              if (atkSim.slash.kind === 'lance') {
+                drawDashLance(ctx, atkSim.slash.x, atkSim.slash.y, atkSim.slash.r, hero.colors, atkSim.tick, subtle);
+              } else if (atkSim.slash.kind === 'sweep') {
+                drawSweepGroundArc(ctx, atkSim.slash.x, atkSim.slash.y, atkSim.slash.r, hero.colors, l01, subtle);
+              } else {
+                drawMultiBandCrescent(ctx, atkSim.slash.x, atkSim.slash.y, atkSim.slash.r, atkSim.slash.a0, atkSim.slash.a1, atkSim.slash.thick, hero.colors, l01, subtle);
+              }
+            }
+            if (atkSim.star.active) {
+              const l01 = atkSim.star.life / atkSim.star.maxLife;
+              if (atkSim.star.kind === 'ring') drawImpactRing(ctx, atkSim.star.x, atkSim.star.y, l01, hero.colors, subtle);
+              else drawStarburst(ctx, atkSim.star.x, atkSim.star.y, l01, hero.colors, atkSim.star.crit, subtle);
+            }
+            for (const p of atkSim.particles) {
+              pxRect(ctx, p.x, p.y, p.size, p.size, p.col);
             }
           }
 
-          if (atkSim.star.active) {
-            drawStarburst(ctx, atkSim.star.x, atkSim.star.y, atkSim.star.life / atkSim.star.maxLife, hero.colors, atkSim.star.crit);
-          }
-
-          for (const p of atkSim.particles) {
-            pxRect(ctx, p.x, p.y, p.size, p.size, p.col);
-          }
-
-          // Brief OLED-safe arena rim lift on heavy hitstop
-          if (atkSim.hitstopFrames >= 4) {
+          // Arena flash wash ONLY when whiteFlash is explicitly enabled!
+          if (whiteFlash && atkSim.hitstopFrames >= 3) {
             ctx.fillStyle = 'rgba(232, 245, 255, 0.14)';
             ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+          }
+          ctx.restore();
+        }
+
+        function drawAltitudeRuler(ctx, activeH, effZScale) {
+          ctx.save();
+          ctx.font = 'bold 8px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.textBaseline = 'middle';
+          for (const h of LAUNCH_HEIGHT_PRESETS) {
+            const y = GROUND_Y - Math.round(h * effZScale);
+            const isSel = Math.abs(activeH - h) <= 3;
+            ctx.fillStyle = isSel ? 'rgba(240, 201, 120, 0.48)' : 'rgba(139, 152, 176, 0.16)';
+            for (let x = 14; x < STAGE_W - 24; x += (isSel ? 8 : 14)) {
+              ctx.fillRect(x, y, isSel ? 4 : 2, 1);
+            }
+            ctx.fillStyle = isSel ? '#f0c978' : 'rgba(139, 152, 176, 0.48)';
+            ctx.textAlign = 'right';
+            ctx.fillText(String(h), STAGE_W - 6, y);
+          }
+          if (!LAUNCH_HEIGHT_PRESETS.some((h) => Math.abs(activeH - h) <= 3)) {
+            const y = GROUND_Y - Math.round(activeH * effZScale);
+            ctx.fillStyle = 'rgba(240, 201, 120, 0.56)';
+            for (let x = 14; x < STAGE_W - 26; x += 6) ctx.fillRect(x, y, 3, 1);
+            ctx.fillStyle = '#f0c978';
+            ctx.textAlign = 'right';
+            ctx.fillText(String(Math.round(activeH)), STAGE_W - 6, y);
+          }
+          ctx.restore();
+        }
+
+        function drawStonePillar(ctx, flash01) {
+          const px = PINBALL_PILLAR_X;
+          const pw = PINBALL_PILLAR_W;
+          const topY = 34;
+          const ph = GROUND_Y - topY;
+          const hit = flash01 > 0.02;
+          pxRect(ctx, px, topY, pw, ph, hit ? '#7884a3' : '#3d475e');
+          pxRect(ctx, px, topY, 3, ph, hit ? '#f0c978' : '#6f80a3');
+          pxRect(ctx, px + 3, topY, 3, ph, hit ? '#d6dde8' : '#53607d');
+          pxRect(ctx, px + pw - 4, topY, 4, ph, '#2e364a');
+          for (let y = topY + 18; y < GROUND_Y - 6; y += 22) {
+            pxRect(ctx, px, y, pw, 2, '#2d3547');
+            pxRect(ctx, px + 1, y + 2, pw - 5, 1, hit ? '#c7d2e8' : '#5d6b87');
+          }
+          pxRect(ctx, px - 3, topY - 4, pw + 6, 5, hit ? '#f0c978' : '#697899');
+          pxRect(ctx, px - 3, GROUND_Y - 6, pw + 6, 6, '#4d5a75');
+          // Label rendered cleanly inside top stone face (never touching top-right HUD pill!)
+          ctx.save();
+          ctx.font = 'bold 8px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = hit ? '#f0c978' : '#cfd8ea';
+          ctx.fillText('柱', px + pw * 0.5 + 1, topY + 10);
+          ctx.restore();
+        }
+
+        function drawFloatingPopups(ctx, popups) {
+          if (!popups.length) return;
+          ctx.save();
+          ctx.font = 'bold 10px ui-monospace, SFMono-Regular, "PingFang SC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          for (const pp of popups) {
+            const alpha = Math.max(0, Math.min(1, (pp.life / pp.maxLife) * 1.6));
+            ctx.globalAlpha = alpha;
+            const x = Math.round(pp.x);
+            const y = Math.round(pp.y);
+            ctx.fillStyle = '#242c3e';
+            ctx.fillText(pp.text, x + 1, y + 1);
+            ctx.fillStyle = pp.col;
+            ctx.fillText(pp.text, x, y);
           }
           ctx.restore();
         }
@@ -1988,42 +2995,78 @@
           ctx.imageSmoothingEnabled = false;
           const pack = packs.get(activeHeroKey);
           const mv = HIT_MOVES[hitSim.moveIdx];
+          const subtle = vfxMode === 'subtle';
+
+          const maxActorZ = Math.max(hitSim.launchZ, hitSim.dummyB.launchZ, hitSim.targetHeightPx);
+          const effZScale = hitSim.juggleCount > 0
+            ? Math.min(0.32, 54 / Math.max(168, maxActorZ))
+            : Math.min(Z_VISUAL_SCALE, 68 / Math.max(168, maxActorZ));
 
           ctx.save();
           ctx.translate(Math.round(hitSim.shakeX), Math.round(hitSim.shakeY));
           drawArenaBackdrop(ctx, '#f27a72', 'hit');
 
-          const hX = Math.round(hitSim.heroX);
-          const hY = Math.round(GROUND_Y - Math.max(0, hitSim.launchZ));
-          // Ground contact shadow stays anchored at floor line, shrinks subtly with altitude
-          const sh = Math.max(0.32, 1 - hitSim.launchZ / 120);
-          pxEllipse(ctx, hX, GROUND_Y + 1, Math.round(18 * sh), Math.round(3 * sh), '#2b354b');
-
-          if (hitSim.bolt.active) {
-            drawIncomingStrikeBolt(ctx, hitSim.bolt.x, hitSim.bolt.y);
+          if (mv.parabola) {
+            drawAltitudeRuler(ctx, hitSim.targetHeightPx, effZScale);
           }
 
-          // Hero sprite with crisp 1-2f hit flash (ZERO 2D squashing!)
-          const flashCol = hitSim.flashFrames > 0 ? '#f4fbff' : null;
-          if (pack?.action?.clipByName.has(mv.clip)) {
-            drawVwaSprite(ctx, pack.action, mv.clip, hitSim.frameIdx, hX, hY, flashCol, 1);
+          if (hitSim.pinballActive) {
+            pxRect(ctx, PINBALL_LEFT_WALL_X - 4, 34, 4, GROUND_Y - 34, '#3d475e');
+            pxRect(ctx, PINBALL_LEFT_WALL_X - 1, 34, 1, GROUND_Y - 34, '#6f80a3');
+            drawStonePillar(ctx, hitSim.pillarFlash / 0.22);
+
+            const b = hitSim.dummyB;
+            const bDisplay = { ...b, launchZ: b.launchZ * effZScale };
+            drawHitDummy(ctx, bDisplay, hitSim.tick);
+            ctx.save();
+            ctx.font = 'bold 8px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#6ce5c2';
+            ctx.fillText('靶B', Math.round(b.x), Math.max(28, Math.round(GROUND_Y - b.launchZ * effZScale - 76)));
+            ctx.restore();
+          }
+
+          const hX = Math.round(hitSim.heroX);
+          const zVisual = Math.max(0, hitSim.launchZ) * effZScale;
+          const hY = Math.round(GROUND_Y - zVisual);
+          const sh = Math.max(0.32, 1 - hitSim.launchZ / 210);
+          pxEllipse(ctx, hX, GROUND_Y + 1, Math.round(18 * sh), Math.round(3 * sh), '#2b354b');
+
+          if (vfxMode !== 'off' && hitSim.bolt.active) {
+            drawIncomingStrikeBolt(ctx, hitSim.bolt.x, hitSim.bolt.y, subtle);
+          }
+
+          // Strictly raw crisp pixel colors unless user explicitly enables 泛白: 开!
+          const flashCol = (whiteFlash && hitSim.flashFrames > 0) ? '#f4fbff' : null;
+          const res = resolveClip(pack, mv.clip, hitSim.frameIdx);
+          if (res.atlas) {
+            const f = res.forcedFrame >= 0 ? res.forcedFrame : Math.min(res.maxFrame, hitSim.frameIdx);
+            drawVwaSprite(ctx, res.atlas, res.name, f, hX, hY, flashCol, 1);
           } else {
             pxRect(ctx, hX - 10, hY - 72, 20, 72, '#4f5d78');
           }
 
-          if (hitSim.star.active) {
-            drawStarburst(ctx, hitSim.star.x, hitSim.star.y, hitSim.star.life / hitSim.star.maxLife, { mid: '#f27a72', core: '#fff7e8' }, hitSim.star.crit);
+          if (vfxMode !== 'off') {
+            if (hitSim.star.active) {
+              drawStarburst(ctx, hitSim.star.x, hitSim.star.y, hitSim.star.life / hitSim.star.maxLife, { mid: '#f27a72', core: '#fff7e8' }, hitSim.star.crit, subtle);
+            }
+            for (const p of hitSim.particles) {
+              pxRect(ctx, p.x, p.y, p.size, p.size, p.col);
+            }
           }
 
-          for (const p of hitSim.particles) {
-            pxRect(ctx, p.x, p.y, p.size, p.size, p.col);
-          }
+          drawFloatingPopups(ctx, hitSim.popups);
 
-          if (hitSim.hitstopFrames >= 4) {
+          if (whiteFlash && hitSim.hitstopFrames >= 3) {
             ctx.fillStyle = 'rgba(255, 236, 232, 0.13)';
             ctx.fillRect(0, 0, STAGE_W, STAGE_H);
           }
           ctx.restore();
+        }
+
+        function renderBoth() {
+          renderAttackStage();
+          renderHitStage();
         }
 
         // =====================================================================
@@ -2035,9 +3078,10 @@
           for (const h of HEROES) {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = `hero-pill ${h.key === activeHeroKey ? 'active' : ''}`;
+            btn.className = `hero-pill ${h.v4 ? '' : 'legacy'} ${h.key === activeHeroKey ? 'active' : ''}`;
             btn.dataset.hero = h.key;
-            btn.innerHTML = `<span>${h.label}</span>${h.v3 ? '<span class="v3-badge">V3</span>' : ''}<span class="hero-name">${h.name}</span>`;
+            btn.title = h.v4 ? `${h.label} ${h.name} · V4 横版 14 段` : `${h.label} ${h.name} · v2 旧包 · 待重烘V4`;
+            btn.innerHTML = `<span>${h.label}</span>${h.v4 ? '<span class="v4-badge">V4</span>' : '<span class="v2-badge">v2</span>'}<span class="hero-name">${h.name}</span>`;
             btn.addEventListener('click', () => selectHero(h.key));
             bar.appendChild(btn);
           }
@@ -2052,7 +3096,10 @@
             btn.className = 'move-chip';
             btn.dataset.idx = String(idx);
             btn.textContent = mv.label;
-            btn.addEventListener('click', () => resetAttackMove(idx));
+            btn.addEventListener('click', () => {
+              resetAttackMove(idx);
+              renderAttackStage();
+            });
             atkStrip.appendChild(btn);
           });
 
@@ -2064,7 +3111,10 @@
             btn.className = 'move-chip';
             btn.dataset.idx = String(idx);
             btn.textContent = mv.label;
-            btn.addEventListener('click', () => resetHitMove(idx));
+            btn.addEventListener('click', () => {
+              resetHitMove(idx);
+              renderHitStage();
+            });
             hitStrip.appendChild(btn);
           });
         }
@@ -2076,6 +3126,7 @@
           resetAttackMove(atkSim.moveIdx);
           resetHitMove(hitSim.moveIdx);
           updateChrome();
+          renderBoth();
         }
 
         function updateChrome() {
@@ -2084,36 +3135,66 @@
           const atkMv = ATTACK_MOVES[atkSim.moveIdx];
           const hitMv = HIT_MOVES[hitSim.moveIdx];
 
-          // Mark v2 proxy badges honestly on attack move chips
+          const flashBtn = document.getElementById('toggle-flash');
+          flashBtn.textContent = whiteFlash ? '泛白: 开' : '泛白: 关';
+          flashBtn.className = `opt-pill ${whiteFlash ? 'on' : 'off'}`;
+          flashBtn.setAttribute('aria-pressed', String(whiteFlash));
+
+          const vfxBtn = document.getElementById('toggle-vfx');
+          vfxBtn.textContent = VFX_LABEL[vfxMode];
+          vfxBtn.className = `opt-pill compact ${vfxMode}`;
+
           document.querySelectorAll('#atk-strip .move-chip').forEach((btn, i) => {
             btn.classList.toggle('active', i === atkSim.moveIdx);
             const mv = ATTACK_MOVES[i];
             const isReal = Boolean(pack?.action?.clipByName.has(mv.clip));
-            btn.innerHTML = isReal ? mv.label : `${mv.label}<span class="proxy-dot" title="v2暂代·待V3烘焙">*</span>`;
+            btn.innerHTML = isReal ? mv.label : `${mv.label}<span class="proxy-dot" title="v2旧包暂代·待重烘V4">*</span>`;
           });
           document.querySelectorAll('#hit-strip .move-chip').forEach((btn, i) => {
             btn.classList.toggle('active', i === hitSim.moveIdx);
+            const mv = HIT_MOVES[i];
+            const isReal = Boolean(pack?.action?.clipByName.has(mv.clip));
+            btn.innerHTML = isReal ? mv.label : `${mv.label}<span class="proxy-dot" title="v2旧包暂代·待重烘V4">*</span>`;
           });
 
           const atkSrc = document.getElementById('atk-source-pill');
+          const hitSrc = document.getElementById('hit-source-pill');
           if (pack?.status !== 'ready') {
             atkSrc.textContent = '载入中';
             atkSrc.className = 'card-meta-pill pill-proxy';
-          } else if (pack.action.clipByName.has(atkMv.clip)) {
-            atkSrc.textContent = hero.v3 ? 'V3 实烘' : 'v2 实烘';
+            hitSrc.textContent = '载入中';
+            hitSrc.className = 'card-meta-pill pill-proxy';
+          } else if (hero.v4 && !atkSim.isProxy) {
+            atkSrc.textContent = 'V4 实烘';
             atkSrc.className = 'card-meta-pill pill-real';
           } else {
-            atkSrc.textContent = 'v2 暂代 · 待V3';
+            atkSrc.textContent = 'v2 旧包 · 待重烘V4';
             atkSrc.className = 'card-meta-pill pill-proxy';
           }
 
-          document.getElementById('atk-hud-move').textContent = `${atkMv.clip} · ${atkSim.frameIdx + 1}/${atkSim.frameCount}`;
-          document.getElementById('atk-hud-timing').textContent = `${atkMv.fps}fps · ${atkMv.hold}`;
-          document.getElementById('atk-readout').textContent = `d=4 · ${atkSim.hitstopFrames}f顿帧`;
+          if (pack?.status === 'ready') {
+            if (hero.v4 && !hitSim.isProxy) {
+              hitSrc.textContent = hitMv.parabola ? 'V4 实烘 · 纯单弧' : 'V4 实烘 · Z=0';
+              hitSrc.className = 'card-meta-pill pill-hit';
+            } else {
+              hitSrc.textContent = hitMv.clip === 'launch_air' ? 'v2 旧包 · 截断f0-f4' : 'v2 旧包 · 待重烘V4';
+              hitSrc.className = 'card-meta-pill pill-proxy';
+            }
+          }
 
-          document.getElementById('hit-hud-move').textContent = `${hitMv.clip} · ${hitSim.frameIdx + 1}/${hitSim.frameCount}`;
-          document.getElementById('hit-hud-timing').textContent = `${hitMv.fps}fps · ${hitMv.hold}`;
-          document.getElementById('hit-readout').textContent = `d=4 · Z=${Math.round(hitSim.launchZ)}px`;
+          const atkShownF = Math.min(atkSim.frameCount, atkSim.frameIdx + 1);
+          document.getElementById('atk-hud-move').textContent = `${atkMv.clip} · ${atkShownF}/${atkSim.frameCount}`;
+          document.getElementById('atk-hud-timing').textContent = `${atkMv.fps}fps · ${atkMv.hold}`;
+          document.getElementById('atk-readout').textContent =
+            atkSim.isProxy && pack?.status === 'ready' ? `暂代:${atkSim.sourceClip}` : `d=4 · ${atkSim.hitstopFrames}f顿帧`;
+
+          const hitShownF = Math.min(hitSim.frameCount, hitSim.frameIdx + 1);
+          document.getElementById('hit-hud-move').textContent = `${hitMv.clip} · ${hitShownF}/${hitSim.frameCount}`;
+          document.getElementById('hit-hud-timing').textContent = `${hitMv.fps}fps · Z=${Math.round(hitSim.launchZ)}px`;
+          document.getElementById('hit-readout').textContent =
+            hitSim.isProxy && pack?.status === 'ready'
+              ? `旧包:${hitSim.sourceClip} · Z=${Math.round(hitSim.launchZ)}px`
+              : `d=4 · Z=${Math.round(hitSim.launchZ)}px`;
 
           const atkPlay = document.getElementById('atk-play');
           atkPlay.textContent = atkSim.playing ? '暂停' : '播放';
@@ -2126,19 +3207,93 @@
           document.querySelectorAll('#atk-speeds .speed').forEach((x) => x.classList.toggle('active', Number(x.dataset.speed) === atkSim.speed));
           document.querySelectorAll('#hit-speeds .speed').forEach((x) => x.classList.toggle('active', Number(x.dataset.speed) === hitSim.speed));
 
+          // Sync launch-height presets, slider, juggle button, and pinball controls
+          document.querySelectorAll('.preset-btn').forEach((btn) => {
+            btn.classList.toggle('active', Math.abs(Number(btn.dataset.h) - launchHeightPx) <= 2);
+          });
+          const sliderEl = document.getElementById('launch-h-slider');
+          if (Number(sliderEl.value) !== Math.round(launchHeightPx)) sliderEl.value = String(Math.round(launchHeightPx));
+          document.getElementById('launch-h-val').textContent = `${Math.round(launchHeightPx)}px`;
+
+          const jBtn = document.getElementById('btn-juggle');
+          const canJuggle = hitMv.parabola && hitSim.launchZ > 0.5 && hitSim.juggleCount < MAX_JUGGLE_HITS;
+          jBtn.disabled = !canJuggle;
+          const jBadge = document.getElementById('juggle-badge');
+          jBadge.textContent = `连击×${hitSim.juggleCount}`;
+          jBadge.classList.toggle('hot', hitSim.juggleCount > 0);
+
+          const pBtn = document.getElementById('btn-pinball');
+          pBtn.textContent = pinballMode ? '反弹测试: 开' : '反弹测试: 关';
+          pBtn.classList.toggle('on', pinballMode);
+          pBtn.setAttribute('aria-pressed', String(pinballMode));
+
+          const dmgBadge = document.getElementById('pinball-dmg-badge');
+          if (pinballMode && hitSim.pinballActive) {
+            dmgBadge.textContent = `撞伤 A:-${hitSim.secondaryDmgA} B:-${hitSim.dummyB.secondaryDmg}`;
+            dmgBadge.classList.add('show');
+          } else {
+            dmgBadge.classList.remove('show');
+          }
+
           let ready = 0;
           for (const h of HEROES) if (packs.get(h.key)?.status === 'ready') ready++;
           if (pack?.status === 'ready') {
             document.getElementById('foot-status').textContent =
-              `已解 ${ready}/5 包 · ${hero.label}${hero.v3 ? ' V3' : ' v2'} (${pack.action.clips.length} 段 · 0px #000 · L≥${pack.action.minLuma.toFixed(1)})`;
+              `已解 ${ready}/5 包 · ${hero.label}${hero.v4 ? ' V4' : ' v2旧包'} (${pack.action.clips.length} 段 · ${pack.action.storedDirCount}向 · 0px #000 · L≥${pack.action.minLuma.toFixed(1)})`;
+          } else if (pack?.status === 'error') {
+            document.getElementById('foot-status').textContent = `${hero.label} 加载失败: ${pack.err}`;
           } else {
             document.getElementById('foot-status').textContent = `正在解码 .vwa (${ready}/5)…`;
           }
         }
 
-        // Bind carousel controls
-        document.getElementById('atk-prev').addEventListener('click', () => resetAttackMove(atkSim.moveIdx - 1));
-        document.getElementById('atk-next').addEventListener('click', () => resetAttackMove(atkSim.moveIdx + 1));
+        function setLaunchHeightPx(h, jumpToLaunch = true) {
+          launchHeightPx = Math.max(MIN_LAUNCH_HEIGHT_PX, Math.min(MAX_LAUNCH_HEIGHT_PX, Math.round(Number(h) || 68)));
+          const li = HIT_MOVES.findIndex((m) => m.clip === 'launch_air');
+          if (jumpToLaunch && li >= 0) {
+            resetHitMove(li);
+          } else {
+            hitSim.targetHeightPx = launchHeightPx;
+            updateChrome();
+          }
+          renderHitStage();
+        }
+
+        // Bind header toggles & carousel controls
+        document.getElementById('toggle-flash').addEventListener('click', () => {
+          whiteFlash = !whiteFlash;
+          updateChrome();
+          renderBoth();
+        });
+        document.getElementById('toggle-vfx').addEventListener('click', () => {
+          const i = VFX_CYCLE.indexOf(vfxMode);
+          vfxMode = VFX_CYCLE[(i + 1) % VFX_CYCLE.length];
+          updateChrome();
+          renderBoth();
+        });
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setLaunchHeightPx(Number(btn.dataset.h), true));
+        });
+        document.getElementById('launch-h-slider').addEventListener('input', (e) => {
+          setLaunchHeightPx(Number(e.target.value), true);
+        });
+        document.getElementById('btn-juggle').addEventListener('click', () => {
+          if (triggerAirJuggleInto(hitSim)) {
+            updateChrome();
+            renderHitStage();
+          }
+        });
+        document.getElementById('btn-pinball').addEventListener('click', () => {
+          pinballMode = !pinballMode;
+          const li = HIT_MOVES.findIndex((m) => m.clip === 'launch_air');
+          if (pinballMode && li >= 0) resetHitMove(li);
+          else resetHitMove(hitSim.moveIdx);
+          renderHitStage();
+        });
+
+        document.getElementById('atk-prev').addEventListener('click', () => { resetAttackMove(atkSim.moveIdx - 1); renderAttackStage(); });
+        document.getElementById('atk-next').addEventListener('click', () => { resetAttackMove(atkSim.moveIdx + 1); renderAttackStage(); });
         document.getElementById('atk-play').addEventListener('click', () => {
           atkSim.playing = !atkSim.playing;
           updateChrome();
@@ -2150,8 +3305,8 @@
           });
         });
 
-        document.getElementById('hit-prev').addEventListener('click', () => resetHitMove(hitSim.moveIdx - 1));
-        document.getElementById('hit-next').addEventListener('click', () => resetHitMove(hitSim.moveIdx + 1));
+        document.getElementById('hit-prev').addEventListener('click', () => { resetHitMove(hitSim.moveIdx - 1); renderHitStage(); });
+        document.getElementById('hit-next').addEventListener('click', () => { resetHitMove(hitSim.moveIdx + 1); renderHitStage(); });
         document.getElementById('hit-play').addEventListener('click', () => {
           hitSim.playing = !hitSim.playing;
           updateChrome();
@@ -2180,8 +3335,7 @@
           if (!frozenForProof) {
             if (atkSim.playing) stepAttackSim(dt);
             if (hitSim.playing) stepHitSim(dt);
-            renderAttackStage();
-            renderHitStage();
+            renderBoth();
             domAcc += dt;
             if (domAcc >= 0.05) {
               domAcc = 0;
@@ -2201,12 +3355,18 @@
               out[h.key] = p ? {
                 status: p.status,
                 err: p.err,
-                v3: h.v3,
+                v4: h.v4,
                 bytes: p.action?.encodedBytes ?? 0,
+                fullDirCount: p.action?.fullDirCount ?? 0,
+                storedDirCount: p.action?.storedDirCount ?? 0,
                 clipCount: p.action ? p.action.clips.length : 0,
                 clips: p.action ? p.action.clips.map((c) => c.name) : [],
                 deadBlack: p.action?.deadBlack ?? -1,
                 minLuma: p.action ? Number(p.action.minLuma.toFixed(2)) : -1,
+                stage1SideOnly: Boolean(p.sockets?.stage1SideOnly),
+                pivotY: p.action?.pivotY ?? 0,
+                cellW: p.action?.cellW ?? 0,
+                cellH: p.action?.cellH ?? 0,
               } : { status: 'missing' };
             }
             return out;
@@ -2214,38 +3374,188 @@
           getState() {
             return {
               hero: activeHeroKey,
+              whiteFlash,
+              vfxMode,
+              launchHeightPx,
+              pinballMode,
+              juggleCount: hitSim.juggleCount,
+              secondaryDmgA: hitSim.secondaryDmgA,
+              secondaryDmgB: hitSim.dummyB.secondaryDmg,
+              actorCollisions: hitSim.actorCollisions,
+              wallBouncesA: hitSim.wallBouncesA,
+              wallBouncesB: hitSim.dummyB.wallBounces,
+              atkMoves: ATTACK_MOVES.map((m) => m.clip),
+              hitMoves: HIT_MOVES.map((m) => m.clip),
               atkMove: ATTACK_MOVES[atkSim.moveIdx].clip,
+              atkSourceClip: atkSim.sourceClip,
               atkFrame: atkSim.frameIdx,
               atkFrameCount: atkSim.frameCount,
               atkHitstop: atkSim.hitstopFrames,
               atkEchoes: atkSim.echoes.length,
               atkSlash: atkSim.slash.active,
+              atkShot: atkSim.shot.active,
               atkProxy: atkSim.isProxy,
               hitMove: HIT_MOVES[hitSim.moveIdx].clip,
+              hitSourceClip: hitSim.sourceClip,
               hitFrame: hitSim.frameIdx,
               hitFrameCount: hitSim.frameCount,
+              hitMaxFrameClamp: hitSim.maxFrameClamp,
               hitLaunchZ: Number(hitSim.launchZ.toFixed(2)),
               hitFlash: hitSim.flashFrames,
+              hitProxy: hitSim.isProxy,
               headerHeight: document.getElementById('studio-header').getBoundingClientRect().height,
               overflowX: document.documentElement.scrollWidth - window.innerWidth,
             };
           },
-          poseAndFreeze(heroKey, atkClip, atkSec, hitClip, hitSec) {
+          setWhiteFlash(v) {
+            whiteFlash = Boolean(v);
+            updateChrome();
+            renderBoth();
+          },
+          setVfxMode(m) {
+            if (VFX_CYCLE.includes(m)) vfxMode = m;
+            updateChrome();
+            renderBoth();
+          },
+          setLaunchHeightPx(h) {
+            setLaunchHeightPx(h, true);
+          },
+          setPinballMode(v) {
+            pinballMode = Boolean(v);
+            const li = HIT_MOVES.findIndex((m) => m.clip === 'launch_air');
+            if (pinballMode && li >= 0) resetHitMove(li);
+            else resetHitMove(hitSim.moveIdx);
+            renderHitStage();
+          },
+          triggerJuggle() {
+            const ok = triggerAirJuggleInto(hitSim);
+            updateChrome();
+            renderHitStage();
+            return ok;
+          },
+          sampleHitTrajectory(heroKey, clipName, speed, heightPxOverride) {
+            const idx = HIT_MOVES.findIndex((m) => m.clip === clipName);
+            if (idx < 0) throw new Error(`Unknown hit clip ${clipName}`);
+            const mv = HIT_MOVES[idx];
+            const hPx = typeof heightPxOverride === 'number' ? heightPxOverride : launchHeightPx;
+            const sim = createHitSim();
+            resetHitMoveInto(sim, idx, heroKey, { launchHeightPx: hPx, pinballMode: false });
+            sim.speed = speed;
+            const totalDur = mv.parabola ? getLaunchTotalDurSec(hPx) : mv.dur;
+            const samples = [];
+            const maxSteps = Math.ceil((totalDur / Math.max(0.05, speed)) / HITSTOP_DT) + 6;
+            let apexZ = 0;
+            let maxFrameSeen = 0;
+            let maxZIdx = 0;
+            for (let i = 0; i < maxSteps && sim.t < totalDur; i++) {
+              stepHitSimInto(sim, HITSTOP_DT, heroKey, false);
+              const z = Number(sim.launchZ.toFixed(3));
+              if (z > apexZ) { apexZ = z; maxZIdx = samples.length; }
+              if (sim.frameIdx > maxFrameSeen) maxFrameSeen = sim.frameIdx;
+              samples.push({ t: Number(sim.t.toFixed(3)), z, frame: sim.frameIdx, hitstop: sim.hitstopFrames, sourceClip: sim.sourceClip });
+            }
+            let monotonicUp = true;
+            for (let i = 1; i <= maxZIdx; i++) {
+              if (samples[i].z + 1e-4 < samples[i - 1].z) { monotonicUp = false; break; }
+            }
+            let monotonicDown = true;
+            for (let i = maxZIdx + 1; i < samples.length; i++) {
+              if (samples[i].z > samples[i - 1].z + 1e-4) { monotonicDown = false; break; }
+            }
+            const endZ = samples.length ? samples[samples.length - 1].z : -1;
+            const maxHitstopMidAir = samples.reduce((mx, s) => (s.z > 0 ? Math.max(mx, s.hitstop) : mx), 0);
+            return {
+              heroKey,
+              clipName,
+              speed,
+              targetHeightPx: hPx,
+              sourceClip: sim.sourceClip,
+              isProxy: sim.isProxy,
+              frameCount: sim.frameCount,
+              maxFrameSeen,
+              apexZ,
+              endZ,
+              monotonicUp,
+              monotonicDown,
+              maxHitstopMidAir,
+              sampleCount: samples.length,
+            };
+          },
+          sampleJuggleScenario(heroKey, heightPx, speed) {
+            const idx = HIT_MOVES.findIndex((m) => m.clip === 'launch_air');
+            const sim = createHitSim();
+            resetHitMoveInto(sim, idx, heroKey, { launchHeightPx: heightPx, pinballMode: false });
+            sim.speed = speed;
+            const pops = [];
+            let apexZ = 0;
+            const maxSteps = Math.ceil((3.6 / Math.max(0.05, speed)) / HITSTOP_DT);
+            for (let i = 0; i < maxSteps; i++) {
+              stepHitSimInto(sim, HITSTOP_DT, heroKey, false);
+              if (sim.launchZ > apexZ) apexZ = sim.launchZ;
+              // Fire 3 mid-air juggles whenever falling past half height
+              if (sim.juggleCount < 3 && sim.launchZ > 18 && sim.launchVz <= 0 && (sim.eulerMode || sim.t > 0.45)) {
+                if (triggerAirJuggleInto(sim)) {
+                  pops.push({ n: sim.juggleCount, vz: Number(sim.launchVz.toFixed(1)), z: Number(sim.launchZ.toFixed(1)) });
+                }
+              }
+              if (sim.hitFired && sim.eulerMode && sim.launchZ <= 0 && sim.t > 0.6) break;
+            }
+            return { juggleCount: sim.juggleCount, pops, apexZ: Number(apexZ.toFixed(1)), endZ: Number(sim.launchZ.toFixed(2)) };
+          },
+          samplePinballScenario(heroKey, heightPx, speed) {
+            const idx = HIT_MOVES.findIndex((m) => m.clip === 'launch_air');
+            const sim = createHitSim();
+            resetHitMoveInto(sim, idx, heroKey, { launchHeightPx: heightPx, pinballMode: true });
+            sim.speed = speed;
+            let firstCollisionAt = -1;
+            let heroReboundedLeft = false;
+            let dummyBLaunched = false;
+            const maxSteps = Math.ceil((2.4 / Math.max(0.05, speed)) / HITSTOP_DT);
+            for (let i = 0; i < maxSteps; i++) {
+              stepHitSimInto(sim, HITSTOP_DT, heroKey, false);
+              if (sim.actorCollisions > 0 && firstCollisionAt < 0) firstCollisionAt = Number(sim.t.toFixed(3));
+              if (sim.actorCollisions > 0 && sim.heroVx < -20) heroReboundedLeft = true;
+              if (sim.dummyB.launchZ > 5) dummyBLaunched = true;
+            }
+            return {
+              actorCollisions: sim.actorCollisions,
+              firstCollisionAt,
+              heroReboundedLeft,
+              dummyBLaunched,
+              secondaryDmgA: sim.secondaryDmgA,
+              secondaryDmgB: sim.dummyB.secondaryDmg,
+              wallBouncesA: sim.wallBouncesA,
+              wallBouncesB: sim.dummyB.wallBounces,
+            };
+          },
+          poseAndFreeze(heroKey, atkClip, atkSec, hitClip, hitSec, opts = {}) {
             frozenForProof = true;
+            if (typeof opts.whiteFlash === 'boolean') whiteFlash = opts.whiteFlash;
+            if (opts.vfxMode && VFX_CYCLE.includes(opts.vfxMode)) vfxMode = opts.vfxMode;
+            if (typeof opts.launchHeightPx === 'number') launchHeightPx = opts.launchHeightPx;
+            if (typeof opts.pinballMode === 'boolean') pinballMode = opts.pinballMode;
             activeHeroKey = heroKey;
             document.querySelectorAll('.hero-pill').forEach((el) => el.classList.toggle('active', el.dataset.hero === heroKey));
-            atkSim.speed = 1;
-            hitSim.speed = 1;
+            atkSim.speed = opts.speed ?? 1;
+            hitSim.speed = opts.speed ?? 1;
             const ai = Math.max(0, ATTACK_MOVES.findIndex((m) => m.clip === atkClip));
             const hi = Math.max(0, HIT_MOVES.findIndex((m) => m.clip === hitClip));
             resetAttackMove(ai);
             resetHitMove(hi);
-            const aSteps = Math.max(0, Math.round(atkSec / HITSTOP_DT));
-            for (let i = 0; i < aSteps; i++) stepAttackSim(HITSTOP_DT);
-            const hSteps = Math.max(0, Math.round(hitSec / HITSTOP_DT));
-            for (let i = 0; i < hSteps; i++) stepHitSim(HITSTOP_DT);
-            renderAttackStage();
-            renderHitStage();
+            const dtStep = HITSTOP_DT;
+            const aSteps = Math.max(0, Math.round((atkSec / atkSim.speed) / dtStep));
+            for (let i = 0; i < aSteps; i++) stepAttackSim(dtStep);
+            const hSteps = Math.max(0, Math.round((hitSec / hitSim.speed) / dtStep));
+            const juggleTimes = Array.isArray(opts.juggleAtSec) ? [...opts.juggleAtSec].sort((a, b) => a - b) : [];
+            let ji = 0;
+            for (let i = 0; i < hSteps; i++) {
+              stepHitSimInto(hitSim, dtStep, activeHeroKey, false);
+              while (ji < juggleTimes.length && hitSim.t >= juggleTimes[ji]) {
+                triggerAirJuggleInto(hitSim);
+                ji++;
+              }
+            }
+            renderBoth();
             updateChrome();
             return this.getState();
           },
