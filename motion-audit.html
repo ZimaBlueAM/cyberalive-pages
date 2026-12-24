@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#141923" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Voidwalker · 全动作正/侧抽查与修复验收</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23182030'/%3E%3Cpath d='M8 10h16l-8 14z' fill='%235eead4'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #121722;
+        --panel: #1b2231;
+        --panel-hi: #232c3f;
+        --line: #313d55;
+        --text: #eef3fb;
+        --muted: #a6b4cb;
+        --accent: #5eead4;
+        --pass: #4ade80;
+        --warn: #f6c978;
+        --fail: #fb7185;
+        --lock: #c4b5fd;
+      }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+        overflow-x: hidden;
+        max-width: 100vw;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        height: calc(46px + env(safe-area-inset-top));
+        padding: env(safe-area-inset-top) 12px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: rgba(18, 23, 34, 0.96);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .hdr-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      .back {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 8px;
+        border: 1px solid rgba(94, 234, 212, 0.35);
+        border-radius: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .brand { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hdr-pill {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(74, 222, 128, 0.14);
+        border: 1px solid rgba(74, 222, 128, 0.45);
+        color: var(--pass);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      main {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 12px 12px calc(36px + env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; min-width: 0; }
+      h1 { font-size: 17px; line-height: 1.3; margin: 0 0 6px; }
+      h2 { font-size: 14px; margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.55; color: #d6e0f0; }
+      .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+      .kpi { background: var(--panel-hi); border: 1px solid var(--line); border-radius: 10px; padding: 8px; text-align: center; }
+      .kpi .n { font-size: 18px; font-weight: 800; line-height: 1.1; }
+      .kpi .l { font-size: 11px; color: var(--muted); margin-top: 3px; }
+      .c-pass { color: var(--pass); }
+      .c-warn { color: var(--warn); }
+      .c-fail { color: var(--fail); }
+      .diag-list { margin: 6px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.55; color: #d6e0f0; }
+      .diag-list li { margin-bottom: 5px; }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+        font-size: 11px;
+        background: rgba(255, 255, 255, 0.08);
+        padding: 1px 4px;
+        border-radius: 4px;
+        color: #b7f5e8;
+        word-break: break-word;
+      }
+      .img-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: #262a34;
+        margin-top: 8px;
+      }
+      .img-scroll img { display: block; image-rendering: pixelated; image-rendering: crisp-edges; max-width: none; cursor: zoom-in; }
+      .img-scroll img.fit-w { width: 100%; min-width: 720px; height: auto; }
+      .img-hint { font-size: 11px; color: var(--muted); margin-top: 5px; }
+      .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+      .chip {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--panel-hi);
+        color: #d8e2f3;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .chip.active { border-color: var(--accent); background: rgba(94, 234, 212, 0.14); color: var(--accent); }
+      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; }
+      table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 11.5px; }
+      th, td { padding: 7px 8px; text-align: left; border-bottom: 1px solid rgba(49, 61, 85, 0.75); vertical-align: top; }
+      th { background: #232c3f; color: var(--muted); font-weight: 700; position: sticky; top: 0; white-space: nowrap; }
+      tr:last-child td { border-bottom: none; }
+      .badge { display: inline-block; padding: 2px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+      .b-pass { background: rgba(74, 222, 128, 0.16); color: var(--pass); border: 1px solid rgba(74, 222, 128, 0.45); }
+      .b-warn { background: rgba(246, 201, 120, 0.16); color: var(--warn); border: 1px solid rgba(246, 201, 120, 0.45); }
+      .b-fail { background: rgba(251, 113, 133, 0.16); color: var(--fail); border: 1px solid rgba(251, 113, 133, 0.45); }
+      .b-lock { background: rgba(196, 181, 253, 0.15); color: var(--lock); border: 1px solid rgba(196, 181, 253, 0.45); margin-left: 4px; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; white-space: nowrap; }
+      .mobile-cards { display: none; flex-direction: column; gap: 7px; }
+      .m-card { background: var(--panel-hi); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+      .m-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; }
+      .m-stats { margin-top: 4px; font-size: 10.5px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+      .m-note { margin-top: 4px; font-size: 11.5px; line-height: 1.45; color: #dce5f4; }
+      @media (max-width: 680px) {
+        #matrixTableWrap { display: none; }
+        .mobile-cards { display: flex; }
+      }
+      .gallery { display: flex; flex-direction: column; gap: 10px; }
+      .strip-card { background: var(--panel-hi); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+      .strip-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
+      .strip-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+      .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(14, 18, 28, 0.96); display: none; flex-direction: column; }
+      .lightbox.open { display: flex; }
+      .lb-bar { height: 46px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: #181f2e; flex-shrink: 0; }
+      .lb-title { font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .lb-actions { display: flex; gap: 6px; flex-shrink: 0; }
+      .lb-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px; }
+      .lb-body img { display: block; image-rendering: pixelated; image-rendering: crisp-edges; max-width: none; }
+      @media (max-width: 520px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="hdr-left">
+        <a class="back" href="./review.html">‹ 验收</a>
+        <div class="brand">全动作正/侧抽查 · 已修复验收</div>
+      </div>
+      <span class="hdr-pill">FAIL 28→16</span>
+    </header>
+
+    <main>
+      <section class="card">
+        <h1>11 包 · 63 条动作正/侧抽查（修复后实盘解码）</h1>
+        <p>
+          已完成全部 5 位非 <code>#5970</code> 主角（<code>#597, #630, #631, #632, #636</code>）的 <code>town_*_v2.vwa</code> 重烘与
+          <code>action_632_v2.vwa</code> 重烘（<code>#5970</code> SHA 锁只读零改动）。
+          同步接入 <code>runStepPx</code> 跑步步幅锁、收肘摆臂 IK、跑步握拳及 <code>#632</code> 马尾弯曲圆锥修正。
+          <code>audit-motion-redlines.mjs --all</code> 7 骨架全 4 门 PASS，<code>townHero.test.ts</code> 13/13 PASS。
+        </p>
+        <div class="kpis" id="kpis"></div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>修复前后对比：城区徒手跑步 town_run（5 主角全修复）</span>
+          <span class="badge b-pass">鸡翅肘/平掌/滑步已根治</span>
+        </h2>
+        <ul class="diag-list">
+          <li><strong>收肘与前后摆臂 IK</strong>（<code>supermodel-pixel-baker.html</code>）：根据腿部摆动相位驱动异侧手臂二骨 IK，消除 <code>d=0 f07</code> 鸡翅外拐肘，实现自然 <code>~80°–90°</code> 前后摆臂与 <code>+4.8°</code> 微前倾。</li>
+          <li><strong>自然跑步握拳</strong>：保留柔和内扣跑步握拳（<code>town_run_fist</code>，走动态掌法向符号校验），不再被 <code>unarmed_relaxed</code> 抹平成空手道劈掌/端托盘。</li>
+          <li><strong>步幅锁 <code>runStepPx</code></strong>（<code>townHero.ts</code> + <code>OneThumbDuelArena.tsx</code>）：解码时实测 <code>d=4</code> 跑动双脚最大跨度减鞋长，告别回退 UAL2 <code>65.2px+</code> 导致的 <code>28%–42%</code> 滑步。</li>
+          <li><strong>#631 同步拾取选人厅新模型</strong>：<code>town_631_v2</code> 重烘后 <code>d=4</code> 全程 <code>det=0f</code> 零碎点。</li>
+        </ul>
+        <div class="img-scroll">
+          <img class="fit-w" src="./assets/voidwalker/motion_audit/town_run_before_after.png" alt="town_run 修复前后对比" onclick="openLb(this.src, 'town_run 修复前后对比 (5 位非 #5970 主角)')" />
+        </div>
+        <div class="img-hint">红底 = 修复前 BEFORE，绿底 = 修复后 AFTER；左右滑动或点击放大无损查看。</div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>修复前后对比：#632 马尾爆炸根治（action_632_v2.vwa）</span>
+          <span class="badge b-pass">164×166 → 144×148</span>
+        </h2>
+        <p>
+          去掉 <code>supermodel-pixel-baker.html:5144</code> 中 <code>activeBodyProfile?.townPersona &amp;&amp;</code> 门控，使 <code>/^Pony/</code> 弯曲圆锥修正对所有 <code>town_632</code> 与 <code>action_632</code> 烘焙生效。
+          实测 <code>action_632_v2</code> 体积 <code>442,428B → 422,634B</code>，全部 9 条动作峰值高度从 <code>136–141px</code> 回落至 <code>101–109px</code>（除翻转 <code>launch_fly</code> 外）。
+        </p>
+        <div class="img-scroll">
+          <img class="fit-w" src="./assets/voidwalker/motion_audit/action_632_ponytail_before_after.png" alt="action_632 马尾修复前后对比" onclick="openLb(this.src, 'action_632_v2 马尾修复前后对比 (9 动作)')" />
+        </div>
+        <div class="img-hint">左 4 列红底 = 修复前，右 4 列绿底 = 修复后；<code>atk_heavy_finisher f04</code> 扑倒与 <code>knockdown/death</code> 正面青蛙叉腿属共用战斗动作模板，仍诚实保留为 FAIL。</div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>逐角色 × 逐动作 PASS / WARN / FAIL 总表（修复后）</span>
+          <span class="mono" id="rowCount" style="color:var(--muted)">63 行</span>
+        </h2>
+        <div class="filters" id="scopeFilters">
+          <button class="chip active" data-scope="all">全部 (63)</button>
+          <button class="chip" data-scope="town">Town 城区 (18)</button>
+          <button class="chip" data-scope="action">Action 战斗 (45)</button>
+        </div>
+        <div class="filters" id="verdictFilters">
+          <button class="chip active" data-verdict="all">全部状态</button>
+          <button class="chip" data-verdict="FAIL">仅 FAIL</button>
+          <button class="chip" data-verdict="WARN">仅 WARN</button>
+          <button class="chip" data-verdict="PASS">仅 PASS</button>
+        </div>
+        <div class="filters" id="heroFilters">
+          <button class="chip active" data-hero="all">全部角色</button>
+          <button class="chip" data-hero="597">#597</button>
+          <button class="chip" data-hero="5970">#5970🔒</button>
+          <button class="chip" data-hero="630">#630</button>
+          <button class="chip" data-hero="631">#631</button>
+          <button class="chip" data-hero="632">#632</button>
+          <button class="chip" data-hero="636">#636</button>
+        </div>
+        <div class="table-scroll" id="matrixTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>包 / 角色</th>
+                <th>动作</th>
+                <th>帧 / FPS</th>
+                <th>判定</th>
+                <th>d0 脚差 / 碎点</th>
+                <th>d4 脚差 / 碎点</th>
+                <th>高度范围(d0/d4)</th>
+                <th>实看结论</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+        <div class="mobile-cards" id="mobileCards"></div>
+      </section>
+
+      <section class="card">
+        <h2><span>全部 11 张最新正/侧面抽查图（d=0 正 + d=4 侧）</span></h2>
+        <p class="img-hint">已全部从最新实盘 <code>.vwa</code> 重解生成，支持点击全屏无损像素放大。</p>
+        <div class="gallery" id="stripGallery"></div>
+      </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLb()">
+      <div class="lb-bar">
+        <span class="lb-title" id="lbTitle"></span>
+        <div class="lb-actions">
+          <button class="chip" onclick="setLbZoom(1)">1×</button>
+          <button class="chip active" onclick="setLbZoom(2)">2×</button>
+          <button class="chip" onclick="closeLb()">关闭</button>
+        </div>
+      </div>
+      <div class="lb-body" id="lbBody">
+        <img id="lbImg" alt="放大预览" />
+      </div>
+    </div>
+
+    <script>
+      const HERO_LABELS = {
+        597: '#597 绯丝',
+        5970: '#5970 原初',
+        630: '#630 琥珀',
+        631: '#631 岚镜',
+        632: '#632 雷汐',
+        636: '#636 墨碟',
+      };
+
+      const ROWS = [
+        // TOWN (18): 8 PASS / 9 WARN / 1 FAIL
+        ['town',597,'idle','6f@4','WARN','+1..+1 / 0f','+3..+3 / 0f','104 / 105','站姿脚稳；几乎无呼吸起伏(Δh=0)'],
+        ['town',597,'walk','12f@12','WARN','+2..+8 / 10f(8px)','-2..+1 / 1f(1px)','103..107 / 98..101','侧面摆臂自然；正面发丝/短裤边有10帧碎点(max 8px)'],
+        ['town',597,'run','12f@18','WARN','-6..+8 / 10f(7px)','-1..+1 / 6f(4px)','87..101 / 93..97','[已修] 收肘握拳自然异侧摆臂+步幅锁；剩轻微长发边缘碎点'],
+
+        ['town',5970,'idle','6f@4','WARN','+1..+1 / 0f','+2..+3 / 0f','105 / 106','[SHA锁只读] 脚稳无起伏；侧面红腰封僵硬鼓出'],
+        ['town',5970,'walk','12f@12','WARN','+2..+8 / 0f','-2..+1 / 0f','104..108 / 99..102','[SHA锁只读] 零碎点但红裙摆随步幅偏硬'],
+        ['town',5970,'run','12f@18','FAIL','-5..+8 / 0f','-2..+1 / 0f','90..104 / 94..98','[SHA锁只读] 保留旧版 Mixamo 鸡翅肘与平掌（按规禁改）'],
+
+        ['town',630,'idle','6f@4','WARN','+2..+2 / 0f','+3..+3 / 0f','99 / 99..100','脚稳；双臂略离大腿轻度A字，几乎无呼吸'],
+        ['town',630,'walk','12f@12','WARN','+3..+8 / 9f(10px)','-1..+2 / 0f','98..102 / 93..96','侧面步态好；正面长发脱落9帧(max 10px)'],
+        ['town',630,'run','12f@18','WARN','-4..+8 / 9f(7px)','-1..+2 / 3f(4px)','84..96 / 88..93','[已修] 收肘握拳摆臂+步幅锁；剩长发边碎点9帧(7px)'],
+
+        ['town',631,'idle','6f@4','PASS','+2..+2 / 0f','+3..+3 / 0f','108 / 109','[已修] 拾取#464新模型后零碎点(6f→0f)，站姿干净'],
+        ['town',631,'walk','12f@12','WARN','+3..+9 / 0f','-1..+3 / 2f(1px)','107..112 / 102..106','[已修] d4碎点从10f降至2f(1px)，步态稳健'],
+        ['town',631,'run','12f@18','PASS','-3..+9 / 0f','-1..+3 / 0f','93..105 / 98..102','[已修] 全员最干净Run：零碎点、自然握拳摆臂、领口完整+步幅锁'],
+
+        ['town',632,'idle','6f@4','PASS','+2..+2 / 0f','+3..+3 / 0f','104 / 103','[已修] 马尾自然垂落零炸裂，轮廓干净'],
+        ['town',632,'walk','12f@12','PASS','+4..+8 / 1f(2px)','-1..+3 / 3f(2px)','103..107 / 97..100','[已修] 马尾柔顺流畅无断节(6f→3f 2px)，摆臂清晰'],
+        ['town',632,'run','12f@18','WARN','-3..+8 / 3f(1px)','-1..+2 / 6f(6px)','89..101 / 92..96','[已修] 马尾高度122→101px、收肘握拳+步幅锁；d4 f09发梢微散'],
+
+        ['town',636,'idle','6f@4','PASS','+2..+2 / 0f','+3..+3 / 0f','105 / 106','站姿最干净、零碎点'],
+        ['town',636,'walk','12f@12','PASS','+3..+9 / 1f(1px)','-1..+4 / 0f','104..109 / 99..103','工装裤垂坠自然、前后摆臂清晰'],
+        ['town',636,'run','12f@18','PASS','-3..+9 / 1f(1px)','0..+3 / 1f(2px)','90..102 / 95..100','[已修] 收肘握拳自然摆臂+零鸡翅+几乎零碎点+步幅锁'],
+
+        // ACTION (45): 4 PASS / 26 WARN / 15 FAIL
+        ['action',597,'atk_combo_1','6f@16','WARN','+5..+6 / 3f(2px)','+5..+5 / 1f(3px)','100..102 / 101','共用拳击护脸架势，香水瓶贴下巴挥拳'],
+        ['action',597,'atk_combo_2','6f@14','WARN','+4..+6 / 1f(2px)','+4..+6 / 2f(1px)','100..103 / 100..105','共用拳击二段，贴脸短挥；脚稳'],
+        ['action',597,'atk_heavy_finisher','8f@12','FAIL','-3..+8 / 5f(7px)','-2..+8 / 2f(3px)','63..106 / 73..105','f04全员前扑≈50°头朝地，d0缩成团块(h=63px)'],
+        ['action',597,'launch_fly','6f@14','WARN','-33..+20 / 3f(6px)','-27..+9 / 3f(3px)','54..89 / 41..103','f03倒立悬空(-33px)落地砸平；发梢有碎点'],
+        ['action',597,'hit','4f@16','PASS','+6..+6 / 1f(5px)','+4..+5 / 1f(2px)','106..108 / 101..105','受击后仰可读清晰，道具稳'],
+        ['action',597,'stagger','4f@12','WARN','+7..+8 / 4f(8px)','+4..+5 / 2f(2px)','104..108 / 99..105','d0 f02企鹅张臂；d4 f02单腿前踢像失足'],
+        ['action',597,'knockdown','6f@12','FAIL','0..+19 / 3f(2px)','+4..+16 / 1f(13px)','33..106 / 36..105','d0终帧青蛙叉腿朝镜头(+19px)，d4 f03双腿直悬'],
+        ['action',597,'getup','6f@12','WARN','+6..+20 / 2f(5px)','+5..+13 / 2f(2px)','48..106 / 30..105','侧面起身自然；正面f00蹲缩压低'],
+        ['action',597,'death','6f@10','FAIL','+6..+19 / 1f(3px)','+3..+15 / 2f(12px)','53..106 / 36..105','d0终帧青蛙叉腿朝镜头(+19px)；d4有12px碎点'],
+
+        ['action',630,'atk_combo_1','6f@16','WARN','+6..+6 / 3f(2px)','+5..+6 / 0f','96..98 / 96','共用拳击护脸，奶茶杯顶鼻梁正前方'],
+        ['action',630,'atk_combo_2','6f@14','WARN','+5..+7 / 3f(5px)','+5..+8 / 1f(3px)','96..99 / 96..101','贴脸拳击挥杯，d0有5px长发散点'],
+        ['action',630,'atk_heavy_finisher','8f@12','FAIL','-2..+8 / 5f(7px)','-2..+9 / 1f(3px)','62..101 / 70..99','f04俯冲扑倒脸朝地，d0折叠成团(h=62px)'],
+        ['action',630,'launch_fly','6f@14','WARN','-31..+19 / 3f(10px)','-24..+6 / 1f(3px)','52..84 / 36..98','倒立翻转落地可读；d0碎点max 10px'],
+        ['action',630,'hit','4f@16','WARN','+6..+7 / 1f(12px)','+5..+5 / 0f','100..103 / 96..99','受击动作干净但d0单帧掉出12px头发散块'],
+        ['action',630,'stagger','4f@12','WARN','+6..+8 / 3f(11px)','+4..+5 / 1f(1px)','100..102 / 94..99','d0 f02张臂企鹅+d4踢腿；碎点max 11px'],
+        ['action',630,'knockdown','6f@12','FAIL','-1..+18 / 2f(5px)','+5..+7 / 1f(24px)','32..101 / 26..100','d0正面青蛙叉腿；d4 f03崩出24px头发散块'],
+        ['action',630,'getup','6f@12','WARN','+7..+18 / 2f(9px)','+3..+7 / 0f','46..101 / 23..99','侧面起身顺畅；d0 f00蹲缩+9px碎点'],
+        ['action',630,'death','6f@10','FAIL','+7..+18 / 2f(6px)','+2..+6 / 3f(14px)','49..101 / 26..100','d0终帧青蛙叉腿；d4倒地碎点max 14px'],
+
+        ['action',631,'atk_combo_1','6f@16','WARN','+7..+8 / 0f','+7..+7 / 0f','106..108 / 106..107','零碎点但把600mm长焦当拳套顶脸'],
+        ['action',631,'atk_combo_2','6f@14','WARN','+6..+8 / 0f','+6..+9 / 0f','105..109 / 105..111','贴脸短挥长焦镜头；肘角偏僵'],
+        ['action',631,'atk_heavy_finisher','8f@12','FAIL','-1..+10 / 0f','-3..+8 / 2f(2px)','68..111 / 76..109','f04俯冲扑倒脸朝地，镜头横戳前方'],
+        ['action',631,'launch_fly','6f@14','WARN','-41..+21 / 0f','-29..+6 / 0f','58..83 / 33..100','零碎点但f03倒立(-41px)至砸地(+21px)跳幅大'],
+        ['action',631,'hit','4f@16','PASS','+7..+8 / 0f','+6..+6 / 1f(2px)','110..113 / 106..109','干净清晰；仅d0镜头斜下垂略显笨重'],
+        ['action',631,'stagger','4f@12','WARN','+7..+10 / 0f','+5..+6 / 0f','110..112 / 102..109','d0 f02张臂企鹅，d4 f02踢腿失衡'],
+        ['action',631,'knockdown','6f@12','FAIL','0..+20 / 0f','+5..+10 / 2f(2px)','35..111 / 31..110','d0终帧青蛙叉腿；d4 f03双腿抬空'],
+        ['action',631,'getup','6f@12','WARN','+8..+21 / 0f','+3..+9 / 1f(1px)','51..111 / 22..109','零碎点侧面流畅，d0 f00蹲缩压低'],
+        ['action',631,'death','6f@10','FAIL','+8..+20 / 0f','0..+8 / 2f(1px)','59..111 / 31..110','d0终帧青蛙叉腿朝镜头'],
+
+        ['action',632,'atk_combo_1','6f@16','WARN','+6..+7 / 1f(9px)','+6..+6 / 4f(13px)','103..105 / 101','[已修] 马尾136→105px彻底收束！剩共用拳击护脸与电源线碎点'],
+        ['action',632,'atk_combo_2','6f@14','WARN','+5..+7 / 5f(7px)','+6..+9 / 4f(10px)','102..106 / 101..108','[已修] 马尾138→108px收束；电源线仍偶有小点'],
+        ['action',632,'atk_heavy_finisher','8f@12','FAIL','-1..+8 / 4f(13px)','-3..+8 / 7f(7px)','62..107 / 74..104','[马尾已修 136→107px] 仍受共用f04前扑模板影响'],
+        ['action',632,'launch_fly','6f@14','WARN','-32..+20 / 2f(2px)','-23..+6 / 3f(19px)','58..111 / 41..121','[已修] 马尾连贯大幅改善；翻转瞬时偶有发梢散块'],
+        ['action',632,'hit','4f@16','PASS','+7..+7 / 1f(5px)','+5..+6 / 3f(1px)','106..107 / 100..104','[已修] 马尾113→107px收束干净，受击轮廓清晰'],
+        ['action',632,'stagger','4f@12','WARN','+7..+9 / 4f(10px)','+5..+5 / 4f(12px)','106..109 / 97..105','[已修] 马尾141→109px彻底治好！剩共用企鹅张臂模板'],
+        ['action',632,'knockdown','6f@12','FAIL','+3..+18 / 5f(12px)','+5..+11 / 6f(6px)','42..107 / 35..104','[马尾已修 135→107px] 仍受共用d0青蛙叉腿模板影响'],
+        ['action',632,'getup','6f@12','WARN','+7..+19 / 5f(16px)','+6..+8 / 5f(15px)','52..107 / 36..104','[已修] 马尾收束且起身顺畅；线缆小点仍待后续精修'],
+        ['action',632,'death','6f@10','FAIL','+7..+19 / 3f(9px)','+3..+9 / 5f(8px)','56..107 / 31..104','[马尾已修 135→107px] 仍受共用d0青蛙叉腿模板影响'],
+
+        ['action',636,'atk_combo_1','6f@16','WARN','+7..+7 / 0f','+6..+7 / 0f','102..104 / 102..103','零碎点干净；共用拳击架势，黑胶贴手腕'],
+        ['action',636,'atk_combo_2','6f@14','WARN','+5..+7 / 0f','+6..+9 / 1f(1px)','101..105 / 102..108','零碎点稳；缺甩碟挥弧感'],
+        ['action',636,'atk_heavy_finisher','8f@12','FAIL','0..+9 / 0f','-2..+8 / 0f','71..107 / 74..106','零碎点但f04同源前扑脸朝地'],
+        ['action',636,'launch_fly','6f@14','WARN','-39..+21 / 0f','-29..+8 / 1f(4px)','50..80 / 30..97','轮廓干净但f03高空倒立落差大'],
+        ['action',636,'hit','4f@16','PASS','+7..+7 / 0f','+6..+6 / 0f','107..109 / 103..106','全库战斗包最干净受击帧：零碎点、重心稳'],
+        ['action',636,'stagger','4f@12','WARN','+7..+9 / 0f','+5..+6 / 1f(4px)','105..109 / 100..106','d0 f02张臂企鹅，d4 f02踢腿失衡'],
+        ['action',636,'knockdown','6f@12','FAIL','+1..+21 / 0f','+3..+8 / 2f(1px)','36..108 / 27..107','d0终帧青蛙叉腿(+21px)；d4躺平较干净'],
+        ['action',636,'getup','6f@12','WARN','+7..+20 / 0f','0..+8 / 1f(1px)','50..107 / 24..106','零碎点侧面流畅；d0 f00蹲缩压低'],
+        ['action',636,'death','6f@10','FAIL','+8..+21 / 1f(2px)','+1..+9 / 0f','50..108 / 27..107','d0终帧青蛙叉腿朝镜头(+21px)；d4干净'],
+      ];
+
+      const STRIPS = [
+        { kind:'town', id:597, file:'town_597_d0_d4.png', meta:'214,315 B · 82×116 · pivot(41,104) · [已重烘] idle/walk/run 完整帧' },
+        { kind:'town', id:5970, file:'town_5970_d0_d4.png', meta:'249,802 B · 82×117 · pivot(41,105) · [SHA锁只读] 完整帧' },
+        { kind:'town', id:630, file:'town_630_d0_d4.png', meta:'207,308 B · 76×110 · pivot(38,98) · [已重烘] idle/walk/run 完整帧' },
+        { kind:'town', id:631, file:'town_631_d0_d4.png', meta:'207,039 B · 80×121 · pivot(40,107) · [已重烘] d4全零/极低碎点' },
+        { kind:'town', id:632, file:'town_632_d0_d4.png', meta:'222,593 B · 76×116 · pivot(38,103) · [已重烘] 马尾爆炸已根治' },
+        { kind:'town', id:636, file:'town_636_d0_d4.png', meta:'221,664 B · 78×118 · pivot(39,104) · [已重烘] 全3动作 PASS' },
+        { kind:'action', id:597, file:'action_597_d0_d4.png', meta:'436,937 B · 140×158 · pivot(70,127) · 9动作 [f0, fmid, flast]' },
+        { kind:'action', id:630, file:'action_630_d0_d4.png', meta:'410,626 B · 130×144 · pivot(65,120) · 9动作 [f0, fmid, flast]' },
+        { kind:'action', id:631, file:'action_631_d0_d4.png', meta:'427,048 B · 144×157 · pivot(72,132) · 9动作 [f0, fmid, flast]' },
+        { kind:'action', id:632, file:'action_632_d0_d4.png', meta:'422,634 B · 144×148 · pivot(72,124) · [已重烘] 马尾爆炸已根治' },
+        { kind:'action', id:636, file:'action_636_d0_d4.png', meta:'417,102 B · 138×153 · pivot(69,128) · 9动作 [f0, fmid, flast]' },
+      ];
+
+      let scope = 'all', verdict = 'all', hero = 'all';
+
+      function renderKpis() {
+        const pass = ROWS.filter(r => r[4] === 'PASS').length;
+        const warn = ROWS.filter(r => r[4] === 'WARN').length;
+        const fail = ROWS.filter(r => r[4] === 'FAIL').length;
+        document.getElementById('kpis').innerHTML = `
+          <div class="kpi"><div class="n">${ROWS.length}</div><div class="l">总抽查条目</div></div>
+          <div class="kpi"><div class="n c-pass">${pass}</div><div class="l">PASS (原 5)</div></div>
+          <div class="kpi"><div class="n c-warn">${warn}</div><div class="l">WARN (原 30)</div></div>
+          <div class="kpi"><div class="n c-fail">${fail}</div><div class="l">FAIL (原 28)</div></div>
+        `;
+      }
+
+      function renderTable() {
+        const filtered = ROWS.filter(r =>
+          (scope === 'all' || r[0] === scope) &&
+          (verdict === 'all' || r[4] === verdict) &&
+          (hero === 'all' || String(r[1]) === hero)
+        );
+        document.getElementById('rowCount').textContent = `${filtered.length} / ${ROWS.length} 行`;
+        document.getElementById('matrixBody').innerHTML = filtered.map(r => {
+          const [kind, id, clip, fps, v, d0, d4, h, note] = r;
+          const bCls = v === 'PASS' ? 'b-pass' : v === 'WARN' ? 'b-warn' : 'b-fail';
+          const lock = id === 5970 ? '<span class="badge b-lock">只读</span>' : '';
+          return `<tr>
+            <td style="white-space:nowrap"><strong>${kind.toUpperCase()}</strong> ${HERO_LABELS[id]}${lock}</td>
+            <td class="mono">${clip}</td>
+            <td class="mono">${fps}</td>
+            <td><span class="badge ${bCls}">${v}</span></td>
+            <td class="mono">${d0}</td>
+            <td class="mono">${d4}</td>
+            <td class="mono">${h}</td>
+            <td>${note}</td>
+          </tr>`;
+        }).join('');
+        document.getElementById('mobileCards').innerHTML = filtered.map(r => {
+          const [kind, id, clip, fps, v, d0, d4, h, note] = r;
+          const bCls = v === 'PASS' ? 'b-pass' : v === 'WARN' ? 'b-warn' : 'b-fail';
+          const lock = id === 5970 ? '<span class="badge b-lock">只读</span>' : '';
+          return `<div class="m-card">
+            <div class="m-top">
+              <span>${kind.toUpperCase()} · ${HERO_LABELS[id]} · <span class="mono">${clip}</span>${lock}</span>
+              <span class="badge ${bCls}">${v}</span>
+            </div>
+            <div class="m-stats"><span>${fps}</span><span>d0 ${d0}</span><span>d4 ${d4}</span><span>h ${h}</span></div>
+            <div class="m-note">${note}</div>
+          </div>`;
+        }).join('');
+      }
+
+      function renderGallery() {
+        const filtered = STRIPS.filter(s => (scope === 'all' || s.kind === scope) && (hero === 'all' || String(s.id) === hero));
+        document.getElementById('stripGallery').innerHTML = filtered.map(s => {
+          const lock = s.id === 5970 ? '<span class="badge b-lock">只读</span>' : '';
+          const title = `${s.kind.toUpperCase()} · ${HERO_LABELS[s.id]}`;
+          return `<div class="strip-card">
+            <div class="strip-head"><span>${title}${lock}</span><span class="mono" style="color:var(--accent)">点击全屏放大</span></div>
+            <div class="strip-meta">${s.meta}</div>
+            <div class="img-scroll"><img loading="lazy" src="./assets/voidwalker/motion_audit/${s.file}" alt="${title} d0 d4" onclick="openLb(this.src, '${title} — ${s.file}')" /></div>
+          </div>`;
+        }).join('');
+      }
+
+      function bindChips(containerId, setter) {
+        document.getElementById(containerId).addEventListener('click', (e) => {
+          const btn = e.target.closest('button[class*="chip"]');
+          if (!btn) return;
+          for (const b of e.currentTarget.querySelectorAll('.chip')) b.classList.remove('active');
+          btn.classList.add('active');
+          setter(btn);
+          renderTable();
+          renderGallery();
+        });
+      }
+
+      bindChips('scopeFilters', (b) => { scope = b.dataset.scope; });
+      bindChips('verdictFilters', (b) => { verdict = b.dataset.verdict; });
+      bindChips('heroFilters', (b) => { hero = b.dataset.hero; });
+
+      let lbNaturalW = 0;
+      window.openLb = (src, title) => {
+        const img = document.getElementById('lbImg');
+        document.getElementById('lbTitle').textContent = title;
+        img.onload = () => { lbNaturalW = img.naturalWidth; setLbZoom(2); };
+        img.src = src;
+        document.getElementById('lightbox').classList.add('open');
+      };
+      window.setLbZoom = (z) => {
+        const img = document.getElementById('lbImg');
+        img.style.width = lbNaturalW ? (lbNaturalW * z) + 'px' : 'auto';
+        const btns = document.querySelectorAll('.lb-actions .chip');
+        if (btns[0] && btns[1]) {
+          btns[0].classList.toggle('active', z === 1);
+          btns[1].classList.toggle('active', z === 2);
+        }
+      };
+      window.closeLb = () => {
+        document.getElementById('lightbox').classList.remove('open');
+        document.getElementById('lbImg').src = '';
+      };
+
+      renderKpis();
+      renderTable();
+      renderGallery();
+    </script>
+  </body>
+</html>

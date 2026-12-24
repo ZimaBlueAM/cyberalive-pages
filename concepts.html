@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0d12" />
     <title>Voidwalker · Quiet Luxury Lookbook 角色设定画廊</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101521'/%3E%3Cpath d='M8 10h16l-8 14z' fill='%235eead4'/%3E%3C/svg%3E" />
     <style>
       :root {
         --bg: #0b0d12;
@@ -334,7 +335,105 @@
         .brand small { display: none; }
         .play-btn { padding: 6px 10px; font-size: 11px; flex-shrink: 0; }
       }
-
+      html, body { max-width: 100%; overflow-x: hidden; }
+      .pl12-hero {
+        background: linear-gradient(135deg, #162436 0%, #141c2c 60%, #1d273c 100%);
+        border: 1px solid rgba(94, 234, 212, 0.5);
+        border-radius: 14px;
+        padding: 15px 16px;
+        margin-bottom: 16px;
+      }
+      .pl12-hero p { margin: 6px 0 0; font-size: 13px; color: #c7d4e6; }
+      .pl12-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 11px;
+        background: #1a2436;
+        border: 1px solid #31415c;
+      }
+      .pl12-toolbar-meta { min-width: 0; flex: 1 1 200px; font-size: 12.5px; color: #eef3fb; }
+      .pl12-toolbar-meta small { display: block; color: #9aa9c2; font-size: 11.5px; margin-top: 2px; word-break: break-word; }
+      .pl12-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+      .pl12-btn {
+        appearance: none;
+        cursor: pointer;
+        border: 1px solid #5eead4;
+        background: #5eead4;
+        color: #101923;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .pl12-btn.ghost {
+        background: #233046;
+        border-color: #3f5273;
+        color: #dbe5f3;
+      }
+      .pl12-card {
+        background: #141c2b;
+        border: 1px solid rgba(94, 234, 212, 0.34);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 16px;
+      }
+      .pl12-card .card-head {
+        padding: 13px 15px 10px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .pl12-card .card-head h3 { margin: 0; font-size: 15px; color: #eef3fb; }
+      .pl12-badge {
+        font-size: 11px;
+        font-weight: 700;
+        color: #5eead4;
+        background: rgba(94, 234, 212, 0.12);
+        border: 1px solid rgba(94, 234, 212, 0.42);
+        padding: 2px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .pl12-img-box { background: #263144; cursor: zoom-in; }
+      .pl12-img-box img { display: block; width: 100%; height: auto; }
+      .pl12-chips {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 7px;
+        padding: 12px 14px 14px;
+      }
+      @media (min-width: 680px) {
+        .pl12-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      .pl-chip {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: #1c2638;
+        border: 1px solid #33435e;
+        color: #eef3fb;
+        font-size: 12px;
+        line-height: 1.4;
+        cursor: pointer;
+        user-select: none;
+      }
+      .pl-chip input { accent-color: #5eead4; margin-top: 2px; flex-shrink: 0; }
+      .pl-chip.selected {
+        background: rgba(94, 234, 212, 0.14);
+        border-color: #5eead4;
+        color: #e4fffb;
+      }
+      .pl12-sec-title::before { background: #5eead4; }
     </style>
   </head>
   <body>
@@ -359,6 +458,83 @@
       </section>
 
       
+      <!-- PURELIFE12_START -->
+      <h2 class="section-title pl12-sec-title">L-01～L-12 · 纯生活器物 × 都市特异功能（12 位精品新提案 · 零武器感）</h2>
+      <section class="pl12-hero">
+        <p><strong style="color:#5eead4;">[最新精品批次 · 待挑选]</strong> 100% 纯粹日常都市生活器物（扫码机 / 电饭煲 / 封口机 / 折伞 / 耳机盒 / 拍立得 / 充电宝 / 扫地机 / 晾衣架 / 面碗 / 小票机 / 保温瓶），<strong>零刀剑枪刃盾武器感</strong>，结合都市超自然特异功能演出。点击任意大图可全屏放大，勾选自动记忆于本机。</p>
+        <div class="pl12-toolbar">
+          <div class="pl12-toolbar-meta">
+            <strong id="pl12Count">已勾选 0 / 12 位新角色</strong>
+            <small id="pl12Preview">勾选下方任意 L-01～L-12，自动保存（vw_purelife12_picks_v1）。</small>
+          </div>
+          <div class="pl12-actions">
+            <button type="button" class="pl12-btn" id="pl12CopyBtn">复制挑选清单</button>
+            <button type="button" class="pl12-btn ghost" id="pl12ClearBtn">清空</button>
+          </div>
+        </div>
+      </section>
+
+      <article class="pl12-card">
+        <div class="card-head">
+          <h3>Sheet 1 · L-01～L-03｜程零 / 梁米 / 周啵</h3>
+          <span class="pl12-badge">扫码机 · 电饭煲 · 封口机</span>
+        </div>
+        <div class="pl12-img-box">
+          <img class="zoomable" src="./assets/voidwalker/concepts/purelife12_01_03.jpg" alt="L-01 程零（扫码机·条码时停） / L-02 梁米（智能电饭煲·重力蒸压） / L-03 周啵（奶茶封口机·空间膜封印）" loading="eager" />
+        </div>
+        <div class="pl12-chips">
+          <label class="pl-chip"><input type="checkbox" value="L-01 程零（扫码机·条码时停）" /><span><strong>L-01 程零</strong>（扫码机·条码时停）</span></label>
+          <label class="pl-chip"><input type="checkbox" value="L-02 梁米（智能电饭煲·重力蒸压）" /><span><strong>L-02 梁米</strong>（智能电饭煲·重力蒸压）</span></label>
+          <label class="pl-chip"><input type="checkbox" value="L-03 周啵（奶茶封口机·空间膜封印）" /><span><strong>L-03 周啵</strong>（奶茶封口机·空间膜封印）</span></label>
+        </div>
+      </article>
+
+      <article class="pl12-card">
+        <div class="card-head">
+          <h3>Sheet 2 · L-04～L-06｜沈伞 / 陆耳 / 陶咔</h3>
+          <span class="pl12-badge">透明折伞 · 耳机盒 · 拍立得</span>
+        </div>
+        <div class="pl12-img-box">
+          <img class="zoomable" src="./assets/voidwalker/concepts/purelife12_04_06.jpg" alt="L-04 沈伞（透明折伞·气压漩涡） / L-05 陆耳（蓝牙耳机盒·绝对静音） / L-06 陶咔（复古拍立得·残影克隆）" loading="eager" />
+        </div>
+        <div class="pl12-chips">
+          <label class="pl-chip"><input type="checkbox" value="L-04 沈伞（透明折伞·气压漩涡）" /><span><strong>L-04 沈伞</strong>（透明折伞·气压漩涡）</span></label>
+          <label class="pl-chip"><input type="checkbox" value="L-05 陆耳（蓝牙耳机盒·绝对静音）" /><span><strong>L-05 陆耳</strong>（蓝牙耳机盒·绝对静音）</span></label>
+          <label class="pl-chip"><input type="checkbox" value="L-06 陶咔（复古拍立得·残影克隆）" /><span><strong>L-06 陶咔</strong>（复古拍立得·残影克隆）</span></label>
+        </div>
+      </article>
+
+      <article class="pl12-card">
+        <div class="card-head">
+          <h3>Sheet 3 · L-07～L-09｜许电 / 老宋 / 顾晾</h3>
+          <span class="pl12-badge">充电宝 · 扫地机 · 晾衣架</span>
+        </div>
+        <div class="pl12-img-box">
+          <img class="zoomable" src="./assets/voidwalker/concepts/purelife12_07_09.jpg" alt="L-07 许电（共享充电宝·电磁过载） / L-08 老宋（扫地机器人·引力清扫） / L-09 顾晾（金属晾衣架·风压悬停）" loading="eager" />
+        </div>
+        <div class="pl12-chips">
+          <label class="pl-chip"><input type="checkbox" value="L-07 许电（共享充电宝·电磁过载）" /><span><strong>L-07 许电</strong>（共享充电宝·电磁过载）</span></label>
+          <label class="pl-chip"><input type="checkbox" value="L-08 老宋（扫地机器人·引力清扫）" /><span><strong>L-08 老宋</strong>（扫地机器人·引力清扫）</span></label>
+          <label class="pl-chip"><input type="checkbox" value="L-09 顾晾（金属晾衣架·风压悬停）" /><span><strong>L-09 顾晾</strong>（金属晾衣架·风压悬停）</span></label>
+        </div>
+      </article>
+
+      <article class="pl12-card">
+        <div class="card-head">
+          <h3>Sheet 4 · L-10～L-12｜谭碗 / 季纸 / 严壶</h3>
+          <span class="pl12-badge">青花面碗 · 小票机 · 保温瓶</span>
+        </div>
+        <div class="pl12-img-box">
+          <img class="zoomable" src="./assets/voidwalker/concepts/purelife12_10_12.jpg" alt="L-10 谭碗（青花面碗·热对流浮空） / L-11 季纸（热敏小票机·命运指令卷） / L-12 严壶（搪瓷保温瓶·时间蒸雾）" loading="eager" />
+        </div>
+        <div class="pl12-chips">
+          <label class="pl-chip"><input type="checkbox" value="L-10 谭碗（青花面碗·热对流浮空）" /><span><strong>L-10 谭碗</strong>（青花面碗·热对流浮空）</span></label>
+          <label class="pl-chip"><input type="checkbox" value="L-11 季纸（热敏小票机·命运指令卷）" /><span><strong>L-11 季纸</strong>（热敏小票机·命运指令卷）</span></label>
+          <label class="pl-chip"><input type="checkbox" value="L-12 严壶（搪瓷保温瓶·时间蒸雾）" /><span><strong>L-12 严壶</strong>（搪瓷保温瓶·时间蒸雾）</span></label>
+        </div>
+      </article>
+      <!-- PURELIFE12_END -->
+
       <!-- CREATIVE30_START -->
       <h2 class="section-title">[已退回] S-01～S-30 提案 · 含武器感，用户永久否决（禁止采用）</h2>
       <section class="intro" style="border-color: rgba(251, 113, 133, 0.55); background: rgba(74, 24, 34, 0.34);">
@@ -1443,6 +1619,50 @@
               });
             }
           }
+        })();
+      </script>
+
+      <script>
+        (() => {
+          const KEY = 'vw_purelife12_picks_v1';
+          const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+          const save = (arr) => { try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch {} };
+          const chips = Array.from(document.querySelectorAll('.pl-chip'));
+          const countEl = document.getElementById('pl12Count');
+          const previewEl = document.getElementById('pl12Preview');
+          const copyBtn = document.getElementById('pl12CopyBtn');
+          const clearBtn = document.getElementById('pl12ClearBtn');
+          const syncUI = (picks) => {
+            const set = new Set(picks);
+            for (const ch of chips) {
+              const inp = ch.querySelector('input');
+              const on = set.has(inp.value);
+              inp.checked = on;
+              ch.classList.toggle('selected', on);
+            }
+            if (countEl) countEl.textContent = '已勾选 ' + picks.length + ' / 12 位新角色';
+            if (previewEl) previewEl.textContent = picks.length ? picks.map((s) => s.split(' ')[0]).join('、') : '勾选下方任意 L-01～L-12，自动保存（vw_purelife12_picks_v1）。';
+          };
+          syncUI(load());
+          for (const ch of chips) {
+            ch.querySelector('input').addEventListener('change', () => {
+              const picks = chips.filter((c) => c.querySelector('input').checked).map((c) => c.querySelector('input').value);
+              save(picks);
+              syncUI(picks);
+            });
+          }
+          clearBtn?.addEventListener('click', () => { save([]); syncUI([]); });
+          copyBtn?.addEventListener('click', async () => {
+            const picks = load();
+            const txt = picks.length ? '我从 L-01～L-12 纯生活器物新提案里挑了：' + picks.join('，') : '暂未勾选 L-01～L-12 新角色。';
+            try {
+              await navigator.clipboard.writeText(txt);
+              copyBtn.textContent = '已复制 ✓';
+              setTimeout(() => (copyBtn.textContent = '复制挑选清单'), 1600);
+            } catch {
+              window.prompt('复制挑选清单：', txt);
+            }
+          });
         })();
       </script>
 

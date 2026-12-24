@@ -3,58 +3,68 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0d111a" />
+    <meta name="theme-color" content="#0d121d" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <title>Voidwalker · iPhone 验收中心</title>
+    <title>Voidwalker 总测试台 · 导航大厅</title>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101521'/%3E%3Cpath d='M8 10h16l-8 14z' fill='%235eead4'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101724'/%3E%3Cpath d='M8 9h16l-8 14z' fill='%235eead4'/%3E%3C/svg%3E"
     />
     <style>
       :root {
         --bg: #0c1018;
-        --panel: #141a26;
-        --panel-hi: #192233;
-        --line: #273247;
-        --line-hi: #3a4c6b;
+        --panel: #141b28;
+        --panel-hi: #1b2537;
+        --line: #283449;
+        --line-hi: #3f5273;
         --text: #eef3fb;
-        --muted: #98a6bd;
-        --accent: #5eead4;
+        --text-soft: #c9d5e8;
+        --muted: #93a3bd;
+        --teal: #5eead4;
         --gold: #f6c978;
+        --amber: #fb923c;
         --rose: #fb7185;
+        --sky: #7dd3fc;
+        --lavender: #c4b5fd;
       }
       * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
       html, body {
         margin: 0;
         padding: 0;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
         background: var(--bg);
         color: var(--text);
         font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
-        overflow-x: hidden;
       }
+      button { font-family: inherit; }
+
+      /* Sticky 46px header */
       header {
         position: sticky;
         top: 0;
-        z-index: 20;
+        z-index: 30;
         height: calc(46px + env(safe-area-inset-top));
-        padding: env(safe-area-inset-top) 14px 0;
+        padding: env(safe-area-inset-top) 12px 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        background: rgba(12, 16, 24, 0.94);
+        gap: 8px;
+        background: rgba(12, 16, 24, 0.96);
         border-bottom: 1px solid var(--line);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
       }
       .brand {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
         min-width: 0;
         font-size: 14px;
-        font-weight: 700;
+        font-weight: 800;
+        letter-spacing: 0.01em;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -63,291 +73,628 @@
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: var(--accent);
+        background: var(--teal);
+        box-shadow: 0 0 8px rgba(94, 234, 212, 0.65);
         flex-shrink: 0;
       }
-      .pill {
+      .hdr-right {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .r-chip {
         font-size: 11px;
-        font-weight: 600;
-        padding: 3px 8px;
+        font-weight: 800;
+        padding: 3px 7px;
         border-radius: 999px;
-        border: 1px solid rgba(94, 234, 212, 0.4);
-        color: var(--accent);
-        background: rgba(94, 234, 212, 0.08);
+        color: var(--sky);
+        border: 1px solid rgba(125, 211, 252, 0.42);
+        background: rgba(125, 211, 252, 0.1);
         white-space: nowrap;
-        flex-shrink: 0;
       }
+      .hdr-play {
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: var(--teal);
+        color: #101a22;
+        white-space: nowrap;
+      }
+      .hdr-play:active { opacity: 0.85; }
+
       main {
-        max-width: 720px;
+        width: 100%;
+        max-width: 980px;
         margin: 0 auto;
-        padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+        padding: 12px 12px calc(30px + env(safe-area-inset-bottom));
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 14px;
       }
-      .hero-card {
-        display: block;
-        text-decoration: none;
-        color: inherit;
-        background: linear-gradient(135deg, #162436 0%, #131c2b 65%, #1d2438 100%);
-        border: 1px solid rgba(94, 234, 212, 0.55);
-        border-radius: 14px;
-        padding: 16px;
-      }
-      .hero-card:active { opacity: 0.88; }
-      .eyebrow {
-        display: inline-flex;
+
+      /* 1-Row Quick Filter Chips */
+      .filter-row {
+        display: flex;
         align-items: center;
         gap: 6px;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        color: var(--accent);
-        margin-bottom: 6px;
+        flex-wrap: nowrap;
+        width: 100%;
       }
-      .hero-title {
-        font-size: 19px;
-        font-weight: 700;
-        line-height: 1.25;
-        margin: 0 0 6px;
-      }
-      .hero-desc {
-        font-size: 13px;
-        line-height: 1.5;
-        color: #c2cfe3;
-        margin: 0 0 12px;
-      }
-      .cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 13px;
-        font-weight: 700;
-        color: #0b141a;
-        background: var(--accent);
-        padding: 9px 14px;
+      .f-chip {
+        appearance: none;
+        cursor: pointer;
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 36px;
+        padding: 0 8px;
         border-radius: 10px;
-      }
-      .sec-label {
-        font-size: 11px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--text-soft);
+        font-size: 11.5px;
         font-weight: 700;
-        letter-spacing: 0.06em;
-        color: var(--muted);
-        margin: 6px 2px 0;
-        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        white-space: nowrap;
       }
-      .grid {
+      .f-chip .cnt {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 1px 5px;
+        border-radius: 999px;
+        background: rgba(147, 163, 189, 0.16);
+        color: var(--muted);
+      }
+      .f-chip.active {
+        border-color: var(--teal);
+        background: rgba(94, 234, 212, 0.14);
+        color: var(--teal);
+      }
+      .f-chip.active .cnt {
+        background: rgba(94, 234, 212, 0.24);
+        color: #dcfcf7;
+      }
+      .f-chip[data-filter="rejected"].active {
+        border-color: var(--rose);
+        background: rgba(251, 113, 133, 0.14);
+        color: var(--rose);
+      }
+      .f-chip[data-filter="rejected"].active .cnt {
+        background: rgba(251, 113, 133, 0.24);
+        color: #ffe0e6;
+      }
+
+      /* Section wrappers */
+      .sec { display: flex; flex-direction: column; gap: 9px; }
+      .sec.hidden { display: none; }
+      .sec-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 0 2px;
+      }
+      .sec-head h2 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .sec-head h2::before {
+        content: "";
+        width: 3px;
+        height: 13px;
+        border-radius: 2px;
+        background: var(--teal);
+      }
+      .sec-head.gold h2::before { background: var(--gold); }
+      .sec-head.sky h2::before { background: var(--sky); }
+      .sec-head span {
+        font-size: 11px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      /* Top 4 Hero Cards (2×2 on desktop, full-width stack on mobile) */
+      .hero-grid {
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 10px;
       }
-      @media (min-width: 560px) {
-        .grid { grid-template-columns: 1fr 1fr; }
+      @media (min-width: 640px) {
+        .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
-      .card {
+      .hero-card {
         display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
         text-decoration: none;
         color: inherit;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 12px;
+        min-height: 82px;
         padding: 13px 14px;
-        min-height: 92px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #172336 0%, #141c2b 100%);
+        border: 1px solid rgba(94, 234, 212, 0.36);
+        transition: border-color 0.15s ease, background 0.15s ease;
       }
-      .card:active { background: var(--panel-hi); border-color: var(--line-hi); }
+      .hero-card.tone-gold {
+        background: linear-gradient(135deg, #24212e 0%, #151c29 100%);
+        border-color: rgba(246, 201, 120, 0.42);
+      }
+      .hero-card.tone-sky {
+        background: linear-gradient(135deg, #16253a 0%, #141b28 100%);
+        border-color: rgba(125, 211, 252, 0.42);
+      }
+      .hero-card:hover, .hero-card:active {
+        border-color: var(--teal);
+        background: var(--panel-hi);
+      }
+      .hero-card.hidden { display: none; }
+
+      .ico {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        background: rgba(94, 234, 212, 0.12);
+        border: 1px solid rgba(94, 234, 212, 0.28);
+      }
+      .ico.gold { background: rgba(246, 201, 120, 0.12); border-color: rgba(246, 201, 120, 0.3); }
+      .ico.sky { background: rgba(125, 211, 252, 0.12); border-color: rgba(125, 211, 252, 0.3); }
+      .ico.rose { background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.3); }
+      .ico.slate { background: rgba(147, 163, 189, 0.12); border-color: rgba(147, 163, 189, 0.26); }
+
+      .card-body {
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
       .card-top {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+      }
+      .card-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1.3;
+        color: var(--text);
+        word-break: keep-all;
+      }
+      .card-sub {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.42;
+        color: var(--text-soft);
+      }
+      .card-path {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+
+      /* Compact List Rows for Sections A & B */
+      .list-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 8px;
       }
-      .card h2 {
-        font-size: 15px;
-        font-weight: 700;
-        margin: 0;
-        line-height: 1.3;
+      @media (min-width: 680px) {
+        .list-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
-      .badge {
-        font-size: 10px;
-        font-weight: 700;
-        padding: 2px 6px;
-        border-radius: 6px;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-      .b-gold { color: var(--gold); border: 1px solid rgba(246, 201, 120, 0.45); background: rgba(246, 201, 120, 0.1); }
-      .b-teal { color: var(--accent); border: 1px solid rgba(94, 234, 212, 0.4); background: rgba(94, 234, 212, 0.08); }
-      .b-muted { color: #b7c3d6; border: 1px solid var(--line-hi); background: rgba(255, 255, 255, 0.04); }
-      .card p {
-        font-size: 12.5px;
-        line-height: 1.45;
-        color: var(--muted);
-        margin: 6px 0 0;
-      }
-      .status-box {
+      .nav-row {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+        color: inherit;
+        min-height: 60px;
+        padding: 10px 12px;
+        border-radius: 12px;
         background: var(--panel);
         border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 12px 14px;
-        display: flex;
-        flex-direction: column;
+      }
+      .nav-row:hover, .nav-row:active {
+        background: var(--panel-hi);
+        border-color: var(--line-hi);
+      }
+      .nav-row.warn-row {
+        border-color: rgba(251, 113, 133, 0.42);
+        background: #201620;
+      }
+      .nav-row.hidden { display: none; }
+      .nav-row .ico { width: 34px; height: 34px; font-size: 16px; border-radius: 9px; }
+      .chev {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Status Badges */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        font-size: 10px;
+        font-weight: 800;
+        padding: 2.5px 7px;
+        border-radius: 999px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border: 1px solid transparent;
+      }
+      .b-teal { color: var(--teal); border-color: rgba(94, 234, 212, 0.42); background: rgba(94, 234, 212, 0.1); }
+      .b-gold { color: var(--gold); border-color: rgba(246, 201, 120, 0.45); background: rgba(246, 201, 120, 0.12); }
+      .b-amber { color: var(--amber); border-color: rgba(251, 146, 60, 0.48); background: rgba(251, 146, 60, 0.12); }
+      .b-rose { color: var(--rose); border-color: rgba(251, 113, 133, 0.55); background: rgba(251, 113, 133, 0.14); }
+      .b-slate { color: #b9c7dc; border-color: var(--line-hi); background: rgba(147, 163, 189, 0.1); }
+
+      /* Section C: Shortcut Pills */
+      .shortcut-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 8px;
       }
-      .row {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 10px;
-        font-size: 12.5px;
-        line-height: 1.4;
-        border-bottom: 1px dashed rgba(58, 76, 107, 0.45);
-        padding-bottom: 7px;
+      @media (min-width: 680px) {
+        .shortcut-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       }
-      .row:last-child { border-bottom: none; padding-bottom: 0; }
-      .row .k { color: #d5deed; font-weight: 600; flex-shrink: 0; }
-      .row .v { color: var(--muted); text-align: right; }
-      .v-fail { color: var(--rose) !important; font-weight: 700; }
-      .v-wait { color: var(--gold) !important; font-weight: 600; }
-      .v-ok { color: var(--accent) !important; font-weight: 600; }
-      .game-link {
+      .sc-pill {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 5px;
+        min-height: 62px;
+        padding: 11px 13px;
+        text-decoration: none;
+        color: inherit;
+        border-radius: 12px;
+        background: #172132;
+        border: 1px solid var(--line-hi);
+      }
+      .sc-pill:hover, .sc-pill:active {
+        border-color: var(--teal);
+        background: var(--panel-hi);
+      }
+      .sc-pill.pending {
+        border-color: rgba(251, 146, 60, 0.45);
+        background: #211c24;
+      }
+      .sc-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        text-decoration: none;
-        color: #dce5f2;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid var(--line);
+        gap: 6px;
+      }
+      .sc-name { font-size: 13.5px; font-weight: 800; }
+      .sc-note { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+      .empty-hint {
+        display: none;
+        text-align: center;
+        padding: 20px 12px;
         border-radius: 12px;
-        padding: 12px 14px;
-        font-size: 13px;
-        font-weight: 600;
+        border: 1px dashed var(--line-hi);
+        color: var(--muted);
+        font-size: 12.5px;
       }
-      .game-link span { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+      .empty-hint.show { display: block; }
+
       footer {
-        font-size: 11.5px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        font-size: 11px;
         line-height: 1.5;
-        color: #7d8ba3;
-        padding: 4px 2px 0;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 12px;
       }
+      footer a { color: var(--teal); text-decoration: none; font-weight: 700; }
     </style>
   </head>
   <body>
     <header>
-      <div class="brand"><span class="dot"></span>Voidwalker · 验收中心</div>
-      <span class="pill">增量安全 · 零覆盖</span>
+      <div class="brand"><span class="dot"></span>Voidwalker 总测试台</div>
+      <div class="hdr-right">
+        <span class="r-chip">R5</span>
+        <a class="hdr-play" href="./">进游戏 →</a>
+      </div>
     </header>
+
     <main>
-      <a class="hero-card" href="./side-combat-review.html?v=v4">
-        <div class="eyebrow">● 优先签收 · STAGE 1 横版 d=4 · V4</div>
-        <h1 class="hero-title">横版打斗验收台（#597 V4 两大轮播）</h1>
-        <p class="hero-desc">
-          已修复真机 0.25× 慢放全部 4 项问题：<strong>① 8 招全接地攻击轮播</strong>（蓄力 / 远程 / 挥击 / 扣杀 / 拳击 / 踢击 / 扫腿 / 冲刺）与
-          <strong>② 6 态受击轮播</strong>（泛白已剥离默认关；拆开纯空中 <code>击飞·空中</code> 与贴地 <code>倒地·触地</code>，新增 <code>撑地蹲起</code> / <code>鲤鱼打挺</code>，支持自定义高度、浮空追击、撞墙/撞人反弹二次伤害）。
-        </p>
-        <div class="cta">打开 #597 V4 纯横版验收（?v=v4） →</div>
-      </a>
+      <nav class="filter-row" aria-label="快速筛选">
+        <button type="button" class="f-chip active" data-filter="all">全部 <span class="cnt" id="c-all">0</span></button>
+        <button type="button" class="f-chip" data-filter="new">今天新更 <span class="cnt" id="c-new">0</span></button>
+        <button type="button" class="f-chip" data-filter="verify">待你验收 <span class="cnt" id="c-verify">0</span></button>
+        <button type="button" class="f-chip" data-filter="rejected">已打回/归档 <span class="cnt" id="c-rejected">0</span></button>
+      </nav>
 
-      <div class="sec-label">最新核心签收台（iPhone 直开）</div>
-      <div class="grid">
-        <a class="card" href="./whitemodel-review.html">
-          <div class="card-top">
-            <h2>8 套核心白模正面+侧面</h2>
-            <span class="badge b-gold">A-Pose</span>
-          </div>
-          <p>检视全部 8 套基础白模的正视图、纯侧轮廓与比例参数。</p>
-        </a>
-
-        <a class="card" href="./v14-standing-review.html">
-          <div class="card-top">
-            <h2>4 位新角色 3D 站立形象</h2>
-            <span class="badge b-gold">V14 XL</span>
-          </div>
-          <p>#634 网球、#633 高尔夫、#637 大音箱、P-03 溜溜球四向像素站姿 + 身高并排对比。</p>
-        </a>
-
-        <a class="card" href="./v5-onebyone-review.html">
-          <div class="card-top">
-            <h2>#597 单面逐动作精修 V5</h2>
-            <span class="badge b-teal">d0+d4 4 招</span>
-          </div>
-          <p>待机 S 曲线、自然行走、前倾奔跑、宽幅挥击同步播放，零碎发飞点、零泛白。</p>
-        </a>
-      </div>
-
-      <div class="sec-label">更多待看 / 参考总台</div>
-      <div class="grid">
-        <a class="card" href="./action-lab.html">
-          <div class="card-top">
-            <h2>打斗帧率对比实验台</h2>
-            <span class="badge b-teal">0–16fps</span>
-          </div>
-          <p>并排对比「一拍二/三/四」与「平铺 60fps 滑糊」，含 #634/#633/#637/P-03 V14 XL 剪影预演。</p>
-        </a>
-
-        <a class="card" href="./concepts.html">
-          <div class="card-top">
-            <h2>V14 XL 三视图 &amp; 图鉴</h2>
-            <span class="badge b-gold">8 基准线</span>
-          </div>
-          <p>网球拍、高尔夫、大音箱、溜溜球 V14 XL 巨大化三视图对照，及 S-01..S-30 设定。</p>
-        </a>
-
-        <a class="card" href="./map-hub.html">
-          <div class="card-top">
-            <h2>上海地图与 80 铺总台</h2>
-            <span class="badge b-muted">资料包</span>
-          </div>
-          <p>1,794 栋空间漏斗仿真器与 11 套模块店铺硬像素剖面（源自 Gemini 交付包）。</p>
-        </a>
-
-        <a class="card" href="./design-hub.html">
-          <div class="card-top">
-            <h2>角色设计决策总台</h2>
-            <span class="badge b-muted">资料包</span>
-          </div>
-          <p>四大角色定律、五维准入决策门与 Spine2 走射/肘角交互标尺（源自 Gemini 交付包）。</p>
-        </a>
-      </div>
-
-      <div class="sec-label">当前真实状态（诚实清单）</div>
-      <div class="status-box">
-        <div class="row">
-          <span class="k">#597 V5 单面逐动作（4招）</span>
-          <span class="v v-wait">待你签收（d0+d4 实烘，零碎发）</span>
+      <!-- Top 4 Priority Cards -->
+      <section class="sec" data-sec="top4">
+        <div class="sec-head">
+          <h2>今天最先看这 4 个</h2>
+          <span>一秒直达核心改动</span>
         </div>
-        <div class="row">
-          <span class="k">#597 V4 横版双轮播</span>
-          <span class="v">14 段可对比参考，待按 V5 逐招重修</span>
-        </div>
-        <div class="row">
-          <span class="k">#630/#631/#632/#636</span>
-          <span class="v">旧版 v2 横版待重烘 &amp; 修 #631/#632</span>
-        </div>
-        <div class="row">
-          <span class="k">#634/#633/#637/P-03</span>
-          <span class="v v-wait">已烘 4 向 3D 站立像素，待你签收</span>
-        </div>
-        <div class="row">
-          <span class="k">Codex R3 / RXxt91gE</span>
-          <span class="v v-ok">已合入 R4 并修复上线</span>
-        </div>
-        <div class="row">
-          <span class="k">正式站 R4 完整版</span>
-          <span class="v v-ok">R4 完整版已上线（含涉谷/地铁/推拉门/树池/点击寻路）</span>
-        </div>
-      </div>
+        <div class="hero-grid">
+          <a class="hero-card" href="./tile-lab.html" data-item data-tags="new verify">
+            <div class="ico">🗺️</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">22 种全球通用地块沙盘</h3>
+                <span class="badge b-teal">新上线 · 可互动</span>
+              </div>
+              <p class="card-sub">7 层地下/水下鱼群/19 组封边/14×14 沙盘/Hex 对比</p>
+              <span class="card-path">./tile-lab.html</span>
+            </div>
+          </a>
 
-      <a class="game-link" href="./">
-        打开正式游戏（R4 完整版）
-        <span>涉谷站/B1/上海西区/点击寻路 →</span>
-      </a>
+          <a class="hero-card tone-gold" href="./action-lab.html" data-item data-tags="new verify">
+            <div class="ico gold">⚡</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">战斗动作 · Duelyst 蓄力与招式</h3>
+                <span class="badge b-gold">已更新 · 待验收</span>
+              </div>
+              <p class="card-sub">19 GIF 重做蓄力 · 修双起身 · 9 原子受击 · #597/#630/#631/#632 新招预演</p>
+              <span class="card-path">./action-lab.html</span>
+            </div>
+          </a>
+
+          <a class="hero-card tone-gold" href="./concepts.html" data-item data-tags="new verify">
+            <div class="ico gold">✨</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">L-01～L-12 纯生活器物新角色</h3>
+                <span class="badge b-gold">待挑选</span>
+              </div>
+              <p class="card-sub">零武器感 + 特异功能 · 可勾选复制清单（旧 S-01..30 已退回顾档）</p>
+              <span class="card-path">./concepts.html</span>
+            </div>
+          </a>
+
+          <a class="hero-card tone-sky" href="./" data-item data-tags="new verify">
+            <div class="ico sky">🎮</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">实机选人厅与安福路漫游</h3>
+                <span class="badge b-teal">已修 5 角</span>
+              </div>
+              <p class="card-sub">#632/#630/#597/#636/#631 五角手臀脸重烘 · town_run 跑步与马尾修复</p>
+              <span class="card-path">./</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section A -->
+      <section class="sec" data-sec="chars">
+        <div class="sec-head gold">
+          <h2>A · 角色 / 动作 / 白模</h2>
+          <span>验收与审计</span>
+        </div>
+        <div class="list-grid">
+          <a class="nav-row" href="./motion-audit.html" data-item data-tags="new verify">
+            <div class="ico gold">🎞️</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">全 63 动作前后对比审计</h3>
+                <span class="badge b-amber">已更 · 11PASS/16FAIL</span>
+              </div>
+              <p class="card-sub">town_run 修复与 #632 马尾逐帧对比</p>
+            </div>
+            <span class="chev">›</span>
+          </a>
+
+          <a class="nav-row" href="./v5-onebyone-review.html" data-item data-tags="verify">
+            <div class="ico gold">🧪</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">#597 V5 逐动作重审（d0+d4）</h3>
+                <span class="badge b-gold">待验收</span>
+              </div>
+              <p class="card-sub">待机/行走/奔跑/挥击 4 招单面精修</p>
+            </div>
+            <span class="chev">›</span>
+          </a>
+
+          <a class="nav-row" href="./side-combat-review.html" data-item data-tags="archive">
+            <div class="ico slate">🥊</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">#597 V4 横版打斗 14 招</h3>
+                <span class="badge b-slate">已上线</span>
+              </div>
+              <p class="card-sub">8 招攻击 + 6 态受击双轮播参考</p>
+            </div>
+            <span class="chev">›</span>
+          </a>
+
+          <a class="nav-row" href="./whitemodel-review.html" data-item data-tags="verify">
+            <div class="ico gold">🧍</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">8 核心 A-pose 白模基准</h3>
+                <span class="badge b-gold">待验收</span>
+              </div>
+              <p class="card-sub">正视图 + 纯侧轮廓 + 身高头身基准线</p>
+            </div>
+            <span class="chev">›</span>
+          </a>
+
+          <a class="nav-row warn-row" href="./v14-standing-review.html" data-item data-tags="rejected">
+            <div class="ico rose">⚠️</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">#634/#633/#637/P-03 V14 站立图</h3>
+                <span class="badge b-rose">已打回 · 待回双管线重做</span>
+              </div>
+              <p class="card-sub">旧 V14 站姿留档，待回到双管线重制</p>
+            </div>
+            <span class="chev">›</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section B -->
+      <section class="sec" data-sec="library">
+        <div class="sec-head sky">
+          <h2>B · 资料库 / 地图 / 工程</h2>
+          <span>实盘索引与工具</span>
+        </div>
+        <div class="list-grid">
+          <a class="nav-row" href="./library.html" data-item data-tags="new">
+            <div class="ico">📚</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">七大类总资料库（104 .vwa）</h3>
+                <span class="badge b-teal">新上线</span>
+              </div>
+              <p class="card-sub">人物/规划/植物/建筑/动物/31怪物/服装器物</p>
+            </div>
+            <span class="chev">›</span>
+          </a>
+
+          <a class="nav-row" href="./map-hub.html" data-item data-tags="archive">
+            <div class="ico slate">📍</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">上海 4,371 地图地点检索器</h3>
+                <span class="badge b-slate">已上线</span>
+              </div>
+              <p class="card-sub">空间漏斗仿真与 11 套模块店铺剖面</p>
+            </div>
+            <span class="chev">›</span>
+          </a>
+
+          <a class="nav-row" href="./design-hub.html" data-item data-tags="archive">
+            <div class="ico slate">📐</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">角色与城市设计总览</h3>
+                <span class="badge b-slate">已上线</span>
+              </div>
+              <p class="card-sub">四大设计定律、准入决策门与关节标尺</p>
+            </div>
+            <span class="chev">›</span>
+          </a>
+
+          <a class="nav-row" href="./asset-review.html" data-item data-tags="rejected">
+            <div class="ico slate">🗂️</div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">早期资产审查台（历史归档）</h3>
+                <span class="badge b-slate">归档</span>
+              </div>
+              <p class="card-sub">早期历史版本资产留档，仅供回溯查阅</p>
+            </div>
+            <span class="chev">›</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section C -->
+      <section class="sec" data-sec="shortcuts">
+        <div class="sec-head">
+          <h2>C · 一键进实机场景</h2>
+          <span>跳过菜单直落街区</span>
+        </div>
+        <div class="shortcut-grid">
+          <a class="sc-pill" href="./?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;arrival=cafe">
+            <div class="sc-top">
+              <span class="sc-name">☕ 安福路 · 咖啡馆</span>
+              <span class="badge b-teal">#597</span>
+            </div>
+            <span class="sc-note">直落精雕示范街区与 RAC 咖啡馆门口</span>
+          </a>
+
+          <a class="sc-pill" href="./?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=632&amp;mode=poe3min&amp;map=6&amp;weather=rain">
+            <div class="sc-top">
+              <span class="sc-name">🌧️ 安福路 · 雨夜 #632</span>
+              <span class="badge b-teal">雨夜</span>
+            </div>
+            <span class="sc-note">测试湿地反光、#632 雷汐吹风机与跑步马尾</span>
+          </a>
+
+          <a class="sc-pill pending" href="./?autostart=1&amp;scene=shanghaiWest&amp;hero=631">
+            <div class="sc-top">
+              <span class="sc-name">🧭 上海 · 云和花园附近</span>
+              <span class="badge b-amber">待重构</span>
+            </div>
+            <span class="sc-note">待按 22 地块系统重构（OSM 直编旧版）</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="empty-hint" id="emptyHint">当前筛选下没有条目，点上方「全部」查看全部页面。</div>
 
       <footer>
-        全部验收页与 <strong>R4 统一正式版</strong>均已同步发布于 cyberalive.com（保留原有 <code>map-hub.html</code> / <code>design-hub.html</code> / 演示视频）。
-        若 iPhone Safari 仍缓存旧版本，下拉刷新或关掉标签重开即可。
+        <span>全部链接均经实盘核对，零死链；iPhone 缓存旧页请下拉刷新。</span>
+        <a href="./library.html">去七大类总资料库 →</a>
       </footer>
     </main>
+
+    <script>
+      (() => {
+        const items = Array.from(document.querySelectorAll('[data-item]'));
+        const secs = Array.from(document.querySelectorAll('[data-sec]'));
+        const chips = Array.from(document.querySelectorAll('.f-chip'));
+        const emptyHint = document.getElementById('emptyHint');
+
+        const counts = {
+          all: items.length,
+          new: items.filter((el) => (el.dataset.tags || '').split(/\s+/).includes('new')).length,
+          verify: items.filter((el) => (el.dataset.tags || '').split(/\s+/).includes('verify')).length,
+          rejected: items.filter((el) => (el.dataset.tags || '').split(/\s+/).includes('rejected')).length,
+        };
+        Object.entries(counts).forEach(([k, v]) => {
+          const el = document.getElementById('c-' + k);
+          if (el) el.textContent = String(v);
+        });
+
+        function applyFilter(filter) {
+          chips.forEach((c) => c.classList.toggle('active', c.dataset.filter === filter));
+          let visibleCount = 0;
+          for (const it of items) {
+            const tags = (it.dataset.tags || '').split(/\s+/);
+            const show = filter === 'all' || tags.includes(filter);
+            it.classList.toggle('hidden', !show);
+            if (show) visibleCount++;
+          }
+          for (const s of secs) {
+            if (s.dataset.sec === 'shortcuts') {
+              s.classList.toggle('hidden', filter === 'rejected');
+              continue;
+            }
+            const hasVisible = s.querySelectorAll('[data-item]:not(.hidden)').length > 0;
+            s.classList.toggle('hidden', !hasVisible);
+          }
+          emptyHint.classList.toggle('show', visibleCount === 0);
+        }
+
+        chips.forEach((c) => c.addEventListener('click', () => applyFilter(c.dataset.filter || 'all')));
+        applyFilter('all');
+      })();
+    </script>
   </body>
 </html>

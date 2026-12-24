@@ -1,0 +1,4611 @@
+{
+  "schemaVersion": "voidwalker-master-library-v1",
+  "generatedAt": "2026-12-24T08:36:29.759Z",
+  "generatedBy": "tools/voidwalker-assets/build-library-manifest.mjs",
+  "honestNotes": [
+    "怪物 .vwa 实盘目录为 public/assets/voidwalker/v2/enemies/（31 个），无顶层 enemies/ 目录。",
+    "城市实盘场景验证图位于 public/assets/voidwalker/concepts/ 与 gate0/，无独立 scenes/ 目录。",
+    "S-01..S-30 与 creative30 含武器感，已标记「已退回」仅留档禁排产。",
+    "上海西区 (shanghai_west_v1) 实机存在空旷地砖/贴纸窗/硬三角阴影缺陷，标为「待修」。"
+  ],
+  "verifiedLinks": {
+    "game": {
+      "label": "正式游戏 R4",
+      "href": "./",
+      "note": "涉谷/地铁/上海西区/点击寻路"
+    },
+    "review": {
+      "label": "iPhone 验收中心",
+      "href": "./review.html",
+      "note": "总入口与诚实状态清单"
+    },
+    "whitemodel": {
+      "label": "8 套 A-Pose 白模",
+      "href": "./whitemodel-review.html",
+      "note": "正面+纯侧轮廓+基准线"
+    },
+    "v14standing": {
+      "label": "4 位新角色 3D 站立",
+      "href": "./v14-standing-review.html",
+      "note": "#634/#633/#637/P-03 四向"
+    },
+    "v5onebyone": {
+      "label": "#597 V5 单面逐动作",
+      "href": "./v5-onebyone-review.html",
+      "note": "d0+d4 4 招同步播放"
+    },
+    "sidecombat": {
+      "label": "横版打斗验收台 V4",
+      "href": "./side-combat-review.html?v=v4",
+      "note": "8 招攻击 + 6 态受击轮播"
+    },
+    "actionlab": {
+      "label": "打斗帧率对比台",
+      "href": "./action-lab.html",
+      "note": "一拍二/三/四 vs 60fps"
+    },
+    "concepts": {
+      "label": "V14 XL 三视图 & 图鉴",
+      "href": "./concepts.html",
+      "note": "8 基准线 + S-01..S-30 退回留档"
+    },
+    "maphub": {
+      "label": "上海地图与 80 铺总台",
+      "href": "./map-hub.html",
+      "note": "空间漏斗与模块店铺剖面"
+    },
+    "designhub": {
+      "label": "角色设计决策总台",
+      "href": "./design-hub.html",
+      "note": "四大定律与准入决策门"
+    },
+    "qavideos": {
+      "label": "QA 演示视频集",
+      "href": "./qa-videos.html",
+      "note": "实机录屏证据"
+    }
+  },
+  "counts": {
+    "characters": {
+      "activeHeroes": 6,
+      "v14Standing": 4,
+      "aposeWhitemodels": 8,
+      "mhMatrixWhitemodels": 24,
+      "lingWhitemodels": 4,
+      "actionPackVwa": 73,
+      "portraitsOnDisk": 358,
+      "whitemodelTotalGlbTop": 37
+    },
+    "city": {
+      "osmMaps": 4,
+      "districts": 5,
+      "scenePreviews": 5,
+      "shanghaiWestBuildings": 1794,
+      "shanghaiWestRoads": 662,
+      "shanghaiWestPois": 1297,
+      "modules": 9
+    },
+    "plants": {
+      "modules": 12,
+      "features": 7,
+      "pixelGroveAtlases": 1
+    },
+    "architecture": {
+      "anfuSlidingDoors": 9,
+      "interiorsWithLayouts": 6,
+      "modules": 15,
+      "bakedFiles": 12,
+      "bakedPngs": 6,
+      "scultaFiles": 3
+    },
+    "animals": {
+      "anfuPetPngs": 3,
+      "faunaAtlases": 6,
+      "modules": 6
+    },
+    "monsters": {
+      "enemyVwaCount": 31,
+      "t1Count": 18,
+      "t2Count": 9,
+      "t3Count": 4,
+      "totalVwaBytes": 3165219,
+      "modules": 8,
+      "indexedFocusIds": [
+        "#209",
+        "#210",
+        "#122",
+        "#146"
+      ]
+    },
+    "fashion": {
+      "heroPropsAndPowers": 10,
+      "wardrobeSnapshotCount": 11,
+      "wardrobeSpecOutfits": 28,
+      "wardrobeSpecPillars": 4,
+      "selectBoutiqueStocked": 9,
+      "rejectedSheets": 20,
+      "lookbookSheets": 33
+    },
+    "totalVwaOnDisk": 104
+  },
+  "categories": {
+    "characters": {
+      "activeHeroes": [
+        {
+          "id": "#597",
+          "name": "绯丝",
+          "role": "主力旗舰主角",
+          "thumb": "./assets/voidwalker/portraits/body113_zzz_597_feisi.png",
+          "altThumb": "./assets/voidwalker/concepts/feisi_597_complete_kit_proof.png",
+          "whitemodel": "ling_wm_h80 / zzz_curvy",
+          "prop": "切面红玻璃香水瓶 + 酒红编织气囊",
+          "power": "绯红玫瑰雾浪 + 漂浮香雾粒子 + 柔和魅惑减速",
+          "outfit": "暗红/烟熏都市高定裙装（597 改版）",
+          "vwaFiles": [
+            "action_597_v5_d0.vwa",
+            "action_597_v5_d4.vwa",
+            "action_597_v4_d4.vwa",
+            "town_597_v2.vwa",
+            "traversal_597_v2.vwa"
+          ],
+          "reviewLink": "./v5-onebyone-review.html",
+          "status": "待签收",
+          "statusNote": "V5 单面逐动作 d0+d4（4 招，零碎发飞点）待签收；V4 双轮播可对比参考"
+        },
+        {
+          "id": "#5970",
+          "name": "绯丝·原初",
+          "role": "原初基准冻结版",
+          "thumb": "./assets/voidwalker/portraits/body113_zzz_597_feisi_orig.png",
+          "altThumb": null,
+          "whitemodel": "git 94519e7 原版直出",
+          "prop": "原初标准配置（SHA 锁保护）",
+          "power": "保留原版动作与外观作为 A/B 基准对照",
+          "outfit": "原版 597 经典配色（3 文件 SHA 锁死）",
+          "vwaFiles": [
+            "action_5970_v2.vwa",
+            "town_5970_v2.vwa",
+            "traversal_5970_v2.vwa"
+          ],
+          "reviewLink": "./",
+          "status": "已冻结",
+          "statusNote": "SHA-256 锁定，严禁改动，用于同屏基准对照"
+        },
+        {
+          "id": "#630",
+          "name": "琥珀",
+          "role": "现役主角",
+          "thumb": "./assets/voidwalker/portraits/body113_lookbook_630_boba.png",
+          "altThumb": "./assets/voidwalker/concepts/boba_630_turnaround_and_gait_proof.png",
+          "whitemodel": "ling_wm_h80",
+          "prop": "原装珍珠奶茶杯 + 独立粗吸管",
+          "power": "吹射高弹黑曜波霸珍珠 + 黑糖粘滞减速",
+          "outfit": "Lookbook V1 · Skims / Veilance 都市机能休闲",
+          "vwaFiles": [
+            "action_630_v2.vwa",
+            "lookbook_630_boba_v2.vwa",
+            "town_630_v2.vwa",
+            "traversal_630_v2.vwa"
+          ],
+          "reviewLink": "./",
+          "status": "待修",
+          "statusNote": "旧版 v2 横版待按 V5 标准逐招重烘"
+        },
+        {
+          "id": "#631",
+          "name": "岚镜",
+          "role": "现役主角",
+          "thumb": "./assets/voidwalker/portraits/body113_lookbook_631_camera.png",
+          "altThumb": "./assets/voidwalker/concepts/camera_631_clean_t_proof.png",
+          "whitemodel": "mh_wm_512_h75_m_lean",
+          "prop": "600mm 哑白红圈长焦单反镜头",
+          "power": "晃身连拍强闪 + 像素取景框，每第 3 拍 0.25s 过曝定格",
+          "outfit": "Lemaire / Nanamica 温和中性叠穿外套",
+          "vwaFiles": [
+            "action_631_v2.vwa",
+            "lookbook_631_camera_v2.vwa",
+            "town_631_v2.vwa",
+            "traversal_631_v2.vwa"
+          ],
+          "reviewLink": "./",
+          "status": "待修",
+          "statusNote": "选人厅手部/领口待修 + 旧版 v2 横版待重烘"
+        },
+        {
+          "id": "#632",
+          "name": "雷汐",
+          "role": "现役主角",
+          "thumb": "./assets/voidwalker/portraits/body113_lookbook_632_dryer.png",
+          "altThumb": "./assets/voidwalker/concepts/dryer_632_proof.png",
+          "whitemodel": "mh_wm_515_h85_f_athletic",
+          "prop": "拔插头静电吹风机 + 垂坠 U 形电源线",
+          "power": "生物电驱动金青静电热风锥 + 电弧击退敌群",
+          "outfit": "高街健美都市功能造型",
+          "vwaFiles": [
+            "action_632_v2.vwa",
+            "lookbook_632_dryer_v2.vwa",
+            "town_632_v2.vwa",
+            "traversal_632_v2.vwa"
+          ],
+          "reviewLink": "./",
+          "status": "待修",
+          "statusNote": "旧版 v2 横版待重烘与手部/线缆复核"
+        },
+        {
+          "id": "#636",
+          "name": "墨碟",
+          "role": "现役主角",
+          "thumb": "./assets/voidwalker/portraits/body113_lookbook_636_vinyl.png",
+          "altThumb": "./assets/voidwalker/concepts/vinyl_636_proof.png",
+          "whitemodel": "mh_wm_512_h75_m_lean",
+          "prop": "12 寸绯红圆心黑胶 LP 唱片",
+          "power": "反手念力旋抛黑胶飞碟 + 低音震波环回旋弹射",
+          "outfit": "黑胶唱片行复古利落街装",
+          "vwaFiles": [
+            "action_636_v2.vwa",
+            "lookbook_636_vinyl_v2.vwa",
+            "town_636_v2.vwa",
+            "traversal_636_v2.vwa"
+          ],
+          "reviewLink": "./",
+          "status": "待修",
+          "statusNote": "旧版 v2 横版待按 V5 标准逐招重烘"
+        }
+      ],
+      "v14Standing": [
+        {
+          "key": "634",
+          "id": "#634",
+          "name": "网球",
+          "prop": "XL 2.0× 网球拍（荧光黄绿拍线+白握把）",
+          "power": "悬浮荧光网球抽击 + 弹跳共振场",
+          "outfit": "都市网球老钱/机能风",
+          "turnaround": "./assets/voidwalker/concepts/turnaround_v14_634_tennis.jpg",
+          "datum": "./assets/voidwalker/concepts/turnaround_v14_datum_634.png",
+          "heroId": 634,
+          "targetHeightM": 1.74,
+          "glbPath": "tools/voidwalker-assets/whitemodels/v14_standing_634_tennis.glb",
+          "title": "#634 TENNIS (1.74m, XL 2.0x Racket + Neon-Lime Strings + White Grip)",
+          "dirs": {
+            "d0": "./assets/voidwalker/v14_standing/634_d0.png",
+            "d2": "./assets/voidwalker/v14_standing/634_d2.png",
+            "d4": "./assets/voidwalker/v14_standing/634_d4.png",
+            "d8": "./assets/voidwalker/v14_standing/634_d8.png"
+          },
+          "reviewLink": "./v14-standing-review.html",
+          "status": "待签收",
+          "statusNote": "已烘 4 向 (d0/d2/d4/d8) 3D 站立像素，待签收后接动作烘焙"
+        },
+        {
+          "key": "633",
+          "id": "#633",
+          "name": "高尔夫",
+          "prop": "XL 1.85× 钛金属一号木",
+          "power": "挥杆蓄势冲击波 + 远程动能高抛球",
+          "outfit": "象牙立领拉链夹克 · 高尔夫学院风",
+          "turnaround": "./assets/voidwalker/concepts/turnaround_v14_633_golf.jpg",
+          "datum": "./assets/voidwalker/concepts/turnaround_v14_datum_633.png",
+          "heroId": 633,
+          "targetHeightM": 1.73,
+          "glbPath": "tools/voidwalker-assets/whitemodels/v14_standing_633_golf.glb",
+          "title": "#633 GOLF (1.73m, XL 1.85x Titanium Driver + Ivory Zip Jacket)",
+          "dirs": {
+            "d0": "./assets/voidwalker/v14_standing/633_d0.png",
+            "d2": "./assets/voidwalker/v14_standing/633_d2.png",
+            "d4": "./assets/voidwalker/v14_standing/633_d4.png",
+            "d8": "./assets/voidwalker/v14_standing/633_d8.png"
+          },
+          "reviewLink": "./v14-standing-review.html",
+          "status": "待签收",
+          "statusNote": "已烘 4 向 (d0/d2/d4/d8) 3D 站立像素，待签收后接动作烘焙"
+        },
+        {
+          "key": "637",
+          "id": "#637",
+          "name": "大音箱",
+          "prop": "XL 1.85× 无插头无线双低音炮音箱",
+          "power": "自供电低音共振脉冲 + 范围震荡击退",
+          "outfit": "浓咖短款夹克街头音控造型",
+          "turnaround": "./assets/voidwalker/concepts/turnaround_v14_637_boombox.jpg",
+          "datum": "./assets/voidwalker/concepts/turnaround_v14_datum_637.png",
+          "heroId": 637,
+          "targetHeightM": 1.77,
+          "glbPath": "tools/voidwalker-assets/whitemodels/v14_standing_637_boombox.glb",
+          "title": "#637 大音箱",
+          "dirs": {
+            "d0": "./assets/voidwalker/v14_standing/637_d0.png",
+            "d2": "./assets/voidwalker/v14_standing/637_d2.png",
+            "d4": "./assets/voidwalker/v14_standing/637_d4.png",
+            "d8": "./assets/voidwalker/v14_standing/637_d8.png"
+          },
+          "reviewLink": "./v14-standing-review.html",
+          "status": "待签收",
+          "statusNote": "已烘 4 向 (d0/d2/d4/d8) 3D 站立像素，待签收后接动作烘焙"
+        },
+        {
+          "key": "p03",
+          "id": "P-03",
+          "name": "溜溜球",
+          "prop": "XL 2.5× 盾级金属溜溜球",
+          "power": "1.56m 娇小高反差牵引回旋 + 滞空连击",
+          "outfit": "娇小成人街潮高反差比例",
+          "turnaround": "./assets/voidwalker/concepts/turnaround_v14_p03_yoyo.jpg",
+          "datum": "./assets/voidwalker/concepts/turnaround_v14_datum_p03.png",
+          "heroId": 646,
+          "targetHeightM": 1.56,
+          "glbPath": "tools/voidwalker-assets/whitemodels/v14_standing_p03_yoyo.glb",
+          "title": "P-03 溜溜球",
+          "dirs": {
+            "d0": "./assets/voidwalker/v14_standing/p03_d0.png",
+            "d2": "./assets/voidwalker/v14_standing/p03_d2.png",
+            "d4": "./assets/voidwalker/v14_standing/p03_d4.png",
+            "d8": "./assets/voidwalker/v14_standing/p03_d8.png"
+          },
+          "reviewLink": "./v14-standing-review.html",
+          "status": "待签收",
+          "statusNote": "已烘 4 向 (d0/d2/d4/d8) 3D 站立像素，待签收后接动作烘焙"
+        }
+      ],
+      "aposeModels": [
+        {
+          "id": "ling_wm_h80",
+          "specId": "ling_wm_h80_166",
+          "order": 1,
+          "labelCn": "绫模 8.0 · 超模纤细",
+          "shortCn": "8.0超模",
+          "bodyTag": "日漫纤细沙漏女",
+          "castNote": "#597/#630/#634/#633 基准",
+          "targetHeightNote": "~1.70m",
+          "sourceGlb": "tools/voidwalker-assets/whitemodels/whitemodel_113_ling_113.glb",
+          "sourceGlbBytes": 1384740,
+          "frontPng": "./assets/voidwalker/whitemodels_apose/ling_wm_h80_front.png",
+          "sidePng": "./assets/voidwalker/whitemodels_apose/ling_wm_h80_side.png",
+          "front1xPng": "./assets/voidwalker/whitemodels_apose/ling_wm_h80_front_1x.png",
+          "side1xPng": "./assets/voidwalker/whitemodels_apose/ling_wm_h80_side_1x.png",
+          "status": "待签收",
+          "statusNote": "干净 A-pose 正+侧 Cycles 渲染，待验收基准线"
+        },
+        {
+          "id": "ling_wm_h65",
+          "specId": "ling_wm_h65_150",
+          "order": 2,
+          "labelCn": "绫模 6.5 · 娇小成年",
+          "shortCn": "6.5娇小",
+          "bodyTag": "日漫娇小成年女",
+          "castNote": "P-01..P-04 基准",
+          "targetHeightNote": "~1.56m",
+          "sourceGlb": "tools/voidwalker-assets/whitemodels/whitemodel_113_ling_113.glb",
+          "sourceGlbBytes": 1384740,
+          "frontPng": "./assets/voidwalker/whitemodels_apose/ling_wm_h65_front.png",
+          "sidePng": "./assets/voidwalker/whitemodels_apose/ling_wm_h65_side.png",
+          "front1xPng": "./assets/voidwalker/whitemodels_apose/ling_wm_h65_front_1x.png",
+          "side1xPng": "./assets/voidwalker/whitemodels_apose/ling_wm_h65_side_1x.png",
+          "status": "待签收",
+          "statusNote": "干净 A-pose 正+侧 Cycles 渲染，待验收基准线"
+        },
+        {
+          "id": "ling_wm_h90",
+          "specId": "ling_wm_h90_188",
+          "order": 3,
+          "labelCn": "绫模 9.0 · 高挑御姐",
+          "shortCn": "9.0御姐",
+          "bodyTag": "日漫九头身超模女",
+          "castNote": "高挑秀场长腿基准",
+          "targetHeightNote": "~1.88m",
+          "sourceGlb": "tools/voidwalker-assets/whitemodels/whitemodel_113_ling_113.glb",
+          "sourceGlbBytes": 1384740,
+          "frontPng": "./assets/voidwalker/whitemodels_apose/ling_wm_h90_front.png",
+          "sidePng": "./assets/voidwalker/whitemodels_apose/ling_wm_h90_side.png",
+          "front1xPng": "./assets/voidwalker/whitemodels_apose/ling_wm_h90_front_1x.png",
+          "side1xPng": "./assets/voidwalker/whitemodels_apose/ling_wm_h90_side_1x.png",
+          "status": "待签收",
+          "statusNote": "干净 A-pose 正+侧 Cycles 渲染，待验收基准线"
+        },
+        {
+          "id": "mh_wm_515_h85_f_athletic",
+          "specId": "mh_wm_515_h85_f_athletic",
+          "order": 4,
+          "labelCn": "MH 8.5 · 健美中性",
+          "shortCn": "8.5健美",
+          "bodyTag": "高挑宽肩帅T/健美女",
+          "castNote": "#632/#637 基准",
+          "targetHeightNote": "1.86m",
+          "sourceGlb": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_515_h85_f_athletic.glb",
+          "sourceGlbBytes": 1178708,
+          "frontPng": "./assets/voidwalker/whitemodels_apose/mh_wm_515_h85_f_athletic_front.png",
+          "sidePng": "./assets/voidwalker/whitemodels_apose/mh_wm_515_h85_f_athletic_side.png",
+          "front1xPng": "./assets/voidwalker/whitemodels_apose/mh_wm_515_h85_f_athletic_front_1x.png",
+          "side1xPng": "./assets/voidwalker/whitemodels_apose/mh_wm_515_h85_f_athletic_side_1x.png",
+          "status": "待签收",
+          "statusNote": "干净 A-pose 正+侧 Cycles 渲染，待验收基准线"
+        },
+        {
+          "id": "mh_wm_510_h75_f_curvy",
+          "specId": "mh_wm_510_h75_f_curvy",
+          "order": 5,
+          "labelCn": "MH 7.5 · 丰满梨形",
+          "shortCn": "7.5丰满",
+          "bodyTag": "丰腴梨形曲线女",
+          "castNote": "丰满大码女基准",
+          "targetHeightNote": "1.70m",
+          "sourceGlb": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_510_h75_f_curvy.glb",
+          "sourceGlbBytes": 1177948,
+          "frontPng": "./assets/voidwalker/whitemodels_apose/mh_wm_510_h75_f_curvy_front.png",
+          "sidePng": "./assets/voidwalker/whitemodels_apose/mh_wm_510_h75_f_curvy_side.png",
+          "front1xPng": "./assets/voidwalker/whitemodels_apose/mh_wm_510_h75_f_curvy_front_1x.png",
+          "side1xPng": "./assets/voidwalker/whitemodels_apose/mh_wm_510_h75_f_curvy_side_1x.png",
+          "status": "待签收",
+          "statusNote": "干净 A-pose 正+侧 Cycles 渲染，待验收基准线"
+        },
+        {
+          "id": "mh_wm_512_h75_m_lean",
+          "specId": "mh_wm_512_h75_m_lean",
+          "order": 6,
+          "labelCn": "MH 7.5 · 精干标准男",
+          "shortCn": "7.5精干男",
+          "bodyTag": "精瘦匀称标准男",
+          "castNote": "#631/#636/#638 基准",
+          "targetHeightNote": "1.78m",
+          "sourceGlb": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_512_h75_m_lean.glb",
+          "sourceGlbBytes": 1174588,
+          "frontPng": "./assets/voidwalker/whitemodels_apose/mh_wm_512_h75_m_lean_front.png",
+          "sidePng": "./assets/voidwalker/whitemodels_apose/mh_wm_512_h75_m_lean_side.png",
+          "front1xPng": "./assets/voidwalker/whitemodels_apose/mh_wm_512_h75_m_lean_front_1x.png",
+          "side1xPng": "./assets/voidwalker/whitemodels_apose/mh_wm_512_h75_m_lean_side_1x.png",
+          "status": "待签收",
+          "statusNote": "干净 A-pose 正+侧 Cycles 渲染，待验收基准线"
+        },
+        {
+          "id": "mh_wm_506_h65_m_slim",
+          "specId": "mh_wm_506_h65_m_slim",
+          "order": 7,
+          "labelCn": "MH 6.5 · 纤细娇小男",
+          "shortCn": "6.5纤细男",
+          "bodyTag": "纤瘦矮个成年男",
+          "castNote": "娇小成年男基准",
+          "targetHeightNote": "1.58m",
+          "sourceGlb": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_506_h65_m_slim.glb",
+          "sourceGlbBytes": 1179964,
+          "frontPng": "./assets/voidwalker/whitemodels_apose/mh_wm_506_h65_m_slim_front.png",
+          "sidePng": "./assets/voidwalker/whitemodels_apose/mh_wm_506_h65_m_slim_side.png",
+          "front1xPng": "./assets/voidwalker/whitemodels_apose/mh_wm_506_h65_m_slim_front_1x.png",
+          "side1xPng": "./assets/voidwalker/whitemodels_apose/mh_wm_506_h65_m_slim_side_1x.png",
+          "status": "待签收",
+          "statusNote": "干净 A-pose 正+侧 Cycles 渲染，待验收基准线"
+        },
+        {
+          "id": "mh_wm_517_h85_m_heavy",
+          "specId": "mh_wm_517_h85_m_heavy",
+          "order": 8,
+          "labelCn": "MH 8.5 · 重肌魁梧男",
+          "shortCn": "8.5魁梧男",
+          "bodyTag": "重肌宽肩厚胸男",
+          "castNote": "壮汉/大叔基准",
+          "targetHeightNote": "1.92m",
+          "sourceGlb": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_517_h85_m_heavy.glb",
+          "sourceGlbBytes": 1176572,
+          "frontPng": "./assets/voidwalker/whitemodels_apose/mh_wm_517_h85_m_heavy_front.png",
+          "sidePng": "./assets/voidwalker/whitemodels_apose/mh_wm_517_h85_m_heavy_side.png",
+          "front1xPng": "./assets/voidwalker/whitemodels_apose/mh_wm_517_h85_m_heavy_front_1x.png",
+          "side1xPng": "./assets/voidwalker/whitemodels_apose/mh_wm_517_h85_m_heavy_side_1x.png",
+          "status": "待签收",
+          "statusNote": "干净 A-pose 正+侧 Cycles 渲染，待验收基准线"
+        }
+      ],
+      "lingWmIds": [
+        {
+          "id": "ling_wm_h45_114",
+          "headRatio": "4.5",
+          "height": "~1.14m",
+          "aposeId": null,
+          "note": "Q 版/矮小体型参考（无 A-pose 双视图）",
+          "thumb": "./assets/voidwalker/portraits/body113_ling_wm_h45_114.png",
+          "sideThumb": null,
+          "atlasExists": true,
+          "status": "仅规范"
+        },
+        {
+          "id": "ling_wm_h65_150",
+          "headRatio": "6.5",
+          "height": "~1.56m",
+          "aposeId": "ling_wm_h65",
+          "note": "P-01..P-04 娇小成人基准",
+          "thumb": "./assets/voidwalker/portraits/body113_ling_wm_h65_150.png",
+          "sideThumb": "./assets/voidwalker/whitemodels_apose/ling_wm_h65_side.png",
+          "atlasExists": true,
+          "status": "待签收"
+        },
+        {
+          "id": "ling_wm_h80_166",
+          "headRatio": "8.0",
+          "height": "~1.70m",
+          "aposeId": "ling_wm_h80",
+          "note": "#597/#630/#634/#633 主力超模基准",
+          "thumb": "./assets/voidwalker/portraits/body113_ling_wm_h80_166.png",
+          "sideThumb": "./assets/voidwalker/whitemodels_apose/ling_wm_h80_side.png",
+          "atlasExists": true,
+          "status": "待签收"
+        },
+        {
+          "id": "ling_wm_h90_188",
+          "headRatio": "9.0",
+          "height": "~1.88m",
+          "aposeId": "ling_wm_h90",
+          "note": "高挑秀场长腿基准",
+          "thumb": "./assets/voidwalker/portraits/body113_ling_wm_h90_188.png",
+          "sideThumb": "./assets/voidwalker/whitemodels_apose/ling_wm_h90_side.png",
+          "atlasExists": false,
+          "status": "待签收"
+        }
+      ],
+      "mhMatrix": [
+        {
+          "id": "mh_wm_501_h55_f_lean",
+          "code": "501",
+          "headRatio": "5.5",
+          "gender": "女",
+          "build": "lean",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_501_h55_f_lean.glb",
+          "bytes": 1176080,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_501_h55_f_lean.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_502_h55_m_lean",
+          "code": "502",
+          "headRatio": "5.5",
+          "gender": "男",
+          "build": "lean",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_502_h55_m_lean.glb",
+          "bytes": 1178916,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_502_h55_m_lean.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_503_h55_f_curvy",
+          "code": "503",
+          "headRatio": "5.5",
+          "gender": "女",
+          "build": "curvy",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_503_h55_f_curvy.glb",
+          "bytes": 1176728,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_503_h55_f_curvy.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_504_h65_f_slim",
+          "code": "504",
+          "headRatio": "6.5",
+          "gender": "女",
+          "build": "slim",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_504_h65_f_slim.glb",
+          "bytes": 1178088,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_504_h65_f_slim.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_505_h65_f_curvy",
+          "code": "505",
+          "headRatio": "6.5",
+          "gender": "女",
+          "build": "curvy",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_505_h65_f_curvy.glb",
+          "bytes": 1178308,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_505_h65_f_curvy.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_506_h65_m_slim",
+          "code": "506",
+          "headRatio": "6.5",
+          "gender": "男",
+          "build": "slim",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_506_h65_m_slim.glb",
+          "bytes": 1179964,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_506_h65_m_slim.png",
+          "hasCleanApose": true,
+          "status": "已上线",
+          "statusNote": "已抽取至 whitemodels_apose 干净正+侧参考"
+        },
+        {
+          "id": "mh_wm_507_h65_m_curvy",
+          "code": "507",
+          "headRatio": "6.5",
+          "gender": "男",
+          "build": "curvy",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_507_h65_m_curvy.glb",
+          "bytes": 1175100,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_507_h65_m_curvy.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_508_h75_f_lean",
+          "code": "508",
+          "headRatio": "7.5",
+          "gender": "女",
+          "build": "lean",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_508_h75_f_lean.glb",
+          "bytes": 1178376,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_508_h75_f_lean.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_509_h75_f_athletic",
+          "code": "509",
+          "headRatio": "7.5",
+          "gender": "女",
+          "build": "athletic",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_509_h75_f_athletic.glb",
+          "bytes": 1179432,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_509_h75_f_athletic.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_510_h75_f_curvy",
+          "code": "510",
+          "headRatio": "7.5",
+          "gender": "女",
+          "build": "curvy",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_510_h75_f_curvy.glb",
+          "bytes": 1177948,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_510_h75_f_curvy.png",
+          "hasCleanApose": true,
+          "status": "已上线",
+          "statusNote": "已抽取至 whitemodels_apose 干净正+侧参考"
+        },
+        {
+          "id": "mh_wm_511_h75_m_slim",
+          "code": "511",
+          "headRatio": "7.5",
+          "gender": "男",
+          "build": "slim",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_511_h75_m_slim.glb",
+          "bytes": 1176660,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_511_h75_m_slim.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_512_h75_m_lean",
+          "code": "512",
+          "headRatio": "7.5",
+          "gender": "男",
+          "build": "lean",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_512_h75_m_lean.glb",
+          "bytes": 1174588,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_512_h75_m_lean.png",
+          "hasCleanApose": true,
+          "status": "已上线",
+          "statusNote": "已抽取至 whitemodels_apose 干净正+侧参考"
+        },
+        {
+          "id": "mh_wm_513_h75_m_athletic",
+          "code": "513",
+          "headRatio": "7.5",
+          "gender": "男",
+          "build": "athletic",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_513_h75_m_athletic.glb",
+          "bytes": 1175300,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_513_h75_m_athletic.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_514_h85_f_slim",
+          "code": "514",
+          "headRatio": "8.5",
+          "gender": "女",
+          "build": "slim",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_514_h85_f_slim.glb",
+          "bytes": 1178880,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_514_h85_f_slim.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_515_h85_f_athletic",
+          "code": "515",
+          "headRatio": "8.5",
+          "gender": "女",
+          "build": "athletic",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_515_h85_f_athletic.glb",
+          "bytes": 1178708,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_515_h85_f_athletic.png",
+          "hasCleanApose": true,
+          "status": "已上线",
+          "statusNote": "已抽取至 whitemodels_apose 干净正+侧参考"
+        },
+        {
+          "id": "mh_wm_516_h85_m_lean",
+          "code": "516",
+          "headRatio": "8.5",
+          "gender": "男",
+          "build": "lean",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_516_h85_m_lean.glb",
+          "bytes": 1175984,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_516_h85_m_lean.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_517_h85_m_heavy",
+          "code": "517",
+          "headRatio": "8.5",
+          "gender": "男",
+          "build": "heavy",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_517_h85_m_heavy.glb",
+          "bytes": 1176572,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_517_h85_m_heavy.png",
+          "hasCleanApose": true,
+          "status": "已上线",
+          "statusNote": "已抽取至 whitemodels_apose 干净正+侧参考"
+        },
+        {
+          "id": "mh_wm_518_h90_f_slim",
+          "code": "518",
+          "headRatio": "9.0",
+          "gender": "女",
+          "build": "slim",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_518_h90_f_slim.glb",
+          "bytes": 1178588,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_518_h90_f_slim.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_519_h90_m_slim",
+          "code": "519",
+          "headRatio": "9.0",
+          "gender": "男",
+          "build": "slim",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_519_h90_m_slim.glb",
+          "bytes": 1175872,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_519_h90_m_slim.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_520_h90_m_heavy",
+          "code": "520",
+          "headRatio": "9.0",
+          "gender": "男",
+          "build": "heavy",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_520_h90_m_heavy.glb",
+          "bytes": 1176336,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_520_h90_m_heavy.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_581_h42_f_lean",
+          "code": "581",
+          "headRatio": "4.2",
+          "gender": "女",
+          "build": "lean",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_581_h42_f_lean.glb",
+          "bytes": 1175784,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_581_h42_f_lean.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_582_h42_m_lean",
+          "code": "582",
+          "headRatio": "4.2",
+          "gender": "男",
+          "build": "lean",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_582_h42_m_lean.glb",
+          "bytes": 1177000,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_582_h42_m_lean.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_583_h42_f_curvy",
+          "code": "583",
+          "headRatio": "4.2",
+          "gender": "女",
+          "build": "curvy",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_583_h42_f_curvy.glb",
+          "bytes": 1176412,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_583_h42_f_curvy.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        },
+        {
+          "id": "mh_wm_584_h42_m_curvy",
+          "code": "584",
+          "headRatio": "4.2",
+          "gender": "男",
+          "build": "curvy",
+          "glbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_584_h42_m_curvy.glb",
+          "bytes": 1176828,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_wm_584_h42_m_curvy.png",
+          "hasCleanApose": false,
+          "status": "仅规范",
+          "statusNote": "旧 MPFB2 缩略图为 3/4 怪姿，需按干净 A-pose 重渲"
+        }
+      ],
+      "actionPackGroups": [
+        {
+          "key": "action",
+          "label": "战斗动作包 action_*",
+          "items": [
+            {
+              "file": "action_5970_v2.vwa",
+              "path": "public/assets/voidwalker/v2/action_5970_v2.vwa",
+              "bytes": 456922,
+              "clipsCount": 9,
+              "clips": [
+                "atk_combo_1",
+                "atk_combo_2",
+                "atk_heavy_finisher",
+                "launch_fly",
+                "hit",
+                "stagger",
+                "knockdown",
+                "getup",
+                "death"
+              ],
+              "hasSockets": true,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已冻结"
+            },
+            {
+              "file": "action_597_v2.vwa",
+              "path": "public/assets/voidwalker/v2/action_597_v2.vwa",
+              "bytes": 436937,
+              "clipsCount": 9,
+              "clips": [
+                "atk_combo_1",
+                "atk_combo_2",
+                "atk_heavy_finisher",
+                "launch_fly",
+                "hit",
+                "stagger",
+                "knockdown",
+                "getup",
+                "death"
+              ],
+              "hasSockets": true,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "action_597_v3.vwa",
+              "path": "public/assets/voidwalker/v2/action_597_v3.vwa",
+              "bytes": 564299,
+              "clipsCount": 11,
+              "clips": [
+                "atk_combo_1",
+                "atk_combo_2",
+                "atk_heavy_finisher",
+                "launch_fly",
+                "hit",
+                "stagger",
+                "knockdown",
+                "getup",
+                "death",
+                "charge_loop",
+                "dash_attack"
+              ],
+              "hasSockets": true,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "v3_combat_moves",
+              "status": "已上线"
+            },
+            {
+              "file": "action_597_v4_d4.vwa",
+              "path": "public/assets/voidwalker/v2/action_597_v4_d4.vwa",
+              "bytes": 84889,
+              "clipsCount": 14,
+              "clips": [
+                "charge_loop",
+                "atk_ranged",
+                "atk_weapon_swing",
+                "atk_weapon_smash",
+                "atk_punch_combo",
+                "atk_kick",
+                "atk_leg_sweep",
+                "dash_attack",
+                "hit",
+                "stagger",
+                "launch_air",
+                "knockdown_ground",
+                "getup_push",
+                "getup_kipup"
+              ],
+              "hasSockets": true,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "v4_stage1_d4",
+              "status": "待签收"
+            },
+            {
+              "file": "action_597_v5_d0.vwa",
+              "path": "public/assets/voidwalker/v2/action_597_v5_d0.vwa",
+              "bytes": 25799,
+              "clipsCount": 4,
+              "clips": [
+                "idle_contrapposto",
+                "walk_natural",
+                "run_lean",
+                "atk_weapon_swing"
+              ],
+              "hasSockets": true,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "v5_onebyone_d0",
+              "status": "待签收"
+            },
+            {
+              "file": "action_597_v5_d4.vwa",
+              "path": "public/assets/voidwalker/v2/action_597_v5_d4.vwa",
+              "bytes": 25940,
+              "clipsCount": 4,
+              "clips": [
+                "idle_contrapposto",
+                "walk_natural",
+                "run_lean",
+                "atk_weapon_swing"
+              ],
+              "hasSockets": true,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "v5_onebyone_d4",
+              "status": "待签收"
+            },
+            {
+              "file": "action_630_v2.vwa",
+              "path": "public/assets/voidwalker/v2/action_630_v2.vwa",
+              "bytes": 410626,
+              "clipsCount": 9,
+              "clips": [
+                "atk_combo_1",
+                "atk_combo_2",
+                "atk_heavy_finisher",
+                "launch_fly",
+                "hit",
+                "stagger",
+                "knockdown",
+                "getup",
+                "death"
+              ],
+              "hasSockets": true,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "待修"
+            },
+            {
+              "file": "action_631_v2.vwa",
+              "path": "public/assets/voidwalker/v2/action_631_v2.vwa",
+              "bytes": 427048,
+              "clipsCount": 9,
+              "clips": [
+                "atk_combo_1",
+                "atk_combo_2",
+                "atk_heavy_finisher",
+                "launch_fly",
+                "hit",
+                "stagger",
+                "knockdown",
+                "getup",
+                "death"
+              ],
+              "hasSockets": true,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "待修"
+            },
+            {
+              "file": "action_632_v2.vwa",
+              "path": "public/assets/voidwalker/v2/action_632_v2.vwa",
+              "bytes": 422634,
+              "clipsCount": 9,
+              "clips": [
+                "atk_combo_1",
+                "atk_combo_2",
+                "atk_heavy_finisher",
+                "launch_fly",
+                "hit",
+                "stagger",
+                "knockdown",
+                "getup",
+                "death"
+              ],
+              "hasSockets": true,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "v2_action",
+              "status": "待修"
+            },
+            {
+              "file": "action_636_v2.vwa",
+              "path": "public/assets/voidwalker/v2/action_636_v2.vwa",
+              "bytes": 417102,
+              "clipsCount": 9,
+              "clips": [
+                "atk_combo_1",
+                "atk_combo_2",
+                "atk_heavy_finisher",
+                "launch_fly",
+                "hit",
+                "stagger",
+                "knockdown",
+                "getup",
+                "death"
+              ],
+              "hasSockets": true,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "待修"
+            }
+          ]
+        },
+        {
+          "key": "town",
+          "label": "城镇日常包 town_*",
+          "items": [
+            {
+              "file": "town_5970_v2.vwa",
+              "path": "public/assets/voidwalker/v2/town_5970_v2.vwa",
+              "bytes": 249802,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已冻结"
+            },
+            {
+              "file": "town_597_v2.vwa",
+              "path": "public/assets/voidwalker/v2/town_597_v2.vwa",
+              "bytes": 214315,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "town_630_v2.vwa",
+              "path": "public/assets/voidwalker/v2/town_630_v2.vwa",
+              "bytes": 207308,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "town_631_v2.vwa",
+              "path": "public/assets/voidwalker/v2/town_631_v2.vwa",
+              "bytes": 207039,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "town_632_v2.vwa",
+              "path": "public/assets/voidwalker/v2/town_632_v2.vwa",
+              "bytes": 222593,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "town_636_v2.vwa",
+              "path": "public/assets/voidwalker/v2/town_636_v2.vwa",
+              "bytes": 221664,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            }
+          ]
+        },
+        {
+          "key": "anfu_resident",
+          "label": "安福路居民 anfu_resident_*",
+          "items": [
+            {
+              "file": "anfu_resident_91001_v2.vwa",
+              "path": "public/assets/voidwalker/v2/anfu_resident_91001_v2.vwa",
+              "bytes": 240635,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "anfu_resident_91002_v2.vwa",
+              "path": "public/assets/voidwalker/v2/anfu_resident_91002_v2.vwa",
+              "bytes": 210891,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "anfu_resident_91003_v2.vwa",
+              "path": "public/assets/voidwalker/v2/anfu_resident_91003_v2.vwa",
+              "bytes": 211855,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "anfu_resident_91004_v2.vwa",
+              "path": "public/assets/voidwalker/v2/anfu_resident_91004_v2.vwa",
+              "bytes": 235765,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "anfu_resident_91005_v2.vwa",
+              "path": "public/assets/voidwalker/v2/anfu_resident_91005_v2.vwa",
+              "bytes": 214061,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "anfu_resident_91006_v2.vwa",
+              "path": "public/assets/voidwalker/v2/anfu_resident_91006_v2.vwa",
+              "bytes": 221450,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "anfu_resident_91007_v2.vwa",
+              "path": "public/assets/voidwalker/v2/anfu_resident_91007_v2.vwa",
+              "bytes": 185746,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "anfu_resident_91008_v2.vwa",
+              "path": "public/assets/voidwalker/v2/anfu_resident_91008_v2.vwa",
+              "bytes": 158312,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            }
+          ]
+        },
+        {
+          "key": "traversal",
+          "label": "位移穿梭包 traversal_*",
+          "items": [
+            {
+              "file": "traversal_5970_v2.vwa",
+              "path": "public/assets/voidwalker/v2/traversal_5970_v2.vwa",
+              "bytes": 165370,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已冻结"
+            },
+            {
+              "file": "traversal_597_v2.vwa",
+              "path": "public/assets/voidwalker/v2/traversal_597_v2.vwa",
+              "bytes": 141794,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "traversal_630_v2.vwa",
+              "path": "public/assets/voidwalker/v2/traversal_630_v2.vwa",
+              "bytes": 137412,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "traversal_631_v2.vwa",
+              "path": "public/assets/voidwalker/v2/traversal_631_v2.vwa",
+              "bytes": 138564,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "traversal_632_v2.vwa",
+              "path": "public/assets/voidwalker/v2/traversal_632_v2.vwa",
+              "bytes": 146181,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "traversal_636_v2.vwa",
+              "path": "public/assets/voidwalker/v2/traversal_636_v2.vwa",
+              "bytes": 142681,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            }
+          ]
+        },
+        {
+          "key": "umbrella",
+          "label": "雨伞姿态包 umbrella_*",
+          "items": [
+            {
+              "file": "umbrella_91001_v2.vwa",
+              "path": "public/assets/voidwalker/v2/umbrella_91001_v2.vwa",
+              "bytes": 49114,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": true,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "umbrella_91002_v2.vwa",
+              "path": "public/assets/voidwalker/v2/umbrella_91002_v2.vwa",
+              "bytes": 41560,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": true,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "umbrella_91003_v2.vwa",
+              "path": "public/assets/voidwalker/v2/umbrella_91003_v2.vwa",
+              "bytes": 43840,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": true,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "umbrella_91004_v2.vwa",
+              "path": "public/assets/voidwalker/v2/umbrella_91004_v2.vwa",
+              "bytes": 46815,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": true,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "umbrella_91005_v2.vwa",
+              "path": "public/assets/voidwalker/v2/umbrella_91005_v2.vwa",
+              "bytes": 43005,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": true,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "umbrella_91006_v2.vwa",
+              "path": "public/assets/voidwalker/v2/umbrella_91006_v2.vwa",
+              "bytes": 45104,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": true,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "umbrella_91007_v2.vwa",
+              "path": "public/assets/voidwalker/v2/umbrella_91007_v2.vwa",
+              "bytes": 38666,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": true,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "umbrella_91008_v2.vwa",
+              "path": "public/assets/voidwalker/v2/umbrella_91008_v2.vwa",
+              "bytes": 33714,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": true,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            }
+          ]
+        },
+        {
+          "key": "lookbook",
+          "label": "Lookbook 基础包 lookbook_*",
+          "items": [
+            {
+              "file": "lookbook_630_boba_v2.vwa",
+              "path": "public/assets/voidwalker/v2/lookbook_630_boba_v2.vwa",
+              "bytes": 759419,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "lookbook_631_camera_v2.vwa",
+              "path": "public/assets/voidwalker/v2/lookbook_631_camera_v2.vwa",
+              "bytes": 788942,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "lookbook_632_dryer_v2.vwa",
+              "path": "public/assets/voidwalker/v2/lookbook_632_dryer_v2.vwa",
+              "bytes": 894652,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "lookbook_636_vinyl_v2.vwa",
+              "path": "public/assets/voidwalker/v2/lookbook_636_vinyl_v2.vwa",
+              "bytes": 805566,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            }
+          ]
+        },
+        {
+          "key": "resident",
+          "label": "通用居民包 resident_*",
+          "items": [
+            {
+              "file": "resident_91001_v2.vwa",
+              "path": "public/assets/voidwalker/v2/resident_91001_v2.vwa",
+              "bytes": 229965,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "resident_91002_v2.vwa",
+              "path": "public/assets/voidwalker/v2/resident_91002_v2.vwa",
+              "bytes": 195145,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "resident_91003_v2.vwa",
+              "path": "public/assets/voidwalker/v2/resident_91003_v2.vwa",
+              "bytes": 207299,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "resident_91004_v2.vwa",
+              "path": "public/assets/voidwalker/v2/resident_91004_v2.vwa",
+              "bytes": 225320,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "resident_91005_v2.vwa",
+              "path": "public/assets/voidwalker/v2/resident_91005_v2.vwa",
+              "bytes": 202034,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "resident_91006_v2.vwa",
+              "path": "public/assets/voidwalker/v2/resident_91006_v2.vwa",
+              "bytes": 208360,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "resident_92001_v2.vwa",
+              "path": "public/assets/voidwalker/v2/resident_92001_v2.vwa",
+              "bytes": 205470,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "resident_92002_v2.vwa",
+              "path": "public/assets/voidwalker/v2/resident_92002_v2.vwa",
+              "bytes": 204178,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "resident_92003_v2.vwa",
+              "path": "public/assets/voidwalker/v2/resident_92003_v2.vwa",
+              "bytes": 223286,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "resident_92004_v2.vwa",
+              "path": "public/assets/voidwalker/v2/resident_92004_v2.vwa",
+              "bytes": 175699,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "resident_92005_v2.vwa",
+              "path": "public/assets/voidwalker/v2/resident_92005_v2.vwa",
+              "bytes": 182906,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "resident_92006_v2.vwa",
+              "path": "public/assets/voidwalker/v2/resident_92006_v2.vwa",
+              "bytes": 224897,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            }
+          ]
+        },
+        {
+          "key": "cn_and_named",
+          "label": "国风/波次角色包 cn_* / w3-w5 / zzz_*",
+          "items": [
+            {
+              "file": "cn_621_shanxing_v2.vwa",
+              "path": "public/assets/voidwalker/v2/cn_621_shanxing_v2.vwa",
+              "bytes": 606952,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "cn_622_yanxia_v2.vwa",
+              "path": "public/assets/voidwalker/v2/cn_622_yanxia_v2.vwa",
+              "bytes": 739411,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "cn_623_nijian_v2.vwa",
+              "path": "public/assets/voidwalker/v2/cn_623_nijian_v2.vwa",
+              "bytes": 712429,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "cn_624_lansha_v2.vwa",
+              "path": "public/assets/voidwalker/v2/cn_624_lansha_v2.vwa",
+              "bytes": 801125,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "cn_625_canglang_v2.vwa",
+              "path": "public/assets/voidwalker/v2/cn_625_canglang_v2.vwa",
+              "bytes": 937726,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "cn_626_chiling_v2.vwa",
+              "path": "public/assets/voidwalker/v2/cn_626_chiling_v2.vwa",
+              "bytes": 1252564,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "cn_627_furong_v2.vwa",
+              "path": "public/assets/voidwalker/v2/cn_627_furong_v2.vwa",
+              "bytes": 663236,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "cn_628_panshi_v2.vwa",
+              "path": "public/assets/voidwalker/v2/cn_628_panshi_v2.vwa",
+              "bytes": 1193659,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "cn_629_moyuan_v2.vwa",
+              "path": "public/assets/voidwalker/v2/cn_629_moyuan_v2.vwa",
+              "bytes": 515848,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "e_fit_m_127_v2.vwa",
+              "path": "public/assets/voidwalker/v2/e_fit_m_127_v2.vwa",
+              "bytes": 555513,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "w3_cyber_streamer_135_v2.vwa",
+              "path": "public/assets/voidwalker/v2/w3_cyber_streamer_135_v2.vwa",
+              "bytes": 644023,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "w3_muscle_maid_136_v2.vwa",
+              "path": "public/assets/voidwalker/v2/w3_muscle_maid_136_v2.vwa",
+              "bytes": 702542,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "w4_iron_brawler_144_v2.vwa",
+              "path": "public/assets/voidwalker/v2/w4_iron_brawler_144_v2.vwa",
+              "bytes": 680610,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "w4_velvet_dandy_143_v2.vwa",
+              "path": "public/assets/voidwalker/v2/w4_velvet_dandy_143_v2.vwa",
+              "bytes": 1207102,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "w5_iron_colossus_146_v2.vwa",
+              "path": "public/assets/voidwalker/v2/w5_iron_colossus_146_v2.vwa",
+              "bytes": 625283,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "w5_petite_mechanic_145_v2.vwa",
+              "path": "public/assets/voidwalker/v2/w5_petite_mechanic_145_v2.vwa",
+              "bytes": 1019920,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "zzz_597_feisi_casual_v2.vwa",
+              "path": "public/assets/voidwalker/v2/zzz_597_feisi_casual_v2.vwa",
+              "bytes": 224074,
+              "clipsCount": 0,
+              "clips": [],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": false,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "zzz_597_feisi_v2.vwa",
+              "path": "public/assets/voidwalker/v2/zzz_597_feisi_v2.vwa",
+              "bytes": 844551,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "zzz_598_jin_yao_v2.vwa",
+              "path": "public/assets/voidwalker/v2/zzz_598_jin_yao_v2.vwa",
+              "bytes": 629398,
+              "clipsCount": 10,
+              "clips": [
+                "idle",
+                "walk",
+                "run",
+                "shoot",
+                "charge_aim",
+                "reload",
+                "roll",
+                "hit",
+                "death",
+                "urban_sub_posture"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            }
+          ]
+        }
+      ],
+      "goldWhitemodel": {
+        "id": "gold_whitemodel_141",
+        "glb": "tools/voidwalker-assets/whitemodels/gold_whitemodel_141.glb",
+        "bytes": 6235200,
+        "thumb": "./assets/voidwalker/portraits/body113_gold_whitemodel_141.png",
+        "auditMotions": "./assets/voidwalker/gold_whitemodel_141_audit_motions.png",
+        "auditGrips": "./assets/voidwalker/gold_whitemodel_141_audit_8grips.png",
+        "status": "仅规范",
+        "note": "历史黄金基准白模，含 8 握姿与动作审计图"
+      },
+      "matrixSheet": "./assets/voidwalker/mh_whitemodel_matrix_20.png"
+    },
+    "city": {
+      "osmMaps": [
+        {
+          "id": "shanghai_jingan_temple",
+          "file": "shanghai_jingan_temple.json",
+          "path": "public/assets/voidwalker/osm/shanghai_jingan_temple.json",
+          "bytes": 6816,
+          "schema": "compiled-district-json",
+          "buildings": 4,
+          "roads": 13,
+          "parks": 1,
+          "water": 0,
+          "pois": 8,
+          "trees": 0,
+          "nodes": 0,
+          "ways": 0,
+          "attribution": "© OpenStreetMap contributors",
+          "sourceUrlCount": 1,
+          "status": "已上线",
+          "statusNote": "静安寺 8 号口周边实景 OSM 锚点"
+        },
+        {
+          "id": "shanghai_west_v1",
+          "file": "shanghai_west_v1.json",
+          "path": "public/assets/voidwalker/osm/shanghai_west_v1.json",
+          "bytes": 2094332,
+          "schema": "raw-overpass-elements",
+          "buildings": 1794,
+          "roads": 662,
+          "parks": 20,
+          "water": 3,
+          "pois": 1297,
+          "trees": 5,
+          "nodes": 20928,
+          "ways": 2809,
+          "attribution": "© OpenStreetMap contributors",
+          "sourceUrlCount": 3,
+          "status": "待修",
+          "statusNote": "已上线 R4，但 14.59.16.png 暴露贴纸窗/空旷地砖/大三角阴影，升级修复中"
+        },
+        {
+          "id": "shibuya",
+          "file": "shibuya.json",
+          "path": "public/assets/voidwalker/osm/shibuya.json",
+          "bytes": 88188,
+          "schema": "compiled-district-json",
+          "buildings": 89,
+          "roads": 170,
+          "parks": 13,
+          "water": 0,
+          "pois": 60,
+          "trees": 0,
+          "nodes": 0,
+          "ways": 0,
+          "attribution": "© OpenStreetMap contributors",
+          "sourceUrlCount": 1,
+          "status": "已上线",
+          "statusNote": "R4 涉谷站与十字路口实景街道"
+        },
+        {
+          "id": "tokyo_omotesando",
+          "file": "tokyo_omotesando.json",
+          "path": "public/assets/voidwalker/osm/tokyo_omotesando.json",
+          "bytes": 63171,
+          "schema": "compiled-district-json",
+          "buildings": 104,
+          "roads": 55,
+          "parks": 1,
+          "water": 0,
+          "pois": 45,
+          "trees": 0,
+          "nodes": 0,
+          "ways": 0,
+          "attribution": "© OpenStreetMap contributors",
+          "sourceUrlCount": 1,
+          "status": "仅规范",
+          "statusNote": "东京表参道 OSM 实盘数据包，待进一步精雕"
+        }
+      ],
+      "districts": [
+        {
+          "id": "anfu_iso",
+          "name": "安福路精雕示范街区",
+          "region": "上海 · 徐汇",
+          "summary": "车行道 7–8m / 人行道 1.8–2.2m，8 栋签约建筑 + 地铁站 9 个推拉门入口，手调精雕立面与梧桐树池。",
+          "osmLink": "叠加于 shanghai_west_v1 中心",
+          "thumb": "./assets/voidwalker/concepts/proof_clean_city.png",
+          "status": "已上线",
+          "statusNote": "R4 正式版主示范街区"
+        },
+        {
+          "id": "shanghai_west",
+          "name": "上海西区（大安福/云和花园）",
+          "region": "上海 · 徐汇/静安",
+          "summary": "基于 shanghai_west_v1.json (1,794 栋建筑 / 662 条道路 / 1,297 个 POI) 的 OSM 直编扩展区。",
+          "osmLink": "shanghai_west_v1.json (2.09 MB)",
+          "thumb": "./assets/voidwalker/concepts/wave5_poe_interiors_gps_proof.png",
+          "status": "待修",
+          "statusNote": "14.59.16.png 暴露空旷砖地/贴纸窗/硬三角阴影，正在精修建筑 bays、街景树池与小地图雷达"
+        },
+        {
+          "id": "shibuya",
+          "name": "涉谷站与十字路口",
+          "region": "东京 · 涉谷",
+          "summary": "基于 shibuya.json (89 栋建筑 / 170 条道路 / 60 个 POI)，含涉谷站堆叠与通勤人群。",
+          "osmLink": "shibuya.json (88 KB)",
+          "thumb": null,
+          "status": "已上线",
+          "statusNote": "R4 正式版已接入可切换游历"
+        },
+        {
+          "id": "omotesando",
+          "name": "东京表参道",
+          "region": "东京 · 港区",
+          "summary": "基于 tokyo_omotesando.json (104 栋建筑 / 55 条道路 / 45 个 POI)，B4 出口锚点已备好。",
+          "osmLink": "tokyo_omotesando.json (63 KB)",
+          "thumb": null,
+          "status": "仅规范",
+          "statusNote": "已入盘 OSM 实景数据，暂未做定制精雕街区"
+        },
+        {
+          "id": "jingan_temple",
+          "name": "静安寺 8 号口片区",
+          "region": "上海 · 静安",
+          "summary": "基于 shanghai_jingan_temple.json (4 栋建筑 / 13 条道路 / 8 个 POI)，地铁枢纽锚点。",
+          "osmLink": "shanghai_jingan_temple.json (6.8 KB)",
+          "thumb": null,
+          "status": "已上线",
+          "statusNote": "已作为地铁网络与枢纽节点接入"
+        }
+      ],
+      "scenePreviews": [
+        {
+          "label": "干净城市街景验证（安福路）",
+          "path": "./assets/voidwalker/concepts/proof_clean_city.png",
+          "note": "concepts/ 实盘证明图（仓库当前无 scenes/ 独立目录）",
+          "status": "已上线",
+          "thumb": "./assets/voidwalker/concepts/proof_clean_city.png"
+        },
+        {
+          "label": "Wave 5 POE 内景与 GPS 实机条",
+          "path": "./assets/voidwalker/concepts/wave5_poe_interiors_gps_proof.png",
+          "note": "concepts/ 实盘证明图",
+          "status": "已上线",
+          "thumb": "./assets/voidwalker/concepts/wave5_poe_interiors_gps_proof.png"
+        },
+        {
+          "label": "陆家嘴噪点树木 Gate0 对照",
+          "path": "./assets/voidwalker/gate0/gate0_lujiazui_second_person_noise_trees.png",
+          "note": "gate0/ 实盘验证图",
+          "status": "仅规范",
+          "thumb": "./assets/voidwalker/gate0/gate0_lujiazui_second_person_noise_trees.png"
+        },
+        {
+          "label": "安福路车辆流量参考图",
+          "path": "./assets/voidwalker/anfu_traffic_v1.png",
+          "note": "实盘像素素材",
+          "status": "已上线",
+          "thumb": "./assets/voidwalker/anfu_traffic_v1.png"
+        },
+        {
+          "label": "QA 视频综合联系表",
+          "path": "./assets/voidwalker/qa-videos/qa-contact-strip.png",
+          "note": "qa-videos/ 实机录屏帧条",
+          "status": "已上线",
+          "thumb": "./assets/voidwalker/qa-videos/qa-contact-strip.png"
+        }
+      ],
+      "cityModules": [
+        {
+          "path": "src/games/voidwalker/world/realWorldOsmCompiler.ts",
+          "lines": 2436,
+          "bytes": 82631
+        },
+        {
+          "path": "src/games/voidwalker/world/realWorldOsmStreamer.ts",
+          "lines": 4880,
+          "bytes": 180594
+        },
+        {
+          "path": "src/games/voidwalker/world/realWorldAssetTaxonomy.ts",
+          "lines": 2608,
+          "bytes": 96307
+        },
+        {
+          "path": "src/games/voidwalker/world/shanghaiGreaterAnfuOsm.ts",
+          "lines": 1553,
+          "bytes": 67177
+        },
+        {
+          "path": "src/games/voidwalker/world/osmSurfaceEvidence.ts",
+          "lines": 133,
+          "bytes": 6961
+        },
+        {
+          "path": "src/games/voidwalker/world/shibuyaDistrict.ts",
+          "lines": 33,
+          "bytes": 1744
+        },
+        {
+          "path": "src/games/voidwalker/world/shibuyaJunction.ts",
+          "lines": 83,
+          "bytes": 3567
+        },
+        {
+          "path": "src/games/voidwalker/world/geoRoamingWindow.ts",
+          "lines": 240,
+          "bytes": 9623
+        },
+        {
+          "path": "src/games/voidwalker/world/urbanRegion.ts",
+          "lines": 126,
+          "bytes": 7026
+        }
+      ]
+    },
+    "plants": {
+      "treeFeatures": [
+        {
+          "name": "梧桐行道树 + 抬高路缘树池",
+          "detail": "安福路精雕区已配齐树池边石与退距；上海西区待按同套规范补齐",
+          "status": "已上线"
+        },
+        {
+          "name": "渐宽根盘（Root Flare）",
+          "detail": "树干落地段自然外扩，消除细棍插地悬浮感",
+          "status": "已上线"
+        },
+        {
+          "name": "铸铁树篦（Cast-Iron Grate）",
+          "detail": "树池表层像素缕空树篦与湿叶阴影层次",
+          "status": "已上线"
+        },
+        {
+          "name": "砖石花坛 & 冬青绿篱",
+          "detail": "沿洋房墙脚/街角收边，与建筑/邮筒/路牌保持退距",
+          "status": "已上线"
+        },
+        {
+          "name": "五季像素林 atlas (pixel_grove)",
+          "detail": "pixel_grove/pixel_grove_5season.atlas.png 实盘五季树木图集",
+          "thumb": "./assets/voidwalker/pixel_grove/pixel_grove_5season.atlas.png",
+          "status": "已上线"
+        },
+        {
+          "name": "上海西区树池/绿篱补密",
+          "detail": "当前 OSM 直编区仅 5 棵原标 tree 节点，正用确定性街景语法补齐",
+          "status": "待修"
+        },
+        {
+          "name": "竹槽 / 梅樱 / 银杏 / 香樟",
+          "detail": "在植物学 specs 与树种模块中登记，持续扩充季节切换表现",
+          "status": "仅规范"
+        }
+      ],
+      "plantModules": [
+        {
+          "path": "src/games/voidwalker/world/anfuSpriteStackCity.ts",
+          "role": "安福路主渲染器（含梧桐树池/根盘/树篦/绿篱/花坛逻辑）",
+          "status": "已上线",
+          "lines": 1761,
+          "bytes": 77858,
+          "keywordHits": 102
+        },
+        {
+          "path": "src/games/voidwalker/livingTreeSdf.ts",
+          "role": "Living Tree SDF 有机树冠与树干算法",
+          "status": "已上线",
+          "lines": 4371,
+          "bytes": 171083,
+          "keywordHits": 225
+        },
+        {
+          "path": "src/games/voidwalker/world/proceduralStreetTrees.ts",
+          "role": "程序化行道树生成器",
+          "status": "已上线",
+          "lines": 164,
+          "bytes": 7518,
+          "keywordHits": 26
+        },
+        {
+          "path": "src/games/voidwalker/world/winterStreetTree.ts",
+          "role": "冬日落叶枝干行道树模块",
+          "status": "已上线",
+          "lines": 342,
+          "bytes": 14751,
+          "keywordHits": 20
+        },
+        {
+          "path": "src/games/voidwalker/world/townPlant.ts",
+          "role": "城镇灌木/盆栽/绿篱装饰模块",
+          "status": "已上线",
+          "lines": 133,
+          "bytes": 6199,
+          "keywordHits": 3
+        },
+        {
+          "path": "src/games/voidwalker/world/anfuLiveGrass.ts",
+          "role": "实时摇曳微草坪与边缘草丛",
+          "status": "已上线",
+          "lines": 177,
+          "bytes": 8418,
+          "keywordHits": 3
+        },
+        {
+          "path": "src/games/voidwalker/world/grassPlant.ts",
+          "role": "草本植物图元",
+          "status": "已上线",
+          "lines": 47,
+          "bytes": 2240,
+          "keywordHits": 0
+        },
+        {
+          "path": "src/games/voidwalker/studio/yunheTrees.ts",
+          "role": "云和花园树木构图模块",
+          "status": "待修",
+          "lines": 165,
+          "bytes": 8062,
+          "keywordHits": 60
+        },
+        {
+          "path": "src/games/voidwalker/worldTreeBotany.ts",
+          "role": "世界树木植物学物种参数",
+          "status": "已上线",
+          "lines": 590,
+          "bytes": 24037,
+          "keywordHits": 47
+        },
+        {
+          "path": "src/games/voidwalker/botanicalTaxonRegistry.ts",
+          "role": "植物分类注册表",
+          "status": "仅规范",
+          "lines": 482,
+          "bytes": 17987,
+          "keywordHits": 20
+        },
+        {
+          "path": "src/games/voidwalker/botanicalNicheEmergence.ts",
+          "role": "植物生态位涌现规则",
+          "status": "仅规范",
+          "lines": 564,
+          "bytes": 20157,
+          "keywordHits": 27
+        },
+        {
+          "path": "src/games/voidwalker/specs/botanical_taxa.spec.json",
+          "role": "植物物种规格 JSON",
+          "status": "仅规范",
+          "lines": 1345,
+          "bytes": 46926,
+          "keywordHits": 87
+        }
+      ]
+    },
+    "architecture": {
+      "anfuBuildings": [
+        {
+          "id": "anfu300_duozhuayu_iso",
+          "nameCn": "安福路300号·多抓鱼黑胶书店",
+          "archetype": "vinyl_bar",
+          "door": "推拉门 #1",
+          "note": "双层书架/黑胶唱片区/可拾取互动",
+          "furnitureCount": 0,
+          "status": "已上线"
+        },
+        {
+          "id": "anfu308_flagship_iso",
+          "nameCn": "安福路308号·潮牌买手旗舰店",
+          "archetype": "boutique",
+          "door": "推拉门 #2",
+          "note": "玻璃旗舰立面，专属精品陈列",
+          "furnitureCount": 0,
+          "status": "已上线"
+        },
+        {
+          "id": "anfu322_rac_iso",
+          "nameCn": "安福路322号·RAC精品咖啡馆",
+          "archetype": "cafe",
+          "door": "推拉门 #3",
+          "note": "经典绿窗立面 + 吧台/窗边咖啡桌",
+          "furnitureCount": 5,
+          "status": "已上线"
+        },
+        {
+          "id": "wukang_villa_nw",
+          "nameCn": "武康路西北·老洋房画廊",
+          "archetype": "villa_gallery",
+          "door": "推拉门 #4",
+          "note": "二层画廊楼梯（galleryStairArt）",
+          "furnitureCount": 5,
+          "status": "已上线"
+        },
+        {
+          "id": "wukang_villa_ne",
+          "nameCn": "武康路东北·洋房黑胶唱片行",
+          "archetype": "vinyl_bar",
+          "door": "推拉门 #5",
+          "note": "二层 studio + 黑胶试听吧",
+          "furnitureCount": 5,
+          "status": "已上线"
+        },
+        {
+          "id": "wukang_villa_se",
+          "nameCn": "武康路东南·街角咖啡馆",
+          "archetype": "cafe",
+          "door": "推拉门 #6",
+          "note": "街角采光咖啡空间",
+          "furnitureCount": 5,
+          "status": "已上线"
+        },
+        {
+          "id": "anfu_villa_sw",
+          "nameCn": "安福路西南·衡复洋房画廊",
+          "archetype": "villa_gallery",
+          "door": "推拉门 #7",
+          "note": "衡复风貌洋房 + 展陈画幅",
+          "furnitureCount": 5,
+          "status": "已上线"
+        },
+        {
+          "id": "anfu_villa_south_mid",
+          "nameCn": "安福路南街·独立买手店 (select)",
+          "archetype": "boutique",
+          "door": "推拉门 #8",
+          "note": "2 挂衣架 + 1 橱窗人台 = 9 件上架真服装",
+          "furnitureCount": 5,
+          "status": "已上线"
+        },
+        {
+          "id": "wukang_metro_canopy_iso",
+          "nameCn": "武康路地铁站雨棚 · B1 通道",
+          "archetype": "metro_station",
+          "door": "推拉门 #9",
+          "note": "连接地下 B1 站厅、列车轨道与换乘",
+          "furnitureCount": 0,
+          "status": "已上线"
+        }
+      ],
+      "archModules": [
+        {
+          "path": "src/games/voidwalker/world/anfuBuildingContract.ts",
+          "role": "8 栋安福路建筑物理包络与门洞契约",
+          "lines": 107,
+          "bytes": 5904,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/streetDoor.ts",
+          "role": "推拉门物理开启与手部接触状态机（9 入口）",
+          "lines": 472,
+          "bytes": 19890,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/anfuPassages.ts",
+          "role": "室内外通行、楼梯、地铁换乘门道逻辑",
+          "lines": 456,
+          "bytes": 20445,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/anfuRooms.ts",
+          "role": "6 套精细室内家具摆位布局",
+          "lines": 141,
+          "bytes": 6715,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/anfuBoutique.ts",
+          "role": "买手店挂衣架与橱窗人台立体渲染",
+          "lines": 582,
+          "bytes": 24487,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/cityEnterableInteriors.ts",
+          "role": "全城可进入内景原型注册表",
+          "lines": 1988,
+          "bytes": 70657,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/villaGeometry.ts",
+          "role": "老洋房立面与门廊几何计算",
+          "lines": 47,
+          "bytes": 1984,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/galleryStairArt.ts",
+          "role": "画廊木质楼梯与扶手像素绘制",
+          "lines": 118,
+          "bytes": 4786,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/shibuyaStationStack.ts",
+          "role": "涉谷站精灵堆叠建筑体",
+          "lines": 433,
+          "bytes": 19030,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/shibuyaFacade.ts",
+          "role": "涉谷商业幕墙与广告牌立面",
+          "lines": 178,
+          "bytes": 6340,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/anfuMetroRoom.ts",
+          "role": "地铁 B1 站厅可进入空间",
+          "lines": 1006,
+          "bytes": 38198,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/metroLayout.ts",
+          "role": "地铁站台与闸机布局",
+          "lines": 33,
+          "bytes": 1734,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/metroTrackArt.ts",
+          "role": "地铁轨道/列车像素美术",
+          "lines": 202,
+          "bytes": 7205,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/metroFurnishings.ts",
+          "role": "地铁站内家具与导视牌",
+          "lines": 370,
+          "bytes": 13372,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/world/anfuSpriteStackCity.ts",
+          "role": "精灵堆叠城市核心引擎（含建筑与街道）",
+          "lines": 1761,
+          "bytes": 77858,
+          "status": "已上线"
+        }
+      ],
+      "bakedAssets": [
+        {
+          "file": "bin-breakup-v1-0-daylight.png",
+          "path": "public/assets/voidwalker/baked/bin-breakup-v1-0-daylight.png",
+          "bytes": 16201,
+          "isImage": true,
+          "thumb": "./assets/voidwalker/baked/bin-breakup-v1-0-daylight.png",
+          "status": "已上线",
+          "note": "Baked 垃圾桶破损三时段对照图 (0°/45° × 昼/暮/夜)"
+        },
+        {
+          "file": "bin-breakup-v1-0-dusk.png",
+          "path": "public/assets/voidwalker/baked/bin-breakup-v1-0-dusk.png",
+          "bytes": 17568,
+          "isImage": true,
+          "thumb": "./assets/voidwalker/baked/bin-breakup-v1-0-dusk.png",
+          "status": "已上线",
+          "note": "Baked 垃圾桶破损三时段对照图 (0°/45° × 昼/暮/夜)"
+        },
+        {
+          "file": "bin-breakup-v1-0-night.png",
+          "path": "public/assets/voidwalker/baked/bin-breakup-v1-0-night.png",
+          "bytes": 16614,
+          "isImage": true,
+          "thumb": "./assets/voidwalker/baked/bin-breakup-v1-0-night.png",
+          "status": "已上线",
+          "note": "Baked 垃圾桶破损三时段对照图 (0°/45° × 昼/暮/夜)"
+        },
+        {
+          "file": "bin-breakup-v1-45-daylight.png",
+          "path": "public/assets/voidwalker/baked/bin-breakup-v1-45-daylight.png",
+          "bytes": 20562,
+          "isImage": true,
+          "thumb": "./assets/voidwalker/baked/bin-breakup-v1-45-daylight.png",
+          "status": "已上线",
+          "note": "Baked 垃圾桶破损三时段对照图 (0°/45° × 昼/暮/夜)"
+        },
+        {
+          "file": "bin-breakup-v1-45-dusk.png",
+          "path": "public/assets/voidwalker/baked/bin-breakup-v1-45-dusk.png",
+          "bytes": 24576,
+          "isImage": true,
+          "thumb": "./assets/voidwalker/baked/bin-breakup-v1-45-dusk.png",
+          "status": "已上线",
+          "note": "Baked 垃圾桶破损三时段对照图 (0°/45° × 昼/暮/夜)"
+        },
+        {
+          "file": "bin-breakup-v1-45-night.png",
+          "path": "public/assets/voidwalker/baked/bin-breakup-v1-45-night.png",
+          "bytes": 22248,
+          "isImage": true,
+          "thumb": "./assets/voidwalker/baked/bin-breakup-v1-45-night.png",
+          "status": "已上线",
+          "note": "Baked 垃圾桶破损三时段对照图 (0°/45° × 昼/暮/夜)"
+        },
+        {
+          "file": "ext_cafe_oak_barrel.gate0.json",
+          "path": "public/assets/voidwalker/baked/ext_cafe_oak_barrel.gate0.json",
+          "bytes": 333,
+          "isImage": false,
+          "thumb": null,
+          "status": "仅规范",
+          "note": "Baked 建筑/道具门禁与体素清单"
+        },
+        {
+          "file": "ext_cafe_oak_barrel.vwbake.bin",
+          "path": "public/assets/voidwalker/baked/ext_cafe_oak_barrel.vwbake.bin",
+          "bytes": 17021,
+          "isImage": false,
+          "thumb": null,
+          "status": "仅规范",
+          "note": "Baked 建筑/道具门禁与体素清单"
+        },
+        {
+          "file": "ext_cafe_oak_barrel.vwbake.manifest.json",
+          "path": "public/assets/voidwalker/baked/ext_cafe_oak_barrel.vwbake.manifest.json",
+          "bytes": 6499,
+          "isImage": false,
+          "thumb": null,
+          "status": "仅规范",
+          "note": "Baked 建筑/道具门禁与体素清单"
+        },
+        {
+          "file": "ext_supply_vault_chest.gate0.json",
+          "path": "public/assets/voidwalker/baked/ext_supply_vault_chest.gate0.json",
+          "bytes": 333,
+          "isImage": false,
+          "thumb": null,
+          "status": "仅规范",
+          "note": "Baked 建筑/道具门禁与体素清单"
+        },
+        {
+          "file": "ext_supply_vault_chest.vwbake.bin",
+          "path": "public/assets/voidwalker/baked/ext_supply_vault_chest.vwbake.bin",
+          "bytes": 28366,
+          "isImage": false,
+          "thumb": null,
+          "status": "仅规范",
+          "note": "Baked 建筑/道具门禁与体素清单"
+        },
+        {
+          "file": "ext_supply_vault_chest.vwbake.manifest.json",
+          "path": "public/assets/voidwalker/baked/ext_supply_vault_chest.vwbake.manifest.json",
+          "bytes": 6640,
+          "isImage": false,
+          "thumb": null,
+          "status": "仅规范",
+          "note": "Baked 建筑/道具门禁与体素清单"
+        }
+      ],
+      "scultaAssets": [
+        {
+          "file": "sculta_props.atlas.png",
+          "path": "public/assets/voidwalker/sculta_props/sculta_props.atlas.png",
+          "bytes": 103647,
+          "thumb": "./assets/voidwalker/sculta_props/sculta_props.atlas.png",
+          "status": "已上线"
+        },
+        {
+          "file": "sculta_props_24x3_sheet.png",
+          "path": "public/assets/voidwalker/sculta_props/sculta_props_24x3_sheet.png",
+          "bytes": 211723,
+          "thumb": "./assets/voidwalker/sculta_props/sculta_props_24x3_sheet.png",
+          "status": "已上线"
+        },
+        {
+          "file": "sculta_props_atlas.png",
+          "path": "public/assets/voidwalker/sculta_props/sculta_props_atlas.png",
+          "bytes": 103647,
+          "thumb": "./assets/voidwalker/sculta_props/sculta_props_atlas.png",
+          "status": "已上线"
+        }
+      ]
+    },
+    "animals": {
+      "anfuPets": [
+        {
+          "id": "cat",
+          "nameCn": "安福路三花/街猫",
+          "file": "anfu_cat_v1.png",
+          "role": "街头巡游宠物精灵（anfuStreetPets.ts 直接引用）",
+          "status": "已上线",
+          "path": "public/assets/voidwalker/anfu_cat_v1.png",
+          "bytes": 25791,
+          "thumb": "./assets/voidwalker/anfu_cat_v1.png"
+        },
+        {
+          "id": "sesame",
+          "nameCn": "芝麻（黑柴/胡麻犬）",
+          "file": "anfu_sesame_v1.png",
+          "role": "街头巡游宠物精灵（anfuStreetPets.ts 直接引用）",
+          "status": "已上线",
+          "path": "public/assets/voidwalker/anfu_sesame_v1.png",
+          "bytes": 28465,
+          "thumb": "./assets/voidwalker/anfu_sesame_v1.png"
+        },
+        {
+          "id": "shiba",
+          "nameCn": "赤柴犬",
+          "file": "anfu_shiba_v1.png",
+          "role": "街头巡游宠物精灵（anfuStreetPets.ts 直接引用）",
+          "status": "已上线",
+          "path": "public/assets/voidwalker/anfu_shiba_v1.png",
+          "bytes": 31720,
+          "thumb": "./assets/voidwalker/anfu_shiba_v1.png"
+        }
+      ],
+      "faunaAtlases": [
+        {
+          "file": "cat_street.atlas.png",
+          "nameCn": "街猫动作图集",
+          "spec": "cat_street.manifest.json",
+          "bytes": 162667,
+          "thumb": "./assets/voidwalker/cat_street.atlas.png",
+          "hasManifest": true,
+          "status": "已上线"
+        },
+        {
+          "file": "dog_shiba.atlas.png",
+          "nameCn": "柴犬动作图集",
+          "spec": "dog_shiba.manifest.json",
+          "bytes": 233057,
+          "thumb": "./assets/voidwalker/dog_shiba.atlas.png",
+          "hasManifest": true,
+          "status": "已上线"
+        },
+        {
+          "file": "bird_forest.atlas.png",
+          "nameCn": "林鸟群动作图集",
+          "spec": "bird_forest.manifest.json",
+          "bytes": 87431,
+          "thumb": "./assets/voidwalker/bird_forest.atlas.png",
+          "hasManifest": true,
+          "status": "已上线"
+        },
+        {
+          "file": "fawn_forest.atlas.png",
+          "nameCn": "林鹿动作图集",
+          "spec": "fawn_forest.manifest.json",
+          "bytes": 255496,
+          "thumb": "./assets/voidwalker/fawn_forest.atlas.png",
+          "hasManifest": true,
+          "status": "已上线"
+        },
+        {
+          "file": "fox_alpine.atlas.png",
+          "nameCn": "雪山狐动作图集",
+          "spec": "fox_alpine.manifest.json",
+          "bytes": 166878,
+          "thumb": "./assets/voidwalker/fox_alpine.atlas.png",
+          "hasManifest": true,
+          "status": "已上线"
+        },
+        {
+          "file": "koi_pond.atlas.png",
+          "nameCn": "庭院锦鲤图集",
+          "spec": "koi_pond.manifest.json",
+          "bytes": 34743,
+          "thumb": "./assets/voidwalker/koi_pond.atlas.png",
+          "hasManifest": true,
+          "status": "已上线"
+        }
+      ],
+      "animalModules": [
+        {
+          "path": "src/games/voidwalker/world/anfuStreetPets.ts",
+          "role": "安福路猫/芝麻/柴犬路径巡游 AI",
+          "lines": 94,
+          "bytes": 3546,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/forestWildlifeHerd.ts",
+          "role": "林间鹿/狐/鸟群生态兽群 AI",
+          "lines": 1787,
+          "bytes": 68828,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/petCompanion.ts",
+          "role": "跟随宠物伙伴系统",
+          "lines": 698,
+          "bytes": 25766,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/courtyardKoiPond.ts",
+          "role": "庭院锦鲤池动态游动",
+          "lines": 1154,
+          "bytes": 40251,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/specs/wildlife_fauna.spec.json",
+          "role": "野生动物生态规格表",
+          "lines": 211,
+          "bytes": 6551,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/specs/pet_companions.spec.json",
+          "role": "宠物伙伴规格表",
+          "lines": 89,
+          "bytes": 2358,
+          "status": "已上线"
+        }
+      ]
+    },
+    "monsters": {
+      "actualFolder": "public/assets/voidwalker/v2/enemies/",
+      "monsters": [
+        {
+          "file": "c100_cat_punk_209_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/c100_cat_punk_209_poe_t1.vwa",
+          "heroId": 209,
+          "slug": "c100_cat_punk_209",
+          "tier": 1,
+          "archetype": "fodder",
+          "bytes": 52256,
+          "cellW": 83,
+          "cellH": 111,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 84.63,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 48.4,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_c100_cat_punk_209.png",
+          "isIndexedFocus": true,
+          "focusNote": "#209 重点索引 · T1 杂兵基准",
+          "status": "已上线"
+        },
+        {
+          "file": "c100_deer_sniper_210_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/c100_deer_sniper_210_poe_t1.vwa",
+          "heroId": 210,
+          "slug": "c100_deer_sniper_210",
+          "tier": 1,
+          "archetype": "ranged",
+          "bytes": 61312,
+          "cellW": 87,
+          "cellH": 120,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 81.73,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 59.6,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_c100_deer_sniper_210.png",
+          "isIndexedFocus": true,
+          "focusNote": "#210 重点索引 · T1 远程基准",
+          "status": "已上线"
+        },
+        {
+          "file": "m_muscular_122_poe_t2.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/m_muscular_122_poe_t2.vwa",
+          "heroId": 122,
+          "slug": "m_muscular_122",
+          "tier": 2,
+          "archetype": "heavy_elite",
+          "bytes": 165652,
+          "cellW": 85,
+          "cellH": 118,
+          "fullDirCount": 16,
+          "storedDirCount": 9,
+          "storedFrames": 252,
+          "synthesizedFrames": 448,
+          "compressionRatio": 108.5,
+          "clipsCount": 7,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot",
+            "heavy_idle",
+            "heavy_walk",
+            "heavy_shoot"
+          ],
+          "minLuma": 37.3,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_m_muscular_122.png",
+          "isIndexedFocus": true,
+          "focusNote": "#122 重点索引 · T2 精英壮汉",
+          "status": "已上线"
+        },
+        {
+          "file": "w5_iron_colossus_146_poe_t3.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/w5_iron_colossus_146_poe_t3.vwa",
+          "heroId": 146,
+          "slug": "w5_iron_colossus_146",
+          "tier": 3,
+          "archetype": "boss",
+          "bytes": 484882,
+          "cellW": 165,
+          "cellH": 145,
+          "fullDirCount": 16,
+          "storedDirCount": 9,
+          "storedFrames": 531,
+          "synthesizedFrames": 944,
+          "compressionRatio": 186.32,
+          "clipsCount": 14,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot",
+            "heavy_idle",
+            "heavy_walk",
+            "heavy_shoot",
+            "roll",
+            "hit",
+            "stagger",
+            "launched",
+            "knockdown",
+            "getup",
+            "death"
+          ],
+          "minLuma": 59.2,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_w5_iron_colossus_146.png",
+          "isIndexedFocus": true,
+          "focusNote": "#146 重点索引 · T3 首领巨像",
+          "status": "已上线"
+        },
+        {
+          "file": "c100_tactical_courier_242_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/c100_tactical_courier_242_poe_t1.vwa",
+          "heroId": 242,
+          "slug": "c100_tactical_courier_242",
+          "tier": 1,
+          "archetype": "fodder",
+          "bytes": 60697,
+          "cellW": 91,
+          "cellH": 122,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 87.8,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 54.2,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_c100_tactical_courier_242.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "c100_night_sniper_248_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/c100_night_sniper_248_poe_t1.vwa",
+          "heroId": 248,
+          "slug": "c100_night_sniper_248",
+          "tier": 1,
+          "archetype": "ranged",
+          "bytes": 39465,
+          "cellW": 75,
+          "cellH": 102,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 93.04,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 52.3,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_c100_night_sniper_248.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "c100_delivery_rider_270_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/c100_delivery_rider_270_poe_t1.vwa",
+          "heroId": 270,
+          "slug": "c100_delivery_rider_270",
+          "tier": 1,
+          "archetype": "fodder",
+          "bytes": 49529,
+          "cellW": 89,
+          "cellH": 119,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 102.64,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 57.3,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_c100_delivery_rider_270.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "c100_ribbon_sniper_279_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/c100_ribbon_sniper_279_poe_t1.vwa",
+          "heroId": 279,
+          "slug": "c100_ribbon_sniper_279",
+          "tier": 1,
+          "archetype": "ranged",
+          "bytes": 47821,
+          "cellW": 91,
+          "cellH": 116,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 105.96,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 53.8,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_c100_ribbon_sniper_279.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "c200_skater_boy_377_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/c200_skater_boy_377_poe_t1.vwa",
+          "heroId": 377,
+          "slug": "c200_skater_boy_377",
+          "tier": 1,
+          "archetype": "fodder",
+          "bytes": 56817,
+          "cellW": 91,
+          "cellH": 114,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 87.64,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 58.2,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_c200_skater_boy_377.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_525_street_skater_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_525_street_skater_poe_t1.vwa",
+          "heroId": 525,
+          "slug": "mh_525_street_skater",
+          "tier": 1,
+          "archetype": "fodder",
+          "bytes": 33280,
+          "cellW": 71,
+          "cellH": 84,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 86.02,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 63.2,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_525_street_skater.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_530_dark_nun_agent_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_530_dark_nun_agent_poe_t1.vwa",
+          "heroId": 530,
+          "slug": "mh_530_dark_nun_agent",
+          "tier": 1,
+          "archetype": "fodder",
+          "bytes": 40424,
+          "cellW": 89,
+          "cellH": 103,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 108.85,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 58.9,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_530_dark_nun_agent.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_536_cyber_neko_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_536_cyber_neko_poe_t1.vwa",
+          "heroId": 536,
+          "slug": "mh_536_cyber_neko",
+          "tier": 1,
+          "archetype": "fodder",
+          "bytes": 54208,
+          "cellW": 89,
+          "cellH": 105,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 100,
+          "synthesizedFrames": 160,
+          "compressionRatio": 110.33,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 65.1,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_536_cyber_neko.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_542_anfu_barista_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_542_anfu_barista_poe_t1.vwa",
+          "heroId": 542,
+          "slug": "mh_542_anfu_barista",
+          "tier": 1,
+          "archetype": "ranged",
+          "bytes": 46719,
+          "cellW": 97,
+          "cellH": 111,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 110.62,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 64.8,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_542_anfu_barista.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_545_graffiti_boxer_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_545_graffiti_boxer_poe_t1.vwa",
+          "heroId": 545,
+          "slug": "mh_545_graffiti_boxer",
+          "tier": 1,
+          "archetype": "fodder",
+          "bytes": 49104,
+          "cellW": 99,
+          "cellH": 116,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 112.26,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 52.1,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_545_graffiti_boxer.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_551_tape_boy_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_551_tape_boy_poe_t1.vwa",
+          "heroId": 551,
+          "slug": "mh_551_tape_boy",
+          "tier": 1,
+          "archetype": "fodder",
+          "bytes": 52087,
+          "cellW": 99,
+          "cellH": 117,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 106.74,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 65.8,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_551_tape_boy.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_554_lujiazui_agent_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_554_lujiazui_agent_poe_t1.vwa",
+          "heroId": 554,
+          "slug": "mh_554_lujiazui_agent",
+          "tier": 1,
+          "archetype": "ranged",
+          "bytes": 50789,
+          "cellW": 101,
+          "cellH": 119,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 113.59,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 63.4,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_554_lujiazui_agent.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_555_kowloon_gunner_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_555_kowloon_gunner_poe_t1.vwa",
+          "heroId": 555,
+          "slug": "mh_555_kowloon_gunner",
+          "tier": 1,
+          "archetype": "ranged",
+          "bytes": 51580,
+          "cellW": 101,
+          "cellH": 118,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 110.91,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 65,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_555_kowloon_gunner.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_556_tea_assassin_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_556_tea_assassin_poe_t1.vwa",
+          "heroId": 556,
+          "slug": "mh_556_tea_assassin",
+          "tier": 1,
+          "archetype": "fodder",
+          "bytes": 56050,
+          "cellW": 101,
+          "cellH": 119,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 102.93,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 64.7,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_556_tea_assassin.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_560_velvet_restraint_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_560_velvet_restraint_poe_t1.vwa",
+          "heroId": 560,
+          "slug": "mh_560_velvet_restraint",
+          "tier": 1,
+          "archetype": "ranged",
+          "bytes": 51162,
+          "cellW": 103,
+          "cellH": 121,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 116.93,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 51,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_560_velvet_restraint.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_573_aurora_blade_poe_t1.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_573_aurora_blade_poe_t1.vwa",
+          "heroId": 573,
+          "slug": "mh_573_aurora_blade",
+          "tier": 1,
+          "archetype": "ranged",
+          "bytes": 70052,
+          "cellW": 105,
+          "cellH": 128,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 75,
+          "synthesizedFrames": 120,
+          "compressionRatio": 92.09,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 65.5,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_573_aurora_blade.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "m_bigguy_125_poe_t2.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/m_bigguy_125_poe_t2.vwa",
+          "heroId": 125,
+          "slug": "m_bigguy_125",
+          "tier": 2,
+          "archetype": "heavy_elite",
+          "bytes": 198678,
+          "cellW": 97,
+          "cellH": 130,
+          "fullDirCount": 16,
+          "storedDirCount": 9,
+          "storedFrames": 252,
+          "synthesizedFrames": 448,
+          "compressionRatio": 113.74,
+          "clipsCount": 7,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot",
+            "heavy_idle",
+            "heavy_walk",
+            "heavy_shoot"
+          ],
+          "minLuma": 34.3,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_m_bigguy_125.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "w3_muscle_maid_136_poe_t2.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/w3_muscle_maid_136_poe_t2.vwa",
+          "heroId": 136,
+          "slug": "w3_muscle_maid_136",
+          "tier": 2,
+          "archetype": "heavy_elite",
+          "bytes": 160140,
+          "cellW": 101,
+          "cellH": 138,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 175,
+          "synthesizedFrames": 280,
+          "compressionRatio": 97.48,
+          "clipsCount": 7,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot",
+            "heavy_idle",
+            "heavy_walk",
+            "heavy_shoot"
+          ],
+          "minLuma": 27.7,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_w3_muscle_maid_136.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "w4_iron_brawler_144_poe_t2.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/w4_iron_brawler_144_poe_t2.vwa",
+          "heroId": 144,
+          "slug": "w4_iron_brawler_144",
+          "tier": 2,
+          "archetype": "heavy_elite",
+          "bytes": 245374,
+          "cellW": 143,
+          "cellH": 134,
+          "fullDirCount": 8,
+          "storedDirCount": 5,
+          "storedFrames": 295,
+          "synthesizedFrames": 472,
+          "compressionRatio": 147.44,
+          "clipsCount": 14,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot",
+            "heavy_idle",
+            "heavy_walk",
+            "heavy_shoot",
+            "roll",
+            "hit",
+            "stagger",
+            "launched",
+            "knockdown",
+            "getup",
+            "death"
+          ],
+          "minLuma": 61.8,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_w4_iron_brawler_144.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_558_iron_knuckle_poe_t2.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_558_iron_knuckle_poe_t2.vwa",
+          "heroId": 558,
+          "slug": "mh_558_iron_knuckle",
+          "tier": 2,
+          "archetype": "heavy_elite",
+          "bytes": 101339,
+          "cellW": 103,
+          "cellH": 120,
+          "fullDirCount": 16,
+          "storedDirCount": 9,
+          "storedFrames": 135,
+          "synthesizedFrames": 240,
+          "compressionRatio": 117.09,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 63.2,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_558_iron_knuckle.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_565_punk_rivet_overlord_poe_t2.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_565_punk_rivet_overlord_poe_t2.vwa",
+          "heroId": 565,
+          "slug": "mh_565_punk_rivet_overlord",
+          "tier": 2,
+          "archetype": "heavy_elite",
+          "bytes": 100179,
+          "cellW": 105,
+          "cellH": 123,
+          "fullDirCount": 16,
+          "storedDirCount": 9,
+          "storedFrames": 135,
+          "synthesizedFrames": 240,
+          "compressionRatio": 123.76,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 54.5,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_565_punk_rivet_overlord.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_569_maid_titan_poe_t2.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_569_maid_titan_poe_t2.vwa",
+          "heroId": 569,
+          "slug": "mh_569_maid_titan",
+          "tier": 2,
+          "archetype": "heavy_elite",
+          "bytes": 117967,
+          "cellW": 109,
+          "cellH": 128,
+          "fullDirCount": 16,
+          "storedDirCount": 9,
+          "storedFrames": 135,
+          "synthesizedFrames": 240,
+          "compressionRatio": 113.54,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 49.2,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_569_maid_titan.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_570_white_tiger_poe_t2.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_570_white_tiger_poe_t2.vwa",
+          "heroId": 570,
+          "slug": "mh_570_white_tiger",
+          "tier": 2,
+          "archetype": "heavy_elite",
+          "bytes": 113124,
+          "cellW": 109,
+          "cellH": 127,
+          "fullDirCount": 16,
+          "storedDirCount": 9,
+          "storedFrames": 135,
+          "synthesizedFrames": 240,
+          "compressionRatio": 117.48,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 65.7,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_570_white_tiger.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_571_red_breacher_poe_t2.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_571_red_breacher_poe_t2.vwa",
+          "heroId": 571,
+          "slug": "mh_571_red_breacher",
+          "tier": 2,
+          "archetype": "heavy_elite",
+          "bytes": 108677,
+          "cellW": 109,
+          "cellH": 128,
+          "fullDirCount": 16,
+          "storedDirCount": 9,
+          "storedFrames": 135,
+          "synthesizedFrames": 240,
+          "compressionRatio": 123.25,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 59,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_571_red_breacher.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_578_yanxiong_poe_t3.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_578_yanxiong_poe_t3.vwa",
+          "heroId": 578,
+          "slug": "mh_578_yanxiong",
+          "tier": 3,
+          "archetype": "boss",
+          "bytes": 207367,
+          "cellW": 115,
+          "cellH": 139,
+          "fullDirCount": 16,
+          "storedDirCount": 9,
+          "storedFrames": 234,
+          "synthesizedFrames": 416,
+          "compressionRatio": 128.27,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 63.8,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_578_yanxiong.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_579_woe_poe_t3.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_579_woe_poe_t3.vwa",
+          "heroId": 579,
+          "slug": "mh_579_woe",
+          "tier": 3,
+          "archetype": "boss",
+          "bytes": 117270,
+          "cellW": 115,
+          "cellH": 138,
+          "fullDirCount": 16,
+          "storedDirCount": 9,
+          "storedFrames": 135,
+          "synthesizedFrames": 240,
+          "compressionRatio": 129.92,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 63,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_579_woe.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        },
+        {
+          "file": "mh_580_jinba_poe_t3.vwa",
+          "path": "public/assets/voidwalker/v2/enemies/mh_580_jinba_poe_t3.vwa",
+          "heroId": 580,
+          "slug": "mh_580_jinba",
+          "tier": 3,
+          "archetype": "boss",
+          "bytes": 121218,
+          "cellW": 115,
+          "cellH": 138,
+          "fullDirCount": 16,
+          "storedDirCount": 9,
+          "storedFrames": 135,
+          "synthesizedFrames": 240,
+          "compressionRatio": 125.68,
+          "clipsCount": 4,
+          "clips": [
+            "gun_idle",
+            "gun_walk",
+            "gun_run",
+            "gun_shoot"
+          ],
+          "minLuma": 61.2,
+          "deadBlackCount": 0,
+          "roundtripVerified": true,
+          "thumb": "./assets/voidwalker/portraits/body113_mh_580_jinba.png",
+          "isIndexedFocus": false,
+          "focusNote": null,
+          "status": "已上线"
+        }
+      ],
+      "monsterModules": [
+        {
+          "path": "src/games/voidwalker/engine/fastTestMonsters.ts",
+          "role": "快速试战怪物生成器",
+          "lines": 1044,
+          "bytes": 33305,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/engine/rosterCharacterMonsters.ts",
+          "role": "角色池转怪物实体映射",
+          "lines": 838,
+          "bytes": 27905,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/modes/poe3MinRunEngine.ts",
+          "role": "3 分钟 POE 割草主循环引擎",
+          "lines": 6010,
+          "bytes": 200070,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/modes/poeAssetPhasedCache.ts",
+          "role": "分阶段加载与 LRU 缓存",
+          "lines": 466,
+          "bytes": 15975,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/modes/poeCityEncounters.ts",
+          "role": "城市街头遭遇波次编排",
+          "lines": 122,
+          "bytes": 5180,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/modes/poeEnemyMotion.ts",
+          "role": "敌人位移/击飞/反弹运动学",
+          "lines": 98,
+          "bytes": 4764,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/modes/poeEnemyPoseBudget.ts",
+          "role": "同屏敌人姿态渲染预算控制",
+          "lines": 63,
+          "bytes": 2268,
+          "status": "已上线"
+        },
+        {
+          "path": "src/games/voidwalker/modes/arpgLootPoEEngine.ts",
+          "role": "掉落与词缀 ARPG 子引擎",
+          "lines": 2155,
+          "bytes": 67904,
+          "status": "已上线"
+        }
+      ]
+    },
+    "fashion": {
+      "ironRule": "100% 纯粹日常都市生活器物 + 特异功能/超自然异能演出（严禁刀/剑/刃/枪/炮/斧/戟/镰/盾/镖等武器感！）",
+      "heroPropsAndPowers": [
+        {
+          "id": "#597",
+          "name": "绯丝",
+          "group": "现役 6 主角",
+          "prop": "切面红玻璃香水瓶 + 酒红编织气囊",
+          "power": "绯红玫瑰雾浪 + 漂浮香雾粒子 + 柔和魅惑减速",
+          "outfit": "暗红/烟熏都市高定裙装（597 改版）",
+          "thumb": "./assets/voidwalker/portraits/body113_zzz_597_feisi.png",
+          "status": "待签收"
+        },
+        {
+          "id": "#5970",
+          "name": "绯丝·原初",
+          "group": "现役 6 主角",
+          "prop": "原初标准配置（SHA 锁保护）",
+          "power": "保留原版动作与外观作为 A/B 基准对照",
+          "outfit": "原版 597 经典配色（3 文件 SHA 锁死）",
+          "thumb": "./assets/voidwalker/portraits/body113_zzz_597_feisi_orig.png",
+          "status": "已冻结"
+        },
+        {
+          "id": "#630",
+          "name": "琥珀",
+          "group": "现役 6 主角",
+          "prop": "原装珍珠奶茶杯 + 独立粗吸管",
+          "power": "吹射高弹黑曜波霸珍珠 + 黑糖粘滞减速",
+          "outfit": "Lookbook V1 · Skims / Veilance 都市机能休闲",
+          "thumb": "./assets/voidwalker/portraits/body113_lookbook_630_boba.png",
+          "status": "待修"
+        },
+        {
+          "id": "#631",
+          "name": "岚镜",
+          "group": "现役 6 主角",
+          "prop": "600mm 哑白红圈长焦单反镜头",
+          "power": "晃身连拍强闪 + 像素取景框，每第 3 拍 0.25s 过曝定格",
+          "outfit": "Lemaire / Nanamica 温和中性叠穿外套",
+          "thumb": "./assets/voidwalker/portraits/body113_lookbook_631_camera.png",
+          "status": "待修"
+        },
+        {
+          "id": "#632",
+          "name": "雷汐",
+          "group": "现役 6 主角",
+          "prop": "拔插头静电吹风机 + 垂坠 U 形电源线",
+          "power": "生物电驱动金青静电热风锥 + 电弧击退敌群",
+          "outfit": "高街健美都市功能造型",
+          "thumb": "./assets/voidwalker/portraits/body113_lookbook_632_dryer.png",
+          "status": "待修"
+        },
+        {
+          "id": "#636",
+          "name": "墨碟",
+          "group": "现役 6 主角",
+          "prop": "12 寸绯红圆心黑胶 LP 唱片",
+          "power": "反手念力旋抛黑胶飞碟 + 低音震波环回旋弹射",
+          "outfit": "黑胶唱片行复古利落街装",
+          "thumb": "./assets/voidwalker/portraits/body113_lookbook_636_vinyl.png",
+          "status": "待修"
+        },
+        {
+          "id": "#634",
+          "name": "网球",
+          "group": "新 4 角色 (V14 XL)",
+          "prop": "XL 2.0× 网球拍（荧光黄绿拍线+白握把）",
+          "power": "悬浮荧光网球抽击 + 弹跳共振场",
+          "outfit": "都市网球老钱/机能风",
+          "thumb": "./assets/voidwalker/v14_standing/634_d0.png",
+          "status": "待签收"
+        },
+        {
+          "id": "#633",
+          "name": "高尔夫",
+          "group": "新 4 角色 (V14 XL)",
+          "prop": "XL 1.85× 钛金属一号木",
+          "power": "挥杆蓄势冲击波 + 远程动能高抛球",
+          "outfit": "象牙立领拉链夹克 · 高尔夫学院风",
+          "thumb": "./assets/voidwalker/v14_standing/633_d0.png",
+          "status": "待签收"
+        },
+        {
+          "id": "#637",
+          "name": "大音箱",
+          "group": "新 4 角色 (V14 XL)",
+          "prop": "XL 1.85× 无插头无线双低音炮音箱",
+          "power": "自供电低音共振脉冲 + 范围震荡击退",
+          "outfit": "浓咖短款夹克街头音控造型",
+          "thumb": "./assets/voidwalker/v14_standing/637_d0.png",
+          "status": "待签收"
+        },
+        {
+          "id": "P-03",
+          "name": "溜溜球",
+          "group": "新 4 角色 (V14 XL)",
+          "prop": "XL 2.5× 盾级金属溜溜球",
+          "power": "1.56m 娇小高反差牵引回旋 + 滞空连击",
+          "outfit": "娇小成人街潮高反差比例",
+          "thumb": "./assets/voidwalker/v14_standing/p03_d0.png",
+          "status": "待签收"
+        }
+      ],
+      "wardrobeSnapshot": [
+        {
+          "id": "vw_ssense_opium_architect",
+          "nameEn": "Opium Architectural Avant-Garde Set",
+          "nameCn": "暗黑雕塑大廓形套装",
+          "silhouette": "jacket",
+          "primaryHex": "#423e54",
+          "secondaryHex": "#c84664",
+          "hardwareHex": "#d8dce8",
+          "outerHex": "#3a384c",
+          "status": "已上线"
+        },
+        {
+          "id": "vw_farfetch_puffer_invert",
+          "nameEn": "Inverted-Proportion Cropped Puffer",
+          "nameCn": "倒置廓形短款羽绒机能装",
+          "silhouette": "jacket",
+          "primaryHex": "#c83c54",
+          "secondaryHex": "#e6e2ee",
+          "hardwareHex": "#e8c474",
+          "outerHex": "#b8364e",
+          "status": "已上线"
+        },
+        {
+          "id": "vw_ssense_decon_tailor",
+          "nameEn": "Deconstructed Sculptural Blazer",
+          "nameCn": "解构主义雕塑西装",
+          "silhouette": "blazer",
+          "primaryHex": "#4c5064",
+          "secondaryHex": "#ece8e0",
+          "hardwareHex": "#c8b892",
+          "outerHex": "#42465a",
+          "status": "已上线"
+        },
+        {
+          "id": "vw_farfetch_gorp_shell",
+          "nameEn": "Gorpcore Articulated Storm Shell",
+          "nameCn": "高街机能硬壳徒步装",
+          "silhouette": "jacket",
+          "primaryHex": "#4d6e66",
+          "secondaryHex": "#d8e0d8",
+          "hardwareHex": "#e69c4c",
+          "outerHex": "#46645c",
+          "status": "已上线"
+        },
+        {
+          "id": "vw_ssense_soft_power",
+          "nameEn": "Soft-Power Elongated Duster",
+          "nameCn": "柔化权力松弛长风衣",
+          "silhouette": "coat",
+          "primaryHex": "#c2a888",
+          "secondaryHex": "#f0ebe2",
+          "hardwareHex": "#966448",
+          "outerHex": "#b89c7c",
+          "status": "已上线"
+        },
+        {
+          "id": "vw_ssense_carabiner_kilt",
+          "nameEn": "Carabiner-Belted Folk-Punk Set",
+          "nameCn": "解构登山扣百褶先锋装",
+          "silhouette": "knit",
+          "primaryHex": "#b83e58",
+          "secondaryHex": "#425c6e",
+          "hardwareHex": "#dce2ee",
+          "outerHex": "#3e4054",
+          "status": "已上线"
+        },
+        {
+          "id": "vw_sub_tenshi_kaiwai",
+          "nameEn": "Tenshi Kaiwai Track Hoodie",
+          "nameCn": "水色天使界隈赛博运动装",
+          "silhouette": "hoodie",
+          "primaryHex": "#78c4ec",
+          "secondaryHex": "#f0f6fc",
+          "hardwareHex": "#96a8e8",
+          "outerHex": "#66b2e0",
+          "status": "已上线"
+        },
+        {
+          "id": "vw_sub_neo_chinese",
+          "nameEn": "Neo-Chinese Mandarin-Collar Tunic",
+          "nameCn": "解构新中式高开衩战袍",
+          "silhouette": "tunic",
+          "primaryHex": "#3b6862",
+          "secondaryHex": "#cf4e58",
+          "hardwareHex": "#e6c478",
+          "outerHex": "#385658",
+          "status": "已上线"
+        },
+        {
+          "id": "vw_viral_maillard_workwear",
+          "nameEn": "Maillard Washed Canvas Detroit Jacket",
+          "nameCn": "美拉德复古工装夹克",
+          "silhouette": "jacket",
+          "primaryHex": "#b67e52",
+          "secondaryHex": "#eee6d8",
+          "hardwareHex": "#624638",
+          "outerHex": "#a46e46",
+          "status": "已上线"
+        },
+        {
+          "id": "vw_vintage_boucle_chain",
+          "nameEn": "90s Archival Bouclé Tweed Jacket",
+          "nameCn": "90s粗花呢金链夹克",
+          "silhouette": "blazer",
+          "primaryHex": "#ece4d6",
+          "secondaryHex": "#42526a",
+          "hardwareHex": "#e8c46a",
+          "outerHex": "#dfd6c6",
+          "status": "已上线"
+        },
+        {
+          "id": "vw_vintage_punk_corset",
+          "nameEn": "British Punk Archival Corset Set",
+          "nameCn": "英伦朋克胸衣格纹装",
+          "silhouette": "coat",
+          "primaryHex": "#9a344c",
+          "secondaryHex": "#ece6e2",
+          "hardwareHex": "#ecd288",
+          "outerHex": "#7c2e44",
+          "status": "已上线"
+        }
+      ],
+      "selectBoutique": {
+        "buildingId": "anfu_villa_south_mid",
+        "nameCn": "安福路南街·独立买手店 (select)",
+        "mainRackCount": 5,
+        "sideRackCount": 3,
+        "mannequinDisplayCount": 1,
+        "totalStocked": 9,
+        "catalogPoolSize": 11,
+        "status": "已上线",
+        "note": "实盘算法计算：主挂衣架 5 件 + 侧挂衣架 3 件 + 橱窗人台 1 件 = 9 件上架（从 11 件目录哈希抽取）"
+      },
+      "rejectedSheets": [
+        {
+          "file": "creative30_01_03.jpg",
+          "range": "C-30～01",
+          "series": "creative30 历史提案",
+          "thumb": "./assets/voidwalker/concepts/creative30_01_03.jpg",
+          "bytes": 573265,
+          "status": "已退回",
+          "note": "含武器化倾向/非生活器物，仅留档禁排产"
+        },
+        {
+          "file": "creative30_04_06.jpg",
+          "range": "C-30～04",
+          "series": "creative30 历史提案",
+          "thumb": "./assets/voidwalker/concepts/creative30_04_06.jpg",
+          "bytes": 528442,
+          "status": "已退回",
+          "note": "含武器化倾向/非生活器物，仅留档禁排产"
+        },
+        {
+          "file": "creative30_07_09.jpg",
+          "range": "C-30～07",
+          "series": "creative30 历史提案",
+          "thumb": "./assets/voidwalker/concepts/creative30_07_09.jpg",
+          "bytes": 536172,
+          "status": "已退回",
+          "note": "含武器化倾向/非生活器物，仅留档禁排产"
+        },
+        {
+          "file": "creative30_10_12.jpg",
+          "range": "C-30～10",
+          "series": "creative30 历史提案",
+          "thumb": "./assets/voidwalker/concepts/creative30_10_12.jpg",
+          "bytes": 559670,
+          "status": "已退回",
+          "note": "含武器化倾向/非生活器物，仅留档禁排产"
+        },
+        {
+          "file": "creative30_13_15.jpg",
+          "range": "C-30～13",
+          "series": "creative30 历史提案",
+          "thumb": "./assets/voidwalker/concepts/creative30_13_15.jpg",
+          "bytes": 576377,
+          "status": "已退回",
+          "note": "含武器化倾向/非生活器物，仅留档禁排产"
+        },
+        {
+          "file": "creative30_16_18.jpg",
+          "range": "C-30～16",
+          "series": "creative30 历史提案",
+          "thumb": "./assets/voidwalker/concepts/creative30_16_18.jpg",
+          "bytes": 655127,
+          "status": "已退回",
+          "note": "含武器化倾向/非生活器物，仅留档禁排产"
+        },
+        {
+          "file": "creative30_19_21.jpg",
+          "range": "C-30～19",
+          "series": "creative30 历史提案",
+          "thumb": "./assets/voidwalker/concepts/creative30_19_21.jpg",
+          "bytes": 606879,
+          "status": "已退回",
+          "note": "含武器化倾向/非生活器物，仅留档禁排产"
+        },
+        {
+          "file": "creative30_22_24.jpg",
+          "range": "C-30～22",
+          "series": "creative30 历史提案",
+          "thumb": "./assets/voidwalker/concepts/creative30_22_24.jpg",
+          "bytes": 621291,
+          "status": "已退回",
+          "note": "含武器化倾向/非生活器物，仅留档禁排产"
+        },
+        {
+          "file": "creative30_25_27.jpg",
+          "range": "C-30～25",
+          "series": "creative30 历史提案",
+          "thumb": "./assets/voidwalker/concepts/creative30_25_27.jpg",
+          "bytes": 600838,
+          "status": "已退回",
+          "note": "含武器化倾向/非生活器物，仅留档禁排产"
+        },
+        {
+          "file": "creative30_28_30.jpg",
+          "range": "C-30～28",
+          "series": "creative30 历史提案",
+          "thumb": "./assets/voidwalker/concepts/creative30_28_30.jpg",
+          "bytes": 593600,
+          "status": "已退回",
+          "note": "含武器化倾向/非生活器物，仅留档禁排产"
+        },
+        {
+          "file": "srank30_01_03.jpg",
+          "range": "S-30～01",
+          "series": "S-01..S-30 退回提案",
+          "thumb": "./assets/voidwalker/concepts/srank30_01_03.jpg",
+          "bytes": 628092,
+          "status": "已退回",
+          "note": "用户永久否决（含刀剑枪刃等武器感），严禁采用"
+        },
+        {
+          "file": "srank30_04_06.jpg",
+          "range": "S-30～04",
+          "series": "S-01..S-30 退回提案",
+          "thumb": "./assets/voidwalker/concepts/srank30_04_06.jpg",
+          "bytes": 661119,
+          "status": "已退回",
+          "note": "用户永久否决（含刀剑枪刃等武器感），严禁采用"
+        },
+        {
+          "file": "srank30_07_09.jpg",
+          "range": "S-30～07",
+          "series": "S-01..S-30 退回提案",
+          "thumb": "./assets/voidwalker/concepts/srank30_07_09.jpg",
+          "bytes": 600407,
+          "status": "已退回",
+          "note": "用户永久否决（含刀剑枪刃等武器感），严禁采用"
+        },
+        {
+          "file": "srank30_10_12.jpg",
+          "range": "S-30～10",
+          "series": "S-01..S-30 退回提案",
+          "thumb": "./assets/voidwalker/concepts/srank30_10_12.jpg",
+          "bytes": 641839,
+          "status": "已退回",
+          "note": "用户永久否决（含刀剑枪刃等武器感），严禁采用"
+        },
+        {
+          "file": "srank30_13_15.jpg",
+          "range": "S-30～13",
+          "series": "S-01..S-30 退回提案",
+          "thumb": "./assets/voidwalker/concepts/srank30_13_15.jpg",
+          "bytes": 636842,
+          "status": "已退回",
+          "note": "用户永久否决（含刀剑枪刃等武器感），严禁采用"
+        },
+        {
+          "file": "srank30_16_18.jpg",
+          "range": "S-30～16",
+          "series": "S-01..S-30 退回提案",
+          "thumb": "./assets/voidwalker/concepts/srank30_16_18.jpg",
+          "bytes": 686153,
+          "status": "已退回",
+          "note": "用户永久否决（含刀剑枪刃等武器感），严禁采用"
+        },
+        {
+          "file": "srank30_19_21.jpg",
+          "range": "S-30～19",
+          "series": "S-01..S-30 退回提案",
+          "thumb": "./assets/voidwalker/concepts/srank30_19_21.jpg",
+          "bytes": 609067,
+          "status": "已退回",
+          "note": "用户永久否决（含刀剑枪刃等武器感），严禁采用"
+        },
+        {
+          "file": "srank30_22_24.jpg",
+          "range": "S-30～22",
+          "series": "S-01..S-30 退回提案",
+          "thumb": "./assets/voidwalker/concepts/srank30_22_24.jpg",
+          "bytes": 698190,
+          "status": "已退回",
+          "note": "用户永久否决（含刀剑枪刃等武器感），严禁采用"
+        },
+        {
+          "file": "srank30_25_27.jpg",
+          "range": "S-30～25",
+          "series": "S-01..S-30 退回提案",
+          "thumb": "./assets/voidwalker/concepts/srank30_25_27.jpg",
+          "bytes": 620599,
+          "status": "已退回",
+          "note": "用户永久否决（含刀剑枪刃等武器感），严禁采用"
+        },
+        {
+          "file": "srank30_28_30.jpg",
+          "range": "S-30～28",
+          "series": "S-01..S-30 退回提案",
+          "thumb": "./assets/voidwalker/concepts/srank30_28_30.jpg",
+          "bytes": 591230,
+          "status": "已退回",
+          "note": "用户永久否决（含刀剑枪刃等武器感），严禁采用"
+        }
+      ],
+      "lookbookSheets": [
+        {
+          "file": "lb_01_skims_veilance.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_01_skims_veilance.jpg",
+          "bytes": 562856,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_02_descente_balenciaga.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_02_descente_balenciaga.jpg",
+          "bytes": 581928,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_03_lemaire_nanamica_t.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_03_lemaire_nanamica_t.jpg",
+          "bytes": 556982,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_04_goldwin_veilance_male.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_04_goldwin_veilance_male.jpg",
+          "bytes": 560217,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_roster20_05_08.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_roster20_05_08.jpg",
+          "bytes": 566883,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_roster20_09_12.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_roster20_09_12.jpg",
+          "bytes": 538167,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_roster20_13_16.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_roster20_13_16.jpg",
+          "bytes": 572095,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_roster20_17_20.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_roster20_17_20.jpg",
+          "bytes": 557655,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_roster20_21_24.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_roster20_21_24.jpg",
+          "bytes": 610017,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v10_597_feisi_perfume.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v10_597_feisi_perfume.jpg",
+          "bytes": 549037,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v11_adults_night3_57legs.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v11_adults_night3_57legs.jpg",
+          "bytes": 541016,
+          "status": "待签收"
+        },
+        {
+          "file": "lb_v11_adults_top4_57legs.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v11_adults_top4_57legs.jpg",
+          "bytes": 621574,
+          "status": "待签收"
+        },
+        {
+          "file": "lb_v11_muscle_uncle_57legs.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v11_muscle_uncle_57legs.jpg",
+          "bytes": 555808,
+          "status": "待签收"
+        },
+        {
+          "file": "lb_v11_petite_young_adults.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v11_petite_young_adults.jpg",
+          "bytes": 196684,
+          "status": "待签收"
+        },
+        {
+          "file": "lb_v12_adults_night3_85head.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v12_adults_night3_85head.jpg",
+          "bytes": 543617,
+          "status": "待签收"
+        },
+        {
+          "file": "lb_v12_adults_top4_85head.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v12_adults_top4_85head.jpg",
+          "bytes": 590335,
+          "status": "待签收"
+        },
+        {
+          "file": "lb_v12_muscle_uncle_85head.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v12_muscle_uncle_85head.jpg",
+          "bytes": 576610,
+          "status": "待签收"
+        },
+        {
+          "file": "lb_v5_01_boba_skims_veilance.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v5_01_boba_skims_veilance.jpg",
+          "bytes": 656952,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v5_02_umbrella_descente_balenciaga.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v5_02_umbrella_descente_balenciaga.jpg",
+          "bytes": 659741,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v5_03_telephoto_tomboy.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v5_03_telephoto_tomboy.jpg",
+          "bytes": 602976,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v5_04_trunk_goldwin_male.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v5_04_trunk_goldwin_male.jpg",
+          "bytes": 625458,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v6_01_boba_blowstraw.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v6_01_boba_blowstraw.jpg",
+          "bytes": 609831,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v6_02_skateboard_descente.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v6_02_skateboard_descente.jpg",
+          "bytes": 653981,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v6_03_telephoto_t_girl.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v6_03_telephoto_t_girl.jpg",
+          "bytes": 551691,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v6_04_rimowa_t_girl.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v6_04_rimowa_t_girl.jpg",
+          "bytes": 658498,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v7_01_boba_ultralong.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v7_01_boba_ultralong.jpg",
+          "bytes": 500067,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v8_01_boba_57pct.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v8_01_boba_57pct.jpg",
+          "bytes": 530277,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v8_02_skateboard_57pct.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v8_02_skateboard_57pct.jpg",
+          "bytes": 520692,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v8_03_telephoto_57pct.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v8_03_telephoto_57pct.jpg",
+          "bytes": 506066,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v8_04_rimowa_57pct.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v8_04_rimowa_57pct.jpg",
+          "bytes": 552473,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v8_lineup_57pct.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v8_lineup_57pct.jpg",
+          "bytes": 245639,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v9_03a_gentle_t_overshirt.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v9_03a_gentle_t_overshirt.jpg",
+          "bytes": 570288,
+          "status": "仅规范"
+        },
+        {
+          "file": "lb_v9_03b_gentle_t_blazer.jpg",
+          "thumb": "./assets/voidwalker/concepts/lb_v9_03b_gentle_t_blazer.jpg",
+          "bytes": 479735,
+          "status": "仅规范"
+        }
+      ],
+      "boutiqueFiles": [
+        {
+          "path": "src/games/voidwalker/world/anfuBoutique.ts",
+          "lines": 582,
+          "bytes": 24487
+        },
+        {
+          "path": "src/games/voidwalker/world/anfuBoutiqueLooks.ts",
+          "lines": 48,
+          "bytes": 3702
+        },
+        {
+          "path": "src/games/voidwalker/world/shopItems.ts",
+          "lines": 123,
+          "bytes": 4676
+        },
+        {
+          "path": "src/games/voidwalker/fashionWardrobeCatalog.ts",
+          "lines": 904,
+          "bytes": 33557
+        }
+      ]
+    }
+  }
+}
