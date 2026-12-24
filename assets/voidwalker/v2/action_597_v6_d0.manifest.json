@@ -1,0 +1,1178 @@
+{
+  "schema": "voidwalker-action-v6-manifest/1",
+  "heroId": 597,
+  "slug": "lookbook_597_perfume",
+  "file": "action_597_v6_d0.vwa",
+  "variant": "v6_real_skeletal_d0",
+  "stage": "stage1_d0_d4_only",
+  "renderedDirectionIdx": 0,
+  "renderedYawDeg": 0,
+  "bytes": 84717,
+  "sha256": "3606f2b242aaea056e789be576ccfd558eab8f008c7bd99c8e9d9f9f9e320748",
+  "fullDirCount": 1,
+  "storedDirCount": 1,
+  "halfCircle": false,
+  "cellW": 146,
+  "cellH": 143,
+  "pivotX": 73,
+  "pivotY": 117,
+  "downsampleDiv": 2,
+  "palette15": [
+    [
+      50,
+      42,
+      66
+    ],
+    [
+      84,
+      70,
+      96
+    ],
+    [
+      148,
+      118,
+      124
+    ],
+    [
+      74,
+      30,
+      52
+    ],
+    [
+      156,
+      54,
+      86
+    ],
+    [
+      252,
+      238,
+      232
+    ],
+    [
+      228,
+      168,
+      160
+    ],
+    [
+      238,
+      192,
+      182
+    ],
+    [
+      250,
+      220,
+      210
+    ],
+    [
+      255,
+      236,
+      228
+    ],
+    [
+      132,
+      38,
+      62
+    ],
+    [
+      196,
+      56,
+      88
+    ],
+    [
+      234,
+      122,
+      148
+    ],
+    [
+      242,
+      206,
+      130
+    ],
+    [
+      56,
+      50,
+      74
+    ]
+  ],
+  "paletteAudit": {
+    "pass": true,
+    "colorCount": 15,
+    "deadBlackCount": 0,
+    "minLuma": 45.66,
+    "violatingIndices": []
+  },
+  "usedColorCount": 14,
+  "deadBlackPixels": 0,
+  "clippedEdgePixels": 0,
+  "hairFlexShaderActive": false,
+  "hairBonesAnimated": 21,
+  "totalFrames": 91,
+  "clips": {
+    "split_kick": {
+      "label": "一字马踢腿",
+      "category": "signature",
+      "frameCount": 8,
+      "fps": 10,
+      "loop": false,
+      "activePeakFrame": 3,
+      "frameDurationsMs": [
+        120,
+        75,
+        70,
+        180,
+        150,
+        90,
+        100,
+        140
+      ],
+      "vfxNote": "可选运行时香水弧光（精灵本身零贴纸）",
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "durationMs": 120,
+          "hipY": 0.987,
+          "airLiftMm": 0,
+          "elbowR": 72,
+          "elbowL": 101
+        },
+        {
+          "f": 1,
+          "u": 0.143,
+          "durationMs": 75,
+          "hipY": 0.997,
+          "airLiftMm": 0,
+          "elbowR": 76,
+          "elbowL": 144
+        },
+        {
+          "f": 2,
+          "u": 0.286,
+          "durationMs": 70,
+          "hipY": 0.992,
+          "airLiftMm": 0,
+          "elbowR": 99,
+          "elbowL": 172
+        },
+        {
+          "f": 3,
+          "u": 0.429,
+          "durationMs": 180,
+          "hipY": 0.981,
+          "airLiftMm": 0,
+          "elbowR": 106,
+          "elbowL": 172
+        },
+        {
+          "f": 4,
+          "u": 0.571,
+          "durationMs": 150,
+          "hipY": 0.988,
+          "airLiftMm": 0,
+          "elbowR": 99,
+          "elbowL": 172
+        },
+        {
+          "f": 5,
+          "u": 0.714,
+          "durationMs": 90,
+          "hipY": 0.997,
+          "airLiftMm": 0,
+          "elbowR": 76,
+          "elbowL": 115
+        },
+        {
+          "f": 6,
+          "u": 0.857,
+          "durationMs": 100,
+          "hipY": 0.989,
+          "airLiftMm": 0,
+          "elbowR": 76,
+          "elbowL": 88
+        },
+        {
+          "f": 7,
+          "u": 1,
+          "durationMs": 140,
+          "hipY": 1.098,
+          "airLiftMm": 0,
+          "elbowR": 82,
+          "elbowL": 75
+        }
+      ]
+    },
+    "axe_kick": {
+      "label": "腿刀 (高举劈落)",
+      "category": "signature",
+      "frameCount": 8,
+      "fps": 10,
+      "loop": false,
+      "activePeakFrame": 4,
+      "frameDurationsMs": [
+        110,
+        80,
+        170,
+        65,
+        65,
+        160,
+        110,
+        130
+      ],
+      "vfxNote": "可选运行时落地冲击波（精灵本身零贴纸）",
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "durationMs": 110,
+          "hipY": 0.987,
+          "airLiftMm": 0,
+          "elbowR": 104,
+          "elbowL": 94
+        },
+        {
+          "f": 1,
+          "u": 0.143,
+          "durationMs": 80,
+          "hipY": 1.007,
+          "airLiftMm": 0,
+          "elbowR": 59,
+          "elbowL": 86
+        },
+        {
+          "f": 2,
+          "u": 0.286,
+          "durationMs": 170,
+          "hipY": 1.01,
+          "airLiftMm": 0,
+          "elbowR": 68,
+          "elbowL": 88
+        },
+        {
+          "f": 3,
+          "u": 0.429,
+          "durationMs": 65,
+          "hipY": 1.007,
+          "airLiftMm": 0,
+          "elbowR": 55,
+          "elbowL": 86
+        },
+        {
+          "f": 4,
+          "u": 0.571,
+          "durationMs": 65,
+          "hipY": 0.977,
+          "airLiftMm": 0,
+          "elbowR": 92,
+          "elbowL": 94
+        },
+        {
+          "f": 5,
+          "u": 0.714,
+          "durationMs": 160,
+          "hipY": 1.065,
+          "airLiftMm": 0,
+          "elbowR": 104,
+          "elbowL": 94
+        },
+        {
+          "f": 6,
+          "u": 0.857,
+          "durationMs": 110,
+          "hipY": 1.081,
+          "airLiftMm": 0,
+          "elbowR": 100,
+          "elbowL": 94
+        },
+        {
+          "f": 7,
+          "u": 1,
+          "durationMs": 130,
+          "hipY": 1.096,
+          "airLiftMm": 0,
+          "elbowR": 99,
+          "elbowL": 94
+        }
+      ]
+    },
+    "flying_side_kick": {
+      "label": "单腿横向飞踹",
+      "category": "signature",
+      "frameCount": 8,
+      "fps": 11,
+      "loop": false,
+      "activePeakFrame": 3,
+      "frameDurationsMs": [
+        130,
+        70,
+        75,
+        170,
+        130,
+        80,
+        110,
+        130
+      ],
+      "vfxNote": "无特效纯骨骼横向腾空飞踹",
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "durationMs": 130,
+          "hipY": 0.867,
+          "airLiftMm": 0,
+          "elbowR": 71,
+          "elbowL": 98
+        },
+        {
+          "f": 1,
+          "u": 0.143,
+          "durationMs": 70,
+          "hipY": 1.056,
+          "airLiftMm": 240,
+          "elbowR": 71,
+          "elbowL": 98
+        },
+        {
+          "f": 2,
+          "u": 0.286,
+          "durationMs": 75,
+          "hipY": 0.923,
+          "airLiftMm": 420,
+          "elbowR": 71,
+          "elbowL": 98
+        },
+        {
+          "f": 3,
+          "u": 0.429,
+          "durationMs": 170,
+          "hipY": 0.933,
+          "airLiftMm": 480,
+          "elbowR": 71,
+          "elbowL": 98
+        },
+        {
+          "f": 4,
+          "u": 0.571,
+          "durationMs": 130,
+          "hipY": 0.965,
+          "airLiftMm": 400,
+          "elbowR": 71,
+          "elbowL": 98
+        },
+        {
+          "f": 5,
+          "u": 0.714,
+          "durationMs": 80,
+          "hipY": 1.114,
+          "airLiftMm": 200,
+          "elbowR": 71,
+          "elbowL": 98
+        },
+        {
+          "f": 6,
+          "u": 0.857,
+          "durationMs": 110,
+          "hipY": 0.877,
+          "airLiftMm": 0,
+          "elbowR": 71,
+          "elbowL": 98
+        },
+        {
+          "f": 7,
+          "u": 1,
+          "durationMs": 130,
+          "hipY": 1.017,
+          "airLiftMm": 0,
+          "elbowR": 71,
+          "elbowL": 98
+        }
+      ]
+    },
+    "double_dropkick": {
+      "label": "双腿横向飞踹",
+      "category": "signature",
+      "frameCount": 8,
+      "fps": 11,
+      "loop": false,
+      "activePeakFrame": 3,
+      "frameDurationsMs": [
+        130,
+        70,
+        75,
+        175,
+        140,
+        85,
+        115,
+        135
+      ],
+      "vfxNote": "无特效纯骨骼水平双蹬飞踹",
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "durationMs": 130,
+          "hipY": 0.847,
+          "airLiftMm": 0,
+          "elbowR": 84,
+          "elbowL": 84
+        },
+        {
+          "f": 1,
+          "u": 0.143,
+          "durationMs": 70,
+          "hipY": 1.059,
+          "airLiftMm": 280,
+          "elbowR": 84,
+          "elbowL": 84
+        },
+        {
+          "f": 2,
+          "u": 0.286,
+          "durationMs": 75,
+          "hipY": 0.534,
+          "airLiftMm": 460,
+          "elbowR": 84,
+          "elbowL": 84
+        },
+        {
+          "f": 3,
+          "u": 0.429,
+          "durationMs": 175,
+          "hipY": 0.516,
+          "airLiftMm": 520,
+          "elbowR": 84,
+          "elbowL": 84
+        },
+        {
+          "f": 4,
+          "u": 0.571,
+          "durationMs": 140,
+          "hipY": 0.639,
+          "airLiftMm": 420,
+          "elbowR": 84,
+          "elbowL": 84
+        },
+        {
+          "f": 5,
+          "u": 0.714,
+          "durationMs": 85,
+          "hipY": 1.106,
+          "airLiftMm": 180,
+          "elbowR": 84,
+          "elbowL": 84
+        },
+        {
+          "f": 6,
+          "u": 0.857,
+          "durationMs": 115,
+          "hipY": 0.857,
+          "airLiftMm": 0,
+          "elbowR": 84,
+          "elbowL": 84
+        },
+        {
+          "f": 7,
+          "u": 1,
+          "durationMs": 135,
+          "hipY": 1.017,
+          "airLiftMm": 0,
+          "elbowR": 84,
+          "elbowL": 84
+        }
+      ]
+    },
+    "perfume_shield_hold": {
+      "label": "香水雾盾 (按住持续)",
+      "category": "signature",
+      "frameCount": 8,
+      "fps": 8,
+      "loop": true,
+      "activePeakFrame": 2,
+      "frameDurationsMs": [
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130
+      ],
+      "vfxNote": "雾盾锥形气场属于独立运行时 VFX 层",
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "durationMs": 130,
+          "hipY": 0.954,
+          "airLiftMm": 0,
+          "elbowR": 118,
+          "elbowL": 82
+        },
+        {
+          "f": 1,
+          "u": 0.125,
+          "durationMs": 130,
+          "hipY": 0.968,
+          "airLiftMm": 0,
+          "elbowR": 118,
+          "elbowL": 86
+        },
+        {
+          "f": 2,
+          "u": 0.25,
+          "durationMs": 130,
+          "hipY": 0.973,
+          "airLiftMm": 0,
+          "elbowR": 118,
+          "elbowL": 82
+        },
+        {
+          "f": 3,
+          "u": 0.375,
+          "durationMs": 130,
+          "hipY": 0.968,
+          "airLiftMm": 0,
+          "elbowR": 118,
+          "elbowL": 79
+        },
+        {
+          "f": 4,
+          "u": 0.5,
+          "durationMs": 130,
+          "hipY": 0.954,
+          "airLiftMm": 0,
+          "elbowR": 118,
+          "elbowL": 82
+        },
+        {
+          "f": 5,
+          "u": 0.625,
+          "durationMs": 130,
+          "hipY": 0.939,
+          "airLiftMm": 0,
+          "elbowR": 118,
+          "elbowL": 86
+        },
+        {
+          "f": 6,
+          "u": 0.75,
+          "durationMs": 130,
+          "hipY": 0.933,
+          "airLiftMm": 0,
+          "elbowR": 119,
+          "elbowL": 82
+        },
+        {
+          "f": 7,
+          "u": 0.875,
+          "durationMs": 130,
+          "hipY": 0.939,
+          "airLiftMm": 0,
+          "elbowR": 118,
+          "elbowL": 79
+        }
+      ]
+    },
+    "mist_strafe": {
+      "label": "边走边喷雾 (分体瞄准)",
+      "category": "signature",
+      "frameCount": 8,
+      "fps": 10,
+      "loop": true,
+      "activePeakFrame": 0,
+      "frameDurationsMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "vfxNote": "喷雾粒子属于独立运行时 VFX 层",
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "durationMs": 100,
+          "hipY": 1.003,
+          "airLiftMm": 0,
+          "elbowR": 127,
+          "elbowL": 75
+        },
+        {
+          "f": 1,
+          "u": 0.125,
+          "durationMs": 100,
+          "hipY": 1.018,
+          "airLiftMm": 0,
+          "elbowR": 126,
+          "elbowL": 68
+        },
+        {
+          "f": 2,
+          "u": 0.25,
+          "durationMs": 100,
+          "hipY": 1.018,
+          "airLiftMm": 0,
+          "elbowR": 127,
+          "elbowL": 66
+        },
+        {
+          "f": 3,
+          "u": 0.375,
+          "durationMs": 100,
+          "hipY": 1.029,
+          "airLiftMm": 0,
+          "elbowR": 127,
+          "elbowL": 68
+        },
+        {
+          "f": 4,
+          "u": 0.5,
+          "durationMs": 100,
+          "hipY": 1.01,
+          "airLiftMm": 0,
+          "elbowR": 127,
+          "elbowL": 75
+        },
+        {
+          "f": 5,
+          "u": 0.625,
+          "durationMs": 100,
+          "hipY": 1.025,
+          "airLiftMm": 0,
+          "elbowR": 126,
+          "elbowL": 85
+        },
+        {
+          "f": 6,
+          "u": 0.75,
+          "durationMs": 100,
+          "hipY": 1.014,
+          "airLiftMm": 0,
+          "elbowR": 127,
+          "elbowL": 90
+        },
+        {
+          "f": 7,
+          "u": 0.875,
+          "durationMs": 100,
+          "hipY": 1.016,
+          "airLiftMm": 0,
+          "elbowR": 127,
+          "elbowL": 85
+        }
+      ]
+    },
+    "charge_loop": {
+      "label": "蓄力呼吸蹲 (Duelyst #03)",
+      "category": "charge",
+      "frameCount": 8,
+      "fps": 8,
+      "loop": true,
+      "activePeakFrame": 4,
+      "frameDurationsMs": [
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130
+      ],
+      "vfxNote": "蓄力微光环属于独立运行时 VFX 层",
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "durationMs": 130,
+          "hipY": 0.84,
+          "airLiftMm": 0,
+          "elbowR": 77,
+          "elbowL": 88
+        },
+        {
+          "f": 1,
+          "u": 0.125,
+          "durationMs": 130,
+          "hipY": 0.855,
+          "airLiftMm": 0,
+          "elbowR": 71,
+          "elbowL": 90
+        },
+        {
+          "f": 2,
+          "u": 0.25,
+          "durationMs": 130,
+          "hipY": 0.861,
+          "airLiftMm": 0,
+          "elbowR": 69,
+          "elbowL": 91
+        },
+        {
+          "f": 3,
+          "u": 0.375,
+          "durationMs": 130,
+          "hipY": 0.855,
+          "airLiftMm": 0,
+          "elbowR": 71,
+          "elbowL": 90
+        },
+        {
+          "f": 4,
+          "u": 0.5,
+          "durationMs": 130,
+          "hipY": 0.84,
+          "airLiftMm": 0,
+          "elbowR": 77,
+          "elbowL": 88
+        },
+        {
+          "f": 5,
+          "u": 0.625,
+          "durationMs": 130,
+          "hipY": 0.823,
+          "airLiftMm": 0,
+          "elbowR": 83,
+          "elbowL": 86
+        },
+        {
+          "f": 6,
+          "u": 0.75,
+          "durationMs": 130,
+          "hipY": 0.815,
+          "airLiftMm": 0,
+          "elbowR": 86,
+          "elbowL": 85
+        },
+        {
+          "f": 7,
+          "u": 0.875,
+          "durationMs": 130,
+          "hipY": 0.823,
+          "airLiftMm": 0,
+          "elbowR": 83,
+          "elbowL": 86
+        }
+      ]
+    },
+    "knockdown": {
+      "label": "击倒躺平 (末帧定格)",
+      "category": "reaction",
+      "frameCount": 8,
+      "fps": 10,
+      "loop": false,
+      "activePeakFrame": 7,
+      "frameDurationsMs": [
+        75,
+        70,
+        75,
+        110,
+        95,
+        90,
+        140,
+        260
+      ],
+      "vfxNote": "末帧平躺定格，绝不自动起身",
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "durationMs": 75,
+          "hipY": 1.055,
+          "airLiftMm": 0,
+          "elbowR": 72,
+          "elbowL": 72
+        },
+        {
+          "f": 1,
+          "u": 0.143,
+          "durationMs": 70,
+          "hipY": 0.862,
+          "airLiftMm": 0,
+          "elbowR": 88,
+          "elbowL": 88
+        },
+        {
+          "f": 2,
+          "u": 0.286,
+          "durationMs": 75,
+          "hipY": 0.619,
+          "airLiftMm": 60,
+          "elbowR": 101,
+          "elbowL": 101
+        },
+        {
+          "f": 3,
+          "u": 0.429,
+          "durationMs": 110,
+          "hipY": 0.552,
+          "airLiftMm": 0,
+          "elbowR": 108,
+          "elbowL": 108
+        },
+        {
+          "f": 4,
+          "u": 0.571,
+          "durationMs": 95,
+          "hipY": 0.512,
+          "airLiftMm": 40,
+          "elbowR": 104,
+          "elbowL": 104
+        },
+        {
+          "f": 5,
+          "u": 0.714,
+          "durationMs": 90,
+          "hipY": 0.405,
+          "airLiftMm": 0,
+          "elbowR": 96,
+          "elbowL": 96
+        },
+        {
+          "f": 6,
+          "u": 0.857,
+          "durationMs": 140,
+          "hipY": 0.385,
+          "airLiftMm": 0,
+          "elbowR": 94,
+          "elbowL": 89
+        },
+        {
+          "f": 7,
+          "u": 1,
+          "durationMs": 260,
+          "hipY": 0.385,
+          "airLiftMm": 0,
+          "elbowR": 94,
+          "elbowL": 89
+        }
+      ]
+    },
+    "getup": {
+      "label": "唯一独立起身",
+      "category": "reaction",
+      "frameCount": 8,
+      "fps": 10,
+      "loop": false,
+      "activePeakFrame": 4,
+      "frameDurationsMs": [
+        130,
+        95,
+        100,
+        115,
+        90,
+        90,
+        100,
+        140
+      ],
+      "vfxNote": "从平躺衔接起身一次站立",
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "durationMs": 130,
+          "hipY": 0.301,
+          "airLiftMm": 0,
+          "elbowR": 89,
+          "elbowL": 75
+        },
+        {
+          "f": 1,
+          "u": 0.143,
+          "durationMs": 95,
+          "hipY": 0.745,
+          "airLiftMm": 0,
+          "elbowR": 89,
+          "elbowL": 100
+        },
+        {
+          "f": 2,
+          "u": 0.286,
+          "durationMs": 100,
+          "hipY": 0.866,
+          "airLiftMm": 0,
+          "elbowR": 89,
+          "elbowL": 126
+        },
+        {
+          "f": 3,
+          "u": 0.429,
+          "durationMs": 115,
+          "hipY": 0.48,
+          "airLiftMm": 0,
+          "elbowR": 89,
+          "elbowL": 118
+        },
+        {
+          "f": 4,
+          "u": 0.571,
+          "durationMs": 90,
+          "hipY": 0.68,
+          "airLiftMm": 0,
+          "elbowR": 89,
+          "elbowL": 108
+        },
+        {
+          "f": 5,
+          "u": 0.714,
+          "durationMs": 90,
+          "hipY": 0.84,
+          "airLiftMm": 0,
+          "elbowR": 89,
+          "elbowL": 103
+        },
+        {
+          "f": 6,
+          "u": 0.857,
+          "durationMs": 100,
+          "hipY": 1.006,
+          "airLiftMm": 0,
+          "elbowR": 89,
+          "elbowL": 111
+        },
+        {
+          "f": 7,
+          "u": 1,
+          "durationMs": 140,
+          "hipY": 1.021,
+          "airLiftMm": 0,
+          "elbowR": 89,
+          "elbowL": 125
+        }
+      ]
+    },
+    "hit_light": {
+      "label": "轻受击 (原地硬直不倒)",
+      "category": "reaction",
+      "frameCount": 5,
+      "fps": 12,
+      "loop": false,
+      "activePeakFrame": 1,
+      "frameDurationsMs": [
+        65,
+        130,
+        110,
+        85,
+        100
+      ],
+      "vfxNote": "原地小幅后仰，双脚不离地",
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "durationMs": 65,
+          "hipY": 1.007,
+          "airLiftMm": 0,
+          "elbowR": 84,
+          "elbowL": 68
+        },
+        {
+          "f": 1,
+          "u": 0.25,
+          "durationMs": 130,
+          "hipY": 0.967,
+          "airLiftMm": 0,
+          "elbowR": 104,
+          "elbowL": 93
+        },
+        {
+          "f": 2,
+          "u": 0.5,
+          "durationMs": 110,
+          "hipY": 0.978,
+          "airLiftMm": 0,
+          "elbowR": 95,
+          "elbowL": 85
+        },
+        {
+          "f": 3,
+          "u": 0.75,
+          "durationMs": 85,
+          "hipY": 0.998,
+          "airLiftMm": 0,
+          "elbowR": 86,
+          "elbowL": 71
+        },
+        {
+          "f": 4,
+          "u": 1,
+          "durationMs": 100,
+          "hipY": 1.017,
+          "airLiftMm": 0,
+          "elbowR": 82,
+          "elbowL": 66
+        }
+      ]
+    },
+    "hit_interrupt": {
+      "label": "打断受击 (拧肩大幅回缩)",
+      "category": "reaction",
+      "frameCount": 6,
+      "fps": 12,
+      "loop": false,
+      "activePeakFrame": 2,
+      "frameDurationsMs": [
+        65,
+        80,
+        145,
+        110,
+        90,
+        100
+      ],
+      "vfxNote": "锐利拧肩后撤，不倒地",
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "durationMs": 65,
+          "hipY": 0.987,
+          "airLiftMm": 0,
+          "elbowR": 73,
+          "elbowL": 68
+        },
+        {
+          "f": 1,
+          "u": 0.2,
+          "durationMs": 80,
+          "hipY": 0.933,
+          "airLiftMm": 0,
+          "elbowR": 102,
+          "elbowL": 98
+        },
+        {
+          "f": 2,
+          "u": 0.4,
+          "durationMs": 145,
+          "hipY": 0.917,
+          "airLiftMm": 0,
+          "elbowR": 121,
+          "elbowL": 110
+        },
+        {
+          "f": 3,
+          "u": 0.6,
+          "durationMs": 110,
+          "hipY": 0.948,
+          "airLiftMm": 0,
+          "elbowR": 78,
+          "elbowL": 83
+        },
+        {
+          "f": 4,
+          "u": 0.8,
+          "durationMs": 90,
+          "hipY": 0.981,
+          "airLiftMm": 0,
+          "elbowR": 68,
+          "elbowL": 71
+        },
+        {
+          "f": 5,
+          "u": 1,
+          "durationMs": 100,
+          "hipY": 1.007,
+          "airLiftMm": 0,
+          "elbowR": 73,
+          "elbowL": 65
+        }
+      ]
+    },
+    "air_recover_land": {
+      "label": "空中受身转体落地",
+      "category": "reaction",
+      "frameCount": 8,
+      "fps": 11,
+      "loop": false,
+      "activePeakFrame": 5,
+      "frameDurationsMs": [
+        80,
+        70,
+        70,
+        75,
+        85,
+        150,
+        110,
+        130
+      ],
+      "vfxNote": "空中团身翻正后双脚稳稳落地",
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "durationMs": 80,
+          "hipY": 1.326,
+          "airLiftMm": 560,
+          "elbowR": 91,
+          "elbowL": 91
+        },
+        {
+          "f": 1,
+          "u": 0.143,
+          "durationMs": 70,
+          "hipY": 1.22,
+          "airLiftMm": 640,
+          "elbowR": 91,
+          "elbowL": 91
+        },
+        {
+          "f": 2,
+          "u": 0.286,
+          "durationMs": 70,
+          "hipY": 1.14,
+          "airLiftMm": 600,
+          "elbowR": 91,
+          "elbowL": 91
+        },
+        {
+          "f": 3,
+          "u": 0.429,
+          "durationMs": 75,
+          "hipY": 1.133,
+          "airLiftMm": 480,
+          "elbowR": 91,
+          "elbowL": 91
+        },
+        {
+          "f": 4,
+          "u": 0.571,
+          "durationMs": 85,
+          "hipY": 1.277,
+          "airLiftMm": 260,
+          "elbowR": 91,
+          "elbowL": 91
+        },
+        {
+          "f": 5,
+          "u": 0.714,
+          "durationMs": 150,
+          "hipY": 0.823,
+          "airLiftMm": 0,
+          "elbowR": 88,
+          "elbowL": 121
+        },
+        {
+          "f": 6,
+          "u": 0.857,
+          "durationMs": 110,
+          "hipY": 0.939,
+          "airLiftMm": 0,
+          "elbowR": 88,
+          "elbowL": 121
+        },
+        {
+          "f": 7,
+          "u": 1,
+          "durationMs": 130,
+          "hipY": 1.023,
+          "airLiftMm": 0,
+          "elbowR": 88,
+          "elbowL": 121
+        }
+      ]
+    }
+  }
+}

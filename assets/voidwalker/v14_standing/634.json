@@ -1,9 +1,10 @@
 {
-  "schemaVersion": "voidwalker-v14-standing-v1",
+  "schemaVersion": "voidwalker-v14-standing-v2-dual",
+  "pipeline": "build-lookbook-634-tennis.mjs + supermodel-pixel-baker.html",
   "heroId": 634,
   "key": "634",
-  "title": "#634 TENNIS (1.74m, XL 2.0x Racket + Neon-Lime Strings + White Grip)",
-  "glbPath": "tools/voidwalker-assets/whitemodels/v14_standing_634_tennis.glb",
+  "title": "#634 TENNIS (1.75m, Dual-Pipeline, Zero Back Seam, XL 1.95x Racket + Ball)",
+  "glbPath": "tools/voidwalker-assets/whitemodels/lookbook_634_tennis.glb",
   "metricScale": {
     "refHeightM": 1.72,
     "refPx": 112,
@@ -11,31 +12,12 @@
     "elevationDeg": 21
   },
   "anatomy": {
-    "heightMeters": 1.7505,
-    "actualHeadRatio": 8.26,
-    "crotchHeightM": 0.8578,
-    "crotchToHeightRatio": 0.49,
-    "kneeHeightM": 0.5272,
-    "kneeToHeightRatio": 0.3012,
-    "pelvisHeightRatio": 0.5447,
-    "propAuditFrame1": {
-      "MH_MAT6__racket_frame": {
-        "minZ": 0.238,
-        "maxZ": 1.073,
-        "minX": -0.774,
-        "maxX": -0.193,
-        "minY": -0.151,
-        "maxY": 0.017
-      },
-      "MH_MAT4__tennis_ball": {
-        "minZ": 1.415,
-        "maxZ": 1.527,
-        "minX": 0.283,
-        "maxX": 0.393,
-        "minY": -0.205,
-        "maxY": -0.093
-      }
-    }
+    "heightMeters": 1.751,
+    "actualHeadRatio": 8.22,
+    "crotchHeightM": 0.881,
+    "crotchToHeightRatio": 0.5032,
+    "pelvisHeightRatio": 0.5657,
+    "rearCrownBaldPx": 0
   },
   "palette15": [
     [
@@ -127,11 +109,11 @@
       "height": 208,
       "pivotX": 104,
       "pivotY": 172,
-      "bodyHeightPx": 114,
-      "bodyWidthPx": 76,
-      "bodyBottomOffsetY": 3,
-      "shadowBottomOffsetY": 3,
-      "uniqueColors": 15,
+      "bodyHeightPx": 113,
+      "bodyWidthPx": 78,
+      "bodyBottomOffsetY": 0,
+      "shadowBottomOffsetY": 9,
+      "uniqueColors": 14,
       "minLuma": 53.8,
       "deadBlack": 0
     },
@@ -141,11 +123,11 @@
       "height": 208,
       "pivotX": 104,
       "pivotY": 172,
-      "bodyHeightPx": 114,
-      "bodyWidthPx": 56,
-      "bodyBottomOffsetY": 5,
-      "shadowBottomOffsetY": 5,
-      "uniqueColors": 15,
+      "bodyHeightPx": 113,
+      "bodyWidthPx": 55,
+      "bodyBottomOffsetY": 0,
+      "shadowBottomOffsetY": 9,
+      "uniqueColors": 14,
       "minLuma": 53.8,
       "deadBlack": 0
     },
@@ -156,10 +138,10 @@
       "pivotX": 104,
       "pivotY": 172,
       "bodyHeightPx": 111,
-      "bodyWidthPx": 30,
-      "bodyBottomOffsetY": 4,
-      "shadowBottomOffsetY": 4,
-      "uniqueColors": 15,
+      "bodyWidthPx": 34,
+      "bodyBottomOffsetY": 0,
+      "shadowBottomOffsetY": 9,
+      "uniqueColors": 14,
       "minLuma": 53.8,
       "deadBlack": 0
     },
@@ -170,10 +152,10 @@
       "pivotX": 104,
       "pivotY": 172,
       "bodyHeightPx": 107,
-      "bodyWidthPx": 76,
+      "bodyWidthPx": 78,
       "bodyBottomOffsetY": 0,
-      "shadowBottomOffsetY": 0,
-      "uniqueColors": 15,
+      "shadowBottomOffsetY": 9,
+      "uniqueColors": 14,
       "minLuma": 53.8,
       "deadBlack": 0
     }

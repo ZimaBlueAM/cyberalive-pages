@@ -344,7 +344,7 @@
         <a class="back-btn" href="./review.html" aria-label="返回验收中心">‹</a>
         <div class="brand">4 位新角色 · 3D 站立形象</div>
       </div>
-      <span class="pill">V14 XL · 待签收</span>
+      <span class="pill">V14 XL · #634 双管线重制</span>
     </header>
 
     <main>
@@ -369,6 +369,16 @@
         </div>
       </section>
 
+      <section class="compare-card" aria-label="#634 双管线前后对比">
+        <div class="card-head">
+          <h2>#634 网球 · 旧版 shadeSprite vs 沉淀双管线实烘前后对比</h2>
+          <span class="card-sub" style="color:var(--accent)">背面零开裂 · 剥皮闭合 · 悬浮网球</span>
+        </div>
+        <div style="padding:8px;display:flex;justify-content:center;background:#141822;">
+          <img src="./assets/voidwalker/v14_standing/634_dual_compare.png?v=dual1" alt="#634 旧版与双管线重制四向对比" style="width:100%;max-width:910px;height:auto;display:block;border-radius:8px;image-rendering:pixelated;" />
+        </div>
+      </section>
+
       <section class="compare-card" aria-label="真实身高并排对比条">
         <div class="card-head">
           <h2>真实相对身高并排对比（统一基准 1.72m = 112px）</h2>
@@ -382,8 +392,9 @@
       <section class="hero-grid" id="hero-grid" aria-label="四位新角色四向像素卡片"></section>
 
       <footer id="foot-note">
-        数据直读 <code>./assets/voidwalker/v14_standing/{634,633,637,p03}.json</code> 与 16 张实烘 PNG，零描边、0% #000000、BT.601 L≥42、≤15 色。
-        请用「浅底」检验无黑边轮廓可读性，并对比 <code>P-03 1.56m</code> 与 <code>#637 1.77m</code> 的真实站姿高差。
+        <strong>#634 网球</strong>已严格走沉淀双管线（<code>build-lookbook-634-tennis.mjs</code> + <code>supermodel-pixel-baker.html</code>）单角色重制，
+        删除衣物内遮挡皮肤并桥接后背/臀缝中线（零背面开裂、<code>rearCrownBaldPx=0</code>、<code>0% #000000</code>、<code>BT.601 L=53.8</code>）；
+        <strong>#633 / #637 / P-03</strong> 已标记打回，待 #634 签收后按同双管线逐一重制。
       </footer>
     </main>
 
@@ -399,10 +410,10 @@
         ];
 
         const HEROES = [
-          { key: '634', badge: '#634', name: '网球', subtitle: 'XL 2.0× 网球拍 · 悬浮荧光球', note: '待签收' },
-          { key: '633', badge: '#633', name: '高尔夫', subtitle: 'XL 1.85× 钛金属一号木 · 象牙立领夹克', note: '待签收' },
-          { key: '637', badge: '#637', name: '大音箱', subtitle: 'XL 1.85× 无线双低音炮 · 浓咖短夹克', note: '待签收' },
-          { key: 'p03', badge: 'P-03', name: '溜溜球', subtitle: '1.56m 娇小成人比例 · XL 2.5× 盾级金属球', note: '待签收' },
+          { key: '634', badge: '#634', name: '网球', subtitle: 'XL 1.95× 碳拍 · 悬浮荧光球', note: '已回双管线重制 · 待签收', noteColor: '#5eead4', cacheVer: '?v=dual1' },
+          { key: '633', badge: '#633', name: '高尔夫', subtitle: 'XL 1.85× 钛金属一号木 · 象牙立领夹克', note: '已打回 · 待 #634 通过后按同双管线重制', noteColor: '#fb7185', cacheVer: '' },
+          { key: '637', badge: '#637', name: '大音箱', subtitle: 'XL 1.85× 无线双低音炮 · 浓咖短夹克', note: '已打回 · 待 #634 通过后按同双管线重制', noteColor: '#fb7185', cacheVer: '' },
+          { key: 'p03', badge: 'P-03', name: '溜溜球', subtitle: '1.56m 娇小成人比例 · XL 2.5× 盾级金属球', note: '已打回 · 待 #634 通过后按同双管线重制', noteColor: '#fb7185', cacheVer: '' },
         ];
 
         const BASE_URL = './assets/voidwalker/v14_standing/';
@@ -492,13 +503,14 @@
         async function loadHero(h) {
           const st = stateByHero.get(h.key);
           try {
-            const res = await fetch(`${BASE_URL}${h.key}.json`);
+            const vq = h.cacheVer || '';
+            const res = await fetch(`${BASE_URL}${h.key}.json${vq}`);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const raw = await res.json();
             st.meta = raw;
             st.norm = normalizeMeta(h.key, raw);
             const loaded = await Promise.all(
-              DIRS.map((d) => loadImage(`${BASE_URL}${h.key}_${d.key}.png`).then((img) => [d.key, img]))
+              DIRS.map((d) => loadImage(`${BASE_URL}${h.key}_${d.key}.png${vq}`).then((img) => [d.key, img]))
             );
             for (const [dk, img] of loaded) st.imgs[dk] = img;
             st.status = 'ready';
@@ -518,12 +530,12 @@
             card.className = 'hero-card';
             card.id = `card-${h.key}`;
             card.innerHTML = `
-              <div class="card-head">
+              <div class="card-head" style="flex-wrap:wrap;row-gap:4px;">
                 <div class="hero-title-row">
                   <span class="hero-id">${h.badge}</span>
                   <h2>${h.name}</h2>
                 </div>
-                <span class="card-sub">${h.note}</span>
+                <span class="card-sub" style="color:${h.noteColor};white-space:normal;text-align:right;font-weight:700;">${h.note}</span>
               </div>
               <div class="hero-stage stage-bg">
                 <span class="datum-tag" id="tag-${h.key}">${h.badge} · d0</span>

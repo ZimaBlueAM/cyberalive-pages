@@ -1228,6 +1228,7 @@
               <button class="kit-tab boba" id="kit-tab-630" data-kit="630" type="button">#630 琥珀 · 4 招（放大吸管非兵器）</button>
               <button class="kit-tab" id="kit-tab-631" data-kit="631" type="button">#631 岚镜 · 3 招（无近战/闪光分身）</button>
               <button class="kit-tab" id="kit-tab-632" data-kit="632" type="button">#632 雷汐 · 4 招（电线甩鞭/飞天砸地）</button>
+              <button class="kit-tab" id="kit-tab-636" data-kit="636" type="button">#636 墨碟 · 3 招（黑胶盾/减速场20连）</button>
             </div>
           </div>
           <span style="font-size:10px;color:var(--gold);" id="creative-status-note">按住或单击「香水雾盾」可测试弹开投射物；#632 蓄力可在画布拖动目标落点阴影</span>
@@ -1329,6 +1330,24 @@
             <div class="mv-ref">selfLaunchJetArc + electrifiedAoeSlam</div>
           </button>
         </div>
+
+        <div class="creative-grid hidden" id="kit-grid-636">
+          <button class="mv-btn" data-hero-kit="636" data-move="vinyl_shield_combo5" type="button">
+            <div class="mv-top"><span class="mv-name">1. 黑胶盾五段 (5段水平360°)</span><span class="previz-tag">待3D烘焙预演</span></div>
+            <div class="mv-desc">放大12寸黑胶大圆盘盾 5 段实触（非冷兵器）；第5段水平扁椭圆环绕腰胸旋转360°</div>
+            <div class="mv-ref">style: superpower_expand_prop (vinyl_shield_combo_1..5)</div>
+          </button>
+          <button class="mv-btn" data-hero-kit="636" data-move="vinyl_slow_domain" type="button">
+            <div class="mv-top"><span class="mv-name">2. 蓄力·4×身高黑胶减速场</span><span class="previz-tag">待3D烘焙预演</span></div>
+            <div class="mv-desc">脚底扩大至4×身高旋转黑胶：敌慢50% / 弹幕慢90% / 自身慢走0.70×</div>
+            <div class="mv-ref">domain=4H · enemySlow=50% · projSlow=90%</div>
+          </button>
+          <button class="mv-btn" data-hero-kit="636" data-move="vinyl_20hit_release" type="button">
+            <div class="mv-top"><span class="mv-name">3. 松手·超快20连击打断</span><span class="previz-tag">待3D烘焙预演</span></div>
+            <div class="mv-desc">范围内瞬间承受20次超快轻打击，高频触发 hit_interrupt 打断</div>
+            <div class="mv-ref">releaseMultiHitCount=20 · hit_interrupt</div>
+          </button>
+        </div>
       </section>
 
       <!-- 12-phase Cadence Matrix -->
@@ -1408,12 +1427,12 @@
         const HEROES = [
           {
             key: '597', heroId: 597, kind: 'vwa', label: '#597', name: '绯丝',
-            weapon: '玻璃香水瓶（易碎禁砸）· 真实 .vwa 解码', auraType: 'sigil',
+            weapon: '玻璃香水瓶（易碎禁砸）· V6 实烘 12 招 + 镜像同角靶位', auraType: 'sigil',
             meleeCapable: false, meleeStyle: 'leg_martial', contactLimb: 'foot_or_leg',
-            meleeBadge: '🦵 器具禁砸 · 近战靠腿（一字马踢/腿刀/单双飞踹）',
+            meleeBadge: '🦵 器具禁砸 · V6 实烘腿技（零贴纸/零假剑光）',
             rangedSuperpower: '香水雾盾（按住持续） / 边走边喷雾',
-            bakedKickClipReady: false,
-            honestClipNote: '⚠ 诚实标注：V2 action_597_v2.vwa 尚无已烘踢击/雾盾帧；6 个创意招式全部标注「待3D烘焙预演」，零香水瓶砸人，实触 gapPx≤4px。',
+            bakedKickClipReady: true,
+            honestClipNote: '✓ 已接入实烘 action_597_v6_d4.vwa（12 段真骨骼腿技/蓄力/受击 + 镜像同角受击靶位，无假贴纸矩形条；雾盾/喷雾 VFX 为独立运行层）。',
             colors: { outer: '#5b6ce0', mid: '#78e8d2', core: '#f4fffc', echo: ['#464c78', '#5c6ae0', '#8c9aff', '#dff7ff'] },
           },
           {
@@ -1448,12 +1467,12 @@
           },
           {
             key: '636', heroId: 636, kind: 'vwa', label: '#636', name: '墨碟',
-            weapon: '黑胶唱片（脆胶片禁砸）· 真实 .vwa 解码', auraType: 'eq',
-            meleeCapable: false, meleeStyle: 'leg_martial', contactLimb: 'foot_or_leg',
-            meleeBadge: '🦵 器具禁砸 · 近战靠腿（扫堂腿/侧踹/浮空踢）',
-            rangedSuperpower: '音波旋碟 / 黑胶回旋远程',
+            weapon: '12 寸黑胶唱片 · 放大圆盘盾五段（非冷兵器）', auraType: 'eq',
+            meleeCapable: true, meleeStyle: 'superpower_expand_prop', contactLimb: 'prop_head_or_body',
+            meleeBadge: '💿 放大黑胶盾五段（第5段水平360°环绕 · 非兵器）',
+            rangedSuperpower: '蓄力4×身高黑胶减速场(敌慢50%/弹慢90%/移速-30%) → 松手20连击打断',
             bakedKickClipReady: false,
-            honestClipNote: '⚠ 诚实标注：V2 action_636_v2.vwa 尚无已烘踢击帧（脆胶片禁当盾砸人）；当前以突进贴身 + 腿击实触指示线预演真实接触。',
+            honestClipNote: '⚠ 诚实标注：V2 action_636_v2.vwa 尚未烘焙放大黑胶盾5段（第5段水平360°环绕）、4×减速黑胶场及20连击帧；当前以「待3D烘焙预演」实时展示并保证实触 gapPx≤4px。',
             colors: { outer: '#6d5cd6', mid: '#c4f06b', core: '#f9fff0', echo: ['#443f6b', '#6d5cd6', '#9fb8ff', '#f0ffe0'] },
           },
           {
@@ -1871,26 +1890,36 @@
         const tintScratch = document.createElement('canvas');
         const enemyScratch = document.createElement('canvas');
         const badSpriteScratch = document.createElement('canvas');
+        const defenderScratch = document.createElement('canvas');
 
         async function loadHeroVwa(heroId) {
-          const entry = { action: null, town: null, sockets: null, status: 'loading', err: null };
+          const entry = { action: null, town: null, v6: null, sockets: null, status: 'loading', err: null };
           vwaPacks.set(heroId, entry);
           try {
-            const [aRes, tRes, sRes] = await Promise.all([
+            const reqs = [
               fetch(`assets/voidwalker/v2/action_${heroId}_v2.vwa`),
               fetch(`assets/voidwalker/v2/town_${heroId}_v2.vwa`),
               fetch(`assets/voidwalker/v2/action_${heroId}_v2.sockets.json`),
-            ]);
+            ];
+            if (heroId === 597) {
+              reqs.push(fetch('assets/voidwalker/v2/action_597_v6_d4.vwa'));
+            }
+            const res = await Promise.all(reqs);
+            const [aRes, tRes, sRes, v6Res] = res;
             if (!aRes.ok) throw new Error(`action_${heroId}_v2.vwa HTTP ${aRes.status}`);
             if (!tRes.ok) throw new Error(`town_${heroId}_v2.vwa HTTP ${tRes.status}`);
-            const [aBuf, tBuf, sockets] = await Promise.all([
+            const bufs = await Promise.all([
               aRes.arrayBuffer(),
               tRes.arrayBuffer(),
               sRes.ok ? sRes.json() : Promise.resolve(null),
+              v6Res && v6Res.ok ? v6Res.arrayBuffer() : Promise.resolve(null),
             ]);
-            entry.action = decodeVwaAtlas(new Uint8Array(aBuf));
-            entry.town = decodeVwaAtlas(new Uint8Array(tBuf));
-            entry.sockets = sockets;
+            entry.action = decodeVwaAtlas(new Uint8Array(bufs[0]));
+            entry.town = decodeVwaAtlas(new Uint8Array(bufs[1]));
+            entry.sockets = bufs[2];
+            if (bufs[3]) {
+              entry.v6 = decodeVwaAtlas(new Uint8Array(bufs[3]));
+            }
             entry.status = 'ready';
           } catch (e) {
             entry.status = 'error';
@@ -2137,19 +2166,22 @@
 
         function getLegMartialSpec(clipName) {
           if (clipName === 'feisi_vertical_split_kick') {
-            return { id: 'split_kick', label: '一字马踢腿 · 待3D烘焙', reachPx: 49, yFromGround: 72, boxW: 26, boxH: 34, hipYOff: 44 };
+            return { id: 'split_kick', label: '一字马踢腿 · V6实烘', reachPx: 49, yFromGround: 72, boxW: 26, boxH: 34, hipYOff: 44 };
           }
           if (clipName === 'feisi_axe_kick') {
-            return { id: 'axe_kick', label: '腿刀劈落 · 待3D烘焙', reachPx: 48, yFromGround: 46, boxW: 24, boxH: 32, hipYOff: 44 };
+            return { id: 'axe_kick', label: '腿刀劈落 · V6实烘', reachPx: 48, yFromGround: 46, boxW: 24, boxH: 32, hipYOff: 44 };
           }
           if (clipName === 'feisi_flying_side_kick') {
-            return { id: 'flying_side_kick', label: '单腿横踹 · 待3D烘焙', reachPx: 54, yFromGround: 46, boxW: 28, boxH: 18, hipYOff: 44 };
+            return { id: 'flying_side_kick', label: '单腿横踹 · V6实烘', reachPx: 54, yFromGround: 46, boxW: 28, boxH: 18, hipYOff: 44 };
           }
           if (clipName === 'feisi_double_dropkick') {
-            return { id: 'double_dropkick', label: '双腿飞踹 · 待3D烘焙', reachPx: 58, yFromGround: 42, boxW: 32, boxH: 20, hipYOff: 44 };
+            return { id: 'double_dropkick', label: '双腿飞踹 · V6实烘', reachPx: 58, yFromGround: 42, boxW: 32, boxH: 20, hipYOff: 44 };
           }
           if (clipName === 'boba_giant_straw_combo5') {
             return { id: 'giant_straw', label: '放大白吸管棍棒 · 非兵器', reachPx: 68, yFromGround: 44, boxW: 40, boxH: 26, hipYOff: 44 };
+          }
+          if (clipName === 'vinyl_shield_combo5') {
+            return { id: 'vinyl_shield', label: '放大黑胶圆盘盾 · 非兵器', reachPx: 66, yFromGround: 44, boxW: 46, boxH: 30, hipYOff: 44 };
           }
           if (clipName === 'dryer_cord_whip_combo4') {
             return { id: 'cord_whip', label: '电线四段甩鞭 · 非兵器', reachPx: 74, yFromGround: 42, boxW: 44, boxH: 24, hipYOff: 44 };
@@ -2197,6 +2229,23 @@
           const h = sim.hero;
           if (!heroObj.meleeCapable || heroObj.meleeStyle === 'superpower_expand_prop' || (heroObj.kind === 'vwa' && heroObj.key === '632')) {
             const meta = getLegMartialHitboxAndMeta(heroObj, sim);
+            if (heroObj.key === '636' && heroObj.meleeStyle === 'superpower_expand_prop') {
+              const fy = GROUND_Y - Math.max(0, h.launchZ);
+              const cHit = sim.creativeMove?.comboHit || sim.comboStep || 1;
+              const isOrbit = cHit === 5;
+              const tipX = h.x + (isOrbit ? 70 : 66);
+              const tipY = fy - (isOrbit ? 46 : [44, 52, 42, 38, 46][cHit - 1] ?? 44);
+              return {
+                hitbox: { x: tipX - (isOrbit ? 56 : 44), y: tipY - 14, w: isOrbit ? 56 : 44, h: 28 },
+                reachFromHeroX: isOrbit ? 70 : 66,
+                moveId: 'vinyl_shield',
+                moveLabel: isOrbit ? '放大黑胶盾·5段水平360°' : `放大黑胶盾·${cHit}段`,
+                bootTipX: tipX,
+                bootTipY: tipY,
+                hipAnchorX: h.x + 4,
+                hipAnchorY: fy - 46,
+              };
+            }
             if (heroObj.meleeStyle === 'superpower_expand_prop') {
               const fy = GROUND_Y - Math.max(0, h.launchZ);
               const tipX = h.x + 68;
@@ -2389,6 +2438,39 @@
             pxRect(ctx, tx + 2, ty + 1, 4, 2, '#f7fcff');
           } else if (legMeta.moveId === 'aoe_slam') {
             pxEllipse(ctx, ax, GROUND_Y - 1, 36, 7, 'rgba(126, 230, 255, 0.42)');
+          } else if (legMeta.moveId === 'vinyl_shield') {
+            // #636 Enlarged 12" Vinyl Disc Shield (hits 1-4 upright Cap-style slam; hit 5 horizontal 360° orbit!)
+            const cHit = sim?.creativeMove?.comboHit || 1;
+            const isOrbit5 = cHit === 5;
+            if (isOrbit5) {
+              // Horizontal perspective flattened 360° ring orbiting waist/chest!
+              const cy = GROUND_Y - 46;
+              for (let a = 0; a < 36; a++) {
+                const ang = (a / 36) * Math.PI * 2 + stepTick * 0.45;
+                const ox = Math.round(ax + Math.cos(ang) * 58);
+                const oy = Math.round(cy + Math.sin(ang) * 12);
+                pxRect(ctx, ox - 2, oy - 1, 5, 3, a % 4 === 0 ? '#f9fff0' : (a % 2 ? '#c4f06b' : '#6d5cd6'));
+              }
+              // Orbiting grooved vinyl disc riding the horizontal ellipse!
+              const oAng = ((sim?.creativeMove?.timer || 0) * 11.5);
+              const dx = Math.round(ax + Math.cos(oAng) * 58);
+              const dy = Math.round(cy + Math.sin(oAng) * 12);
+              pxEllipse(ctx, dx, dy, 20, 7, '#42475a');
+              pxEllipse(ctx, dx, dy, 16, 5, '#5b627a');
+              pxEllipse(ctx, dx, dy, 6, 2, '#c4f06b');
+              pxRect(ctx, dx - 1, dy - 1, 2, 2, '#f9fff0');
+            } else {
+              // Upright enlarged Captain-America-style vinyl record disc slam
+              const dx = Math.round(tx - 16), dy = Math.round(ty);
+              pxEllipse(ctx, dx, dy, 19, 19, '#42475a');
+              pxEllipse(ctx, dx, dy, 15, 15, '#545c73');
+              pxEllipse(ctx, dx, dy, 11, 11, '#6d5cd6');
+              pxEllipse(ctx, dx, dy, 6, 6, '#c4f06b');
+              pxRect(ctx, dx - 1, dy - 1, 3, 3, '#f9fff0');
+              // Luminous vinyl edge sweep highlight
+              pxLine(ctx, ax + 6, dy - 14, dx + 14, dy - 8, '#c4f06b', 2);
+              pxLine(ctx, ax + 6, dy + 14, dx + 14, dy + 8, '#9fb8ff', 2);
+            }
           } else if (legMeta.moveId === 'sweep') {
             pxLine(ctx, ax - 4, GROUND_Y - 22, tx - 14, ty + 2, colOuter, 5);
             pxLine(ctx, ax - 2, GROUND_Y - 20, tx - 4, ty, colMain, 4);
@@ -2464,6 +2546,7 @@
             'boba_split_cartwheel_roll', 'boba_pearl_burst_reload', 'boba_puff_gatling',
             'cam_linche_pose_flash', 'cam_telescope_lightning_charge', 'cam_panoramic_clone_ult',
             'dryer_continuous_wind', 'dryer_locked_charge_reticle',
+            'vinyl_slow_domain', 'vinyl_20hit_release',
           ].includes(sim.creativeMove?.moveId || '');
           const showAttackerMeleeBox = sim.routine !== 'charge' && sim.routine !== 'idle' && sim.routine !== 'hurt'
             && heroObj.meleeStyle !== 'mid_range_flash_only'
@@ -2510,7 +2593,7 @@
           ctx.fillText(lbl, bx + 4, by + 10);
           // Tiny move/limb caption above active hitbox (never duplicate 待烘 suffix!)
           if (showAttackerMeleeBox && isSnap && sim.routine !== 'hurt') {
-            const hasPending = atkMeta.moveLabel.includes('待3D烘焙') || atkMeta.moveLabel.includes('待烘');
+            const hasPending = atkMeta.moveLabel.includes('待3D烘焙') || atkMeta.moveLabel.includes('待烘') || atkMeta.moveLabel.includes('V6实烘');
             const tag = (heroObj.meleeCapable || hasPending) ? atkMeta.moveLabel : `${atkMeta.moveLabel} · 待烘`;
             const mtw = Math.ceil(ctx.measureText(tag).width) + 8;
             const mx = Math.max(4, Math.min(STAGE_W - mtw - 4, Math.round(hitbox.x - (heroObj.meleeCapable ? 0 : 12))));
@@ -2972,7 +3055,11 @@
                 ? (!cm.puffReady ? `猛喝蓄力 ${cm.chargeSec.toFixed(2)}s / 2.00s` : `珍珠加特林 ${cm.gatlingAmmo}/200`)
                 : cm.moveId === 'cam_panoramic_clone_ult'
                   ? `全景显影 · 分身×${cm.clones?.length || 0} (1击碎光消散)`
-                  : '待3D烘焙预演';
+                  : cm.moveId === 'vinyl_slow_domain'
+                    ? `黑胶减速场 ${Math.min(4, (1 + cm.timer * 1.8)).toFixed(1)}×H · 敌慢50% / 弹慢90% / 移速0.70×`
+                    : cm.moveId === 'vinyl_20hit_release'
+                      ? `松手20连击 ${Math.min(20, cm.vinylHits || 0)}/20 · 高频打断`
+                      : (vwaPacks.get(heroObj.heroId)?.v6 ? 'V6 实烘真骨骼动画' : '待3D烘焙预演');
           const tw = Math.ceil(ctx.measureText(tag).width) + 8;
           ctx.fillStyle = 'rgba(22, 28, 44, 0.90)';
           ctx.fillRect(8, 30, tw, 13);
@@ -3217,6 +3304,55 @@
             }
             ctx.restore();
           }
+
+          // #636: Spinning 4x-Height Vinyl Slow-Time Domain (`50%` enemy slow, `90%` proj slow, `0.70x` walk!)
+          if (cm.moveId === 'vinyl_slow_domain' || cm.moveId === 'vinyl_20hit_release') {
+            const grow = cm.moveId === 'vinyl_20hit_release' ? 1.0 : Math.min(1, cm.timer / 1.45);
+            const maxRx = 148; // ~4x hero visual span in perspective floor ellipse!
+            const rx = Math.round(32 + grow * (maxRx - 32));
+            const ry = Math.round(rx * 0.20);
+            ctx.save();
+            // Outer grooved vinyl record floor field
+            pxEllipse(ctx, hX, GROUND_Y + 2, rx, ry, 'rgba(68, 63, 107, 0.50)');
+            for (let g = 0.88; g >= 0.36; g -= 0.16) {
+              const gx = Math.round(rx * g), gy = Math.round(ry * g);
+              for (let a = 0; a < 32; a++) {
+                const ang = (a / 32) * Math.PI * 2 + cm.timer * 1.9;
+                if (a % 2 === 0) {
+                  pxRect(ctx, hX + Math.cos(ang) * gx, GROUND_Y + 2 + Math.sin(ang) * gy, 3, 2, g > 0.65 ? '#6d5cd6' : '#9fb8ff');
+                }
+              }
+            }
+            // Lime center label ring at feet
+            pxEllipse(ctx, hX, GROUND_Y + 2, Math.round(rx * 0.18), Math.round(ry * 0.22), 'rgba(196, 240, 107, 0.62)');
+            // Slow-mo projectile badge next to crawling enemy orb
+            if (cm.projectiles && cm.projectiles.length) {
+              for (const pr of cm.projectiles) {
+                if (pr.kind === 'slow_orb') {
+                  pxRect(ctx, pr.x - 10, pr.y - 6, 6, 12, 'rgba(196, 240, 107, 0.35)');
+                  pxRect(ctx, pr.x - 4, pr.y - 5, 10, 10, '#f07465');
+                  pxRect(ctx, pr.x - 2, pr.y - 3, 4, 4, '#fff2df');
+                  ctx.font = 'bold 8px ui-monospace, Menlo, monospace';
+                  ctx.fillStyle = '#c4f06b';
+                  ctx.fillText('SLOW 90%', pr.x - 18, pr.y - 9);
+                }
+              }
+            }
+            if (cm.moveId === 'vinyl_20hit_release') {
+              // Super-fast 20-hit strobe slash flurry around enemy silhouette!
+              const ex = sim.enemy.x, ey = GROUND_Y - 38;
+              const hits = Math.min(20, cm.vinylHits || 0);
+              for (let k = 0; k < 5; k++) {
+                const ang = (st * 1.7 + k * 1.25);
+                const r = 18 + (k % 2) * 12;
+                pxLine(ctx, ex - Math.cos(ang) * r, ey - Math.sin(ang) * (r * 0.6), ex + Math.cos(ang) * r, ey + Math.sin(ang) * (r * 0.6), k % 2 ? '#f9fff0' : '#c4f06b', 2);
+              }
+              ctx.font = 'bold 11px ui-monospace, Menlo, monospace';
+              ctx.fillStyle = '#f9fff0';
+              ctx.fillText(`${hits} HITS!`, ex - 22, ey - 38);
+            }
+            ctx.restore();
+          }
         }
 
         function drawImpactStarburst(ctx, x, y, life01, colors, isCrit) {
@@ -3333,6 +3469,7 @@
               chargeSec: 0, puffReady: false, gatlingAmmo: 0, gatlingAcc: 0,
               clones: [], projectiles: [], hitDone: false,
               reticleX: 248, aoeLife: 0,
+              vinylHits: 0, vinylAcc: 0,
             },
             shieldDeflectCount: 0,
             liveGapPx: 999,
@@ -3513,6 +3650,7 @@
             chargeSec: 0, puffReady: false, gatlingAmmo: 0, gatlingAcc: 0,
             clones: [], projectiles: [], hitDone: false,
             reticleX: prevReticleX, aoeLife: 0,
+            vinylHits: 0, vinylAcc: 0,
           };
           sim.hero.x = 112;
           sim.hero.lungeStartX = 112;
@@ -3528,6 +3666,11 @@
             ];
           } else if (moveId === 'boba_split_cartwheel_roll') {
             sim.hero.x = 62; sim.enemy.x = 266;
+          } else if (moveId === 'vinyl_slow_domain') {
+            sim.hero.x = 136; sim.enemy.x = 256;
+            sim.creativeMove.projectiles.push({ kind: 'slow_orb', x: 242, y: 126, vx: -18 }); // 90% slowed (18 px/s vs 180 px/s!)
+          } else if (moveId === 'vinyl_20hit_release') {
+            sim.hero.x = 136; sim.enemy.x = 248;
           }
         }
 
@@ -3732,6 +3875,7 @@
             h.clip = mv;
             const cycle = 1.45;
             const u = cm.timer % cycle;
+            h.progress01 = Math.min(0.99, u / 0.85);
             if (cm.timer >= cycle && !isDemoAuto) { cm.hitDone = false; sim.enemy.x = 250; sim.enemy.state = 'idle'; h.x = 112; h.lungeStartX = 112; cm.timer = 0; }
             if (u < 0.24) {
               sim.cadencePhase = 'atk_windup'; h.phase = 'windup'; h.launchZ = 0; h.lungeStartX = h.x;
@@ -3755,7 +3899,8 @@
               sim.cadencePhase = 'atk_recover'; h.phase = 'recover'; h.launchZ = Math.max(0, h.launchZ - 140 * dt);
             }
           } else if (mv === 'feisi_perfume_shield') {
-            h.clip = 'charge_loop'; h.phase = 'windup'; sim.cadencePhase = 'charge_loop';
+            h.clip = 'feisi_perfume_shield'; h.phase = 'windup'; sim.cadencePhase = 'charge_loop';
+            h.progress01 = (cm.timer / 1.04) % 1;
             cm.shieldUp = true;
             cm.probeTimer -= dt;
             if (cm.probeTimer <= 0) {
@@ -3763,7 +3908,8 @@
               cm.projectiles.push({ kind: 'enemy_probe', x: 286, y: 124, vx: -175 });
             }
           } else if (mv === 'feisi_mist_strafe') {
-            h.clip = 'run'; h.phase = 'recover'; sim.cadencePhase = 'run';
+            h.clip = 'feisi_mist_strafe'; h.phase = 'recover'; sim.cadencePhase = 'run';
+            h.progress01 = (cm.timer / 0.80) % 1;
             h.x = 108 + Math.sin(cm.timer * 1.9) * 32;
             if (Math.floor(cm.timer * 5) !== Math.floor((cm.timer - dt) * 5)) {
               sim.enemy.flashFrames = isBad ? 0 : 1;
@@ -3918,6 +4064,53 @@
                 spawnDustBurst(sim, rx, GROUND_Y, 16, '#7ee6ff');
               }
               if (cm.aoeLife > 0) cm.aoeLife = Math.max(0, cm.aoeLife - dt);
+            }
+          } else if (mv === 'vinyl_shield_combo5') {
+            h.clip = 'vinyl_shield_combo5';
+            const segDur = 0.44;
+            const total = segDur * 5 + 0.55;
+            const t = cm.timer % total;
+            if (t < segDur * 5) {
+              const sIdx = Math.floor(t / segDur) + 1;
+              const u = (t % segDur) / segDur;
+              if (sIdx !== cm.comboHit) {
+                cm.comboHit = sIdx; cm.hitDone = false; h.lungeStartX = h.x;
+                if (sIdx === 1) { sim.enemy.x = 250; sim.enemy.state = 'idle'; h.x = 112; }
+              }
+              if (u < 0.25) { sim.cadencePhase = 'atk_windup'; h.phase = 'windup'; }
+              else if (u < 0.68) {
+                sim.cadencePhase = 'atk_active_snap'; h.phase = 'snap';
+                if (!cm.hitDone) {
+                  lungeTowardContactX(sim, heroObj, mv, Math.min(1, (u - 0.25) / 0.20), isBad, 12);
+                  const isFin = sIdx === 5;
+                  if (tryFireContactHit(sim, heroObj, { radius: isFin ? 34 : 28, kbVx: isFin ? 330 : 40, launchVz: isFin ? 265 : 0, hitstop: isFin ? 5 : 2, shake: isFin ? 6.5 : 2.8, heavy: isFin }, isBad)) {
+                    cm.hitDone = true;
+                  }
+                }
+              } else { sim.cadencePhase = 'atk_recover'; h.phase = 'recover'; }
+            } else { sim.cadencePhase = 'idle'; h.phase = 'idle'; }
+          } else if (mv === 'vinyl_slow_domain') {
+            h.clip = 'charge_loop'; h.phase = 'windup'; sim.cadencePhase = 'charge_loop';
+            // Slow-walk allowed at 0.70x (-30% speed!) while spinning 4x-height domain slows enemy 50% & proj 90%
+            h.x = 136 + Math.sin(cm.timer * 0.95) * 18;
+            sim.enemy.state = 'hit_light';
+            sim.enemy.stateTimer = 0.2;
+            if (!cm.projectiles.some((p) => p.kind === 'slow_orb') || cm.projectiles.every((p) => p.x < h.x + 12)) {
+              cm.projectiles.push({ kind: 'slow_orb', x: 242, y: 126, vx: -18 });
+            }
+          } else if (mv === 'vinyl_20hit_release') {
+            h.clip = 'atk_heavy_finisher'; h.phase = 'snap'; sim.cadencePhase = 'atk_active_snap';
+            if ((cm.vinylHits || 0) < 20) {
+              cm.vinylAcc = (cm.vinylAcc || 0) + dt;
+              while (cm.vinylAcc >= 0.045 && cm.vinylHits < 20) {
+                cm.vinylAcc -= 0.045;
+                cm.vinylHits += 1;
+                sim.enemy.flashFrames = isBad ? 0 : 1;
+                sim.enemy.state = 'hit_interrupt';
+                sim.enemy.stateTimer = 0.22;
+                sim.shakeAmp = isBad ? 0.5 : 3.2;
+                spawnDustBurst(sim, sim.enemy.x - 6, 122 + ((cm.vinylHits % 3) - 1) * 8, 2, cm.vinylHits % 2 ? '#c4f06b' : '#f9fff0');
+              }
             }
           }
 
@@ -4204,7 +4397,50 @@
           }
         }
 
+        function mapClipForV6(v6Atlas, logicalClip, actorOpts = null) {
+          if (!v6Atlas) return null;
+          const map = {
+            feisi_vertical_split_kick: 'split_kick',
+            feisi_axe_kick: 'axe_kick',
+            feisi_flying_side_kick: 'flying_side_kick',
+            feisi_double_dropkick: 'double_dropkick',
+            feisi_perfume_shield: 'perfume_shield_hold',
+            feisi_mist_strafe: 'mist_strafe',
+            charge_loop: 'charge_loop',
+            hit: 'hit_light',
+            hit_light: 'hit_light',
+            stagger: 'hit_interrupt',
+            hit_interrupt: 'hit_interrupt',
+            knockdown: 'knockdown',
+            getup: 'getup',
+            air_recover_land: 'air_recover_land',
+            launch_fly: 'flying_side_kick',
+            launch_air: 'axe_kick',
+            bounce_ground: 'knockdown',
+            bounce_wall: 'hit_interrupt',
+            atk_combo_1: 'split_kick',
+            atk_combo_2: 'axe_kick',
+            atk_heavy_finisher: 'double_dropkick',
+            dash_attack: 'flying_side_kick',
+            idle: 'perfume_shield_hold',
+            run: 'mist_strafe',
+          };
+          const target = map[logicalClip];
+          if (!target || !v6Atlas.clipByName.has(target)) return null;
+          if (logicalClip === 'knockdown' && actorOpts && (actorOpts.enteredFromAirborne || actorOpts.staysSupine)) {
+            return { packKind: 'v6', name: 'knockdown', forcedFrame: 7, note: 'V6躺平定格(f7)' };
+          }
+          if (logicalClip === 'idle') {
+            return { packKind: 'v6', name: 'charge_loop', forcedFrame: 0, note: 'V6待机呼吸帧' };
+          }
+          return { packKind: 'v6', name: target, forcedFrame: -1, note: `V6实烘:${target}` };
+        }
+
         function mapClipForVwa(pack, logicalClip, actorOpts = null) {
+          if (pack?.v6) {
+            const v6Map = mapClipForV6(pack.v6, logicalClip, actorOpts);
+            if (v6Map) return v6Map;
+          }
           if (logicalClip === 'charge_loop') return { packKind: 'action', name: 'atk_heavy_finisher', forcedFrame: 0, note: 'Duelyst 蓄力底帧' };
           // CRITICAL DOUBLE-GETUP FIX:
           // `action_597_v2.vwa` knockdown f0..f2 are standing/falling (104->80px); f4 is flat supine (132x31).
@@ -4215,7 +4451,7 @@
           if (logicalClip === 'feisi_vertical_split_kick' || logicalClip === 'feisi_axe_kick' || logicalClip === 'feisi_flying_side_kick' || logicalClip === 'feisi_double_dropkick') {
             return { packKind: 'action', name: 'atk_heavy_finisher', forcedFrame: 0, note: 'V2防砸底帧(待3D烘焙预演)' };
           }
-          if (logicalClip === 'boba_giant_straw_combo5' || logicalClip === 'dryer_cord_whip_combo4') {
+          if (logicalClip === 'boba_giant_straw_combo5' || logicalClip === 'dryer_cord_whip_combo4' || logicalClip === 'vinyl_shield_combo5') {
             return { packKind: 'action', name: 'atk_combo_1', forcedFrame: 0, note: 'V2底帧(待3D烘焙预演)' };
           }
           if (logicalClip === 'dryer_jet_aoe_slam') {
@@ -4230,17 +4466,18 @@
           return { packKind: 'action', name: 'atk_combo_1', forcedFrame: 0 };
         }
 
-        function drawVwaActor(ctx, pack, logicalClip, progress01, dirIdx, anchorX, anchorY, solidTint, alpha, smoothMode, actorOpts = null) {
+        function drawVwaActor(ctx, pack, logicalClip, progress01, dirIdx, anchorX, anchorY, solidTint, alpha, smoothMode, actorOpts = null, customScratch = null) {
           const mapping = mapClipForVwa(pack, logicalClip, actorOpts);
-          const atlas = mapping.packKind === 'town' ? pack.town : pack.action;
+          const atlas = mapping.packKind === 'v6' ? pack.v6 : (mapping.packKind === 'town' ? pack.town : pack.action);
           if (!atlas) return false;
           const clipMeta = atlas.clipByName.get(mapping.name);
           if (!clipMeta) return false;
           const fi = mapping.forcedFrame >= 0
             ? Math.min(clipMeta.frameCount - 1, mapping.forcedFrame)
             : Math.min(clipMeta.frameCount - 1, Math.floor(Math.max(0, Math.min(0.9999, progress01)) * clipMeta.frameCount));
-          const canvasTarget = solidTint ? tintScratch : (smoothMode ? badSpriteScratch : spriteScratch);
-          const ok = decodeVwaFrameToCanvas(atlas, mapping.name, dirIdx, fi, canvasTarget, solidTint);
+          const canvasTarget = solidTint ? tintScratch : (customScratch || (smoothMode ? badSpriteScratch : spriteScratch));
+          const effectiveDir = mapping.packKind === 'v6' ? 0 : dirIdx;
+          const ok = decodeVwaFrameToCanvas(atlas, mapping.name, effectiveDir, fi, canvasTarget, solidTint);
           if (!ok) return false;
           const dx = Math.round(anchorX - atlas.pivotX);
           const dy = Math.round(anchorY - atlas.pivotY);
@@ -4251,12 +4488,81 @@
           return true;
         }
 
+        // Mirrored SAME-HERO defender replacing the boxy grey robot dummy (#499)!
+        function drawMirroredHeroDefender(ctx, sim, heroObj, vwaPack, hasVwa, isBad) {
+          const enemy = sim.enemy;
+          const cx = isBad ? enemy.x : Math.round(enemy.x);
+          const fy = isBad ? (GROUND_Y - Math.max(0, enemy.launchZ)) : Math.round(GROUND_Y - Math.max(0, enemy.launchZ));
+          const flashCol = enemy.flashFrames > 0 ? '#f5fbff' : null;
+          const shScale = Math.max(0.35, 1 - enemy.launchZ / 130);
+
+          // Ground contact shadow anchored at GROUND_Y (cooler slate-cyan tint differentiates target)
+          pxEllipse(ctx, cx, GROUND_Y + 1, Math.round(18 * shScale), Math.round(4 * shScale), '#324258');
+
+          let defClip = 'idle';
+          let defProg = (sim.timeSec * 0.65) % 1;
+          let extraRot = 0;
+          if (enemy.state === 'hit' || enemy.state === 'hit_light') {
+            defClip = 'hit'; defProg = Math.min(0.99, enemy.stateProg);
+          } else if (enemy.state === 'stagger' || enemy.state === 'hit_interrupt') {
+            defClip = 'stagger'; defProg = Math.min(0.99, enemy.stateProg);
+          } else if (enemy.state === 'launch_fly' || enemy.state === 'launch_air' || enemy.state === 'bounce_wall' || enemy.state === 'bounce_ground') {
+            defClip = 'launch_fly'; defProg = 0.45;
+            if (!vwaPack?.v6) extraRot = 0.38;
+            else extraRot = 0.85 + Math.sin(sim.steppedTick * 0.6) * 0.25;
+          } else if (enemy.state === 'knockdown') {
+            defClip = 'knockdown'; defProg = 1.0;
+          } else if (enemy.state === 'getup' || enemy.state === 'air_recover_land') {
+            defClip = 'getup'; defProg = Math.min(0.99, enemy.stateProg);
+          }
+
+          ctx.save();
+          ctx.translate(cx, fy);
+          ctx.scale(-1, 1); // Mirror horizontally so defender faces LEFT toward attacker!
+          if (Math.abs(extraRot) > 0.02) {
+            ctx.translate(0, -40);
+            ctx.rotate(extraRot);
+            ctx.translate(0, 40);
+          }
+          if (hasVwa) {
+            // Subtle cool shadow-ring tint distinguishes identical defender silhouette from attacker
+            const defAlpha = flashCol ? 1.0 : 0.94;
+            drawVwaActor(ctx, vwaPack, defClip, defProg, viewDirIdx, 0, 0, flashCol, defAlpha, isBad, enemy, defenderScratch);
+          } else if (heroObj.kind === 'preview') {
+            drawPreviewHero(ctx, heroObj, {
+              clip: defClip === 'stagger' ? 'stagger' : defClip,
+              phase: 'idle',
+              stepTick: sim.steppedTick,
+              rawTime: sim.timeSec,
+              progress01: defProg,
+              billow: enemy.launchZ > 4 ? 0.9 : 0.2,
+            }, 0, 0, flashCol, isBad);
+          } else {
+            pxRect(ctx, -10, -64, 20, 64, flashCol || '#5c6b8c');
+          }
+          ctx.restore();
+
+          // Tiny crisp `靶位·同角` micro badge above defender so attacker vs target stay unmistakable
+          ctx.save();
+          ctx.font = 'bold 7.5px ui-monospace, Menlo, monospace';
+          const lbl = `${heroObj.label} 靶位·同角`;
+          const lw = Math.ceil(ctx.measureText(lbl).width) + 6;
+          const bx = Math.max(4, Math.min(STAGE_W - lw - 4, Math.round(cx - lw / 2)));
+          const by = Math.max(26, Math.round(fy - 102));
+          ctx.fillStyle = enemy.flashFrames > 0 ? 'rgba(196, 240, 107, 0.90)' : 'rgba(22, 30, 46, 0.78)';
+          ctx.fillRect(bx, by, lw, 11);
+          ctx.fillStyle = enemy.flashFrames > 0 ? '#182436' : '#8fd8ff';
+          ctx.fillText(lbl, bx + 3, by + 8.5);
+          ctx.restore();
+        }
+
         function renderStage(canvas, sim, isBad) {
           const ctx = canvas.getContext('2d');
           ctx.imageSmoothingEnabled = Boolean(isBad);
           const heroObj = HERO_MAP.get(activeHeroKey) || HEROES[0];
           const vwaPack = heroObj.kind === 'vwa' ? vwaPacks.get(heroObj.heroId) : null;
           const hasVwa = Boolean(vwaPack && vwaPack.status === 'ready');
+          const hasRealV6 = Boolean(hasVwa && vwaPack.v6);
 
           ctx.save();
           ctx.translate(isBad ? sim.shakeX : Math.round(sim.shakeX), isBad ? sim.shakeY : Math.round(sim.shakeY));
@@ -4289,11 +4595,11 @@
             }
           }
 
-          drawEnemyDummy(ctx, sim.enemy, sim.timeSec, sim.steppedTick);
+          drawMirroredHeroDefender(ctx, sim, heroObj, vwaPack, hasVwa, isBad);
 
           // Real Duelyst 8-beat subtle anticipation crouch (`#03 1FAB0738`, ZERO 2D squash!)
           const chargeBeat = ((sim.steppedTick % 8) + 8) % 8;
-          const bobPx = (sim.routine === 'charge' && !isBad) ? DUELYST_CHARGE_CROUCH_PX[chargeBeat] : 0;
+          const bobPx = (sim.routine === 'charge' && !isBad && !hasRealV6) ? DUELYST_CHARGE_CROUCH_PX[chargeBeat] : 0;
           const heroFlashCol = (!isBad && sim.hero.flashFrames > 0) ? '#f2fbff' : null;
           const hideBaseForBallOrCartwheel = sim.routine === 'creative' && (sim.creativeMove.moveId === 'boba_split_cartwheel_roll' || (sim.creativeMove.moveId === 'boba_puff_gatling' && sim.creativeMove.puffReady));
           if (!hideBaseForBallOrCartwheel) {
@@ -4321,12 +4627,12 @@
             }
           }
 
-          // Stylized melee contact-line silhouette for leg_martial + #630 giant straw + #632 cord whip!
+          // Suppress ALL fake pasted kick rectangle bars for #597 once real V6 skeletal atlas is loaded!
           const showLegOrSpecialOverlay =
-            (!heroObj.meleeCapable && heroObj.meleeStyle !== 'mid_range_flash_only')
-            || (sim.routine === 'creative' && (sim.creativeMove.moveId === 'boba_giant_straw_combo5' || sim.creativeMove.moveId === 'dryer_cord_whip_combo4' || sim.creativeMove.moveId === 'dryer_jet_aoe_slam'))
+            (!hasRealV6 && !heroObj.meleeCapable && heroObj.meleeStyle !== 'mid_range_flash_only')
+            || (sim.routine === 'creative' && (sim.creativeMove.moveId === 'boba_giant_straw_combo5' || sim.creativeMove.moveId === 'dryer_cord_whip_combo4' || sim.creativeMove.moveId === 'dryer_jet_aoe_slam' || sim.creativeMove.moveId === 'vinyl_shield_combo5'))
             || (heroObj.meleeStyle === 'superpower_expand_prop' || (heroObj.kind === 'vwa' && heroObj.key === '632'));
-          if (showLegOrSpecialOverlay && sim.routine !== 'hurt' && sim.routine !== 'charge' && sim.routine !== 'idle' && sim.routine !== 'atomic' && !(sim.routine === 'creative' && (sim.creativeMove.moveId === 'feisi_perfume_shield' || sim.creativeMove.moveId === 'feisi_mist_strafe' || sim.creativeMove.moveId === 'boba_split_cartwheel_roll' || sim.creativeMove.moveId === 'boba_pearl_burst_reload' || sim.creativeMove.moveId === 'boba_puff_gatling' || sim.creativeMove.moveId === 'dryer_continuous_wind' || sim.creativeMove.moveId === 'dryer_locked_charge_reticle'))) {
+          if (showLegOrSpecialOverlay && sim.routine !== 'hurt' && sim.routine !== 'charge' && sim.routine !== 'idle' && sim.routine !== 'atomic' && !(sim.routine === 'creative' && (sim.creativeMove.moveId === 'feisi_perfume_shield' || sim.creativeMove.moveId === 'feisi_mist_strafe' || sim.creativeMove.moveId === 'boba_split_cartwheel_roll' || sim.creativeMove.moveId === 'boba_pearl_burst_reload' || sim.creativeMove.moveId === 'boba_puff_gatling' || sim.creativeMove.moveId === 'dryer_continuous_wind' || sim.creativeMove.moveId === 'dryer_locked_charge_reticle' || sim.creativeMove.moveId === 'vinyl_slow_domain' || sim.creativeMove.moveId === 'vinyl_20hit_release'))) {
             const legMeta = getAttackerHitboxAndMeta(heroObj, sim);
             const liveContact = evaluateBoxContact(legMeta.hitbox, getEnemyHurtbox(sim.enemy));
             drawLegMartialIndicator(ctx, heroObj, legMeta, sim.hero.phase, sim.hero.phase === 'snap' && liveContact.isTouching, sim.steppedTick, isBad, sim);
@@ -4336,7 +4642,8 @@
             drawCreativePrevizOverlay(ctx, sim, heroObj, hX, hY, isBad);
           }
 
-          if (sim.slash.active && sim.lastContact.active) {
+          // Suppress generic sword/axe crescent slashes for #597 real V6 skeletal kicks!
+          if (!hasRealV6 && sim.slash.active && sim.lastContact.active) {
             const alpha = Math.max(0, sim.slash.life / sim.slash.maxLife);
             if (sim.slash.kind === 'lance') {
               drawDashPiercingLance(ctx, sim.lastContact.x - 36, sim.lastContact.y, sim.slash.r, heroObj.colors, sim.steppedTick, isBad);
@@ -4372,7 +4679,7 @@
           } else {
             ctx.save();
             ctx.font = 'bold 9px ui-monospace, Menlo, monospace';
-            const rxLbl = `ATOMIC: ${sim.hero.state} | getup×${sim.hero.getupEntriesCount} | supine=${sim.hero.staysSupine ? 'HOLD(f4)' : 'no'}`;
+            const rxLbl = `ATOMIC: ${sim.hero.state} | getup×${sim.hero.getupEntriesCount} | supine=${sim.hero.staysSupine ? `HOLD(f${hasRealV6 ? 7 : 4})` : 'no'}`;
             const rw = Math.ceil(ctx.measureText(rxLbl).width) + 8;
             ctx.fillStyle = 'rgba(20, 26, 40, 0.90)';
             ctx.fillRect(STAGE_W - rw - 6, STAGE_H - 17, rw, 13);
@@ -4397,7 +4704,7 @@
             btn.dataset.hero = h.key;
             let roleChip = '<span class="hero-chip chip-leg">腿</span>';
             let subSuffix = ' · 禁砸';
-            if (h.meleeStyle === 'superpower_expand_prop') { roleChip = '<span class="hero-chip chip-expand">管</span>'; subSuffix = ' · 放大吸管'; }
+            if (h.meleeStyle === 'superpower_expand_prop') { roleChip = h.key === '636' ? '<span class="hero-chip chip-expand">碟</span>' : '<span class="hero-chip chip-expand">管</span>'; subSuffix = h.key === '636' ? ' · 放大黑胶盾' : ' · 放大吸管'; }
             else if (h.meleeStyle === 'mid_range_flash_only') { roleChip = '<span class="hero-chip chip-xl">闪</span>'; subSuffix = ' · 无近战'; }
             else if (h.meleeStyle === 'tether_whip') { roleChip = '<span class="hero-chip chip-melee">鞭</span>'; subSuffix = h.key === '632' ? ' · 电线甩鞭' : ' · 可实撞'; }
             else if (h.meleeCapable) { roleChip = '<span class="hero-chip chip-melee">械</span>'; subSuffix = ' · 可实撞'; }
@@ -4418,7 +4725,7 @@
 
         function setKitTab(kitKey) {
           activeKitTab = kitKey;
-          for (const k of ['597', '630', '631', '632']) {
+          for (const k of ['597', '630', '631', '632', '636']) {
             const tab = document.getElementById(`kit-tab-${k}`);
             const grid = document.getElementById(`kit-grid-${k}`);
             if (tab) tab.classList.toggle('active', k === kitKey);
@@ -4464,7 +4771,7 @@
           const tag = document.getElementById('good-hero-tag');
           const previewBanner = document.getElementById('badge-preview-banner');
           if (h.kind === 'vwa') {
-            const subTag = h.meleeStyle === 'superpower_expand_prop' ? '放大吸管' : h.meleeStyle === 'mid_range_flash_only' ? '中距闪光' : h.meleeStyle === 'tether_whip' ? '电线甩鞭' : '近战靠腿';
+            const subTag = h.meleeStyle === 'superpower_expand_prop' ? (h.key === '636' ? '放大黑胶盾' : '放大吸管') : h.meleeStyle === 'mid_range_flash_only' ? '中距闪光' : h.meleeStyle === 'tether_whip' ? '电线甩鞭' : '近战靠腿';
             tag.textContent = `.vwa 实机 · ${subTag}`;
             tag.className = 'stage-tag tag-vwa';
             previewBanner.classList.add('hidden');
@@ -4475,7 +4782,7 @@
             previewBanner.classList.remove('hidden');
             document.getElementById('badge-good-hero').textContent = `${h.label} · 器具实撞`;
           }
-          if (['597', '630', '631', '632'].includes(key)) {
+          if (['597', '630', '631', '632', '636'].includes(key)) {
             setKitTab(key);
           }
 
@@ -4747,6 +5054,7 @@
                 status: p.status, err: p.err, bytes: p.action?.encodedBytes ?? 0,
                 deadBlack: p.action?.deadBlack ?? -1, minLuma: p.action ? Number(p.action.minLuma.toFixed(2)) : -1,
                 actionClips: p.action ? p.action.clips.length : 0, townClips: p.town ? p.town.clips.length : 0,
+                v6Clips: p.v6 ? p.v6.clips.length : 0,
               } : { status: 'missing' };
             }
             return out;
@@ -4764,6 +5072,8 @@
               meleeCapable: Boolean(heroObj.meleeCapable), meleeStyle: heroObj.meleeStyle,
               contactLimb: heroObj.contactLimb, meleeBadge: heroObj.meleeBadge,
               bakedKickClipReady: Boolean(heroObj.bakedKickClipReady), showContactBoxes,
+              v6Ready: Boolean(vwaPacks.get(heroObj.heroId)?.v6),
+              defenderMirroredHero: true,
               gapPx: Number(evalNow.gapPx.toFixed(2)),
               lastContactActive: goodSim.lastContact.active, lastContactGapPx: goodSim.lastContact.gapPx,
               lastContactX: Number(goodSim.lastContact.x.toFixed(1)), lastContactY: Number(goodSim.lastContact.y.toFixed(1)),
@@ -4796,6 +5106,10 @@
               gatlingAmmo: goodSim.creativeMove.gatlingAmmo,
               clonesCount: goodSim.creativeMove.clones.length,
               reticleX: Math.round(goodSim.creativeMove.reticleX ?? 248),
+              vinylHits: goodSim.creativeMove.vinylHits || 0,
+              vinylDomainSlowEnemyPct: goodSim.creativeMove.moveId === 'vinyl_slow_domain' ? 50 : 0,
+              vinylDomainSlowProjPct: goodSim.creativeMove.moveId === 'vinyl_slow_domain' ? 90 : 0,
+              vinylChargeMoveMult: goodSim.creativeMove.moveId === 'vinyl_slow_domain' ? 0.70 : 1.0,
             };
           },
           triggerReaction(id, advanceSec = 0) {

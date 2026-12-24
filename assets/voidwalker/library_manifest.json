@@ -1,6 +1,6 @@
 {
   "schemaVersion": "voidwalker-master-library-v1",
-  "generatedAt": "2026-12-24T08:36:29.759Z",
+  "generatedAt": "2026-12-24T09:30:25.227Z",
   "generatedBy": "tools/voidwalker-assets/build-library-manifest.mjs",
   "honestNotes": [
     "怪物 .vwa 实盘目录为 public/assets/voidwalker/v2/enemies/（31 个），无顶层 enemies/ 目录。",
@@ -72,9 +72,9 @@
       "aposeWhitemodels": 8,
       "mhMatrixWhitemodels": 24,
       "lingWhitemodels": 4,
-      "actionPackVwa": 73,
+      "actionPackVwa": 75,
       "portraitsOnDisk": 358,
-      "whitemodelTotalGlbTop": 37
+      "whitemodelTotalGlbTop": 38
     },
     "city": {
       "osmMaps": 4,
@@ -126,7 +126,7 @@
       "rejectedSheets": 20,
       "lookbookSheets": 33
     },
-    "totalVwaOnDisk": 104
+    "totalVwaOnDisk": 106
   },
   "categories": {
     "characters": {
@@ -264,8 +264,8 @@
           "datum": "./assets/voidwalker/concepts/turnaround_v14_datum_634.png",
           "heroId": 634,
           "targetHeightM": 1.74,
-          "glbPath": "tools/voidwalker-assets/whitemodels/v14_standing_634_tennis.glb",
-          "title": "#634 TENNIS (1.74m, XL 2.0x Racket + Neon-Lime Strings + White Grip)",
+          "glbPath": "tools/voidwalker-assets/whitemodels/lookbook_634_tennis.glb",
+          "title": "#634 TENNIS (1.75m, Dual-Pipeline, Zero Back Seam, XL 1.95x Racket + Ball)",
           "dirs": {
             "d0": "./assets/voidwalker/v14_standing/634_d0.png",
             "d2": "./assets/voidwalker/v14_standing/634_d2.png",
@@ -985,6 +985,56 @@
               "hasManifest": false,
               "variantNote": "v5_onebyone_d4",
               "status": "待签收"
+            },
+            {
+              "file": "action_597_v6_d0.vwa",
+              "path": "public/assets/voidwalker/v2/action_597_v6_d0.vwa",
+              "bytes": 84717,
+              "clipsCount": 12,
+              "clips": [
+                "split_kick",
+                "axe_kick",
+                "flying_side_kick",
+                "double_dropkick",
+                "perfume_shield_hold",
+                "mist_strafe",
+                "charge_loop",
+                "knockdown",
+                "getup",
+                "hit_light",
+                "hit_interrupt",
+                "air_recover_land"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
+            },
+            {
+              "file": "action_597_v6_d4.vwa",
+              "path": "public/assets/voidwalker/v2/action_597_v6_d4.vwa",
+              "bytes": 82812,
+              "clipsCount": 12,
+              "clips": [
+                "split_kick",
+                "axe_kick",
+                "flying_side_kick",
+                "double_dropkick",
+                "perfume_shield_hold",
+                "mist_strafe",
+                "charge_loop",
+                "knockdown",
+                "getup",
+                "hit_light",
+                "hit_interrupt",
+                "air_recover_land"
+              ],
+              "hasSockets": false,
+              "hasGrip": false,
+              "hasManifest": true,
+              "variantNote": "",
+              "status": "已上线"
             },
             {
               "file": "action_630_v2.vwa",
