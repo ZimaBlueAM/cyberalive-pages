@@ -1,0 +1,2260 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1118" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23141822'/%3E%3Cpath d='M3 12L10 3l3 3-7 9z' fill='%236ce5c2'/%3E%3C/svg%3E"
+    />
+    <title>Voidwalker · 横版打斗验收轮播台 (d=4)</title>
+    <style>
+      :root {
+        --bg: #0d1118;
+        --panel: #131823;
+        --card: #161c28;
+        --arena: #141822;
+        --surface: #1d2433;
+        --surface-hi: #252e42;
+        --border: rgba(226, 236, 255, 0.09);
+        --border-cyan: rgba(108, 229, 194, 0.42);
+        --border-coral: rgba(242, 122, 114, 0.42);
+        --text: #eef3fb;
+        --muted: #8b98b0;
+        --cyan: #6ce5c2;
+        --gold: #f0c978;
+        --coral: #f27a72;
+        --indigo: #8896ff;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        font-size: 13px;
+        line-height: 1.35;
+        overflow-x: hidden;
+      }
+
+      /* Single-row sticky top bar strictly <= 48px on mobile & desktop */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        height: 46px;
+        max-height: 48px;
+        padding: 0 10px;
+        background: rgba(13, 17, 24, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: nowrap;
+        overflow: hidden;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+        flex: 0 1 auto;
+        white-space: nowrap;
+      }
+
+      .brand-mark {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: linear-gradient(135deg, var(--cyan), var(--indigo));
+        box-shadow: 0 0 8px rgba(108, 229, 194, 0.48);
+        flex: 0 0 auto;
+      }
+
+      .brand-desktop {
+        display: none;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+
+      .brand-mobile {
+        display: inline;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .hero-bar {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+      }
+
+      .hero-pill {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        border-radius: 7px;
+        padding: 4px 6px;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.1;
+        cursor: pointer;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        font-variant-numeric: tabular-nums;
+        transition: background 110ms ease, border-color 110ms ease, color 110ms ease;
+      }
+
+      .hero-pill .hero-name {
+        display: none;
+        font-weight: 500;
+        color: inherit;
+        opacity: 0.85;
+      }
+
+      .hero-pill .v3-badge {
+        font-size: 9px;
+        font-weight: 800;
+        padding: 1px 3px;
+        border-radius: 3px;
+        background: rgba(108, 229, 194, 0.2);
+        color: var(--cyan);
+        letter-spacing: 0.02em;
+      }
+
+      .hero-pill.active {
+        background: rgba(108, 229, 194, 0.14);
+        border-color: var(--border-cyan);
+        color: var(--text);
+      }
+
+      .hero-pill.active .v3-badge {
+        background: var(--cyan);
+        color: #141822;
+      }
+
+      .shell {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 8px 8px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .carousels {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .carousel-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(7, 10, 16, 0.55);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .carousel-card.atk-card {
+        border-color: rgba(108, 229, 194, 0.26);
+      }
+
+      .carousel-card.hit-card {
+        border-color: rgba(242, 122, 114, 0.26);
+      }
+
+      .card-head {
+        height: 32px;
+        padding: 0 10px;
+        background: #181f2e;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .card-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex: 0 0 auto;
+      }
+
+      .dot.atk {
+        background: var(--cyan);
+        box-shadow: 0 0 8px rgba(108, 229, 194, 0.6);
+      }
+
+      .dot.hit {
+        background: var(--coral);
+        box-shadow: 0 0 8px rgba(242, 122, 114, 0.6);
+      }
+
+      .card-meta-pill {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 999px;
+        white-space: nowrap;
+        flex: 0 0 auto;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pill-real {
+        background: rgba(108, 229, 194, 0.14);
+        color: var(--cyan);
+        border: 1px solid rgba(108, 229, 194, 0.3);
+      }
+
+      .pill-proxy {
+        background: rgba(240, 201, 120, 0.16);
+        color: var(--gold);
+        border: 1px solid rgba(240, 201, 120, 0.34);
+      }
+
+      .pill-hit {
+        background: rgba(242, 122, 114, 0.14);
+        color: var(--coral);
+        border: 1px solid rgba(242, 122, 114, 0.3);
+      }
+
+      /* Crisp Duelyst dark slate canvas stage */
+      .stage-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 280 / 200;
+        background: var(--arena);
+        overflow: hidden;
+      }
+
+      canvas.pixel-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        image-rendering: -moz-crisp-edges;
+        image-rendering: crisp-edges;
+        image-rendering: pixelated;
+      }
+
+      /* Minimal honest HUD badge tucked cleanly in top-left/top-right corner */
+      .hud-label {
+        position: absolute;
+        top: 6px;
+        left: 8px;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: rgba(20, 24, 34, 0.82);
+        border: 1px solid rgba(226, 236, 255, 0.12);
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text);
+        pointer-events: none;
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hud-label.right {
+        left: auto;
+        right: 8px;
+        color: var(--gold);
+        border-color: rgba(240, 201, 120, 0.28);
+      }
+
+      /* Direct-jump move tabs */
+      .move-strip {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 8px 4px;
+        background: #141a26;
+        border-top: 1px solid var(--border);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .move-strip::-webkit-scrollbar {
+        display: none;
+      }
+
+      .move-chip {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        border-radius: 6px;
+        padding: 3px 6px;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex: 1 0 auto;
+        text-align: center;
+      }
+
+      .atk-card .move-chip.active {
+        background: rgba(108, 229, 194, 0.15);
+        border-color: var(--border-cyan);
+        color: var(--cyan);
+      }
+
+      .hit-card .move-chip.active {
+        background: rgba(242, 122, 114, 0.16);
+        border-color: var(--border-coral);
+        color: var(--coral);
+      }
+
+      .move-chip .proxy-dot {
+        color: var(--gold);
+        margin-left: 2px;
+      }
+
+      /* Clean per-carousel controls row: Prev / Play-Pause / Next + Speed */
+      .controls-row {
+        height: 36px;
+        padding: 0 8px;
+        background: #121722;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .ctrl-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        flex: 0 0 auto;
+      }
+
+      .ctrl-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 6px;
+        height: 24px;
+        min-width: 28px;
+        padding: 0 7px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ctrl-btn:active {
+        transform: scale(0.96);
+      }
+
+      .ctrl-btn.playing {
+        border-color: rgba(108, 229, 194, 0.36);
+        color: var(--cyan);
+      }
+
+      .ctrl-btn.speed.active {
+        border-color: rgba(240, 201, 120, 0.45);
+        background: rgba(240, 201, 120, 0.14);
+        color: var(--gold);
+      }
+
+      .ctrl-readout {
+        font-size: 10px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+
+      .micro-foot {
+        font-size: 10px;
+        color: var(--muted);
+        padding: 2px 4px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .micro-foot code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        color: var(--gold);
+        font-size: 10px;
+      }
+
+      /* Desktop wide layout: both giant carousels side-by-side above the fold on 1280x720 */
+      @media (min-width: 640px) {
+        .topbar {
+          padding: 0 16px;
+        }
+        .brand-desktop {
+          display: inline;
+        }
+        .brand-mobile {
+          display: none;
+        }
+        .hero-pill {
+          padding: 5px 10px;
+          gap: 5px;
+          font-size: 12px;
+        }
+        .hero-pill .hero-name {
+          display: inline;
+        }
+      }
+
+      @media (min-width: 860px) {
+        .shell {
+          padding: 12px 16px 14px;
+          gap: 10px;
+        }
+        .carousels {
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+        }
+        .card-head {
+          height: 36px;
+          padding: 0 12px;
+        }
+        .card-title {
+          font-size: 13px;
+        }
+        .move-strip {
+          padding: 7px 10px 6px;
+          gap: 6px;
+        }
+        .move-chip {
+          padding: 4px 8px;
+          font-size: 11px;
+        }
+        .controls-row {
+          height: 42px;
+          padding: 0 12px;
+        }
+        .ctrl-btn {
+          height: 28px;
+          padding: 0 10px;
+          font-size: 12px;
+        }
+        .ctrl-readout {
+          font-size: 11px;
+        }
+        .hud-label {
+          top: 8px;
+          left: 10px;
+          font-size: 11px;
+          padding: 3px 8px;
+        }
+        .hud-label.right {
+          right: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar" id="studio-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-desktop">横版打斗验收台 · d=4</span>
+        <span class="brand-mobile">横版 d=4</span>
+      </div>
+      <nav class="hero-bar" id="hero-bar" aria-label="角色切换"></nav>
+    </header>
+
+    <main class="shell">
+      <section class="carousels" aria-label="两大横版动作轮播">
+        <!-- 轮播 1：打斗动作轮播 -->
+        <article class="carousel-card atk-card" id="card-attack">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="dot atk" aria-hidden="true"></span>
+              <span>打斗动作轮播</span>
+            </div>
+            <span class="card-meta-pill pill-real" id="atk-source-pill">V3 实烘</span>
+          </div>
+          <div class="stage-wrap">
+            <canvas id="canvas-attack" class="pixel-canvas" width="280" height="200"></canvas>
+            <div class="hud-label" id="atk-hud-move">charge_loop · 1/8</div>
+            <div class="hud-label right" id="atk-hud-timing">7fps · 3s</div>
+          </div>
+          <div class="move-strip" id="atk-strip" role="tablist" aria-label="打斗动作列表"></div>
+          <div class="controls-row">
+            <div class="ctrl-group">
+              <button class="ctrl-btn" id="atk-prev" type="button" aria-label="上一个动作">‹</button>
+              <button class="ctrl-btn playing" id="atk-play" type="button" aria-label="播放或暂停">暂停</button>
+              <button class="ctrl-btn" id="atk-next" type="button" aria-label="下一个动作">›</button>
+            </div>
+            <span class="ctrl-readout" id="atk-readout">d=4 · 0f hitstop</span>
+            <div class="ctrl-group" id="atk-speeds" aria-label="打斗播放倍速">
+              <button class="ctrl-btn speed active" data-speed="1" type="button">1×</button>
+              <button class="ctrl-btn speed" data-speed="0.5" type="button">0.5×</button>
+              <button class="ctrl-btn speed" data-speed="0.25" type="button">0.25×</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 轮播 2：被击打轮播 -->
+        <article class="carousel-card hit-card" id="card-hit">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="dot hit" aria-hidden="true"></span>
+              <span>被击打轮播</span>
+            </div>
+            <span class="card-meta-pill pill-hit" id="hit-source-pill">零2D压扁</span>
+          </div>
+          <div class="stage-wrap">
+            <canvas id="canvas-hit" class="pixel-canvas" width="280" height="200"></canvas>
+            <div class="hud-label" id="hit-hud-move">hit · 1/4</div>
+            <div class="hud-label right" id="hit-hud-timing">16fps · 1s</div>
+          </div>
+          <div class="move-strip" id="hit-strip" role="tablist" aria-label="被击打状态列表"></div>
+          <div class="controls-row">
+            <div class="ctrl-group">
+              <button class="ctrl-btn" id="hit-prev" type="button" aria-label="上一个受击状态">‹</button>
+              <button class="ctrl-btn playing" id="hit-play" type="button" aria-label="播放或暂停">暂停</button>
+              <button class="ctrl-btn" id="hit-next" type="button" aria-label="下一个受击状态">›</button>
+            </div>
+            <span class="ctrl-readout" id="hit-readout">d=4 · Z=0px</span>
+            <div class="ctrl-group" id="hit-speeds" aria-label="受击播放倍速">
+              <button class="ctrl-btn speed active" data-speed="1" type="button">1×</button>
+              <button class="ctrl-btn speed" data-speed="0.5" type="button">0.5×</button>
+              <button class="ctrl-btn speed" data-speed="0.25" type="button">0.25×</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer class="micro-foot">
+        <span id="foot-status">纯横版 d=4 · 加载 .vwa 中…</span>
+        <span>Stage 1 横版先验收 · 签收后再扩 32 面 · <code>#597 V3</code> 含 11 段实烘；v2 包缺蓄力/冲刺标「暂代」</span>
+      </footer>
+    </main>
+
+    <script>
+      (() => {
+        'use strict';
+
+        // =====================================================================
+        // 1. Constants & Hero Roster (Pure d=4 Side View, Borderless L>=42)
+        // =====================================================================
+        const STAGE_W = 280;
+        const STAGE_H = 200;
+        const GROUND_Y = 166;
+        const WALL_LEFT = 14;
+        const WALL_RIGHT = 266;
+        const SIDE_DIR_IDX = 4; // Pure horizontal side view (90° right)
+        const VWA_MAGIC = 0x31415756;
+        const HITSTOP_DT = 1 / 60;
+        const GRAVITY = 940;
+
+        // Note: All sprite/VFX/dummy colors stay strictly L >= 42 (BT.601), zero #000000.
+        // Stage backdrop uses Duelyst cool slate (#141822) for razor silhouette pop.
+        const HEROES = [
+          {
+            key: '597',
+            heroId: 597,
+            label: '#597',
+            name: '香水',
+            v3: true,
+            actionFile: 'assets/voidwalker/v2/action_597_v3.vwa',
+            socketsFile: 'assets/voidwalker/v2/action_597_v3.sockets.json',
+            townFile: 'assets/voidwalker/v2/town_597_v2.vwa',
+            colors: { outer: '#5e6ee6', mid: '#72ebd4', core: '#f4fffc', echo: ['#424a78', '#5c6ae0', '#8fa2ff', '#e4faff'] },
+          },
+          {
+            key: '630',
+            heroId: 630,
+            label: '#630',
+            name: '波霸',
+            v3: false,
+            actionFile: 'assets/voidwalker/v2/action_630_v2.vwa',
+            socketsFile: 'assets/voidwalker/v2/action_630_v2.sockets.json',
+            townFile: 'assets/voidwalker/v2/town_630_v2.vwa',
+            colors: { outer: '#8f6dde', mid: '#7ee6f5', core: '#fffdf5', echo: ['#4c4473', '#7463d4', '#a0b4ff', '#f0fcff'] },
+          },
+          {
+            key: '631',
+            heroId: 631,
+            label: '#631',
+            name: '胶片',
+            v3: false,
+            actionFile: 'assets/voidwalker/v2/action_631_v2.vwa',
+            socketsFile: 'assets/voidwalker/v2/action_631_v2.sockets.json',
+            townFile: 'assets/voidwalker/v2/town_631_v2.vwa',
+            colors: { outer: '#db8c4c', mid: '#f5d47d', core: '#fffef2', echo: ['#4b486b', '#6d7cd1', '#f2ba6f', '#fff7de'] },
+          },
+          {
+            key: '632',
+            heroId: 632,
+            label: '#632',
+            name: '吹风',
+            v3: false,
+            actionFile: 'assets/voidwalker/v2/action_632_v2.vwa',
+            socketsFile: 'assets/voidwalker/v2/action_632_v2.sockets.json',
+            townFile: 'assets/voidwalker/v2/town_632_v2.vwa',
+            colors: { outer: '#4f82e6', mid: '#80e8ff', core: '#f7fcff', echo: ['#414d75', '#587de0', '#8acaff', '#ecf9ff'] },
+          },
+          {
+            key: '636',
+            heroId: 636,
+            label: '#636',
+            name: '黑胶',
+            v3: false,
+            actionFile: 'assets/voidwalker/v2/action_636_v2.vwa',
+            socketsFile: 'assets/voidwalker/v2/action_636_v2.sockets.json',
+            townFile: 'assets/voidwalker/v2/town_636_v2.vwa',
+            colors: { outer: '#7260de', mid: '#c6f26e', core: '#f9fff0', echo: ['#443f6d', '#705ede', '#a3bcff', '#f1ffe2'] },
+          },
+        ];
+        const HERO_MAP = new Map(HEROES.map((h) => [h.key, h]));
+
+        // Carousel 1: Combat Moves (ordered per directive)
+        const ATTACK_MOVES = [
+          {
+            clip: 'charge_loop',
+            label: '蓄力',
+            fps: 7,
+            hold: '3s',
+            dur: 1.55,
+            frameTimes: null,
+          },
+          {
+            clip: 'atk_combo_1',
+            label: '轻击1',
+            fps: 16,
+            hold: '1s',
+            dur: 0.72,
+            peakFrame: 2,
+            hitstop: 2,
+            shake: 2.5,
+            slash: { xOff: 18, yOff: 52, r: 52, a0: -1.35, a1: 0.72, thick: 12, life: 0.2, kind: 'arc' },
+            kbVx: 90,
+            launchVz: 0,
+            heavy: false,
+            // Duelyst anticipation hold -> 1f snap -> crisp follow-through settle
+            framePlan: [
+              { f: 0, dur: 0.13 },
+              { f: 1, dur: 0.10 },
+              { f: 2, dur: 0.08, snap: true },
+              { f: 3, dur: 0.09 },
+              { f: 4, dur: 0.12 },
+              { f: 5, dur: 0.20 },
+            ],
+          },
+          {
+            clip: 'atk_combo_2',
+            label: '轻击2',
+            fps: 14,
+            hold: '1s',
+            dur: 0.76,
+            peakFrame: 2,
+            hitstop: 3,
+            shake: 3.5,
+            slash: { xOff: 22, yOff: 58, r: 58, a0: -0.52, a1: 1.48, thick: 13, life: 0.21, kind: 'arc' },
+            kbVx: 135,
+            launchVz: 0,
+            heavy: false,
+            framePlan: [
+              { f: 0, dur: 0.12 },
+              { f: 1, dur: 0.11 },
+              { f: 2, dur: 0.09, snap: true },
+              { f: 3, dur: 0.10 },
+              { f: 4, dur: 0.13 },
+              { f: 5, dur: 0.21 },
+            ],
+          },
+          {
+            clip: 'atk_heavy_finisher',
+            label: '重击终结',
+            fps: 12,
+            hold: '2s',
+            dur: 1.18,
+            peakFrame: 3,
+            hitstop: 5,
+            shake: 5.5,
+            slash: { xOff: 18, yOff: 62, r: 58, a0: -1.72, a1: 1.08, thick: 15, life: 0.26, kind: 'arc' },
+            kbVx: 235,
+            launchVz: 240,
+            heavy: true,
+            framePlan: [
+              { f: 0, dur: 0.15 },
+              { f: 1, dur: 0.12 },
+              { f: 2, dur: 0.11 },
+              { f: 3, dur: 0.09, snap: true },
+              { f: 4, dur: 0.10 },
+              { f: 5, dur: 0.12 },
+              { f: 6, dur: 0.16 },
+              { f: 7, dur: 0.33 },
+            ],
+          },
+          {
+            clip: 'dash_attack',
+            label: '冲刺突击',
+            fps: 14,
+            hold: '1s',
+            dur: 0.96,
+            peakFrame: 2,
+            hitstop: 4,
+            shake: 4.8,
+            slash: { xOff: 26, yOff: 68, r: 56, life: 0.22, kind: 'lance' },
+            kbVx: 215,
+            launchVz: 165,
+            heavy: true,
+            framePlan: [
+              { f: 0, dur: 0.14 },
+              { f: 1, dur: 0.09 },
+              { f: 2, dur: 0.11, snap: true },
+              { f: 3, dur: 0.12 },
+              { f: 4, dur: 0.16 },
+              { f: 5, dur: 0.34 },
+            ],
+          },
+        ];
+
+        // Carousel 2: Hit / Reaction States (ordered per directive, ZERO 2D sprite squashing)
+        const HIT_MOVES = [
+          {
+            clip: 'hit',
+            label: '受击',
+            fps: 16,
+            hold: '1s',
+            dur: 0.72,
+            flashFrames: 2,
+            hitstop: 2,
+            kbVx: -115,
+            launchVz: 0,
+            hasBolt: true,
+            boltAt: 0.07,
+            framePlan: [
+              { f: 0, dur: 0.08 },
+              { f: 1, dur: 0.13 },
+              { f: 2, dur: 0.17 },
+              { f: 3, dur: 0.34 },
+            ],
+          },
+          {
+            clip: 'stagger',
+            label: '硬直',
+            fps: 12,
+            hold: '2s',
+            dur: 0.92,
+            flashFrames: 2,
+            hitstop: 3,
+            kbVx: -165,
+            launchVz: 0,
+            hasBolt: true,
+            boltAt: 0.08,
+            framePlan: [
+              { f: 0, dur: 0.10 },
+              { f: 1, dur: 0.24 },
+              { f: 2, dur: 0.24 },
+              { f: 3, dur: 0.34 },
+            ],
+          },
+          {
+            clip: 'launch_fly',
+            label: '击飞弹地',
+            fps: 14,
+            hold: '2s',
+            dur: 1.28,
+            flashFrames: 2,
+            hitstop: 4,
+            kbVx: -150,
+            launchVz: 275,
+            hasBolt: true,
+            boltAt: 0.07,
+            framePlan: [
+              { f: 0, dur: 0.08 },
+              { f: 1, dur: 0.14 },
+              { f: 2, dur: 0.16 },
+              { f: 3, dur: 0.20 },
+              { f: 4, dur: 0.26 },
+              { f: 5, dur: 0.44 },
+            ],
+          },
+          {
+            clip: 'knockdown',
+            label: '倒地',
+            fps: 12,
+            hold: '3s',
+            dur: 1.15,
+            flashFrames: 0,
+            hitstop: 0,
+            kbVx: -42,
+            launchVz: 0,
+            hasBolt: false,
+            framePlan: [
+              { f: 0, dur: 0.10 },
+              { f: 1, dur: 0.10 },
+              { f: 2, dur: 0.11 },
+              { f: 3, dur: 0.14 },
+              { f: 4, dur: 0.26 },
+              { f: 5, dur: 0.44 },
+            ],
+          },
+          {
+            clip: 'getup',
+            label: '起身',
+            fps: 12,
+            hold: '2s',
+            dur: 0.96,
+            flashFrames: 0,
+            hitstop: 0,
+            kbVx: 0,
+            launchVz: 0,
+            hasBolt: false,
+            framePlan: [
+              { f: 0, dur: 0.18 },
+              { f: 1, dur: 0.14 },
+              { f: 2, dur: 0.14 },
+              { f: 3, dur: 0.14 },
+              { f: 4, dur: 0.14 },
+              { f: 5, dur: 0.22 },
+            ],
+          },
+          {
+            clip: 'death',
+            label: '战败',
+            fps: 10,
+            hold: '3s',
+            dur: 1.32,
+            flashFrames: 2,
+            hitstop: 4,
+            kbVx: -115,
+            launchVz: 145,
+            hasBolt: true,
+            boltAt: 0.08,
+            framePlan: [
+              { f: 0, dur: 0.10 },
+              { f: 1, dur: 0.14 },
+              { f: 2, dur: 0.16 },
+              { f: 3, dur: 0.20 },
+              { f: 4, dur: 0.22 },
+              { f: 5, dur: 0.50 },
+            ],
+          },
+        ];
+
+        // =====================================================================
+        // 2. Pure-JS Lossless .vwa Binary Decoder (reused from action-lab.html)
+        // =====================================================================
+        const utf8Decoder = new TextDecoder();
+        const IS_LE = new Uint8Array(new Uint32Array([0x11223344]).buffer)[0] === 0x44;
+
+        function computeFnv1a32(data) {
+          let h = 0x811c9dc5;
+          for (let i = 0; i < data.length; i++) {
+            h ^= data[i];
+            h = Math.imul(h, 0x01000193);
+          }
+          return h >>> 0;
+        }
+
+        function bt601Luma(r, g, b) {
+          return 0.299 * r + 0.587 * g + 0.114 * b;
+        }
+
+        function decompressLzBlock(src, rawLen) {
+          const dst = new Uint8Array(rawLen);
+          let rp = 0;
+          let wp = 0;
+          const srcLen = src.length;
+          while (rp < srcLen && wp < rawLen) {
+            const token = src[rp++];
+            let litLen = token >> 4;
+            if (litLen === 15) {
+              let b = 255;
+              while (b === 255 && rp < srcLen) {
+                b = src[rp++];
+                litLen += b;
+              }
+            }
+            if (litLen > 0) {
+              dst.set(src.subarray(rp, rp + litLen), wp);
+              rp += litLen;
+              wp += litLen;
+            }
+            if (rp >= srcLen || wp >= rawLen) break;
+            const dist = src[rp++] | (src[rp++] << 8);
+            if (dist <= 0 || dist > wp) throw new Error(`VWA corrupt LZ dist=${dist}`);
+            let matchLen = (token & 0x0f) + 4;
+            if ((token & 0x0f) === 15) {
+              let b = 255;
+              while (b === 255 && rp < srcLen) {
+                b = src[rp++];
+                matchLen += b;
+              }
+            }
+            let ref = wp - dist;
+            for (let k = 0; k < matchLen && wp < rawLen; k++) {
+              dst[wp++] = dst[ref++];
+            }
+          }
+          if (wp !== rawLen) throw new Error(`VWA LZ len mismatch: ${wp} !== ${rawLen}`);
+          return dst;
+        }
+
+        function buildMirrorColorLut(materialGroups) {
+          const mirrorColorLut = new Uint8Array(64);
+          const rampByColor = new Array(16);
+          for (let g = 0; g < materialGroups.length; g++) {
+            const ramp = materialGroups[g];
+            for (const c of [ramp.shadowIdx & 0x0f, ramp.midIdx & 0x0f, ramp.litIdx & 0x0f]) {
+              if (c >= 1 && c <= 15 && !rampByColor[c]) rampByColor[c] = ramp;
+            }
+          }
+          for (let packed = 1; packed < 64; packed++) {
+            const c = packed & 0x0f;
+            if (c === 0) continue;
+            const shadeTier = (packed >> 4) & 0x03;
+            const ramp = rampByColor[c];
+            if (!ramp || ramp.neutral || shadeTier === 3) {
+              mirrorColorLut[packed] = c;
+              continue;
+            }
+            if (shadeTier === 0) mirrorColorLut[packed] = ramp.litIdx & 0x0f;
+            else if (shadeTier === 2) mirrorColorLut[packed] = ramp.shadowIdx & 0x0f;
+            else if (c === ramp.shadowIdx) mirrorColorLut[packed] = ramp.litIdx & 0x0f;
+            else if (c === ramp.litIdx) mirrorColorLut[packed] = ramp.shadowIdx & 0x0f;
+            else mirrorColorLut[packed] = ramp.midIdx & 0x0f;
+          }
+          return mirrorColorLut;
+        }
+
+        function decodeVwaAtlas(bytes) {
+          const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+          const magic = dv.getUint32(0, true);
+          if (magic !== VWA_MAGIC) throw new Error(`Bad VWA magic 0x${magic.toString(16)}`);
+          const version = dv.getUint16(4, true);
+          if (version !== 1) throw new Error(`Unsupported VWA version ${version}`);
+          const flags = dv.getUint16(6, true);
+          const halfCircle = (flags & 1) !== 0;
+          const lzCompressed = (flags & 2) !== 0;
+          const cellW = dv.getUint16(8, true);
+          const cellH = dv.getUint16(10, true);
+          const pivotX = dv.getUint16(12, true);
+          const pivotY = dv.getUint16(14, true);
+          const fullDirCount = bytes[16];
+          const storedDirCount = bytes[17];
+          const clipCount = bytes[19];
+          const totalStoredFrames = dv.getUint32(20, true);
+          const rawPayloadLen = dv.getUint32(24, true);
+          const compPayloadLen = dv.getUint32(28, true);
+          const expectedChecksum = dv.getUint32(32, true);
+          const heroId = dv.getUint32(36, true);
+          const metaBytesLen = dv.getUint32(40, true);
+
+          let rp = 44;
+          const palette15 = [];
+          let minLuma = 255;
+          let deadBlack = 0;
+          for (let i = 0; i < 15; i++) {
+            const r = bytes[rp++], g = bytes[rp++], b = bytes[rp++];
+            palette15.push([r, g, b]);
+            if (r === 0 && g === 0 && b === 0) deadBlack++;
+            const lum = bt601Luma(r, g, b);
+            if (lum < minLuma) minLuma = lum;
+          }
+
+          const groupCount = bytes[rp++];
+          const materialGroups = [];
+          for (let g = 0; g < groupCount; g++) {
+            const shadowIdx = bytes[rp++], midIdx = bytes[rp++], litIdx = bytes[rp++], pm = bytes[rp++];
+            materialGroups.push({ groupId: pm & 0x7f, shadowIdx, midIdx, litIdx, neutral: (pm & 0x80) !== 0 });
+          }
+
+          const clips = [];
+          const clipByName = new Map();
+          for (let c = 0; c < clipCount; c++) {
+            const nl = bytes[rp++];
+            const name = utf8Decoder.decode(bytes.subarray(rp, rp + nl));
+            rp += nl;
+            const frameCount = dv.getUint16(rp, true); rp += 2;
+            const fps = bytes[rp++];
+            const cf = bytes[rp++];
+            const firstFrameIndex = dv.getUint32(rp, true); rp += 4;
+            const cm = { name, frameCount, fps, loop: (cf & 1) !== 0, firstFrameIndex };
+            clips.push(cm);
+            clipByName.set(name, cm);
+          }
+
+          const frames = new Array(totalStoredFrames);
+          for (let i = 0; i < totalStoredFrames; i++) {
+            frames[i] = {
+              payloadOffset: dv.getUint32(rp, true),
+              payloadLen: dv.getUint16(rp + 4, true),
+              isXorDelta: (bytes[rp + 6] & 1) !== 0,
+              bboxX: dv.getUint16(rp + 8, true),
+              bboxY: dv.getUint16(rp + 10, true),
+              bboxW: dv.getUint16(rp + 12, true),
+              bboxH: dv.getUint16(rp + 14, true),
+            };
+            rp += 16;
+          }
+
+          const payloadSlice = bytes.subarray(44 + metaBytesLen, 44 + metaBytesLen + compPayloadLen);
+          const payload = lzCompressed ? decompressLzBlock(payloadSlice, rawPayloadLen) : payloadSlice.slice();
+          if (computeFnv1a32(payload) !== expectedChecksum) {
+            throw new Error(`VWA checksum mismatch for hero #${heroId}`);
+          }
+
+          const mirrorColorLut = buildMirrorColorLut(materialGroups);
+          const pal32Normal = new Uint32Array(64);
+          const pal32Mirror = new Uint32Array(64);
+          const pack32 = (r, g, b, a) => IS_LE
+            ? ((a << 24) | (b << 16) | (g << 8) | r) >>> 0
+            : ((r << 24) | (g << 16) | (b << 8) | a) >>> 0;
+          for (let p = 1; p < 64; p++) {
+            const c = p & 0x0f;
+            if (c < 1 || c > 15) continue;
+            const rgb = palette15[c - 1];
+            pal32Normal[p] = pack32(rgb[0], rgb[1], rgb[2], 255);
+            const mc = mirrorColorLut[p] || c;
+            const mrgb = palette15[mc - 1] || rgb;
+            pal32Mirror[p] = pack32(mrgb[0], mrgb[1], mrgb[2], 255);
+          }
+
+          return {
+            heroId, cellW, cellH, pivotX, pivotY, fullDirCount, storedDirCount, halfCircle,
+            palette15, minLuma, deadBlack, clips, clipByName, frames, payload,
+            pal32Normal, pal32Mirror,
+            scratch: new Uint8Array(cellW * cellH),
+            lastClip: -1, lastDir: -1, lastFrame: -1,
+            encodedBytes: bytes.byteLength,
+          };
+        }
+
+        function decodeRle6RectInto(payload, offset, byteLen, dst, strideW, bx, by, bw, bh, xorMode) {
+          const total = bw * bh;
+          if (!total || !byteLen) return;
+          let rp = offset, end = offset + byteLen, outIdx = 0, curY = by, curX = bx;
+          const endX = bx + bw;
+          while (rp < end && outIdx < total) {
+            const b = payload[rp++];
+            const tag = b & 0xc0;
+            if (tag === 0x00) {
+              if (b !== 0) {
+                const p = curY * strideW + curX;
+                dst[p] = xorMode ? dst[p] ^ b : b;
+              } else if (!xorMode) {
+                dst[curY * strideW + curX] = 0;
+              }
+              outIdx++; curX++;
+              if (curX === endX) { curX = bx; curY++; }
+            } else if (tag === 0x40) {
+              let rem = (b & 0x3f) + 2;
+              if (outIdx + rem > total) rem = total - outIdx;
+              outIdx += rem;
+              if (xorMode) {
+                const adv = (curX - bx) + rem;
+                curY += Math.floor(adv / bw);
+                curX = bx + (adv % bw);
+              } else {
+                while (rem > 0) {
+                  const n = Math.min(rem, endX - curX);
+                  dst.fill(0, curY * strideW + curX, curY * strideW + curX + n);
+                  rem -= n; curX += n;
+                  if (curX === endX) { curX = bx; curY++; }
+                }
+              }
+            } else if (tag === 0x80) {
+              let rem = (b & 0x3f) + 2;
+              const sym = payload[rp++];
+              if (outIdx + rem > total) rem = total - outIdx;
+              outIdx += rem;
+              while (rem > 0) {
+                const n = Math.min(rem, endX - curX);
+                const p = curY * strideW + curX;
+                if (xorMode) { for (let k = 0; k < n; k++) dst[p + k] ^= sym; }
+                else dst.fill(sym, p, p + n);
+                rem -= n; curX += n;
+                if (curX === endX) { curX = bx; curY++; }
+              }
+            } else if (b !== 0xff) {
+              const lo = payload[rp++];
+              let rem = (((b & 0x3f) << 8) | lo) + 66;
+              if (outIdx + rem > total) rem = total - outIdx;
+              outIdx += rem;
+              if (xorMode) {
+                const adv = (curX - bx) + rem;
+                curY += Math.floor(adv / bw);
+                curX = bx + (adv % bw);
+              } else {
+                while (rem > 0) {
+                  const n = Math.min(rem, endX - curX);
+                  dst.fill(0, curY * strideW + curX, curY * strideW + curX + n);
+                  rem -= n; curX += n;
+                  if (curX === endX) { curX = bx; curY++; }
+                }
+              }
+            } else {
+              const sym = payload[rp++];
+              let rem = payload[rp++] | (payload[rp++] << 8);
+              if (outIdx + rem > total) rem = total - outIdx;
+              outIdx += rem;
+              while (rem > 0) {
+                const n = Math.min(rem, endX - curX);
+                const p = curY * strideW + curX;
+                if (xorMode) { if (sym !== 0) for (let k = 0; k < n; k++) dst[p + k] ^= sym; }
+                else dst.fill(sym, p, p + n);
+                rem -= n; curX += n;
+                if (curX === endX) { curX = bx; curY++; }
+              }
+            }
+          }
+        }
+
+        function decodeVwaFrameToCanvas(atlas, clipName, dirIdx, frameIdx, targetCanvas, tintHex) {
+          const clip = atlas.clipByName.get(clipName);
+          if (!clip) return false;
+          const fullN = atlas.fullDirCount;
+          const normDir = ((dirIdx % fullN) + fullN) % fullN;
+          const half = fullN >> 1;
+          const mirrored = atlas.halfCircle && normDir > half;
+          const storedDir = mirrored ? fullN - normDir : Math.min(normDir, atlas.storedDirCount - 1);
+          const f = ((frameIdx % clip.frameCount) + clip.frameCount) % clip.frameCount;
+          const trackBase = clip.firstFrameIndex + storedDir * clip.frameCount;
+          const scr = atlas.scratch;
+          const sameTrack = atlas.lastClip === clip.firstFrameIndex && atlas.lastDir === storedDir;
+          if (!(sameTrack && atlas.lastFrame === f)) {
+            let startF = f;
+            if (atlas.frames[trackBase + f].isXorDelta) {
+              if (sameTrack && atlas.lastFrame >= 0 && atlas.lastFrame < f) {
+                let k = f;
+                while (k > atlas.lastFrame && atlas.frames[trackBase + k].isXorDelta) k--;
+                startF = (!atlas.frames[trackBase + k].isXorDelta && k > atlas.lastFrame) ? k : atlas.lastFrame + 1;
+              } else {
+                let k = f;
+                while (k > 0 && atlas.frames[trackBase + k].isXorDelta) k--;
+                startF = k;
+              }
+            }
+            for (let i = startF; i <= f; i++) {
+              const fm = atlas.frames[trackBase + i];
+              if (!fm.isXorDelta) scr.fill(0);
+              if (fm.bboxW > 0 && fm.bboxH > 0) {
+                decodeRle6RectInto(atlas.payload, fm.payloadOffset, fm.payloadLen, scr, atlas.cellW, fm.bboxX, fm.bboxY, fm.bboxW, fm.bboxH, fm.isXorDelta);
+              }
+            }
+            atlas.lastClip = clip.firstFrameIndex;
+            atlas.lastDir = storedDir;
+            atlas.lastFrame = f;
+          }
+
+          if (targetCanvas.width !== atlas.cellW || targetCanvas.height !== atlas.cellH) {
+            targetCanvas.width = atlas.cellW;
+            targetCanvas.height = atlas.cellH;
+          }
+          const ctx = targetCanvas.getContext('2d');
+          const img = ctx.createImageData(atlas.cellW, atlas.cellH);
+          const out32 = new Uint32Array(img.data.buffer);
+          const pal32 = mirrored ? atlas.pal32Mirror : atlas.pal32Normal;
+          let tint32 = 0;
+          if (tintHex) {
+            const tr = parseInt(tintHex.slice(1, 3), 16);
+            const tg = parseInt(tintHex.slice(3, 5), 16);
+            const tb = parseInt(tintHex.slice(5, 7), 16);
+            tint32 = IS_LE ? ((255 << 24) | (tb << 16) | (tg << 8) | tr) >>> 0 : ((tr << 24) | (tg << 16) | (tb << 8) | 255) >>> 0;
+          }
+          const w = atlas.cellW, h = atlas.cellH;
+          for (let y = 0; y < h; y++) {
+            const row = y * w;
+            for (let x = 0; x < w; x++) {
+              const p = scr[row + (mirrored ? (w - 1 - x) : x)];
+              out32[row + x] = p === 0 ? 0 : (tint32 || pal32[p]);
+            }
+          }
+          ctx.putImageData(img, 0, 0);
+          return true;
+        }
+
+        // Pack storage & preload all 5 .vwa packs
+        const packs = new Map(); // heroKey -> { action, town, sockets, status, err }
+        const spriteScratch = document.createElement('canvas');
+        const tintScratch = document.createElement('canvas');
+
+        async function loadPack(hero) {
+          const entry = { action: null, town: null, sockets: null, status: 'loading', err: null };
+          packs.set(hero.key, entry);
+          try {
+            const [aRes, tRes, sRes] = await Promise.all([
+              fetch(hero.actionFile),
+              fetch(hero.townFile),
+              fetch(hero.socketsFile),
+            ]);
+            if (!aRes.ok) throw new Error(`${hero.actionFile} HTTP ${aRes.status}`);
+            if (!tRes.ok) throw new Error(`${hero.townFile} HTTP ${tRes.status}`);
+            const [aBuf, tBuf, sockets] = await Promise.all([
+              aRes.arrayBuffer(),
+              tRes.arrayBuffer(),
+              sRes.ok ? sRes.json() : Promise.resolve(null),
+            ]);
+            entry.action = decodeVwaAtlas(new Uint8Array(aBuf));
+            entry.town = decodeVwaAtlas(new Uint8Array(tBuf));
+            entry.sockets = sockets;
+            entry.status = 'ready';
+          } catch (err) {
+            entry.status = 'error';
+            entry.err = String(err && err.message ? err.message : err);
+            console.error('[SideCombatReview]', hero.key, entry.err);
+          }
+          updateChrome();
+        }
+
+        // Honest clip resolver: uses real baked clip when present, clearly flags proxy fallback on v2 packs
+        function resolveClip(pack, logicalClip, frameHint) {
+          if (pack?.action?.clipByName.has(logicalClip)) {
+            return { atlas: pack.action, name: logicalClip, isProxy: false, forcedFrame: -1 };
+          }
+          if (logicalClip === 'charge_loop') {
+            return { atlas: pack?.action, name: 'atk_heavy_finisher', isProxy: true, forcedFrame: 0 };
+          }
+          if (logicalClip === 'dash_attack') {
+            if (frameHint <= 1 && pack?.town?.clipByName.has('run')) {
+              return { atlas: pack.town, name: 'run', isProxy: true, forcedFrame: frameHint === 0 ? 1 : 3 };
+            }
+            return { atlas: pack?.action, name: 'atk_combo_1', isProxy: true, forcedFrame: frameHint <= 3 ? 2 : 3 };
+          }
+          return { atlas: pack?.action, name: 'atk_combo_1', isProxy: true, forcedFrame: 0 };
+        }
+
+        // =====================================================================
+        // 3. Crisp Borderless Pixel Helpers (Duelyst Slate Arena, Zero #000000)
+        // =====================================================================
+        function pxRect(ctx, x, y, w, h, col) {
+          ctx.fillStyle = col;
+          ctx.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
+        }
+
+        function pxLine(ctx, x0, y0, x1, y1, col, thickness = 1) {
+          let ix0 = Math.round(x0), iy0 = Math.round(y0);
+          const ix1 = Math.round(x1), iy1 = Math.round(y1);
+          const dx = Math.abs(ix1 - ix0), dy = Math.abs(iy1 - iy0);
+          const sx = ix0 < ix1 ? 1 : -1, sy = iy0 < iy1 ? 1 : -1;
+          let err = dx - dy;
+          ctx.fillStyle = col;
+          const r = Math.floor(thickness / 2);
+          while (true) {
+            ctx.fillRect(ix0 - r, iy0 - r, thickness, thickness);
+            if (ix0 === ix1 && iy0 === iy1) break;
+            const e2 = 2 * err;
+            if (e2 > -dy) { err -= dy; ix0 += sx; }
+            if (e2 < dx) { err += dx; iy0 += sy; }
+          }
+        }
+
+        function pxEllipse(ctx, cx, cy, rx, ry, col) {
+          ctx.fillStyle = col;
+          const ryi = Math.round(ry), rxi = Math.round(rx);
+          for (let y = -ryi; y <= ryi; y++) {
+            const ny = ry > 0 ? y / ry : 0;
+            const hw = Math.floor(rxi * Math.sqrt(Math.max(0, 1 - ny * ny)));
+            if (hw > 0) ctx.fillRect(Math.round(cx - hw), Math.round(cy + y), hw * 2, 1);
+          }
+        }
+
+        function drawArenaBackdrop(ctx, accentHex, kind) {
+          // Cool Duelyst slate backdrop (#141822) — crisp readability, zero #000000
+          const g = ctx.createLinearGradient(0, 0, 0, STAGE_H);
+          g.addColorStop(0, '#141822');
+          g.addColorStop(0.76, '#1a202f');
+          g.addColorStop(1, '#151a25');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+
+          // Subtle Duelyst-style background architectural monoliths (low contrast)
+          for (let x = 22; x < STAGE_W; x += 58) {
+            pxRect(ctx, x, 26, 16, GROUND_Y - 26, '#181d2a');
+            pxRect(ctx, x, 26, 1, GROUND_Y - 26, '#232b3d');
+          }
+
+          // Subtle rim glow band behind hero center so dark clothes pop cleanly
+          const rimX = kind === 'attack' ? 96 : 140;
+          const rg = ctx.createRadialGradient(rimX, GROUND_Y - 56, 8, rimX, GROUND_Y - 56, 92);
+          rg.addColorStop(0, kind === 'attack' ? 'rgba(108, 229, 194, 0.11)' : 'rgba(242, 122, 114, 0.10)');
+          rg.addColorStop(1, 'rgba(20, 24, 34, 0)');
+          ctx.fillStyle = rg;
+          ctx.fillRect(0, 0, STAGE_W, GROUND_Y);
+
+          // Subtle floor deck & tactical Duelyst lane ticks
+          pxRect(ctx, 0, GROUND_Y, STAGE_W, STAGE_H - GROUND_Y, '#1d2434');
+          pxRect(ctx, 0, GROUND_Y, STAGE_W, 1, '#586a8c');
+          pxRect(ctx, 0, GROUND_Y + 1, STAGE_W, 1, '#313d56');
+          for (let x = 16; x < STAGE_W; x += 28) {
+            pxRect(ctx, x, GROUND_Y + 6, 14, 1, '#2d374e');
+            pxRect(ctx, x + 7, GROUND_Y - 2, 1, 2, '#3a4763');
+          }
+
+          // Subtle accent pillar edges (wall-bounce boundary cue)
+          pxRect(ctx, 0, GROUND_Y - 82, 2, 82, '#2d3850');
+          pxRect(ctx, STAGE_W - 2, GROUND_Y - 82, 2, 82, '#2d3850');
+          pxRect(ctx, kind === 'attack' ? 0 : STAGE_W - 2, GROUND_Y - 28, 2, 28, accentHex);
+        }
+
+        function drawMultiBandCrescent(ctx, cx, cy, r, a0, a1, thick, colors, life01) {
+          const steps = 40;
+          const bands = [
+            { col: colors.outer, wMul: 1.0, rOff: -1 },
+            { col: colors.mid, wMul: 0.62, rOff: 1 },
+            { col: colors.core, wMul: 0.30, rOff: 3 },
+          ];
+          const fadeScale = Math.min(1, life01 * 1.45);
+          ctx.save();
+          ctx.translate(Math.round(cx), Math.round(cy));
+          for (const band of bands) {
+            ctx.fillStyle = band.col;
+            for (let i = 0; i <= steps; i++) {
+              const t = i / steps;
+              const taper = Math.sin(t * Math.PI);
+              if (taper < 0.08) continue;
+              const ang = a0 + (a1 - a0) * t;
+              const rad = r + band.rOff + taper * 2;
+              const w = Math.max(1, Math.round(thick * band.wMul * taper * fadeScale));
+              const px = Math.round(Math.cos(ang) * rad);
+              const py = Math.round(Math.sin(ang) * rad);
+              ctx.fillRect(px - Math.floor(w / 2), py - Math.floor(w / 2), w, w);
+            }
+          }
+          ctx.restore();
+        }
+
+        function drawDashLance(ctx, x, y, len, colors, tick) {
+          const jit = (tick % 2) ? 1 : -1;
+          for (let i = 0; i < len; i += 2) {
+            const t = i / len;
+            const hh = Math.max(1, Math.round((1 - t) * 7));
+            pxRect(ctx, x + i, y - hh, 2, hh * 2, colors.outer);
+            if (hh >= 3) pxRect(ctx, x + i, y - Math.floor(hh * 0.55), 2, Math.max(2, hh), colors.mid);
+            if (t > 0.22 && hh >= 2) pxRect(ctx, x + i, y - 1, 2, 2, colors.core);
+          }
+          pxRect(ctx, x + 14, y - 8 + jit, 9, 2, colors.mid);
+          pxRect(ctx, x + 14, y + 7 - jit, 9, 2, colors.mid);
+          pxRect(ctx, x + len - 3, y - 2, 8, 4, colors.core);
+        }
+
+        function drawChargeWindAndRing(ctx, cx, fy, tick, colors) {
+          // Ground wind ring
+          const rx = 26 + ((tick % 3) * 4);
+          for (let a = 0; a < 24; a++) {
+            const ang = (a / 24) * Math.PI * 2;
+            const px = Math.round(cx + Math.cos(ang) * rx);
+            const py = Math.round(fy - 1 + Math.sin(ang) * 6);
+            pxRect(ctx, px, py, (a % 3 === 0) ? 4 : 2, 2, a % 2 === 0 ? colors.mid : colors.outer);
+          }
+          // Orbiting diamond sigils behind/around torso
+          for (let m = 0; m < 4; m++) {
+            const ang = (m / 4) * Math.PI * 2 + tick * 0.42;
+            const mx = Math.round(cx + Math.cos(ang) * 38);
+            const my = Math.round(fy - 54 + Math.sin(ang) * 26);
+            pxRect(ctx, mx - 2, my - 2, 5, 5, colors.mid);
+            pxRect(ctx, mx - 1, my - 1, 2, 2, colors.core);
+          }
+          // Horizontal billowing wind ribbons flying backward (-X)
+          for (let r = 0; r < 5; r++) {
+            const ry = fy - 18 - r * 17 + ((tick + r) % 3) * 2 - 2;
+            const len = 24 + (r % 3) * 14;
+            const phase = ((tick * 15 + r * 23) % 40);
+            const sx = cx - 4 - phase;
+            if (sx < 12) continue;
+            pxRect(ctx, Math.max(6, sx - len), ry, Math.min(len, sx - 6), 2, r % 2 === 0 ? colors.core : colors.mid);
+            pxRect(ctx, Math.max(6, sx - Math.round(len * 0.65)), ry + 2, Math.round(len * 0.42), 1, colors.outer);
+          }
+          // Rising energy pixel motes
+          for (let m = 0; m < 6; m++) {
+            const mx = cx - 28 + ((m * 11 + tick * 5) % 56);
+            const my = fy - 6 - ((tick * 9 + m * 14) % 92);
+            pxRect(ctx, mx, my, 2, 4, m % 2 === 0 ? colors.core : colors.mid);
+          }
+        }
+
+        function drawStarburst(ctx, x, y, life01, colors, isCrit) {
+          if (life01 <= 0) return;
+          const shrink = Math.min(1, life01 * 1.3);
+          const r = Math.round((isCrit ? 24 : 16) * (0.55 + (1 - life01) * 0.55));
+          const rays = isCrit ? 8 : 6;
+          for (let i = 0; i < rays; i++) {
+            const ang = (i / rays) * Math.PI * 2 + 0.16;
+            const len = r * (i % 2 === 0 ? 1.0 : 0.52) * shrink;
+            if (len < 3) continue;
+            pxLine(ctx, x + Math.cos(ang) * 3, y + Math.sin(ang) * 3, x + Math.cos(ang) * len, y + Math.sin(ang) * len, i % 2 === 0 ? colors.core : colors.mid, i % 2 === 0 ? 3 : 2);
+          }
+          if (life01 > 0.3) {
+            const cr = Math.max(3, Math.round((isCrit ? 7 : 5) * shrink));
+            pxEllipse(ctx, x, y, cr, cr, '#f7fbff');
+          }
+        }
+
+        function drawHitDummy(ctx, d, tick) {
+          const cx = Math.round(d.x);
+          const fy = Math.round(GROUND_Y - Math.max(0, d.launchZ));
+          const flash = d.flashFrames > 0;
+          const colA = flash ? '#f5fbff' : '#5e6b87';
+          const colB = flash ? '#d8f4ff' : '#444e66';
+          const colHi = flash ? '#ffffff' : '#94a5c2';
+          const core = flash ? '#fff6de' : '#f27a72';
+
+          // Contact shadow pinned to floor
+          const sh = Math.max(0.35, 1 - d.launchZ / 120);
+          pxEllipse(ctx, cx, GROUND_Y + 1, Math.round(15 * sh), Math.round(3 * sh), '#2c364d');
+
+          let rot = 0;
+          let lean = 0;
+          let crouch = 0;
+          if (d.state === 'hit') { lean = 6; crouch = 2; }
+          else if (d.state === 'stagger') { lean = 10; crouch = 4; }
+          else if (d.state === 'launch_fly') { rot = 0.8 + Math.sin(tick * 0.8) * 0.35; }
+          else { crouch = tick % 2; }
+
+          ctx.save();
+          if (Math.abs(rot) > 0.02) {
+            const py = fy - 34;
+            ctx.translate(cx, py);
+            ctx.rotate(rot);
+            ctx.translate(-cx, -py);
+          }
+
+          const hipY = fy - 32 + crouch;
+          const shY = hipY - 24;
+          const shX = cx + lean;
+
+          // Legs (borderless, crisp L>=42)
+          pxLine(ctx, cx - 5, hipY, cx - 9, fy - 4, colB, 6);
+          pxLine(ctx, cx + 5, hipY, cx + 9, fy - 4, colA, 6);
+          pxRect(ctx, cx - 13, fy - 5, 9, 5, colB);
+          pxRect(ctx, cx + 5, fy - 5, 10, 5, colA);
+
+          // Torso armor
+          pxRect(ctx, shX - 10, shY, 20, 25, colA);
+          pxRect(ctx, shX - 10, shY, 20, 4, colHi);
+          pxRect(ctx, shX + 2, shY + 2, 8, 21, colB);
+          pxRect(ctx, shX - 15, shY - 2, 7, 10, colHi);
+          pxRect(ctx, shX + 8, shY - 2, 7, 10, colA);
+          pxRect(ctx, shX - 4, shY + 8, 8, 5, core);
+
+          // Visor head
+          pxRect(ctx, shX - 6, shY - 13, 13, 12, colA);
+          pxRect(ctx, shX - 6, shY - 13, 13, 3, colHi);
+          pxRect(ctx, shX - 5, shY - 8, 6, 3, core);
+
+          // Arms
+          const flail = d.state === 'launch_fly' || d.state === 'stagger';
+          pxLine(ctx, shX - 12, shY + 6, shX - (flail ? 20 : 16), shY + (flail ? -8 : 16), colB, 5);
+          pxLine(ctx, shX + 12, shY + 6, shX + (flail ? 19 : 14), shY + (flail ? -6 : 15), colA, 5);
+          ctx.restore();
+        }
+
+        function drawIncomingStrikeBolt(ctx, x, y) {
+          pxRect(ctx, x - 6, y - 5, 22, 10, '#cf5c6e');
+          pxRect(ctx, x - 11, y - 3, 24, 6, '#f27a72');
+          pxRect(ctx, x - 13, y - 1, 10, 2, '#fff4e0');
+          pxRect(ctx, x + 15, y - 4, 6, 2, '#f27a72');
+          pxRect(ctx, x + 18, y + 2, 7, 2, '#9c70e8');
+        }
+
+        function drawVwaSprite(ctx, atlas, clipName, frameIdx, anchorX, anchorY, solidTint, alpha = 1) {
+          if (!atlas) return false;
+          const ok = decodeVwaFrameToCanvas(atlas, clipName, SIDE_DIR_IDX, frameIdx, solidTint ? tintScratch : spriteScratch, solidTint);
+          if (!ok) return false;
+          const srcCanvas = solidTint ? tintScratch : spriteScratch;
+          const dx = Math.round(anchorX - atlas.pivotX);
+          // Slight 5px lift keeps baked soles seated squarely on the crisp floor strip
+          const dy = Math.round(anchorY - 5 - atlas.pivotY);
+          ctx.save();
+          if (alpha < 0.999) ctx.globalAlpha = alpha;
+          ctx.drawImage(srcCanvas, dx, dy);
+          ctx.restore();
+          return true;
+        }
+
+        // =====================================================================
+        // 4. Two Independent Auto-Looping Carousel Simulations
+        // =====================================================================
+        function spawnDust(list, x, y, count, col) {
+          for (let i = 0; i < count; i++) {
+            list.push({
+              x: x + (Math.random() - 0.5) * 14,
+              y: y - Math.random() * 4,
+              vx: (Math.random() - 0.5) * 72,
+              vy: -16 - Math.random() * 42,
+              size: (i % 2 === 0) ? 3 : 2,
+              col,
+              life: 0.28 + Math.random() * 0.2,
+            });
+          }
+        }
+
+        function createAttackSim() {
+          return {
+            moveIdx: 0,
+            playing: true,
+            speed: 1,
+            t: 0,
+            frameIdx: 0,
+            frameCount: 8,
+            isProxy: false,
+            hitstopFrames: 0,
+            hitstopAcc: 0,
+            shakeAmp: 0,
+            shakePhase: 0,
+            shakeX: 0,
+            shakeY: 0,
+            tick: 0,
+            tickAcc: 0,
+            hitFired: false,
+            heroX: 102,
+            echoes: [],
+            echoTimer: 0,
+            dummy: { x: 196, vx: 0, launchZ: 0, launchVz: 0, state: 'idle', stateTimer: 0, flashFrames: 0, hasBounced: false },
+            slash: { active: false, life: 0, maxLife: 0.2, x: 0, y: 0, r: 50, a0: -1.2, a1: 0.8, thick: 12, kind: 'arc' },
+            star: { active: false, life: 0, maxLife: 0.2, x: 0, y: 0, crit: false },
+            particles: [],
+          };
+        }
+
+        function createHitSim() {
+          return {
+            moveIdx: 0,
+            playing: true,
+            speed: 1,
+            t: 0,
+            frameIdx: 0,
+            frameCount: 4,
+            hitstopFrames: 0,
+            hitstopAcc: 0,
+            shakeAmp: 0,
+            shakePhase: 0,
+            shakeX: 0,
+            shakeY: 0,
+            tick: 0,
+            tickAcc: 0,
+            hitFired: false,
+            heroX: 146,
+            vx: 0,
+            launchZ: 0,
+            launchVz: 0,
+            hasBounced: false,
+            flashFrames: 0,
+            bolt: { active: false, x: 242, y: 112 },
+            star: { active: false, life: 0, maxLife: 0.2, x: 0, y: 0, crit: false },
+            particles: [],
+          };
+        }
+
+        const atkSim = createAttackSim();
+        const hitSim = createHitSim();
+        let activeHeroKey = '597';
+        let frozenForProof = false;
+
+        function resetAttackMove(idx) {
+          atkSim.moveIdx = ((idx % ATTACK_MOVES.length) + ATTACK_MOVES.length) % ATTACK_MOVES.length;
+          const mv = ATTACK_MOVES[atkSim.moveIdx];
+          atkSim.t = 0;
+          atkSim.frameIdx = 0;
+          atkSim.hitstopFrames = 0;
+          atkSim.hitstopAcc = 0;
+          atkSim.shakeAmp = 0;
+          atkSim.shakeX = 0;
+          atkSim.shakeY = 0;
+          atkSim.hitFired = false;
+          atkSim.echoes.length = 0;
+          atkSim.echoTimer = 0;
+          atkSim.slash.active = false;
+          atkSim.star.active = false;
+          atkSim.particles.length = 0;
+          atkSim.heroX = mv.clip === 'dash_attack' ? 56 : mv.clip === 'charge_loop' ? 124 : 102;
+          atkSim.dummy = {
+            x: mv.clip === 'dash_attack' ? 204 : mv.clip === 'charge_loop' ? 214 : 184,
+            vx: 0, launchZ: 0, launchVz: 0, state: 'idle', stateTimer: 0, flashFrames: 0, hasBounced: false,
+          };
+          updateChrome();
+        }
+
+        function resetHitMove(idx) {
+          hitSim.moveIdx = ((idx % HIT_MOVES.length) + HIT_MOVES.length) % HIT_MOVES.length;
+          const mv = HIT_MOVES[hitSim.moveIdx];
+          hitSim.t = 0;
+          hitSim.frameIdx = 0;
+          hitSim.hitstopFrames = 0;
+          hitSim.hitstopAcc = 0;
+          hitSim.shakeAmp = 0;
+          hitSim.shakeX = 0;
+          hitSim.shakeY = 0;
+          hitSim.hitFired = false;
+          hitSim.heroX = mv.clip === 'launch_fly' || mv.clip === 'death' ? 164 : 146;
+          hitSim.vx = 0;
+          hitSim.launchZ = 0;
+          hitSim.launchVz = 0;
+          hitSim.hasBounced = false;
+          hitSim.flashFrames = 0;
+          hitSim.bolt = { active: Boolean(mv.hasBolt), x: 248, y: GROUND_Y - 54 };
+          hitSim.star.active = false;
+          hitSim.particles.length = 0;
+          if (mv.clip === 'knockdown' || mv.clip === 'getup') {
+            hitSim.heroX = 140;
+          }
+          updateChrome();
+        }
+
+        function pickPlannedFrame(plan, t, fallbackCount, fps) {
+          if (!plan) {
+            return Math.floor(t * fps) % Math.max(1, fallbackCount);
+          }
+          let acc = 0;
+          for (let i = 0; i < plan.length; i++) {
+            acc += plan[i].dur;
+            if (t < acc) return Math.min(fallbackCount - 1, plan[i].f);
+          }
+          return Math.min(fallbackCount - 1, plan[plan.length - 1].f);
+        }
+
+        function stepAttackSim(rawDt) {
+          const dt = Math.min(0.05, rawDt) * atkSim.speed;
+          const hero = HERO_MAP.get(activeHeroKey) || HEROES[0];
+          const mv = ATTACK_MOVES[atkSim.moveIdx];
+
+          if (atkSim.shakeAmp > 0.05) {
+            atkSim.shakePhase += dt * 165;
+            atkSim.shakeAmp *= Math.exp(-11 * dt);
+            atkSim.shakeX = Math.cos(atkSim.shakePhase) * atkSim.shakeAmp;
+            atkSim.shakeY = Math.sin(atkSim.shakePhase * 1.35) * atkSim.shakeAmp * 0.55;
+          } else {
+            atkSim.shakeAmp = 0; atkSim.shakeX = 0; atkSim.shakeY = 0;
+          }
+
+          // Crisp 0fps hitstop freeze (2f-5f @ 60Hz)
+          if (atkSim.hitstopFrames > 0) {
+            atkSim.hitstopAcc += dt;
+            while (atkSim.hitstopFrames > 0 && atkSim.hitstopAcc >= HITSTOP_DT) {
+              atkSim.hitstopAcc -= HITSTOP_DT;
+              atkSim.hitstopFrames--;
+            }
+            return;
+          }
+
+          atkSim.t += dt;
+          if (atkSim.slash.active) { atkSim.slash.life -= dt; if (atkSim.slash.life <= 0) atkSim.slash.active = false; }
+          if (atkSim.star.active) { atkSim.star.life -= dt; if (atkSim.star.life <= 0) atkSim.star.active = false; }
+
+          for (let i = atkSim.particles.length - 1; i >= 0; i--) {
+            const p = atkSim.particles[i];
+            p.life -= dt;
+            if (p.life <= 0) { atkSim.particles.splice(i, 1); continue; }
+            p.vy += 240 * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            if (p.y > GROUND_Y) { p.y = GROUND_Y; p.vy *= -0.3; p.vx *= 0.6; }
+          }
+
+          for (let i = atkSim.echoes.length - 1; i >= 0; i--) {
+            atkSim.echoes[i].life -= dt;
+            if (atkSim.echoes[i].life <= 0) atkSim.echoes.splice(i, 1);
+          }
+
+          // Stepped pixel cadence tick
+          atkSim.tickAcc += dt;
+          const stepInt = 1 / Math.max(4, mv.fps);
+          while (atkSim.tickAcc >= stepInt) {
+            atkSim.tickAcc -= stepInt;
+            atkSim.tick++;
+          }
+
+          const pack = packs.get(activeHeroKey);
+          const realClip = pack?.action?.clipByName.get(mv.clip);
+          const fc = realClip ? realClip.frameCount : (mv.clip === 'charge_loop' ? 8 : 6);
+          atkSim.frameCount = fc;
+          atkSim.isProxy = !realClip;
+
+          if (mv.clip === 'charge_loop') {
+            atkSim.frameIdx = Math.floor(atkSim.t * mv.fps) % fc;
+          } else {
+            atkSim.frameIdx = pickPlannedFrame(mv.framePlan, atkSim.t, fc, mv.fps);
+            if (mv.clip === 'dash_attack') {
+              if (atkSim.t >= 0.14 && atkSim.t < 0.36) {
+                const u = (atkSim.t - 0.14) / 0.22;
+                atkSim.heroX = 64 + (1 - Math.pow(1 - u, 3)) * 88;
+                atkSim.echoTimer += dt;
+                if (atkSim.echoTimer >= 0.024 || atkSim.echoes.length === 0) {
+                  atkSim.echoTimer = 0;
+                  atkSim.echoes.unshift({ x: atkSim.heroX - 10, frame: atkSim.frameIdx, life: 0.32 });
+                  if (atkSim.echoes.length > 4) atkSim.echoes.pop();
+                }
+              } else if (atkSim.t >= 0.36) {
+                atkSim.heroX = 152;
+              }
+            }
+            if (!atkSim.hitFired && atkSim.frameIdx >= (mv.peakFrame ?? 2)) {
+              atkSim.hitFired = true;
+              const s = mv.slash;
+              atkSim.slash = {
+                active: true,
+                life: s.life,
+                maxLife: s.life,
+                x: atkSim.heroX + s.xOff,
+                y: GROUND_Y - s.yOff,
+                r: s.r,
+                a0: s.a0,
+                a1: s.a1,
+                thick: s.thick,
+                kind: s.kind,
+              };
+              atkSim.star = {
+                active: true,
+                life: mv.heavy ? 0.24 : 0.16,
+                maxLife: mv.heavy ? 0.24 : 0.16,
+                x: atkSim.dummy.x - 6,
+                y: GROUND_Y - 52,
+                crit: mv.heavy,
+              };
+              atkSim.dummy.flashFrames = mv.heavy ? 4 : 2;
+              atkSim.dummy.vx = mv.kbVx;
+              if (mv.launchVz > 0) {
+                atkSim.dummy.launchVz = mv.launchVz;
+                atkSim.dummy.launchZ = 2;
+                atkSim.dummy.state = 'launch_fly';
+                atkSim.dummy.hasBounced = false;
+              } else {
+                atkSim.dummy.state = mv.heavy ? 'stagger' : 'hit';
+                atkSim.dummy.stateTimer = 0.28;
+              }
+              atkSim.shakeAmp = mv.shake;
+              atkSim.shakePhase = 0;
+              atkSim.hitstopFrames = mv.hitstop;
+              atkSim.hitstopAcc = 0;
+              spawnDust(atkSim.particles, atkSim.dummy.x, GROUND_Y, mv.heavy ? 9 : 5, hero.colors.mid);
+            }
+          }
+
+          // Step hit dummy ballistics (ZERO 2D squashing)
+          const d = atkSim.dummy;
+          if (d.flashFrames > 0) d.flashFrames--;
+          if (d.state === 'launch_fly' || d.launchZ > 0 || d.launchVz !== 0) {
+            d.launchVz -= GRAVITY * dt;
+            d.launchZ += d.launchVz * dt;
+            if (d.launchZ <= 0) {
+              const imp = Math.abs(d.launchVz);
+              d.launchZ = 0;
+              if (!d.hasBounced && imp > 110) {
+                d.launchVz = imp * 0.36;
+                d.hasBounced = true;
+                spawnDust(atkSim.particles, d.x, GROUND_Y, 6, '#c6d2e8');
+              } else {
+                d.launchVz = 0;
+                d.state = 'hit';
+                d.stateTimer = 0.2;
+              }
+            }
+          } else if (d.stateTimer > 0) {
+            d.stateTimer -= dt;
+            if (d.stateTimer <= 0) d.state = 'idle';
+          }
+          if (Math.abs(d.vx) > 4) {
+            d.x += d.vx * dt;
+            d.vx *= Math.max(0, 1 - (d.launchZ > 0 ? 1.0 : 5.6) * dt);
+            if (d.x > WALL_RIGHT - 16) {
+              d.x = WALL_RIGHT - 16;
+              d.vx = d.vx > 90 ? -d.vx * 0.4 : 0;
+            }
+          }
+
+          if (atkSim.t >= mv.dur) {
+            resetAttackMove(atkSim.moveIdx + 1);
+          }
+        }
+
+        function stepHitSim(rawDt) {
+          const dt = Math.min(0.05, rawDt) * hitSim.speed;
+          const mv = HIT_MOVES[hitSim.moveIdx];
+
+          if (hitSim.shakeAmp > 0.05) {
+            hitSim.shakePhase += dt * 165;
+            hitSim.shakeAmp *= Math.exp(-11 * dt);
+            hitSim.shakeX = Math.cos(hitSim.shakePhase) * hitSim.shakeAmp;
+            hitSim.shakeY = Math.sin(hitSim.shakePhase * 1.35) * hitSim.shakeAmp * 0.55;
+          } else {
+            hitSim.shakeAmp = 0; hitSim.shakeX = 0; hitSim.shakeY = 0;
+          }
+
+          if (hitSim.hitstopFrames > 0) {
+            hitSim.hitstopAcc += dt;
+            while (hitSim.hitstopFrames > 0 && hitSim.hitstopAcc >= HITSTOP_DT) {
+              hitSim.hitstopAcc -= HITSTOP_DT;
+              hitSim.hitstopFrames--;
+            }
+            return;
+          }
+
+          hitSim.t += dt;
+          if (hitSim.star.active) { hitSim.star.life -= dt; if (hitSim.star.life <= 0) hitSim.star.active = false; }
+          if (hitSim.flashFrames > 0) hitSim.flashFrames--;
+
+          for (let i = hitSim.particles.length - 1; i >= 0; i--) {
+            const p = hitSim.particles[i];
+            p.life -= dt;
+            if (p.life <= 0) { hitSim.particles.splice(i, 1); continue; }
+            p.vy += 240 * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            if (p.y > GROUND_Y) { p.y = GROUND_Y; p.vy *= -0.3; p.vx *= 0.6; }
+          }
+
+          hitSim.tickAcc += dt;
+          const stepInt = 1 / Math.max(4, mv.fps);
+          while (hitSim.tickAcc >= stepInt) {
+            hitSim.tickAcc -= stepInt;
+            hitSim.tick++;
+          }
+
+          const pack = packs.get(activeHeroKey);
+          const realClip = pack?.action?.clipByName.get(mv.clip);
+          const fc = realClip ? realClip.frameCount : 6;
+          hitSim.frameCount = fc;
+
+          if (hitSim.bolt.active && !hitSim.hitFired) {
+            hitSim.bolt.x -= 640 * dt;
+          }
+          if (mv.hasBolt && !hitSim.hitFired && (hitSim.t >= mv.boltAt || hitSim.bolt.x <= hitSim.heroX + 16)) {
+            hitSim.hitFired = true;
+            hitSim.bolt.active = false;
+            hitSim.flashFrames = mv.flashFrames;
+            hitSim.vx = mv.kbVx;
+            hitSim.launchVz = mv.launchVz;
+            if (mv.launchVz > 0) hitSim.launchZ = 2;
+            hitSim.star = {
+              active: true,
+              life: 0.18,
+              maxLife: 0.18,
+              x: hitSim.heroX + 10,
+              y: GROUND_Y - 52,
+              crit: mv.clip === 'launch_fly' || mv.clip === 'death',
+            };
+            hitSim.shakeAmp = mv.clip === 'launch_fly' || mv.clip === 'death' ? 4.8 : 2.8;
+            hitSim.shakePhase = 0;
+            hitSim.hitstopFrames = mv.hitstop;
+            hitSim.hitstopAcc = 0;
+            spawnDust(hitSim.particles, hitSim.heroX, GROUND_Y, 8, '#f27a72');
+          }
+
+          // Hero parabolic bounce & knockback (ZERO 2D squashing!)
+          if (hitSim.launchZ > 0 || hitSim.launchVz !== 0) {
+            hitSim.launchVz -= GRAVITY * dt;
+            hitSim.launchZ += hitSim.launchVz * dt;
+            if (hitSim.launchZ <= 0) {
+              const imp = Math.abs(hitSim.launchVz);
+              hitSim.launchZ = 0;
+              if (!hitSim.hasBounced && imp > 115) {
+                hitSim.launchVz = imp * 0.36;
+                hitSim.hasBounced = true;
+                spawnDust(hitSim.particles, hitSim.heroX, GROUND_Y, 7, '#cfd8ea');
+              } else {
+                hitSim.launchVz = 0;
+              }
+            }
+          }
+          if (Math.abs(hitSim.vx) > 3) {
+            hitSim.heroX += hitSim.vx * dt;
+            hitSim.vx *= Math.max(0, 1 - (hitSim.launchZ > 0 ? 1.0 : 5.2) * dt);
+            if (hitSim.heroX < WALL_LEFT + 34) {
+              hitSim.heroX = WALL_LEFT + 34;
+              hitSim.vx = 0;
+            }
+          }
+
+          hitSim.frameIdx = pickPlannedFrame(mv.framePlan, hitSim.t, fc, mv.fps);
+
+          if (hitSim.t >= mv.dur) {
+            resetHitMove(hitSim.moveIdx + 1);
+          }
+        }
+
+        // =====================================================================
+        // 5. Render Both Crisp Pixel Stages
+        // =====================================================================
+        const atkCanvas = document.getElementById('canvas-attack');
+        const hitCanvas = document.getElementById('canvas-hit');
+
+        function renderAttackStage() {
+          const ctx = atkCanvas.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+          const hero = HERO_MAP.get(activeHeroKey) || HEROES[0];
+          const pack = packs.get(activeHeroKey);
+          const mv = ATTACK_MOVES[atkSim.moveIdx];
+
+          ctx.save();
+          ctx.translate(Math.round(atkSim.shakeX), Math.round(atkSim.shakeY));
+          drawArenaBackdrop(ctx, hero.colors.mid, 'attack');
+
+          const hX = Math.round(atkSim.heroX);
+          const hY = GROUND_Y;
+          pxEllipse(ctx, hX, GROUND_Y + 1, 18, 3, '#2b354b');
+
+          if (mv.clip === 'charge_loop') {
+            drawChargeWindAndRing(ctx, hX, GROUND_Y, atkSim.tick, hero.colors);
+          }
+
+          // Stepped solid-color dash echoes (4 crisp tiers, zero blurry alpha smear)
+          const echoCols = hero.colors.echo;
+          for (let i = atkSim.echoes.length - 1; i >= 0; i--) {
+            const e = atkSim.echoes[i];
+            const colIdx = Math.max(0, echoCols.length - 1 - i);
+            const res = resolveClip(pack, mv.clip, e.frame);
+            if (res.atlas) {
+              const f = res.forcedFrame >= 0 ? res.forcedFrame : e.frame;
+              drawVwaSprite(ctx, res.atlas, res.name, f, Math.round(e.x), GROUND_Y, echoCols[colIdx], i === 0 ? 0.92 : 0.78);
+            }
+          }
+
+          drawHitDummy(ctx, atkSim.dummy, atkSim.tick);
+
+          // Main hero sprite (pure d=4 side view)
+          const res = resolveClip(pack, mv.clip, atkSim.frameIdx);
+          if (res.atlas) {
+            const bob = mv.clip === 'charge_loop' && (atkSim.tick % 2 === 0) ? 1 : 0;
+            const f = res.forcedFrame >= 0 ? res.forcedFrame : atkSim.frameIdx;
+            drawVwaSprite(ctx, res.atlas, res.name, f, hX, hY + bob, null, 1);
+          } else {
+            pxRect(ctx, hX - 10, hY - 72, 20, 72, '#4f5d78');
+          }
+
+          // Sweeping 3-band crescent slash OR dash piercing lance
+          if (atkSim.slash.active) {
+            const l01 = Math.max(0, atkSim.slash.life / atkSim.slash.maxLife);
+            if (atkSim.slash.kind === 'lance') {
+              drawDashLance(ctx, atkSim.slash.x, atkSim.slash.y, atkSim.slash.r, hero.colors, atkSim.tick);
+            } else {
+              drawMultiBandCrescent(ctx, atkSim.slash.x, atkSim.slash.y, atkSim.slash.r, atkSim.slash.a0, atkSim.slash.a1, atkSim.slash.thick, hero.colors, l01);
+            }
+          }
+
+          if (atkSim.star.active) {
+            drawStarburst(ctx, atkSim.star.x, atkSim.star.y, atkSim.star.life / atkSim.star.maxLife, hero.colors, atkSim.star.crit);
+          }
+
+          for (const p of atkSim.particles) {
+            pxRect(ctx, p.x, p.y, p.size, p.size, p.col);
+          }
+
+          // Brief OLED-safe arena rim lift on heavy hitstop
+          if (atkSim.hitstopFrames >= 4) {
+            ctx.fillStyle = 'rgba(232, 245, 255, 0.14)';
+            ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+          }
+          ctx.restore();
+        }
+
+        function renderHitStage() {
+          const ctx = hitCanvas.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+          const pack = packs.get(activeHeroKey);
+          const mv = HIT_MOVES[hitSim.moveIdx];
+
+          ctx.save();
+          ctx.translate(Math.round(hitSim.shakeX), Math.round(hitSim.shakeY));
+          drawArenaBackdrop(ctx, '#f27a72', 'hit');
+
+          const hX = Math.round(hitSim.heroX);
+          const hY = Math.round(GROUND_Y - Math.max(0, hitSim.launchZ));
+          // Ground contact shadow stays anchored at floor line, shrinks subtly with altitude
+          const sh = Math.max(0.32, 1 - hitSim.launchZ / 120);
+          pxEllipse(ctx, hX, GROUND_Y + 1, Math.round(18 * sh), Math.round(3 * sh), '#2b354b');
+
+          if (hitSim.bolt.active) {
+            drawIncomingStrikeBolt(ctx, hitSim.bolt.x, hitSim.bolt.y);
+          }
+
+          // Hero sprite with crisp 1-2f hit flash (ZERO 2D squashing!)
+          const flashCol = hitSim.flashFrames > 0 ? '#f4fbff' : null;
+          if (pack?.action?.clipByName.has(mv.clip)) {
+            drawVwaSprite(ctx, pack.action, mv.clip, hitSim.frameIdx, hX, hY, flashCol, 1);
+          } else {
+            pxRect(ctx, hX - 10, hY - 72, 20, 72, '#4f5d78');
+          }
+
+          if (hitSim.star.active) {
+            drawStarburst(ctx, hitSim.star.x, hitSim.star.y, hitSim.star.life / hitSim.star.maxLife, { mid: '#f27a72', core: '#fff7e8' }, hitSim.star.crit);
+          }
+
+          for (const p of hitSim.particles) {
+            pxRect(ctx, p.x, p.y, p.size, p.size, p.col);
+          }
+
+          if (hitSim.hitstopFrames >= 4) {
+            ctx.fillStyle = 'rgba(255, 236, 232, 0.13)';
+            ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+          }
+          ctx.restore();
+        }
+
+        // =====================================================================
+        // 6. Clean Minimal DOM Wiring & Chrome Updates
+        // =====================================================================
+        function buildHeroBar() {
+          const bar = document.getElementById('hero-bar');
+          bar.innerHTML = '';
+          for (const h of HEROES) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `hero-pill ${h.key === activeHeroKey ? 'active' : ''}`;
+            btn.dataset.hero = h.key;
+            btn.innerHTML = `<span>${h.label}</span>${h.v3 ? '<span class="v3-badge">V3</span>' : ''}<span class="hero-name">${h.name}</span>`;
+            btn.addEventListener('click', () => selectHero(h.key));
+            bar.appendChild(btn);
+          }
+        }
+
+        function buildMoveStrips() {
+          const atkStrip = document.getElementById('atk-strip');
+          atkStrip.innerHTML = '';
+          ATTACK_MOVES.forEach((mv, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'move-chip';
+            btn.dataset.idx = String(idx);
+            btn.textContent = mv.label;
+            btn.addEventListener('click', () => resetAttackMove(idx));
+            atkStrip.appendChild(btn);
+          });
+
+          const hitStrip = document.getElementById('hit-strip');
+          hitStrip.innerHTML = '';
+          HIT_MOVES.forEach((mv, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'move-chip';
+            btn.dataset.idx = String(idx);
+            btn.textContent = mv.label;
+            btn.addEventListener('click', () => resetHitMove(idx));
+            hitStrip.appendChild(btn);
+          });
+        }
+
+        function selectHero(key) {
+          if (!HERO_MAP.has(key)) return;
+          activeHeroKey = key;
+          document.querySelectorAll('.hero-pill').forEach((el) => el.classList.toggle('active', el.dataset.hero === key));
+          resetAttackMove(atkSim.moveIdx);
+          resetHitMove(hitSim.moveIdx);
+          updateChrome();
+        }
+
+        function updateChrome() {
+          const hero = HERO_MAP.get(activeHeroKey) || HEROES[0];
+          const pack = packs.get(activeHeroKey);
+          const atkMv = ATTACK_MOVES[atkSim.moveIdx];
+          const hitMv = HIT_MOVES[hitSim.moveIdx];
+
+          // Mark v2 proxy badges honestly on attack move chips
+          document.querySelectorAll('#atk-strip .move-chip').forEach((btn, i) => {
+            btn.classList.toggle('active', i === atkSim.moveIdx);
+            const mv = ATTACK_MOVES[i];
+            const isReal = Boolean(pack?.action?.clipByName.has(mv.clip));
+            btn.innerHTML = isReal ? mv.label : `${mv.label}<span class="proxy-dot" title="v2暂代·待V3烘焙">*</span>`;
+          });
+          document.querySelectorAll('#hit-strip .move-chip').forEach((btn, i) => {
+            btn.classList.toggle('active', i === hitSim.moveIdx);
+          });
+
+          const atkSrc = document.getElementById('atk-source-pill');
+          if (pack?.status !== 'ready') {
+            atkSrc.textContent = '载入中';
+            atkSrc.className = 'card-meta-pill pill-proxy';
+          } else if (pack.action.clipByName.has(atkMv.clip)) {
+            atkSrc.textContent = hero.v3 ? 'V3 实烘' : 'v2 实烘';
+            atkSrc.className = 'card-meta-pill pill-real';
+          } else {
+            atkSrc.textContent = 'v2 暂代 · 待V3';
+            atkSrc.className = 'card-meta-pill pill-proxy';
+          }
+
+          document.getElementById('atk-hud-move').textContent = `${atkMv.clip} · ${atkSim.frameIdx + 1}/${atkSim.frameCount}`;
+          document.getElementById('atk-hud-timing').textContent = `${atkMv.fps}fps · ${atkMv.hold}`;
+          document.getElementById('atk-readout').textContent = `d=4 · ${atkSim.hitstopFrames}f顿帧`;
+
+          document.getElementById('hit-hud-move').textContent = `${hitMv.clip} · ${hitSim.frameIdx + 1}/${hitSim.frameCount}`;
+          document.getElementById('hit-hud-timing').textContent = `${hitMv.fps}fps · ${hitMv.hold}`;
+          document.getElementById('hit-readout').textContent = `d=4 · Z=${Math.round(hitSim.launchZ)}px`;
+
+          const atkPlay = document.getElementById('atk-play');
+          atkPlay.textContent = atkSim.playing ? '暂停' : '播放';
+          atkPlay.classList.toggle('playing', atkSim.playing);
+
+          const hitPlay = document.getElementById('hit-play');
+          hitPlay.textContent = hitSim.playing ? '暂停' : '播放';
+          hitPlay.classList.toggle('playing', hitSim.playing);
+
+          document.querySelectorAll('#atk-speeds .speed').forEach((x) => x.classList.toggle('active', Number(x.dataset.speed) === atkSim.speed));
+          document.querySelectorAll('#hit-speeds .speed').forEach((x) => x.classList.toggle('active', Number(x.dataset.speed) === hitSim.speed));
+
+          let ready = 0;
+          for (const h of HEROES) if (packs.get(h.key)?.status === 'ready') ready++;
+          if (pack?.status === 'ready') {
+            document.getElementById('foot-status').textContent =
+              `已解 ${ready}/5 包 · ${hero.label}${hero.v3 ? ' V3' : ' v2'} (${pack.action.clips.length} 段 · 0px #000 · L≥${pack.action.minLuma.toFixed(1)})`;
+          } else {
+            document.getElementById('foot-status').textContent = `正在解码 .vwa (${ready}/5)…`;
+          }
+        }
+
+        // Bind carousel controls
+        document.getElementById('atk-prev').addEventListener('click', () => resetAttackMove(atkSim.moveIdx - 1));
+        document.getElementById('atk-next').addEventListener('click', () => resetAttackMove(atkSim.moveIdx + 1));
+        document.getElementById('atk-play').addEventListener('click', () => {
+          atkSim.playing = !atkSim.playing;
+          updateChrome();
+        });
+        document.querySelectorAll('#atk-speeds .speed').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            atkSim.speed = Number(btn.dataset.speed) || 1;
+            document.querySelectorAll('#atk-speeds .speed').forEach((x) => x.classList.toggle('active', x === btn));
+          });
+        });
+
+        document.getElementById('hit-prev').addEventListener('click', () => resetHitMove(hitSim.moveIdx - 1));
+        document.getElementById('hit-next').addEventListener('click', () => resetHitMove(hitSim.moveIdx + 1));
+        document.getElementById('hit-play').addEventListener('click', () => {
+          hitSim.playing = !hitSim.playing;
+          updateChrome();
+        });
+        document.querySelectorAll('#hit-speeds .speed').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            hitSim.speed = Number(btn.dataset.speed) || 1;
+            document.querySelectorAll('#hit-speeds .speed').forEach((x) => x.classList.toggle('active', x === btn));
+          });
+        });
+
+        buildHeroBar();
+        buildMoveStrips();
+        resetAttackMove(0);
+        resetHitMove(0);
+        updateChrome();
+        HEROES.forEach((h) => { void loadPack(h); });
+
+        // Main loop
+        let lastTs = performance.now();
+        let domAcc = 0;
+
+        function loop(ts) {
+          const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+          lastTs = ts;
+          if (!frozenForProof) {
+            if (atkSim.playing) stepAttackSim(dt);
+            if (hitSim.playing) stepHitSim(dt);
+            renderAttackStage();
+            renderHitStage();
+            domAcc += dt;
+            if (domAcc >= 0.05) {
+              domAcc = 0;
+              updateChrome();
+            }
+          }
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+
+        // Verification & deterministic proof API
+        window.__vwSideReview = {
+          getStatuses() {
+            const out = {};
+            for (const h of HEROES) {
+              const p = packs.get(h.key);
+              out[h.key] = p ? {
+                status: p.status,
+                err: p.err,
+                v3: h.v3,
+                bytes: p.action?.encodedBytes ?? 0,
+                clipCount: p.action ? p.action.clips.length : 0,
+                clips: p.action ? p.action.clips.map((c) => c.name) : [],
+                deadBlack: p.action?.deadBlack ?? -1,
+                minLuma: p.action ? Number(p.action.minLuma.toFixed(2)) : -1,
+              } : { status: 'missing' };
+            }
+            return out;
+          },
+          getState() {
+            return {
+              hero: activeHeroKey,
+              atkMove: ATTACK_MOVES[atkSim.moveIdx].clip,
+              atkFrame: atkSim.frameIdx,
+              atkFrameCount: atkSim.frameCount,
+              atkHitstop: atkSim.hitstopFrames,
+              atkEchoes: atkSim.echoes.length,
+              atkSlash: atkSim.slash.active,
+              atkProxy: atkSim.isProxy,
+              hitMove: HIT_MOVES[hitSim.moveIdx].clip,
+              hitFrame: hitSim.frameIdx,
+              hitFrameCount: hitSim.frameCount,
+              hitLaunchZ: Number(hitSim.launchZ.toFixed(2)),
+              hitFlash: hitSim.flashFrames,
+              headerHeight: document.getElementById('studio-header').getBoundingClientRect().height,
+              overflowX: document.documentElement.scrollWidth - window.innerWidth,
+            };
+          },
+          poseAndFreeze(heroKey, atkClip, atkSec, hitClip, hitSec) {
+            frozenForProof = true;
+            activeHeroKey = heroKey;
+            document.querySelectorAll('.hero-pill').forEach((el) => el.classList.toggle('active', el.dataset.hero === heroKey));
+            atkSim.speed = 1;
+            hitSim.speed = 1;
+            const ai = Math.max(0, ATTACK_MOVES.findIndex((m) => m.clip === atkClip));
+            const hi = Math.max(0, HIT_MOVES.findIndex((m) => m.clip === hitClip));
+            resetAttackMove(ai);
+            resetHitMove(hi);
+            const aSteps = Math.max(0, Math.round(atkSec / HITSTOP_DT));
+            for (let i = 0; i < aSteps; i++) stepAttackSim(HITSTOP_DT);
+            const hSteps = Math.max(0, Math.round(hitSec / HITSTOP_DT));
+            for (let i = 0; i < hSteps; i++) stepHitSim(HITSTOP_DT);
+            renderAttackStage();
+            renderHitStage();
+            updateChrome();
+            return this.getState();
+          },
+          resume() {
+            frozenForProof = false;
+            lastTs = performance.now();
+          },
+        };
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d111a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Voidwalker · iPhone 验收中心</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101521'/%3E%3Cpath d='M8 10h16l-8 14z' fill='%235eead4'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #0c1018;
+        --panel: #141a26;
+        --panel-hi: #192233;
+        --line: #273247;
+        --line-hi: #3a4c6b;
+        --text: #eef3fb;
+        --muted: #98a6bd;
+        --accent: #5eead4;
+        --gold: #f6c978;
+        --rose: #fb7185;
+      }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+        overflow-x: hidden;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        height: calc(46px + env(safe-area-inset-top));
+        padding: env(safe-area-inset-top) 14px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: rgba(12, 16, 24, 0.94);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+      .pill {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(94, 234, 212, 0.4);
+        color: var(--accent);
+        background: rgba(94, 234, 212, 0.08);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .hero-card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: linear-gradient(135deg, #162436 0%, #131c2b 65%, #1d2438 100%);
+        border: 1px solid rgba(94, 234, 212, 0.55);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .hero-card:active { opacity: 0.88; }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+      .hero-title {
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.25;
+        margin: 0 0 6px;
+      }
+      .hero-desc {
+        font-size: 13px;
+        line-height: 1.5;
+        color: #c2cfe3;
+        margin: 0 0 12px;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #0b141a;
+        background: var(--accent);
+        padding: 9px 14px;
+        border-radius: 10px;
+      }
+      .sec-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin: 6px 2px 0;
+        text-transform: uppercase;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      @media (min-width: 560px) {
+        .grid { grid-template-columns: 1fr 1fr; }
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-decoration: none;
+        color: inherit;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 13px 14px;
+        min-height: 92px;
+      }
+      .card:active { background: var(--panel-hi); border-color: var(--line-hi); }
+      .card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .card h2 {
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1.3;
+      }
+      .badge {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .b-gold { color: var(--gold); border: 1px solid rgba(246, 201, 120, 0.45); background: rgba(246, 201, 120, 0.1); }
+      .b-teal { color: var(--accent); border: 1px solid rgba(94, 234, 212, 0.4); background: rgba(94, 234, 212, 0.08); }
+      .b-muted { color: #b7c3d6; border: 1px solid var(--line-hi); background: rgba(255, 255, 255, 0.04); }
+      .card p {
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: var(--muted);
+        margin: 6px 0 0;
+      }
+      .status-box {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12.5px;
+        line-height: 1.4;
+        border-bottom: 1px dashed rgba(58, 76, 107, 0.45);
+        padding-bottom: 7px;
+      }
+      .row:last-child { border-bottom: none; padding-bottom: 0; }
+      .row .k { color: #d5deed; font-weight: 600; flex-shrink: 0; }
+      .row .v { color: var(--muted); text-align: right; }
+      .v-fail { color: var(--rose) !important; font-weight: 700; }
+      .v-wait { color: var(--gold) !important; font-weight: 600; }
+      .v-ok { color: var(--accent) !important; font-weight: 600; }
+      .game-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-decoration: none;
+        color: #dce5f2;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .game-link span { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+      footer {
+        font-size: 11.5px;
+        line-height: 1.5;
+        color: #7d8ba3;
+        padding: 4px 2px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span class="dot"></span>Voidwalker · 验收中心</div>
+      <span class="pill">增量安全 · 零覆盖</span>
+    </header>
+    <main>
+      <a class="hero-card" href="./side-combat-review.html">
+        <div class="eyebrow">● 优先签收 · STAGE 1 横版 d=4</div>
+        <h1 class="hero-title">横版打斗验收台（两大轮播）</h1>
+        <p class="hero-desc">
+          按新规只展示纯横版：<strong>① 打斗动作轮播</strong>（蓄力飘散 / 轻击 1-2 / 重击终结 / 冲刺残影）与
+          <strong>② 被击打轮播</strong>（受击 / 硬直 / 击飞弹地 / 倒地 / 起身 / 战败）。签收后再扩 32 面。
+        </p>
+        <div class="cta">打开 #597 V3 与现役 4 人轮播 →</div>
+      </a>
+
+      <div class="sec-label">更多待看 / 参考总台</div>
+      <div class="grid">
+        <a class="card" href="./action-lab.html">
+          <div class="card-top">
+            <h2>打斗帧率对比实验台</h2>
+            <span class="badge b-teal">0–16fps</span>
+          </div>
+          <p>并排对比「一拍二/三/四」与「平铺 60fps 滑糊」，含 #634/#633/#637/P-03 V14 XL 剪影预演。</p>
+        </a>
+
+        <a class="card" href="./concepts.html">
+          <div class="card-top">
+            <h2>V14 XL 三视图 &amp; 图鉴</h2>
+            <span class="badge b-gold">8 基准线</span>
+          </div>
+          <p>网球拍、高尔夫、大音箱、溜溜球 V14 XL 巨大化三视图对照，及 S-01..S-30 设定。</p>
+        </a>
+
+        <a class="card" href="./map-hub.html">
+          <div class="card-top">
+            <h2>上海地图与 80 铺总台</h2>
+            <span class="badge b-muted">资料包</span>
+          </div>
+          <p>1,794 栋空间漏斗仿真器与 11 套模块店铺硬像素剖面（源自 Gemini 交付包）。</p>
+        </a>
+
+        <a class="card" href="./design-hub.html">
+          <div class="card-top">
+            <h2>角色设计决策总台</h2>
+            <span class="badge b-muted">资料包</span>
+          </div>
+          <p>四大角色定律、五维准入决策门与 Spine2 走射/肘角交互标尺（源自 Gemini 交付包）。</p>
+        </a>
+      </div>
+
+      <div class="sec-label">当前真实状态（诚实清单）</div>
+      <div class="status-box">
+        <div class="row">
+          <span class="k">#597 V3 横版双轮播</span>
+          <span class="v v-wait">待你签收（11 段实烘）</span>
+        </div>
+        <div class="row">
+          <span class="k">#630/#631/#632/#636</span>
+          <span class="v">现有 v2 横版可看；待补 V3 &amp; 修 #631/#632</span>
+        </div>
+        <div class="row">
+          <span class="k">#634/#633/#637/P-03</span>
+          <span class="v v-wait">仅 2D 三视图/预演，待 3D 雕刻烘焙</span>
+        </div>
+        <div class="row">
+          <span class="k">Codex R3 / RXxt91gE</span>
+          <span class="v v-fail">独立验收 FAIL（已回传工单 #1）</span>
+        </div>
+        <div class="row">
+          <span class="k">正式站 CvCMABmA</span>
+          <span class="v v-ok">72eb95e 已冻结保护（涉谷站/地铁）</span>
+        </div>
+      </div>
+
+      <a class="game-link" href="./">
+        打开正式游戏（CvCMABmA）
+        <span>72eb95e · 涉谷站/B1 →</span>
+      </a>
+
+      <footer>
+        全部验收页均以<strong>纯增量静态文件</strong>挂载于 cyberalive.com，未改动 <code>index.html</code>、<code>sw.js</code> 或任何线上游戏包。
+        若 iPhone Safari 仍缓存旧图鉴，下拉刷新或关掉标签重开即可。
+      </footer>
+    </main>
+  </body>
+</html>

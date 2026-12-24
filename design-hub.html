@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d12" />
+    <title>Voidwalker · 角色设计决策、九图拆件与生物力学动作总台 (DESIGN-HUB)</title>
+    <style>
+      :root {
+        --bg: #0b0d12;
+        --surface: #131722;
+        --surface-2: #1a2030;
+        --surface-3: #222a3d;
+        --border: rgba(255, 255, 255, 0.11);
+        --text: #eef1f7;
+        --muted: #98a2b3;
+        --gold: #e7c27d;
+        --accent: #6ce5c2;
+        --danger: #ff6b6b;
+        --blue: #7cc4ff;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.55;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(11, 13, 18, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--gold);
+      }
+      .brand small {
+        display: block;
+        font-size: 11px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .nav-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-pill {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--text);
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        cursor: pointer;
+      }
+      .nav-pill.active {
+        background: rgba(231, 194, 125, 0.18);
+        color: var(--gold);
+        border-color: rgba(231, 194, 125, 0.45);
+      }
+      .nav-pill.cta {
+        background: var(--gold);
+        color: #111319;
+        border-color: var(--gold);
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 20px 16px 72px;
+      }
+      .hero-banner {
+        background: linear-gradient(145deg, #161a28 0%, #10131c 100%);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 20px;
+        margin-bottom: 22px;
+      }
+      .hero-banner h1 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+      .hero-banner p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .section-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 28px 0 12px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .section-title-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .section-title-left::before {
+        content: "";
+        width: 4px;
+        height: 16px;
+        border-radius: 2px;
+        background: var(--gold);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 18px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1.08fr 1.22fr;
+        gap: 16px;
+      }
+      @media (max-width: 880px) {
+        .grid-2 { grid-template-columns: 1fr; }
+      }
+      .law-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .tab-btn {
+        background: var(--surface-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .tab-btn.active {
+        background: rgba(231, 194, 125, 0.16);
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+      canvas.viz-canvas {
+        width: 100%;
+        background: #0d1018;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        image-rendering: pixelated;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .badge.pass {
+        background: rgba(108, 229, 194, 0.15);
+        color: var(--accent);
+        border: 1px solid rgba(108, 229, 194, 0.42);
+      }
+      .badge.warn {
+        background: rgba(255, 107, 107, 0.16);
+        color: var(--danger);
+        border: 1px solid rgba(255, 107, 107, 0.45);
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      @media (max-width: 640px) {
+        .form-grid { grid-template-columns: 1fr; }
+      }
+      .field label {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      select, input[type="text"], input[type="number"] {
+        width: 100%;
+        background: var(--surface-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 10px;
+        font-size: 12px;
+        font-family: inherit;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: #e7c27d;
+      }
+      .gate-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .gate-row {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .gate-row strong {
+        font-size: 13px;
+        display: block;
+      }
+      .gate-row span {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .btn {
+        background: var(--surface-3);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn.primary {
+        background: var(--gold);
+        color: #111319;
+        border-color: var(--gold);
+      }
+      .wp-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        gap: 14px;
+      }
+      .wp-card {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .wp-card h3 {
+        margin: 0;
+        font-size: 14px;
+        color: var(--gold);
+      }
+      .wp-meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+        color: var(--accent);
+        word-break: break-all;
+      }
+      .link-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 10px;
+      }
+      .link-item {
+        display: block;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 12px;
+      }
+      .link-item strong {
+        display: block;
+        color: var(--blue);
+        margin-bottom: 2px;
+      }
+      pre.md-box {
+        background: #090b10;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        overflow-x: auto;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #d6deeb;
+        max-height: 440px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 99;
+        background: var(--accent);
+        color: #0b1114;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .toast.show { opacity: 1; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        VOIDWALKER · CHARACTER DESIGN &amp; BIOMECHANICS HUB（角色决策与动作规范总台）
+        <small>九大参考图谱工程解构 × 五维立项准入门禁 × Spine2 上下盘合流与生物力学交互标尺</small>
+      </div>
+      <nav class="nav-row">
+        <a class="nav-pill" href="./index.html">总索引门户</a>
+        <a class="nav-pill" href="https://cyberalive.com/concepts.html" target="_blank" rel="noopener">线上角色设定台 ↗</a>
+        <a class="nav-pill" href="./map-hub.html">地图与店铺总台</a>
+        <a class="nav-pill active" href="./design-hub.html">角色决策与动作台</a>
+        <button class="nav-pill cta" id="copyFullMdBtn" type="button">复制纯 Markdown 规范</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-banner">
+        <h1>把感性好图翻译成可编译、可合流、零返工的工业角色决策体系</h1>
+        <p>深度整合 9 组核心参考图（绿底十人高时装帮派群像、Luciana/Jane Doe 四层拆件与 EDC 设定单、单素体九套换装矩阵、YOUNGIKE 竖窄卡新海派民俗系列、MakeHuman 370 角色白模矩阵），挂载 <code>window.__VOIDWALKER_DESIGN_HUB__</code> 全局探针与 <code>?json=1</code> 接口，供外部 AI 直接读取立项规范与认领动作修复任务。</p>
+      </section>
+
+      <div class="section-title">
+        <span class="section-title-left">一、九大视觉参考图谱底层设计定律解构台</span>
+      </div>
+      <section class="card">
+        <div class="law-tabs" id="lawTabs"></div>
+        <div class="grid-2">
+          <canvas id="lawCanvas" class="viz-canvas" width="460" height="270"></canvas>
+          <div id="lawDetailBox"></div>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <span class="section-title-left">二、新角色创意立项「五维准入决策门」交互评审器（5-Gate Decision Scorer）</span>
+        <span class="badge pass" id="proposalVerdictBadge">准入判定 PASS</span>
+      </div>
+      <section class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">一键载入测试预设：</span>
+          <button type="button" class="btn" data-preset="golf633">#633 气旋高尔夫御姐 (PASS)</button>
+          <button type="button" class="btn" data-preset="boombox637">#637 共振大音箱帅T (PASS)</button>
+          <button type="button" class="btn" data-preset="uncle01">UNCLE-01 咖啡手柄银发大叔 (PASS)</button>
+          <button type="button" class="btn" data-preset="badMage">反例：死黑长袍发光法杖法师 (BLOCK)</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="form-grid">
+              <div class="field">
+                <label>角色代号与名称</label>
+                <input type="text" id="inpName" value="#633 凛杆 · 气旋高尔夫" />
+              </div>
+              <div class="field">
+                <label>物理身高 (m · 1.56m–2.04m)</label>
+                <input type="number" id="inpHeight" step="0.01" min="1.40" max="2.20" value="1.76" />
+              </div>
+              <div class="field">
+                <label>绑定 MakeHuman 24 白模 ID</label>
+                <select id="inpWhitemodel">
+                  <option value="F_172_ATHLETIC">F_172_ATHLETIC (标准健美御姐)</option>
+                  <option value="F_156_PETITE">F_156_PETITE (1.56m 娇小潮人)</option>
+                  <option value="F_180_GENTLE_T">F_180_GENTLE_T (1.80m 宽肩瘦 T)</option>
+                  <option value="M_178_LEAN">M_178_LEAN (薄肌青年)</option>
+                  <option value="M_184_UNCLE">M_184_UNCLE (沉稳熟男大叔)</option>
+                  <option value="M_202_HEAVY">M_202_HEAVY (2.02m 倒三角重装巨汉)</option>
+                  <option value="CUSTOM_UNBOUND">未绑定（重做骨骼 ❌）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>外套下摆与骨盆解算策略</label>
+                <select id="inpHem">
+                  <option value="cropped_spine1">高腰短夹克（截止于 Spine1，100% 解放胯腿）</option>
+                  <option value="spring_chain">长摆走独立 GEM-01 二阶弹簧链</option>
+                  <option value="rigid_pelvis">长袍死绑大腿骨骼（必穿模 ❌）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>1:3.5 竖窄卡头肩唯一几何锚点</label>
+                <input type="text" id="inpHeadTotem" value="骨白遮阳空顶帽 + 低马尾弧线" />
+              </div>
+              <div class="field">
+                <label>共生上海生活店铺出生点</label>
+                <select id="inpShop">
+                  <option value="sport_clubhouse">sport_clubhouse (都市运动馆)</option>
+                  <option value="cafe">cafe (精品咖啡烘焙坊)</option>
+                  <option value="boutique">boutique (设计师买手旗舰店)</option>
+                  <option value="vinyl_bar">vinyl_bar (黑胶微醺夜酒廊)</option>
+                  <option value="book_florist">book_florist (循环书店花房)</option>
+                  <option value="bistro_bakery">bistro_bakery (梧桐西餐酒馆)</option>
+                  <option value="convenience_konbini">convenience_konbini (24h 街角便利店)</option>
+                  <option value="salon_wellness">salon_wellness (造型沙龙)</option>
+                  <option value="villa_gallery">villa_gallery (老洋房画廊)</option>
+                  <option value="mall_atrium_alcove">mall_atrium_alcove (商场首层快闪)</option>
+                  <option value="none">无现实店铺关联（奇幻违和 ❌）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>EDC 日常随身专武（禁奇幻发光大剑）</label>
+                <input type="text" id="inpWeapon" value="银黑 1 号木高尔夫球杆 + 掌心悬浮白球" />
+              </div>
+              <div class="field">
+                <label>持握 IK 肘角区间 (度 · 合法 25°–162°)</label>
+                <div style="display:flex;gap:6px;">
+                  <input type="number" id="inpElbowMin" value="38" min="0" max="180" />
+                  <input type="number" id="inpElbowMax" value="148" min="0" max="180" />
+                </div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label>70/20/10 角色主题色板（&lt;=15 色，BT.601 L &gt;= 42，严禁 #000000）</label>
+              <input type="text" id="inpPalette" value="#3d4452, #525c6e, #768296, #aeb8c7, #e8edf2, #8c6b58, #c49a82, #e6bfa8, #588a6e, #7ec49b" />
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button type="button" class="btn primary" id="exportCharPromptBtn">复制该角色 V12/V13 合流烘焙 AI Prompt</button>
+              <button type="button" class="btn" id="exportCharJsonBtn">复制立项 JSON 卡</button>
+            </div>
+          </div>
+          <div class="gate-list" id="gateListBox"></div>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <span class="section-title-left">三、图示动作与生物力学交互实验室（对治 6 主控暂停、#631 肘腕问题与 #210 走路盲射）</span>
+        <span class="badge pass" id="biomechBadge">生物力学状态正常</span>
+      </div>
+      <section class="card grid-2">
+        <div>
+          <canvas id="bioCanvas" class="viz-canvas" width="460" height="300"></canvas>
+        </div>
+        <div>
+          <div style="margin-bottom:12px;">
+            <label style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+              <span>1. 单拇指走射瞄准偏航角 Δθ (Aim - Move)</span>
+              <b id="lblYaw" style="color:var(--gold);font-family:monospace;">+35° (正向交叉步)</b>
+            </label>
+            <input type="range" id="rngYaw" min="-135" max="135" step="5" value="35" />
+            <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">
+              规则：由 <code>Spine1(35%) + Spine2(65%)</code> 分摊扭转并给骨盆 <code>20%</code> 反向扭矩；一旦 <code>|Δθ| &gt; 65°</code> 自动切入 <strong>Backpedal 倒退步 Clip</strong>，绝不把腰拧成麻花。
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+              <span>2. 攻击/开火非线性帧轴 (F-3 蓄力 → F0 峰值发射 → F+4 剪影驻留)</span>
+              <b id="lblFrame" style="color:var(--accent);font-family:monospace;">F0 · 峰值发射帧</b>
+            </label>
+            <input type="range" id="rngFrame" min="-3" max="4" step="1" value="0" />
+            <div style="font-size:11.5px;color:var(--muted);margin-top:3px;" id="frameExplain"></div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+              <span>3. 主手肘关节屈曲角 (合法生理区间 25°–162°)</span>
+              <b id="lblElbow" style="color:var(--gold);font-family:monospace;">118° (合法)</b>
+            </label>
+            <input type="range" id="rngElbow" min="10" max="175" step="1" value="118" />
+          </div>
+
+          <div>
+            <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">4. 待机 Contrapposto 重心与街头松弛微表演模板</label>
+            <select id="selIdleAct">
+              <option value="stretch">模板 A · 双手交扣向上伸懒腰展腹（参考 IMG_1603 手套少女）</option>
+              <option value="toss">模板 B · 单手揣兜 + 轻抛接专武/反搓黑胶（参考 #636 / 易拉罐男）</option>
+              <option value="shoulder">模板 C · 专武斜扛右肩 + 游离脚点地（参考 IMG_1599 Luciana）</option>
+              <option value="adjust">模板 D · 轻扶墨镜/护目镜/整理手袋（参考 IMG_1603 黑西装女）</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <span class="section-title-left">四、多 AI 并行认领派工板（角色规范与动作修复独立工作包）</span>
+      </div>
+      <section class="wp-grid" id="wpGrid"></section>
+
+      <section class="card" style="margin-top:18px;">
+        <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:10px;">角色生产、白模动捕与审查报告链接索引</div>
+        <div class="link-grid" id="linkGrid"></div>
+      </section>
+
+      <div class="section-title">
+        <span class="section-title-left">五、纯粹 Markdown 原始文档（docs/voidwalker-control/CHARACTER-DESIGN-DECISION.md）</span>
+        <button class="btn primary" id="copyMdBottomBtn" type="button">一键复制全文 Markdown</button>
+      </div>
+      <pre class="md-box" id="rawMdBox"></pre>
+    </main>
+
+    <div class="toast" id="toast">已复制到剪贴板</div>
+
+    <script>
+      const DESIGN_LAWS = [
+        {
+          id: "law1_volume_70_20_10",
+          tab: "定律一 · 高矮极差与 70/20/10 大色块",
+          source: "IMG_1603 绿底十人街头群像",
+          headline: "靠 1.56m–2.04m 体量反差与 70% 静默大色块立住剪影，拒绝琐碎铠甲噪点",
+          bullets: [
+            "身高横纵极差：同屏必须拉开 1.56m 娇小工装、1.74m 阔肩西装与 2.02m 阔腿裤巨汉的体量三角。",
+            "70% 主廓形静默色块（超阔白长裤/廓形黑西装）承载三阶平面硬切明暗，112px 下绝不糊成杂点。",
+            "20% 结构内搭/露肤切分腰胯扭转线 + 10% 唯一强焦点色（赤红发、虎纹衫、青鬼面、捏扁可乐罐）。"
+          ]
+        },
+        {
+          id: "law2_bvh_edc",
+          tab: "定律二 · 四层拆件、高腰短壳与 EDC 专武",
+          source: "IMG_1599 Luciana & IMG_1598 Jane Doe 设定拆件单",
+          headline: "外套截止于 Spine1 彻底解放骨盆双腿发力线 + 四层 BVH 净空 + 日常潮物专武化",
+          bullets: [
+            "高腰短夹克防穿模：外套停在肋弓下缘，把骨盆与大腿交叉步态 100% 露出来，复用 48 动零拉扯穿模。",
+            "四层 BVH 壳层净空 >= +5.5mm，设定单强制附带 3× 材质微距三联框（毛领/皮革/水洗牛仔）。",
+            "EDC 随身物升格为战斗专武：吹风机、黑胶、1 号木、网球拍、飞盘、大音箱、雪克杯、折叠滑板。"
+          ]
+        },
+        {
+          id: "law3_whitemodel_matrix",
+          tab: "定律三 · 单一白模 × 体量置换复利律",
+          source: "IMG_1596 同素体九套换装 & MakeHuman 370 角色矩阵",
+          headline: "1 具高精标准白模 + 1 颗标志头雕，仅换上下半身体量比即可派生 9 种截然不同的职业",
+          bullets: [
+            "锁死 makehuman_whitemodel_matrix.json 24 具标准白模底盘与 48 动通用下盘库，绝不重复造骨骼。",
+            "同白模派生新角色时，必须改变「肩宽比 / 腰线高度 / 裤管蓬松度」三项中的至少两项。",
+            "光头素体 Body_Head 叠加分层深度遮罩羽化发型，实现 0px 合成误差自由换发。"
+          ]
+        },
+        {
+          id: "law4_narrow_slit_totem",
+          tab: "定律四 · 1:3.5 竖窄卡头肩图腾与新海派混血",
+          source: "IMG_1581–1585 YOUNGIKE DAWN / 元禧 / Double Dragon Club 34",
+          headline: "选人窄卡 0.3 秒一眼认出：当代海派街头穿搭 × 1 个东方民俗/亚文化图腾 × 1 件市井器物",
+          bullets: [
+            "头颈肩黄金三角区必有 1 个强几何符号（星形墨镜、额头雪镜、电子眼罩、醒狮头、铜钱披肩、鬼面）。",
+            "112px 街战态严守 pixel_mist 朦胧脸零眼白噪点；202px 选人高密态启用共享行 lockEy 3x3 宝石眼。",
+            "每个角色自然归属上海 11 类生活店铺（咖啡馆、买手店、黑胶吧、便利店、运动馆），世界观高度自洽。"
+          ]
+        }
+      ];
+
+      const PRESETS = {
+        golf633: {
+          name: "#633 凛杆 · 气旋高尔夫",
+          height: 1.76,
+          whitemodel: "F_172_ATHLETIC",
+          hem: "cropped_spine1",
+          headTotem: "骨白遮阳空顶帽 + 利落低马尾",
+          shop: "sport_clubhouse",
+          weapon: "银黑 1 号木高尔夫球杆 + 掌心气旋白球",
+          elbowMin: 38,
+          elbowMax: 148,
+          palette: "#3d4452, #525c6e, #768296, #aeb8c7, #e8edf2, #8c6b58, #c49a82, #e6bfa8, #588a6e, #7ec49b"
+        },
+        boombox637: {
+          name: "#637 律箱 · 心跳共振大音箱",
+          height: 1.80,
+          whitemodel: "F_180_GENTLE_T",
+          hem: "cropped_spine1",
+          headTotem: "三七侧分极简短发 + 银框监听耳挂",
+          shop: "vinyl_bar",
+          weapon: "80 年代复古银灰手提大音箱（无电源线心跳共振）",
+          elbowMin: 34,
+          elbowMax: 142,
+          palette: "#3f3a38, #594e49, #7a6b63, #a8988e, #dfd6ce, #465261, #697a8f, #9cb0c7, #c98856, #e6b57e"
+        },
+        uncle01: {
+          name: "UNCLE-01 银澜 · 意式手柄银发大叔",
+          height: 1.85,
+          whitemodel: "M_184_UNCLE",
+          hem: "cropped_spine1",
+          headTotem: "背头层次银发 + 细金边半框眼镜",
+          shop: "cafe",
+          weapon: "胡桃木双嘴意式咖啡手柄（掌心直沸高压蒸汽扇）",
+          elbowMin: 40,
+          elbowMax: 146,
+          palette: "#3b424d, #505968, #6e7a8c, #9ba6b8, #cfd6e0, #6e523f, #967158, #c29b7c, #5c7a67, #d99b52"
+        },
+        badMage: {
+          name: "反例 · 暗黑死黑长袍发光法杖法师",
+          height: 1.72,
+          whitemodel: "CUSTOM_UNBOUND",
+          hem: "rigid_pelvis",
+          headTotem: "无",
+          shop: "none",
+          weapon: "发光魔法水晶法杖",
+          elbowMin: 12,
+          elbowMax: 174,
+          palette: "#000000, #121212, #1c1c1c, #ff00ff"
+        }
+      };
+
+      const CHAR_WORK_PACKAGES = [
+        {
+          id: "CHAR-AI-01",
+          title: "#631 与六名暂停主控手臂生物力学定量审计器",
+          branch: "collab/ai-arm-ik-biomech-gate",
+          files: ["tools/voidwalker-assets/lib/arm-biomechanics-audit.mjs", "tools/voidwalker-assets/lib/arm-biomechanics-audit.test.mjs"],
+          gate: "扫描全帧肘角 [25°, 162°]、极向量背外侧朝向、双握点 0.00mm 脱把误差与 Spine1/2 反向扭矩，输出机器可读复工诊断单"
+        },
+        {
+          id: "CHAR-AI-02",
+          title: "#210 远程开火锁定 F0..F+3 攻击帧与真实枪口挂点对齐",
+          branch: "collab/ai-210-muzzle-socket-fix",
+          files: ["tools/voidwalker-assets/lib/ranged-fire-align.mjs", "tools/voidwalker-assets/lib/ranged-fire-align.test.mjs"],
+          gate: "根治 28 发子弹全在 gun_walk 脚踝 z=24px 生成的缺陷，强制绑定 F0 active peak weaponSocket (y≈1.29m) 并驻留 3-4 帧"
+        },
+        {
+          id: "CHAR-AI-03",
+          title: "V13 都市运动三人组（#633 高尔夫 / #634 网球 / #635 飞盘）合流规格",
+          branch: "collab/ai-v13-sport-trio-spec",
+          files: ["src/games/voidwalker/specs/v13SportHeroesSpec.ts", "src/games/voidwalker/specs/v13SportHeroesSpec.test.ts"],
+          gate: "绑定 MakeHuman 24 白模 ID、四层 BVH >=+5.5mm 净空、<=15 色色板与 sport_clubhouse 主场店铺共生契约"
+        },
+        {
+          id: "CHAR-AI-04",
+          title: "V13 夜场声浪双人组（#637 大音箱 / #638 冰雾调酒）合流规格",
+          branch: "collab/ai-v13-nightlife-duo-spec",
+          files: ["src/games/voidwalker/specs/v13NightlifeHeroesSpec.ts", "src/games/voidwalker/specs/v13NightlifeHeroesSpec.test.ts"],
+          gate: "定义刚体精灵堆叠专武握点、Spine2 上盘抛接/扛箱动作覆盖层与 vinyl_bar 店铺低音脉冲联动"
+        },
+        {
+          id: "CHAR-AI-05",
+          title: "力量肌肉男女与银发大叔极端体量（1.84m–2.04m）白模换装校准",
+          branch: "collab/ai-heavy-uncle-silhouette",
+          files: ["src/games/voidwalker/specs/heavyAndUncleArchetypes.ts", "src/games/voidwalker/specs/heavyAndUncleArchetypes.test.ts"],
+          gate: "对标 IMG_1603 阔裤巨汉 70/20/10 色块比，校准大体型复用 48 动通用下盘时的脚底零滑步步幅系数"
+        },
+        {
+          id: "CHAR-AI-06",
+          title: "街头松弛 Contrapposto 待机微表演状态机（0ms 移动瞬断）",
+          branch: "collab/ai-idle-street-microacts",
+          files: ["src/games/voidwalker/engine/streetIdleMicroActs.ts", "src/games/voidwalker/engine/streetIdleMicroActs.test.ts"],
+          gate: "实现伸懒腰/把玩专武/斜扛点脚/扶护目镜四类 Spine2+ 微循环，推摇杆 0ms 瞬时平滑切入走射"
+        }
+      ];
+
+      const CHAR_LINKS = [
+        { title: "线上角色概念画廊 (concepts.html)", desc: "Lookbook V8-V12 全角色设定与实烘图鉴", url: "https://cyberalive.com/concepts.html" },
+        { title: "Antigravity V13 四角色三视图文档", desc: "docs/turnarounds/v13_4chars.md", url: "https://github.com/ZimaBlueAM/dice-source/blob/45f87a381628f5ae94a5272c646781e86166b8de/docs/turnarounds/v13_4chars.md" },
+        { title: "MakeHuman 24 白模矩阵真值表", desc: "src/games/voidwalker/specs/makehuman_whitemodel_matrix.json", url: "https://github.com/ZimaBlueAM/dice-source/blob/e0eb48cc6d04c3ad340e9a158adae5362d1537c4/src/games/voidwalker/specs/makehuman_whitemodel_matrix.json" },
+        { title: "动捕导入与重定向适配器", desc: "src/games/voidwalker/engine/mocapIngestAdapters.ts", url: "https://github.com/ZimaBlueAM/dice-source/blob/e0eb48cc6d04c3ad340e9a158adae5362d1537c4/src/games/voidwalker/engine/mocapIngestAdapters.ts" },
+        { title: "GENERATION.md · 精灵堆叠与生成规范", desc: "docs/voidwalker-control/GENERATION.md", url: "https://github.com/ZimaBlueAM/dice-source/blob/41650dd2655bc5ad8b2045f5a2fc8ad8c0dc8dc7/docs/voidwalker-control/GENERATION.md" },
+        { title: "COLLAB_BOARD.md · 项目协作白板", desc: "六名精修角色暂停评估与分支纪律", url: "https://github.com/ZimaBlueAM/dice-source/blob/e0eb48cc6d04c3ad340e9a158adae5362d1537c4/COLLAB_BOARD.md" },
+        { title: "游戏源码主仓 dice-source", desc: "含 GEM-V (d0ecb6b7) 与 GEM-01 审计分支", url: "https://github.com/ZimaBlueAM/dice-source" },
+        { title: "GitHub 验收回传工单 #1", desc: "各代理验收证据统一回传入口", url: "https://github.com/ZimaBlueAM/dice-source/issues/1" }
+      ];
+
+      const RAW_CHAR_MD = `# Voidwalker 角色设计决策、模块化拆件与图示动作指南（CHARACTER-DESIGN-DECISION）
+
+- 四大底层设计定律（提炼自 9 组标杆参考图）：
+  1. 高矮极差与 70/20/10 大色块律（IMG_1603）：覆盖 1.56m–2.04m 体量三角；70% 静默主廓形 + 20% 内搭/露肤断层 + 10% 唯一强焦点符号。
+  2. 四层 BVH 拆件与高腰短壳律（IMG_1599 / IMG_1598）：外套截止于 Spine1 彻底解放骨盆与大腿步态；BVH 净空 >= +5.5mm；附 3x 材质微距框；日常随身潮物（EDC）升格为战斗专武。
+  3. 单一白模 × 体量置换复利律（IMG_1596 / MakeHuman 370）：锁死 makehuman_whitemodel_matrix.json 24 标准白模与 48 通用下盘动作，靠肩宽/腰线/裤管体量置换派生角色。
+  4. 1:3.5 竖窄卡 0.3s 头肩图腾与新海派民俗混血（IMG_1581–1585）：头颈肩必有 1 个强几何锚点；112px 用 pixel_mist，202px 用共享行 lockEy 3x3 宝石眼。
+- 五维准入决策门（Gate 1..5 任一不过禁止进入烘焙）：
+  Gate 1 剪影与 <=15 色编译门（BT.601 L>=42, 0% #000000） | Gate 2 1:3.5 头肩焦点门 | Gate 3 上海 11 类生活店铺与 EDC 共生门 | Gate 4 24 白模绑定与骨盆防穿模门 | Gate 5 上下盘合流与肘角 [25°, 162°] 生物力学门。
+- 动作与生物力学铁律：
+  * 待机 Contrapposto 肩胯反向倾角 (±6°~10°) + 4 类日常微表演（0ms 移动瞬断）
+  * 走射 Spine1(35%)+Spine2(65%) 分摊偏航 + 20% 骨盆反向扭矩；|Δθ| > 65° 自动切 Backpedal 倒退步
+  * 攻击非线性帧轴：F-3..F-1 蓄力压缩 -> F0 峰值跳切并从真实 weaponSocket 发射 -> F+1..F+4 剪影顿挫驻留（严禁 F0 回落 walk 帧）
+  * 双手握杆 5 维 Body-DNA 解析 IK 脱把误差 0.00mm，软线 z >= 0.58m，GEM-01 三区二阶弹簧审计全绿。`;
+
+      function parseAndAuditHexes(str) {
+        const parts = String(str).split(/[\s,;]+/).filter(Boolean);
+        const seen = new Set();
+        let minL = 255;
+        let pureBlack = 0;
+        for (const p of parts) {
+          const clean = p.replace(/^#/, "");
+          if (!/^[0-9a-fA-F]{6}$/.test(clean)) continue;
+          const r = parseInt(clean.slice(0, 2), 16);
+          const g = parseInt(clean.slice(2, 4), 16);
+          const b = parseInt(clean.slice(4, 6), 16);
+          if (r === 0 && g === 0 && b === 0) pureBlack++;
+          const hex = "#" + clean.toLowerCase();
+          if (!seen.has(hex)) {
+            seen.add(hex);
+            const l = +(0.299 * r + 0.587 * g + 0.114 * b).toFixed(1);
+            if (l < minL) minL = l;
+          }
+        }
+        const count = seen.size;
+        return { count, minL: count ? minL : 0, pureBlack, pass: count >= 3 && count <= 15 && minL >= 42 && pureBlack === 0 };
+      }
+
+      function evaluateProposal(input) {
+        const pal = parseAndAuditHexes(input.palette || "");
+        const h = Number(input.height || 1.72);
+        const forbiddenFantasy = /(法杖|魔杖|仙剑|圣剑|魔法袍)/.test(String(input.weapon || "") + String(input.name || ""));
+        const totemClean = String(input.headTotem || "").trim();
+
+        const gates = [
+          {
+            id: "Gate 1",
+            name: "112px 剪影体量与 15 色无黑边编译门",
+            pass: h >= 1.54 && h <= 2.08 && pal.pass,
+            detail: `身高 ${h.toFixed(2)}m (${Math.round(h * 65.116)}px) · 色数 ${pal.count}/15 · 最暗 L=${pal.minL} (>=42) · 纯黑=${pal.pureBlack}`
+          },
+          {
+            id: "Gate 2",
+            name: "1:3.5 选人竖窄卡 0.3s 头肩图腾门",
+            pass: totemClean.length >= 4 && totemClean !== "无",
+            detail: totemClean.length >= 4 ? `已配置头肩强锚点：「${totemClean}」` : "缺少头颈肩几何识别符号，窄卡裁切易退化为路人"
+          },
+          {
+            id: "Gate 3",
+            name: "上海 11 类生活店铺与 EDC 日常专武共生门",
+            pass: input.shop !== "none" && !forbiddenFantasy && String(input.weapon || "").trim().length >= 3,
+            detail: input.shop !== "none" && !forbiddenFantasy
+              ? `主场店铺 ${input.shop} × 日常专武「${input.weapon}」`
+              : "未绑定真实街区生活店铺或混入违和传统奇幻武器"
+          },
+          {
+            id: "Gate 4",
+            name: "MakeHuman 24 白模复用与四层骨盆防穿模门",
+            pass: input.whitemodel !== "CUSTOM_UNBOUND" && input.hem !== "rigid_pelvis",
+            detail: input.whitemodel !== "CUSTOM_UNBOUND" && input.hem !== "rigid_pelvis"
+              ? `复用白模 ${input.whitemodel} · 下摆策略 ${input.hem}（BVH >= +5.5mm）`
+              : "禁止新建非标人体骨骼或将长袍死绑在大腿骨骼上"
+          },
+          {
+            id: "Gate 5",
+            name: "Spine2 上下盘合流与手臂肘角 [25°, 162°] 生物力学门",
+            pass: Number(input.elbowMin) >= 25 && Number(input.elbowMax) <= 162 && Number(input.elbowMin) < Number(input.elbowMax),
+            detail: `主副手动作肘角区间 [${input.elbowMin}°, ${input.elbowMax}°]（合法生理阈值 25°–162°，双握点 0.00mm 脱把）`
+          }
+        ];
+        const pass = gates.every((g) => g.pass);
+        return { verdict: pass ? "PASS" : "BLOCK", gates, paletteAudit: pal };
+      }
+
+      function inspectBiomechanics(params = {}) {
+        const yawDeg = Number(params.yawDeg ?? 35);
+        const frame = Number(params.frame ?? 0);
+        const elbowDeg = Number(params.elbowDeg ?? 118);
+        const absYaw = Math.abs(yawDeg);
+        const backpedalActive = absYaw > 65;
+        const effectiveTorsoYaw = backpedalActive ? +(yawDeg * 0.42).toFixed(1) : yawDeg;
+        const spine1Yaw = +(effectiveTorsoYaw * 0.35).toFixed(1);
+        const spine2Yaw = +(effectiveTorsoYaw * 0.65).toFixed(1);
+        const pelvisCounterYaw = +(-effectiveTorsoYaw * 0.20).toFixed(1);
+        const elbowValid = elbowDeg >= 25 && elbowDeg <= 162;
+        const phase = frame < 0 ? "anticipation" : frame === 0 ? "active_peak_fire" : "recoil_silhouette_dwell";
+        return {
+          yawDeg,
+          backpedalActive,
+          spine1Yaw,
+          spine2Yaw,
+          pelvisCounterYaw,
+          frame,
+          phase,
+          muzzleSocketMeters: 1.29,
+          elbowDeg,
+          elbowValid,
+          verdict: elbowValid ? "PASS" : "BLOCK"
+        };
+      }
+
+      function buildCharAgentPrompt(taskId) {
+        const wp = CHAR_WORK_PACKAGES.find((w) => w.id === taskId) || CHAR_WORK_PACKAGES[0];
+        return [
+          `你正在协同开发 Voidwalker 角色与动作管线（仓库 https://github.com/ZimaBlueAM/dice-source ，基准分支 feat/feisi-597-motion-hair-cloth）。`,
+          `请认领独立工作包 【${wp.id} · ${wp.title}】：`,
+          `1. 从最新基准切出独立分支：\`${wp.branch}\`，严禁修改冻结大文件（OneThumbDuelArena.tsx / ArenaPwaShell.tsx / CharacterSelect.tsx / body113Roster.ts）。`,
+          `2. 严格只允许新增或修改以下隔离文件：`,
+          ...wp.files.map((f) => `   - \`${f}\``),
+          `3. 必须遵守的角色设计决策与生物力学红线：`,
+          `   - 复用 makehuman_whitemodel_matrix.json 标准白模与 48 动通用下盘，Spine1/Spine2 合流上盘专武（|Δθ|>65° 切倒退步）；`,
+          `   - 全帧肘角严格位于 [25°, 162°]，双手握持解析 IK 脱把误差 0.00mm，F0 峰值帧真实 weaponSocket 发射并驻留 F+1..F+4；`,
+          `   - 单角色 <=15 色、前景 1px 有色描边 L>=36、整体 BT.601 L>=42、0% #000000。`,
+          `4. 定量验收门禁：${wp.gate}`,
+          `5. 完成后跑通 \`npx tsc --noEmit\` 与 \`npx vitest run ${wp.files[1]}\`（退出码 0），将分支 SHA 与定量输出回传至 GitHub Issue #1。`
+        ].join("\n");
+      }
+
+      window.__VOIDWALKER_DESIGN_HUB__ = {
+        version: "1.0.0",
+        getSpec: () => ({
+          laws: DESIGN_LAWS,
+          defaultPresets: PRESETS,
+          workPackages: CHAR_WORK_PACKAGES,
+          links: CHAR_LINKS
+        }),
+        evaluateProposal,
+        inspectBiomechanics,
+        listWorkPackages: () => CHAR_WORK_PACKAGES,
+        getAgentPrompt: buildCharAgentPrompt
+      };
+
+      if (new URLSearchParams(window.location.search).get("json") === "1") {
+        document.addEventListener("DOMContentLoaded", () => {
+          document.body.innerHTML = "<pre style='margin:0;padding:16px;color:#6ce5c2;background:#0b0d12;font-family:monospace;font-size:12px;white-space:pre-wrap;'>" +
+            JSON.stringify(window.__VOIDWALKER_DESIGN_HUB__.getSpec(), null, 2) + "</pre>";
+        });
+      }
+
+      let activeLawIdx = 0;
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 1800);
+      }
+
+      function copyText(txt, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast(label));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast(label);
+        }
+      }
+
+      function drawLawCanvas(idx) {
+        const c = document.getElementById("lawCanvas");
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#101520";
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        // Metric baseline grid
+        ctx.strokeStyle = "rgba(255,255,255,0.07)";
+        ctx.lineWidth = 1;
+        for (let y = 30; y <= 240; y += 30) {
+          ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(440, y); ctx.stroke();
+        }
+        ctx.fillStyle = "#6ce5c2";
+        ctx.font = "11px monospace";
+
+        if (idx === 0) {
+          // Stature & 70/20/10 block diagram
+          ctx.fillText("1.72m = 112px METRIC SCALE & 70/20/10 COLOR BLOCKS", 24, 22);
+          const figs = [
+            { x: 75, h: 142, wTop: 28, wBot: 46, c70: "#586b62", c20: "#d8b49a", c10: "#7be0ad", label: "1.56m 娇小阔裤" },
+            { x: 215, h: 162, wTop: 48, wBot: 34, c70: "#3e4452", c20: "#9aa5b8", c10: "#e8edf5", label: "1.75m 阔肩西装" },
+            { x: 355, h: 192, wTop: 58, wBot: 64, c70: "#e6eaef", c20: "#c48e6e", c10: "#e05a4f", label: "2.02m 虎纹白阔裤" }
+          ];
+          for (const f of figs) {
+            const baseY = 232;
+            const legH = Math.round(f.h * 0.56);
+            const torsoH = Math.round(f.h * 0.29);
+            // 70% Trousers / main silhouette
+            ctx.fillStyle = f.c70;
+            ctx.fillRect(f.x - f.wBot / 2, baseY - legH, f.wBot / 2 - 2, legH);
+            ctx.fillRect(f.x + 2, baseY - legH, f.wBot / 2 - 2, legH);
+            // 20% Midriff / inner structure
+            ctx.fillStyle = f.c20;
+            ctx.fillRect(f.x - f.wTop / 2, baseY - legH - torsoH, f.wTop, torsoH);
+            // 10% Focal head/hair/collar accent
+            ctx.fillStyle = f.c10;
+            ctx.fillRect(f.x - 11, baseY - f.h, 22, 22);
+            ctx.fillStyle = "#eef1f7";
+            ctx.fillText(f.label, f.x - 42, 254);
+          }
+        } else if (idx === 1) {
+          ctx.fillText("4-LAYER BVH SHELL (>= +5.5mm) + CROPPED JACKET + 3x SWATCH", 24, 22);
+          const layers = [
+            { x: 34, title: "L1 素体+贴身", color: "#c99b84", y: 60, h: 130 },
+            { x: 134, title: "L2 短外套(Spine1)", color: "#69b7d6", y: 60, h: 52 },
+            { x: 244, title: "L3 高腰短裤/腰封", color: "#4a5261", y: 116, h: 48 },
+            { x: 354, title: "L4 EDC 日常专武", color: "#e7c27d", y: 74, h: 96 }
+          ];
+          for (const l of layers) {
+            ctx.fillStyle = "#1a2030";
+            ctx.fillRect(l.x - 8, 42, 92, 168);
+            ctx.fillStyle = l.color;
+            ctx.fillRect(l.x + 12, l.y, 52, l.h);
+            ctx.fillStyle = "#eef1f7";
+            ctx.fillText(l.title, l.x - 6, 228);
+          }
+          ctx.strokeStyle = "#6ce5c2";
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.moveTo(20, 114); ctx.lineTo(440, 114); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#6ce5c2";
+          ctx.fillText("Spine1 高腰切割线：骨盆与双腿 100% 零遮挡防穿模", 95, 252);
+        } else if (idx === 2) {
+          ctx.fillText("1 MAKEHUMAN WHITEMODEL + 48 CLIPS -> 3 SILHOUETTE RATIOS", 24, 22);
+          const variants = [
+            { x: 85, topW: 54, botW: 28, c1: "#df7a94", c2: "#48505e", name: "上宽下紧 (短蓬松夹克)" },
+            { x: 230, topW: 28, botW: 56, c1: "#e8edf2", c2: "#6b8fb8", name: "上紧下阔 (挂脖+阔腿牛仔)" },
+            { x: 375, topW: 44, botW: 50, c1: "#d6dce6", c2: "#5a6475", name: "重装外骨骼 (机械护腿)" }
+          ];
+          for (const v of variants) {
+            // Identical Pink-Lilac Bob Head
+            ctx.fillStyle = "#e3b8d8";
+            ctx.fillRect(v.x - 11, 52, 22, 22);
+            ctx.fillStyle = v.c1;
+            ctx.fillRect(v.x - v.topW / 2, 78, v.topW, 50);
+            ctx.fillStyle = v.c2;
+            ctx.fillRect(v.x - v.botW / 2, 132, v.botW / 2 - 2, 92);
+            ctx.fillRect(v.x + 2, 132, v.botW / 2 - 2, 92);
+            ctx.fillStyle = "#eef1f7";
+            ctx.fillText(v.name, v.x - 56, 248);
+          }
+        } else {
+          ctx.fillText("1:3.5 VERTICAL SLIT ROSTER CARD · 0.3s HEAD-SHOULDER TOTEM", 24, 22);
+          const cards = [
+            { x: 38, bg: "#283845", head: "#d9c2a6", totem: "#6ce5c2", label: "荧光眼罩" },
+            { x: 124, bg: "#3b2c38", head: "#e0b899", totem: "#e7c27d", label: "醒狮/王冠" },
+            { x: 210, bg: "#253632", head: "#cfa488", totem: "#ff7b6b", label: "赤鬼/狐面" },
+            { x: 296, bg: "#2d3246", head: "#e3c3ab", totem: "#a98cf5", label: "额头雪镜" },
+            { x: 382, bg: "#38332a", head: "#d6ab8d", totem: "#f0c456", label: "铜钱/戒疤" }
+          ];
+          for (const cd of cards) {
+            ctx.fillStyle = cd.bg;
+            ctx.fillRect(cd.x, 40, 56, 186);
+            ctx.strokeStyle = "rgba(255,255,255,0.22)";
+            ctx.strokeRect(cd.x, 40, 56, 186);
+            // Shoulder
+            ctx.fillStyle = "#4c566a";
+            ctx.fillRect(cd.x + 6, 140, 44, 86);
+            // Head
+            ctx.fillStyle = cd.head;
+            ctx.fillRect(cd.x + 14, 84, 28, 46);
+            // Bold Totem Focal
+            ctx.fillStyle = cd.totem;
+            ctx.fillRect(cd.x + 10, 74, 36, 18);
+            ctx.fillStyle = "#eef1f7";
+            ctx.fillText(cd.label, cd.x + 4, 246);
+          }
+        }
+      }
+
+      function renderLaws() {
+        const law = DESIGN_LAWS[activeLawIdx];
+        document.getElementById("lawDetailBox").innerHTML = `
+          <div style="font-size:11.5px;color:var(--accent);font-weight:700;margin-bottom:4px;">参考图源：${law.source}</div>
+          <h3 style="margin:0 0 10px;font-size:16px;color:var(--gold);">${law.headline}</h3>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--text);display:flex;flex-direction:column;gap:8px;">
+            ${law.bullets.map((b) => `<li>${b}</li>`).join("")}
+          </ul>
+        `;
+        drawLawCanvas(activeLawIdx);
+      }
+
+      function readProposalInputs() {
+        return {
+          name: document.getElementById("inpName").value,
+          height: parseFloat(document.getElementById("inpHeight").value),
+          whitemodel: document.getElementById("inpWhitemodel").value,
+          hem: document.getElementById("inpHem").value,
+          headTotem: document.getElementById("inpHeadTotem").value,
+          shop: document.getElementById("inpShop").value,
+          weapon: document.getElementById("inpWeapon").value,
+          elbowMin: parseFloat(document.getElementById("inpElbowMin").value),
+          elbowMax: parseFloat(document.getElementById("inpElbowMax").value),
+          palette: document.getElementById("inpPalette").value
+        };
+      }
+
+      function updateProposalUI() {
+        const input = readProposalInputs();
+        const res = evaluateProposal(input);
+        const badge = document.getElementById("proposalVerdictBadge");
+        badge.className = res.verdict === "PASS" ? "badge pass" : "badge warn";
+        badge.textContent = res.verdict === "PASS" ? "五维准入判定 PASS · 准许进入合流烘焙" : "准入判定 BLOCK · 请先修正标红门禁项";
+
+        document.getElementById("gateListBox").innerHTML = res.gates.map((g) => `
+          <div class="gate-row">
+            <div>
+              <strong>${g.id} · ${g.name}</strong>
+              <span>${g.detail}</span>
+            </div>
+            <span class="badge ${g.pass ? "pass" : "warn"}">${g.pass ? "PASS" : "BLOCK"}</span>
+          </div>
+        `).join("");
+      }
+
+      function renderBiomechLab() {
+        const yawDeg = parseInt(document.getElementById("rngYaw").value, 10);
+        const frame = parseInt(document.getElementById("rngFrame").value, 10);
+        const elbowDeg = parseInt(document.getElementById("rngElbow").value, 10);
+        const idleAct = document.getElementById("selIdleAct").value;
+
+        const state = inspectBiomechanics({ yawDeg, frame, elbowDeg });
+        document.getElementById("lblYaw").textContent = `${yawDeg >= 0 ? "+" : ""}${yawDeg}° (${state.backpedalActive ? "自动切 Backpedal 倒退步!" : "正向交叉步"})`;
+        document.getElementById("lblElbow").textContent = `${elbowDeg}° (${state.elbowValid ? "生理合法" : "越界告警!"})`;
+        document.getElementById("lblElbow").style.color = state.elbowValid ? "var(--gold)" : "var(--danger)";
+
+        const frameLabelMap = {
+          "-3": "F-3 · 沉肩拧胯起手预警",
+          "-2": "F-2 · 蓄力压缩收肘",
+          "-1": "F-1 · 蓄力极值临界帧",
+          "0": "F0 · 零插值跳切 + weaponSocket 发射唯一合法帧",
+          "1": "F+1 · 后坐力吸收与枪口微扬",
+          "2": "F+2 · 剪影顿挫驻留 (Hyper Light Drifter 式锁定)",
+          "3": "F+3 · 剪影驻留尾帧",
+          "4": "F+4 · 平滑回落上下盘走射"
+        };
+        document.getElementById("lblFrame").textContent = frameLabelMap[String(frame)];
+        document.getElementById("frameExplain").textContent = frame === 0
+          ? "F0 铁律：子弹/刀光必须在此帧从 weaponSocket (y≈1.29m) 生成，彻底消灭 #210 在 gun_walk 脚踝 z=24px 盲射的旧缺陷。"
+          : frame > 0
+          ? "F+1..F+4 铁律：开火后强制保留 3-4 帧举枪/挥击剪影驻留，让玩家一眼读出敌我攻击因果，绝不当帧闪回走路姿。"
+          : "F-3..F-1 铁律：压缩蓄力帧提供清晰的起手预警，不做匀速软绵线性插值。";
+
+        const badge = document.getElementById("biomechBadge");
+        badge.className = state.verdict === "PASS" ? "badge pass" : "badge warn";
+        badge.textContent = state.verdict === "PASS"
+          ? `生物力学 PASS · Spine1=${state.spine1Yaw}° / Spine2=${state.spine2Yaw}° / 骨盆反扭=${state.pelvisCounterYaw}°`
+          : `生物力学 BLOCK · 肘角 ${elbowDeg}° 超出 [25°, 162°] 安全范围（#631 类折叠/锁死风险）`;
+
+        const c = document.getElementById("bioCanvas");
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#0d1018";
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        // Ground line
+        ctx.strokeStyle = "#6ce5c2";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(24, 256); ctx.lineTo(436, 256); ctx.stroke();
+        ctx.fillStyle = "#6ce5c2";
+        ctx.font = "11px monospace";
+        ctx.fillText("GROUND z = 0.00m (1px Contact AO)", 26, 274);
+
+        // Left sub-diagram: Side/3-4 Character Biomechanics Rig
+        const cx = 148, groundY = 256;
+        const hipY = 166, spine2Y = 126, shoulderY = 98;
+        const contrappostoTilt = idleAct === "stretch" ? -4 : 7;
+
+        // Legs
+        ctx.strokeStyle = state.backpedalActive ? "#e7c27d" : "#8ea0ba";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(cx - 10, hipY + 3); ctx.lineTo(cx - 14, 212); ctx.lineTo(cx - 12, groundY);
+        ctx.moveTo(cx + 10, hipY - 3); ctx.lineTo(cx + 18, 210); ctx.lineTo(cx + 22, groundY);
+        ctx.stroke();
+
+        // Pelvis & Shoulder Contrapposto bars
+        ctx.strokeStyle = "#7cc4ff";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cx - 18, hipY + contrappostoTilt * 0.5);
+        ctx.lineTo(cx + 18, hipY - contrappostoTilt * 0.5);
+        ctx.stroke();
+
+        // Torso Spine1 -> Spine2
+        const recoilShift = frame === 0 ? -4 : frame > 0 ? -6 + frame : frame * 1.5;
+        ctx.strokeStyle = "#cdd6e5";
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(cx, hipY);
+        ctx.lineTo(cx + recoilShift, shoulderY);
+        ctx.stroke();
+
+        // Head
+        ctx.fillStyle = "#e8c3ab";
+        ctx.fillRect(cx + recoilShift - 10, shoulderY - 26, 20, 22);
+        ctx.fillStyle = "#e7c27d";
+        ctx.fillRect(cx + recoilShift - 12, shoulderY - 30, 24, 8);
+
+        // Arm IK with live elbowDeg
+        const shX = cx + recoilShift + 8, shY = shoulderY + 4;
+        const upperLen = 34, foreLen = 34;
+        const upperRad = (frame < 0 ? 0.55 : 0.18);
+        const elX = shX + Math.cos(upperRad) * upperLen;
+        const elY = shY + Math.sin(upperRad) * upperLen;
+        const bendRad = upperRad - (Math.PI - (elbowDeg * Math.PI) / 180);
+        const wrX = elX + Math.cos(bendRad) * foreLen;
+        const wrY = elY + Math.sin(bendRad) * foreLen;
+
+        ctx.strokeStyle = state.elbowValid ? "#6ce5c2" : "#ff6b6b";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(shX, shY);
+        ctx.lineTo(elX, elY);
+        ctx.lineTo(wrX, wrY);
+        ctx.stroke();
+
+        // Weapon & Valid Muzzle Socket (y=1.29m) vs Legacy #210 Bug (z=24px ankle!)
+        const muzX = wrX + 24, muzY = wrY - 2;
+        ctx.strokeStyle = "#e7c27d";
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(wrX - 4, wrY + 4); ctx.lineTo(muzX, muzY); ctx.stroke();
+
+        if (frame === 0) {
+          ctx.fillStyle = "#6ce5c2";
+          ctx.beginPath(); ctx.arc(muzX + 4, muzY, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillText("F0 SOCKET y=1.29m ✅", muzX + 14, muzY + 4);
+        }
+        // Show historical #210 ankle bug marker for contrast
+        ctx.fillStyle = "#ff6b6b";
+        ctx.fillRect(cx + 28, groundY - 24, 6, 6);
+        ctx.fillText("#210 旧盲射点 z=24px ❌", cx + 38, groundY - 18);
+
+        // Top-right radar: Split-Body Yaw Cone (±65° threshold)
+        const rx = 368, ry = 104, rad = 58;
+        ctx.strokeStyle = "rgba(255,255,255,0.16)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(rx, ry, rad, 0, Math.PI * 2); ctx.stroke();
+        // Move forward vector (Up)
+        ctx.strokeStyle = "#7cc4ff";
+        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx, ry - rad); ctx.stroke();
+        ctx.fillStyle = "#7cc4ff";
+        ctx.fillText("MOVE", rx - 16, ry - rad - 6);
+
+        // ±65° safe cone boundaries
+        ctx.strokeStyle = "rgba(108,229,194,0.35)";
+        ctx.setLineDash([3, 3]);
+        for (const lim of [-65, 65]) {
+          const a = ((lim - 90) * Math.PI) / 180;
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + Math.cos(a) * rad, ry + Math.sin(a) * rad); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // Aim vector
+        const aimA = ((yawDeg - 90) * Math.PI) / 180;
+        ctx.strokeStyle = state.backpedalActive ? "#e7c27d" : "#6ce5c2";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx + Math.cos(aimA) * rad, ry + Math.sin(aimA) * rad);
+        ctx.stroke();
+        ctx.fillStyle = state.backpedalActive ? "#e7c27d" : "#6ce5c2";
+        ctx.fillText(state.backpedalActive ? "BACKPEDAL ON" : "FORWARD GAIT", rx - 40, ry + rad + 18);
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        if (new URLSearchParams(window.location.search).get("json") === "1") return;
+
+        // Laws tabs
+        const lawTabs = document.getElementById("lawTabs");
+        lawTabs.innerHTML = DESIGN_LAWS.map((l, i) =>
+          `<button type="button" class="tab-btn ${i === 0 ? "active" : ""}" data-law="${i}">${l.tab}</button>`
+        ).join("");
+        lawTabs.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeLawIdx = parseInt(btn.getAttribute("data-law"), 10);
+            lawTabs.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderLaws();
+          });
+        });
+
+        // Proposal presets & inputs
+        document.querySelectorAll("[data-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const p = PRESETS[btn.getAttribute("data-preset")];
+            if (!p) return;
+            document.getElementById("inpName").value = p.name;
+            document.getElementById("inpHeight").value = p.height;
+            document.getElementById("inpWhitemodel").value = p.whitemodel;
+            document.getElementById("inpHem").value = p.hem;
+            document.getElementById("inpHeadTotem").value = p.headTotem;
+            document.getElementById("inpShop").value = p.shop;
+            document.getElementById("inpWeapon").value = p.weapon;
+            document.getElementById("inpElbowMin").value = p.elbowMin;
+            document.getElementById("inpElbowMax").value = p.elbowMax;
+            document.getElementById("inpPalette").value = p.palette;
+            updateProposalUI();
+          });
+        });
+        ["inpName", "inpHeight", "inpWhitemodel", "inpHem", "inpHeadTotem", "inpShop", "inpWeapon", "inpElbowMin", "inpElbowMax", "inpPalette"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", updateProposalUI);
+          document.getElementById(id).addEventListener("change", updateProposalUI);
+        });
+
+        document.getElementById("exportCharJsonBtn").addEventListener("click", () => {
+          const input = readProposalInputs();
+          const evaluation = evaluateProposal(input);
+          copyText(JSON.stringify({ proposal: input, evaluation }, null, 2), "已复制角色立项 JSON 卡");
+        });
+
+        document.getElementById("exportCharPromptBtn").addEventListener("click", () => {
+          const input = readProposalInputs();
+          const evaluation = evaluateProposal(input);
+          const prompt = [
+            `请按 Voidwalker V12/V13 合流烘焙规范实现新角色 【${input.name}】（五维门禁状态：${evaluation.verdict}）：`,
+            `- 物理身高：${input.height}m（按 1.72m = 112px 换算 ${Math.round(input.height * 65.116)}px，高密态 2x 缓冲区）`,
+            `- 复用白模底盘：${input.whitemodel}（100% 继承 48 动通用下盘与受击翻滚库）`,
+            `- 服装拆件策略：${input.hem}（四层 BVH 净空 >= +5.5mm，0% 胯部穿模）`,
+            `- 1:3.5 窄卡头肩锚点：${input.headTotem}（光头素体叠加分层深度遮罩羽化发型）`,
+            `- 主场上海生活店铺：${input.shop} ｜ EDC 日常专武：${input.weapon}`,
+            `- 生物力学门禁：肘角严格锁在 [${input.elbowMin}°, ${input.elbowMax}°]（合法阈值 25°–162°），F0 峰值帧绑定 weaponSocket，走射 |Δθ|>65° 自动切 Backpedal`,
+            `- 15 色以内主题色板：${input.palette}（BT.601 L >= 42，0% #000000，前景 1px 有色描边 L >= 36）`
+          ].join("\n");
+          copyText(prompt, "已复制该角色合流烘焙 AI Prompt");
+        });
+
+        // Biomechanics controls
+        ["rngYaw", "rngFrame", "rngElbow", "selIdleAct"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", renderBiomechLab);
+          document.getElementById(id).addEventListener("change", renderBiomechLab);
+        });
+
+        // Work packages
+        document.getElementById("wpGrid").innerHTML = CHAR_WORK_PACKAGES.map((wp) => `
+          <article class="wp-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <h3>${wp.id} · ${wp.title}</h3>
+                <span class="badge pass">可独立认领</span>
+              </div>
+              <div class="wp-meta" style="margin-bottom:6px;">分支：<code>${wp.branch}</code></div>
+              <div class="wp-meta" style="margin-bottom:6px;">隔离文件：<br/>${wp.files.map((f) => `<code>${f}</code>`).join("<br/>")}</div>
+              <div class="wp-meta">验收门禁：${wp.gate}</div>
+            </div>
+            <button type="button" class="btn primary" data-cwp="${wp.id}">一键复制给其他 AI 的施工 Prompt</button>
+          </article>
+        `).join("");
+        document.querySelectorAll("[data-cwp]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-cwp");
+            copyText(buildCharAgentPrompt(id), `已复制 ${id} 完整施工 Prompt`);
+          });
+        });
+
+        document.getElementById("linkGrid").innerHTML = CHAR_LINKS.map((l) => `
+          <a class="link-item" href="${l.url}" target="_blank" rel="noopener">
+            <strong>${l.title} ↗</strong>
+            <span style="color:var(--muted);">${l.desc}</span>
+          </a>
+        `).join("");
+
+        document.getElementById("rawMdBox").textContent = RAW_CHAR_MD;
+        document.getElementById("copyFullMdBtn").addEventListener("click", () => copyText(RAW_CHAR_MD, "已复制角色决策纯 Markdown"));
+        document.getElementById("copyMdBottomBtn").addEventListener("click", () => copyText(RAW_CHAR_MD, "已复制角色决策纯 Markdown"));
+
+        renderLaws();
+        updateProposalUI();
+        renderBiomechLab();
+      });
+    </script>
+  </body>
+</html>
