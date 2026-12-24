@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "voidwalker-v14-standing-v1",
+  "heroId": 633,
+  "key": "633",
+  "title": "#633 GOLF (1.73m, XL 1.85x Titanium Driver + Ivory Zip Jacket)",
+  "glbPath": "tools/voidwalker-assets/whitemodels/v14_standing_633_golf.glb",
+  "metricScale": {
+    "refHeightM": 1.72,
+    "refPx": 112,
+    "pxPerMeter": 65.116,
+    "elevationDeg": 21
+  },
+  "anatomy": {
+    "heightMeters": 1.7312,
+    "actualHeadRatio": 8.16,
+    "crotchHeightM": 0.8131,
+    "crotchToHeightRatio": 0.4697,
+    "kneeHeightM": 0.4982,
+    "kneeToHeightRatio": 0.2878,
+    "pelvisHeightRatio": 0.5256,
+    "propAuditFrame1": {
+      "MH_MAT9__driver_metal": {
+        "minZ": 1.469,
+        "maxZ": 1.839,
+        "minX": -0.114,
+        "maxX": 0.537,
+        "minY": 0.052,
+        "maxY": 0.361
+      },
+      "MH_MAT1__golf_ball": {
+        "minZ": 0.855,
+        "maxZ": 0.931,
+        "minX": 0.159,
+        "maxX": 0.235,
+        "minY": -0.064,
+        "maxY": 0.012
+      }
+    }
+  },
+  "palette15": [
+    [
+      50,
+      48,
+      52
+    ],
+    [
+      82,
+      78,
+      82
+    ],
+    [
+      124,
+      118,
+      116
+    ],
+    [
+      180,
+      174,
+      166
+    ],
+    [
+      222,
+      218,
+      210
+    ],
+    [
+      250,
+      248,
+      244
+    ],
+    [
+      224,
+      168,
+      156
+    ],
+    [
+      236,
+      192,
+      176
+    ],
+    [
+      248,
+      218,
+      204
+    ],
+    [
+      255,
+      236,
+      224
+    ],
+    [
+      70,
+      58,
+      52
+    ],
+    [
+      116,
+      98,
+      88
+    ],
+    [
+      164,
+      146,
+      134
+    ],
+    [
+      158,
+      178,
+      202
+    ],
+    [
+      54,
+      56,
+      66
+    ]
+  ],
+  "paletteAudit": {
+    "count": 15,
+    "minLuma": 49.05,
+    "minIdx": 0,
+    "deadBlack": 0
+  },
+  "dirs": {
+    "d0": {
+      "file": "633_d0.png",
+      "width": 208,
+      "height": 208,
+      "pivotX": 104,
+      "pivotY": 172,
+      "bodyHeightPx": 123,
+      "bodyWidthPx": 60,
+      "bodyBottomOffsetY": 3,
+      "shadowBottomOffsetY": 3,
+      "uniqueColors": 15,
+      "minLuma": 49.05,
+      "deadBlack": 0
+    },
+    "d2": {
+      "file": "633_d2.png",
+      "width": 208,
+      "height": 208,
+      "pivotX": 104,
+      "pivotY": 172,
+      "bodyHeightPx": 131,
+      "bodyWidthPx": 34,
+      "bodyBottomOffsetY": 5,
+      "shadowBottomOffsetY": 5,
+      "uniqueColors": 15,
+      "minLuma": 49.05,
+      "deadBlack": 0
+    },
+    "d4": {
+      "file": "633_d4.png",
+      "width": 208,
+      "height": 208,
+      "pivotX": 104,
+      "pivotY": 172,
+      "bodyHeightPx": 127,
+      "bodyWidthPx": 37,
+      "bodyBottomOffsetY": 4,
+      "shadowBottomOffsetY": 4,
+      "uniqueColors": 15,
+      "minLuma": 49.05,
+      "deadBlack": 0
+    },
+    "d8": {
+      "file": "633_d8.png",
+      "width": 208,
+      "height": 208,
+      "pivotX": 104,
+      "pivotY": 172,
+      "bodyHeightPx": 106,
+      "bodyWidthPx": 60,
+      "bodyBottomOffsetY": 0,
+      "shadowBottomOffsetY": 0,
+      "uniqueColors": 15,
+      "minLuma": 49.05,
+      "deadBlack": 0
+    }
+  },
+  "totalUniqueColors": 15,
+  "globalMinLuma": 49.05,
+  "globalDeadBlack": 0
+}

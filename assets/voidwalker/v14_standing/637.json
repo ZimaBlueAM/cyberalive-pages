@@ -1,0 +1,163 @@
+{
+  "id": "#637",
+  "key": "637",
+  "heroId": 637,
+  "slug": "lookbook_637_boombox",
+  "glb": "tools/voidwalker-assets/whitemodels/v14_standing_637_boombox.glb",
+  "cellW": 160,
+  "cellH": 160,
+  "baselineY": 148,
+  "refScale": {
+    "refHeightM": 1.72,
+    "refHeightPx": 112,
+    "elevationDeg": 14
+  },
+  "targetHeightM": 1.77,
+  "measuredCrownM": 1.8353,
+  "headRatio": 8.4,
+  "crotchRatio": 0.4708,
+  "kneeRatio": 0.282,
+  "wireless": true,
+  "hasCord": false,
+  "faceStyle": "pixel_mist",
+  "palette15": [
+    [
+      50,
+      44,
+      46
+    ],
+    [
+      80,
+      62,
+      54
+    ],
+    [
+      112,
+      86,
+      72
+    ],
+    [
+      148,
+      118,
+      98
+    ],
+    [
+      164,
+      152,
+      134
+    ],
+    [
+      206,
+      194,
+      174
+    ],
+    [
+      240,
+      232,
+      218
+    ],
+    [
+      220,
+      174,
+      156
+    ],
+    [
+      240,
+      202,
+      184
+    ],
+    [
+      254,
+      228,
+      212
+    ],
+    [
+      94,
+      100,
+      110
+    ],
+    [
+      152,
+      158,
+      168
+    ],
+    [
+      216,
+      222,
+      228
+    ],
+    [
+      232,
+      180,
+      82
+    ],
+    [
+      76,
+      228,
+      220
+    ]
+  ],
+  "stats": {
+    "colorCount": 15,
+    "blackPixels": 0,
+    "minLuma": 46,
+    "soleMaxY": {
+      "d0": 151,
+      "d2": 152,
+      "d4": 150,
+      "d8": 147
+    },
+    "heightPx": {
+      "d0": 123,
+      "d2": 128,
+      "d4": 130,
+      "d8": 120
+    }
+  },
+  "directions": {
+    "d0": {
+      "png": "public/assets/voidwalker/v14_standing/637_d0.png",
+      "bounds": {
+        "minX": 59,
+        "maxX": 128,
+        "minY": 29,
+        "maxY": 151,
+        "w": 70,
+        "h": 123
+      }
+    },
+    "d2": {
+      "png": "public/assets/voidwalker/v14_standing/637_d2.png",
+      "bounds": {
+        "minX": 63,
+        "maxX": 123,
+        "minY": 25,
+        "maxY": 152,
+        "w": 61,
+        "h": 128
+      }
+    },
+    "d4": {
+      "png": "public/assets/voidwalker/v14_standing/637_d4.png",
+      "bounds": {
+        "minX": 71,
+        "maxX": 96,
+        "minY": 21,
+        "maxY": 150,
+        "w": 26,
+        "h": 130
+      }
+    },
+    "d8": {
+      "png": "public/assets/voidwalker/v14_standing/637_d8.png",
+      "bounds": {
+        "minX": 31,
+        "maxX": 100,
+        "minY": 28,
+        "maxY": 147,
+        "w": 70,
+        "h": 120
+      }
+    }
+  }
+}

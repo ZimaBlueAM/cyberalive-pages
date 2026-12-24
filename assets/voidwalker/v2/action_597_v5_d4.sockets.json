@@ -1,0 +1,384 @@
+{
+  "schema": "voidwalker-action-sockets/1",
+  "heroId": 597,
+  "slug": "lookbook_597_perfume",
+  "file": "action_597_v5_d4.vwa",
+  "variant": "v5_onebyone_d4",
+  "renderedDirectionIdx": 4,
+  "renderedYawDeg": 90,
+  "bytes": 25940,
+  "sha256": "b630092dbf0e2e201d26b20b647e52b9e9f7faf0e7fa31ae565b89ca42182d32",
+  "fullDirCount": 1,
+  "storedDirCount": 1,
+  "halfCircle": false,
+  "cellW": 94,
+  "cellH": 118,
+  "pivotX": 47,
+  "pivotY": 106,
+  "downsampleDiv": 2,
+  "paletteMinLuma": 45.66,
+  "paletteDeadBlackCount": 0,
+  "fingerCurlMinDotPalm": 0.01164,
+  "clips": {
+    "idle_contrapposto": {
+      "frameCount": 6,
+      "fps": 5,
+      "loop": true,
+      "activePeakFrame": 0,
+      "elbowRMin": 118.7,
+      "elbowRMax": 123.3,
+      "minFootLYmm": 0,
+      "minFootRYmm": 0,
+      "palmLInwardMin": 0.994,
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "footLYmm": 2,
+          "footRYmm": 0,
+          "hipY": 1.023,
+          "airLiftMm": 0,
+          "elbowR": 121.2,
+          "elbowL": 128.3,
+          "palmLDot": 0.994
+        },
+        {
+          "f": 1,
+          "u": 0.167,
+          "footLYmm": 4,
+          "footRYmm": 0,
+          "hipY": 1.023,
+          "airLiftMm": 0,
+          "elbowR": 118.7,
+          "elbowL": 128.3,
+          "palmLDot": 0.994
+        },
+        {
+          "f": 2,
+          "u": 0.333,
+          "footLYmm": 4,
+          "footRYmm": 0,
+          "hipY": 1.023,
+          "airLiftMm": 0,
+          "elbowR": 118.7,
+          "elbowL": 128.3,
+          "palmLDot": 0.994
+        },
+        {
+          "f": 3,
+          "u": 0.5,
+          "footLYmm": 2,
+          "footRYmm": 0,
+          "hipY": 1.023,
+          "airLiftMm": 0,
+          "elbowR": 121.2,
+          "elbowL": 128.3,
+          "palmLDot": 0.994
+        },
+        {
+          "f": 4,
+          "u": 0.667,
+          "footLYmm": 0,
+          "footRYmm": 0,
+          "hipY": 1.02,
+          "airLiftMm": 0,
+          "elbowR": 123.3,
+          "elbowL": 128.3,
+          "palmLDot": 0.994
+        },
+        {
+          "f": 5,
+          "u": 0.833,
+          "footLYmm": 0,
+          "footRYmm": 0,
+          "hipY": 1.02,
+          "airLiftMm": 0,
+          "elbowR": 123.3,
+          "elbowL": 128.3,
+          "palmLDot": 0.994
+        }
+      ]
+    },
+    "walk_natural": {
+      "frameCount": 8,
+      "fps": 9,
+      "loop": true,
+      "activePeakFrame": 0,
+      "elbowRMin": 125.7,
+      "elbowRMax": 125.7,
+      "minFootLYmm": 0,
+      "minFootRYmm": 0,
+      "palmLInwardMin": 0.975,
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "footLYmm": 0,
+          "footRYmm": 54,
+          "hipY": 1.044,
+          "airLiftMm": 0,
+          "elbowR": 125.7,
+          "elbowL": 128.3,
+          "palmLDot": 0.999
+        },
+        {
+          "f": 1,
+          "u": 0.125,
+          "footLYmm": 0,
+          "footRYmm": 18,
+          "hipY": 0.997,
+          "airLiftMm": 0,
+          "elbowR": 125.7,
+          "elbowL": 128.3,
+          "palmLDot": 0.999
+        },
+        {
+          "f": 2,
+          "u": 0.25,
+          "footLYmm": 44,
+          "footRYmm": 0,
+          "hipY": 1.015,
+          "airLiftMm": 0,
+          "elbowR": 125.7,
+          "elbowL": 128.3,
+          "palmLDot": 0.996
+        },
+        {
+          "f": 3,
+          "u": 0.375,
+          "footLYmm": 52,
+          "footRYmm": 0,
+          "hipY": 1.046,
+          "airLiftMm": 0,
+          "elbowR": 125.7,
+          "elbowL": 128.3,
+          "palmLDot": 0.983
+        },
+        {
+          "f": 4,
+          "u": 0.5,
+          "footLYmm": 54,
+          "footRYmm": 0,
+          "hipY": 1.044,
+          "airLiftMm": 0,
+          "elbowR": 125.7,
+          "elbowL": 128.3,
+          "palmLDot": 0.975
+        },
+        {
+          "f": 5,
+          "u": 0.625,
+          "footLYmm": 18,
+          "footRYmm": 0,
+          "hipY": 0.997,
+          "airLiftMm": 0,
+          "elbowR": 125.7,
+          "elbowL": 128.3,
+          "palmLDot": 0.981
+        },
+        {
+          "f": 6,
+          "u": 0.75,
+          "footLYmm": 0,
+          "footRYmm": 44,
+          "hipY": 1.015,
+          "airLiftMm": 0,
+          "elbowR": 125.7,
+          "elbowL": 128.3,
+          "palmLDot": 0.996
+        },
+        {
+          "f": 7,
+          "u": 0.875,
+          "footLYmm": 0,
+          "footRYmm": 52,
+          "hipY": 1.046,
+          "airLiftMm": 0,
+          "elbowR": 125.7,
+          "elbowL": 128.3,
+          "palmLDot": 0.999
+        }
+      ]
+    },
+    "run_lean": {
+      "frameCount": 8,
+      "fps": 11,
+      "loop": true,
+      "activePeakFrame": 3,
+      "elbowRMin": 68.2,
+      "elbowRMax": 85.8,
+      "minFootLYmm": 0,
+      "minFootRYmm": 0,
+      "palmLInwardMin": 0.789,
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "footLYmm": 211,
+          "footRYmm": 0,
+          "hipY": 0.975,
+          "airLiftMm": 0,
+          "elbowR": 85.8,
+          "elbowL": 72.8,
+          "palmLDot": 0.993
+        },
+        {
+          "f": 1,
+          "u": 0.125,
+          "footLYmm": 104,
+          "footRYmm": 0,
+          "hipY": 0.949,
+          "airLiftMm": 0,
+          "elbowR": 73.1,
+          "elbowL": 67.5,
+          "palmLDot": 0.989
+        },
+        {
+          "f": 2,
+          "u": 0.25,
+          "footLYmm": 210,
+          "footRYmm": 16,
+          "hipY": 1.014,
+          "airLiftMm": 16,
+          "elbowR": 72.4,
+          "elbowL": 76.8,
+          "palmLDot": 0.849
+        },
+        {
+          "f": 3,
+          "u": 0.375,
+          "footLYmm": 56,
+          "footRYmm": 152,
+          "hipY": 0.891,
+          "airLiftMm": 56,
+          "elbowR": 74.1,
+          "elbowL": 82,
+          "palmLDot": 0.799
+        },
+        {
+          "f": 4,
+          "u": 0.5,
+          "footLYmm": 0,
+          "footRYmm": 211,
+          "hipY": 0.975,
+          "airLiftMm": 0,
+          "elbowR": 75.7,
+          "elbowL": 82.8,
+          "palmLDot": 0.789
+        },
+        {
+          "f": 5,
+          "u": 0.625,
+          "footLYmm": 0,
+          "footRYmm": 104,
+          "hipY": 0.949,
+          "airLiftMm": 0,
+          "elbowR": 68.2,
+          "elbowL": 69.9,
+          "palmLDot": 0.981
+        },
+        {
+          "f": 6,
+          "u": 0.75,
+          "footLYmm": 16,
+          "footRYmm": 210,
+          "hipY": 1.014,
+          "airLiftMm": 16,
+          "elbowR": 79.9,
+          "elbowL": 69.2,
+          "palmLDot": 0.992
+        },
+        {
+          "f": 7,
+          "u": 0.875,
+          "footLYmm": 152,
+          "footRYmm": 56,
+          "hipY": 0.891,
+          "airLiftMm": 56,
+          "elbowR": 83.3,
+          "elbowL": 72.8,
+          "palmLDot": 0.992
+        }
+      ]
+    },
+    "atk_weapon_swing": {
+      "frameCount": 6,
+      "fps": 12,
+      "loop": false,
+      "activePeakFrame": 2,
+      "elbowRMin": 103.7,
+      "elbowRMax": 128.3,
+      "minFootLYmm": 0,
+      "minFootRYmm": 0,
+      "palmLInwardMin": null,
+      "perFrame": [
+        {
+          "f": 0,
+          "u": 0,
+          "footLYmm": 0,
+          "footRYmm": 0,
+          "hipY": 0.972,
+          "airLiftMm": 0,
+          "elbowR": 128.3,
+          "elbowL": 91.9,
+          "palmLDot": null
+        },
+        {
+          "f": 1,
+          "u": 0.2,
+          "footLYmm": 0,
+          "footRYmm": 0,
+          "hipY": 0.961,
+          "airLiftMm": 0,
+          "elbowR": 128.3,
+          "elbowL": 96.8,
+          "palmLDot": null
+        },
+        {
+          "f": 2,
+          "u": 0.4,
+          "footLYmm": 0,
+          "footRYmm": 1,
+          "hipY": 0.966,
+          "airLiftMm": 0,
+          "elbowR": 128.3,
+          "elbowL": 123.3,
+          "palmLDot": null
+        },
+        {
+          "f": 3,
+          "u": 0.6,
+          "footLYmm": 0,
+          "footRYmm": 16,
+          "hipY": 0.976,
+          "airLiftMm": 0,
+          "elbowR": 128.3,
+          "elbowL": 123.3,
+          "palmLDot": null
+        },
+        {
+          "f": 4,
+          "u": 0.8,
+          "footLYmm": 7,
+          "footRYmm": 0,
+          "hipY": 0.981,
+          "airLiftMm": 0,
+          "elbowR": 126.3,
+          "elbowL": 75.8,
+          "palmLDot": null
+        },
+        {
+          "f": 5,
+          "u": 1,
+          "footLYmm": 0,
+          "footRYmm": 0,
+          "hipY": 0.995,
+          "airLiftMm": 0,
+          "elbowR": 103.7,
+          "elbowL": 86.3,
+          "palmLDot": null
+        }
+      ]
+    }
+  }
+}

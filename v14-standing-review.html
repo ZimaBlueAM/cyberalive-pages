@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1018" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Voidwalker · 4位新角色 3D 站立形象验收台 (V14 XL)</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101521'/%3E%3Cpath d='M8 24L16 7l8 17z' fill='%235eead4'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #0c1018;
+        --panel: #131926;
+        --panel-2: #182132;
+        --stage-dark: #141822;
+        --stage-light: #ebe4d6;
+        --line: #263248;
+        --line-hi: #3a4d6d;
+        --text: #eef3fb;
+        --muted: #94a3b8;
+        --accent: #5eead4;
+        --gold: #f6c978;
+        --rose: #fb7185;
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+        overflow-x: hidden;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        height: 46px;
+        max-height: 48px;
+        padding: 0 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: rgba(12, 16, 24, 0.95);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        overflow: hidden;
+      }
+      .hdr-left {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+      .brand {
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .pill {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 7px;
+        border-radius: 999px;
+        border: 1px solid rgba(246, 201, 120, 0.48);
+        color: var(--gold);
+        background: rgba(246, 201, 120, 0.12);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 10px 10px calc(28px + env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .toolbar {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 8px 10px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 10px;
+      }
+      .btn-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .ctrl-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-right: 2px;
+      }
+      .chip {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        color: var(--muted);
+        border-radius: 7px;
+        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .chip.active {
+        border-color: rgba(94, 234, 212, 0.55);
+        background: rgba(94, 234, 212, 0.14);
+        color: var(--accent);
+      }
+      .chip.bg-light.active {
+        border-color: rgba(246, 201, 120, 0.6);
+        background: rgba(246, 201, 120, 0.16);
+        color: var(--gold);
+      }
+
+      /* Side-by-side relative height comparison bar */
+      .compare-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 11px;
+        background: #161d2c;
+        border-bottom: 1px solid var(--line);
+      }
+      .card-head h2 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .card-sub {
+        font-size: 10.5px;
+        color: var(--muted);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .stage-bg {
+        background: var(--stage-dark);
+        transition: background 120ms ease;
+      }
+      body.light-bg .stage-bg {
+        background: var(--stage-light);
+      }
+      .compare-stage {
+        padding: 10px 6px 6px;
+        display: flex;
+        justify-content: center;
+        overflow-x: auto;
+      }
+      canvas.pixel {
+        display: block;
+        image-rendering: -moz-crisp-edges;
+        image-rendering: crisp-edges;
+        image-rendering: pixelated;
+      }
+      #lineup-canvas {
+        width: 100%;
+        max-width: 720px;
+        height: auto;
+      }
+
+      /* 4 Hero cards */
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      @media (min-width: 720px) {
+        .hero-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+      }
+      .hero-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero-title-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+      .hero-id {
+        font-size: 11px;
+        font-weight: 800;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: rgba(94, 234, 212, 0.14);
+        color: var(--accent);
+        border: 1px solid rgba(94, 234, 212, 0.35);
+        white-space: nowrap;
+      }
+      .hero-stage {
+        position: relative;
+        min-height: 196px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: auto;
+        padding: 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-stage canvas {
+        flex: 0 0 auto;
+      }
+      .datum-tag {
+        position: absolute;
+        top: 6px;
+        left: 8px;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: rgba(12, 16, 24, 0.78);
+        color: var(--text);
+        pointer-events: none;
+        font-variant-numeric: tabular-nums;
+      }
+      body.light-bg .datum-tag {
+        background: rgba(34, 30, 26, 0.8);
+        color: #fff7eb;
+      }
+      .dir-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        padding: 6px 8px;
+        background: #111722;
+        border-bottom: 1px solid var(--line);
+      }
+      .dir-btn {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        color: var(--muted);
+        border-radius: 6px;
+        padding: 4px 2px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .dir-btn.active {
+        border-color: rgba(94, 234, 212, 0.55);
+        background: rgba(94, 234, 212, 0.14);
+        color: var(--accent);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        padding: 8px 10px;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat {
+        background: #111722;
+        border: 1px solid rgba(58, 77, 109, 0.35);
+        border-radius: 7px;
+        padding: 4px 6px;
+      }
+      .stat .k {
+        font-size: 9.5px;
+        color: var(--muted);
+        display: block;
+      }
+      .stat .v {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .stat .v.ok {
+        color: var(--accent);
+      }
+      .pal-row {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 0 10px 9px;
+      }
+      .swatch {
+        flex: 1 1 0;
+        height: 10px;
+        border-radius: 2px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      footer {
+        font-size: 11px;
+        line-height: 1.5;
+        color: #7d8ba3;
+        padding: 2px 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="hdr-left">
+        <a class="back-btn" href="./review.html" aria-label="返回验收中心">‹</a>
+        <div class="brand">4 位新角色 · 3D 站立形象</div>
+      </div>
+      <span class="pill">V14 XL · 待签收</span>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="全局显示控制">
+        <div class="btn-group" id="global-dirs">
+          <span class="ctrl-label">角度</span>
+          <button class="chip active" data-dir="d0" type="button">正面 d0</button>
+          <button class="chip" data-dir="d2" type="button">3/4 d2</button>
+          <button class="chip" data-dir="d4" type="button">侧面 d4</button>
+          <button class="chip" data-dir="d8" type="button">背面 d8</button>
+        </div>
+        <div class="btn-group" id="zoom-group">
+          <span class="ctrl-label">缩放</span>
+          <button class="chip" data-zoom="1" type="button">1×</button>
+          <button class="chip active" data-zoom="2" type="button">2×</button>
+          <button class="chip" data-zoom="3" type="button">3×</button>
+        </div>
+        <div class="btn-group" id="bg-group">
+          <span class="ctrl-label">底色</span>
+          <button class="chip active" data-bg="dark" type="button">深底</button>
+          <button class="chip bg-light" data-bg="light" type="button">浅底</button>
+        </div>
+      </section>
+
+      <section class="compare-card" aria-label="真实身高并排对比条">
+        <div class="card-head">
+          <h2>真实相对身高并排对比（统一基准 1.72m = 112px）</h2>
+          <span class="card-sub" id="lineup-dir-label">当前：d0 正面 · 脚底齐平</span>
+        </div>
+        <div class="compare-stage stage-bg">
+          <canvas id="lineup-canvas" class="pixel" width="476" height="164"></canvas>
+        </div>
+      </section>
+
+      <section class="hero-grid" id="hero-grid" aria-label="四位新角色四向像素卡片"></section>
+
+      <footer id="foot-note">
+        数据直读 <code>./assets/voidwalker/v14_standing/{634,633,637,p03}.json</code> 与 16 张实烘 PNG，零描边、0% #000000、BT.601 L≥42、≤15 色。
+        请用「浅底」检验无黑边轮廓可读性，并对比 <code>P-03 1.56m</code> 与 <code>#637 1.77m</code> 的真实站姿高差。
+      </footer>
+    </main>
+
+    <script>
+      (() => {
+        'use strict';
+
+        const DIRS = [
+          { key: 'd0', label: '正面 d0' },
+          { key: 'd2', label: '3/4 d2' },
+          { key: 'd4', label: '侧面 d4' },
+          { key: 'd8', label: '背面 d8' },
+        ];
+
+        const HEROES = [
+          { key: '634', badge: '#634', name: '网球', subtitle: 'XL 2.0× 网球拍 · 悬浮荧光球', note: '待签收' },
+          { key: '633', badge: '#633', name: '高尔夫', subtitle: 'XL 1.85× 钛金属一号木 · 象牙立领夹克', note: '待签收' },
+          { key: '637', badge: '#637', name: '大音箱', subtitle: 'XL 1.85× 无线双低音炮 · 浓咖短夹克', note: '待签收' },
+          { key: 'p03', badge: 'P-03', name: '溜溜球', subtitle: '1.56m 娇小成人比例 · XL 2.5× 盾级金属球', note: '待签收' },
+        ];
+
+        const BASE_URL = './assets/voidwalker/v14_standing/';
+        let globalDir = 'd0';
+        let zoom = 2;
+        let bgMode = 'dark';
+        const stateByHero = new Map(HEROES.map((h) => [h.key, { dir: 'd0', meta: null, norm: null, imgs: {}, status: 'loading' }]));
+
+        function normalizeMeta(key, raw) {
+          // Schema A (634/633 rackets) vs Schema B (637/p03 props)
+          if (raw.anatomy && raw.paletteAudit) {
+            return {
+              heightM: Number(raw.anatomy.heightMeters),
+              heads: Number(raw.anatomy.actualHeadRatio),
+              crotchPct: Number((raw.anatomy.crotchToHeightRatio * 100).toFixed(1)),
+              colors: Number(raw.paletteAudit.count),
+              minLuma: Number(raw.paletteAudit.minLuma),
+              deadBlack: Number(raw.paletteAudit.deadBlack),
+              palette15: raw.palette15 || [],
+              baselineYByDir: {
+                d0: Number(raw.dirs.d0.pivotY) + Number(raw.dirs.d0.bodyBottomOffsetY || 0),
+                d2: Number(raw.dirs.d2.pivotY) + Number(raw.dirs.d2.bodyBottomOffsetY || 0),
+                d4: Number(raw.dirs.d4.pivotY) + Number(raw.dirs.d4.bodyBottomOffsetY || 0),
+                d8: Number(raw.dirs.d8.pivotY) + Number(raw.dirs.d8.bodyBottomOffsetY || 0),
+              },
+              sizeByDir: {
+                d0: [raw.dirs.d0.width, raw.dirs.d0.height],
+                d2: [raw.dirs.d2.width, raw.dirs.d2.height],
+                d4: [raw.dirs.d4.width, raw.dirs.d4.height],
+                d8: [raw.dirs.d8.width, raw.dirs.d8.height],
+              },
+              bodyHeightByDir: {
+                d0: raw.dirs.d0.bodyHeightPx,
+                d2: raw.dirs.d2.bodyHeightPx,
+                d4: raw.dirs.d4.bodyHeightPx,
+                d8: raw.dirs.d8.bodyHeightPx,
+              },
+              pivotXByDir: {
+                d0: raw.dirs.d0.pivotX,
+                d2: raw.dirs.d2.pivotX,
+                d4: raw.dirs.d4.pivotX,
+                d8: raw.dirs.d8.pivotX,
+              },
+            };
+          }
+          const base = Number(raw.baselineY || 148);
+          return {
+            heightM: Number(raw.targetHeightM || raw.measuredCrownM),
+            measuredCrownM: Number(raw.measuredCrownM || raw.targetHeightM),
+            heads: Number(raw.headRatio),
+            crotchPct: Number((raw.crotchRatio * 100).toFixed(1)),
+            colors: Number(raw.stats.colorCount),
+            minLuma: Number(raw.stats.minLuma),
+            deadBlack: Number(raw.stats.blackPixels),
+            palette15: raw.palette15 || [],
+            baselineYByDir: {
+              d0: raw.stats?.soleMaxY?.d0 ?? base,
+              d2: raw.stats?.soleMaxY?.d2 ?? base,
+              d4: raw.stats?.soleMaxY?.d4 ?? base,
+              d8: raw.stats?.soleMaxY?.d8 ?? base,
+            },
+            sizeByDir: {
+              d0: [raw.cellW, raw.cellH],
+              d2: [raw.cellW, raw.cellH],
+              d4: [raw.cellW, raw.cellH],
+              d8: [raw.cellW, raw.cellH],
+            },
+            bodyHeightByDir: raw.stats.heightPx || {},
+            pivotXByDir: {
+              d0: Math.round(raw.cellW / 2),
+              d2: Math.round(raw.cellW / 2),
+              d4: Math.round(raw.cellW / 2),
+              d8: Math.round(raw.cellW / 2),
+            },
+          };
+        }
+
+        function loadImage(src) {
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error(`Failed image ${src}`));
+            img.src = src;
+          });
+        }
+
+        async function loadHero(h) {
+          const st = stateByHero.get(h.key);
+          try {
+            const res = await fetch(`${BASE_URL}${h.key}.json`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const raw = await res.json();
+            st.meta = raw;
+            st.norm = normalizeMeta(h.key, raw);
+            const loaded = await Promise.all(
+              DIRS.map((d) => loadImage(`${BASE_URL}${h.key}_${d.key}.png`).then((img) => [d.key, img]))
+            );
+            for (const [dk, img] of loaded) st.imgs[dk] = img;
+            st.status = 'ready';
+          } catch (err) {
+            st.status = 'error';
+            st.err = String(err);
+            console.error('[v14-standing-review]', h.key, err);
+          }
+          renderAll();
+        }
+
+        function buildCards() {
+          const grid = document.getElementById('hero-grid');
+          grid.innerHTML = '';
+          for (const h of HEROES) {
+            const card = document.createElement('article');
+            card.className = 'hero-card';
+            card.id = `card-${h.key}`;
+            card.innerHTML = `
+              <div class="card-head">
+                <div class="hero-title-row">
+                  <span class="hero-id">${h.badge}</span>
+                  <h2>${h.name}</h2>
+                </div>
+                <span class="card-sub">${h.note}</span>
+              </div>
+              <div class="hero-stage stage-bg">
+                <span class="datum-tag" id="tag-${h.key}">${h.badge} · d0</span>
+                <canvas class="pixel" id="canvas-${h.key}" width="160" height="160"></canvas>
+              </div>
+              <div class="dir-strip" id="dirs-${h.key}">
+                ${DIRS.map((d) => `<button class="dir-btn ${d.key === 'd0' ? 'active' : ''}" data-hero="${h.key}" data-dir="${d.key}" type="button">${d.label}</button>`).join('')}
+              </div>
+              <div class="stats-grid" id="stats-${h.key}">
+                <div class="stat"><span class="k">身高</span><span class="v">…</span></div>
+                <div class="stat"><span class="k">头身比</span><span class="v">…</span></div>
+                <div class="stat"><span class="k">裆高比</span><span class="v">…</span></div>
+                <div class="stat"><span class="k">量化色数</span><span class="v">…</span></div>
+                <div class="stat"><span class="k">最小亮度</span><span class="v">…</span></div>
+                <div class="stat"><span class="k">纯黑像素</span><span class="v">…</span></div>
+              </div>
+              <div class="pal-row" id="pal-${h.key}"></div>
+            `;
+            grid.appendChild(card);
+          }
+
+          grid.querySelectorAll('.dir-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const hk = btn.dataset.hero;
+              const dk = btn.dataset.dir;
+              stateByHero.get(hk).dir = dk;
+              renderHeroCard(HEROES.find((x) => x.key === hk));
+            });
+          });
+        }
+
+        function computeCropBoundsFromImage(img) {
+          const tmp = document.createElement('canvas');
+          tmp.width = img.width;
+          tmp.height = img.height;
+          const tctx = tmp.getContext('2d');
+          tctx.drawImage(img, 0, 0);
+          const data = tctx.getImageData(0, 0, img.width, img.height).data;
+          let minX = img.width, minY = img.height, maxX = -1, maxY = -1;
+          for (let y = 0; y < img.height; y++) {
+            for (let x = 0; x < img.width; x++) {
+              const a = data[(y * img.width + x) * 4 + 3];
+              if (a > 24) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+          if (maxX < 0) return { x: 0, y: 0, w: img.width, h: img.height, bottomY: img.height - 1 };
+          return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1, bottomY: maxY };
+        }
+
+        function renderLineup() {
+          const canvas = document.getElementById('lineup-canvas');
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+          const W = canvas.width;
+          const H = canvas.height;
+          const floorY = 142;
+          const light = bgMode === 'light';
+
+          ctx.clearRect(0, 0, W, H);
+          // Height guide ticks anchored to uniform 1.72m = 112px
+          const pxPerM = 112 / 1.72;
+          ctx.font = 'bold 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.textBaseline = 'middle';
+          for (const mark of [1.56, 1.72, 1.77]) {
+            const y = Math.round(floorY - mark * pxPerM);
+            ctx.fillStyle = light ? 'rgba(68, 60, 50, 0.24)' : 'rgba(148, 163, 184, 0.18)';
+            for (let x = 36; x < W - 36; x += 6) ctx.fillRect(x, y, 3, 1);
+            ctx.fillStyle = light ? '#5e5346' : '#94a3b8';
+            if (mark === 1.77) {
+              ctx.textAlign = 'right';
+              ctx.fillText(`${mark.toFixed(2)}m`, W - 2, y);
+            } else {
+              ctx.textAlign = 'left';
+              ctx.fillText(`${mark.toFixed(2)}m`, 2, y);
+            }
+          }
+
+          // Floor datum line
+          ctx.fillStyle = light ? '#8d7f6c' : '#5eead4';
+          ctx.fillRect(0, floorY, W, 1);
+          ctx.fillStyle = light ? 'rgba(141, 127, 108, 0.25)' : 'rgba(94, 234, 212, 0.18)';
+          ctx.fillRect(0, floorY + 1, W, 2);
+
+          const slots = [86, 188, 294, 396];
+          HEROES.forEach((h, i) => {
+            const st = stateByHero.get(h.key);
+            const cx = slots[i];
+            if (st?.status === 'ready' && st.imgs[globalDir]) {
+              const img = st.imgs[globalDir];
+              const baseY = st.norm.baselineYByDir[globalDir];
+              const pivX = st.norm.pivotXByDir[globalDir];
+              ctx.drawImage(img, Math.round(cx - pivX), Math.round(floorY - baseY));
+              ctx.fillStyle = light ? '#3f362c' : '#eef3fb';
+              ctx.font = 'bold 9.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(`${h.badge} ${h.name} · ${st.norm.heightM.toFixed(2)}m`, cx, floorY + 13);
+            }
+          });
+
+          const dObj = DIRS.find((d) => d.key === globalDir) || DIRS[0];
+          document.getElementById('lineup-dir-label').textContent = `当前：${dObj.label} · 统一脚底线`;
+        }
+
+        function renderHeroCard(h) {
+          const st = stateByHero.get(h.key);
+          const dk = st.dir;
+          document.querySelectorAll(`#dirs-${h.key} .dir-btn`).forEach((b) => {
+            b.classList.toggle('active', b.dataset.dir === dk);
+          });
+          document.getElementById(`tag-${h.key}`).textContent = `${h.badge} · ${dk}`;
+          const canvas = document.getElementById(`canvas-${h.key}`);
+          if (st.status !== 'ready' || !st.imgs[dk]) return;
+
+          const img = st.imgs[dk];
+          const b = computeCropBoundsFromImage(img);
+          const pad = 8;
+          const cw = b.w + pad * 2;
+          const ch = b.h + pad * 2;
+          canvas.width = cw;
+          canvas.height = ch;
+          canvas.style.width = `${cw * zoom}px`;
+          canvas.style.height = `${ch * zoom}px`;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+          ctx.clearRect(0, 0, cw, ch);
+
+          // Floor datum line aligned cleanly to JSON baseline
+          const relFloor = st.norm.baselineYByDir[dk] - b.y + pad;
+          ctx.fillStyle = bgMode === 'light' ? 'rgba(92, 80, 66, 0.45)' : 'rgba(94, 234, 212, 0.35)';
+          ctx.fillRect(0, Math.round(relFloor), cw, 1);
+
+          ctx.drawImage(img, b.x, b.y, b.w, b.h, pad, pad, b.w, b.h);
+
+          const n = st.norm;
+          const sEl = document.getElementById(`stats-${h.key}`);
+          sEl.innerHTML = `
+            <div class="stat"><span class="k">目标/实测高</span><span class="v">${n.heightM.toFixed(2)}m</span></div>
+            <div class="stat"><span class="k">头身比</span><span class="v">${n.heads.toFixed(2)}H</span></div>
+            <div class="stat"><span class="k">裆高比</span><span class="v ${n.crotchPct >= 45.5 ? 'ok' : ''}">${n.crotchPct.toFixed(1)}%</span></div>
+            <div class="stat"><span class="k">量化色数</span><span class="v ${n.colors <= 15 ? 'ok' : ''}">${n.colors}/15</span></div>
+            <div class="stat"><span class="k">最小亮度 L</span><span class="v ${n.minLuma >= 42 ? 'ok' : ''}">${n.minLuma.toFixed(1)}</span></div>
+            <div class="stat"><span class="k">纯黑像素</span><span class="v ${n.deadBlack === 0 ? 'ok' : ''}">${n.deadBlack}px</span></div>
+          `;
+
+          const palEl = document.getElementById(`pal-${h.key}`);
+          if (palEl.children.length !== n.palette15.length) {
+            palEl.innerHTML = n.palette15
+              .map(([r, g, b2]) => `<span class="swatch" style="background:rgb(${r},${g},${b2})" title="rgb(${r},${g},${b2})"></span>`)
+              .join('');
+          }
+        }
+
+        function renderAll() {
+          document.body.classList.toggle('light-bg', bgMode === 'light');
+          document.querySelectorAll('#global-dirs .chip').forEach((b) => b.classList.toggle('active', b.dataset.dir === globalDir));
+          document.querySelectorAll('#zoom-group .chip').forEach((b) => b.classList.toggle('active', Number(b.dataset.zoom) === zoom));
+          document.querySelectorAll('#bg-group .chip').forEach((b) => b.classList.toggle('active', b.dataset.bg === bgMode));
+          renderLineup();
+          for (const h of HEROES) renderHeroCard(h);
+        }
+
+        document.querySelectorAll('#global-dirs .chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            globalDir = btn.dataset.dir;
+            for (const h of HEROES) stateByHero.get(h.key).dir = globalDir;
+            renderAll();
+          });
+        });
+        document.querySelectorAll('#zoom-group .chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            zoom = Number(btn.dataset.zoom) || 2;
+            renderAll();
+          });
+        });
+        document.querySelectorAll('#bg-group .chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            bgMode = btn.dataset.bg === 'light' ? 'light' : 'dark';
+            renderAll();
+          });
+        });
+
+        buildCards();
+        HEROES.forEach((h) => { void loadHero(h); });
+
+        window.__vwV14StandingReview = {
+          getStatuses() {
+            const out = {};
+            for (const h of HEROES) {
+              const s = stateByHero.get(h.key);
+              out[h.key] = { status: s.status, dir: s.dir, norm: s.norm ? { heightM: s.norm.heightM, heads: s.norm.heads, crotchPct: s.norm.crotchPct, colors: s.norm.colors, minLuma: s.norm.minLuma, deadBlack: s.norm.deadBlack } : null };
+            }
+            return out;
+          },
+          setMode({ dir, z, bg } = {}) {
+            if (dir) { globalDir = dir; for (const h of HEROES) stateByHero.get(h.key).dir = dir; }
+            if (z) zoom = z;
+            if (bg) bgMode = bg;
+            renderAll();
+          },
+        };
+      })();
+    </script>
+  </body>
+</html>

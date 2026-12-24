@@ -1,0 +1,962 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "tools/voidwalker-assets/render-whitemodel-apose-lineup.py",
+  "renderEngine": "Blender 5.2.6 LTS Cycles CPU (28 samples, Standard view transform)",
+  "camera": {
+    "type": "ORTHO",
+    "pxRefHeightM": 1.72,
+    "pxRefBasePx": 112,
+    "scaleMult": 3,
+    "pxPerM": 195.3488,
+    "renderSize": [
+      320,
+      420
+    ],
+    "renderSize1x": [
+      107,
+      140
+    ],
+    "orthoHeightM": 2.15,
+    "orthoWidthM": 1.6381,
+    "zBottomM": -0.05,
+    "zTopM": 2.1,
+    "floorY": 410.23
+  },
+  "datumMeta": [
+    {
+      "key": "headTop",
+      "labelCn": "头顶",
+      "hex": "#5eead4"
+    },
+    {
+      "key": "chin",
+      "labelCn": "下巴",
+      "hex": "#94a3b8"
+    },
+    {
+      "key": "shoulder",
+      "labelCn": "肩线",
+      "hex": "#7dd3fc"
+    },
+    {
+      "key": "bust",
+      "labelCn": "胸峰",
+      "hex": "#c4b5fd"
+    },
+    {
+      "key": "waist",
+      "labelCn": "腰线",
+      "hex": "#fde047"
+    },
+    {
+      "key": "hip",
+      "labelCn": "臀宽",
+      "hex": "#fb923c"
+    },
+    {
+      "key": "crotch",
+      "labelCn": "裆高",
+      "hex": "#fb7185"
+    },
+    {
+      "key": "knee",
+      "labelCn": "膝盖",
+      "hex": "#86efac"
+    },
+    {
+      "key": "ankle",
+      "labelCn": "脚踝",
+      "hex": "#94a3b8"
+    }
+  ],
+  "archetypes": [
+    {
+      "id": "ling_wm_h80",
+      "specId": "ling_wm_h80_166",
+      "order": 1,
+      "labelCn": "绫模 8.0 · 超模纤细",
+      "shortCn": "8.0超模",
+      "bodyTag": "日漫纤细沙漏女",
+      "castNote": "#597/#630/#634/#633 基准",
+      "targetHeightNote": "~1.70m",
+      "sourceGlb": "tools/voidwalker-assets/whitemodels/whitemodel_113_ling_113.glb",
+      "family": "vrm_ling",
+      "status": "pending_review",
+      "statusCn": "待签收",
+      "frontPng": "assets/voidwalker/whitemodels_apose/ling_wm_h80_front.png",
+      "sidePng": "assets/voidwalker/whitemodels_apose/ling_wm_h80_side.png",
+      "front1xPng": "assets/voidwalker/whitemodels_apose/ling_wm_h80_front_1x.png",
+      "side1xPng": "assets/voidwalker/whitemodels_apose/ling_wm_h80_side_1x.png",
+      "aposeOutDeg": 24.0,
+      "palmFacing": "inward",
+      "palmCheck": {
+        "left": {
+          "palmNormal": [
+            -0.888,
+            -0.034,
+            -0.459
+          ],
+          "inwardDot": 0.888,
+          "thumbForwardDot": 0.863
+        },
+        "right": {
+          "palmNormal": [
+            0.888,
+            -0.034,
+            -0.459
+          ],
+          "inwardDot": 0.888,
+          "thumbForwardDot": 0.863
+        },
+        "palmFacing": "inward"
+      },
+      "heightM": 1.7137,
+      "headHeightM": 0.2461,
+      "headRatio": 6.96,
+      "crotchPct": 54.7,
+      "shoulderWidthCm": 28.9,
+      "waistWidthCm": 16.9,
+      "hipWidthCm": 24.9,
+      "handClearanceCm": 3.2,
+      "datumsM": {
+        "headTop": 1.7137,
+        "chin": 1.4677,
+        "shoulder": 1.3853,
+        "bust": 1.2895,
+        "waist": 1.1762,
+        "hip": 1.0368,
+        "crotch": 0.938,
+        "knee": 0.571,
+        "ankle": 0.0859,
+        "floor": 0.0
+      },
+      "datumsPct": {
+        "headTop": 100.0,
+        "chin": 85.6,
+        "shoulder": 80.8,
+        "bust": 75.2,
+        "waist": 68.6,
+        "hip": 60.5,
+        "crotch": 54.7,
+        "knee": 33.3,
+        "ankle": 5.0,
+        "floor": 0.0
+      },
+      "handLeftPx": [
+        215.2,
+        217.0
+      ],
+      "handRightPx": [
+        104.8,
+        217.0
+      ],
+      "renderStats": {
+        "front": {
+          "opaquePx": 13369,
+          "deadBlackPx": 0,
+          "minLuma": 57.53,
+          "p05Luma": 136.58,
+          "meanLuma": 169.27,
+          "maxLuma": 209.68,
+          "bbox": [
+            97,
+            75,
+            222,
+            409
+          ]
+        },
+        "side": {
+          "opaquePx": 8352,
+          "deadBlackPx": 0,
+          "minLuma": 95.23,
+          "p05Luma": 141.98,
+          "meanLuma": 167.27,
+          "maxLuma": 210.24,
+          "bbox": [
+            133,
+            75,
+            184,
+            409
+          ]
+        }
+      }
+    },
+    {
+      "id": "ling_wm_h65",
+      "specId": "ling_wm_h65_150",
+      "order": 2,
+      "labelCn": "绫模 6.5 · 娇小成年",
+      "shortCn": "6.5娇小",
+      "bodyTag": "日漫娇小成年女",
+      "castNote": "P-01..P-04 基准",
+      "targetHeightNote": "~1.56m",
+      "sourceGlb": "tools/voidwalker-assets/whitemodels/whitemodel_113_ling_113.glb",
+      "family": "vrm_ling",
+      "status": "pending_review",
+      "statusCn": "待签收",
+      "frontPng": "assets/voidwalker/whitemodels_apose/ling_wm_h65_front.png",
+      "sidePng": "assets/voidwalker/whitemodels_apose/ling_wm_h65_side.png",
+      "front1xPng": "assets/voidwalker/whitemodels_apose/ling_wm_h65_front_1x.png",
+      "side1xPng": "assets/voidwalker/whitemodels_apose/ling_wm_h65_side_1x.png",
+      "aposeOutDeg": 25.0,
+      "palmFacing": "inward",
+      "palmCheck": {
+        "left": {
+          "palmNormal": [
+            -0.88,
+            -0.035,
+            -0.474
+          ],
+          "inwardDot": 0.88,
+          "thumbForwardDot": 0.863
+        },
+        "right": {
+          "palmNormal": [
+            0.88,
+            -0.035,
+            -0.474
+          ],
+          "inwardDot": 0.88,
+          "thumbForwardDot": 0.863
+        },
+        "palmFacing": "inward"
+      },
+      "heightM": 1.5671,
+      "headHeightM": 0.2717,
+      "headRatio": 5.77,
+      "crotchPct": 52.3,
+      "shoulderWidthCm": 27.8,
+      "waistWidthCm": 16.2,
+      "hipWidthCm": 22.5,
+      "handClearanceCm": 3.2,
+      "datumsM": {
+        "headTop": 1.5671,
+        "chin": 1.2955,
+        "shoulder": 1.234,
+        "bust": 1.1352,
+        "waist": 1.0295,
+        "hip": 0.9357,
+        "crotch": 0.8199,
+        "knee": 0.5044,
+        "ankle": 0.0825,
+        "floor": 0.0
+      },
+      "datumsPct": {
+        "headTop": 100.0,
+        "chin": 82.7,
+        "shoulder": 78.7,
+        "bust": 72.4,
+        "waist": 65.7,
+        "hip": 59.7,
+        "crotch": 52.3,
+        "knee": 32.2,
+        "ankle": 5.3,
+        "floor": 0.0
+      },
+      "handLeftPx": [
+        211.7,
+        239.2
+      ],
+      "handRightPx": [
+        108.3,
+        239.2
+      ],
+      "renderStats": {
+        "front": {
+          "opaquePx": 12069,
+          "deadBlackPx": 0,
+          "minLuma": 58.12,
+          "p05Luma": 134.9,
+          "meanLuma": 168.86,
+          "maxLuma": 214.79,
+          "bbox": [
+            100,
+            104,
+            219,
+            409
+          ]
+        },
+        "side": {
+          "opaquePx": 7726,
+          "deadBlackPx": 0,
+          "minLuma": 100.68,
+          "p05Luma": 137.68,
+          "meanLuma": 166.12,
+          "maxLuma": 203.24,
+          "bbox": [
+            131,
+            104,
+            183,
+            409
+          ]
+        }
+      }
+    },
+    {
+      "id": "ling_wm_h90",
+      "specId": "ling_wm_h90_188",
+      "order": 3,
+      "labelCn": "绫模 9.0 · 高挑御姐",
+      "shortCn": "9.0御姐",
+      "bodyTag": "日漫九头身超模女",
+      "castNote": "高挑秀场长腿基准",
+      "targetHeightNote": "~1.88m",
+      "sourceGlb": "tools/voidwalker-assets/whitemodels/whitemodel_113_ling_113.glb",
+      "family": "vrm_ling",
+      "status": "pending_review",
+      "statusCn": "待签收",
+      "frontPng": "assets/voidwalker/whitemodels_apose/ling_wm_h90_front.png",
+      "sidePng": "assets/voidwalker/whitemodels_apose/ling_wm_h90_side.png",
+      "front1xPng": "assets/voidwalker/whitemodels_apose/ling_wm_h90_front_1x.png",
+      "side1xPng": "assets/voidwalker/whitemodels_apose/ling_wm_h90_side_1x.png",
+      "aposeOutDeg": 24.0,
+      "palmFacing": "inward",
+      "palmCheck": {
+        "left": {
+          "palmNormal": [
+            -0.888,
+            -0.034,
+            -0.459
+          ],
+          "inwardDot": 0.888,
+          "thumbForwardDot": 0.863
+        },
+        "right": {
+          "palmNormal": [
+            0.888,
+            -0.034,
+            -0.459
+          ],
+          "inwardDot": 0.888,
+          "thumbForwardDot": 0.863
+        },
+        "palmFacing": "inward"
+      },
+      "heightM": 1.8806,
+      "headHeightM": 0.2393,
+      "headRatio": 7.86,
+      "crotchPct": 55.7,
+      "shoulderWidthCm": 31.0,
+      "waistWidthCm": 17.2,
+      "hipWidthCm": 26.8,
+      "handClearanceCm": 3.2,
+      "datumsM": {
+        "headTop": 1.8806,
+        "chin": 1.6413,
+        "shoulder": 1.5383,
+        "bust": 1.4371,
+        "waist": 1.2906,
+        "hip": 1.1053,
+        "crotch": 1.0481,
+        "knee": 0.6343,
+        "ankle": 0.0908,
+        "floor": 0.0
+      },
+      "datumsPct": {
+        "headTop": 100.0,
+        "chin": 87.3,
+        "shoulder": 81.8,
+        "bust": 76.4,
+        "waist": 68.6,
+        "hip": 58.8,
+        "crotch": 55.7,
+        "knee": 33.7,
+        "ankle": 4.8,
+        "floor": 0.0
+      },
+      "handLeftPx": [
+        220.9,
+        196.5
+      ],
+      "handRightPx": [
+        99.1,
+        196.5
+      ],
+      "renderStats": {
+        "front": {
+          "opaquePx": 15013,
+          "deadBlackPx": 0,
+          "minLuma": 54.3,
+          "p05Luma": 136.83,
+          "meanLuma": 169.52,
+          "maxLuma": 210.68,
+          "bbox": [
+            91,
+            43,
+            228,
+            409
+          ]
+        },
+        "side": {
+          "opaquePx": 9212,
+          "deadBlackPx": 0,
+          "minLuma": 92.05,
+          "p05Luma": 144.61,
+          "meanLuma": 168.4,
+          "maxLuma": 215.42,
+          "bbox": [
+            133,
+            43,
+            185,
+            409
+          ]
+        }
+      }
+    },
+    {
+      "id": "mh_wm_515_h85_f_athletic",
+      "specId": "mh_wm_515_h85_f_athletic",
+      "order": 4,
+      "labelCn": "MH 8.5 · 健美中性",
+      "shortCn": "8.5健美",
+      "bodyTag": "高挑宽肩帅T/健美女",
+      "castNote": "#632/#637 基准",
+      "targetHeightNote": "1.86m",
+      "sourceGlb": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_515_h85_f_athletic.glb",
+      "family": "mh",
+      "status": "pending_review",
+      "statusCn": "待签收",
+      "frontPng": "assets/voidwalker/whitemodels_apose/mh_wm_515_h85_f_athletic_front.png",
+      "sidePng": "assets/voidwalker/whitemodels_apose/mh_wm_515_h85_f_athletic_side.png",
+      "front1xPng": "assets/voidwalker/whitemodels_apose/mh_wm_515_h85_f_athletic_front_1x.png",
+      "side1xPng": "assets/voidwalker/whitemodels_apose/mh_wm_515_h85_f_athletic_side_1x.png",
+      "aposeOutDeg": 24.5,
+      "palmFacing": "inward",
+      "palmCheck": {
+        "left": {
+          "palmNormal": [
+            -0.906,
+            -0.029,
+            -0.423
+          ],
+          "inwardDot": 0.906,
+          "thumbForwardDot": 0.536
+        },
+        "right": {
+          "palmNormal": [
+            0.906,
+            -0.029,
+            -0.423
+          ],
+          "inwardDot": 0.906,
+          "thumbForwardDot": 0.536
+        },
+        "palmFacing": "inward"
+      },
+      "heightM": 1.8292,
+      "headHeightM": 0.2142,
+      "headRatio": 8.54,
+      "crotchPct": 49.5,
+      "shoulderWidthCm": 47.3,
+      "waistWidthCm": 25.0,
+      "hipWidthCm": 36.5,
+      "handClearanceCm": 3.0,
+      "datumsM": {
+        "headTop": 1.8292,
+        "chin": 1.6151,
+        "shoulder": 1.4819,
+        "bust": 1.3738,
+        "waist": 1.2072,
+        "hip": 0.9108,
+        "crotch": 0.9058,
+        "knee": 0.5385,
+        "ankle": 0.0773,
+        "floor": 0.0
+      },
+      "datumsPct": {
+        "headTop": 100.0,
+        "chin": 88.3,
+        "shoulder": 81.0,
+        "bust": 75.1,
+        "waist": 66.0,
+        "hip": 49.8,
+        "crotch": 49.5,
+        "knee": 29.4,
+        "ankle": 4.2,
+        "floor": 0.0
+      },
+      "handLeftPx": [
+        232.9,
+        207.8
+      ],
+      "handRightPx": [
+        87.1,
+        207.8
+      ],
+      "renderStats": {
+        "front": {
+          "opaquePx": 20183,
+          "deadBlackPx": 0,
+          "minLuma": 48.19,
+          "p05Luma": 138.83,
+          "meanLuma": 171.93,
+          "maxLuma": 232.68,
+          "bbox": [
+            78,
+            53,
+            241,
+            409
+          ]
+        },
+        "side": {
+          "opaquePx": 10937,
+          "deadBlackPx": 0,
+          "minLuma": 112.79,
+          "p05Luma": 147.79,
+          "meanLuma": 169.71,
+          "maxLuma": 211.24,
+          "bbox": [
+            141,
+            53,
+            200,
+            409
+          ]
+        }
+      }
+    },
+    {
+      "id": "mh_wm_510_h75_f_curvy",
+      "specId": "mh_wm_510_h75_f_curvy",
+      "order": 5,
+      "labelCn": "MH 7.5 · 丰满梨形",
+      "shortCn": "7.5丰满",
+      "bodyTag": "丰腴梨形曲线女",
+      "castNote": "丰满大码女基准",
+      "targetHeightNote": "1.70m",
+      "sourceGlb": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_510_h75_f_curvy.glb",
+      "family": "mh",
+      "status": "pending_review",
+      "statusCn": "待签收",
+      "frontPng": "assets/voidwalker/whitemodels_apose/mh_wm_510_h75_f_curvy_front.png",
+      "sidePng": "assets/voidwalker/whitemodels_apose/mh_wm_510_h75_f_curvy_side.png",
+      "front1xPng": "assets/voidwalker/whitemodels_apose/mh_wm_510_h75_f_curvy_front_1x.png",
+      "side1xPng": "assets/voidwalker/whitemodels_apose/mh_wm_510_h75_f_curvy_side_1x.png",
+      "aposeOutDeg": 29.0,
+      "palmFacing": "inward",
+      "palmCheck": {
+        "left": {
+          "palmNormal": [
+            -0.869,
+            -0.036,
+            -0.494
+          ],
+          "inwardDot": 0.869,
+          "thumbForwardDot": 0.533
+        },
+        "right": {
+          "palmNormal": [
+            0.869,
+            -0.036,
+            -0.494
+          ],
+          "inwardDot": 0.869,
+          "thumbForwardDot": 0.533
+        },
+        "palmFacing": "inward"
+      },
+      "heightM": 1.6698,
+      "headHeightM": 0.2165,
+      "headRatio": 7.71,
+      "crotchPct": 47.2,
+      "shoulderWidthCm": 45.4,
+      "waistWidthCm": 27.6,
+      "hipWidthCm": 37.2,
+      "handClearanceCm": 3.0,
+      "datumsM": {
+        "headTop": 1.6698,
+        "chin": 1.4533,
+        "shoulder": 1.3223,
+        "bust": 1.213,
+        "waist": 1.1207,
+        "hip": 0.8423,
+        "crotch": 0.7881,
+        "knee": 0.4729,
+        "ankle": 0.0723,
+        "floor": 0.0
+      },
+      "datumsPct": {
+        "headTop": 100.0,
+        "chin": 87.0,
+        "shoulder": 79.2,
+        "bust": 72.6,
+        "waist": 67.1,
+        "hip": 50.4,
+        "crotch": 47.2,
+        "knee": 28.3,
+        "ankle": 4.3,
+        "floor": 0.0
+      },
+      "handLeftPx": [
+        234.3,
+        230.1
+      ],
+      "handRightPx": [
+        85.7,
+        230.1
+      ],
+      "renderStats": {
+        "front": {
+          "opaquePx": 19660,
+          "deadBlackPx": 0,
+          "minLuma": 50.0,
+          "p05Luma": 138.61,
+          "meanLuma": 171.53,
+          "maxLuma": 217.68,
+          "bbox": [
+            76,
+            84,
+            243,
+            409
+          ]
+        },
+        "side": {
+          "opaquePx": 10885,
+          "deadBlackPx": 0,
+          "minLuma": 85.12,
+          "p05Luma": 145.61,
+          "meanLuma": 169.03,
+          "maxLuma": 207.12,
+          "bbox": [
+            138,
+            84,
+            197,
+            409
+          ]
+        }
+      }
+    },
+    {
+      "id": "mh_wm_512_h75_m_lean",
+      "specId": "mh_wm_512_h75_m_lean",
+      "order": 6,
+      "labelCn": "MH 7.5 · 精干标准男",
+      "shortCn": "7.5精干男",
+      "bodyTag": "精瘦匀称标准男",
+      "castNote": "#631/#636/#638 基准",
+      "targetHeightNote": "1.78m",
+      "sourceGlb": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_512_h75_m_lean.glb",
+      "family": "mh",
+      "status": "pending_review",
+      "statusCn": "待签收",
+      "frontPng": "assets/voidwalker/whitemodels_apose/mh_wm_512_h75_m_lean_front.png",
+      "sidePng": "assets/voidwalker/whitemodels_apose/mh_wm_512_h75_m_lean_side.png",
+      "front1xPng": "assets/voidwalker/whitemodels_apose/mh_wm_512_h75_m_lean_front_1x.png",
+      "side1xPng": "assets/voidwalker/whitemodels_apose/mh_wm_512_h75_m_lean_side_1x.png",
+      "aposeOutDeg": 24.0,
+      "palmFacing": "inward",
+      "palmCheck": {
+        "left": {
+          "palmNormal": [
+            -0.903,
+            -0.065,
+            -0.425
+          ],
+          "inwardDot": 0.903,
+          "thumbForwardDot": 0.528
+        },
+        "right": {
+          "palmNormal": [
+            0.903,
+            -0.065,
+            -0.425
+          ],
+          "inwardDot": 0.903,
+          "thumbForwardDot": 0.528
+        },
+        "palmFacing": "inward"
+      },
+      "heightM": 1.747,
+      "headHeightM": 0.2284,
+      "headRatio": 7.65,
+      "crotchPct": 48.9,
+      "shoulderWidthCm": 48.0,
+      "waistWidthCm": 25.8,
+      "hipWidthCm": 33.0,
+      "handClearanceCm": 3.2,
+      "datumsM": {
+        "headTop": 1.747,
+        "chin": 1.5186,
+        "shoulder": 1.3827,
+        "bust": 1.2764,
+        "waist": 1.1079,
+        "hip": 0.8595,
+        "crotch": 0.8545,
+        "knee": 0.5008,
+        "ankle": 0.0699,
+        "floor": 0.0
+      },
+      "datumsPct": {
+        "headTop": 100.0,
+        "chin": 86.9,
+        "shoulder": 79.1,
+        "bust": 73.1,
+        "waist": 63.4,
+        "hip": 49.2,
+        "crotch": 48.9,
+        "knee": 28.7,
+        "ankle": 4.0,
+        "floor": 0.0
+      },
+      "handLeftPx": [
+        235.8,
+        230.1
+      ],
+      "handRightPx": [
+        84.2,
+        230.1
+      ],
+      "renderStats": {
+        "front": {
+          "opaquePx": 19165,
+          "deadBlackPx": 0,
+          "minLuma": 52.42,
+          "p05Luma": 141.72,
+          "meanLuma": 172.87,
+          "maxLuma": 220.56,
+          "bbox": [
+            74,
+            69,
+            245,
+            409
+          ]
+        },
+        "side": {
+          "opaquePx": 10629,
+          "deadBlackPx": 0,
+          "minLuma": 101.05,
+          "p05Luma": 146.61,
+          "meanLuma": 169.47,
+          "maxLuma": 205.54,
+          "bbox": [
+            140,
+            69,
+            194,
+            409
+          ]
+        }
+      }
+    },
+    {
+      "id": "mh_wm_506_h65_m_slim",
+      "specId": "mh_wm_506_h65_m_slim",
+      "order": 7,
+      "labelCn": "MH 6.5 · 纤细娇小男",
+      "shortCn": "6.5纤细男",
+      "bodyTag": "纤瘦矮个成年男",
+      "castNote": "娇小成年男基准",
+      "targetHeightNote": "1.58m",
+      "sourceGlb": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_506_h65_m_slim.glb",
+      "family": "mh",
+      "status": "pending_review",
+      "statusCn": "待签收",
+      "frontPng": "assets/voidwalker/whitemodels_apose/mh_wm_506_h65_m_slim_front.png",
+      "sidePng": "assets/voidwalker/whitemodels_apose/mh_wm_506_h65_m_slim_side.png",
+      "front1xPng": "assets/voidwalker/whitemodels_apose/mh_wm_506_h65_m_slim_front_1x.png",
+      "side1xPng": "assets/voidwalker/whitemodels_apose/mh_wm_506_h65_m_slim_side_1x.png",
+      "aposeOutDeg": 24.5,
+      "palmFacing": "inward",
+      "palmCheck": {
+        "left": {
+          "palmNormal": [
+            -0.919,
+            -0.056,
+            -0.39
+          ],
+          "inwardDot": 0.919,
+          "thumbForwardDot": 0.523
+        },
+        "right": {
+          "palmNormal": [
+            0.919,
+            -0.056,
+            -0.39
+          ],
+          "inwardDot": 0.919,
+          "thumbForwardDot": 0.523
+        },
+        "palmFacing": "inward"
+      },
+      "heightM": 1.5507,
+      "headHeightM": 0.2305,
+      "headRatio": 6.73,
+      "crotchPct": 46.8,
+      "shoulderWidthCm": 39.5,
+      "waistWidthCm": 19.0,
+      "hipWidthCm": 27.4,
+      "handClearanceCm": 3.1,
+      "datumsM": {
+        "headTop": 1.5507,
+        "chin": 1.3203,
+        "shoulder": 1.1913,
+        "bust": 1.1008,
+        "waist": 0.9373,
+        "hip": 0.7676,
+        "crotch": 0.7252,
+        "knee": 0.4304,
+        "ankle": 0.0603,
+        "floor": 0.0
+      },
+      "datumsPct": {
+        "headTop": 100.0,
+        "chin": 85.1,
+        "shoulder": 76.8,
+        "bust": 71.0,
+        "waist": 60.4,
+        "hip": 49.5,
+        "crotch": 46.8,
+        "knee": 27.8,
+        "ankle": 3.9,
+        "floor": 0.0
+      },
+      "handLeftPx": [
+        224.9,
+        253.6
+      ],
+      "handRightPx": [
+        95.1,
+        253.6
+      ],
+      "renderStats": {
+        "front": {
+          "opaquePx": 12764,
+          "deadBlackPx": 0,
+          "minLuma": 54.6,
+          "p05Luma": 143.65,
+          "meanLuma": 173.26,
+          "maxLuma": 233.98,
+          "bbox": [
+            87,
+            107,
+            232,
+            409
+          ]
+        },
+        "side": {
+          "opaquePx": 7575,
+          "deadBlackPx": 0,
+          "minLuma": 87.05,
+          "p05Luma": 146.46,
+          "meanLuma": 168.41,
+          "maxLuma": 206.12,
+          "bbox": [
+            147,
+            107,
+            191,
+            409
+          ]
+        }
+      }
+    },
+    {
+      "id": "mh_wm_517_h85_m_heavy",
+      "specId": "mh_wm_517_h85_m_heavy",
+      "order": 8,
+      "labelCn": "MH 8.5 · 重肌魁梧男",
+      "shortCn": "8.5魁梧男",
+      "bodyTag": "重肌宽肩厚胸男",
+      "castNote": "壮汉/大叔基准",
+      "targetHeightNote": "1.92m",
+      "sourceGlb": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_517_h85_m_heavy.glb",
+      "family": "mh",
+      "status": "pending_review",
+      "statusCn": "待签收",
+      "frontPng": "assets/voidwalker/whitemodels_apose/mh_wm_517_h85_m_heavy_front.png",
+      "sidePng": "assets/voidwalker/whitemodels_apose/mh_wm_517_h85_m_heavy_side.png",
+      "front1xPng": "assets/voidwalker/whitemodels_apose/mh_wm_517_h85_m_heavy_front_1x.png",
+      "side1xPng": "assets/voidwalker/whitemodels_apose/mh_wm_517_h85_m_heavy_side_1x.png",
+      "aposeOutDeg": 28.5,
+      "palmFacing": "inward",
+      "palmCheck": {
+        "left": {
+          "palmNormal": [
+            -0.872,
+            -0.083,
+            -0.483
+          ],
+          "inwardDot": 0.872,
+          "thumbForwardDot": 0.531
+        },
+        "right": {
+          "palmNormal": [
+            0.872,
+            -0.083,
+            -0.483
+          ],
+          "inwardDot": 0.872,
+          "thumbForwardDot": 0.531
+        },
+        "palmFacing": "inward"
+      },
+      "heightM": 1.8837,
+      "headHeightM": 0.2212,
+      "headRatio": 8.51,
+      "crotchPct": 48.8,
+      "shoulderWidthCm": 57.4,
+      "waistWidthCm": 30.0,
+      "hipWidthCm": 37.3,
+      "handClearanceCm": 3.1,
+      "datumsM": {
+        "headTop": 1.8837,
+        "chin": 1.6625,
+        "shoulder": 1.5195,
+        "bust": 1.3871,
+        "waist": 1.2629,
+        "hip": 0.9245,
+        "crotch": 0.9195,
+        "knee": 0.5589,
+        "ankle": 0.0745,
+        "floor": 0.0
+      },
+      "datumsPct": {
+        "headTop": 100.0,
+        "chin": 88.3,
+        "shoulder": 80.7,
+        "bust": 73.6,
+        "waist": 67.0,
+        "hip": 49.1,
+        "crotch": 48.8,
+        "knee": 29.7,
+        "ankle": 4.0,
+        "floor": 0.0
+      },
+      "handLeftPx": [
+        248.7,
+        205.7
+      ],
+      "handRightPx": [
+        71.3,
+        205.7
+      ],
+      "renderStats": {
+        "front": {
+          "opaquePx": 25717,
+          "deadBlackPx": 0,
+          "minLuma": 48.19,
+          "p05Luma": 137.65,
+          "meanLuma": 171.61,
+          "maxLuma": 223.56,
+          "bbox": [
+            59,
+            42,
+            260,
+            409
+          ]
+        },
+        "side": {
+          "opaquePx": 13895,
+          "deadBlackPx": 0,
+          "minLuma": 106.79,
+          "p05Luma": 145.49,
+          "meanLuma": 170.21,
+          "maxLuma": 217.54,
+          "bbox": [
+            135,
+            42,
+            198,
+            409
+          ]
+        }
+      }
+    }
+  ]
+}
