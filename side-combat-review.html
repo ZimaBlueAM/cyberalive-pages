@@ -728,6 +728,10 @@
       .first-kick .move-chip { padding-block: 8px; }
       .first-kick .ctrl-readout { color: var(--text); }
       .first-kick .micro-foot { font-size: 12px; }
+      .first-kick.compare-fall .move-strip:is(.atk-grid,.hit-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .compare-fall .card-title { font-size:13px; }
+      .compare-fall .card-meta-pill { font-size:11px; }
+      .compare-fall .move-chip { white-space:nowrap; }
       .review-link { color: var(--cyan); text-decoration: none; font-weight: 700; }
     </style>
   </head>
@@ -844,6 +848,7 @@
         // =====================================================================
         // 1. Constants, 14-Clip V4 Contract & Hero Roster (Pure d=4, L >= 42)
         // =====================================================================
+        const compareFall = new URLSearchParams(location.search).get('review') === 'knockdown';
         const firstKick = new URLSearchParams(location.search).get('review') === 'split_kick';
         const STAGE_W = 280;
         const STAGE_H = 200;
@@ -1706,6 +1711,31 @@
           renderBoth();
         }
 
+        async function readReviewAtlas(base, moves) {
+          const [raw, json] = await Promise.all([fetch(base + '.vwa', {cache:'no-store'}), fetch(base + '.manifest.json', {cache:'no-store'})]);
+          if (!raw.ok || !json.ok) throw new Error('缺少原片或清单');
+          const [bytes, manifest] = await Promise.all([raw.arrayBuffer(), json.json()]);
+          const atlas = decodeVwaAtlas(new Uint8Array(bytes));
+          if (manifest.heroId !== 597 || manifest.renderedDirectionIdx !== SIDE_DIR_IDX ||
+              manifest.file !== 'action_597_v6_d4.vwa' || manifest.bytes !== bytes.byteLength ||
+              atlas.heroId !== 597 || atlas.storedDirCount !== 1) throw new Error('原片与清单不符');
+          if (crypto.subtle) {
+            const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+            if (Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') !== manifest.sha256) {
+              throw new Error('原片版本与清单不符');
+            }
+          }
+          for (const move of moves) {
+            const clip = manifest.clips[move.clip];
+            if (!clip || atlas.clipByName.get(move.clip)?.frameCount !== clip.frameCount) {
+              throw new Error('缺少原片 ' + move.clip);
+            }
+            move.timeline = actionReviewTimeline.compile(clip);
+            move.expectedFrames = clip.frameCount;
+          }
+          return atlas;
+        }
+
         // The single-clip sample and existing reactions have independent pivots and clocks.
         async function loadReviewTrack(dir, moves, isAttack) {
           const base = 'assets/voidwalker/' + dir + '/action_597_v6_d4';
@@ -1713,27 +1743,7 @@
           if (isAttack) packs.set('597', entry);
           else packs.get('597').reactions = entry;
           try {
-            const [raw, json] = await Promise.all([fetch(base + '.vwa'), fetch(base + '.manifest.json')]);
-            if (!raw.ok || !json.ok) throw new Error('缺少原片或清单');
-            const [bytes, manifest] = await Promise.all([raw.arrayBuffer(), json.json()]);
-            const atlas = decodeVwaAtlas(new Uint8Array(bytes));
-            if (manifest.heroId !== 597 || manifest.renderedDirectionIdx !== SIDE_DIR_IDX ||
-                manifest.file !== 'action_597_v6_d4.vwa' || manifest.bytes !== bytes.byteLength ||
-                atlas.heroId !== 597 || atlas.storedDirCount !== 1) throw new Error('原片与清单不符');
-            if (crypto.subtle) {
-              const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-              if (Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') !== manifest.sha256) {
-                throw new Error('原片版本与清单不符');
-              }
-            }
-            for (const move of moves) {
-              const clip = manifest.clips[move.clip];
-              if (!clip || atlas.clipByName.get(move.clip)?.frameCount !== clip.frameCount) {
-                throw new Error('缺少原片 ' + move.clip);
-              }
-              move.timeline = actionReviewTimeline.compile(clip);
-              move.expectedFrames = clip.frameCount;
-            }
+            const atlas = await readReviewAtlas(base, moves);
             entry.action = atlas;
             entry.status = 'ready';
             if (isAttack) resetAttackMove(0);
@@ -2089,7 +2099,7 @@
           const srcCanvas = solidTint ? tintScratch : spriteScratch;
           const dx = Math.round(anchorX - atlas.pivotX);
           // V6 already carries the ground pivot. Keep it fixed across every pose.
-          const footLift = firstKick ? 0 : atlas.storedDirCount === 1 ? 3 : 6;
+          const footLift = compareFall ? (atlas.storedDirCount === 1 ? 0 : 5) : firstKick ? 0 : atlas.storedDirCount === 1 ? 3 : 6;
           const dy = Math.round(anchorY - footLift - atlas.pivotY);
           ctx.save();
           if (alpha < 0.999) ctx.globalAlpha = alpha;
@@ -3321,7 +3331,7 @@
             for (const [id, entry, sim, mv] of [['atk', pack, atkSim, atkMv], ['hit', pack?.reactions, hitSim, hitMv]]) {
               const ready = entry?.status === 'ready';
               const src = document.getElementById(id + '-source-pill');
-              src.textContent = ready ? (id === 'atk' ? 'V6 新样 · 循环预览' : 'V6 既有受击 · 轮播') : entry?.err || '载入中';
+              src.textContent = ready ? (id === 'atk' ? 'V6 新样 · 循环预览' : 'V6 受击修订 · 轮播') : entry?.err || '载入中';
               src.className = 'card-meta-pill ' + (ready ? (id === 'atk' ? 'pill-real' : 'pill-hit') : 'pill-proxy');
               document.getElementById(id + '-hud-move').textContent = ready ? mv.clip + ' · f' + sim.frameIdx : mv.clip;
               document.getElementById(id + '-hud-timing').textContent = ready ? mv.timeline.durationMs + ' ms' : '';
@@ -3397,6 +3407,11 @@
         }
 
         // Bind header toggles & carousel controls
+        if(compareFall){
+          compareKnockdown().catch(err=>{document.getElementById('foot-status').textContent=err.message; console.error(err)});
+          return;
+        }
+
         document.getElementById('toggle-flash').addEventListener('click', () => {
           whiteFlash = !whiteFlash;
           updateChrome();
@@ -3466,6 +3481,125 @@
           });
         });
 
+        // One playback clock. Both sources retain native pose timing and pivots.
+        // Shorter phases hold their last frame until both can start the next phase.
+        async function compareKnockdown() {
+          const byId = id => document.getElementById(id);
+          document.body.classList.add('first-kick','compare-fall');
+          document.title = '#597 · 倒地与起身对照';
+          document.querySelectorAll('.brand-mobile,.brand-desktop').forEach(el => el.textContent='#597 · 倒地与起身');
+          const back = document.querySelector('.review-link');
+          back.href = './review.html#kick597';
+          back.textContent = '返回验收板';
+          document.querySelector('.top-controls').append(back);
+          byId('foot-status').textContent = '正在核对两版原片';
+          document.querySelector('.micro-foot span:last-child').textContent = '同一时钟 · 按原速播放 · 短的一侧停在末帧等对方';
+          const phases = ['knockdown','getup'];
+          const names = ['倒地','起身'];
+          const tracks = [
+            { id:'atk', canvas:atkCanvas, title:'本轮修订', source:'V6 · 侧面', moves:phases.map(clip => ({clip})) },
+            { id:'hit', canvas:hitCanvas, title:'最早横版', source:'V3 · f13547b',
+              // Original d4 framePlan, from f13547b:public/side-combat-review.html#L818-L856
+              moves:[[100,100,110,140,260,440],[180,140,140,140,140,220]].map((durations,i) => {
+                const edges=[0];
+                durations.forEach(d => edges.push(edges[edges.length-1]+d));
+                return {clip:phases[i], timeline:{edges,durationMs:edges[durations.length],
+                  frameAt:ms=>edges.slice(1,-1).filter(t=>t<=ms).length}};
+              }) },
+          ];
+          for (const track of tracks) {
+            const id = track.id;
+            track.canvas.closest('article').querySelector('.card-title span:last-child').textContent = track.title;
+            for (const part of ['source-pill','hud-move','hud-timing','readout']) byId(id+'-'+part).textContent='';
+            byId(id+'-strip').setAttribute('aria-label','两版同步定位');
+            byId(id+'-speeds').setAttribute('aria-label','同步播放倍速');
+            track.canvas.setAttribute('aria-label',track.title+'倒地与起身');
+          }
+          const loadOriginal = async () => {
+            const response = await fetch('assets/voidwalker/v2/action_597_v3.vwa');
+            if(!response.ok) throw Error('缺少最早横版原片');
+            const data = await response.arrayBuffer();
+            if(crypto.subtle){
+              const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+              if(Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('') !== 'bc2ee96c4ff4756e4e50064420cd6928e5ce2150958494ee5c3707a51aace22d') throw Error('最早横版版本不符');
+            }
+            const original=decodeVwaAtlas(new Uint8Array(data));
+            if(original.heroId!==597 || original.storedDirCount!==9 ||
+                phases.some(name=>original.clipByName.get(name)?.frameCount!==6)) throw Error('V3 帧数或方向不符');
+            return original;
+          };
+          [tracks[0].atlas,tracks[1].atlas] = await Promise.all([
+            readReviewAtlas('assets/voidwalker/motion_audit/preview_597/sequence/action_597_v6_d4',tracks[0].moves),
+            loadOriginal()
+          ]);
+          const lengths=phases.map((_,i)=>Math.max(...tracks.map(t=>t.moves[i].timeline.durationMs)));
+          const cycle=lengths[0]+lengths[1];
+          let elapsed=0, speed=1, playing=true, last=performance.now();
+          const display = () => {
+            const phase=Number(elapsed>=lengths[0]);
+            const local=elapsed-phase*lengths[0];
+            for(const track of tracks) {
+              const {id,canvas,atlas}=track;
+              const {clip,timeline}=track.moves[phase];
+              const f=timeline.frameAt(local,false);
+              const ctx=canvas.getContext('2d');
+              ctx.imageSmoothingEnabled=false;
+              drawArenaBackdrop(ctx,'#edb074','hit');
+              pxEllipse(ctx, STAGE_W/2, GROUND_Y+1, 18, 3, '#2b354b');
+              if(!drawVwaSprite(ctx,atlas,clip,f,STAGE_W/2,GROUND_Y,null)) throw Error('缺少原帧 '+clip+' '+f);
+              byId(id+'-hud-move').textContent=names[phase]+' · '+(f+1)+' / '+(timeline.edges.length-1);
+              byId(id+'-hud-timing').textContent=local>=timeline.durationMs ? '等候同步' : (timeline.edges[f+1]-timeline.edges[f])+' ms';
+              byId(id+'-readout').textContent=Math.floor(elapsed)+' ms';
+              byId(id+'-play').textContent=playing?'暂停':'播放';
+              byId(id+'-play').classList.toggle('playing',playing);
+              byId(id+'-strip').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===(phase ? 2 : f===timeline.edges.length-2 ? 1 : 0)));
+            }
+          };
+          function seek(time,play=false) {
+            elapsed=(time+cycle)%cycle;
+            playing=play;
+            last=performance.now();
+            display();
+          }
+          for(const {id,source,moves} of tracks) {
+            byId(id+'-source-pill').textContent=source;
+            const grid=byId(id+'-strip');
+            grid.replaceChildren();
+            const flat=moves[0].timeline.edges.at(-2);
+            for(const [label,ms,run] of [['重播',0,true],['停在躺姿',flat,false],['看起身',lengths[0],true]]){
+              const btn=document.createElement('button');
+              btn.className='move-chip'; btn.type='button'; btn.textContent=label;
+              btn.onclick=()=>seek(ms,run);
+              grid.append(btn);
+            }
+            const edges=moves.flatMap((m,i)=>m.timeline.edges.slice(0,-1).map(t=>i*lengths[0]+t));
+            for(const which of ['prev','play','next']) {
+              const btn=byId(id+'-'+which);
+              btn.setAttribute('aria-label',which==='play'?'同步播放或暂停':which==='prev'?'上一帧':'下一帧');
+              btn.onclick=()=> {
+                const index=edges.filter(t=>t<=elapsed).length-1;
+                if(which==='play') seek(elapsed,!playing);
+                else seek(edges[(index+(which==='prev'?-1:1)+edges.length)%edges.length]);
+              };
+            }
+            byId(id+'-speeds').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+              speed=Number(btn.dataset.speed);
+              document.querySelectorAll('.speed').forEach(b=>b.classList.toggle('active',Number(b.dataset.speed)===speed));
+            }));
+          }
+          byId('foot-status').textContent='两版同步 · 侧面 d4';
+          document.addEventListener('visibilitychange',()=>{last=performance.now()});
+          function tick(now){
+            if(playing&&!document.hidden){
+              elapsed=(elapsed+Math.max(0,now-last)*speed)%cycle;
+              display();
+            }
+            last=now;
+            requestAnimationFrame(tick);
+          }
+          display();
+          requestAnimationFrame(tick);
+        }
         buildHeroBar();
         buildMoveStrips();
         resetAttackMove(0);
@@ -3473,7 +3607,7 @@
         updateChrome();
         if (firstKick) {
           void loadReviewTrack('motion_audit/preview_597', ATTACK_MOVES, true);
-          void loadReviewTrack('v2', HIT_MOVES, false);
+          void loadReviewTrack('motion_audit/preview_597/sequence', HIT_MOVES, false);
         } else HEROES.forEach((h) => { void loadPack(h); });
 
         // Main loop

@@ -1049,6 +1049,7 @@
       .take-tools .take-row button { min-width:0; flex:1; padding:4px; }
       .take-tools #take-peak { background:#85e4ca; border-color:#85e4ca; color:#102521; font-weight:bold; }
       .take-tools #take-frames { display:flex; gap:4px; }
+      .take-tools #take-frames.reactions { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); font-size:14px; }
       .take-tools .take-row > div { display:flex; gap:6px; }
       .take-tools .take-row > div > button { min-width:64px; }
       .take-tools #take-frames button { flex:1; min-width:0; padding:0; height:44px; font-variant-numeric:tabular-nums; }
@@ -1266,10 +1267,10 @@
         </div>
         <div class="chain-row">
           <span style="font-size:10px;color:var(--muted);font-weight:700;">原子组合验证：</span>
-          <button class="chain-btn" data-chain="knockdown_getup" type="button">击倒 → 躺平f4 → 起身(1×)</button>
-          <button class="chain-btn" data-chain="launch_bounce_getup" type="button">击飞 → 砸地弹1× → 躺平f4 → 起身(1×)</button>
+          <button class="chain-btn" data-chain="knockdown_getup" type="button">击倒 → 躺平 → 起身(1×)</button>
+          <button class="chain-btn" data-chain="launch_bounce_getup" type="button">击飞 → 砸地弹1× → 躺平 → 起身(1×)</button>
           <button class="chain-btn" data-chain="launch_air_recover" type="button">击飞 → 空中受身落地(0×起身)</button>
-          <span style="font-size:10px;color:var(--gold);margin-left:auto;" id="rx-log-note">根因修复：V2 knockdown f0 为站立(104px)，空中落地改为锁 f4(132×31) 且绝不自动起身</span>
+          <span style="font-size:10px;color:var(--gold);margin-left:auto;" id="rx-log-note">单独击倒会停在躺姿。选择组合即可接一次起身。</span>
         </div>
       </section>
 
@@ -1469,7 +1470,7 @@
           run:             { id: 'run',             minFps: 10, maxFps: 12, targetFps: 11, holdLabel: '2s',   holdFrames60Hz: 5,  billow: 0.72, flash: false, desc: '疾速奔跑：明显前倾压重心与发衣向后拉风，步频明显高于慢走' },
           atk_recover:     { id: 'atk_recover',     minFps: 6,  maxFps: 8,  targetFps: 7,  holdLabel: '2s',   holdFrames60Hz: 8,  billow: 0.65, flash: false, desc: '收招回弹：3-4 帧阻尼过冲稳住大武器惯性，余势散尽后归位' },
           launch_fly:      { id: 'launch_fly',      minFps: 10, maxFps: 12, targetFps: 11, holdLabel: '2s',   holdFrames60Hz: 5,  billow: 0.90, flash: false, desc: '受击击飞：抛物线空中腾转弧段（半空不顿、严禁 2D 精灵压扁变形）' },
-          knockdown:       { id: 'knockdown',       minFps: 4,  maxFps: 6,  targetFps: 5,  holdLabel: '3s',   holdFrames60Hz: 12, billow: 0.15, flash: false, desc: '倒地定格：空中落地直锁 f4 躺平（132×31），绝不自带起身' },
+          knockdown:       { id: 'knockdown',       minFps: 4,  maxFps: 6,  targetFps: 5,  holdLabel: '3s',   holdFrames60Hz: 12, billow: 0.15, flash: false, desc: '从站立击倒播放完整动作，空中落地从接地姿势开始，末帧保持躺姿' },
           getup:           { id: 'getup',           minFps: 8,  maxFps: 9,  targetFps: 9,  holdLabel: '2s',   holdFrames60Hz: 7,  billow: 0.35, flash: false, desc: '唯一标准起身：无论何种击倒/反弹落地，统一从此原子状态起身一次站稳' },
           death:           { id: 'death',           minFps: 4,  maxFps: 6,  targetFps: 5,  holdLabel: '3s',   holdFrames60Hz: 12, billow: 0.10, flash: false, desc: '战败落定：保留空中击飞抛物线落完后低帧率定格收尾' },
         };
@@ -1949,7 +1950,14 @@
         const defenderScratch = document.createElement('canvas');
 
         const reviewSplit = new URLSearchParams(location.search).get('review') === 'split_kick';
-        let useCandidate = reviewSplit;
+        const reviewDown = new URLSearchParams(location.search).get('review') === 'knockdown';
+        const takeMode = reviewSplit || reviewDown;
+        let useCandidate = takeMode;
+        const FEISI_SEQUENCE = 'assets/voidwalker/motion_audit/preview_597/sequence/action_597_v6_d4';
+        const FEISI_ORIGINAL = 'assets/voidwalker/v2/action_597_v6_d4';
+        // The side bake first contacts the ground on its shoulders at f3, then rebounds at f4.
+        const FEISI_GROUND_FRAME = 3;
+        const SUPINE_HOLD_SEC = 0.42;
 
         async function checkedSideAtlas(heroId, bytes, manifest) {
           if (!bytes || manifest?.heroId !== heroId || manifest.renderedDirectionIdx !== 4 ||
@@ -1968,10 +1976,9 @@
           return atlas;
         }
 
-        // Only the isolated review can substitute an explicitly selected take.
-        // All other moves and the opponent keep their original clip sources.
+        // The split-kick review deliberately keeps its isolated take and original defender.
         function mappedAtlas(pack, mapping) {
-          return useCandidate && mapping.name === 'split_kick' ? pack.split : pack[mapping.packKind];
+          return reviewSplit && useCandidate && mapping.name === 'split_kick' ? pack.split : pack[mapping.packKind];
         }
 
         async function loadHeroVwa(heroId) {
@@ -1984,8 +1991,9 @@
               fetch(`assets/voidwalker/v2/action_${heroId}_v2.sockets.json`),
             ];
             if (heroId === 597) {
-              reqs.push(fetch('assets/voidwalker/v2/action_597_v6_d4.vwa'),
-                fetch('assets/voidwalker/v2/action_597_v6_d4.manifest.json'));
+              const base = reviewSplit ? FEISI_ORIGINAL : FEISI_SEQUENCE;
+              reqs.push(fetch(base + '.vwa', { cache: 'no-store' }),
+                fetch(base + '.manifest.json', { cache: 'no-store' }));
             }
             const res = await Promise.all(reqs);
             const [aRes, tRes, sRes, v6Res, manifestRes] = res;
@@ -2003,12 +2011,22 @@
             entry.sockets = bufs[2];
             if (heroId === 597) {
               entry.v6 = await checkedSideAtlas(heroId, bufs[3], bufs[4]);
-              if (reviewSplit) {
-                const base = 'assets/voidwalker/motion_audit/preview_597/action_597_v6_d4';
+              if (!reviewSplit) {
+                entry.sequence = entry.v6;
+                if (!entry.sequence.clipByName.has('knockdown') || !entry.sequence.clipByName.has('getup')) {
+                  throw new Error('候选包缺少倒地或起身动作');
+                }
+              }
+              if (takeMode) {
+                const base = reviewDown ? FEISI_ORIGINAL : 'assets/voidwalker/motion_audit/preview_597/action_597_v6_d4';
                 const [sprite, meta] = await Promise.all([fetch(base + '.vwa'), fetch(base + '.manifest.json')]);
-                if (!sprite.ok || !meta.ok) throw new Error('缺少一字马踢腿样包');
-                entry.split = await checkedSideAtlas(heroId, await sprite.arrayBuffer(), await meta.json());
-                if (!entry.split.clipByName.has('split_kick')) throw new Error('样包缺少 split_kick');
+                if (!sprite.ok || !meta.ok) throw new Error(reviewDown ? '缺少 V6 原版对照' : '缺少一字马踢腿样包');
+                const extra = await checkedSideAtlas(heroId, await sprite.arrayBuffer(), await meta.json());
+                if (reviewDown) entry.original = extra;
+                else {
+                  entry.split = extra;
+                  if (!entry.split.clipByName.has('split_kick')) throw new Error('样包缺少 split_kick');
+                }
               }
             }
             entry.status = 'ready';
@@ -3495,7 +3513,8 @@
         let activeKitTab = '597';
         let viewMode = 'compare';
         let playbackSpeed = 1.0;
-        let viewDirIdx = 3;
+        let preferredDirIdx = 3;
+        let viewDirIdx = preferredDirIdx;
         let isDemoAuto = false;
         let showContactBoxes = true;
         let shieldHoldLocked = false;
@@ -3535,6 +3554,18 @@
           actor.bounceCount = 0; actor.wallBounceCount = 0;
           actor.secondaryDamage = 0; actor.getupEntriesCount = 0;
           actor.atomicId = ''; actor.atomicElapsed = 0;
+        }
+
+        function enterKnockdown(actor, fromAirborne) {
+          const timeline = timelineFor('knockdown');
+          actor.state = 'knockdown';
+          actor.enteredFromAirborne = fromAirborne;
+          // Keep V2's fixed landing pose. V6 plays the remaining contact, bounce and settle.
+          actor.staysSupine = fromAirborne && !timeline;
+          const start = fromAirborne && timeline ? timeline.edges[FEISI_GROUND_FRAME] : 0;
+          actor.stateProg = timeline ? start / timeline.durationMs : actor.staysSupine ? 1 : 0;
+          actor.stateTimer = timeline ? (timeline.durationMs - start) / 1000 :
+            actor.staysSupine ? 0 : ATOMIC_RX_SPECS.knockdown.dur;
         }
 
         function triggerAtomicReactionOnSim(sim, id, opts = {}, isBad = false) {
@@ -3593,8 +3624,7 @@
             h.vx = h.enteredFromAirborne ? -28 : -20;
             h.launchVz = 0; h.launchZ = 0;
             h.clip = 'knockdown'; sim.cadencePhase = 'knockdown';
-            h.staysSupine = h.enteredFromAirborne; // airborne landing -> flat f4 immediately!
-            h.stateTimer = h.enteredFromAirborne ? 0 : spec.dur;
+            enterKnockdown(h, wasAirborne);
           } else if (id === 'launch_fly') {
             h.x = Math.max(WALL_LEFT_X + 90, Math.min(WALL_RIGHT_X - 90, h.x || 175));
             h.vx = opts.vx ?? -250; h.launchVz = opts.vz ?? 270; h.launchZ = Math.max(4, h.launchZ);
@@ -3637,9 +3667,9 @@
             h.clip = h.state; sim.cadencePhase = 'getup';
             h.stateTimer = spec.dur;
           }
-          h.progress01 = 0;
+          h.progress01 = h.stateProg;
           const timeline = timelineFor(h.clip);
-          if (timeline && !h.staysSupine) {
+          if (timeline && id !== 'knockdown') {
             h.stateTimer = timeline.durationMs / 1000;
             if (id === 'air_recover_land') h.launchZ = h.launchVz = 0;
           }
@@ -3900,13 +3930,10 @@
                 if (isHero && sim.reactionSeq.active) sim.reactionSeq.log.push('bounce_ground');
                 if (!isBad) sim.shakeAmp = Math.max(sim.shakeAmp, 3.2);
               } else {
-                // FINAL LANDING -> knockdown FLAT HOLD (f4!). NEVER auto-transitions to getup!
+                // Landing is already horizontal. Only an explicit chain may trigger getup.
                 actor.launchVz = 0; actor.hasBounced = false;
                 if (isAirState) {
-                  actor.state = 'knockdown';
-                  actor.enteredFromAirborne = true;
-                  actor.staysSupine = true;
-                  actor.stateTimer = 0;
+                  enterKnockdown(actor, true);
                   spawnDustBurst(sim, actor.x, GROUND_Y, 7, '#a8b4c8');
                   if (isHero && sim.reactionSeq.log) sim.reactionSeq.log.push('knockdown');
                 }
@@ -3914,12 +3941,12 @@
             }
           } else if (actor.stateTimer > 0) {
             actor.stateTimer -= dt;
-            if (actor.stateTimer <= 0) {
+            if (actor.stateTimer <= (activeHeroKey === '597' ? 1e-10 : 0)) {
               if (actor.state === 'knockdown') {
                 // CRITICAL DOUBLE-GETUP FIX: knockdown holds flat forever until explicit `getup`!
                 actor.stateTimer = 0;
                 actor.staysSupine = true;
-                actor.enteredFromAirborne = true;
+                if (activeHeroKey !== '597') actor.enteredFromAirborne = true;
               } else if (actor.state === 'hit' || actor.state === 'hit_light' || actor.state === 'stagger' || actor.state === 'hit_interrupt' || actor.state === 'getup' || actor.state === 'air_recover_land') {
                 actor.state = isHero ? 'grounded' : 'idle';
                 actor.stateTimer = 0;
@@ -3934,6 +3961,13 @@
           actor.stateProg = actor.staysSupine && actor.state === 'knockdown'
             ? 1
             : (actor.stateTimer > 0 ? Math.max(0, Math.min(1, 1 - actor.stateTimer / refDur)) : 0);
+
+          if (activeHeroKey === '597' && actor.state === 'launch_fly') {
+            // Follow the actual flight. A fixed 680 ms clock truncates the last V2 frame
+            // on a short arc, and the defender's ground-state timer is frozen in air.
+            const impactSpeed = Math.sqrt(actor.launchVz ** 2 + 2 * DEFAULT_GRAVITY * actor.launchZ);
+            actor.stateProg = impactSpeed > 0 ? (1 - actor.launchVz / impactSpeed) / 2 : 1;
+          }
 
           if (Math.abs(actor.vx) > 4) {
             actor.x += actor.vx * dt;
@@ -4267,6 +4301,18 @@
           }
         }
 
+        function stepGetupChain(sim, dt, isBad) {
+          const { hero, reactionSeq } = sim;
+          if (hero.state !== 'knockdown' || !hero.staysSupine || reactionSeq.getupFired) return;
+          const remaining = SUPINE_HOLD_SEC - reactionSeq.waitSupineSec;
+          reactionSeq.waitSupineSec += dt;
+          if (remaining > dt + 1e-10) return;
+          reactionSeq.getupFired = true;
+          triggerAtomicReactionOnSim(sim, 'getup', { keepRoutine: true, keepSeq: true }, isBad);
+          // stepBallisticActor consumes this whole tick below. Preserve the portion spent supine.
+          if (timelineFor('getup')) hero.stateTimer += remaining;
+        }
+
         function stepSim(sim, rawDt, isBad) {
           let dt = rawDt * playbackSpeed;
           const heroObj = HERO_MAP.get(activeHeroKey) || HEROES[0];
@@ -4318,12 +4364,8 @@
             if (sim.reactionSeq.active) {
               if (sim.reactionSeq.kind === 'launch_air_recover' && h.state === 'launch_fly' && h.launchVz < 40 && h.launchZ > 36) {
                 triggerAtomicReactionOnSim(sim, 'air_recover_land', { keepRoutine: true, keepSeq: true }, isBad);
-              } else if ((sim.reactionSeq.kind === 'knockdown_getup' || sim.reactionSeq.kind === 'launch_bounce_getup') && h.state === 'knockdown' && h.staysSupine && !sim.reactionSeq.getupFired) {
-                sim.reactionSeq.waitSupineSec += dt;
-                if (sim.reactionSeq.waitSupineSec >= 0.42) {
-                  sim.reactionSeq.getupFired = true;
-                  triggerAtomicReactionOnSim(sim, 'getup', { keepRoutine: true, keepSeq: true }, isBad);
-                }
+              } else if (sim.reactionSeq.kind === 'knockdown_getup' || sim.reactionSeq.kind === 'launch_bounce_getup') {
+                stepGetupChain(sim, dt, isBad);
               }
             }
             if (h.state === 'launch_fly' || h.state === 'launch_air' || h.state === 'bounce_ground' || h.state === 'bounce_wall') {
@@ -4449,16 +4491,10 @@
                 triggerAtomicReactionOnSim(sim, 'launch_fly', { keepRoutine: true, keepSeq: true, vx: -260, vz: 285 }, isBad);
               }
             }
-            // Wait 0.42s flat supine on f4, then fire UNIQUE getup ONCE — NEVER loops automatically!
-            if (h.state === 'knockdown' && h.staysSupine && !sim.reactionSeq.getupFired) {
-              sim.reactionSeq.waitSupineSec += dt;
-              if (sim.reactionSeq.waitSupineSec >= 0.42) {
-                sim.reactionSeq.getupFired = true;
-                triggerAtomicReactionOnSim(sim, 'getup', { keepRoutine: true, keepSeq: true }, isBad);
-              }
-            }
+            // Wait until the contact and settling frames have completed.
+            stepGetupChain(sim, dt, isBad);
             if (h.state === 'launch_fly' || h.state === 'bounce_ground' || h.state === 'bounce_wall') { h.clip = h.state; sim.cadencePhase = 'launch_fly'; h.progress01 = Math.min(0.99, (t - 0.25) / 0.7); }
-            else if (h.state === 'knockdown') { h.clip = 'knockdown'; sim.cadencePhase = 'knockdown'; h.progress01 = 1; }
+            else if (h.state === 'knockdown') { h.clip = 'knockdown'; sim.cadencePhase = 'knockdown'; h.progress01 = h.staysSupine ? 1 : h.stateProg; }
             else if (h.state === 'getup') { h.clip = h.state; sim.cadencePhase = 'getup'; h.progress01 = h.stateProg; }
             else { h.clip = 'idle'; sim.cadencePhase = 'idle'; h.progress01 = (t * 0.8) % 1; }
           }
@@ -4472,9 +4508,11 @@
             stepBallisticActor(sim.hero, dt, sim, true, isBad);
             stepBallisticActor(sim.enemy, dt, sim, false, isBad);
             if (sim.routine === 'atomic' || sim.routine === 'hurt') {
-              if (h.state === 'grounded') h.clip = 'idle';
-              else if (h.state !== 'hit_light' && h.state !== 'hit_interrupt') h.clip = h.state;
-              if (timelineFor(h.clip)) h.progress01 = h.stateProg;
+              if (h.state === 'grounded') {
+                h.clip = 'idle';
+                if (activeHeroKey === '597') h.progress01 = (t * 0.8) % 1;
+              } else if (h.state !== 'hit_light' && h.state !== 'hit_interrupt') h.clip = h.state;
+              if (timelineFor(h.clip) || (activeHeroKey === '597' && h.clip === 'launch_fly')) h.progress01 = h.stateProg;
             }
           }
 
@@ -4568,7 +4606,7 @@
           };
           const target = map[logicalClip];
           if (!target || !v6Atlas.clipByName.has(target)) return null;
-          if (logicalClip === 'knockdown' && actorOpts && (actorOpts.enteredFromAirborne || actorOpts.staysSupine)) {
+          if (logicalClip === 'knockdown' && actorOpts?.staysSupine) {
             return { packKind: 'v6', name: target, forcedFrame: v6Atlas.clipByName.get(target).frameCount - 1, note: 'V6 躺平定格' };
           }
           return { packKind: 'v6', name: target, forcedFrame: -1, note: `V6实烘:${target}` };
@@ -4586,9 +4624,7 @@
             if (v6Map) return v6Map;
           }
           if (logicalClip === 'charge_loop') return { packKind: 'action', name: 'atk_heavy_finisher', forcedFrame: 0, note: 'Duelyst 蓄力底帧' };
-          // CRITICAL DOUBLE-GETUP FIX:
-          // `action_597_v2.vwa` knockdown f0..f2 are standing/falling (104->80px); f4 is flat supine (132x31).
-          // When entered from airborne launch_fly / bounce_ground or held supine, LOCK f4 so hero never pops up!
+          // V2 knockdown starts upright. Its existing airborne landing uses the flat pose at f4.
           if (logicalClip === 'knockdown' && actorOpts && (actorOpts.enteredFromAirborne || actorOpts.staysSupine)) {
             return { packKind: 'action', name: 'knockdown', forcedFrame: 4, note: '躺平定格(f4 防站起穿帮)' };
           }
@@ -4742,7 +4778,7 @@
             }
           }
 
-          drawMirroredHeroDefender(ctx, sim, heroObj, vwaPack, hasVwa, isBad);
+          if (!reviewDown) drawMirroredHeroDefender(ctx, sim, heroObj, vwaPack, hasVwa, isBad);
 
           // Real Duelyst 8-beat subtle anticipation crouch (`#03 1FAB0738`, ZERO 2D squash!)
           const chargeBeat = ((sim.steppedTick % 8) + 8) % 8;
@@ -4814,7 +4850,7 @@
           // Contact overlay (skip noisy attack box during atomic self-reaction or non-melee ranged creative skills)
           if (sim.routine !== 'atomic') {
             drawContactBoxesOverlay(ctx, sim, heroObj);
-          } else {
+          } else if (!reviewDown) {
             ctx.save();
             ctx.font = 'bold 9px ui-monospace, Menlo, monospace';
             const rxLbl = `ATOMIC: ${sim.hero.state} | getup×${sim.hero.getupEntriesCount} | supine=${sim.hero.staysSupine ? `HOLD(f${hasRealV6 ? 7 : 4})` : 'no'}`;
@@ -4888,24 +4924,34 @@
               <div class="cad-bar-track"><div class="cad-bar-fill" style="width:${pct}%;${c.targetFps === 0 ? 'background:var(--coral);' : ''}"></div></div>
             `;
             div.addEventListener('click', () => {
-              document.getElementById('cadence-desc').textContent = sample.frameMs
-            ? `${sample.name} · f${sample.frame} 持续 ${hold} · 片段 ${sample.durationMs}ms · 命中停顿另计`
-            : `[已确认标准节奏] ${c.id} (${c.minFps}–${c.maxFps}fps · ${c.holdLabel})：${c.desc}`;
               if (id === 'charge_loop') triggerAction('charge');
               else if (id === 'launch_fly') triggerAtomic('launch_fly');
               else if (id === 'knockdown') triggerAtomic('knockdown');
               else if (id === 'getup') triggerAtomic('getup');
               else if (id === 'atk_active_snap' || id === 'hitstop') triggerAction('combo');
               else if (id === 'idle') triggerAction('idle');
+              else document.getElementById('cadence-desc').textContent =
+                `[已确认标准节奏] ${c.id} (${c.minFps}–${c.maxFps}fps · ${c.holdLabel})：${c.desc}`;
             });
             strip.appendChild(div);
           }
+        }
+
+        function syncViewDirection() {
+          // #597's V6 is a side bake. Match V2 launch/idle to d4 across clip boundaries.
+          const sideOnly = activeHeroKey === '597';
+          viewDirIdx = sideOnly ? 4 : preferredDirIdx;
+          const button = document.getElementById('btn-dir');
+          button.disabled = sideOnly;
+          button.textContent = viewDirIdx === 3 ? '视角 67.5°' : '视角 90°';
+          button.title = sideOnly ? '绯丝 V6 使用纯侧面动作包' : '切换3/4视角或纯侧面';
         }
 
         function selectHero(key) {
           if (!HERO_MAP.has(key)) return;
           const changed = activeHeroKey !== key;
           activeHeroKey = key;
+          syncViewDirection();
           if (changed) triggerAction('idle');
           const h = HERO_MAP.get(key);
           document.querySelectorAll('.hero-btn').forEach((b) => b.classList.toggle('active', b.dataset.hero === key));
@@ -5043,7 +5089,8 @@
           if (!sample) return { logicalClip, source: 'missing', name: null };
           const { name, frame, timeline, pose, elapsedMs, packKind } = sample;
           const source = packKind === 'v6' ? 'V6-d4' : 'V2-' + packKind;
-          const info = { logicalClip, name, frame, source: useCandidate && name === 'split_kick' ? 'V6-d4-preview' : source };
+          const info = { logicalClip, name, frame, source: reviewSplit && useCandidate && name === 'split_kick' ? 'V6-d4-preview' : source };
+          if (packKind === 'v6' && pack.v6 === pack.sequence) info.source = 'V6-d4-sequence';
           if (!timeline) return info;
           return {
             ...info, elapsedMs: Number(elapsedMs.toFixed(6)), durationMs: timeline.durationMs,
@@ -5127,8 +5174,8 @@
           document.querySelectorAll('[data-speed]').forEach((x) => x.classList.toggle('active', x === b));
         }));
         document.getElementById('btn-dir').addEventListener('click', () => {
-          viewDirIdx = viewDirIdx === 3 ? 4 : 3;
-          document.getElementById('btn-dir').textContent = viewDirIdx === 3 ? '视角 67.5°' : '视角 90°';
+          preferredDirIdx = preferredDirIdx === 3 ? 4 : 3;
+          syncViewDirection();
         });
         document.getElementById('btn-hitboxes').addEventListener('click', () => {
           setContactBoxesVisible(!showContactBoxes);
@@ -5188,7 +5235,7 @@
         selectHero('597');
         triggerAction('combo');
 
-        if (!reviewSplit) {
+        if (!takeMode) {
           for (const id of [597, 630, 631, 632, 636]) void loadHeroVwa(id);
         }
 
@@ -5374,40 +5421,72 @@
         };
         // Dedicated single-take view. Seek by replaying the same collision and reaction
         // code, including any actual hitstop, not by drawing detached pose images.
-        if (reviewSplit) {
-          const move = 'feisi_vertical_split_kick';
+        if (takeMode) {
+          const move = reviewDown ? 'knockdown' : 'feisi_vertical_split_kick';
           const el = key => document.getElementById('take-' + key);
           document.body.classList.add('take-mode');
-          document.title = '绯丝 · 一字马踢腿';
+          document.title = reviewDown ? '绯丝 · 击倒与起身' : '绯丝 · 一字马踢腿';
+          if (reviewDown) {
+            document.querySelector('.take-tools h1').textContent = '击倒与起身';
+            el('frames').classList.add('reactions');
+            el('peak').textContent = '看落地';
+            el('box').textContent = '看起身';
+            el('box').closest('.take-row').querySelector('small').textContent = '上排击倒，下排起身 · 循环预览';
+          }
           setViewMode('stepped');
           setContactBoxesVisible(false);
-          viewDirIdx = 4;
           pausedForProof = true;
-          let timeline;
+          let timeline, getup;
           const pressed = (button, on) => button.setAttribute('aria-pressed', String(on));
+          function takeIndex(sample) {
+            if (sample.name === 'getup' && getup) return timeline.perFrame.length + sample.frame;
+            return sample.name === 'knockdown' || sample.name === 'split_kick' ? sample.frame : -1;
+          }
           function readTake() {
             const sample = readClipSample(goodSim);
-            const f = sample.name === 'split_kick' ? sample.frame : 0;
+            const f = takeIndex(sample);
+            el('play').textContent = pausedForProof ? '继续' : '暂停';
+            [...el('frames').children].forEach((button, n) => pressed(button, f === n));
+            if (reviewDown) {
+              const rising = sample.name === 'getup';
+              const current = rising ? getup : timeline;
+              const phase = f < 0 ? '站稳' : rising ? '起身' : goodSim.hero.staysSupine ? '躺姿保持' : '击倒';
+              el('clock').textContent = f < 0 ? phase : phase + ' ' + (sample.frame + 1) + ' / ' + current.perFrame.length +
+                ' · ' + sample.frameMs + ' ms';
+              el('readout').textContent = '倒地 ' + timeline.durationMs + ' ms · 停留 ' + SUPINE_HOLD_SEC * 1000 +
+                ' ms · 起身 ' + getup.durationMs + ' ms\n' +
+                '本轮起身 ' + goodSim.hero.getupEntriesCount + ' 次 · ' +
+                (f < 0 ? '回到待机' : sample.name + ' f' + sample.frame);
+              return;
+            }
+            if (f < 0) return;
             const pose = timeline.perFrame[f];
             const result = goodSim.contactCount ? '接触 ' + goodSim.contactCount + ' 次' :
               f < timeline.activePeakFrame ? '准备' : '未接触';
-            el('play').textContent = pausedForProof ? '继续' : '暂停';
             el('clock').textContent = '第 ' + (f+1) + ' 帧 · ' + timeline.edges[f] + '–' + timeline.edges[f+1] + ' ms';
             el('readout').textContent = result + ' · ' +
               (goodSim.contactCount ? '框距 ' + goodSim.lastContact.gapPx + ' px · 靴距 ' +
                 goodSim.bootProbe.gapPx.toFixed(1) + ' px · 顿帧 ' + goodSim.hitstopTotal + '/60 秒' :
                 goodSim.bootProbe ? '靴距 ' + goodSim.bootProbe.gapPx.toFixed(1) + ' px' : '峰值 ' + timeline.peakStart + ' ms') +
               '\n' + actionReviewTimeline.elbowLabel(pose);
-            [...el('frames').children].forEach((button, n) => pressed(button, f === n));
           }
           function seek(f, pause) {
-            triggerCreative('597', move);
             const speed = playbackSpeed;
             playbackSpeed = 1;
-            const ms = timeline.edges[f];
-            advanceSimulation(Math.min(ms, timeline.peakStart) / 1000);
-            if (ms > timeline.peakStart) {
-              advanceSimulation((ms - timeline.peakStart) / 1000 + goodSim.hitstopFrames / 60);
+            if (reviewDown) {
+              triggerChain('knockdown_getup');
+              if (f >= timeline.perFrame.length) {
+                advanceSimulation(timeline.durationMs / 1000);
+                advanceSimulation(SUPINE_HOLD_SEC);
+                advanceSimulation(getup.edges[f - timeline.perFrame.length] / 1000);
+              } else advanceSimulation(timeline.edges[f] / 1000);
+            } else {
+              triggerCreative('597', move);
+              const ms = timeline.edges[f];
+              advanceSimulation(Math.min(ms, timeline.peakStart) / 1000);
+              if (ms > timeline.peakStart) {
+                advanceSimulation((ms - timeline.peakStart) / 1000 + goodSim.hitstopFrames / 60);
+              }
             }
             playbackSpeed = speed;
             pausedForProof = pause;
@@ -5416,19 +5495,26 @@
             readTake();
           }
           function showTake(candidate) {
-            const keepFrame = pausedForProof && timeline ? readClipSample(goodSim).frame : null;
+            const keepFrame = pausedForProof && timeline ? Math.max(0, takeIndex(readClipSample(goodSim))) : null;
             useCandidate = candidate;
+            if (reviewDown) {
+              const pack = vwaPacks.get(597);
+              pack.v6 = candidate ? pack.sequence : pack.original;
+              getup = timelineFor('getup');
+            }
             timeline = timelineFor(move);
-            if (!timeline) throw new Error('缺少对应帧表');
+            if (!timeline || (reviewDown && !getup)) throw new Error('缺少对应帧表');
             el('label').textContent = candidate ? '修订样张　/　待确认' : '原版　/　V6';
             pressed(el('new'), candidate);
             pressed(el('base'), !candidate);
-            el('frames').replaceChildren(...timeline.perFrame.map((pose, f) => {
+            const frames = getup ? timeline.perFrame.concat(getup.perFrame) : timeline.perFrame;
+            el('frames').replaceChildren(...frames.map((pose, f) => {
               const button = document.createElement('button');
               button.type = 'button';
-              button.textContent = String(f+1);
-              button.title = '第 ' + (f+1) + ' 帧，' + pose.durationMs + ' ms';
-              if (f === timeline.activePeakFrame) button.dataset.peak = '';
+              const label = reviewDown ? (f < timeline.perFrame.length ? '倒' : '起') : '';
+              button.textContent = label + (pose.f + 1);
+              button.title = label + '第 ' + (pose.f + 1) + ' 帧，' + pose.durationMs + ' ms';
+              if (f === (reviewDown ? FEISI_GROUND_FRAME : timeline.activePeakFrame)) button.dataset.peak = '';
               button.onclick = () => seek(f, true);
               return button;
             }));
@@ -5443,8 +5529,9 @@
             pressed(el('slow'), playbackSpeed === .25);
             seek(0, false);
           };
-          el('peak').onclick = () => seek(timeline.activePeakFrame, true);
+          el('peak').onclick = () => seek(reviewDown ? FEISI_GROUND_FRAME : timeline.activePeakFrame, true);
           el('box').onclick = () => {
+            if (reviewDown) return seek(timeline.perFrame.length, true);
             setContactBoxesVisible(!showContactBoxes);
             pressed(el('box'), showContactBoxes);
             renderAll();
@@ -5455,7 +5542,9 @@
             showTake(true);
             document.querySelectorAll('.take-tools button').forEach(b => b.disabled = false);
             refreshTake = () => {
-              if (goodSim.routineTimer > timeline.durationMs / 1000 + .75) seek(0, false);
+              if (reviewDown ? goodSim.reactionSeq.done && goodSim.routineTimer >
+                (timeline.durationMs + getup.durationMs) / 1000 + SUPINE_HOLD_SEC + .55 :
+                goodSim.routineTimer > timeline.durationMs / 1000 + .75) seek(0, false);
               else readTake();
             };
           }).catch(error => {
