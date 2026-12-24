@@ -123,6 +123,22 @@
       .roam .cities a::after { content: "↗"; position:absolute; top:8px; right:12px; color:var(--accent); }
       .roam .cities small { display:block; font-size:12px; font-weight:400; color:var(--muted); }
       .roam .cities a:hover,.roam .cities a:focus-visible { border-color:var(--accent); }
+      .city-lookup { min-width:0; border-block:1px solid var(--border); padding-block:12px; }
+      .city-fields { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+      #city-query { min-width:0; width:100%; font:inherit; color:var(--text); background:var(--surface-2);
+        padding:8px 12px; border:1px solid var(--border); border-radius:8px; font-size:16px; }
+      .city-lookup button { font-size:13px; padding-inline:14px; }
+      .city-lookup button:disabled { opacity:.45; cursor:default; }
+      .city-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; margin-top:6px;
+        font-size:12px; color:var(--muted); }
+      .city-meta a { color:var(--blue); }
+      #city-results a { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.95fr);
+        gap:6px; min-height:44px; align-items:center; padding:7px 4px; border-bottom:1px solid var(--border);
+        text-decoration:none; font-size:14px; color:var(--text); overflow-wrap:anywhere; }
+      #city-results a:hover,#city-results a:focus-visible { background:var(--surface-2); }
+      #city-results span:nth-child(2) { font-size:12px; color:var(--muted); }
+      #city-results span:last-child { text-align:right; font-size:12px; color:var(--accent); }
+      #city-paging:not([hidden]) { display:flex; justify-content:space-between; margin-top:8px; }
       .roam form { display:grid; grid-template-columns:1fr 1fr auto; align-items:end; gap:10px; }
       .roam label { min-width:0; color:var(--muted); font-size:12px; }
       .roam input[type="text"] { width:100%; height:44px; margin-top:4px; font-size:16px; font-variant-numeric:tabular-nums; }
@@ -498,6 +514,24 @@
           <a href="/?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=51.51010&amp;lon=-0.13400">伦敦<small>皮卡迪利广场</small></a>
           <a href="/?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=1.28398&amp;lon=103.84397">新加坡<small>牛车水</small></a>
         </nav>
+        <div class="city-lookup" role="search" aria-label="查找城市">
+          <div class="city-fields">
+            <input type="search" id="city-query" aria-label="城市、国家或地区的中文或英文名"
+              aria-controls="city-results" placeholder="搜城市或国家，如 京都、France" maxlength="80"
+              autocomplete="off" spellcheck="false" disabled>
+            <button type="button" id="city-toggle" class="nav-pill" aria-expanded="false" aria-controls="city-results" disabled>浏览</button>
+          </div>
+          <div class="city-meta">
+            <span id="city-status" role="status">正在读取城市目录…</span>
+            <a href="/assets/voidwalker/osm/ne_10m_cities.source.json" target="_blank" rel="noopener">Natural Earth 数据来源 ↗</a>
+          </div>
+          <nav id="city-results" aria-label="点击城市前往漫游"></nav>
+          <div id="city-paging" hidden>
+            <button type="button" class="nav-pill" id="city-back">← 上一页</button>
+            <button type="button" class="nav-pill" id="city-next">下一页 →</button>
+          </div>
+          <div class="city-meta">点选城市，从参考坐标出发。未测绘的街区会按当地坐标模拟生成。</div>
+        </div>
         <form id="roam-form" action="/" method="get" autocomplete="off" aria-label="自定义 WGS84 坐标">
           <input type="hidden" name="autostart" value="1"><input type="hidden" name="scene" value="jingan">
           <input type="hidden" name="agentScene" value="anfu_iso"><input type="hidden" name="hero" value="597">
@@ -512,8 +546,11 @@
           <strong>走进店里</strong>
           <a class="nav-pill active" href="/?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shanghaiWest&amp;place=node_603891408&amp;arrival=shop&amp;shopWay=way_1199485191">安福路口 · 时装店</a>
           <a class="nav-pill active" href="/?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shanghaiWest&amp;place=way_1432015449&amp;arrival=shop&amp;shopWay=way_317629055">云和花园 · 烘焙坊</a>
+          <a class="nav-pill active" href="/?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shanghaiWest&amp;place=way_1432015449&amp;arrival=shop&amp;shopWay=way_894522652">云和花园 · 共用门厅</a>
+          <a class="nav-pill active" href="/?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=31.228904471&amp;lon=121.438027107&amp;arrival=shop&amp;shopWay=way_1220988211">云和花园 · 住宅</a>
+          <a class="nav-pill active" href="/?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.664688386&amp;lon=139.711833877&amp;arrival=shop&amp;shopWay=way_96350535">表参道 · 西侧门</a>
         </nav>
-        <p>在门口向上推摇杆进店，向下退回街道。这两个入口按实际楼体轮廓推算，店名和室内陈设由游戏生成。</p>
+        <p>表参道西侧门向右进，其余门向上进。云和花园进门厅后，沿右上方的通道走进展廊。沿原路退回街道。入口按楼体轮廓推算，店名与室内布局由游戏生成。</p>
         <nav class="nav-row curated" aria-label="精修街区">
           <strong>精修街区</strong>
           <a class="nav-pill active" href="/?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;arrival=cafe">上海 · 安福路</a>
@@ -691,6 +728,108 @@
           }
           for (const [input] of fields) input.value = input.value.trim().replace(/^\+/, '');
         });
+      })();
+    </script>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        const query = get('city-query'), toggle = get('city-toggle'), results = get('city-results');
+        const status = get('city-status'), paging = get('city-paging');
+        const previous = get('city-back'), next = get('city-next');
+        const form = get('roam-form');
+        const normalize = value => value.toLowerCase().normalize('NFKD')
+          .replace(/[\u0300-\u036f'’\s.\-]/g, '');
+        const size = 6;
+        let all = [], matches = [], start = 0;
+
+        function render() {
+          results.replaceChildren();
+          const end = Math.min(start + size, matches.length);
+          status.textContent = matches.length
+            ? (start+1)+'–'+end+' / '+matches.length+' 个地点'
+            : '没有匹配项，可改用下方经纬度。';
+          for (const {zh,en,region,lat,lon} of matches.slice(start,end)) {
+            const link = document.createElement('a');
+            const params = new URLSearchParams(new FormData(form));
+            params.set('lat',lat);
+            params.set('lon',lon);
+            link.href = form.action+'?'+params;
+            link.title = zh+' · '+lat+', '+lon;
+            for (const text of [zh,en,region+' →']) {
+              const span = document.createElement('span');
+              span.textContent = text;
+              link.append(span);
+            }
+            results.append(link);
+          }
+          paging.hidden = matches.length <= size;
+          previous.disabled = start === 0;
+          next.disabled = end === matches.length;
+        }
+
+        function search(expand = false) {
+          const word = normalize(query.value.trim());
+          const opened = !!word || expand;
+          toggle.textContent = opened ? '收起' : '浏览';
+          toggle.setAttribute('aria-expanded',String(opened));
+          if (!opened) {
+            results.replaceChildren();
+            paging.hidden = true;
+            status.textContent = all.length+' 个城市参考点';
+            return;
+          }
+          const score = row => row.names.includes(word) ? 0 :
+            row.regions.includes(word) ? 1 : row.names.some(n => n.startsWith(word)) ? 2 : 3;
+          matches = word ? all.filter(row => row.keys.some(name => name.includes(word)))
+            .sort((a,b) => score(a)-score(b)) : all;
+          start = 0;
+          render();
+        }
+
+        query.addEventListener('input', () => search());
+        query.addEventListener('keydown', event => {
+          if (event.isComposing) return;
+          if (event.key === 'Escape') { query.value = ''; search(); }
+          if (event.key === 'ArrowDown') results.firstElementChild?.focus();
+          if (event.key === 'Enter' && results.childElementCount === 1) results.firstElementChild.click();
+        });
+        toggle.addEventListener('click', () => {
+          if (!all.length) { load(); return; }
+          const expand = toggle.getAttribute('aria-expanded') !== 'true';
+          query.value = '';
+          search(expand);
+        });
+        previous.addEventListener('click', () => { start -= size; render(); });
+        next.addEventListener('click', () => { start += size; render(); });
+
+        async function load() {
+          toggle.disabled = true;
+          status.textContent = '正在读取城市目录…';
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(),6000);
+          try {
+            const response = await fetch('/assets/voidwalker/osm/ne_10m_cities.json',{signal:controller.signal});
+            if (!response.ok) throw Error('City directory unavailable');
+            const {regions,cities} = await response.json();
+            if (!cities.length) throw Error('Empty city directory');
+            all = cities.map(([zh,en,index,lat,lon]) => {
+              if (!Number.isFinite(lat) || Math.abs(lat)>90 || !Number.isFinite(lon) || Math.abs(lon)>180)
+                throw Error('Invalid city coordinates');
+              const names = [zh,en].map(normalize);
+              const terms = regions[index].map(normalize);
+              return {zh,en,lat,lon,region:regions[index][0],names,regions:terms,keys:[...names,...terms]};
+            });
+            query.disabled = false;
+            search();
+          } catch {
+            status.textContent = '目录暂不可用，仍可用快捷入口或经纬度。';
+            toggle.textContent = '重试';
+          } finally {
+            toggle.disabled = false;
+            clearTimeout(timer);
+          }
+        }
+        load();
       })();
     </script>
     <script>
