@@ -1,0 +1,39 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "copyright": "https://www.openstreetmap.org/copyright",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=139.69912,35.65838,139.70188,35.66062",
+  "sourceSha256": "3826625117cb2cf7fab2b1a12fe4ade1b87843380a7d053795a7a3d3e868d78e",
+  "originNode": 291758776,
+  "licenseName": "Open Database License (ODbL) 1.0",
+  "dataset": "shibuya.json",
+  "sourceElements": 3859,
+  "description": "Derived database of ground-level OpenStreetMap ways near Shibuya Station, Tokyo. All geographic data in shibuya.json is available under ODbL 1.0, independently of the game code.",
+  "processing": [
+    "Use original WGS84 junction node 291758776 and vertex coordinates. Exclude nonzero layers, indoor and underground paths, bridges and tunnels. Keep whole building rings. Trim road tails to at most one node outside the bounding box on each end.",
+    "Convert feature classes with parseOverpassJsonToOsmDistrict. Map paths to footway, service and unclassified roads to residential, and tertiary_link to tertiary. Keep named POI nodes. Generated names ending in numeric IDs are classification labels, not local street names.",
+    "Retain explicitly tagged grass polygons and crossing footways. Crossing values describe mapped zebra, ladder, marked, scramble_zebra or unmarked/unspecified routes. No default crossing on other roads.",
+    "Missing road widths, pavement between scramble crossing endpoints, stripe pitch, missing building dimensions and facades are estimated during rendering. The database contains original positions, not a surveyed curb polygon."
+  ],
+  "classification": {
+    "roads": 170,
+    "buildings": 89,
+    "parks": 13,
+    "water": 0,
+    "pois": 60,
+    "withHeightTag": 64,
+    "crossingWays": 32,
+    "scrambleWays": [
+      "way_355248078",
+      "way_355248080",
+      "way_355248081",
+      "way_355248083",
+      "way_754454449",
+      "way_977916824",
+      "way_1033129756",
+      "way_1157451161",
+      "way_1335178868",
+      "way_1335178883"
+    ]
+  }
+}
