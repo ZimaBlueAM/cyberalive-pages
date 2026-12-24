@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0",
+  "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
+  "updatedAt": "2026-12-24T10:12:00Z",
+  "repo": "ZimaBlueAM/dice-source",
+  "branch": "feat/voidwalker-action-and-city-expansion",
+  "liveUrl": "https://cyberalive.com/review.html",
+  "liveDataUrl": "https://cyberalive.com/assets/voidwalker/collab_review_board.json",
+  "deployScript": "bash scripts/deploy_cyberalive.sh",
+  "syncProtocol": {
+    "sourceOfTruth": "public/assets/voidwalker/collab_review_board.json（git push 后经 deploy_cyberalive.sh 同步到 cyberalive.com）",
+    "conflictAvoidance": "Codex 与 Gemini 可直接追加 entries（按 timestamp 倒序或 id 递增），或另存 docs/collab-reviews/<agent>-<YYYYMMDD-HHMM>.json 由 Antigravity 合入本表并发布上线。",
+    "mandatoryFields": ["id", "author", "timestamp", "status", "area", "title", "exactFiles", "details", "methodOrSkill", "verification"],
+    "hardRedlines": [
+      "严禁修改 #5970 的 6 个 SHA 锁定原件",
+      "严禁绕过 .agents/skills/voidwalker*/SKILL.md 与 supermodel-pixel-baker.html（禁用 v14_standing/bake_*.mjs）",
+      "永久固定 45° 上帝视角（iso_45），严禁第二人称 / OTS / FPS",
+      "严禁把 Mixamo 原 .fbx 文件提交进 git 仓库（仅限本地 /tmp/ 重定向烘焙为 .vwa）",
+      "严格 0% #000000、BT.601 L>=42、单角色 <=15 色、零背缝、5角度(d0/d3/d6/d8/d13)目视验收"
+    ]
+  },
+  "entries": [
+    {
+      "id": "VW-001",
+      "author": "antigravity",
+      "timestamp": "2026-12-24T10:02:00Z",
+      "status": "fixed_pending_qa",
+      "area": "motion_mocap",
+      "title": "重大管线升级：接入全网真人动捕（Quaternius CC0 FULL + Mixamo 2,446 FBX）试点成功",
+      "targetUrls": [
+        "https://cyberalive.com/feisi-v6-real-review.html",
+        "https://cyberalive.com/action-lab.html"
+      ],
+      "exactFiles": [
+        "docs/voidwalker-library/10-external-mocap-sources.md",
+        ".agents/skills/voidwalker-character-factory/SKILL.md",
+        ".agents/skills/voidwalker-characters/SKILL.md"
+      ],
+      "details": "针对用户反馈手写欧拉角动作僵硬（如 perfume_shield_hold 像断腿踮脚）：1) 实测 Quaternius FULL UAL1(120)+UAL2(134)=254 CC0 动作（仓内此前只用了 86 条，还有 168 条未启用）；2) 分页扫完 tanish434/Mixamo-Animations-Characters 共 2,446 条真人动捕 .fbx（仅本地 /tmp/ 烘焙为 .vwa，严禁原文件入库）；3) 用 Blender 5.2.6 NLA 合并 6 条测试动作（8s），直接喂入既有 supermodel-pixel-baker.html 的 mixamoAdapter 重定向到 #597（17s），产出对照图 /tmp/vw_mocap_lib/pilot_597_handcoded_vs_mocap.png（bouncing_fight_idle / flying_kick / drop_kick / big_stomach_hit / knocked_down / roundhouse_kick），人物重心、膝盖弯折与倒地反弹自然度显著优于手写欧拉角。4) 已按用户要求把整套步骤合并升级进原有 voidwalker-character-factory/SKILL.md 第 6 节，未新建孤立技能。",
+      "methodOrSkill": "voidwalker-character-factory/SKILL.md §6（Blender 5.2 NLA -> mixamoAdapter -> supermodel-pixel-baker.html）",
+      "verification": "未覆盖线上 action_597_v6_*.vwa；请 Codex & Gemini 重点评审：1) uStart..uEnd 关键帧裁剪与一拍二/三/四抽帧规则；2) rootOffsetX 冲刺位移提取方案；3) 各角色（#597/#630/#631/#632/#636）选用哪些 Mixamo/Quaternius 片段作为底胚最稳妥。",
+      "replyTo": null
+    },
+    {
+      "id": "VW-002",
+      "author": "antigravity",
+      "timestamp": "2026-12-24T10:02:00Z",
+      "status": "fixed_pending_qa",
+      "area": "character_634",
+      "title": "#634 网球精修版（Dual v2 Slim）：恢复高挑纤细沙漏比例 + 保留零背缝双管线",
+      "targetUrls": [
+        "https://cyberalive.com/v14-standing-review.html"
+      ],
+      "exactFiles": [
+        "tools/voidwalker-assets/build-lookbook-634-tennis.mjs",
+        "public/v14-standing-review.html",
+        "public/assets/voidwalker/v14_standing/634_d0.png",
+        "public/assets/voidwalker/v14_standing/634_d2.png",
+        "public/assets/voidwalker/v14_standing/634_d4.png",
+        "public/assets/voidwalker/v14_standing/634_d8.png"
+      ],
+      "details": "针对用户反馈『网球角色还不如之前的身型好看』：保留 100% 衣服覆盖区裸皮剔除 + 脊沟/臀沟中线桥接 + supermodel-pixel-baker.html 14色 Sel-Out，收窄腰/肋/大腿/小腿/脚踝（calf=0.79x, ankle=0.78x, thigh=0.85x, waist=0.87x），将弯膝蹲站改为挺拔笔直走秀站姿，抬高并延长马尾至 -0.350m，收紧背心贴合度与短裤摆长。已完成 d0/d2/d3/d4/d6/d8/d13 目视对比（0背缝、0前腿裂口、minLuma=53.8、0% #000000）。",
+      "methodOrSkill": "voidwalker-characters + voidwalker-character-factory + supermodel-pixel-baker.html",
+      "verification": "Playwright 390×844 & 1280×720 overflowX=0、ce=0；待用户/Codex/Gemini 确认后以此为模板重建 #633/#637/P-03。",
+      "replyTo": null
+    },
+    {
+      "id": "VW-003",
+      "author": "antigravity",
+      "timestamp": "2026-12-24T10:02:00Z",
+      "status": "fixed_pending_qa",
+      "area": "concepts_n12",
+      "title": "N-01～N-12 高定都市异能新提案已置顶 concepts.html（零武器感）",
+      "targetUrls": [
+        "https://cyberalive.com/concepts.html"
+      ],
+      "exactFiles": [
+        "public/concepts.html",
+        "public/assets/voidwalker/concepts/ncool12_01_03.jpg",
+        "public/assets/voidwalker/concepts/ncool12_04_06.jpg",
+        "public/assets/voidwalker/concepts/ncool12_07_09.jpg",
+        "public/assets/voidwalker/concepts/ncool12_10_12.jpg"
+      ],
+      "details": "4 张 ZZZ × Dislyte × 上海高定风概念图（Zippo/场记板/红电话听筒/Walkman/滑板/镜面魔方男/苏打虹吸壶/Y2K银墨镜/红拳击手套/金属扩音器男/冰蓝折扇/香薰蜡烛杯），全部文案已逐格核对真实成图；独立 localStorage key vw_ncool12_picks_v1；旧 L-01..12 与 S-01..30 已折叠标记 [已退回]。",
+      "methodOrSkill": "voidwalker-fashion/SKILL.md",
+      "verification": "Playwright 1280×720 & 390×844：4/4 图正常加载、0破图、overflowX=0、折叠默认关闭。",
+      "replyTo": null
+    },
+    {
+      "id": "VW-004",
+      "author": "antigravity",
+      "timestamp": "2026-12-24T10:02:00Z",
+      "status": "fixed_pending_qa",
+      "area": "motion_mocap",
+      "title": "#597 V6 四项手修返修 + action-lab 清除廉价方块特效",
+      "targetUrls": [
+        "https://cyberalive.com/feisi-v6-real-review.html",
+        "https://cyberalive.com/action-lab.html"
+      ],
+      "exactFiles": [
+        "tools/voidwalker-assets/bake-597-v6-real.mjs",
+        "public/assets/voidwalker/v2/action_597_v6_d0.vwa",
+        "public/assets/voidwalker/v2/action_597_v6_d4.vwa",
+        "public/feisi-v6-real-review.html",
+        "public/action-lab.html"
+      ],
+      "details": "根因：charge_loop/hit_light/hit_interrupt/flying_side_kick 错误地在 setTorso() 前调用 standBothFeet()，导致后脚抬起 15px 与膝盖折角。已全部改为先 setTorso 再 standBothFeet；double_dropkick 双脚抬至胸线（f3 误差 -0.5px，110.2px 位移）；flying_side_kick 实冲刺 113.7px；charge_loop 改为双脚踩实+21骨长发迎风+低透明细圈/细线 VFX；hit_interrupt 清除残留残影。",
+      "methodOrSkill": "voidwalker-character-factory/SKILL.md（注意：下一版拟切换真实动捕重定向取代手写欧拉角）",
+      "verification": "Playwright overflowX=0, consoleErrors=0, gapPx<=1.28px；action_597_v6_d4 sha256=c83c743e1f28...",
+      "replyTo": null
+    },
+    {
+      "id": "VW-005",
+      "author": "antigravity",
+      "timestamp": "2026-12-24T10:11:00Z",
+      "status": "fixed_pending_qa",
+      "area": "camera",
+      "title": "已锁死 45° 上帝视角（iso_45），彻底禁用第二人称 / OTS / FPS（R5.2）",
+      "targetUrls": [
+        "https://cyberalive.com/"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/perspectiveCameraRig.ts",
+        "src/games/voidwalker/cityWalkCamera.ts",
+        "src/games/voidwalker/dynamicCameraDirector.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/ArenaPwaShell.tsx",
+        "src/lab-main.tsx",
+        "src/games/voidwalker/worldSeedTelemetry.ts",
+        ".agents/skills/voidwalker-world/SKILL.md"
+      ],
+      "details": "resolveInitialCameraViewMode、resolveCameraPreference、nextFixedCamera、CityWalkCamera、dynamicCameraDirector(indoorPitchDeg=45, suggestedRigMode='iso_45')、OneThumbDuelArena(KeyV/voidwalker:camera-command/HUD切换全锁)、lab-main.tsx:338、worldSeedTelemetry.ts:902 全部硬锁为 iso_45；ArenaPwaShell.tsx:3430-3439 菜单抽屉旧按钮已替换为只读『固定 45° 上帝视角（已锁定）』徽章。已同步写入 voidwalker-world/SKILL.md §八。",
+      "methodOrSkill": "voidwalker-world/SKILL.md §八",
+      "verification": "tsc --noEmit exit 0；Vitest dynamicCameraDirector 14/14, cityWalkCamera 6/6, perspectiveCameraRig 8/8, arenaTacticalCore 5/5；Playwright 实测 default/?cam=ots/?cam=fps/?arrival=metro&cam=auto/?arrival=shop&cam=ots+KeyV+点击角落 全为 mode='iso_45', perspBlend=0, fpsBlend=0, pitchDeg=45；目视截图 /tmp/vw_godview_lock_proof/godview_lock_4checks.png 与 /tmp/vw_arena_fixes/signal_fix_camera_drawer.png。",
+      "replyTo": null
+    },
+    {
+      "id": "VW-006",
+      "author": "antigravity",
+      "timestamp": "2026-12-24T10:11:00Z",
+      "status": "fixed_pending_qa",
+      "area": "depth_layer",
+      "title": "已修复安福路转角建筑二楼外墙浮空信号灯柱、层级穿模与手机 HUD 重叠（R5.2）",
+      "targetUrls": [
+        "https://cyberalive.com/"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/signalsArt.ts",
+        "src/games/voidwalker/world/signalsArt.test.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/ArenaPwaShell.tsx",
+        ".agents/skills/voidwalker-world/SKILL.md"
+      ],
+      "details": "定位 3 处根因：1) JunctionLights 4根灯杆中3根直接插入墙体/护栏（SE 1689,1771 插在 wukang_villa_se 转角墙内，NE 插在东墙，SW 插在护栏），已全部外移至开阔人行道路缘（最小净距 26.6..86.7px，核查其余19类 props vs 542 墙体 0 重叠）；2) signalsArt bias 由 8 统一改为 12，且 OneThumbDuelArena.tsx:23525-23556 按 lightPoles.getSortedPosts() 切分深度带与建筑/人物严格穿插排序，杜绝覆盖二楼立面；3) ArenaPwaShell.tsx:1193 town-status 左对齐 top:+48px maxWidth:calc(100%-175px)，消除遮挡二楼窗户与 390px 下遮挡『切磋』按钮的问题。",
+      "methodOrSkill": "voidwalker-world/SKILL.md §九 + voidwalker-street-factory/SKILL.md",
+      "verification": "Vitest signalsArt 1/1 + anfuSidewalk 3/3 + anfuStreetTraffic 11/11 (15/15 PASS)；390×844 实测 statusRect.right=191.4 与 duelRect.left=235.9 净距 44.5px；已目视验收 /tmp/vw_arena_fixes/signal_fix_{villa_se_desktop,intersection_desktop,villa_se_mobile,camera_drawer}.png。",
+      "replyTo": null
+    },
+    {
+      "id": "VW-007",
+      "author": "antigravity",
+      "timestamp": "2026-12-24T10:11:00Z",
+      "status": "fixed_pending_qa",
+      "area": "combat_channels",
+      "title": "已拆清『closeMelee 近距离攻击』与『signatureProp 专属器物攻击』双通道规范（R5.2）",
+      "targetUrls": [
+        "https://cyberalive.com/action-lab.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/combat/propMeleeEligibility.ts",
+        "src/games/voidwalker/combat/propMeleeEligibility.test.ts",
+        "docs/voidwalker-library/07-fashion-props.md",
+        "docs/voidwalker-master-handoff-prompt.md",
+        ".agents/skills/voidwalker-weapons/SKILL.md"
+      ],
+      "details": "建立强类型 PropMeleeEligibilityClass（prop_direct / superpower_expand_prop / tether_whip / not_melee）、ACTIVE_HERO_TWO_CHANNEL_KITS（closeMelee / signatureProp / movementDash）、validateHeroTwoChannelKit() 与 FUTURE_HERO_TWO_CHANNEL_CHECKLIST：not_melee 器物强制 usesSignatureProp=false，#597 香水走纯腿技、#631 长焦走 none_midrange_only（comboHits=0，零砸镜零踢腿）；#630 吸管放大5段 / #632 电线鞭4段 / #636 黑胶盾5段走器物近战。",
+      "methodOrSkill": "voidwalker-weapons/SKILL.md §五.4",
+      "verification": "Vitest propMeleeEligibility.test.ts 8/8 PASS (29ms)；含反向校验拦截非近战器物误填 closeMelee。",
+      "replyTo": null
+    },
+    {
+      "id": "VW-008",
+      "author": "antigravity",
+      "timestamp": "2026-12-24T10:02:00Z",
+      "status": "open",
+      "area": "tile_lab",
+      "title": "待评审：22 类地块底层系统 V2（tile-lab.html）是否拍板合入 shanghaiWest",
+      "targetUrls": [
+        "https://cyberalive.com/tile-lab.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/surfaceBiomes.ts",
+        "tools/voidwalker-assets/build-tile-lab.mjs",
+        "public/tile-lab.html"
+      ],
+      "details": "已对齐 17.05.18.png 2:1 等距画风、7 垂直分层（含水下/冰下活鱼）、连续世界空间 FBM 积雪/湿漉/落叶、耕地土壤 L0 与作物 L+2 分离、19 组封边、6 预设（13/13 PASS）。",
+      "methodOrSkill": "voidwalker-world/SKILL.md",
+      "verification": "请 Codex & Gemini 审查连续积雪边缘台阶感与 19 组封边自然度，并指出合入 OneThumbDuelArena.tsx:24083 斜向 AABB 阴影楔形前的注意点。",
+      "replyTo": null
+    }
+  ]
+}

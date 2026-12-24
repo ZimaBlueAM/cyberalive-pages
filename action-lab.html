@@ -2940,103 +2940,69 @@
 
         function drawChargeAuraAndBillow(ctx, hero, cx, fy, stepTick, colors, billow, smoothMode) {
           const beat = ((Math.floor(stepTick) % 8) + 8) % 8;
-          const isFlareBeat = beat === 6;
-          const ringStep = beat % 4; // `#11`: rising pulse wave every 2–4 beats!
+          const breath01 = [0.0, 0.25, 0.55, 0.85, 1.0, 0.72, 0.42, 0.14][beat];
+          const isPulsePeak = beat === 4 || beat === 5;
 
-          // 1. Growing floor energy pool (`#11 7F7FE1C4`)
-          const rx = smoothMode ? (24 + Math.sin(stepTick * 0.5) * 6) : (24 + ringStep * 5 + (isFlareBeat ? 5 : 0));
+          ctx.save();
+          // 1. Tasteful grounded breathing ring beneath planted feet (muted cinematic opacity, zero neon blocks)
+          const rx = Math.round(22 + breath01 * 7);
+          const ry = Math.round(5 + breath01 * 1.5);
+          ctx.globalAlpha = smoothMode ? 0.22 : (0.16 + breath01 * 0.14);
+          ctx.fillStyle = colors.outer;
+          ctx.beginPath();
+          ctx.ellipse(Math.round(cx), Math.round(fy + 1), rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Crisp thin pixel perimeter rim on floor ring
+          ctx.globalAlpha = smoothMode ? 0.34 : (isPulsePeak ? 0.62 : 0.42);
+          for (let a = 0; a < 24; a++) {
+            const ang = (a / 24) * Math.PI * 2 + beat * 0.08;
+            const px = Math.round(cx + Math.cos(ang) * rx);
+            const py = Math.round(fy + 1 + Math.sin(ang) * ry);
+            pxRect(ctx, px, py, 2, 1, (a % 6 === 0 && isPulsePeak) ? colors.core : colors.mid);
+          }
+
+          // Subtle inner ankle mist sheen
           if (!smoothMode) {
-            for (let a = 0; a < 28; a++) {
-              const ang = (a / 28) * Math.PI * 2;
-              const px = Math.round(cx + Math.cos(ang) * rx);
-              const py = Math.round(fy - 1 + Math.sin(ang) * 7);
-              pxRect(ctx, px, py, (a % 3 === 0 || isFlareBeat) ? 4 : 2, 2, a % 2 === 0 ? colors.mid : colors.outer);
-            }
-            // Inner bright energy pool band pulsing on beats 2, 4, 6
-            if (beat === 2 || beat === 4 || beat === 6) {
-              const irx = Math.round(rx * 0.62);
-              for (let a = 0; a < 18; a++) {
-                const ang = (a / 18) * Math.PI * 2;
-                pxRect(ctx, Math.round(cx + Math.cos(ang) * irx), Math.round(fy - 1 + Math.sin(ang) * 4), 2, 2, colors.core);
-              }
-            }
-          } else {
-            ctx.save();
-            ctx.strokeStyle = colors.mid;
-            ctx.globalAlpha = 0.4;
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.ellipse(cx, fy - 1, rx, 7, 0, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
+            ctx.globalAlpha = 0.08 + breath01 * 0.07;
+            pxEllipse(ctx, cx, fy - 14, Math.round(14 + breath01 * 5), 14, colors.mid);
           }
 
-          // 2. Orbiting Mashu/Tamamo shield/EQ sigil ring + Duelyst `#06`/`#17` orbiting crystal cubes
-          const orbitY = fy - 52 + DUELYST_CHARGE_CROUCH_PX[beat];
-          const orbCount = hero.auraType === 'eq' ? 12 : 4;
-          if (hero.auraType === 'eq') {
-            for (let i = 0; i < 40; i++) {
-              const ang = (i / 40) * Math.PI * 2 + beat * 0.2;
-              if (i % 2 === 0) pxRect(ctx, Math.round(cx + Math.cos(ang) * 42), Math.round(orbitY + Math.sin(ang) * 42), 2, 2, isFlareBeat ? colors.core : colors.mid);
-            }
-            for (let b = 0; b < orbCount; b++) {
-              const ang = (b / orbCount) * Math.PI * 2 + beat * 0.35;
-              const h = 4 + ((beat + b * 2) % 4) * 2;
-              pxRect(ctx, Math.round(cx + Math.cos(ang) * 34) - 1, Math.round(orbitY + Math.sin(ang) * 22) - h, 3, h, b % 2 === 0 ? colors.mid : colors.core);
-            }
-          } else {
-            const r = isFlareBeat ? 39 : (32 + (ringStep % 2) * 3);
-            for (let i = 0; i < 32; i++) {
-              if (i % 4 === 3) continue;
-              const ang = (i / 32) * Math.PI * 2 + beat * 0.26;
-              pxRect(ctx, cx + Math.cos(ang) * r, orbitY + Math.sin(ang) * r, isFlareBeat ? 3 : 2, 2, isFlareBeat ? colors.core : colors.outer);
-            }
-            for (let m = 0; m < 4; m++) {
-              const ang = (m / 4) * Math.PI * 2 + beat * 0.55;
-              const mx = Math.round(cx + Math.cos(ang) * r);
-              const my = Math.round(orbitY + Math.sin(ang) * (r * 0.85));
-              pxRect(ctx, mx - 3, my - 3, 6, 6, colors.mid);
-              pxRect(ctx, mx - 1, my - 1, 2, 2, colors.core);
-            }
-          }
-
-          // 3. Three-layer wind-drag lagging ribbons/hair waves (`lag = 0, -1, -2` beats, `#12 A018C4E3`)
-          const layers = [
-            { lag: 0, yBase: fy - 68, len: 34, col: colors.core, h: 2 },
-            { lag: 1, yBase: fy - 48, len: 42, col: colors.mid, h: 2 },
-            { lag: 2, yBase: fy - 28, len: 36, col: colors.outer, h: 2 },
+          // 2. Ultra-fine 1px tapering low-opacity wind streaks streaming backward (-X)
+          // (Lets the REAL 21-bone wind-whipped hair be the unmistakable visual star!)
+          const streakSpecs = [
+            { yOff: 66, len: 28, phase: 0, alpha: 0.30 },
+            { yOff: 46, len: 34, phase: 3, alpha: 0.24 },
+            { yOff: 26, len: 24, phase: 5, alpha: 0.20 },
           ];
-          for (const lay of layers) {
-            const lb = (beat + 8 - lay.lag) % 8;
-            for (let seg = 0; seg < 6; seg++) {
-              const sx = cx - 8 - seg * Math.round((lay.len / 6) * (0.75 + billow * 0.4));
-              const wave = Math.round(Math.sin((lb + seg * 0.7) * 0.9) * (2 + seg * 0.6));
-              if (sx < WALL_LEFT_X - 4) continue;
-              pxRect(ctx, Math.max(4, sx - 6), lay.yBase + wave, 7, lay.h, seg % 3 === 0 ? colors.core : lay.col);
+          for (const s of streakSpecs) {
+            const drift = ((beat + s.phase) % 8) * 3;
+            const sx = Math.round(cx - 16 - drift);
+            const sy = Math.round(fy - s.yOff + ((beat + s.phase) % 2 === 0 ? 0 : 1));
+            const sl = Math.round(s.len * (0.7 + billow * 0.3));
+            const leftX = Math.max(WALL_LEFT_X + 2, sx - sl);
+            const visW = Math.max(0, sx - leftX);
+            if (visW >= 8) {
+              ctx.globalAlpha = s.alpha * 0.55;
+              pxRect(ctx, leftX, sy, Math.round(visW * 0.45), 1, colors.outer);
+              ctx.globalAlpha = s.alpha;
+              pxRect(ctx, leftX + Math.round(visW * 0.45), sy, Math.round(visW * 0.55), 1, colors.mid);
             }
           }
 
-          // 4. Rising energy rings (2 alternating tiers climbing upward, `#03`/`#11`)
-          for (let ri = 0; ri < 2; ri++) {
-            const climb = ((beat + ri * 4) % 8) / 8;
-            const ringY = Math.round(fy - 10 - climb * 76);
-            const ringR = Math.round(16 + Math.sin(climb * Math.PI) * 14);
-            for (let a = 0; a < 12; a++) {
-              const ang = (a / 12) * Math.PI * 2;
-              pxRect(ctx, cx + Math.cos(ang) * ringR, ringY + Math.sin(ang) * 3, 2, 2, ri === 0 ? colors.core : colors.mid);
-            }
+          // 3. Minimalist delicate 1x2 / 2x2 rising ambient embers (never blocks face/body!)
+          const moteSeeds = [
+            { dx: -20, phase: 0 }, { dx: 19, phase: 2 }, { dx: -14, phase: 5 }, { dx: 15, phase: 6 },
+          ];
+          for (const m of moteSeeds) {
+            const rise = ((beat + m.phase) % 8) / 8;
+            const mx = Math.round(cx + m.dx + Math.sin(rise * Math.PI * 2) * 2);
+            const my = Math.round(fy - 8 - rise * 68);
+            ctx.globalAlpha = Math.max(0.08, (1 - rise) * 0.46);
+            pxRect(ctx, mx, my, 1, 2, rise < 0.35 ? colors.core : colors.mid);
           }
 
-          // 5. Beat-6 crisp flare crown sparks + subtle rising motes
-          if (isFlareBeat && !smoothMode) {
-            pxRect(ctx, cx - 22, orbitY - 26, 44, 2, colors.core);
-            pxRect(ctx, cx - 1, orbitY - 40, 2, 28, colors.core);
-          }
-          for (let m = 0; m < 6; m++) {
-            const mx = cx - 26 + ((m * 11 + beat * 7) % 52);
-            const my = fy - 8 - ((beat * 11 + m * 14) % 86);
-            pxRect(ctx, mx, my, 2, 4, m % 2 === 0 ? colors.core : colors.mid);
-          }
+          ctx.restore();
         }
 
         function drawCreativePrevizOverlay(ctx, sim, heroObj, hX, hY, isBad) {
@@ -3549,6 +3515,8 @@
               h.secondaryDamage = 0;
               h.launchZ = 0;
               h.launchVz = 0;
+              h.echoes.length = 0;
+              sim.starburst.active = false;
               sim.reactionSeq = { active: false, kind: id, waitSupineSec: 0, getupFired: false, done: false, log: [id] };
             } else {
               sim.reactionSeq = { active: false, kind: id, waitSupineSec: 0, getupFired: false, done: false, log: [...(sim.reactionSeq.log || []), id].slice(-12) };
@@ -3655,7 +3623,9 @@
           sim.hero.x = 112;
           sim.hero.lungeStartX = 112;
           sim.enemy.x = 250;
-          if (moveId === 'feisi_perfume_shield') {
+          if (moveId === 'feisi_flying_side_kick' || moveId === 'feisi_double_dropkick') {
+            sim.hero.x = 64; sim.hero.lungeStartX = 64; sim.enemy.x = 248;
+          } else if (moveId === 'feisi_perfume_shield') {
             sim.hero.x = 118; sim.enemy.x = 290;
             sim.creativeMove.projectiles.push({ kind: 'enemy_probe', x: 274, y: 124, vx: -165 });
           } else if (moveId === 'cam_panoramic_clone_ult') {
@@ -3873,17 +3843,43 @@
 
           if (mv === 'feisi_vertical_split_kick' || mv === 'feisi_axe_kick' || mv === 'feisi_flying_side_kick' || mv === 'feisi_double_dropkick') {
             h.clip = mv;
+            const isFlyingDash = mv === 'feisi_flying_side_kick' || mv === 'feisi_double_dropkick';
             const cycle = 1.45;
             const u = cm.timer % cycle;
             h.progress01 = Math.min(0.99, u / 0.85);
-            if (cm.timer >= cycle && !isDemoAuto) { cm.hitDone = false; sim.enemy.x = 250; sim.enemy.state = 'idle'; h.x = 112; h.lungeStartX = 112; cm.timer = 0; }
+            if (cm.timer >= cycle && !isDemoAuto) {
+              cm.hitDone = false; sim.enemy.x = isFlyingDash ? 248 : 250; sim.enemy.state = 'idle';
+              h.x = isFlyingDash ? 64 : 112; h.lungeStartX = h.x; h.echoes.length = 0; cm.timer = 0;
+            }
             if (u < 0.24) {
-              sim.cadencePhase = 'atk_windup'; h.phase = 'windup'; h.launchZ = 0; h.lungeStartX = h.x;
+              sim.cadencePhase = isFlyingDash ? 'run' : 'atk_windup';
+              h.phase = 'windup'; h.launchZ = 0;
+              if (isFlyingDash) {
+                const su0 = u / 0.24;
+                h.x = 64 + su0 * 44; // real sprint drive forward: 64 -> 108px!
+                h.lungeStartX = h.x;
+                h.echoTimer += dt;
+                if (h.echoTimer >= 0.06) {
+                  h.echoTimer = 0;
+                  h.echoes.unshift({ x: h.x - 10, clip: mv, p01: h.progress01, life: 0.20, maxLife: 0.20 });
+                  if (h.echoes.length > 3) h.echoes.pop();
+                }
+              } else {
+                h.lungeStartX = h.x;
+              }
             } else if (u < 0.50) {
               const su = (u - 0.24) / 0.26;
               sim.cadencePhase = 'atk_active_snap'; h.phase = 'snap';
               if (mv === 'feisi_flying_side_kick') h.launchZ = Math.sin(su * Math.PI) * 32;
               if (mv === 'feisi_double_dropkick') h.launchZ = Math.sin(su * Math.PI) * 42;
+              if (isFlyingDash) {
+                h.echoTimer += dt;
+                if (h.echoTimer >= 0.048) {
+                  h.echoTimer = 0;
+                  h.echoes.unshift({ x: h.x - 12, clip: mv, p01: h.progress01, life: 0.24, maxLife: 0.24 });
+                  if (h.echoes.length > 4) h.echoes.pop();
+                }
+              }
               if (!cm.hitDone) {
                 lungeTowardContactX(sim, heroObj, mv, Math.min(1, su / 0.45), isBad, 8);
                 const hitCfg = mv === 'feisi_double_dropkick'
@@ -5074,6 +5070,7 @@
               bakedKickClipReady: Boolean(heroObj.bakedKickClipReady), showContactBoxes,
               v6Ready: Boolean(vwaPacks.get(heroObj.heroId)?.v6),
               defenderMirroredHero: true,
+              heroX: Number(goodSim.hero.x.toFixed(1)),
               gapPx: Number(evalNow.gapPx.toFixed(2)),
               lastContactActive: goodSim.lastContact.active, lastContactGapPx: goodSim.lastContact.gapPx,
               lastContactX: Number(goodSim.lastContact.x.toFixed(1)), lastContactY: Number(goodSim.lastContact.y.toFixed(1)),

@@ -411,13 +411,303 @@
         gap: 6px 12px;
       }
       footer a { color: var(--teal); text-decoration: none; font-weight: 700; }
+
+      /* Three-party Cloud Collab Review Board */
+      .cb-wrap {
+        background: #121926;
+        border: 1px solid rgba(125, 211, 252, 0.38);
+        border-radius: 14px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+      .cb-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .cb-title-block { min-width: 0; flex: 1 1 220px; }
+      .cb-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .cb-title::before {
+        content: "";
+        width: 3px;
+        height: 14px;
+        border-radius: 2px;
+        background: var(--sky);
+        flex-shrink: 0;
+      }
+      .cb-meta {
+        margin-top: 3px;
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.4;
+        word-break: break-word;
+      }
+      .cb-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .cb-btn {
+        appearance: none;
+        cursor: pointer;
+        border-radius: 999px;
+        border: 1px solid rgba(94, 234, 212, 0.45);
+        background: rgba(94, 234, 212, 0.14);
+        color: var(--teal);
+        font-size: 11px;
+        font-weight: 800;
+        padding: 6px 11px;
+        white-space: nowrap;
+      }
+      .cb-btn:active { opacity: 0.85; }
+      .cb-btn.ghost {
+        border-color: var(--line-hi);
+        background: var(--panel-hi);
+        color: var(--text-soft);
+      }
+      .cb-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      @media (min-width: 600px) {
+        .cb-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      }
+      .cb-stat {
+        background: #172133;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 6px 7px;
+        text-align: center;
+        min-width: 0;
+      }
+      .cb-stat b { display: block; font-size: 14px; line-height: 1.15; }
+      .cb-stat span { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cb-stat.st-open b { color: var(--sky); }
+      .cb-stat.st-prog b { color: var(--lavender); }
+      .cb-stat.st-rework b { color: var(--rose); }
+      .cb-stat.st-qa b { color: var(--gold); }
+      .cb-stat.st-ok b { color: #34d399; }
+
+      .cb-body { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+      .cb-body.collapsed { display: none; }
+
+      .cb-protocol {
+        background: #182030;
+        border: 1px solid rgba(251, 113, 133, 0.38);
+        border-radius: 10px;
+        padding: 8px 11px;
+        font-size: 11.5px;
+        color: var(--text-soft);
+      }
+      .cb-protocol summary {
+        cursor: pointer;
+        font-weight: 800;
+        color: #fda4af;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .cb-protocol summary::-webkit-details-marker { display: none; }
+      .cb-protocol ul { margin: 7px 0 4px; padding-left: 17px; line-height: 1.48; }
+      .cb-protocol .cb-proto-note { margin-top: 6px; font-size: 11px; color: var(--muted); line-height: 1.45; word-break: break-word; }
+
+      .cb-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .cb-chip {
+        appearance: none;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--line-hi);
+        background: #182233;
+        color: var(--text-soft);
+        white-space: nowrap;
+      }
+      .cb-chip.active {
+        border-color: var(--sky);
+        background: rgba(125, 211, 252, 0.16);
+        color: var(--sky);
+      }
+
+      .cb-list { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+      .cb-card {
+        background: #161f2f;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 11px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        min-width: 0;
+      }
+      .cb-card.st-needs_rework { border-color: rgba(251, 113, 133, 0.55); background: #221721; }
+      .cb-card.st-fixed_pending_qa { border-color: rgba(246, 201, 120, 0.42); }
+      .cb-card.st-approved { border-color: rgba(52, 211, 153, 0.42); }
+      .cb-card-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+      }
+      .cb-id {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
+        font-weight: 800;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: #233046;
+        color: #e2eaf6;
+        border: 1px solid #3c4f70;
+      }
+      .cb-badge {
+        font-size: 10px;
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        white-space: nowrap;
+      }
+      /* Author badges */
+      .au-antigravity { color: #34d399; border-color: rgba(52, 211, 153, 0.48); background: rgba(52, 211, 153, 0.12); }
+      .au-codex { color: #fbbf24; border-color: rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.12); }
+      .au-gemini { color: #22d3ee; border-color: rgba(34, 211, 238, 0.48); background: rgba(34, 211, 238, 0.12); }
+      .au-user { color: #fb7185; border-color: rgba(251, 113, 133, 0.52); background: rgba(251, 113, 133, 0.14); }
+      /* Status badges */
+      .sb-open { color: var(--sky); border-color: rgba(125, 211, 252, 0.45); background: rgba(125, 211, 252, 0.11); }
+      .sb-in_progress { color: var(--lavender); border-color: rgba(196, 181, 253, 0.48); background: rgba(196, 181, 253, 0.12); }
+      .sb-needs_rework { color: var(--rose); border-color: rgba(251, 113, 133, 0.58); background: rgba(251, 113, 133, 0.16); }
+      .sb-fixed_pending_qa { color: var(--gold); border-color: rgba(246, 201, 120, 0.48); background: rgba(246, 201, 120, 0.12); }
+      .sb-approved { color: #34d399; border-color: rgba(52, 211, 153, 0.5); background: rgba(52, 211, 153, 0.12); }
+      .cb-area {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 6px;
+        color: #c2d0e4;
+        border: 1px solid #354764;
+        background: rgba(147, 163, 189, 0.08);
+      }
+      .cb-reply {
+        font-size: 10px;
+        color: var(--sky);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .cb-card-title {
+        margin: 0;
+        font-size: 13.5px;
+        font-weight: 800;
+        line-height: 1.35;
+        color: var(--text);
+        word-break: break-word;
+      }
+      .cb-detail {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--text-soft);
+        word-break: break-word;
+      }
+      .cb-method {
+        padding: 6px 9px;
+        border-radius: 8px;
+        border-left: 3px solid var(--teal);
+        background: rgba(94, 234, 212, 0.08);
+        font-size: 11.5px;
+        line-height: 1.42;
+        color: #d7faf4;
+        word-break: break-word;
+      }
+      .cb-verify {
+        padding: 6px 9px;
+        border-radius: 8px;
+        background: #1b2538;
+        border: 1px solid var(--line);
+        font-size: 11.5px;
+        line-height: 1.42;
+        color: #cdd8e9;
+        word-break: break-word;
+      }
+      .cb-files { display: flex; flex-wrap: wrap; gap: 4px; }
+      .cb-file {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: #202c40;
+        border: 1px solid #334663;
+        color: #bfd0e6;
+        word-break: break-all;
+      }
+      .cb-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .cb-urls { display: flex; flex-wrap: wrap; gap: 5px; }
+      .cb-url {
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--sky);
+        border: 1px solid rgba(125, 211, 252, 0.4);
+        background: rgba(125, 211, 252, 0.09);
+        border-radius: 7px;
+        padding: 3px 8px;
+        white-space: nowrap;
+      }
+      .cb-ts { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+      .cb-empty {
+        text-align: center;
+        padding: 16px 10px;
+        border-radius: 10px;
+        border: 1px dashed var(--line-hi);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #cbToast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        z-index: 95;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: #1b2f38;
+        border: 1px solid var(--teal);
+        color: var(--teal);
+        font-size: 12px;
+        font-weight: 700;
+        display: none;
+        white-space: nowrap;
+      }
+      #cbToast.show { display: block; }
     </style>
   </head>
   <body>
     <header>
       <div class="brand"><span class="dot"></span>Voidwalker 总测试台</div>
       <div class="hdr-right">
-        <span class="r-chip">R5.1</span>
+        <span class="r-chip">R5.2</span>
         <a class="hdr-play" href="./">进游戏 →</a>
       </div>
     </header>
@@ -429,6 +719,38 @@
         <button type="button" class="f-chip" data-filter="verify">待你验收 <span class="cnt" id="c-verify">0</span></button>
         <button type="button" class="f-chip" data-filter="rejected">已打回/归档 <span class="cnt" id="c-rejected">0</span></button>
       </nav>
+
+      <!-- Three-Party Cloud Collaboration Review Board -->
+      <section class="cb-wrap" id="collabBoard" data-sec="collab" aria-label="三方云端协同评审板">
+        <div class="cb-head">
+          <div class="cb-title-block">
+            <h2 class="cb-title">三方云端协同评审板 · Antigravity × Codex × Gemini</h2>
+            <div class="cb-meta" id="cbMeta">正在读取 <code>collab_review_board.json</code>…</div>
+          </div>
+          <div class="cb-actions">
+            <button type="button" class="cb-btn" id="cbCopyTpl">复制 Codex / Gemini 评审模板</button>
+            <button type="button" class="cb-btn ghost" id="cbToggle" aria-expanded="true">收起</button>
+          </div>
+        </div>
+        <div class="cb-stats" id="cbStats"></div>
+        <div class="cb-body" id="cbBody">
+          <details class="cb-protocol" id="cbProtocol">
+            <summary><span>红线与同步协议</span><span id="cbProtoCount">展开查看</span></summary>
+            <div id="cbProtocolBody"></div>
+          </details>
+          <div class="cb-filters" id="cbFilters" role="group" aria-label="评审板筛选">
+            <button type="button" class="cb-chip active" data-cbf="all">全部</button>
+            <button type="button" class="cb-chip" data-cbf="codex">Codex</button>
+            <button type="button" class="cb-chip" data-cbf="gemini">Gemini</button>
+            <button type="button" class="cb-chip" data-cbf="antigravity">Antigravity</button>
+            <button type="button" class="cb-chip" data-cbf="needs_rework">待返修 needs_rework</button>
+            <button type="button" class="cb-chip" data-cbf="fixed_pending_qa">待验收</button>
+          </div>
+          <div class="cb-list" id="cbList">
+            <div class="cb-empty">正在加载云端评审记录…</div>
+          </div>
+        </div>
+      </section>
 
       <!-- Top Priority Cards -->
       <section class="sec" data-sec="top4">
@@ -454,9 +776,9 @@
             <div class="card-body">
               <div class="card-top">
                 <h3 class="card-title">#597 绯丝 V6 真骨骼 12 招</h3>
-                <span class="badge b-teal">新实烘 · 零贴纸</span>
+                <span class="badge b-teal">4 项已修 · 待验收</span>
               </div>
-              <p class="card-sub">一字马/腿刀/单双飞踹/香水雾盾/边走边喷/Duelyst蓄力/倒地定格与单次起身</p>
+              <p class="card-sub">已修齐胸双飞踹、真跨步飞踢、稳脚蓄力与飘发、自然受击屈膝（另附 V6 真骨骼对比）</p>
               <span class="card-path">./feisi-v6-real-review.html</span>
             </div>
           </a>
@@ -489,10 +811,10 @@
             <div class="ico gold">✨</div>
             <div class="card-body">
               <div class="card-top">
-                <h3 class="card-title">L-01～L-12 概念图（待重想）</h3>
-                <span class="badge b-gold">已退回 · 归档参考</span>
+                <h3 class="card-title">N-01～N-12 高定都市异能新图</h3>
+                <span class="badge b-gold">待挑选</span>
               </div>
-              <p class="card-sub">待你从 N-01～N-12 潮流新提案点号后重出图（旧 S-01..30 亦归档）</p>
+              <p class="card-sub">N-01～N-12 高定新图已置顶 · 待挑选（可勾选复制；旧 L-01..12 / S-01..30 已折叠退回）</p>
               <span class="card-path">./concepts.html</span>
             </div>
           </a>
@@ -694,6 +1016,7 @@
             if (show) visibleCount++;
           }
           for (const s of secs) {
+            if (s.dataset.sec === 'collab') continue;
             if (s.dataset.sec === 'shortcuts') {
               s.classList.toggle('hidden', filter === 'rejected');
               continue;
@@ -707,6 +1030,163 @@
         chips.forEach((c) => c.addEventListener('click', () => applyFilter(c.dataset.filter || 'all')));
         applyFilter('all');
       })();
+
+      (() => {
+        const metaEl = document.getElementById('cbMeta');
+        const statsEl = document.getElementById('cbStats');
+        const bodyEl = document.getElementById('cbBody');
+        const toggleBtn = document.getElementById('cbToggle');
+        const copyBtn = document.getElementById('cbCopyTpl');
+        const protoBody = document.getElementById('cbProtocolBody');
+        const protoCount = document.getElementById('cbProtoCount');
+        const listEl = document.getElementById('cbList');
+        const filterChips = Array.from(document.querySelectorAll('.cb-chip'));
+        const toastEl = document.getElementById('cbToast');
+
+        let boardData = null;
+        let cbFilter = 'all';
+
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+        })[c]);
+        const showToast = (msg) => {
+          toastEl.textContent = msg;
+          toastEl.classList.add('show');
+          clearTimeout(showToast._t);
+          showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+        };
+        const shortUrlLabel = (u) => {
+          try {
+            const p = new URL(u).pathname;
+            return p === '/' ? '正式游戏' : p.replace(/^\//, '');
+          } catch {
+            return u;
+          }
+        };
+
+        toggleBtn.addEventListener('click', () => {
+          const collapsed = bodyEl.classList.toggle('collapsed');
+          toggleBtn.textContent = collapsed ? '展开' : '收起';
+          toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+        });
+
+        copyBtn.addEventListener('click', async () => {
+          const nextIdx = (boardData?.entries?.length || 0) + 1;
+          const tpl = {
+            id: 'VW-' + String(nextIdx).padStart(3, '0'),
+            author: 'codex | gemini',
+            timestamp: new Date().toISOString(),
+            status: 'open | in_progress | needs_rework | fixed_pending_qa | approved',
+            area: 'motion_mocap | camera | depth_layer | tile_lab | character_634 | concepts_n12 | combat_channels',
+            title: '一句话评审结论',
+            targetUrls: ['https://cyberalive.com/review.html'],
+            exactFiles: ['path/to/file.ts'],
+            details: '具体问题、证据或建议（附行号/截图/复现步骤）',
+            methodOrSkill: '对应 SKILL.md 路径或实现方案',
+            verification: '已执行的测试/截图或待验收点',
+            replyTo: 'VW-001',
+          };
+          const txt = JSON.stringify(tpl, null, 2);
+          try {
+            await navigator.clipboard.writeText(txt);
+            showToast('已复制 Codex / Gemini 评审 JSON 模板 ✓');
+          } catch {
+            window.prompt('复制评审 JSON 模板：', txt);
+          }
+        });
+
+        function renderStats(entries) {
+          const c = { open: 0, in_progress: 0, needs_rework: 0, fixed_pending_qa: 0, approved: 0 };
+          for (const e of entries) {
+            if (e.status in c) c[e.status]++;
+          }
+          statsEl.innerHTML = [
+            ['st-open', c.open, 'open'],
+            ['st-prog', c.in_progress, 'in_progress'],
+            ['st-rework', c.needs_rework, 'needs_rework'],
+            ['st-qa', c.fixed_pending_qa, '待验收'],
+            ['st-ok', c.approved, 'approved'],
+          ].map(([cls, n, lbl]) => `<div class="cb-stat ${cls}"><b>${n}</b><span>${lbl}</span></div>`).join('');
+        }
+
+        function renderProtocol(sp) {
+          if (!sp) return;
+          const lines = (sp.hardRedlines || []).map((r) => `<li>${esc(r)}</li>`).join('');
+          protoCount.textContent = `${(sp.hardRedlines || []).length} 条硬红线`;
+          protoBody.innerHTML = `
+            <ul>${lines}</ul>
+            <div class="cb-proto-note"><strong>唯一真源：</strong>${esc(sp.sourceOfTruth || '')}<br/><strong>防冲突：</strong>${esc(sp.conflictAvoidance || '')}<br/><strong>必填字段：</strong>${esc((sp.mandatoryFields || []).join(', '))}</div>
+          `;
+        }
+
+        function renderEntries() {
+          const entries = boardData?.entries || [];
+          const filtered = entries.filter((e) => {
+            if (cbFilter === 'all') return true;
+            if (cbFilter === 'codex' || cbFilter === 'gemini' || cbFilter === 'antigravity') return e.author === cbFilter;
+            return e.status === cbFilter;
+          });
+          if (!filtered.length) {
+            listEl.innerHTML = `<div class="cb-empty">当前筛选（${esc(cbFilter)}）暂无评审条目。</div>`;
+            return;
+          }
+          listEl.innerHTML = filtered.map((e) => {
+            const auCls = ['antigravity', 'codex', 'gemini', 'user'].includes(e.author) ? `au-${e.author}` : 'au-user';
+            const stCls = ['open', 'in_progress', 'needs_rework', 'fixed_pending_qa', 'approved'].includes(e.status) ? `sb-${e.status}` : 'sb-open';
+            const files = (e.exactFiles || []).map((f) => `<span class="cb-file">${esc(f)}</span>`).join('');
+            const urls = (e.targetUrls || []).map((u) => `<a class="cb-url" href="${esc(u)}" target="_blank" rel="noopener">↗ ${esc(shortUrlLabel(u))}</a>`).join('');
+            const reply = e.replyTo ? `<a class="cb-reply" href="#cb-entry-${esc(e.replyTo)}">↳ 回复 ${esc(e.replyTo)}</a>` : '';
+            const ts = e.timestamp ? String(e.timestamp).replace('T', ' ').slice(0, 16) + ' UTC' : '';
+            return `<article class="cb-card st-${esc(e.status)}" id="cb-entry-${esc(e.id)}" data-cb-entry="${esc(e.id)}">
+              <div class="cb-card-top">
+                <span class="cb-id">${esc(e.id)}</span>
+                <span class="cb-badge ${auCls}">${esc(e.author)}</span>
+                <span class="cb-badge ${stCls}">${esc(e.status)}</span>
+                <span class="cb-area">${esc(e.area)}</span>
+                ${reply}
+              </div>
+              <h3 class="cb-card-title">${esc(e.title)}</h3>
+              <p class="cb-detail">${esc(e.details)}</p>
+              ${e.methodOrSkill ? `<div class="cb-method"><strong>方法 / Skill：</strong>${esc(e.methodOrSkill)}</div>` : ''}
+              ${e.verification ? `<div class="cb-verify"><strong>验证 / 评审要求：</strong>${esc(e.verification)}</div>` : ''}
+              ${files ? `<div class="cb-files">${files}</div>` : ''}
+              <div class="cb-foot">
+                <div class="cb-urls">${urls}</div>
+                <span class="cb-ts">${esc(ts)}</span>
+              </div>
+            </article>`;
+          }).join('');
+        }
+
+        filterChips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            cbFilter = chip.dataset.cbf || 'all';
+            filterChips.forEach((c) => c.classList.toggle('active', c === chip));
+            renderEntries();
+          });
+        });
+
+        fetch('./assets/voidwalker/collab_review_board.json?t=' + Date.now(), { cache: 'no-store' })
+          .then((r) => {
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.json();
+          })
+          .then((data) => {
+            boardData = data;
+            const entries = Array.isArray(data.entries) ? data.entries : [];
+            const upd = data.updatedAt ? String(data.updatedAt).replace('T', ' ').slice(0, 16) + ' UTC' : '';
+            metaEl.textContent = `共 ${entries.length} 条 · 分支 ${data.branch || 'main'} · 更新于 ${upd}`;
+            renderStats(entries);
+            renderProtocol(data.syncProtocol);
+            renderEntries();
+          })
+          .catch((err) => {
+            metaEl.textContent = '离线或暂未获取到云端评审数据';
+            statsEl.innerHTML = '';
+            listEl.innerHTML = `<div class="cb-empty">无法读取 <code>./assets/voidwalker/collab_review_board.json</code>（${esc(err.message)}）。请确认文件已随站发布或刷新重试。</div>`;
+          });
+      })();
     </script>
+    <div id="cbToast" role="status" aria-live="polite"></div>
   </body>
 </html>

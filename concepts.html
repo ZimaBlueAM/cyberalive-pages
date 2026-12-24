@@ -434,108 +434,373 @@
         color: #e4fffb;
       }
       .pl12-sec-title::before { background: #5eead4; }
+      .nc12-sec-title::before { background: #f6c978; }
+      .nc12-hero {
+        background: linear-gradient(135deg, #1a2335 0%, #151b29 55%, #232033 100%);
+        border: 1px solid rgba(246, 201, 120, 0.55);
+        border-radius: 14px;
+        padding: 15px 16px;
+        margin-bottom: 16px;
+      }
+      .nc12-hero p { margin: 6px 0 0; font-size: 13px; color: #d6e0ef; }
+      .nc12-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 11px;
+        background: #1b2436;
+        border: 1px solid #354460;
+      }
+      .nc12-toolbar-meta { min-width: 0; flex: 1 1 200px; font-size: 12.5px; color: #eef3fb; }
+      .nc12-toolbar-meta small { display: block; color: #a4b3ca; font-size: 11.5px; margin-top: 2px; word-break: break-word; }
+      .nc12-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+      .nc12-btn {
+        appearance: none;
+        cursor: pointer;
+        border: 1px solid #f6c978;
+        background: #f6c978;
+        color: #161820;
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .nc12-btn.ghost {
+        background: #232f44;
+        border-color: #425474;
+        color: #dce6f5;
+      }
+      .nc12-card {
+        background: #151c2a;
+        border: 1px solid rgba(246, 201, 120, 0.36);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+      .nc12-card .card-head {
+        padding: 13px 15px 10px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .nc12-card .card-head h3 { margin: 0; font-size: 15px; color: #eef3fb; }
+      .nc12-badge {
+        font-size: 11px;
+        font-weight: 700;
+        color: #f6c978;
+        background: rgba(246, 201, 120, 0.12);
+        border: 1px solid rgba(246, 201, 120, 0.42);
+        padding: 2px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .nc12-img-box { background: #263144; cursor: zoom-in; position: relative; }
+      .nc12-img-box img { display: block; width: 100%; height: auto; }
+      .nc12-chips {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px 14px 14px;
+      }
+      @media (min-width: 720px) {
+        .nc12-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      .nc-chip {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px 11px;
+        border-radius: 11px;
+        background: #1c2638;
+        border: 1px solid #354663;
+        color: #eef3fb;
+        font-size: 12px;
+        line-height: 1.44;
+        cursor: pointer;
+        user-select: none;
+      }
+      .nc-chip-head {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-weight: 800;
+        font-size: 12.5px;
+        color: #eef3fb;
+      }
+      .nc-chip-head input { accent-color: #f6c978; margin: 0; flex-shrink: 0; }
+      .nc-chip-tag {
+        margin-left: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10px;
+        font-weight: 700;
+        color: #7dd3fc;
+        background: rgba(125, 211, 252, 0.12);
+        border: 1px solid rgba(125, 211, 252, 0.35);
+        padding: 1px 6px;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      .nc-chip-desc { font-size: 11.5px; color: #c4d1e5; }
+      .nc-chip-power { font-size: 11px; color: #f6c978; font-weight: 600; }
+      .nc-chip.selected {
+        background: rgba(246, 201, 120, 0.14);
+        border-color: #f6c978;
+      }
+      .rej-fold {
+        margin: 18px 0;
+        border: 1px solid rgba(251, 113, 133, 0.45);
+        border-radius: 14px;
+        background: rgba(58, 24, 34, 0.28);
+        padding: 12px 14px;
+      }
+      .rej-fold summary {
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 800;
+        color: #fda4af;
+      }
+      .rej-fold summary::-webkit-details-marker { display: none; }
+      .rej-fold summary .rej-arrow { font-size: 11px; color: #fb7185; flex-shrink: 0; }
+      .rej-fold[open] summary .rej-arrow { transform: rotate(90deg); }
+      .rej-fold .rej-inner { margin-top: 12px; }
     </style>
   </head>
   <body>
     <header>
       <div class="brand">
-        VOIDWALKER · LOOKBOOK 全角色设计图鉴 V15 · S-01～S-30 高定图鉴 + V14 超大武器三视图
-        <small>#634 网球 / #633 高尔夫 / #637 便携大音箱 / P-03 金属溜溜球 正·侧·背三视图已同步 · #597/#630/#631/#632/#636 已实机上线</small>
+        VOIDWALKER · 角色概念画廊 · N-01～N-12 高定都市异能新提案
+        <small>12 位潮流高定新角色待挑选（零武器感）· 旧 L-01～L-12 与 S-01～S-30 已折叠退回顾档</small>
       </div>
       <a class="play-btn" href="/">返回选人厅试玩 →</a>
     </header>
 
     <main>
-      <section class="intro">
-        <h1>V13 四大重点角色精修三视图 + V12 黄金 8.2–8.5 头身图鉴</h1>
-        <p>严格按最新审美与工程定型：<strong>① 新增 4 位重点角色（#634 网球拍 / #633 高尔夫 1 号木 / #637 无线大音箱温润 T / P-03 金属溜溜球）正·侧·背三视图与道具细节特写</strong>，统一基准线、无悬空电线、零幼态童感；<strong>② 成年人维持自然舒展的 8.2–8.5 头身比例</strong>（零高跟零丝袜）；<strong>③ 大厅首发 5 位主角</strong>（<code>#597 绯丝</code> / <code>#630 琥珀</code> / <code>#631 岚镜</code> / <code>#632 雷汐</code> / <code>#636 墨碟</code>）。</p>
-        <div class="pill-row">
-          <span class="pill">V13 · 4 角色精修三视图已上线</span>
-          <span class="pill">8.2–8.5 头身自然重绘</span>
-          <span class="pill">无线大音箱 · 单股直绳溜溜球</span>
-          <span class="pill">MOBA / 百人大逃杀 / CRPG / POE</span>
+      <!-- NCOOL12_START -->
+      <h2 class="section-title nc12-sec-title" style="margin-top:4px;">N-01～N-12 · 高定都市异能新提案（12 位 · 零武器感）</h2>
+      <section class="nc12-hero">
+        <p><strong style="color:#f6c978;">[最新高定批次 · 待你点号挑选]</strong> ZZZ × Dislyte × 上海高定街拍气质，<strong>100% 零刀剑枪刃武器感</strong>，全部文案已逐格对照实际成图校对（左右顺序与画面 100% 一致）。点击任意大图全屏放大，勾选自动记忆于本机。</p>
+        <div class="nc12-toolbar">
+          <div class="nc12-toolbar-meta">
+            <strong id="nc12Count">已勾选 0 / 12 位高定新角色</strong>
+            <small id="nc12Preview">勾选下方任意 N-01～N-12，自动保存（vw_ncool12_picks_v1）。</small>
+          </div>
+          <div class="nc12-actions">
+            <button type="button" class="nc12-btn" id="nc12CopyBtn">复制挑选清单</button>
+            <button type="button" class="nc12-btn ghost" id="nc12ClearBtn">清空</button>
+          </div>
         </div>
       </section>
 
-      
+      <article class="nc12-card">
+        <div class="card-head">
+          <h3>Sheet 1 · N-01～N-03｜Zippo 打火机 / 导演场记板 / 红色电话听筒</h3>
+          <span class="nc12-badge">幽蓝火浪 · 时停剪辑 · 声波回响</span>
+        </div>
+        <div class="nc12-img-box">
+          <img class="zoomable" src="./assets/voidwalker/concepts/ncool12_01_03.jpg" alt="N-01 Zippo 打火机（女） / N-02 导演场记板（女） / N-03 朱红复古拨盘电话听筒（女）" loading="eager" />
+          <span class="zoom-hint">点击放大</span>
+        </div>
+        <div class="nc12-chips">
+          <label class="nc-chip">
+            <span class="nc-chip-head"><input type="checkbox" value="N-01 Zippo 打火机（女·幽蓝火浪）" /><span>N-01 · Zippo 打火机</span></span>
+            <span class="nc-chip-desc">女 · 短黑波波头｜黑短款机车皮夹克 + 白 T + 深灰阔腿西裤 + 厚底乐福鞋</span>
+            <span class="nc-chip-power">异能：幽蓝火苗流烟 · 瞬燃热浪 / 火星残影</span>
+          </label>
+          <label class="nc-chip">
+            <span class="nc-chip-head"><input type="checkbox" value="N-02 导演场记板（女·时停剪辑）" /><span>N-02 · 导演场记板</span></span>
+            <span class="nc-chip-desc">女 · 湿发背头｜黑白解构短款双排扣西装 + 高腰黑阔腿西裤 + 尖头短靴</span>
+            <span class="nc-chip-power">异能：金色剪辑框 · 时停定格 / 分镜回溯</span>
+          </label>
+          <label class="nc-chip">
+            <span class="nc-chip-head"><input type="checkbox" value="N-03 红色电话听筒（女·声波震颤）" /><span>N-03 · 红色电话听筒</span></span>
+            <span class="nc-chip-desc">女 · 微卷短发+玳瑁墨镜｜卡其长风衣 + 黑开叉吊带裙 + 黑丝高跟</span>
+            <span class="nc-chip-power">异能：朱红拨盘听筒与螺旋线 · 粉红声波回响</span>
+          </label>
+        </div>
+      </article>
+
+      <article class="nc12-card">
+        <div class="card-head">
+          <h3>Sheet 2 · N-04～N-06｜Walkman 随身听 / 滑板 / 镜面魔方</h3>
+          <span class="nc12-badge">01 REWIND · 02 KINETIC · 03 PRISM</span>
+        </div>
+        <div class="nc12-img-box">
+          <img class="zoomable" src="./assets/voidwalker/concepts/ncool12_04_06.jpg" alt="N-04 Walkman 随身听（女·01 REWIND） / N-05 滑板（女·02 KINETIC） / N-06 镜面魔方（男·03 PRISM）" loading="eager" />
+          <span class="zoom-hint">点击放大</span>
+        </div>
+        <div class="nc12-chips">
+          <label class="nc-chip">
+            <span class="nc-chip-head"><input type="checkbox" value="N-04 Walkman 随身听（女·磁带倒带）" /><span>N-04 · Walkman 随身听</span><span class="nc-chip-tag">01 // REWIND</span></span>
+            <span class="nc-chip-desc">女 · 银白碎发+choker｜银灰短款连帽机能夹克 + 黑皮带短裤 + 马丁靴</span>
+            <span class="nc-chip-power">异能：银色随身听 + 漂浮磁带 · 倒带变速</span>
+          </label>
+          <label class="nc-chip">
+            <span class="nc-chip-head"><input type="checkbox" value="N-05 滑板（女·动能滑行）" /><span>N-05 · 滑板</span><span class="nc-chip-tag">02 // KINETIC</span></span>
+            <span class="nc-chip-desc">女 · 高马尾｜浅灰露脐运动背心 + 深炭束脚工装裤 + 高帮球鞋</span>
+            <span class="nc-chip-power">异能：橙轮滑板 · 琥珀动能弧 / 腾空冲击</span>
+          </label>
+          <label class="nc-chip">
+            <span class="nc-chip-head"><input type="checkbox" value="N-06 镜面魔方（男·棱镜折射）" /><span>N-06 · 镜面魔方</span><span class="nc-chip-tag">03 // PRISM</span></span>
+            <span class="nc-chip-desc">男 · 黑中分短发｜浅灰长款呢子风衣 + 全黑高领 + 黑西裤黑皮鞋黑手套</span>
+            <span class="nc-chip-power">异能：悬浮镜面魔方 · 棱镜碎晶 / 空间折叠</span>
+          </label>
+        </div>
+      </article>
+
+      <article class="nc12-card">
+        <div class="card-head">
+          <h3>Sheet 3 · N-07～N-09｜苏打虹吸壶 / Y2K 银色墨镜 / 红色拳击手套</h3>
+          <span class="nc12-badge">高压气泡 · 棱镜光盾 · 压缩气爆</span>
+        </div>
+        <div class="nc12-img-box">
+          <img class="zoomable" src="./assets/voidwalker/concepts/ncool12_07_09.jpg" alt="N-07 苏打虹吸壶（女） / N-08 Y2K 银色墨镜（女） / N-09 红色拳击手套（女）" loading="eager" />
+          <span class="zoom-hint">点击放大</span>
+        </div>
+        <div class="nc12-chips">
+          <label class="nc-chip">
+            <span class="nc-chip-head"><input type="checkbox" value="N-07 苏打虹吸壶（女·高压气泡爆破）" /><span>N-07 · 苏打虹吸壶</span></span>
+            <span class="nc-chip-desc">女 · 金色齐刘海波波头｜纯白短款机能夹克 + 灰蓝骑行短裤 + 白老爹鞋</span>
+            <span class="nc-chip-power">异能：玻璃金属虹吸壶 · 冰蓝气泡流 / 浮空喷涌</span>
+          </label>
+          <label class="nc-chip">
+            <span class="nc-chip-head"><input type="checkbox" value="N-08 Y2K 银色墨镜（女·视觉过载）" /><span>N-08 · Y2K 银色墨镜</span></span>
+            <span class="nc-chip-desc">女 · 高马尾｜全黑高领紧身衣 + 不对称开叉皮裙 + 银色高跟短靴 + 黑手套</span>
+            <span class="nc-chip-power">异能：护目镜墨镜 + 6 面棱镜玻璃面板 · 致盲折射</span>
+          </label>
+          <label class="nc-chip">
+            <span class="nc-chip-head"><input type="checkbox" value="N-09 拳击手套（女·压缩气爆）" /><span>N-09 · 拳击手套</span></span>
+            <span class="nc-chip-desc">女 · 小麦肤色+高编发长辫｜黑运动背心 + 浅灰抽绳卫裤 + 小白鞋</span>
+            <span class="nc-chip-power">异能：红色拳击手套 · 暗红压缩气爆星芒重击</span>
+          </label>
+        </div>
+      </article>
+
+      <article class="nc12-card">
+        <div class="card-head">
+          <h3>Sheet 4 · N-10～N-12｜银色大喇叭扩音器 / 透明冰蓝折扇 / 香薰蜡烛杯</h3>
+          <span class="nc12-badge">次声波圈 · 寒霜气流 · 琥珀暖烟</span>
+        </div>
+        <div class="nc12-img-box">
+          <img class="zoomable" src="./assets/voidwalker/concepts/ncool12_10_12.jpg" alt="N-10 金属扩音器（男） / N-11 透明冰蓝折扇（女） / N-12 香薰蜡烛杯（女）" loading="eager" />
+          <span class="zoom-hint">点击放大</span>
+        </div>
+        <div class="nc12-chips">
+          <label class="nc-chip">
+            <span class="nc-chip-head"><input type="checkbox" value="N-10 金属扩音器（男·次声波冲击）" /><span>N-10 · 金属扩音器</span></span>
+            <span class="nc-chip-desc">男 · 短黑刺头+耳钉｜黑短款工装夹克 + 荧光绿斜跨织带 + 纯白阔腿工装裤 + 绿白球鞋</span>
+            <span class="nc-chip-power">异能：肩扛银色大喇叭扩音器 · 翠绿次声波圈</span>
+          </label>
+          <label class="nc-chip">
+            <span class="nc-chip-head"><input type="checkbox" value="N-11 透明冰蓝折扇（女·寒霜切风）" /><span>N-11 · 透明冰蓝折扇</span></span>
+            <span class="nc-chip-desc">女 · 低盘发+耳坠｜勃艮第红挂脖削肩短上衣 + 米白高腰阔腿西裤 + 黑尖头高跟</span>
+            <span class="nc-chip-power">异能：透明冰蓝折扇 · 寒霜气流弧 / 扇面屏障</span>
+          </label>
+          <label class="nc-chip">
+            <span class="nc-chip-head"><input type="checkbox" value="N-12 香薰蜡烛杯（女·烟雾迷境）" /><span>N-12 · 香薰蜡烛杯</span></span>
+            <span class="nc-chip-desc">女 · 黑微卷短发｜深灰廓形长风衣披肩 + 藕紫丝绸吊带 + 深灰阔腿西裤 + 黑短靴</span>
+            <span class="nc-chip-power">异能：大号玻璃香薰蜡烛杯 · 琥珀暖烟领域安眠</span>
+          </label>
+        </div>
+      </article>
+      <!-- NCOOL12_END -->
+
       <!-- PURELIFE12_START -->
-      <h2 class="section-title pl12-sec-title">L-01～L-12 · 纯生活器物 × 都市特异功能（12 位精品新提案 · 零武器感）</h2>
-      <section class="pl12-hero">
-        <p><strong style="color:#5eead4;">[最新精品批次 · 待挑选]</strong> 100% 纯粹日常都市生活器物（扫码机 / 电饭煲 / 封口机 / 折伞 / 耳机盒 / 拍立得 / 充电宝 / 扫地机 / 晾衣架 / 面碗 / 小票机 / 保温瓶），<strong>零刀剑枪刃盾武器感</strong>，结合都市超自然特异功能演出。点击任意大图可全屏放大，勾选自动记忆于本机。</p>
-        <div class="pl12-toolbar">
-          <div class="pl12-toolbar-meta">
-            <strong id="pl12Count">已勾选 0 / 12 位新角色</strong>
-            <small id="pl12Preview">勾选下方任意 L-01～L-12，自动保存（vw_purelife12_picks_v1）。</small>
-          </div>
-          <div class="pl12-actions">
-            <button type="button" class="pl12-btn" id="pl12CopyBtn">复制挑选清单</button>
-            <button type="button" class="pl12-btn ghost" id="pl12ClearBtn">清空</button>
-          </div>
-        </div>
-      </section>
+      <details class="rej-fold">
+        <summary><span>[已退回 · 过于家务感] L-01～L-12 纯生活器物旧批次（点开留档查看）</span><span class="rej-arrow">▶</span></summary>
+        <div class="rej-inner">
+          <section class="pl12-hero" style="border-color:rgba(251,113,133,0.45);background:rgba(68,26,38,0.28);">
+            <p><strong style="color:#fb7185;">[已退回 · 过于家务感]</strong> 用户反馈本批次器物偏日杂/家务，已切换至上方 <code>N-01～N-12</code> 高定都市异能新提案。下方仅作留档。</p>
+            <div class="pl12-toolbar">
+              <div class="pl12-toolbar-meta">
+                <strong id="pl12Count">已勾选 0 / 12 位旧提案</strong>
+                <small id="pl12Preview">仅留档查阅（vw_purelife12_picks_v1）。</small>
+              </div>
+              <div class="pl12-actions">
+                <button type="button" class="pl12-btn" id="pl12CopyBtn">复制清单</button>
+                <button type="button" class="pl12-btn ghost" id="pl12ClearBtn">清空</button>
+              </div>
+            </div>
+          </section>
 
-      <article class="pl12-card">
-        <div class="card-head">
-          <h3>Sheet 1 · L-01～L-03｜程零 / 梁米 / 周啵</h3>
-          <span class="pl12-badge">扫码机 · 电饭煲 · 封口机</span>
-        </div>
-        <div class="pl12-img-box">
-          <img class="zoomable" src="./assets/voidwalker/concepts/purelife12_01_03.jpg" alt="L-01 程零（扫码机·条码时停） / L-02 梁米（智能电饭煲·重力蒸压） / L-03 周啵（奶茶封口机·空间膜封印）" loading="eager" />
-        </div>
-        <div class="pl12-chips">
-          <label class="pl-chip"><input type="checkbox" value="L-01 程零（扫码机·条码时停）" /><span><strong>L-01 程零</strong>（扫码机·条码时停）</span></label>
-          <label class="pl-chip"><input type="checkbox" value="L-02 梁米（智能电饭煲·重力蒸压）" /><span><strong>L-02 梁米</strong>（智能电饭煲·重力蒸压）</span></label>
-          <label class="pl-chip"><input type="checkbox" value="L-03 周啵（奶茶封口机·空间膜封印）" /><span><strong>L-03 周啵</strong>（奶茶封口机·空间膜封印）</span></label>
-        </div>
-      </article>
+          <article class="pl12-card">
+            <div class="card-head">
+              <h3>Sheet 1 · L-01～L-03｜程零 / 梁米 / 周啵</h3>
+              <span class="pl12-badge">已退回</span>
+            </div>
+            <div class="pl12-img-box">
+              <img class="zoomable" src="./assets/voidwalker/concepts/purelife12_01_03.jpg" alt="L-01 程零（扫码机·条码时停） / L-02 梁米（智能电饭煲·重力蒸压） / L-03 周啵（奶茶封口机·空间膜封印）" loading="lazy" />
+            </div>
+            <div class="pl12-chips">
+              <label class="pl-chip"><input type="checkbox" value="L-01 程零（扫码机·条码时停）" /><span><strong>L-01 程零</strong>（扫码机·条码时停）</span></label>
+              <label class="pl-chip"><input type="checkbox" value="L-02 梁米（智能电饭煲·重力蒸压）" /><span><strong>L-02 梁米</strong>（智能电饭煲·重力蒸压）</span></label>
+              <label class="pl-chip"><input type="checkbox" value="L-03 周啵（奶茶封口机·空间膜封印）" /><span><strong>L-03 周啵</strong>（奶茶封口机·空间膜封印）</span></label>
+            </div>
+          </article>
 
-      <article class="pl12-card">
-        <div class="card-head">
-          <h3>Sheet 2 · L-04～L-06｜沈伞 / 陆耳 / 陶咔</h3>
-          <span class="pl12-badge">透明折伞 · 耳机盒 · 拍立得</span>
-        </div>
-        <div class="pl12-img-box">
-          <img class="zoomable" src="./assets/voidwalker/concepts/purelife12_04_06.jpg" alt="L-04 沈伞（透明折伞·气压漩涡） / L-05 陆耳（蓝牙耳机盒·绝对静音） / L-06 陶咔（复古拍立得·残影克隆）" loading="eager" />
-        </div>
-        <div class="pl12-chips">
-          <label class="pl-chip"><input type="checkbox" value="L-04 沈伞（透明折伞·气压漩涡）" /><span><strong>L-04 沈伞</strong>（透明折伞·气压漩涡）</span></label>
-          <label class="pl-chip"><input type="checkbox" value="L-05 陆耳（蓝牙耳机盒·绝对静音）" /><span><strong>L-05 陆耳</strong>（蓝牙耳机盒·绝对静音）</span></label>
-          <label class="pl-chip"><input type="checkbox" value="L-06 陶咔（复古拍立得·残影克隆）" /><span><strong>L-06 陶咔</strong>（复古拍立得·残影克隆）</span></label>
-        </div>
-      </article>
+          <article class="pl12-card">
+            <div class="card-head">
+              <h3>Sheet 2 · L-04～L-06｜沈伞 / 陆耳 / 陶咔</h3>
+              <span class="pl12-badge">已退回</span>
+            </div>
+            <div class="pl12-img-box">
+              <img class="zoomable" src="./assets/voidwalker/concepts/purelife12_04_06.jpg" alt="L-04 沈伞（透明折伞·气压漩涡） / L-05 陆耳（蓝牙耳机盒·绝对静音） / L-06 陶咔（复古拍立得·残影克隆）" loading="lazy" />
+            </div>
+            <div class="pl12-chips">
+              <label class="pl-chip"><input type="checkbox" value="L-04 沈伞（透明折伞·气压漩涡）" /><span><strong>L-04 沈伞</strong>（透明折伞·气压漩涡）</span></label>
+              <label class="pl-chip"><input type="checkbox" value="L-05 陆耳（蓝牙耳机盒·绝对静音）" /><span><strong>L-05 陆耳</strong>（蓝牙耳机盒·绝对静音）</span></label>
+              <label class="pl-chip"><input type="checkbox" value="L-06 陶咔（复古拍立得·残影克隆）" /><span><strong>L-06 陶咔</strong>（复古拍立得·残影克隆）</span></label>
+            </div>
+          </article>
 
-      <article class="pl12-card">
-        <div class="card-head">
-          <h3>Sheet 3 · L-07～L-09｜许电 / 老宋 / 顾晾</h3>
-          <span class="pl12-badge">充电宝 · 扫地机 · 晾衣架</span>
-        </div>
-        <div class="pl12-img-box">
-          <img class="zoomable" src="./assets/voidwalker/concepts/purelife12_07_09.jpg" alt="L-07 许电（共享充电宝·电磁过载） / L-08 老宋（扫地机器人·引力清扫） / L-09 顾晾（金属晾衣架·风压悬停）" loading="eager" />
-        </div>
-        <div class="pl12-chips">
-          <label class="pl-chip"><input type="checkbox" value="L-07 许电（共享充电宝·电磁过载）" /><span><strong>L-07 许电</strong>（共享充电宝·电磁过载）</span></label>
-          <label class="pl-chip"><input type="checkbox" value="L-08 老宋（扫地机器人·引力清扫）" /><span><strong>L-08 老宋</strong>（扫地机器人·引力清扫）</span></label>
-          <label class="pl-chip"><input type="checkbox" value="L-09 顾晾（金属晾衣架·风压悬停）" /><span><strong>L-09 顾晾</strong>（金属晾衣架·风压悬停）</span></label>
-        </div>
-      </article>
+          <article class="pl12-card">
+            <div class="card-head">
+              <h3>Sheet 3 · L-07～L-09｜许电 / 老宋 / 顾晾</h3>
+              <span class="pl12-badge">已退回</span>
+            </div>
+            <div class="pl12-img-box">
+              <img class="zoomable" src="./assets/voidwalker/concepts/purelife12_07_09.jpg" alt="L-07 许电（共享充电宝·电磁过载） / L-08 老宋（扫地机器人·引力清扫） / L-09 顾晾（金属晾衣架·风压悬停）" loading="lazy" />
+            </div>
+            <div class="pl12-chips">
+              <label class="pl-chip"><input type="checkbox" value="L-07 许电（共享充电宝·电磁过载）" /><span><strong>L-07 许电</strong>（共享充电宝·电磁过载）</span></label>
+              <label class="pl-chip"><input type="checkbox" value="L-08 老宋（扫地机器人·引力清扫）" /><span><strong>L-08 老宋</strong>（扫地机器人·引力清扫）</span></label>
+              <label class="pl-chip"><input type="checkbox" value="L-09 顾晾（金属晾衣架·风压悬停）" /><span><strong>L-09 顾晾</strong>（金属晾衣架·风压悬停）</span></label>
+            </div>
+          </article>
 
-      <article class="pl12-card">
-        <div class="card-head">
-          <h3>Sheet 4 · L-10～L-12｜谭碗 / 季纸 / 严壶</h3>
-          <span class="pl12-badge">青花面碗 · 小票机 · 保温瓶</span>
+          <article class="pl12-card">
+            <div class="card-head">
+              <h3>Sheet 4 · L-10～L-12｜谭碗 / 季纸 / 严壶</h3>
+              <span class="pl12-badge">已退回</span>
+            </div>
+            <div class="pl12-img-box">
+              <img class="zoomable" src="./assets/voidwalker/concepts/purelife12_10_12.jpg" alt="L-10 谭碗（青花面碗·热对流浮空） / L-11 季纸（热敏小票机·命运指令卷） / L-12 严壶（搪瓷保温瓶·时间蒸雾）" loading="lazy" />
+            </div>
+            <div class="pl12-chips">
+              <label class="pl-chip"><input type="checkbox" value="L-10 谭碗（青花面碗·热对流浮空）" /><span><strong>L-10 谭碗</strong>（青花面碗·热对流浮空）</span></label>
+              <label class="pl-chip"><input type="checkbox" value="L-11 季纸（热敏小票机·命运指令卷）" /><span><strong>L-11 季纸</strong>（热敏小票机·命运指令卷）</span></label>
+              <label class="pl-chip"><input type="checkbox" value="L-12 严壶（搪瓷保温瓶·时间蒸雾）" /><span><strong>L-12 严壶</strong>（搪瓷保温瓶·时间蒸雾）</span></label>
+            </div>
+          </article>
         </div>
-        <div class="pl12-img-box">
-          <img class="zoomable" src="./assets/voidwalker/concepts/purelife12_10_12.jpg" alt="L-10 谭碗（青花面碗·热对流浮空） / L-11 季纸（热敏小票机·命运指令卷） / L-12 严壶（搪瓷保温瓶·时间蒸雾）" loading="eager" />
-        </div>
-        <div class="pl12-chips">
-          <label class="pl-chip"><input type="checkbox" value="L-10 谭碗（青花面碗·热对流浮空）" /><span><strong>L-10 谭碗</strong>（青花面碗·热对流浮空）</span></label>
-          <label class="pl-chip"><input type="checkbox" value="L-11 季纸（热敏小票机·命运指令卷）" /><span><strong>L-11 季纸</strong>（热敏小票机·命运指令卷）</span></label>
-          <label class="pl-chip"><input type="checkbox" value="L-12 严壶（搪瓷保温瓶·时间蒸雾）" /><span><strong>L-12 严壶</strong>（搪瓷保温瓶·时间蒸雾）</span></label>
-        </div>
-      </article>
+      </details>
       <!-- PURELIFE12_END -->
 
       <!-- CREATIVE30_START -->
+      <details class="rej-fold">
+        <summary><span>[已退回 · 偏武器感] S-01～S-30 历史提案（永久否决 · 点开留档查看）</span><span class="rej-arrow">▶</span></summary>
+        <div class="rej-inner">
       <h2 class="section-title">[已退回] S-01～S-30 提案 · 含武器感，用户永久否决（禁止采用）</h2>
       <section class="intro" style="border-color: rgba(251, 113, 133, 0.55); background: rgba(74, 24, 34, 0.34);">
         <p><strong style="color:#fb7185;">[已退回 · 严禁采用]</strong> 用户明确否决本区 <code>S-01～S-30</code>：<strong>「角色的武器一定要生活化，不要任何武器感。」</strong> 凡混入任何冷/热兵器外形、结构或命名的提案（<strong>剑 / 刃 / 刀 / 戟 / 镰 / 枪 / 炮 / 斧 / 盾 / 镖 / 权杖 / 链锤</strong>等）一律禁用与作废！</p>
@@ -759,6 +1024,8 @@
           <button class="pick-btn" type="button" id="pickCopyBtn">复制挑选清单</button>
         </div>
       </div>
+        </div>
+      </details>
       <!-- CREATIVE30_END -->
 
 
@@ -1655,6 +1922,50 @@
           copyBtn?.addEventListener('click', async () => {
             const picks = load();
             const txt = picks.length ? '我从 L-01～L-12 纯生活器物新提案里挑了：' + picks.join('，') : '暂未勾选 L-01～L-12 新角色。';
+            try {
+              await navigator.clipboard.writeText(txt);
+              copyBtn.textContent = '已复制 ✓';
+              setTimeout(() => (copyBtn.textContent = '复制挑选清单'), 1600);
+            } catch {
+              window.prompt('复制挑选清单：', txt);
+            }
+          });
+        })();
+      </script>
+
+      <script>
+        (() => {
+          const KEY = 'vw_ncool12_picks_v1';
+          const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+          const save = (arr) => { try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch {} };
+          const chips = Array.from(document.querySelectorAll('.nc-chip'));
+          const countEl = document.getElementById('nc12Count');
+          const previewEl = document.getElementById('nc12Preview');
+          const copyBtn = document.getElementById('nc12CopyBtn');
+          const clearBtn = document.getElementById('nc12ClearBtn');
+          const syncUI = (picks) => {
+            const set = new Set(picks);
+            for (const ch of chips) {
+              const inp = ch.querySelector('input');
+              const on = set.has(inp.value);
+              inp.checked = on;
+              ch.classList.toggle('selected', on);
+            }
+            if (countEl) countEl.textContent = '已勾选 ' + picks.length + ' / 12 位高定新角色';
+            if (previewEl) previewEl.textContent = picks.length ? picks.map((s) => s.split(' ')[0]).join('、') : '勾选下方任意 N-01～N-12，自动保存（vw_ncool12_picks_v1）。';
+          };
+          syncUI(load());
+          for (const ch of chips) {
+            ch.querySelector('input').addEventListener('change', () => {
+              const picks = chips.filter((c) => c.querySelector('input').checked).map((c) => c.querySelector('input').value);
+              save(picks);
+              syncUI(picks);
+            });
+          }
+          clearBtn?.addEventListener('click', () => { save([]); syncUI([]); });
+          copyBtn?.addEventListener('click', async () => {
+            const picks = load();
+            const txt = picks.length ? '我从 N-01～N-12 高定都市异能新角色里挑了：' + picks.join('，') : '暂未勾选 N-01～N-12 高定新角色。';
             try {
               await navigator.clipboard.writeText(txt);
               copyBtn.textContent = '已复制 ✓';
