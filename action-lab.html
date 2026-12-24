@@ -1211,6 +1211,10 @@
             <span style="font-size:10px;color:var(--muted);" id="action-note">点击任意招式或开启全演示</span>
           </div>
           <div class="action-grid" id="action-picker">
+            <button class="act-btn" data-action="warcry" type="button">
+              战吼喊叫 Warcry
+              <span class="act-sub">高举巨物咆哮 + 阶梯震波环</span>
+            </button>
             <button class="act-btn" data-action="combo" type="button">
               3连击 Combo (1→2→3)
               <span class="act-sub">实触接触判定 · 拒绝空挥</span>
@@ -1233,7 +1237,7 @@
             </button>
             <button class="act-btn demo" data-action="demo" type="button">
               播放全部演示
-              <span class="act-sub">自动轮播全部 5 组动作</span>
+              <span class="act-sub">自动轮播全部 6 组动作</span>
             </button>
           </div>
         </div>
@@ -1494,12 +1498,12 @@
           },
           {
             key: '630', heroId: 630, kind: 'vwa', label: '#630', name: '琥珀',
-            weapon: '珍珠奶茶杯 · 特异放大白吸管五段（非兵器）', auraType: 'sigil',
+            weapon: '珍珠奶茶杯 · 13招实烘(.vwa 含战吼/蓄力/冲刺/反弹) + 放大吸管五段', auraType: 'sigil',
             meleeCapable: true, meleeStyle: 'superpower_expand_prop', contactLimb: 'prop_head_or_body',
-            meleeBadge: '🧋 平时普通奶茶杯 · 特异放大吸管五段近战（非兵器）',
+            meleeBadge: '🧋 13招3D实烘(.vwa) · 战吼咆哮 + 放大白吸管五段实触（非兵器）',
             rangedSuperpower: '5颗珍珠连射(0.5s换弹) / 蓄力2.0s喝成圆球→200颗珍珠加特林',
             bakedKickClipReady: false,
-            honestClipNote: '⚠ 诚实标注：V2 action_630_v2.vwa 尚无已烘一字马翻滚/放大吸管5段/圆球加特林帧；当前以「待3D烘焙预演」实时展示全部 4 项专属绝技与 gapPx≤4px 实触。',
+            honestClipNote: '✓ action_630_v2.vwa 已实烘 13 招×16向 3D 动作包（含 warcry 战吼咆哮、charge_loop、dash_attack、bounce_ground 触地反弹及3连击，720帧 0-diff）；创意绝技叠加特异放大白吸管与加特林实触。',
             colors: { outer: '#8a6ad6', mid: '#80e5f2', core: '#fffdf5', echo: ['#4c4470', '#7063cc', '#9bb0ff', '#eefbff'] },
           },
           {
@@ -1509,95 +1513,71 @@
             meleeBadge: '📷 无传统近战 · 中距多姿势闪光连拍（零砸镜/零踢击）',
             rangedSuperpower: '多姿势扭动抓拍(参考102林澈) / 蓄力长焦伸长+闪电蓝光 / 全景显影分身(1击消散)',
             bakedKickClipReady: false,
-            honestClipNote: '⚠ 诚实标注：V2 action_631_v2.vwa 尚未烘焙多姿势抓拍/镜头伸长/显影分身帧（且禁复加旧版斜挎包带）；当前以「待3D烘焙预演」实时演示全部 3 项绝技。',
+            honestClipNote: '⚠ 诚实标注：V2 action_631_v2.vwa 保持无近战远距抓拍设定（禁砸镜头、禁复加旧版斜挎包带）；当前实时演示全部 3 项中远距闪光分身绝技。',
             colors: { outer: '#d98a4a', mid: '#f5d27a', core: '#fffef2', echo: ['#4b4768', '#6a78c8', '#f0b86c', '#fff7dc'] },
           },
           {
             key: '632', heroId: 632, kind: 'vwa', label: '#632', name: '雷汐',
-            weapon: '静电吹风机（目标巨大化 1.8×–2.2×）· 真实 .vwa 解码', auraType: 'wind',
+            weapon: '1.95× 巨大化生物电吹风机 · 13招实烘(.vwa 含战吼/蓄力/冲刺/反弹)', auraType: 'wind',
             meleeCapable: true, meleeStyle: 'tether_whip', contactLimb: 'tether_disc',
-            meleeBadge: '⚡ 电线四段甩鞭（非兵器）· 目标巨大化 1.8×–2.2×',
+            meleeBadge: '⚡ 1.95×巨大化吹风机已实烘(.vwa) · 战吼咆哮 + 电线四段甩鞭',
             rangedSuperpower: '持续静电热风吹扫 / 原地蓄力冒电花+可拖动目标落点阴影 → 吹飞升空 AOE 砸地',
             bakedKickClipReady: false,
-            honestClipNote: '⚠ 诚实标注：V2 action_632_v2.vwa 尚未烘焙电线4段甩鞭/持续吹风/吹飞AOE砸地帧，且吹风机尺寸偏小（目标巨大化 1.8×–2.2×）；当前以「待3D烘焙预演」实时展示并支持画布拖动落点阴影。',
+            honestClipNote: '✓ action_632_v2.vwa 已升级 Blender 1.95× 巨大化枪型吹风机白模并实烘 13 招×16向（含 warcry 战吼咆哮、charge_loop、dash_attack、bounce_ground，720帧 0-diff，cell=228×209）。',
             colors: { outer: '#4b7de0', mid: '#7ee6ff', core: '#f7fcff', echo: ['#414a70', '#547ad6', '#86c8ff', '#eaf8ff'] },
           },
           {
             key: '636', heroId: 636, kind: 'vwa', label: '#636', name: '墨碟',
-            weapon: '12 寸黑胶唱片 · 放大圆盘盾五段（非冷兵器）', auraType: 'eq',
+            weapon: '12 寸黑胶唱片 · 13招实烘(.vwa 含战吼/蓄力/冲刺/反弹) + 放大圆盘盾五段', auraType: 'eq',
             meleeCapable: true, meleeStyle: 'superpower_expand_prop', contactLimb: 'prop_head_or_body',
-            meleeBadge: '💿 放大黑胶盾五段（第5段水平360°环绕 · 非兵器）',
+            meleeBadge: '💿 13招3D实烘(.vwa) · 战吼咆哮 + 放大黑胶盾五段（第5段水平360°环绕）',
             rangedSuperpower: '蓄力4×身高黑胶减速场(敌慢50%/弹慢90%/移速-30%) → 松手20连击打断',
             bakedKickClipReady: false,
-            honestClipNote: '⚠ 诚实标注：V2 action_636_v2.vwa 尚未烘焙放大黑胶盾5段（第5段水平360°环绕）、4×减速黑胶场及20连击帧；当前以「待3D烘焙预演」实时展示并保证实触 gapPx≤4px。',
+            honestClipNote: '✓ action_636_v2.vwa 已实烘 13 招×16向 3D 动作包（含 warcry 战吼高举黑胶咆哮、charge_loop、dash_attack、bounce_ground 及3连击，720帧 0-diff）；创意绝技支持 360° 环绕与 4× 减速场。',
             colors: { outer: '#6d5cd6', mid: '#c4f06b', core: '#f9fff0', echo: ['#443f6b', '#6d5cd6', '#9fb8ff', '#f0ffe0'] },
           },
           {
-            key: '634', heroId: 634, kind: 'preview', label: '#634', name: '网球拍',
-            weapon: '2.0× 巨型碳素网球拍 · 荧光绿线 + 白手胶', auraType: 'tennis',
+            key: '634', heroId: 634, kind: 'vwa', label: '#634', name: '星拍·网球拍',
+            weapon: '2.0× 巨型碳素网球拍（荧光绿弦面+白手胶）· 16向双包 13 招 3D 实烘 .vwa', auraType: 'tennis',
             meleeCapable: true, meleeStyle: 'hybrid', contactLimb: 'prop_head_or_body',
-            meleeBadge: '✓ 器具可近战 · 物理实撞敌身',
-            rangedSuperpower: 'hybrid · 近战拍面实撞 / 远程重扣击球',
+            meleeBadge: '🎾 2.0×巨型大网球拍 3D实烘(.vwa) · 战吼高举咆哮 + 满蓄扣杀实撞',
+            rangedSuperpower: 'hybrid · 高举球拍战吼震波 / 近战甜区暴扣实撞(gapPx≤4px) / ACE重扣击飞',
             bakedKickClipReady: false,
-            honestClipNote: 'ℹ V14 XL 剪影预演（待3D建模与 .vwa 烘焙）：判定框紧贴实际拍面椭圆，突进实撞敌身（gapPx≤4px）。',
+            honestClipNote: '✓ V14 XL 已完成 Blender 5.2 建模与双包实烘：town_634_v2.vwa(3招) + action_634_v2.vwa(13招×16向=720帧 0-diff，含 warcry 高举大网球拍战吼、charge_loop、dash_attack 32.7°冲刺、3连击重扣与 bounce_ground 触地反弹)。',
             scaleH: 1.01,
-            palette: {
-              hairD: '#423942', hairL: '#63535b', skin: '#e8c4ae', skinS: '#c99c84',
-              top: '#e7edf2', topS: '#b5c2d1', bottom: '#d2dae4', bottomS: '#98a6b8',
-              shoe: '#eef2f6', shoeS: '#b8c3cf', grip: '#edf1f5', frame: '#444b57',
-              frameHi: '#6b7586', string: '#a8ef65', ball: '#e4f059',
-            },
             colors: { outer: '#528f5c', mid: '#b7f26b', core: '#f8ffec', echo: ['#3c4b68', '#4f7fc2', '#9be86f', '#f1ffe0'] },
           },
           {
-            key: '633', heroId: 633, kind: 'preview', label: '#633', name: '1号木',
-            weapon: '1.85× 钛金属高尔夫 1 号木 · 刚性硬杆', auraType: 'golf',
+            key: '633', heroId: 633, kind: 'vwa', label: '#633', name: '晴川·1号木',
+            weapon: '1.85× 钛金属高尔夫 1 号木（刚性硬杆）· 16向双包 13 招 3D 实烘 .vwa', auraType: 'golf',
             meleeCapable: true, meleeStyle: 'hybrid', contactLimb: 'prop_head_or_body',
-            meleeBadge: '✓ 器具可近战 · 物理实撞敌身',
-            rangedSuperpower: 'hybrid · 近战杆头挥击 / 超远击球',
+            meleeBadge: '⛳ 1.85×高尔夫1号木 3D实烘(.vwa) · 战吼举杆咆哮 + 全垒轰击实撞',
+            rangedSuperpower: 'hybrid · 高举1号木战吼震波 / 钛银杆头全垒实撞(gapPx≤4px) / 超远开球击飞',
             bakedKickClipReady: false,
-            honestClipNote: 'ℹ V14 XL 剪影预演（待3D建模与 .vwa 烘焙）：判定框紧贴钛金杆头，实撞敌身（gapPx≤4px）。',
+            honestClipNote: '✓ V14 XL 已完成 Blender 5.2 建模与双包实烘：town_633_v2.vwa(3招) + action_633_v2.vwa(13招×16向=720帧 0-diff，含 warcry 高举1号木战吼、charge_loop、dash_attack 32.6°冲刺、3连击挥杆与 bounce_ground 触地反弹)。',
             scaleH: 1.00,
-            palette: {
-              hairD: '#4a3a35', hairL: '#6e5850', skin: '#e9c6b0', skinS: '#c99d85',
-              top: '#e4ded0', topS: '#b8af9e', inner: '#424752', bottom: '#505663',
-              bottomS: '#3b414d', shoe: '#8c8378', shoeS: '#615b53', shaft: '#727c8c',
-              head: '#4b5362', headHi: '#c8d2de', ball: '#f2f4f7',
-            },
             colors: { outer: '#4b6ec7', mid: '#a8d6f7', core: '#f7fbff', echo: ['#3d4669', '#5671c2', '#94c0f0', '#eef6ff'] },
           },
           {
-            key: '637', heroId: 637, kind: 'preview', label: '#637', name: '共振音箱',
-            weapon: '1.85× 无线双金喇叭大音箱 · 6.5m 声波光环', auraType: 'eq',
+            key: '637', heroId: 637, kind: 'vwa', label: '#637', name: '律震·大音箱',
+            weapon: '1.85× 无线双金喇叭大音箱（零电线）· 16向双包 13 招 3D 实烘 .vwa', auraType: 'eq',
             meleeCapable: true, meleeStyle: 'hybrid_aura', contactLimb: 'prop_head_or_body',
-            meleeBadge: '✓ 器具可近战 · 物理实撞敌身',
-            rangedSuperpower: 'hybrid_aura · 肩扛音箱前撞 + 周身 DJ 声波 Buff 环',
+            meleeBadge: '📻 1.85×无线大音箱 3D实烘(.vwa) · DJ战吼重低音震波 + 肩扛前撞',
+            rangedSuperpower: 'hybrid_aura · 高举双金盆音箱战吼声波环 / 肩扛音箱贴身重砸(gapPx≤4px)',
             bakedKickClipReady: false,
-            honestClipNote: 'ℹ V14 XL 剪影预演（待3D建模与 .vwa 烘焙）：判定框紧贴前推双金喇叭箱体，贴身前撞敌身（gapPx≤4px）。',
+            honestClipNote: '✓ V14 XL 已完成 Blender 5.2 建模与双包实烘：town_637_v2.vwa(3招) + action_637_v2.vwa(13招×16向=720帧 0-diff，含 warcry 高举大音箱重低音战吼、charge_loop、dash_attack、重砸击飞与 bounce_ground 触地反弹)。',
             scaleH: 1.03,
-            palette: {
-              hairD: '#393e48', hairL: '#565d6c', skin: '#e3bfa7', skinS: '#bf947a',
-              top: '#6e5a4c', topS: '#4f4036', inner: '#e8e1d3', bottom: '#58615b',
-              bottomS: '#404844', shoe: '#474c57', shoeS: '#363b45', box: '#6d7482',
-              boxHi: '#a6b0bf', woofer: '#d9b15f', eq: '#5ee3c6',
-            },
             colors: { outer: '#469e94', mid: '#6ce5c2', core: '#f5e29e', echo: ['#3c4a64', '#4a989e', '#75e6c8', '#fff2c2'] },
           },
           {
-            key: 'P-03', heroId: 646, kind: 'preview', label: 'P-03', name: '溜溜球',
-            weapon: '2.5× 盾级金属蝶形溜溜球 · 单股紧绷白绳', auraType: 'yoyo',
+            key: 'P-03', heroId: 646, kind: 'vwa', label: 'P-03', name: '璇玑·大溜溜球',
+            weapon: '2.5× 盾级金属蝶形大溜溜球（青芯+紧绷白绳）· 16向双包 13 招 3D 实烘 .vwa', auraType: 'yoyo',
             meleeCapable: true, meleeStyle: 'tether_whip', contactLimb: 'tether_disc',
-            meleeBadge: '✓ 器具可近战 · 物理实撞敌身',
-            rangedSuperpower: 'tether_whip · 直绳巨盘砸中敌身反弹',
+            meleeBadge: '🪀 2.5×盾级大溜溜球 3D实烘(.vwa) · 战吼举轮咆哮 + 流星甩砸实撞',
+            rangedSuperpower: 'tether_whip · 高举2.5×金属巨轮战吼 / 单绳流星甩砸实撞(gapPx≤4px)',
             bakedKickClipReady: false,
-            honestClipNote: 'ℹ V14 XL 剪影预演（待3D建模与 .vwa 烘焙）：判定框紧贴 2.5× 金属巨盘外缘，直绳甩砸实撞（gapPx≤4px）。',
+            honestClipNote: '✓ V14 XL (heroId=646, 1.57m 灵巧低重心 crotch=0.464≥0.46) 已完成双包实烘：town_646_v2.vwa(3招) + action_646_v2.vwa(13招×16向=720帧 0-diff，含 warcry 战吼、charge_loop、dash_attack、流星砸与 bounce_ground 触地反弹)。',
             scaleH: 0.92,
-            palette: {
-              hairD: '#3f3d47', hairL: '#5e5b68', skin: '#ead0bd', skinS: '#cca68f',
-              top: '#ddd2bf', topS: '#b5a894', inner: '#4a4e57', bottom: '#5d636e',
-              bottomS: '#454a54', sock: '#ebe6dc', shoe: '#726552', yoyo: '#9fa9ba',
-              yoyoHi: '#dce5f2', core: '#63e8ff', string: '#eef4fa',
-            },
             colors: { outer: '#4b68cf', mid: '#63e8ff', core: '#f2fdff', echo: ['#3d4470', '#4f73d6', '#72dcff', '#ebfaff'] },
           },
         ];
@@ -2039,17 +2019,17 @@
           updateTelemetryDOM();
         }
 
+        const ALL_VWA_HERO_IDS = [597, 630, 631, 632, 636, 634, 633, 637, 646];
         function updateVwaHeaderPill() {
           const pill = document.getElementById('hdr-vwa-pill');
-          const vwaHeroIds = [597, 630, 631, 632, 636];
           let ready = 0, err = 0;
-          for (const id of vwaHeroIds) {
+          for (const id of ALL_VWA_HERO_IDS) {
             const st = vwaPacks.get(id)?.status;
             if (st === 'ready') ready++;
             else if (st === 'error') err++;
           }
-          pill.textContent = err > 0 ? `VWA ${ready}/5 (错${err})` : `VWA ${ready}/5`;
-          if (ready === 5 && err === 0) {
+          pill.textContent = err > 0 ? `VWA ${ready}/${ALL_VWA_HERO_IDS.length} (错${err})` : `VWA ${ready}/${ALL_VWA_HERO_IDS.length}`;
+          if (ready === ALL_VWA_HERO_IDS.length && err === 0) {
             pill.style.borderColor = 'rgba(108,229,194,0.45)';
           }
         }
@@ -2400,6 +2380,29 @@
             }
             return null;
           }
+          if (heroObj.kind === 'vwa' && ['634', '633', '637', 'P-03'].includes(heroObj.key)) {
+            const fy = GROUND_Y - Math.max(0, h.launchZ);
+            const propSpecs = {
+              '634':  { reach: 58, w: 38, h: 32, cy: 48, label: '2.0×大网球拍·甜区暴扣实撞' },
+              '633':  { reach: 60, w: 36, h: 28, cy: 44, label: '1.85×高尔夫1号木·全垒轰击' },
+              '637':  { reach: 50, w: 36, h: 32, cy: 48, label: '1.85×无线大音箱·重低音前撞' },
+              'P-03': { reach: 58, w: 38, h: 30, cy: 42, label: '2.5×金属大溜溜球·流星甩砸' },
+            };
+            const ps = propSpecs[heroObj.key];
+            const ext = h.phase === 'snap' ? ps.reach : h.phase === 'recover' ? Math.round(ps.reach * 0.78) : Math.round(ps.reach * 0.45);
+            const tipX = h.x + ext;
+            const tipY = fy - ps.cy;
+            return {
+              hitbox: { x: tipX - ps.w, y: tipY - Math.round(ps.h * 0.5), w: ps.w, h: ps.h },
+              reachFromHeroX: ps.reach,
+              moveId: 'baked_prop',
+              moveLabel: ps.label,
+              bootTipX: tipX,
+              bootTipY: tipY,
+              hipAnchorX: h.x + 10,
+              hipAnchorY: fy - 46,
+            };
+          }
           const fy = GROUND_Y - Math.max(0, h.launchZ);
           const geom = computePreviewHeroGeom(heroObj, {
             clip: h.clip,
@@ -2427,8 +2430,12 @@
           if (heroObj.meleeStyle === 'superpower_expand_prop') {
             return 68;
           }
-          if (heroObj.kind === 'vwa' && heroObj.key === '632') {
-            return 74;
+          if (heroObj.kind === 'vwa') {
+            if (heroObj.key === '632') return 74;
+            if (heroObj.key === '634') return 58;
+            if (heroObj.key === '633') return 60;
+            if (heroObj.key === '637') return 50;
+            if (heroObj.key === 'P-03') return 58;
           }
           const probe = computePreviewHeroGeom(heroObj, {
             clip: clipName, phase: 'snap', stepTick: 0, rawTime: 0, progress01: 0.5, billow: 1,
@@ -2437,6 +2444,7 @@
         }
 
         function drawLegMartialIndicator(ctx, heroObj, legMeta, phase, isContacting, stepTick, smoothMode, sim) {
+          if (legMeta.moveId === 'baked_prop') return;
           if (phase !== 'snap' && phase !== 'recover' && phase !== 'windup') return;
           if (phase === 'windup' && legMeta.moveId !== 'axe_kick' && legMeta.moveId !== 'split_kick') return;
           const ax = Math.round(legMeta.hipAnchorX);
@@ -3519,8 +3527,8 @@
         let showContactBoxes = true;
         let shieldHoldLocked = false;
 
-        const DEMO_SEQUENCE = ['charge', 'dash', 'combo', 'launch', 'hurt'];
-        const DEMO_DURATIONS = { charge: 2.08, dash: 1.05, combo: 2.35, launch: 2.3, hurt: 2.85 };
+        const DEMO_SEQUENCE = ['warcry', 'charge', 'dash', 'combo', 'launch', 'hurt'];
+        const DEMO_DURATIONS = { warcry: 1.15, charge: 2.08, dash: 1.05, combo: 2.35, launch: 2.3, hurt: 2.85 };
 
         function triggerHitstopSim(sim, frames, isBad) {
           if (isBad || frames <= 0) return;
@@ -3757,7 +3765,7 @@
           sim.routineTimer = 0;
           sim.shakeAmp = 0; sim.shakeX = 0; sim.shakeY = 0;
           sim.comboStep = 1;
-          sim.comboHitFlags = { h1: false, h2: false, h3: false, dash: false, launch: false, hurt: false };
+          sim.comboHitFlags = { h1: false, h2: false, h3: false, dash: false, launch: false, hurt: false, warcry: false };
           sim.wallWave.active = false;
           sim.proj.active = false;
           sim.particles.length = 0;
@@ -3771,7 +3779,9 @@
           sim.creativeMove.projectiles.length = 0;
           sim.creativeMove.clones.length = 0;
 
-          if (actionName === 'dash') {
+          if (actionName === 'warcry') {
+            sim.hero.x = 128; sim.enemy.x = 258; sim.cadencePhase = 'atk_windup';
+          } else if (actionName === 'dash') {
             sim.hero.x = 64; sim.enemy.x = 252; sim.cadencePhase = 'run';
           } else if (actionName === 'charge') {
             sim.hero.x = 122; sim.enemy.x = 266; sim.cadencePhase = 'charge_loop';
@@ -4397,6 +4407,32 @@
             }
           } else if (sim.routine === 'idle') {
             sim.cadencePhase = 'idle'; h.clip = 'idle'; h.phase = 'idle'; h.progress01 = (t * 0.8) % 1;
+          } else if (sim.routine === 'warcry') {
+            h.clip = 'warcry';
+            if (t < 0.19) {
+              sim.cadencePhase = 'atk_windup'; h.phase = 'windup'; h.progress01 = (t / 0.19) * 0.24;
+            } else if (t < 0.68) {
+              const u = (t - 0.19) / 0.49;
+              sim.cadencePhase = 'atk_active_snap'; h.phase = 'snap';
+              // Stepped 3-frame battle-roar peak hold (f2, f3, f4 -> 8f clip indices 2..4)
+              const roarStep = u < 0.34 ? 2 / 8 : u < 0.68 ? 3 / 8 : 4 / 8;
+              h.progress01 = isBad ? (0.25 + u * 0.38) : (roarStep + 0.02);
+              if (!sim.comboHitFlags.warcry) {
+                sim.comboHitFlags.warcry = true;
+                if (!isBad) sim.shakeAmp = heroObj.key === '637' ? 6.2 : 4.6;
+                spawnDustBurst(sim, h.x - 10, GROUND_Y, 6, heroObj.colors.mid);
+                spawnDustBurst(sim, h.x + 12, GROUND_Y, 6, heroObj.colors.core);
+                sim.enemy.vx = heroObj.key === '637' ? 135 : 88;
+                sim.enemy.state = 'hit_light';
+                sim.enemy.stateTimer = 0.26;
+                sim.enemy.flashFrames = isBad ? 0 : 3;
+              }
+            } else if (t < 1.15) {
+              const u = (t - 0.68) / 0.47;
+              sim.cadencePhase = 'atk_recover'; h.phase = 'recover'; h.progress01 = Math.min(0.999, 0.64 + u * 0.35);
+            } else {
+              applyActionToSim(sim, 'warcry');
+            }
           } else if (sim.routine === 'charge') {
             sim.cadencePhase = 'charge_loop'; h.clip = 'charge_loop'; h.phase = 'windup';
             // Measured Duelyst #03 1FAB0738 8f x 130ms = 1.04s cycle!
@@ -4596,6 +4632,7 @@
             feisi_perfume_shield: 'perfume_shield_hold',
             feisi_mist_strafe: 'mist_strafe',
             charge_loop: 'charge_loop',
+            warcry: 'charge_loop',
             hit: 'hit_light',
             hit_light: 'hit_light',
             stagger: 'hit_interrupt',
@@ -4623,20 +4660,37 @@
             const v6Map = mapClipForV6(pack.v6, logicalClip, actorOpts);
             if (v6Map) return v6Map;
           }
-          if (logicalClip === 'charge_loop') return { packKind: 'action', name: 'atk_heavy_finisher', forcedFrame: 0, note: 'Duelyst 蓄力底帧' };
           // V2 knockdown starts upright. Its existing airborne landing uses the flat pose at f4.
           if (logicalClip === 'knockdown' && actorOpts && (actorOpts.enteredFromAirborne || actorOpts.staysSupine)) {
             return { packKind: 'action', name: 'knockdown', forcedFrame: 4, note: '躺平定格(f4 防站起穿帮)' };
           }
-          if (logicalClip === 'boba_giant_straw_combo5' || logicalClip === 'dryer_cord_whip_combo4' || logicalClip === 'vinyl_shield_combo5') {
-            return { packKind: 'action', name: 'atk_combo_1', forcedFrame: 0, note: 'V2底帧(待3D烘焙预演)' };
+          // All 7 post-#597 everyday-prop heroes (#630/#632/#633/#634/#636/#637/#646) ship full 13-clip 3D .vwa packs!
+          const hasFull13Action = Boolean(pack?.action?.clipByName.has('warcry'));
+          if (hasFull13Action) {
+            if (logicalClip === 'warcry' || logicalClip === 'charge_loop' || logicalClip === 'dash_attack' ||
+                logicalClip === 'bounce_ground' || logicalClip === 'atk_combo_1' || logicalClip === 'atk_combo_2' ||
+                logicalClip === 'atk_heavy_finisher') {
+              return { packKind: 'action', name: logicalClip, forcedFrame: -1, note: `3D实烘:${logicalClip}` };
+            }
+            if (logicalClip === 'boba_giant_straw_combo5' || logicalClip === 'dryer_cord_whip_combo4' || logicalClip === 'vinyl_shield_combo5') {
+              return { packKind: 'action', name: 'atk_combo_1', forcedFrame: -1, note: '3D实烘连击+特异延伸' };
+            }
+            if (logicalClip === 'dryer_jet_aoe_slam') {
+              return { packKind: 'action', name: 'atk_heavy_finisher', forcedFrame: -1, note: '3D实烘重砸' };
+            }
+          } else {
+            // Non-melee camera (#631) & fragile perfume V2 fallback (#597): never swing fragile props
+            if (logicalClip === 'warcry') return { packKind: 'action', name: 'atk_heavy_finisher', forcedFrame: 0, note: '远距蓄势定格' };
+            if (logicalClip === 'charge_loop') return { packKind: 'action', name: 'atk_heavy_finisher', forcedFrame: 0, note: 'Duelyst 蓄力底帧' };
+            if (logicalClip === 'boba_giant_straw_combo5' || logicalClip === 'dryer_cord_whip_combo4' || logicalClip === 'vinyl_shield_combo5') {
+              return { packKind: 'action', name: 'atk_combo_1', forcedFrame: 0, note: 'V2底帧' };
+            }
+            if (logicalClip === 'dryer_jet_aoe_slam' || logicalClip === 'dash_attack') {
+              return { packKind: 'town', name: 'run', forcedFrame: 2, note: '冲刺前倾底帧' };
+            }
+            if (logicalClip === 'atk_combo_1' || logicalClip === 'atk_combo_2') return { packKind: 'action', name: logicalClip, forcedFrame: 0, note: 'V2防砸底帧' };
+            if (logicalClip === 'atk_heavy_finisher') return { packKind: 'action', name: 'atk_heavy_finisher', forcedFrame: 1, note: 'V2蓄势底帧' };
           }
-          if (logicalClip === 'dryer_jet_aoe_slam') {
-            return { packKind: 'town', name: 'run', forcedFrame: 2, note: 'V2飞天底帧(待3D烘焙预演)' };
-          }
-          if (logicalClip === 'dash_attack') return { packKind: 'town', name: 'run', forcedFrame: 2, note: '冲刺前倾底帧(待烘飞踹)' };
-          if (logicalClip === 'atk_combo_1' || logicalClip === 'atk_combo_2') return { packKind: 'action', name: logicalClip, forcedFrame: 0, note: 'V2防砸底帧(待烘腿击)' };
-          if (logicalClip === 'atk_heavy_finisher') return { packKind: 'action', name: 'atk_heavy_finisher', forcedFrame: 1, note: 'V2蓄势底帧(待烘撩踢)' };
           if (logicalClip === 'idle') return { packKind: 'town', name: 'idle', forcedFrame: -1 };
           if (logicalClip === 'run') return { packKind: 'town', name: 'run', forcedFrame: -1 };
           if (logicalClip === 'hit_light' || logicalClip === 'hit_interrupt') {
@@ -4760,6 +4814,34 @@
 
           if (sim.routine === 'charge' || (sim.cadencePhase === 'charge_loop' && sim.routine !== 'hurt' && sim.routine !== 'atomic')) {
             drawChargeAuraAndBillow(ctx, heroObj, hX, GROUND_Y, isBad ? sim.timeSec * 24 : sim.steppedTick, heroObj.colors, 1.0, isBad);
+          }
+          if (sim.routine === 'warcry') {
+            const tRoar = sim.routineTimer;
+            if (tRoar >= 0.16 && tRoar <= 0.88) {
+              const uR = Math.min(1, (tRoar - 0.16) / 0.62);
+              const ringRx = Math.round(24 + uR * (heroObj.key === '637' ? 68 : 52));
+              const ringRy = Math.round(5 + uR * 10);
+              ctx.save();
+              if (isBad) ctx.globalAlpha = 0.25;
+              for (let a = 0; a < 24; a++) {
+                const ang = (a / 24) * Math.PI * 2 + (sim.steppedTick * 0.25);
+                const px = Math.round(hX + Math.cos(ang) * ringRx);
+                const py = Math.round(GROUND_Y - 1 + Math.sin(ang) * ringRy);
+                pxRect(ctx, px - 2, py - 1, 4, 2, a % 3 === 0 ? '#fff4cb' : (a % 2 === 0 ? heroObj.colors.mid : heroObj.colors.outer));
+              }
+              // Upward stepped battle-shout acoustic wave arcs around raised giant prop!
+              const shoutY = hY - (heroObj.key === 'P-03' ? 68 : 78);
+              for (let w = 0; w < 3; w++) {
+                const wr = 18 + w * 12 + ((sim.steppedTick + w) % 3) * 3;
+                for (let k = -4; k <= 4; k++) {
+                  const ang = -0.52 + (k / 4) * 0.72;
+                  const wx = Math.round(hX + 8 + Math.cos(ang) * wr);
+                  const wy = Math.round(shoutY + Math.sin(ang) * wr);
+                  pxRect(ctx, wx, wy, w === 0 ? 3 : 2, 2, w === 0 ? '#fff4cb' : heroObj.colors.mid);
+                }
+              }
+              ctx.restore();
+            }
           }
 
           const echoCols = heroObj.colors.echo;
@@ -5025,11 +5107,12 @@
           const btnActive = isDemoAuto ? 'demo' : effective;
           document.querySelectorAll('.act-btn').forEach((b) => b.classList.toggle('active', b.dataset.action === btnActive));
           const labelMap = {
-            combo: '3连击 Combo (1→2→3) · 实触接触判定 (gapPx≤4px) + 5f 顿帧',
-            dash: '冲刺斩 Dash · 贴身实触 + 4段纯色实心剪影残影',
+            warcry: '战吼喊叫 Warcry · 高举巨物咆哮 (f2..f4 三帧阶梯定格) + 声波震退环',
+            combo: '3连击 Combo (1→2→3) · 3D实烘挥击 + 实触接触判定 (gapPx≤4px) + 5f 顿帧',
+            dash: '冲刺斩 Dash · 32.7°前倾冲刺实烘 + 贴身实触 + 4段纯色残影',
             charge: '蓄力循环 Charge · Duelyst #03 实测 8f×130ms (7.7fps) + 三层风飘滞后波',
-            launch: '重击击飞 Launch · 实触浮空 + 撞墙反弹回弹',
-            hurt: '受击链 (单次起身) · launch_fly → bounce 1× → knockdown(末帧定格) → getup 1×',
+            launch: '重击击飞 Launch · 3D实烘满蓄重砸 + 实触浮空 + 撞墙反弹回弹',
+            hurt: '受击链 (单次起身) · launch_fly → bounce_ground 实烘弹1× → knockdown(末帧定格) → getup 1×',
             idle: '呼吸静立 Idle · 5fps (4s)',
           };
           if (HERO_MAP.get(activeHeroKey)?.meleeStyle === 'mid_range_flash_only') {
@@ -5236,7 +5319,7 @@
         triggerAction('combo');
 
         if (!takeMode) {
-          for (const id of [597, 630, 631, 632, 636]) void loadHeroVwa(id);
+          for (const id of ALL_VWA_HERO_IDS) void loadHeroVwa(id);
         }
 
         // =========================================================================
@@ -5298,7 +5381,7 @@
         window.__vwActionLab = {
           getVwaStatuses() {
             const out = {};
-            for (const id of [597, 630, 631, 632, 636]) {
+            for (const id of ALL_VWA_HERO_IDS) {
               const p = vwaPacks.get(id);
               out[id] = p ? {
                 status: p.status, err: p.err, bytes: p.action?.encodedBytes ?? 0,

@@ -1,0 +1,1007 @@
+{
+  "schema": "voidwalker-action-sockets/1",
+  "heroId": 634,
+  "slug": "lookbook_634_tennis",
+  "file": "action_634_v2.vwa",
+  "variant": "v2_hitfeel_warcry_13clip",
+  "bytes": 767848,
+  "sha256": "84e4fbe921b18995291a9212d7f1956159f7864843149b9abe39925f48c3c6bd",
+  "fullDirCount": 16,
+  "storedDirCount": 9,
+  "halfCircle": true,
+  "cellW": 148,
+  "cellH": 178,
+  "pivotX": 74,
+  "pivotY": 132,
+  "downsampleDiv": 2,
+  "totalFramesPerDir": 80,
+  "recommendedSheetLayout": {
+    "colsPerRow": 27,
+    "totalRows": 48,
+    "sheetW": 3996,
+    "sheetH": 8544
+  },
+  "minBodyPartYM": 0,
+  "fingerCurlMinDotPalm": 0.01059,
+  "clips": {
+    "atk_combo_1": {
+      "frameCount": 6,
+      "fps": 15,
+      "loop": false,
+      "frameDurationsMs": [
+        80,
+        60,
+        155,
+        85,
+        75,
+        95
+      ],
+      "activePeakFrame": 2,
+      "activePeakMuzzle": {
+        "muzzleX": -0.0904,
+        "muzzleY": 1.3406,
+        "muzzleZ": 0.7957
+      },
+      "elbowMinDeg": 78.75,
+      "elbowMaxDeg": 126.96,
+      "elbowLMinDeg": 57.5,
+      "elbowLMaxDeg": 111.31,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.1202,
+          "muzzleY": 1.2918,
+          "muzzleZ": 0.5457
+        },
+        {
+          "frame": 1,
+          "u": 0.2,
+          "muzzleX": -0.1377,
+          "muzzleY": 1.2926,
+          "muzzleZ": 0.5735
+        },
+        {
+          "frame": 2,
+          "u": 0.4,
+          "muzzleX": -0.0904,
+          "muzzleY": 1.3406,
+          "muzzleZ": 0.7957
+        },
+        {
+          "frame": 3,
+          "u": 0.6,
+          "muzzleX": -0.1094,
+          "muzzleY": 1.3241,
+          "muzzleZ": 0.7426
+        },
+        {
+          "frame": 4,
+          "u": 0.8,
+          "muzzleX": -0.1363,
+          "muzzleY": 1.2968,
+          "muzzleZ": 0.6107
+        },
+        {
+          "frame": 5,
+          "u": 1,
+          "muzzleX": -0.1418,
+          "muzzleY": 1.2914,
+          "muzzleZ": 0.5841
+        }
+      ]
+    },
+    "atk_combo_2": {
+      "frameCount": 6,
+      "fps": 14,
+      "loop": false,
+      "frameDurationsMs": [
+        85,
+        65,
+        160,
+        95,
+        80,
+        100
+      ],
+      "activePeakFrame": 2,
+      "activePeakMuzzle": {
+        "muzzleX": -0.3045,
+        "muzzleY": 1.3359,
+        "muzzleZ": 0.7653
+      },
+      "elbowMinDeg": 86.55,
+      "elbowMaxDeg": 128.31,
+      "elbowLMinDeg": 64.17,
+      "elbowLMaxDeg": 81.52,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.4781,
+          "muzzleY": 1.3052,
+          "muzzleZ": 0.5286
+        },
+        {
+          "frame": 1,
+          "u": 0.2,
+          "muzzleX": -0.4794,
+          "muzzleY": 1.3063,
+          "muzzleZ": 0.5294
+        },
+        {
+          "frame": 2,
+          "u": 0.4,
+          "muzzleX": -0.3045,
+          "muzzleY": 1.3359,
+          "muzzleZ": 0.7653
+        },
+        {
+          "frame": 3,
+          "u": 0.6,
+          "muzzleX": -0.1384,
+          "muzzleY": 1.3279,
+          "muzzleZ": 0.7813
+        },
+        {
+          "frame": 4,
+          "u": 0.8,
+          "muzzleX": -0.1588,
+          "muzzleY": 1.3173,
+          "muzzleZ": 0.7001
+        },
+        {
+          "frame": 5,
+          "u": 1,
+          "muzzleX": -0.1429,
+          "muzzleY": 1.3089,
+          "muzzleZ": 0.6306
+        }
+      ]
+    },
+    "atk_heavy_finisher": {
+      "frameCount": 8,
+      "fps": 12,
+      "loop": false,
+      "frameDurationsMs": [
+        105,
+        95,
+        70,
+        180,
+        145,
+        90,
+        85,
+        110
+      ],
+      "activePeakFrame": 3,
+      "activePeakMuzzle": {
+        "muzzleX": 0.1552,
+        "muzzleY": 0.7405,
+        "muzzleZ": 1.152
+      },
+      "elbowMinDeg": 72.94,
+      "elbowMaxDeg": 125.48,
+      "elbowLMinDeg": 120.16,
+      "elbowLMaxDeg": 159.05,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.0857,
+          "muzzleY": 1.4055,
+          "muzzleZ": 0.676
+        },
+        {
+          "frame": 1,
+          "u": 0.14285714285714285,
+          "muzzleX": -0.1382,
+          "muzzleY": 1.1788,
+          "muzzleZ": 0.5636
+        },
+        {
+          "frame": 2,
+          "u": 0.2857142857142857,
+          "muzzleX": -0.0498,
+          "muzzleY": 1.2239,
+          "muzzleZ": 0.6959
+        },
+        {
+          "frame": 3,
+          "u": 0.42857142857142855,
+          "muzzleX": 0.1552,
+          "muzzleY": 0.7405,
+          "muzzleZ": 1.152
+        },
+        {
+          "frame": 4,
+          "u": 0.5714285714285714,
+          "muzzleX": 0.1083,
+          "muzzleY": 0.7921,
+          "muzzleZ": 1.1587
+        },
+        {
+          "frame": 5,
+          "u": 0.7142857142857143,
+          "muzzleX": 0.1745,
+          "muzzleY": 0.7971,
+          "muzzleZ": 1.194
+        },
+        {
+          "frame": 6,
+          "u": 0.8571428571428571,
+          "muzzleX": -0.0306,
+          "muzzleY": 1.3257,
+          "muzzleZ": 1.0058
+        },
+        {
+          "frame": 7,
+          "u": 1,
+          "muzzleX": -0.0918,
+          "muzzleY": 1.3834,
+          "muzzleZ": 0.7807
+        }
+      ]
+    },
+    "launch_fly": {
+      "frameCount": 6,
+      "fps": 14,
+      "loop": false,
+      "frameDurationsMs": [
+        70,
+        70,
+        80,
+        85,
+        80,
+        75
+      ],
+      "activePeakFrame": 3,
+      "activePeakMuzzle": {
+        "muzzleX": -0.0572,
+        "muzzleY": 1.2448,
+        "muzzleZ": -0.539
+      },
+      "elbowMinDeg": 109.76,
+      "elbowMaxDeg": 171.12,
+      "elbowLMinDeg": 113.14,
+      "elbowLMaxDeg": 158.34,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.2648,
+          "muzzleY": 1.0629,
+          "muzzleZ": 0.6139
+        },
+        {
+          "frame": 1,
+          "u": 0.2,
+          "muzzleX": -0.4094,
+          "muzzleY": 0.7113,
+          "muzzleZ": -0.8193
+        },
+        {
+          "frame": 2,
+          "u": 0.4,
+          "muzzleX": -0.1915,
+          "muzzleY": 0.9852,
+          "muzzleZ": -0.5425
+        },
+        {
+          "frame": 3,
+          "u": 0.6,
+          "muzzleX": -0.0572,
+          "muzzleY": 1.2448,
+          "muzzleZ": -0.539
+        },
+        {
+          "frame": 4,
+          "u": 0.8,
+          "muzzleX": -0.0805,
+          "muzzleY": 1.0602,
+          "muzzleZ": -0.4749
+        },
+        {
+          "frame": 5,
+          "u": 1,
+          "muzzleX": -0.2908,
+          "muzzleY": 0.4694,
+          "muzzleZ": -0.1867
+        }
+      ]
+    },
+    "hit": {
+      "frameCount": 4,
+      "fps": 15,
+      "loop": false,
+      "frameDurationsMs": [
+        55,
+        125,
+        85,
+        80
+      ],
+      "activePeakFrame": 1,
+      "activePeakMuzzle": {
+        "muzzleX": -0.1587,
+        "muzzleY": 1.0175,
+        "muzzleZ": 0.3971
+      },
+      "elbowMinDeg": 131.58,
+      "elbowMaxDeg": 138.08,
+      "elbowLMinDeg": 143.16,
+      "elbowLMaxDeg": 149.26,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.1587,
+          "muzzleY": 0.9794,
+          "muzzleZ": 0.3461
+        },
+        {
+          "frame": 1,
+          "u": 0.3333333333333333,
+          "muzzleX": -0.1587,
+          "muzzleY": 1.0175,
+          "muzzleZ": 0.3971
+        },
+        {
+          "frame": 2,
+          "u": 0.6666666666666666,
+          "muzzleX": -0.1578,
+          "muzzleY": 1.0129,
+          "muzzleZ": 0.3305
+        },
+        {
+          "frame": 3,
+          "u": 1,
+          "muzzleX": -0.1588,
+          "muzzleY": 1.0163,
+          "muzzleZ": 0.2663
+        }
+      ]
+    },
+    "stagger": {
+      "frameCount": 4,
+      "fps": 12,
+      "loop": false,
+      "frameDurationsMs": [
+        65,
+        140,
+        95,
+        90
+      ],
+      "activePeakFrame": 1,
+      "activePeakMuzzle": {
+        "muzzleX": -0.3855,
+        "muzzleY": 1.3669,
+        "muzzleZ": 0.275
+      },
+      "elbowMinDeg": 138.05,
+      "elbowMaxDeg": 153.31,
+      "elbowLMinDeg": 149.25,
+      "elbowLMaxDeg": 156.41,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.21,
+          "muzzleY": 1.1309,
+          "muzzleZ": 0.2662
+        },
+        {
+          "frame": 1,
+          "u": 0.3333333333333333,
+          "muzzleX": -0.3855,
+          "muzzleY": 1.3669,
+          "muzzleZ": 0.275
+        },
+        {
+          "frame": 2,
+          "u": 0.6666666666666666,
+          "muzzleX": -0.3775,
+          "muzzleY": 1.3235,
+          "muzzleZ": 0.2994
+        },
+        {
+          "frame": 3,
+          "u": 1,
+          "muzzleX": -0.2107,
+          "muzzleY": 1.0894,
+          "muzzleZ": 0.2523
+        }
+      ]
+    },
+    "knockdown": {
+      "frameCount": 6,
+      "fps": 12,
+      "loop": false,
+      "frameDurationsMs": [
+        75,
+        75,
+        85,
+        110,
+        140,
+        240
+      ],
+      "activePeakFrame": 4,
+      "activePeakMuzzle": {
+        "muzzleX": -0.1028,
+        "muzzleY": 0.1587,
+        "muzzleZ": -1.0561
+      },
+      "elbowMinDeg": 94.13,
+      "elbowMaxDeg": 162.01,
+      "elbowLMinDeg": 76.71,
+      "elbowLMaxDeg": 153.44,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.1456,
+          "muzzleY": 1.1011,
+          "muzzleZ": 0.2626
+        },
+        {
+          "frame": 1,
+          "u": 0.2,
+          "muzzleX": -0.1205,
+          "muzzleY": 1.0547,
+          "muzzleZ": 0.2389
+        },
+        {
+          "frame": 2,
+          "u": 0.4,
+          "muzzleX": -0.0129,
+          "muzzleY": 1.0366,
+          "muzzleZ": 0.3218
+        },
+        {
+          "frame": 3,
+          "u": 0.6,
+          "muzzleX": -0.1448,
+          "muzzleY": 0.0973,
+          "muzzleZ": -1.0565
+        },
+        {
+          "frame": 4,
+          "u": 0.8,
+          "muzzleX": -0.1028,
+          "muzzleY": 0.1587,
+          "muzzleZ": -1.0561
+        },
+        {
+          "frame": 5,
+          "u": 1,
+          "muzzleX": -0.0943,
+          "muzzleY": 0.1535,
+          "muzzleZ": -1.0611
+        }
+      ]
+    },
+    "getup": {
+      "frameCount": 6,
+      "fps": 12,
+      "loop": false,
+      "frameDurationsMs": [
+        120,
+        95,
+        95,
+        90,
+        85,
+        115
+      ],
+      "activePeakFrame": 3,
+      "activePeakMuzzle": {
+        "muzzleX": 0.3991,
+        "muzzleY": 0.8849,
+        "muzzleZ": 0.029
+      },
+      "elbowMinDeg": 77.85,
+      "elbowMaxDeg": 171.51,
+      "elbowLMinDeg": 78.74,
+      "elbowLMaxDeg": 171.7,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.5288,
+          "muzzleY": 0.3257,
+          "muzzleZ": -0.0319
+        },
+        {
+          "frame": 1,
+          "u": 0.2,
+          "muzzleX": 0.0101,
+          "muzzleY": 0.1727,
+          "muzzleZ": -0.0304
+        },
+        {
+          "frame": 2,
+          "u": 0.4,
+          "muzzleX": 0.0674,
+          "muzzleY": 0.4955,
+          "muzzleZ": 0.0405
+        },
+        {
+          "frame": 3,
+          "u": 0.6,
+          "muzzleX": 0.3991,
+          "muzzleY": 0.8849,
+          "muzzleZ": 0.029
+        },
+        {
+          "frame": 4,
+          "u": 0.8,
+          "muzzleX": 0.3572,
+          "muzzleY": 0.9612,
+          "muzzleZ": 0.0626
+        },
+        {
+          "frame": 5,
+          "u": 1,
+          "muzzleX": -0.217,
+          "muzzleY": 1.0994,
+          "muzzleZ": 0.259
+        }
+      ]
+    },
+    "death": {
+      "frameCount": 6,
+      "fps": 10,
+      "loop": false,
+      "frameDurationsMs": [
+        85,
+        85,
+        95,
+        110,
+        140,
+        260
+      ],
+      "activePeakFrame": 5,
+      "activePeakMuzzle": {
+        "muzzleX": -0.0943,
+        "muzzleY": 0.1535,
+        "muzzleZ": -1.0611
+      },
+      "elbowMinDeg": 94.78,
+      "elbowMaxDeg": 162.53,
+      "elbowLMinDeg": 78.97,
+      "elbowLMaxDeg": 153.44,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.1456,
+          "muzzleY": 1.1011,
+          "muzzleZ": 0.2626
+        },
+        {
+          "frame": 1,
+          "u": 0.2,
+          "muzzleX": -0.1152,
+          "muzzleY": 1.0405,
+          "muzzleZ": 0.2403
+        },
+        {
+          "frame": 2,
+          "u": 0.4,
+          "muzzleX": -0.1388,
+          "muzzleY": 0.9457,
+          "muzzleZ": -0.171
+        },
+        {
+          "frame": 3,
+          "u": 0.6,
+          "muzzleX": -0.1267,
+          "muzzleY": 0.1609,
+          "muzzleZ": -1.0607
+        },
+        {
+          "frame": 4,
+          "u": 0.8,
+          "muzzleX": -0.0942,
+          "muzzleY": 0.1531,
+          "muzzleZ": -1.0575
+        },
+        {
+          "frame": 5,
+          "u": 1,
+          "muzzleX": -0.0943,
+          "muzzleY": 0.1535,
+          "muzzleZ": -1.0611
+        }
+      ]
+    },
+    "charge_loop": {
+      "frameCount": 8,
+      "fps": 8,
+      "loop": true,
+      "frameDurationsMs": [
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130
+      ],
+      "activePeakFrame": 4,
+      "activePeakMuzzle": {
+        "muzzleX": -0.2999,
+        "muzzleY": 1.2561,
+        "muzzleZ": 0.7045
+      },
+      "elbowMinDeg": 78.48,
+      "elbowMaxDeg": 97.01,
+      "elbowLMinDeg": 156.86,
+      "elbowLMaxDeg": 161.78,
+      "peakTorsoLeanDeg": 18.98,
+      "maxForwardLeanDeg": 22.3,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.2999,
+          "muzzleY": 1.2561,
+          "muzzleZ": 0.7045
+        },
+        {
+          "frame": 1,
+          "u": 0.125,
+          "muzzleX": -0.3179,
+          "muzzleY": 1.2788,
+          "muzzleZ": 0.7317
+        },
+        {
+          "frame": 2,
+          "u": 0.25,
+          "muzzleX": -0.2938,
+          "muzzleY": 1.2874,
+          "muzzleZ": 0.721
+        },
+        {
+          "frame": 3,
+          "u": 0.375,
+          "muzzleX": -0.2797,
+          "muzzleY": 1.2783,
+          "muzzleZ": 0.7056
+        },
+        {
+          "frame": 4,
+          "u": 0.5,
+          "muzzleX": -0.2999,
+          "muzzleY": 1.2561,
+          "muzzleZ": 0.7045
+        },
+        {
+          "frame": 5,
+          "u": 0.625,
+          "muzzleX": -0.3039,
+          "muzzleY": 1.2325,
+          "muzzleZ": 0.6911
+        },
+        {
+          "frame": 6,
+          "u": 0.75,
+          "muzzleX": -0.2725,
+          "muzzleY": 1.2213,
+          "muzzleZ": 0.6637
+        },
+        {
+          "frame": 7,
+          "u": 0.875,
+          "muzzleX": -0.2642,
+          "muzzleY": 1.2313,
+          "muzzleZ": 0.665
+        }
+      ],
+      "perFrameTorsoTilt": [
+        {
+          "frame": 0,
+          "u": 0,
+          "forwardLeanDeg": 18.98,
+          "fullTorsoLeanDeg": 16.3
+        },
+        {
+          "frame": 1,
+          "u": 0.125,
+          "forwardLeanDeg": 21.34,
+          "fullTorsoLeanDeg": 18.84
+        },
+        {
+          "frame": 2,
+          "u": 0.25,
+          "forwardLeanDeg": 22.3,
+          "fullTorsoLeanDeg": 19.89
+        },
+        {
+          "frame": 3,
+          "u": 0.375,
+          "forwardLeanDeg": 21.33,
+          "fullTorsoLeanDeg": 18.84
+        },
+        {
+          "frame": 4,
+          "u": 0.5,
+          "forwardLeanDeg": 18.98,
+          "fullTorsoLeanDeg": 16.3
+        },
+        {
+          "frame": 5,
+          "u": 0.625,
+          "forwardLeanDeg": 16.62,
+          "fullTorsoLeanDeg": 13.75
+        },
+        {
+          "frame": 6,
+          "u": 0.75,
+          "forwardLeanDeg": 15.64,
+          "fullTorsoLeanDeg": 12.72
+        },
+        {
+          "frame": 7,
+          "u": 0.875,
+          "forwardLeanDeg": 16.61,
+          "fullTorsoLeanDeg": 13.78
+        }
+      ]
+    },
+    "dash_attack": {
+      "frameCount": 6,
+      "fps": 14,
+      "loop": false,
+      "frameDurationsMs": [
+        85,
+        65,
+        165,
+        95,
+        80,
+        105
+      ],
+      "activePeakFrame": 2,
+      "activePeakMuzzle": {
+        "muzzleX": -0.0498,
+        "muzzleY": 1.182,
+        "muzzleZ": 1.1334
+      },
+      "elbowMinDeg": 72.76,
+      "elbowMaxDeg": 127.01,
+      "elbowLMinDeg": 146.61,
+      "elbowLMaxDeg": 167.71,
+      "peakTorsoLeanDeg": 32.67,
+      "maxForwardLeanDeg": 32.67,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.2344,
+          "muzzleY": 1.2681,
+          "muzzleZ": 0.6872
+        },
+        {
+          "frame": 1,
+          "u": 0.2,
+          "muzzleX": -0.1963,
+          "muzzleY": 1.2401,
+          "muzzleZ": 0.887
+        },
+        {
+          "frame": 2,
+          "u": 0.4,
+          "muzzleX": -0.0498,
+          "muzzleY": 1.182,
+          "muzzleZ": 1.1334
+        },
+        {
+          "frame": 3,
+          "u": 0.6,
+          "muzzleX": -0.0551,
+          "muzzleY": 1.2087,
+          "muzzleZ": 1.1139
+        },
+        {
+          "frame": 4,
+          "u": 0.8,
+          "muzzleX": -0.1069,
+          "muzzleY": 1.3057,
+          "muzzleZ": 0.9814
+        },
+        {
+          "frame": 5,
+          "u": 1,
+          "muzzleX": -0.1823,
+          "muzzleY": 1.3634,
+          "muzzleZ": 0.8235
+        }
+      ],
+      "perFrameTorsoTilt": [
+        {
+          "frame": 0,
+          "u": 0,
+          "forwardLeanDeg": 9.62,
+          "fullTorsoLeanDeg": 5.97
+        },
+        {
+          "frame": 1,
+          "u": 0.2,
+          "forwardLeanDeg": 21.24,
+          "fullTorsoLeanDeg": 18.67
+        },
+        {
+          "frame": 2,
+          "u": 0.4,
+          "forwardLeanDeg": 32.67,
+          "fullTorsoLeanDeg": 31.47
+        },
+        {
+          "frame": 3,
+          "u": 0.6,
+          "forwardLeanDeg": 30.66,
+          "fullTorsoLeanDeg": 29.2
+        },
+        {
+          "frame": 4,
+          "u": 0.8,
+          "forwardLeanDeg": 20.79,
+          "fullTorsoLeanDeg": 18.04
+        },
+        {
+          "frame": 5,
+          "u": 1,
+          "forwardLeanDeg": 12.59,
+          "fullTorsoLeanDeg": 9.07
+        }
+      ]
+    },
+    "warcry": {
+      "frameCount": 8,
+      "fps": 10,
+      "loop": false,
+      "frameDurationsMs": [
+        95,
+        75,
+        165,
+        160,
+        150,
+        95,
+        90,
+        115
+      ],
+      "activePeakFrame": 3,
+      "activePeakMuzzle": {
+        "muzzleX": -0.1968,
+        "muzzleY": 1.8543,
+        "muzzleZ": 0.4771
+      },
+      "elbowMinDeg": 61.82,
+      "elbowMaxDeg": 92.59,
+      "elbowLMinDeg": 56.8,
+      "elbowLMaxDeg": 61.62,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.1472,
+          "muzzleY": 1.3896,
+          "muzzleZ": 0.715
+        },
+        {
+          "frame": 1,
+          "u": 0.14285714285714285,
+          "muzzleX": -0.1589,
+          "muzzleY": 1.2845,
+          "muzzleZ": 0.7333
+        },
+        {
+          "frame": 2,
+          "u": 0.2857142857142857,
+          "muzzleX": -0.1938,
+          "muzzleY": 1.8448,
+          "muzzleZ": 0.4959
+        },
+        {
+          "frame": 3,
+          "u": 0.42857142857142855,
+          "muzzleX": -0.1968,
+          "muzzleY": 1.8543,
+          "muzzleZ": 0.4771
+        },
+        {
+          "frame": 4,
+          "u": 0.5714285714285714,
+          "muzzleX": -0.1944,
+          "muzzleY": 1.8418,
+          "muzzleZ": 0.4934
+        },
+        {
+          "frame": 5,
+          "u": 0.7142857142857143,
+          "muzzleX": -0.1604,
+          "muzzleY": 1.4968,
+          "muzzleZ": 0.7384
+        },
+        {
+          "frame": 6,
+          "u": 0.8571428571428571,
+          "muzzleX": -0.155,
+          "muzzleY": 1.3987,
+          "muzzleZ": 0.7472
+        },
+        {
+          "frame": 7,
+          "u": 1,
+          "muzzleX": -0.1547,
+          "muzzleY": 1.3877,
+          "muzzleZ": 0.7196
+        }
+      ]
+    },
+    "bounce_ground": {
+      "frameCount": 6,
+      "fps": 12,
+      "loop": false,
+      "frameDurationsMs": [
+        75,
+        95,
+        75,
+        70,
+        85,
+        130
+      ],
+      "activePeakFrame": 1,
+      "activePeakMuzzle": {
+        "muzzleX": -0.3317,
+        "muzzleY": 0.9458,
+        "muzzleZ": -0.0906
+      },
+      "elbowMinDeg": 69.56,
+      "elbowMaxDeg": 96.69,
+      "elbowLMinDeg": 68.91,
+      "elbowLMaxDeg": 94.15,
+      "perFrameMuzzle": [
+        {
+          "frame": 0,
+          "u": 0,
+          "muzzleX": -0.3305,
+          "muzzleY": 0.5745,
+          "muzzleZ": -0.1173
+        },
+        {
+          "frame": 1,
+          "u": 0.2,
+          "muzzleX": -0.3317,
+          "muzzleY": 0.9458,
+          "muzzleZ": -0.0906
+        },
+        {
+          "frame": 2,
+          "u": 0.4,
+          "muzzleX": -0.2825,
+          "muzzleY": 0.518,
+          "muzzleZ": -0.0567
+        },
+        {
+          "frame": 3,
+          "u": 0.6,
+          "muzzleX": -0.2588,
+          "muzzleY": 0.4703,
+          "muzzleZ": -0.0224
+        },
+        {
+          "frame": 4,
+          "u": 0.8,
+          "muzzleX": -0.2484,
+          "muzzleY": 0.4788,
+          "muzzleZ": -0.0039
+        },
+        {
+          "frame": 5,
+          "u": 1,
+          "muzzleX": -0.2478,
+          "muzzleY": 0.4802,
+          "muzzleZ": -0.0048
+        }
+      ]
+    }
+  }
+}

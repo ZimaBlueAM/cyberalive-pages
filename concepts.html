@@ -434,6 +434,10 @@
         color: #e4fffb;
       }
       .pl12-sec-title::before { background: #5eead4; }
+      .nc12-gate { border-left: 2px solid #cda868; padding: 2px 12px; margin: 12px 0; }
+      .nc12-gate strong { color: #f6d597; }
+      .nc12-gate small { display:block; color:#b8c6d8; margin: 4px 0; }
+      .nc-chip .nc-seed { font-size: 11px; color:#85e8ce; letter-spacing: .04em; }
       .nc12-sec-title::before { background: #f6c978; }
       .nc12-hero {
         background: linear-gradient(135deg, #1a2335 0%, #151b29 55%, #232033 100%);
@@ -590,7 +594,11 @@
       <!-- NCOOL12_START -->
       <h2 class="section-title nc12-sec-title" style="margin-top:4px;">N-01～N-12 · 高定都市异能新提案（12 位 · 零武器感）</h2>
       <section class="nc12-hero">
-        <p><strong style="color:#f6c978;">[最新高定批次 · 待你点号挑选]</strong> ZZZ × Dislyte × 上海高定街拍气质，<strong>100% 零刀剑枪刃武器感</strong>，全部文案已逐格对照实际成图校对（左右顺序与画面 100% 一致）。点击任意大图全屏放大，勾选自动记忆于本机。</p>
+        <div class="nc12-gate">
+          <strong id="nc12SeedStatus" aria-live="polite">立项种子 · 等待同步六人名单</strong>
+          <small>三方评审板确认立项。下方勾选仅保存在本机，独立于立项名单。</small>
+          <p><strong>鞋袜红线</strong>　鞋型、袜口和材质须与定稿一致。左右按拓扑绑定，支撑脚贴地。急停和跨步时不能漂浮、穿脚、串腿或露底。半透袜沿用腿部拓扑，净空 2.2 mm。</p>
+        </div>
         <div class="nc12-toolbar">
           <div class="nc12-toolbar-meta">
             <strong id="nc12Count">已勾选 0 / 12 位高定新角色</strong>
@@ -1839,7 +1847,7 @@
       <script>
         (() => {
           const KEY = 'vw_srank30_picks_v2';
-          const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+          const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.filter(item => typeof item === 'string') : []; } catch { return []; } };
           const save = (arr) => { try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch {} };
           const chips = Array.from(document.querySelectorAll('.pick-chip'));
           const countEl = document.getElementById('pickCount');
@@ -1892,7 +1900,7 @@
       <script>
         (() => {
           const KEY = 'vw_purelife12_picks_v1';
-          const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+          const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.filter(item => typeof item === 'string') : []; } catch { return []; } };
           const save = (arr) => { try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch {} };
           const chips = Array.from(document.querySelectorAll('.pl-chip'));
           const countEl = document.getElementById('pl12Count');
@@ -1936,7 +1944,7 @@
       <script>
         (() => {
           const KEY = 'vw_ncool12_picks_v1';
-          const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+          const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.filter(item => typeof item === 'string') : []; } catch { return []; } };
           const save = (arr) => { try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch {} };
           const chips = Array.from(document.querySelectorAll('.nc-chip'));
           const countEl = document.getElementById('nc12Count');
@@ -1954,17 +1962,48 @@
             if (countEl) countEl.textContent = '已勾选 ' + picks.length + ' / 12 位高定新角色';
             if (previewEl) previewEl.textContent = picks.length ? picks.map((s) => s.split(' ')[0]).join('、') : '勾选下方任意 N-01～N-12，自动保存（vw_ncool12_picks_v1）。';
           };
-          syncUI(load());
+          const options = chips.map(ch => ch.querySelector('input').value);
+          // Older builds saved long labels. Resolve by immutable concept ID,
+          // strip unknown entries and copy exactly the visible selection.
+          const selectedIds = new Set(load().filter(s => typeof s === 'string').map(s => s.split(' ')[0]));
+          let current = options.filter(v => selectedIds.has(v.split(' ')[0]));
+          const select = picks => {
+            current = picks;
+            save(current);
+            syncUI(current);
+          };
+          syncUI(current);
+
+          const seedStatus = document.getElementById('nc12SeedStatus');
+          fetch('./assets/voidwalker/collab_review_board.json', {cache:'no-store'})
+            .then(r => {
+              if (!r.ok) throw new Error('board unavailable');
+              return r.json();
+            })
+            .then(board => {
+              const seeds = board.conceptsN12?.seedIds;
+              const known = options.map(v => v.split(' ')[0]);
+              if (!Array.isArray(seeds) || seeds.length !== 6 ||
+                  new Set(seeds).size !== 6 || !seeds.every(v => known.includes(v))) return;
+              seedStatus.textContent = '立项种子 · ' + seeds.join('、');
+              chips.forEach((ch, i) => {
+                if (!seeds.includes(known[i])) return;
+                const tag = document.createElement('span');
+                tag.className = 'nc-seed';
+                tag.textContent = '立项种子';
+                ch.prepend(tag);
+              });
+            })
+            .catch(() => { seedStatus.textContent = '评审板离线 · 立项名单未核对'; });
           for (const ch of chips) {
             ch.querySelector('input').addEventListener('change', () => {
               const picks = chips.filter((c) => c.querySelector('input').checked).map((c) => c.querySelector('input').value);
-              save(picks);
-              syncUI(picks);
+              select(picks);
             });
           }
-          clearBtn?.addEventListener('click', () => { save([]); syncUI([]); });
+          clearBtn?.addEventListener('click', () => select([]));
           copyBtn?.addEventListener('click', async () => {
-            const picks = load();
+            const picks = current;
             const txt = picks.length ? '我从 N-01～N-12 高定都市异能新角色里挑了：' + picks.join('，') : '暂未勾选 N-01～N-12 高定新角色。';
             try {
               await navigator.clipboard.writeText(txt);
