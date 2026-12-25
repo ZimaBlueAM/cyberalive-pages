@@ -1,0 +1,38 @@
+{
+  "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=139.69781,35.65703,139.70340,35.66185",
+  "bounds": {
+    "minLat": 35.65703,
+    "maxLat": 35.66185,
+    "minLon": 139.69781,
+    "maxLon": 139.7034
+  },
+  "data": "/assets/voidwalker/osm/shibuya-walk.json",
+  "metadata": "/assets/voidwalker/osm/shibuya-walk.source.json",
+  "attribution": "© OpenStreetMap contributors",
+  "copyright": "https://www.openstreetmap.org/copyright",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "licenseName": "Open Database License (ODbL) 1.0",
+  "sourceSha256": "d5d1144e03aa16d8418e57fff4c096f3e2c72f1e7331ba5edfcd6b5a06b70de5",
+  "core": {
+    "path": "/assets/voidwalker/osm/shibuya.json",
+    "metadata": "/assets/voidwalker/osm/shibuya.source.json",
+    "sha256": "ef23f50e4a3c7b076e3c098ca8c967a287f900d59001c4e2f27f9ff8c18bcc88"
+  },
+  "sha256": "779788a3dcb8f754faedf340c1f66b9162567b0abb02b3e20bea2bef900fc603",
+  "sourceElements": 10083,
+  "tool": "tools/voidwalker-assets/bake-shibuya-walk.ts",
+  "description": "This derived database is available under ODbL 1.0 independently of the game. Retain WGS84 way geometry, surface-level buildings and roads, and original amenity-node levels and access. Amenity nodes are observations, not all entrances. Exclude indoor paths, bridges and raised structures. No personal account metadata. Core buildings and road profiles take precedence. For a road that leaves and re-enters, retain the intervening vertices. Newly inferred facades, heights, pavement and access are designs.",
+  "classification": {
+    "buildings": 416,
+    "coreBuildings": 89,
+    "roads": 440,
+    "coreRoads": 170,
+    "extendedCoreRoads": 18,
+    "parks": 13,
+    "water": 0,
+    "namedPois": 360,
+    "placeNodes": 874,
+    "entranceNodes": 19,
+    "crossingWays": 69
+  }
+}

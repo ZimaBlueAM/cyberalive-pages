@@ -1,0 +1,56 @@
+{
+  "attribution": "Made with Natural Earth",
+  "license": "Public domain",
+  "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "scope": "Generalised 1:10m land and inland water, ice, selected physical regions and urban footprints. No address, structure or land ownership data. Use only where the street survey is absent.",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_urban_areas.geojson",
+      "sha256": "5136ffd816a9b28c0f295e6797b4c03eaa421be80d78b90f542db4a932dd4497",
+      "features": 11878,
+      "included": 11878
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_regions_polys.geojson",
+      "sha256": "b7b26e50ea917d3696aec87f932def2bf5f890f5770e441d59c162c6f4c92a77",
+      "features": 1047,
+      "included": 362
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson",
+      "sha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416",
+      "features": 11,
+      "included": 10
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson",
+      "sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9",
+      "features": 1355,
+      "included": 1355
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_glaciated_areas.geojson",
+      "sha256": "04fd2303d5f0ece2cf482af19d06731d745db9690501d7b0a2a4b7fe23a7726f",
+      "features": 1886,
+      "included": 1886
+    }
+  ],
+  "roles": [
+    "land",
+    "lake",
+    "ice",
+    "town",
+    "desert",
+    "mountain",
+    "plateau",
+    "wetland",
+    "tundra"
+  ],
+  "step": 10,
+  "pad": 0.1,
+  "unitsPerDegree": 100000,
+  "bins": 648,
+  "files": 468,
+  "bytes": 6229729,
+  "largest": 177356
+}
