@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#090e14" />
+    <meta name="apple-mobile-web-app-title" content="Voidwalker" />
+    
+    
+    
+    <title>城市地图 · r1026</title>
+<base href="/assets/worldmap/p7d6a9fe5dc99349f5b8a/">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="same-origin">
+<script>
+(()=>{
+ const q=new URLSearchParams(location.search);
+ if(!q.has('autostart')){
+    const start=new URLSearchParams('autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=gps&lat=35.661019&lon=139.702429&streetParts=1');
+    for(const [k,v] of start)if(!q.has(k))q.set(k,v);
+    history.replaceState(null,'',location.pathname+'?'+q+location.hash);
+ }
+ // Private, in-memory storage. The preview build directs its own save code
+ // here. The real origin's Storage objects and other tabs are untouched.
+ function temporaryStore(){
+    const rows=new Map();
+    return {
+      get length(){return rows.size},
+      key:n=>Array.from(rows.keys())[n]??null,
+      getItem:key=>rows.get(String(key))??null,
+      setItem:(key,value)=>{rows.set(String(key),String(value))},
+      removeItem:key=>{rows.delete(String(key))},
+      clear:()=>rows.clear()
+    };
+ }
+ window.__mapLocal=temporaryStore();window.__mapSession=temporaryStore();
+})();
+</script>
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-drag: none;
+      }
+      html,
+      body,
+      #root {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: var(--app-h, 100lvh);
+        min-height: 100%;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 34%, #16222d 0%, #080c12 74%);
+        overscroll-behavior: none;
+        touch-action: manipulation;
+      }
+      canvas.pixel-crisp {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        touch-action: none;
+      }
+      @keyframes vwBootPulse {
+        0%, 100% { opacity: 0.48; transform: scale(0.98); }
+        50% { opacity: 0.96; transform: scale(1.02); }
+      }
+      .vw-boot-crest {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        color: #eec98d;
+        font-family: "Songti SC", "STSong", Georgia, serif;
+      }
+      .vw-boot-crest svg {
+        animation: vwBootPulse 1.8s ease-in-out infinite;
+        filter: drop-shadow(0 4px 18px rgba(238, 201, 141, 0.25));
+      }
+      .vw-boot-crest span {
+        font-size: 12px;
+        letter-spacing: 0.34em;
+        padding-left: 0.34em;
+        color: #9fb0ba;
+      }
+    </style>
+    <script>
+      (function () {
+        function syncAppHeight() {
+          var standalone =
+            window.navigator.standalone === true ||
+            (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+          var h = window.innerHeight;
+          if (standalone && window.screen) {
+            var portrait = window.innerHeight >= window.innerWidth;
+            var full = portrait
+              ? Math.max(window.screen.height, window.screen.width)
+              : Math.min(window.screen.height, window.screen.width);
+            if (full > h) h = full;
+          }
+          document.documentElement.style.setProperty("--app-h", h + "px");
+        }
+        syncAppHeight();
+        window.addEventListener("resize", syncAppHeight);
+        window.addEventListener("orientationchange", function () {
+          setTimeout(syncAppHeight, 80);
+          setTimeout(syncAppHeight, 260);
+        });
+      })();
+    </script>
+    <script type="importmap">{"imports":{"/assets/worldmap/r1026/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/r1026/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/r1026/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/r1026/assets/motionRehearsal.js":"/assets/worldmap/p36f4c0a93129bb132921/assets/motionRehearsal.js","/assets/worldmap/r1026/assets/combatAudio.js":"/assets/worldmap/pfbbc431fed06a45f6dea/assets/combatAudio.js","/assets/worldmap/r1026/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/r1026/assets/groundedLocomotion.js":"/assets/worldmap/pbad10e0c2e16a1cc0f85/assets/groundedLocomotion.js","/assets/worldmap/r1026/assets/locomotionPersonas.js":"/assets/worldmap/p63bdd31d56698ee54e6e/assets/locomotionPersonas.js","/assets/worldmap/r1026/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/r1026/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/r1026/assets/realtimeHandDrawnGlb.js":"/assets/worldmap/p04a193fc49cac2b9a6e6/assets/realtimeHandDrawnGlb.js","/assets/worldmap/r1026/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/r1026/assets/firearmVirtualHandsOverlay.js":"/assets/worldmap/p29936cdcdc165dcc72e1/assets/firearmVirtualHandsOverlay.js","/assets/worldmap/r1026/assets/mqtt.esm.js":"/assets/worldmap/p9a91f50d0f7e0d3aefc4/assets/mqtt.esm.js","/assets/worldmap/r1026/assets/ArenaPwaShell.js":"/assets/worldmap/pa6cf9ac6b245578d6230/assets/ArenaPwaShell.js","/assets/worldmap/r1026/assets/CompanyAtlas.js":"/assets/worldmap/p15abf1f9792015d35552/assets/CompanyAtlas.js","/assets/worldmap/r1026/assets/Gate0LingWorkbench.js":"/assets/worldmap/p8db448e2fcf4236dc4ff/assets/Gate0LingWorkbench.js","/assets/worldmap/r1026/assets/CyberFirearmBench.js":"/assets/worldmap/paecc018743165b8084ad/assets/CyberFirearmBench.js","/assets/worldmap/r1026/assets/HexCityBuilderWorkbench.js":"/assets/worldmap/pa2c199e79e2ce8530993/assets/HexCityBuilderWorkbench.js","/assets/worldmap/r1026/assets/ShanghaiAssetWorkbench.js":"/assets/worldmap/pa964d3cdcc13c83b36b3/assets/ShanghaiAssetWorkbench.js","/assets/worldmap/p542ae7e6155f6efc209b/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p542ae7e6155f6efc209b/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/p542ae7e6155f6efc209b/assets/cohabitationNicheEmergence.js":"/assets/worldmap/p53b84977ab90af8674d9/assets/cohabitationNicheEmergence.js","/assets/worldmap/p542ae7e6155f6efc209b/assets/ProductionPipelineHub.js":"/assets/worldmap/p9b09f19cc4aee36a69c2/assets/ProductionPipelineHub.js","/assets/worldmap/p542ae7e6155f6efc209b/assets/JinganWindowLab.js":"/assets/worldmap/pea868381a0b43aa4ccf5/assets/JinganWindowLab.js","/assets/worldmap/p542ae7e6155f6efc209b/assets/AnfuLab.js":"/assets/worldmap/pbe356c0411870c18fbb6/assets/AnfuLab.js","/assets/worldmap/p542ae7e6155f6efc209b/assets/Gate0LingWorkbench.js":"/assets/worldmap/p8db448e2fcf4236dc4ff/assets/Gate0LingWorkbench.js","/assets/worldmap/p542ae7e6155f6efc209b/assets/CyberFirearmBench.js":"/assets/worldmap/paecc018743165b8084ad/assets/CyberFirearmBench.js","/assets/worldmap/p542ae7e6155f6efc209b/assets/CompanyAtlas.js":"/assets/worldmap/p15abf1f9792015d35552/assets/CompanyAtlas.js","/assets/worldmap/p542ae7e6155f6efc209b/assets/ShanghaiAssetWorkbench.js":"/assets/worldmap/pa964d3cdcc13c83b36b3/assets/ShanghaiAssetWorkbench.js","/assets/worldmap/p542ae7e6155f6efc209b/assets/FirearmMotionCouplingWorkbench.js":"/assets/worldmap/p25c6f4de5fa154cebf55/assets/FirearmMotionCouplingWorkbench.js","/assets/worldmap/p542ae7e6155f6efc209b/assets/FashionCrossRigWorkbench.js":"/assets/worldmap/p572af35e1323df1601f8/assets/FashionCrossRigWorkbench.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/shanghaiJinganSlice.js":"/assets/worldmap/p89a3667063bf964fb21c/assets/shanghaiJinganSlice.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/perspectiveCameraRig.js":"/assets/worldmap/p80eaeac33ccd4c273388/assets/perspectiveCameraRig.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/liveCarryPostureRenderer.js":"/assets/worldmap/p20be0566a450e3e25311/assets/liveCarryPostureRenderer.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/index-main.js":"/assets/worldmap/r1026/assets/index-main.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/companySkills.js":"/assets/worldmap/pc2b980b0aa0b46896e17/assets/companySkills.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/motionRehearsal.js":"/assets/worldmap/p36f4c0a93129bb132921/assets/motionRehearsal.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/worldSeedTelemetry.js":"/assets/worldmap/p0c5b8105f035099c3122/assets/worldSeedTelemetry.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/combatAudio.js":"/assets/worldmap/pfbbc431fed06a45f6dea/assets/combatAudio.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/snappyTiming.js":"/assets/worldmap/pd588f2c60861cb11d354/assets/snappyTiming.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/hexCityRenderer.js":"/assets/worldmap/pd360bbb7f8e1f6f84d27/assets/hexCityRenderer.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/shanghaiAnfuBespokeAssets.js":"/assets/worldmap/p337c8d104cdb08783ee5/assets/shanghaiAnfuBespokeAssets.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/shanghaiUrbanProps.js":"/assets/worldmap/p0bef1a366dcbfc97d340/assets/shanghaiUrbanProps.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/weaponCharacterHandshake.js":"/assets/worldmap/paa4b4cc7a63250e383b1/assets/weaponCharacterHandshake.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/autoFireController.js":"/assets/worldmap/pfa42d7d159a497c8b9d2/assets/autoFireController.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/groundedLocomotion.js":"/assets/worldmap/pbad10e0c2e16a1cc0f85/assets/groundedLocomotion.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/locomotionPersonas.js":"/assets/worldmap/p63bdd31d56698ee54e6e/assets/locomotionPersonas.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/proceduralStreetTrees.js":"/assets/worldmap/p991973de2b6058c1935b/assets/proceduralStreetTrees.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/shibuya-street.generated.js":"/assets/worldmap/p352a4b9443607ffab581/assets/shibuya-street.generated.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/window-stock.generated.js":"/assets/worldmap/p5e8e3dd6501934cafa38/assets/window-stock.generated.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/shibuya-facade.generated.js":"/assets/worldmap/p953c7bd52a830f7856c6/assets/shibuya-facade.generated.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/urbanRegion.js":"/assets/worldmap/p6f73c42411013715b8b8/assets/urbanRegion.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/geoRoamingWindow.js":"/assets/worldmap/p49c4f79d34b590a66ff8/assets/geoRoamingWindow.js","/assets/worldmap/pa6cf9ac6b245578d6230/assets/ShanghaiAtlas.js":"/assets/worldmap/p92d8b32ca2a1f0665725/assets/ShanghaiAtlas.js","/assets/worldmap/p15abf1f9792015d35552/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/p15abf1f9792015d35552/assets/companySkills.js":"/assets/worldmap/pc2b980b0aa0b46896e17/assets/companySkills.js","/assets/worldmap/p15abf1f9792015d35552/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p15abf1f9792015d35552/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/p15abf1f9792015d35552/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/p15abf1f9792015d35552/assets/motionRehearsal.js":"/assets/worldmap/p36f4c0a93129bb132921/assets/motionRehearsal.js","/assets/worldmap/p15abf1f9792015d35552/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/p15abf1f9792015d35552/assets/perspectiveCameraRig.js":"/assets/worldmap/p80eaeac33ccd4c273388/assets/perspectiveCameraRig.js","/assets/worldmap/p15abf1f9792015d35552/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/p15abf1f9792015d35552/assets/cohabitationNicheEmergence.js":"/assets/worldmap/p53b84977ab90af8674d9/assets/cohabitationNicheEmergence.js","/assets/worldmap/p15abf1f9792015d35552/assets/worldSeedTelemetry.js":"/assets/worldmap/p0c5b8105f035099c3122/assets/worldSeedTelemetry.js","/assets/worldmap/p15abf1f9792015d35552/assets/snappyTiming.js":"/assets/worldmap/pd588f2c60861cb11d354/assets/snappyTiming.js","/assets/worldmap/p15abf1f9792015d35552/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/p15abf1f9792015d35552/assets/realtimeHandDrawnGlb.js":"/assets/worldmap/p04a193fc49cac2b9a6e6/assets/realtimeHandDrawnGlb.js","/assets/worldmap/p15abf1f9792015d35552/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/p15abf1f9792015d35552/assets/firearmVirtualHandsOverlay.js":"/assets/worldmap/p29936cdcdc165dcc72e1/assets/firearmVirtualHandsOverlay.js","/assets/worldmap/p8db448e2fcf4236dc4ff/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/p8db448e2fcf4236dc4ff/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p8db448e2fcf4236dc4ff/assets/realtimeHandDrawnGlb.js":"/assets/worldmap/p04a193fc49cac2b9a6e6/assets/realtimeHandDrawnGlb.js","/assets/worldmap/p8db448e2fcf4236dc4ff/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/p8db448e2fcf4236dc4ff/assets/firearmVirtualHandsOverlay.js":"/assets/worldmap/p29936cdcdc165dcc72e1/assets/firearmVirtualHandsOverlay.js","/assets/worldmap/paecc018743165b8084ad/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/paecc018743165b8084ad/assets/combatAudio.js":"/assets/worldmap/pfbbc431fed06a45f6dea/assets/combatAudio.js","/assets/worldmap/paecc018743165b8084ad/assets/autoFireController.js":"/assets/worldmap/pfa42d7d159a497c8b9d2/assets/autoFireController.js","/assets/worldmap/paecc018743165b8084ad/assets/cyberFirearm3dTurntable.js":"/assets/worldmap/p33b2dc6352523f8966b2/assets/cyberFirearm3dTurntable.js","/assets/worldmap/paecc018743165b8084ad/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/paecc018743165b8084ad/assets/firearmVirtualHandsOverlay.js":"/assets/worldmap/p29936cdcdc165dcc72e1/assets/firearmVirtualHandsOverlay.js","/assets/worldmap/paecc018743165b8084ad/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/paecc018743165b8084ad/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/hexCityRenderer.js":"/assets/worldmap/pd360bbb7f8e1f6f84d27/assets/hexCityRenderer.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/realtimeHandDrawnGlb.js":"/assets/worldmap/p04a193fc49cac2b9a6e6/assets/realtimeHandDrawnGlb.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/firearmVirtualHandsOverlay.js":"/assets/worldmap/p29936cdcdc165dcc72e1/assets/firearmVirtualHandsOverlay.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/perspectiveCameraRig.js":"/assets/worldmap/p80eaeac33ccd4c273388/assets/perspectiveCameraRig.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/cohabitationNicheEmergence.js":"/assets/worldmap/p53b84977ab90af8674d9/assets/cohabitationNicheEmergence.js","/assets/worldmap/pa2c199e79e2ce8530993/assets/shanghaiUrbanProps.js":"/assets/worldmap/p0bef1a366dcbfc97d340/assets/shanghaiUrbanProps.js","/assets/worldmap/pa964d3cdcc13c83b36b3/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/pa964d3cdcc13c83b36b3/assets/shanghaiUrbanProps.js":"/assets/worldmap/p0bef1a366dcbfc97d340/assets/shanghaiUrbanProps.js","/assets/worldmap/pa964d3cdcc13c83b36b3/assets/shanghaiAnfuBespokeAssets.js":"/assets/worldmap/p337c8d104cdb08783ee5/assets/shanghaiAnfuBespokeAssets.js","/assets/worldmap/pa964d3cdcc13c83b36b3/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/pc4db543248d7a8316344/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/pc060b2c8978dbd4f8160/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/pc060b2c8978dbd4f8160/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/pc060b2c8978dbd4f8160/assets/realtimeHandDrawnGlb.js":"/assets/worldmap/p04a193fc49cac2b9a6e6/assets/realtimeHandDrawnGlb.js","/assets/worldmap/p36f4c0a93129bb132921/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/p36f4c0a93129bb132921/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p36f4c0a93129bb132921/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/pfbbc431fed06a45f6dea/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/p63bdd31d56698ee54e6e/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p8cb8cd520edf26f26d90/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/p04a193fc49cac2b9a6e6/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p04a193fc49cac2b9a6e6/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/p04a193fc49cac2b9a6e6/assets/firearmVirtualHandsOverlay.js":"/assets/worldmap/p29936cdcdc165dcc72e1/assets/firearmVirtualHandsOverlay.js","/assets/worldmap/p29936cdcdc165dcc72e1/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/realtimeHandDrawnGlb.js":"/assets/worldmap/p04a193fc49cac2b9a6e6/assets/realtimeHandDrawnGlb.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/cyberFirearm3dTurntable.js":"/assets/worldmap/p33b2dc6352523f8966b2/assets/cyberFirearm3dTurntable.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/worldSeedTelemetry.js":"/assets/worldmap/p0c5b8105f035099c3122/assets/worldSeedTelemetry.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/perspectiveCameraRig.js":"/assets/worldmap/p80eaeac33ccd4c273388/assets/perspectiveCameraRig.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/cohabitationNicheEmergence.js":"/assets/worldmap/p53b84977ab90af8674d9/assets/cohabitationNicheEmergence.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/lab-main.js":"/assets/worldmap/p542ae7e6155f6efc209b/assets/lab-main.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/cn_urban_d5_riverside_24h_neon.scene.js":"/assets/worldmap/p26ff58a3d760cf090ade/assets/cn_urban_d5_riverside_24h_neon.scene.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/firearmVirtualHandsOverlay.js":"/assets/worldmap/p29936cdcdc165dcc72e1/assets/firearmVirtualHandsOverlay.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/snappyTiming.js":"/assets/worldmap/pd588f2c60861cb11d354/assets/snappyTiming.js","/assets/worldmap/p9b09f19cc4aee36a69c2/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/pea868381a0b43aa4ccf5/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/pea868381a0b43aa4ccf5/assets/shanghaiJinganSlice.js":"/assets/worldmap/p89a3667063bf964fb21c/assets/shanghaiJinganSlice.js","/assets/worldmap/pea868381a0b43aa4ccf5/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/pea868381a0b43aa4ccf5/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/pea868381a0b43aa4ccf5/assets/anfuTraffic.js":"/assets/worldmap/p7f81c6890f1d5d6ee26e/assets/anfuTraffic.js","/assets/worldmap/pea868381a0b43aa4ccf5/assets/proceduralStreetTrees.js":"/assets/worldmap/p991973de2b6058c1935b/assets/proceduralStreetTrees.js","/assets/worldmap/pea868381a0b43aa4ccf5/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/pea868381a0b43aa4ccf5/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/pea868381a0b43aa4ccf5/assets/shanghaiUrbanProps.js":"/assets/worldmap/p0bef1a366dcbfc97d340/assets/shanghaiUrbanProps.js","/assets/worldmap/pea868381a0b43aa4ccf5/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/pea868381a0b43aa4ccf5/assets/cohabitationNicheEmergence.js":"/assets/worldmap/p53b84977ab90af8674d9/assets/cohabitationNicheEmergence.js","/assets/worldmap/pea868381a0b43aa4ccf5/assets/groundedLocomotion.js":"/assets/worldmap/pbad10e0c2e16a1cc0f85/assets/groundedLocomotion.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/liveCarryPostureRenderer.js":"/assets/worldmap/p20be0566a450e3e25311/assets/liveCarryPostureRenderer.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/shanghaiJinganSlice.js":"/assets/worldmap/p89a3667063bf964fb21c/assets/shanghaiJinganSlice.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/anfuTraffic.js":"/assets/worldmap/p7f81c6890f1d5d6ee26e/assets/anfuTraffic.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/perspectiveCameraRig.js":"/assets/worldmap/p80eaeac33ccd4c273388/assets/perspectiveCameraRig.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/realtimeHandDrawnGlb.js":"/assets/worldmap/p04a193fc49cac2b9a6e6/assets/realtimeHandDrawnGlb.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/firearmVirtualHandsOverlay.js":"/assets/worldmap/p29936cdcdc165dcc72e1/assets/firearmVirtualHandsOverlay.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/cohabitationNicheEmergence.js":"/assets/worldmap/p53b84977ab90af8674d9/assets/cohabitationNicheEmergence.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/shanghaiAnfuBespokeAssets.js":"/assets/worldmap/p337c8d104cdb08783ee5/assets/shanghaiAnfuBespokeAssets.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/shanghaiUrbanProps.js":"/assets/worldmap/p0bef1a366dcbfc97d340/assets/shanghaiUrbanProps.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/hexCityRenderer.js":"/assets/worldmap/pd360bbb7f8e1f6f84d27/assets/hexCityRenderer.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/cn_urban_d5_riverside_24h_neon.scene.js":"/assets/worldmap/p26ff58a3d760cf090ade/assets/cn_urban_d5_riverside_24h_neon.scene.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/locomotionPersonas.js":"/assets/worldmap/p63bdd31d56698ee54e6e/assets/locomotionPersonas.js","/assets/worldmap/pbe356c0411870c18fbb6/assets/groundedLocomotion.js":"/assets/worldmap/pbad10e0c2e16a1cc0f85/assets/groundedLocomotion.js","/assets/worldmap/p25c6f4de5fa154cebf55/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/p25c6f4de5fa154cebf55/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/p25c6f4de5fa154cebf55/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p25c6f4de5fa154cebf55/assets/groundedLocomotion.js":"/assets/worldmap/pbad10e0c2e16a1cc0f85/assets/groundedLocomotion.js","/assets/worldmap/p25c6f4de5fa154cebf55/assets/weaponCharacterHandshake.js":"/assets/worldmap/paa4b4cc7a63250e383b1/assets/weaponCharacterHandshake.js","/assets/worldmap/p25c6f4de5fa154cebf55/assets/locomotionPersonas.js":"/assets/worldmap/p63bdd31d56698ee54e6e/assets/locomotionPersonas.js","/assets/worldmap/p25c6f4de5fa154cebf55/assets/snappyTiming.js":"/assets/worldmap/pd588f2c60861cb11d354/assets/snappyTiming.js","/assets/worldmap/p572af35e1323df1601f8/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/p572af35e1323df1601f8/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p6f73c42411013715b8b8/assets/shanghaiJinganSlice.js":"/assets/worldmap/p89a3667063bf964fb21c/assets/shanghaiJinganSlice.js","/assets/worldmap/p6f73c42411013715b8b8/assets/ArenaPwaShell.js":"/assets/worldmap/pa6cf9ac6b245578d6230/assets/ArenaPwaShell.js","/assets/worldmap/p6f73c42411013715b8b8/assets/streetSeam.js":"/assets/worldmap/p5542520590692928c73c/assets/streetSeam.js","/assets/worldmap/p6f73c42411013715b8b8/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/p6f73c42411013715b8b8/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/p6f73c42411013715b8b8/assets/shanghaiUrbanProps.js":"/assets/worldmap/p0bef1a366dcbfc97d340/assets/shanghaiUrbanProps.js","/assets/worldmap/p6f73c42411013715b8b8/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p6f73c42411013715b8b8/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/p6f73c42411013715b8b8/assets/perspectiveCameraRig.js":"/assets/worldmap/p80eaeac33ccd4c273388/assets/perspectiveCameraRig.js","/assets/worldmap/p6f73c42411013715b8b8/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/p6f73c42411013715b8b8/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/p6f73c42411013715b8b8/assets/realtimeHandDrawnGlb.js":"/assets/worldmap/p04a193fc49cac2b9a6e6/assets/realtimeHandDrawnGlb.js","/assets/worldmap/p6f73c42411013715b8b8/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/p6f73c42411013715b8b8/assets/firearmVirtualHandsOverlay.js":"/assets/worldmap/p29936cdcdc165dcc72e1/assets/firearmVirtualHandsOverlay.js","/assets/worldmap/p6f73c42411013715b8b8/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/p6f73c42411013715b8b8/assets/cohabitationNicheEmergence.js":"/assets/worldmap/p53b84977ab90af8674d9/assets/cohabitationNicheEmergence.js","/assets/worldmap/p6f73c42411013715b8b8/assets/liveCarryPostureRenderer.js":"/assets/worldmap/p20be0566a450e3e25311/assets/liveCarryPostureRenderer.js","/assets/worldmap/p6f73c42411013715b8b8/assets/shanghaiAnfuBespokeAssets.js":"/assets/worldmap/p337c8d104cdb08783ee5/assets/shanghaiAnfuBespokeAssets.js","/assets/worldmap/p6f73c42411013715b8b8/assets/hexCityRenderer.js":"/assets/worldmap/pd360bbb7f8e1f6f84d27/assets/hexCityRenderer.js","/assets/worldmap/p6f73c42411013715b8b8/assets/cn_urban_d5_riverside_24h_neon.scene.js":"/assets/worldmap/p26ff58a3d760cf090ade/assets/cn_urban_d5_riverside_24h_neon.scene.js","/assets/worldmap/p6f73c42411013715b8b8/assets/locomotionPersonas.js":"/assets/worldmap/p63bdd31d56698ee54e6e/assets/locomotionPersonas.js","/assets/worldmap/p6f73c42411013715b8b8/assets/index-main.js":"/assets/worldmap/r1026/assets/index-main.js","/assets/worldmap/p6f73c42411013715b8b8/assets/motionRehearsal.js":"/assets/worldmap/p36f4c0a93129bb132921/assets/motionRehearsal.js","/assets/worldmap/p6f73c42411013715b8b8/assets/combatAudio.js":"/assets/worldmap/pfbbc431fed06a45f6dea/assets/combatAudio.js","/assets/worldmap/p6f73c42411013715b8b8/assets/groundedLocomotion.js":"/assets/worldmap/pbad10e0c2e16a1cc0f85/assets/groundedLocomotion.js","/assets/worldmap/p6f73c42411013715b8b8/assets/companySkills.js":"/assets/worldmap/pc2b980b0aa0b46896e17/assets/companySkills.js","/assets/worldmap/p6f73c42411013715b8b8/assets/worldSeedTelemetry.js":"/assets/worldmap/p0c5b8105f035099c3122/assets/worldSeedTelemetry.js","/assets/worldmap/p6f73c42411013715b8b8/assets/snappyTiming.js":"/assets/worldmap/pd588f2c60861cb11d354/assets/snappyTiming.js","/assets/worldmap/p6f73c42411013715b8b8/assets/weaponCharacterHandshake.js":"/assets/worldmap/paa4b4cc7a63250e383b1/assets/weaponCharacterHandshake.js","/assets/worldmap/p6f73c42411013715b8b8/assets/autoFireController.js":"/assets/worldmap/pfa42d7d159a497c8b9d2/assets/autoFireController.js","/assets/worldmap/p6f73c42411013715b8b8/assets/proceduralStreetTrees.js":"/assets/worldmap/p991973de2b6058c1935b/assets/proceduralStreetTrees.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/shanghaiJinganSlice.js":"/assets/worldmap/p89a3667063bf964fb21c/assets/shanghaiJinganSlice.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/streetSeam.js":"/assets/worldmap/p5542520590692928c73c/assets/streetSeam.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/ArenaPwaShell.js":"/assets/worldmap/pa6cf9ac6b245578d6230/assets/ArenaPwaShell.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/shanghaiUrbanProps.js":"/assets/worldmap/p0bef1a366dcbfc97d340/assets/shanghaiUrbanProps.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/perspectiveCameraRig.js":"/assets/worldmap/p80eaeac33ccd4c273388/assets/perspectiveCameraRig.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/realtimeHandDrawnGlb.js":"/assets/worldmap/p04a193fc49cac2b9a6e6/assets/realtimeHandDrawnGlb.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/firearmVirtualHandsOverlay.js":"/assets/worldmap/p29936cdcdc165dcc72e1/assets/firearmVirtualHandsOverlay.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/cohabitationNicheEmergence.js":"/assets/worldmap/p53b84977ab90af8674d9/assets/cohabitationNicheEmergence.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/liveCarryPostureRenderer.js":"/assets/worldmap/p20be0566a450e3e25311/assets/liveCarryPostureRenderer.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/shanghaiAnfuBespokeAssets.js":"/assets/worldmap/p337c8d104cdb08783ee5/assets/shanghaiAnfuBespokeAssets.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/hexCityRenderer.js":"/assets/worldmap/pd360bbb7f8e1f6f84d27/assets/hexCityRenderer.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/cn_urban_d5_riverside_24h_neon.scene.js":"/assets/worldmap/p26ff58a3d760cf090ade/assets/cn_urban_d5_riverside_24h_neon.scene.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/locomotionPersonas.js":"/assets/worldmap/p63bdd31d56698ee54e6e/assets/locomotionPersonas.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/index-main.js":"/assets/worldmap/r1026/assets/index-main.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/motionRehearsal.js":"/assets/worldmap/p36f4c0a93129bb132921/assets/motionRehearsal.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/combatAudio.js":"/assets/worldmap/pfbbc431fed06a45f6dea/assets/combatAudio.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/groundedLocomotion.js":"/assets/worldmap/pbad10e0c2e16a1cc0f85/assets/groundedLocomotion.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/companySkills.js":"/assets/worldmap/pc2b980b0aa0b46896e17/assets/companySkills.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/worldSeedTelemetry.js":"/assets/worldmap/p0c5b8105f035099c3122/assets/worldSeedTelemetry.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/snappyTiming.js":"/assets/worldmap/pd588f2c60861cb11d354/assets/snappyTiming.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/weaponCharacterHandshake.js":"/assets/worldmap/paa4b4cc7a63250e383b1/assets/weaponCharacterHandshake.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/autoFireController.js":"/assets/worldmap/pfa42d7d159a497c8b9d2/assets/autoFireController.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/proceduralStreetTrees.js":"/assets/worldmap/p991973de2b6058c1935b/assets/proceduralStreetTrees.js","/assets/worldmap/p49c4f79d34b590a66ff8/assets/urbanRegion.js":"/assets/worldmap/p6f73c42411013715b8b8/assets/urbanRegion.js","/assets/worldmap/p89a3667063bf964fb21c/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/p89a3667063bf964fb21c/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/p89a3667063bf964fb21c/assets/shanghaiUrbanProps.js":"/assets/worldmap/p0bef1a366dcbfc97d340/assets/shanghaiUrbanProps.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/vendor-react.js":"/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/urbanRegion.js":"/assets/worldmap/p6f73c42411013715b8b8/assets/urbanRegion.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/shanghaiJinganSlice.js":"/assets/worldmap/p89a3667063bf964fb21c/assets/shanghaiJinganSlice.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/shanghaiUrbanProps.js":"/assets/worldmap/p0bef1a366dcbfc97d340/assets/shanghaiUrbanProps.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/ArenaPwaShell.js":"/assets/worldmap/pa6cf9ac6b245578d6230/assets/ArenaPwaShell.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/perspectiveCameraRig.js":"/assets/worldmap/p80eaeac33ccd4c273388/assets/perspectiveCameraRig.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/realtimeHandDrawnGlb.js":"/assets/worldmap/p04a193fc49cac2b9a6e6/assets/realtimeHandDrawnGlb.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/firearmVirtualHandsOverlay.js":"/assets/worldmap/p29936cdcdc165dcc72e1/assets/firearmVirtualHandsOverlay.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/cohabitationNicheEmergence.js":"/assets/worldmap/p53b84977ab90af8674d9/assets/cohabitationNicheEmergence.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/liveCarryPostureRenderer.js":"/assets/worldmap/p20be0566a450e3e25311/assets/liveCarryPostureRenderer.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/shanghaiAnfuBespokeAssets.js":"/assets/worldmap/p337c8d104cdb08783ee5/assets/shanghaiAnfuBespokeAssets.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/hexCityRenderer.js":"/assets/worldmap/pd360bbb7f8e1f6f84d27/assets/hexCityRenderer.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/cn_urban_d5_riverside_24h_neon.scene.js":"/assets/worldmap/p26ff58a3d760cf090ade/assets/cn_urban_d5_riverside_24h_neon.scene.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/locomotionPersonas.js":"/assets/worldmap/p63bdd31d56698ee54e6e/assets/locomotionPersonas.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/index-main.js":"/assets/worldmap/r1026/assets/index-main.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/motionRehearsal.js":"/assets/worldmap/p36f4c0a93129bb132921/assets/motionRehearsal.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/combatAudio.js":"/assets/worldmap/pfbbc431fed06a45f6dea/assets/combatAudio.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/groundedLocomotion.js":"/assets/worldmap/pbad10e0c2e16a1cc0f85/assets/groundedLocomotion.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/companySkills.js":"/assets/worldmap/pc2b980b0aa0b46896e17/assets/companySkills.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/worldSeedTelemetry.js":"/assets/worldmap/p0c5b8105f035099c3122/assets/worldSeedTelemetry.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/snappyTiming.js":"/assets/worldmap/pd588f2c60861cb11d354/assets/snappyTiming.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/weaponCharacterHandshake.js":"/assets/worldmap/paa4b4cc7a63250e383b1/assets/weaponCharacterHandshake.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/autoFireController.js":"/assets/worldmap/pfa42d7d159a497c8b9d2/assets/autoFireController.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/proceduralStreetTrees.js":"/assets/worldmap/p991973de2b6058c1935b/assets/proceduralStreetTrees.js","/assets/worldmap/p92d8b32ca2a1f0665725/assets/streetSeam.js":"/assets/worldmap/p5542520590692928c73c/assets/streetSeam.js","/assets/worldmap/p80eaeac33ccd4c273388/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/p80eaeac33ccd4c273388/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/p80eaeac33ccd4c273388/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/p80eaeac33ccd4c273388/assets/cohabitationNicheEmergence.js":"/assets/worldmap/p53b84977ab90af8674d9/assets/cohabitationNicheEmergence.js","/assets/worldmap/p80eaeac33ccd4c273388/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/p80eaeac33ccd4c273388/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p10655bc6c32840fa40d3/assets/cohabitationNicheEmergence.js":"/assets/worldmap/p53b84977ab90af8674d9/assets/cohabitationNicheEmergence.js","/assets/worldmap/p20be0566a450e3e25311/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/p20be0566a450e3e25311/assets/shanghaiJinganSlice.js":"/assets/worldmap/p89a3667063bf964fb21c/assets/shanghaiJinganSlice.js","/assets/worldmap/p20be0566a450e3e25311/assets/perspectiveCameraRig.js":"/assets/worldmap/p80eaeac33ccd4c273388/assets/perspectiveCameraRig.js","/assets/worldmap/p20be0566a450e3e25311/assets/shanghaiAnfuBespokeAssets.js":"/assets/worldmap/p337c8d104cdb08783ee5/assets/shanghaiAnfuBespokeAssets.js","/assets/worldmap/p20be0566a450e3e25311/assets/shanghaiUrbanProps.js":"/assets/worldmap/p0bef1a366dcbfc97d340/assets/shanghaiUrbanProps.js","/assets/worldmap/p20be0566a450e3e25311/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/p20be0566a450e3e25311/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/p20be0566a450e3e25311/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/p20be0566a450e3e25311/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p20be0566a450e3e25311/assets/hexCityRenderer.js":"/assets/worldmap/pd360bbb7f8e1f6f84d27/assets/hexCityRenderer.js","/assets/worldmap/p20be0566a450e3e25311/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/p20be0566a450e3e25311/assets/cn_urban_d5_riverside_24h_neon.scene.js":"/assets/worldmap/p26ff58a3d760cf090ade/assets/cn_urban_d5_riverside_24h_neon.scene.js","/assets/worldmap/p20be0566a450e3e25311/assets/locomotionPersonas.js":"/assets/worldmap/p63bdd31d56698ee54e6e/assets/locomotionPersonas.js","/assets/worldmap/pc2b980b0aa0b46896e17/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/pc2b980b0aa0b46896e17/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/pc2b980b0aa0b46896e17/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/pc2b980b0aa0b46896e17/assets/jinganStreetProps.js":"/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js","/assets/worldmap/pc2b980b0aa0b46896e17/assets/perspectiveCameraRig.js":"/assets/worldmap/p80eaeac33ccd4c273388/assets/perspectiveCameraRig.js","/assets/worldmap/pc2b980b0aa0b46896e17/assets/worldSeedTelemetry.js":"/assets/worldmap/p0c5b8105f035099c3122/assets/worldSeedTelemetry.js","/assets/worldmap/pc2b980b0aa0b46896e17/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/p0c5b8105f035099c3122/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/p0c5b8105f035099c3122/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p0c5b8105f035099c3122/assets/perspectiveCameraRig.js":"/assets/worldmap/p80eaeac33ccd4c273388/assets/perspectiveCameraRig.js","/assets/worldmap/p0c5b8105f035099c3122/assets/cohabitationNicheEmergence.js":"/assets/worldmap/p53b84977ab90af8674d9/assets/cohabitationNicheEmergence.js","/assets/worldmap/p0c5b8105f035099c3122/assets/snappyTiming.js":"/assets/worldmap/pd588f2c60861cb11d354/assets/snappyTiming.js","/assets/worldmap/p0c5b8105f035099c3122/assets/companySkillTrace.js":"/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js","/assets/worldmap/p0c5b8105f035099c3122/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/p0c5b8105f035099c3122/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/pd360bbb7f8e1f6f84d27/assets/companyRenderer.js":"/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js","/assets/worldmap/pd360bbb7f8e1f6f84d27/assets/worldMetricScale.js":"/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js","/assets/worldmap/pd360bbb7f8e1f6f84d27/assets/perspectiveCameraRig.js":"/assets/worldmap/p80eaeac33ccd4c273388/assets/perspectiveCameraRig.js","/assets/worldmap/pd360bbb7f8e1f6f84d27/assets/shanghaiUrbanProps.js":"/assets/worldmap/p0bef1a366dcbfc97d340/assets/shanghaiUrbanProps.js","/assets/worldmap/p337c8d104cdb08783ee5/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p0bef1a366dcbfc97d340/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/paa4b4cc7a63250e383b1/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p991973de2b6058c1935b/assets/worldTreeBotany.js":"/assets/worldmap/p10655bc6c32840fa40d3/assets/worldTreeBotany.js","/assets/worldmap/p991973de2b6058c1935b/assets/shanghaiJinganSlice.js":"/assets/worldmap/p89a3667063bf964fb21c/assets/shanghaiJinganSlice.js","/assets/worldmap/p33b2dc6352523f8966b2/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p7f81c6890f1d5d6ee26e/assets/PlayerProfileModal.js":"/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js","/assets/worldmap/p7f81c6890f1d5d6ee26e/assets/vendor-three.js":"/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js","/assets/worldmap/p7f81c6890f1d5d6ee26e/assets/groundedLocomotion.js":"/assets/worldmap/pbad10e0c2e16a1cc0f85/assets/groundedLocomotion.js","/assets/worldmap/p7f81c6890f1d5d6ee26e/assets/shanghaiJinganSlice.js":"/assets/worldmap/p89a3667063bf964fb21c/assets/shanghaiJinganSlice.js","/assets/worldmap/p5542520590692928c73c/assets/shanghaiJinganSlice.js":"/assets/worldmap/p89a3667063bf964fb21c/assets/shanghaiJinganSlice.js"}}</script>
+<script type="module" crossorigin src="/assets/worldmap/r1026/assets/index-main.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/p3c80e97d7f2bdd9fd716/assets/vendor-react.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/pc4db543248d7a8316344/assets/PlayerProfileModal.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/p1ceb9e93d7aab33de996/assets/jinganStreetProps.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/p8cb8cd520edf26f26d90/assets/companySkillTrace.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/p88d35df1a3b27c08fc79/assets/vendor-three.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/p29936cdcdc165dcc72e1/assets/firearmVirtualHandsOverlay.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/p04a193fc49cac2b9a6e6/assets/realtimeHandDrawnGlb.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/pc060b2c8978dbd4f8160/assets/companyRenderer.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/p36f4c0a93129bb132921/assets/motionRehearsal.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/pfbbc431fed06a45f6dea/assets/combatAudio.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/pacd6a3cd1ac0825f47e9/assets/worldMetricScale.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/pbad10e0c2e16a1cc0f85/assets/groundedLocomotion.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/p63bdd31d56698ee54e6e/assets/locomotionPersonas.js">
+  </head>
+  <body>
+    <div id="root">
+      <div class="vw-boot-crest" aria-label="主境加载中">
+        <svg width="32" height="36" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true">
+          <path d="M11 0h2v4h2v2h3v4h-3V8H9v2H6V6h3V4h2zm-7 11h16v3h-2v8h2v2h-6v2h-4v-2H4v-2h2v-8H4zm4 3v8h8v-8zm3 1h2v2h1v3h-4v-3h1z" />
+        </svg>
+        <span>主境唤醒中</span>
+      </div>
+    </div>
+    
+  <style>
+#walk-tools{position:fixed;z-index:2147483620;right:max(9px,env(safe-area-inset-right));bottom:max(9px,env(safe-area-inset-bottom));font:14px/1.45 system-ui,sans-serif;color:#e1eae5;text-align:left;letter-spacing:0;touch-action:manipulation}
+#walk-tools *{box-sizing:border-box}
+#walk-tools button,#walk-tools a{font:inherit;text-decoration:none;color:inherit;display:block;text-align:left;border:1px solid #545c5f;background:#111b24f5;cursor:pointer;border-radius:4px;padding:10px;outline-offset:2px}
+#walk-tools #open-tours{margin-left:auto;font-size:12px;border-color:#918067;color:#ffe1a6;background:#0e1822ef;min-height:38px;white-space:nowrap}
+#walk-tools #open-tours span{color:#78debf;margin-right:4px}
+#walk-tools #routes{width:min(355px,93vw);max-height:calc(87dvh - 64px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:15px;border:1px solid #6f797b;background:#121d28fa;box-shadow:0 10px 40px #0006;margin-bottom:6px;border-radius:7px}
+#walk-tools h2{font:600 18px/1.5 system-ui;margin:0 0 3px}
+#walk-tools small{display:block;font-size:12px;color:#b8c2c9}
+#walk-tools p{margin:4px 0 12px;color:#9dd3c6;font-size:13px}
+#walk-tools nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+#walk-tools a[aria-current],#walk-tools a:hover,#walk-tools a:focus{border-color:#dbbd88;color:#ffe1a6;background:#282a29}
+#walk-tools .tail{display:flex;gap:6px;margin:10px 0}
+#walk-tools .tail>*{flex:auto;text-align:center}
+#walk-tools [hidden]{display:none!important}
+#walk-tools #pin-address{width:100%;font:16px system-ui;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+#walk-tools #stock-parts a{display:block;overflow-wrap:anywhere;font-size:13px;line-height:1.5;margin:4px 0;padding:8px 10px}
+#walk-tools #stock-parts small{font:11px/1.5 monospace}
+#walk-tools #pin-state{color:#aadccb}
+#walk-tools #measure-result{white-space:pre-line;color:#ffe1a6;font-variant-numeric:tabular-nums;margin-bottom:6px;user-select:text}
+#walk-tools .meter{border-top:1px solid #52616b;padding:4px 0 9px}
+#walk-tools #store-plan{margin:10px 0 12px;border:1px solid #4a615f;background:#111c26;border-radius:5px;padding:11px}
+#walk-tools #store-plan svg{display:block;width:100%;height:clamp(130px,29svh,270px);margin:10px 0}
+#walk-tools #store-plan strong{font-size:14px;color:#ffe1a6}
+#walk-tools #store-plan small{font-size:12px;color:#b8d1ce}
+#walk-tools #version{font:11px/1.5 ui-monospace,monospace}
+#walk-tools #routes{max-height:calc(100svh - 90px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}
+#walk-tools a:active,#walk-tools button:active{background:#1b4148}
+@media(max-height:560px){#walk-tools #routes{padding:9px} #walk-tools nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#walk-tools #weather-switch{position:fixed;top:calc(94px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left));right:auto;pointer-events:auto}
+#walk-tools #weather-toggle{display:flex;align-items:center;gap:7px;color:#fbdfa5;background:#10212df0;border-color:#928061;min-height:36px;padding:5px 9px;font-size:12px;letter-spacing:.04em}
+#walk-tools #weather-panel{position:absolute;top:42px;left:0;background:#101e29fb;border:1px solid #57636a;border-radius:7px;padding:12px;width:min(300px,calc(96vw - 16px));box-shadow:0 6px 24px #10212d61;max-height:calc(100svh - 155px - env(safe-area-inset-bottom,0px));overflow:auto;touch-action:pan-y}
+#walk-tools #weather-panel header{display:flex;align-items:center;justify-content:space-between}
+#walk-tools #weather-panel strong{font-size:14px;color:#feecd2;font-weight:600}
+#walk-tools #weather-panel #weather-auto{padding:5px 8px;font-size:12px}
+#walk-tools #weather-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 8px}
+#walk-tools #weather-grid button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:9px 1px 7px;font-size:13px;color:#e4ebef;border-color:#405663;background:#152a38}
+#walk-tools #weather-switch button[aria-pressed=true]{background:#352e25;color:#ffe3a4;border-color:#e5bd81}
+#walk-tools #weather-panel h3{margin:12px 0 8px;border-top:1px solid #3c5260;padding-top:10px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600}
+#walk-tools #weather-panel h3 small{font-weight:400;color:#9ac9c2}
+#walk-tools #weather-mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+#walk-tools #weather-mix button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:6px 3px;font-size:13px;border-color:#425868;color:#b9ccd8;background:#162532}
+#walk-tools #weather-mix button:before{content:'';width:6px;height:6px;border-radius:50%;border:1px solid #63808c}
+#walk-tools #weather-mix button[aria-pressed=true]{color:#cafce9;background:#173a37;border-color:#63c6aa}
+#walk-tools #weather-mix button[aria-pressed=true]:before{background:#79e6c4;border-color:#79e6c4}
+#walk-tools #weather-mix button:disabled{opacity:.46}
+#walk-tools #weather-switch svg{display:block;flex:none}
+#walk-tools :is(#exposure-grid,#wind-grid){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #5d727e;border-radius:5px;overflow:hidden;margin-bottom:10px}
+#walk-tools :is(#exposure-grid,#wind-grid) button{display:flex;justify-content:center;align-items:center;min-height:36px;border:0;border-right:1px solid #526477;background:#172c3a;color:#c9d9e0;padding:4px 0;font-size:12px;border-radius:0}
+#walk-tools :is(#exposure-grid,#wind-grid) button:last-child{border-right:0}
+#walk-tools :is(#exposure-grid,#wind-grid) button[aria-pressed=true]{background:#ecd195;color:#1e2a34;font-weight:700}
+#walk-tools #wind-grid button[aria-pressed=true]{background:#8ed4c7;color:#132631}
+#walk-tools #weather-panel small{font-size:11px;letter-spacing:.02em}
+@media(max-height:540px){#walk-tools #weather-switch{top:90px}#walk-tools #weather-panel{max-height:calc(100svh - 103px);left:90px;top:-62px}#walk-tools #weather-grid button{flex-direction:row}}
+</style>
+<div id="walk-tools" aria-label="地图预览">
+  <div id="weather-switch">
+    <button type="button" id="weather-toggle" aria-label="切换天气" aria-expanded="false" aria-controls="weather-panel">天气 ▾</button>
+    <section hidden id="weather-panel" aria-label="选择天气">
+      <header><strong>街区天气</strong><button type="button" id="weather-auto" data-weather="auto">随时段</button></header>
+      <div id="weather-grid"></div>
+      <h3>分层调节<small>可同时开启多项</small></h3>
+      <div id="weather-mix" role="group" aria-label="独立天气图层"></div>
+      <h3>风力与风向<small>吹动草木、叶片与雨雪</small></h3>
+      <div id="wind-grid" role="group" aria-label="风力与风向"></div>
+      <h3>环境明暗 <small>时段、天气保持不变</small></h3>
+      <div id="exposure-grid" role="group" aria-label="调节室外环境明暗"></div>
+      <small id="weather-caption">最暗夜景请选「深夜」和「极暗」</small>
+    </section>
+  </div>
+  <section id="routes" hidden aria-label="街区与版本">
+    <h2>地图测试 · 1026</h2>
+    <p>深夜积雪受光 · 安福路屋面承雪接雨</p>
+    <section id="store-plan" hidden aria-label="所在建筑首层"></section>
+    <section class="meter" aria-label="步行流畅度">
+      <div class="tail"><button type="button" id="measure-walk">测步行流畅度 · 30 秒</button><button type="button" id="copy-measure" hidden>复制结果</button></div>
+      <small id="measure-result" role="status" hidden></small>
+      <small>沿街走动，点地图可提前结束。仅本页记录浏览器帧间隔，切到后台即取消。</small>
+    </section>
+    <nav></nav>
+    <small>拖动步行，点「拆件」后可拆街具。切换地点会重置修改，正式存档不受影响。</small>
+    <div class="tail"><a id="shops">地图与店铺</a><button type="button" id="refresh-walk">查看最新</button></div>
+    <div class="tail"><button type="button" id="pin-walk">复制位置链接</button><a id="compare-walk" hidden>对照上版</a></div>
+    <div class="tail"><a id="stock-index" href="/assets/worldmap/r1026/map-storage.html" target="_blank" rel="noopener">货位与容器</a><button type="button" id="stock-local">查现场型号</button></div>
+    <div id="stock-parts" hidden></div>
+    <small role="status" id="pin-state"></small>
+    <input readonly id="pin-address" hidden aria-label="长按复制位置链接">
+    <small id="version">eea97190 · 2026-12-25 18:34 UTC</small>
+  </section>
+  <button type="button" id="open-tours" aria-expanded="false" aria-controls="routes"><span>地图</span> 1026 ▴</button>
+</div>
+<script>
+(()=>{
+  const shell=document.querySelector('#walk-tools'),panel=shell.querySelector('#routes'),button=shell.querySelector('#open-tours');
+  const path='/assets/worldmap/',landing=location.pathname,stable=location.pathname==='/map-test.html'?'/map-test.html':path+'index.html';
+  const points=[
+    ['涩谷 MODI','首层轮廓 · 24 件','35.66133461','139.700456244','way_136692134'],
+    ['涩谷广场','首层轮廓 · 104 件','35.658005907','139.702200072','way_617560918'],
+    ['上海会德丰','首层轮廓 · 71 件','31.223302873689','121.440103441304','way_185830584'],
+    ['明治通り支路','路缘与斑马线','35.661019','139.702429'],
+    ['明治通り西侧','拆开铸铁井盖','35.661497','139.702117'],
+    ['双臂街灯','雨夜与灯影','35.66161488','139.70235548','rain'],
+    ['涩谷站 A6b','走入楼梯 · 跨城地铁','35.6596952','139.7005066','node_1681663861'],
+    ['静安寺 8 号口','上海 · 跨城地铁','31.2241317','121.4447225','node_2613113524'],
+    ['涩谷站','八公口 · 交叉口','35.6594821','139.7005723'],
+    ['美竹通り','临街橱窗','35.660905','139.704929'],
+    ['表参道','青山通交叉口','35.665253','139.7125087'],
+    ['南青山','表参道西侧巷口','35.6648216','139.7109337'],
+    ['安福路','上海 · 基准街景','','','anfu'],
+    ['上海西区','测绘街区边缘','31.23895','121.438697'],
+    ['伦敦','街区推演','51.501941','-0.118668'],
+    ['纽约','街区推演','40.751925','-73.981963'],
+    ['新加坡','街区推演','1.294979','103.853875']
+  ];
+  const nav=panel.querySelector('nav');
+  for(const [name,detail,lat,lon,tag] of points){
+    const q=new URLSearchParams({autostart:'1',scene:'jingan',agentScene:'anfu_iso',hero:'597',mode:'poe3min',map:'6'});
+    if(tag!=='anfu'){
+      q.set('worldDistrict','gps');q.set('lat',lat);q.set('lon',lon);q.set('streetParts','1');
+    }
+    if(tag?.startsWith('way_')){q.set('arrival','shop');q.set('shopWay',tag)}
+    if(tag?.startsWith('node_')){q.set('arrival','metro');q.set('metroExit',tag)}
+    if(tag==='rain'){q.set('timePreset','night_rain');q.set('env','night')}
+    const a=document.createElement('a');
+    a.href=landing+'?'+q;a.textContent=name;
+    const small=document.createElement('small');small.textContent=detail;a.appendChild(small);
+    a.dataset.target=tag==='anfu'?'anfu':lat+','+lon;
+    nav.appendChild(a);
+  }
+  for(const ev of ['touchstart','touchmove','touchend','pointerdown','pointermove','pointerup','wheel'])shell.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+  const set=open=>{if(open){skyOpen(false);showSky(skyButton.dataset.mode);updateLinks()}weather.hidden=open;panel.hidden=!open;button.setAttribute('aria-expanded',String(open));button.lastChild.textContent=open?' 收起 ▾':' 1026 ▴'};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+  panel.querySelector('#shops').href='/assets/worldmap/r1026/map-hub.html#tokyo-walk';
+  const weather=shell.querySelector('#weather-switch'),skyButton=weather.querySelector('#weather-toggle');
+  const skyPanel=weather.querySelector('#weather-panel'),skyGrid=weather.querySelector('#weather-grid');
+  const skyAuto=weather.querySelector('#weather-auto'),skyCaption=weather.querySelector('#weather-caption');
+  const modes=[
+    ['storm','暴雨','#91c9fa','M2 7h1V5h3V3h4v2h3v2h1v3H2z M3 11h2v2H4v2H2v-2h1z M8 11h2v2H9v2H7v-2h1z M12 11h2v2h-1v2h-2v-2h1z'],
+    ['snow','大雪','#e4f2ff','M7 1h2v3h1V3h2v2h-2v1H9v1h3V6h2v1h1v2h-1v1h-2V9H9v1h1v1h2v2h-2v-1H9v3H7v-3H6v1H4v-2h2v-1h1V9H4v1H2V9H1V7h1V6h2v1h3V6H6V5H4V3h2v1h1z'],
+    ['sun','烈日','#ffd077','M7 0h2v3H7z M7 13h2v3H7z M0 7h3v2H0z M13 7h3v2h-3z M2 2h2v2H2z M12 12h2v2h-2z M2 12h2v2H2z M12 2h2v2h-2z M6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1z'],
+    ['autumn','落叶','#f39a61','M13 1h1v6h-1v3h-2v2H8v1H5v-2H4V8h1V6h2V4h3V3h3z M4 12h1v2H3v1H1v-1h2v-1h1z'],
+    ['wind','狂风','#80ddcd','M2 5h7V4H8V2h3v1h1v3h-1v1H2z M0 8h13V6h2v3h-1v1H0z M4 11h7v1h1v2h-1v1H8v-2H4z'],
+    ['clear','晴天','#a5bac6','M2 9h2V7h2V5h4v2h2v1h2v4H2z']
+  ];
+  const skyIcon=(path,ink,size)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="'+ink+'" d="'+path+'"/></svg>';
+  const labels=new Map(modes.map(([id,label,ink,path])=>[id,[label,skyIcon(path,ink,16)]]));
+  labels.set('auto',['天气',skyIcon(modes[2][3],'#f0ce81',16)]);
+  const skyKeys=['weather','weatherIntensity','windX','lightning','layers'];
+  const mixGrid=weather.querySelector('#weather-mix');
+  const exposureGrid=weather.querySelector('#exposure-grid');
+  function indicateExposure(level){
+    for(const el of exposureGrid.children)el.setAttribute('aria-pressed',String(Number(el.dataset.exposure)===level));
+  }
+  ['极暗','偏暗','原光','偏亮','极亮'].forEach((name,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.dataset.exposure=String(i-2);b.textContent=name;
+    b.onclick=()=>{
+      window.dispatchEvent(new CustomEvent('voidwalker:set-world-exposure',{detail:i-2}));
+      skyOpen(false);
+    };
+    exposureGrid.append(b);
+  });
+  indicateExposure(Number(new URLSearchParams(location.search).get('exposure')));
+  window.addEventListener('voidwalker:world-exposure-changed',e=>{
+    const level=e.detail;
+    if(!Number.isFinite(level)||level< -2||level>2)return;
+    const url=new URL(location.href);
+    if(level===0)url.searchParams.delete('exposure');else url.searchParams.set('exposure',String(level));
+    history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+    indicateExposure(level);showSky(skyButton.dataset.mode);
+  });
+  let windSetting=0,manual={};
+  const windGrid=weather.querySelector('#wind-grid');
+  for(const [speed,name] of [[-1,'← 强'],[-.4,'← 轻'],[0,'无风'],[.4,'轻 →'],[1,'强 →']]){
+    const b=document.createElement('button');
+    b.type='button';b.dataset.wind=String(speed);b.textContent=name;
+    b.setAttribute('aria-label',speed===0?name:(speed<0?'向左':'向右')+(Math.abs(speed)===1?'强风':'微风'));
+    b.onclick=()=>window.dispatchEvent(new CustomEvent('voidwalker:set-world-wind',{detail:speed}));
+    windGrid.append(b);
+  }
+  const layerOptions=[
+    ['rain','降雨'],['snow','飘雪'],['leaves','落叶'],
+    ['wet','积水'],['cover','积雪'],['sun','日照'],
+    ['lamps','路灯'],['flash','闪电'],['thunder','雷声']
+  ];
+  const queryLayers=()=>window.dispatchEvent(new Event('voidwalker:query-weather-layers'));
+  for(const [key,name] of layerOptions){
+    const el=document.createElement('button');
+    el.type='button';el.dataset.layer=key;el.textContent=name;
+    el.setAttribute('aria-pressed','false');
+    el.onclick=()=>{
+      const value=el.getAttribute('aria-pressed')==='true'?0:1;
+      window.dispatchEvent(new CustomEvent('voidwalker:set-weather-layers',{detail:{[key]:value}}));
+    };
+    mixGrid.append(el);
+  }
+  window.addEventListener('voidwalker:world-weather-layers',e=>{
+    indicateExposure(e.detail.exposure??0);
+    manual=e.detail.manual??{};
+    windSetting=(e.detail.windX??0)*(e.detail.wind??0);
+    const closest=Math.sign(windSetting)*(Math.abs(windSetting)>.7?1:.4);
+    for(const b of windGrid.children)b.setAttribute('aria-pressed',String(Number(b.dataset.wind)===closest));
+    for(const el of mixGrid.children){
+      el.setAttribute('aria-pressed',String(e.detail[el.dataset.layer]>0));
+      if(el.dataset.layer==='flash')el.disabled=e.detail.lightning===false||matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+    if(!skyPanel.hidden)skyHint();
+  });
+  function skyOpen(open){
+    skyPanel.hidden=!open;skyButton.setAttribute('aria-expanded',String(open));
+    if(!open)return;
+    set(false);queryLayers();
+    skyHint();
+  }
+  function skyHint(){
+    const floor=window.__VOIDWALKER_GAME_DEBUG__?.interior?.floor;
+    skyCaption.textContent=floor&&floor!=='street'?'已在室内，选好天气后出门查看':
+      mixGrid.querySelector('[data-layer="thunder"][aria-pressed="true"]')?'轻触街道启用声音，雷声会延迟传来':'最暗夜景请选「深夜」和「极暗」';
+  }
+  function showSky(kind){
+    if(!labels.has(kind))kind='auto';
+    const [name,icon]=labels.get(kind);
+    skyButton.innerHTML=icon+'<span>'+(new URLSearchParams(location.search).has('layers')?'组合':name)+' ▾</span>';
+    skyButton.dataset.mode=kind;
+    for(const el of weather.querySelectorAll('[data-weather]'))el.setAttribute('aria-pressed',String(el.dataset.weather===kind));
+    // Keep the chosen mix when moving between cities. Light is separate.
+    const current=new URLSearchParams(location.search);
+    for(const a of nav.querySelectorAll('a')){
+      a.dataset.plain??=a.getAttribute('href');
+      const u=new URL(a.dataset.plain,location.origin);
+      for(const k of [...skyKeys,'exposure','season'])if(current.has(k))u.searchParams.set(k,current.get(k));
+      // A route may suggest its own lighting only before the first choice.
+      // Keep the exact time, even though both morning and noon use daylight.
+      const time=current.get('timePreset')||current.get('time')||current.get('dayPreset')||current.get('cnTime');
+      if(time){
+        u.searchParams.set('timePreset',time);
+        u.searchParams.delete('env');
+      }
+      if(current.has('env'))u.searchParams.set('env',current.get('env'));
+      a.href=u.pathname+u.search;
+    }
+  }
+  // The time controls commit the URL before emitting this existing event.
+  window.addEventListener('voidwalker:set-agent-env',()=>{
+    showSky(skyButton.dataset.mode);
+    if(!skyPanel.hidden)queryLayers();
+  });
+  function chooseSky(kind){
+    const u=new URL(location.href);
+    const lightning=u.searchParams.get('lightning')!=='0';
+    for(const k of skyKeys)u.searchParams.delete(k);
+    if(!lightning)u.searchParams.set('lightning','0');
+    u.searchParams.set('weather',kind);
+    history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+    const detail={kind,lightning,layers:{}};
+    // Preserve explicit lamp and storm controls. Never turn an automatic
+    // night lamp into a permanent override when clicking the rain preset.
+    if(kind!=='auto')for(const name of ['lamps','flash','thunder']){
+      if(manual[name]!==undefined)detail.layers[name]=manual[name];
+    }
+    if(windSetting){
+      detail.windX=Math.sign(windSetting);detail.layers.wind=Math.abs(windSetting);
+    }
+    window.dispatchEvent(new CustomEvent('voidwalker:set-world-weather',{detail}));
+    showSky(kind);skyOpen(false);
+  }
+  for(const [kind,label,ink,path] of modes){
+    if(kind==='wind')continue; // compatibility label for older shared URLs
+    const b=document.createElement('button');
+    b.type='button';b.dataset.weather=kind;
+    b.innerHTML=skyIcon(path,ink,23)+'<span>'+label+'</span>';
+    b.onclick=()=>chooseSky(kind);skyGrid.append(b);
+  }
+  skyAuto.onclick=()=>chooseSky('auto');
+  skyButton.onclick=()=>skyOpen(skyPanel.hidden);
+  document.addEventListener('pointerdown',e=>{if(!skyPanel.hidden&&!weather.contains(e.target))skyOpen(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')skyOpen(false)});
+  window.addEventListener('voidwalker:world-weather-changed',e=>{
+    const val=e.detail;
+    if(!val||!labels.has(val.kind))return;
+    const u=new URL(location.href);
+    for(const k of skyKeys)u.searchParams.delete(k);
+    u.searchParams.set('weather',val.kind);
+    if(val.intensity!==1)u.searchParams.set('weatherIntensity',val.intensity);
+    if(Number.isFinite(val.windX))u.searchParams.set('windX',val.windX);
+    if(!val.lightning)u.searchParams.set('lightning','0');
+    const layers=Object.entries(val.layers||{}).map(([k,v])=>k+':'+v).join(',');
+    if(layers)u.searchParams.set('layers',layers);
+    history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+    showSky(val.kind);queryLayers();
+  });
+  const initialSky=new URLSearchParams(location.search).get('weather')??'clear';
+  showSky(['rain','heavy_rain'].includes(initialSky)?'storm':initialSky);
+  window.addEventListener('voidwalker:weather-ready',queryLayers);
+  const latest=panel.querySelector('#refresh-walk');
+  const compare=panel.querySelector('#compare-walk'),pin=panel.querySelector('#pin-walk'),hint=panel.querySelector('#pin-state'),address=panel.querySelector('#pin-address');
+  const previous='r1025';
+  let newest='';
+  function here(){
+    const debug=window.__VOIDWALKER_GAME_DEBUG__,pos=debug?.realWorldOsm?.reviewPin;
+    const q=new URLSearchParams({autostart:'1',scene:'jingan',agentScene:'anfu_iso',hero:'597',mode:'poe3min',map:'6'});
+    const current=new URLSearchParams(location.search);
+    for(const k of ['worldDistrict','lat','lon','place','arrival','shopWay','metroExit','streetParts','streetView','season','timePreset','env','weather','weatherIntensity','windX','lightning','layers','exposure']){
+      if(current.has(k))q.set(k,current.get(k));
+    }
+    if(pos&&Number.isFinite(pos.lat)&&Number.isFinite(pos.lon)){
+      q.set('worldDistrict','gps');q.set('lat',pos.lat.toFixed(8));q.set('lon',pos.lon.toFixed(8));
+      for(const key of ['arrival','place','shopWay','metroExit'])q.delete(key);
+      if(debug.interior?.floor==='street')q.set('arrival','pin');
+    }else if(debug?.reviewLocal&&debug.interior?.floor==='street'){
+      q.set('arrival','pin');
+      q.set('pinX',debug.reviewLocal.x.toFixed(2));q.set('pinY',debug.reviewLocal.y.toFixed(2));
+    }
+    if(debug?.activeDistrictTimePreset)q.set('timePreset',debug.activeDistrictTimePreset);
+    return '?'+q;
+  }
+  // The opt-in meter samples presentation callbacks, not GPU or map CPU time.
+  // Nothing runs during normal play. A hidden tab would invalidate the gaps.
+  const run=panel.querySelector('#measure-walk'),result=panel.querySelector('#measure-result');
+  const copy=panel.querySelector('#copy-measure'),badge=button.querySelector('span');
+  let recording=null,summary='';
+  function finish(interrupted=false){
+    const rec=recording;
+    if(!rec)return;
+    recording=null;
+    cancelAnimationFrame(rec.request);
+    badge.textContent=newest?'新地图':'地图';
+    run.textContent='重测 30 秒';
+    result.hidden=false;
+    copy.hidden=true;
+    if(interrupted||rec.gaps.length<2){
+      result.textContent=interrupted?'切到后台，已丢弃本段。':'时间太短，请再走一段。';
+      summary='';
+      return;
+    }
+    const gaps=rec.gaps.sort((a,b)=>a-b);
+    const pct=p=>gaps[Math.ceil(gaps.length*p)-1].toFixed(1);
+    const seconds=(rec.last-rec.start)/1000;
+    const long=gaps.filter(t=>t>50).length,stalls=gaps.filter(t=>t>100).length;
+    const size=rec.size+(rec.resized?'（中途调整窗口）':'');
+    const lines=[
+      'r1026 · '+size+' · '+seconds.toFixed(1)+' 秒 · '+gaps.length+' 帧间隔',
+      'P95 '+pct(.95)+' ms · P99 '+pct(.99)+' ms',
+      '最长 '+pct(1)+' ms · 第 '+rec.worstAt.toFixed(1)+' 秒',
+      '超过 50 ms 共 '+long+' 次，其中超过 100 ms 有 '+stalls+' 次'
+    ];
+    result.textContent=lines.join('\n');
+    summary=[...lines,'浏览器帧间隔 · 非单独地图耗时','起点 '+rec.origin,'终点 '+location.origin+'/assets/worldmap/r1026/index.html'+here()].join('\n');
+    copy.hidden=false;
+  }
+  function sample(now){
+    const rec=recording;
+    if(!rec)return;
+    if(rec.start===null)rec.start=now;
+    else{
+      const gap=now-rec.last;
+      rec.gaps.push(gap);
+      if(gap>rec.worst){rec.worst=gap;rec.worstAt=(now-rec.start)/1000}
+    }
+    rec.last=now;
+    if(now-rec.start>=30000){finish();badge.textContent='看结果';return}
+    rec.request=requestAnimationFrame(sample);
+  }
+  run.onclick=()=>{
+    if(recording)return;
+    summary='';
+    result.hidden=copy.hidden=address.hidden=true;
+    recording={start:null,last:0,worst:0,worstAt:0,gaps:[],size:innerWidth+'×'+innerHeight,
+      origin:location.origin+'/assets/worldmap/r1026/index.html'+here()};
+    set(false);
+    badge.textContent='计时中';
+    recording.request=requestAnimationFrame(sample);
+  };
+  copy.onclick=async()=>{
+    if(!summary)return;
+    try{
+      await navigator.clipboard.writeText(summary);
+      hint.textContent='已复制帧间隔和起终点链接。';
+    }catch{
+      hint.textContent='长按复制结果与起终点';address.hidden=false;
+      address.value=summary.replaceAll('\n','  ');address.focus();address.select();
+    }
+  };
+  window.addEventListener('resize',()=>{if(recording)recording.resized=true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)finish(true)});
+  window.addEventListener('pagehide',()=>finish(true));
+  button.onclick=()=>{
+    if(recording)finish();
+    if(badge.textContent==='看结果')badge.textContent=newest?'新地图':'地图';
+    set(panel.hidden);
+  };
+  const rows=panel.querySelector('#stock-parts');
+  let data;
+  panel.querySelector('#stock-local').onclick=async()=>{
+    if(!rows.hidden){rows.hidden=true;return;}
+    const d=window.__VOIDWALKER_GAME_DEBUG__,inside=d?.interior;
+    const room=inside?.floor&&inside.floor!=='street';
+    const items=(room?inside.storage:d?.realWorldOsm?.streetParts?.slots)?.filter(p=>p.modelId)||[];
+    rows.hidden=false;
+    rows.textContent=items.length?'正在读尺寸…':'这里没有带型号的容器。可以查看全部货位。';
+    if(!items.length)return;
+    try{
+      data??=await (await fetch('/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/storage-v1.json')).json();
+      rows.textContent=(room?'当前室内':'当前街区')+' · '+items.length+' 件';
+      const box=document.createDocumentFragment();
+      for(const item of items){
+        const model=data.models[item.modelId];
+        const link=document.createElement('a');
+        link.target='_blank';link.rel='noopener';
+        link.href='/assets/worldmap/r1026/map-storage.html?model='+encodeURIComponent(item.modelId);
+        link.textContent=(model?.title||item.modelId)+'　'+(model?model.outerMm.join('×')+' mm':'未归档')+(item.mask?' · 有拆件':'');
+        const note=document.createElement('small');
+        note.textContent=item.modelId+' · '+item.id;
+        link.append(note);box.append(link);
+      }
+      rows.append(box);
+    }catch{rows.textContent='暂时无法读取规格，请重试。';}
+  };
+  // A snapshot only when the tester opens the menu. Draw the same measured
+  // ring, wall segments and original fixture footprints the game uses.
+  function showFloor(){
+    const box=panel.querySelector('#store-plan');
+    const d=window.__VOIDWALKER_GAME_DEBUG__,floor=d?.interior?.surveyFloor;
+    box.hidden=true;box.replaceChildren();
+    if(!floor||d.interior.floor!=='room')return;
+    const portal=d.interior.enterableList.find(b=>b.id===floor.id);
+    if(!portal)return;
+    const {parts,walls,ring,opening,thickness,scale,source}=floor;
+    const name=points.find(row=>row[4]===source)?.[0]||portal.nameCn;
+    const east=ring.map(p=>p.x),south=ring.map(p=>p.y);
+    const left=Math.min(...east),top=Math.min(...south);
+    const width=Math.max(...east)-left,height=Math.max(...south)-top;
+    const area=Math.abs(ring.reduce((sum,p,i)=>{
+      const q=ring[(i+1)%ring.length];return sum+p.x*q.y-p.y*q.x;
+    },0))*.5/(scale*scale);
+    const line=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;box.appendChild(el)};
+    line('strong',name+' · 首层平面');
+    line('small',Math.round(area).toLocaleString('zh-CN')+' m² · '+parts.length+' 件陈列 · '+walls.length+' 段墙');
+    const draw=(tag,attributes,parent)=>{
+      const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for(const [k,v] of Object.entries(attributes))el.setAttribute(k,String(v));
+      parent.appendChild(el);return el;
+    };
+    const pad=Math.max(width,height)*.053;
+    const svg=draw('svg',{viewBox:[left-pad,top-pad,width+2*pad,height+2*pad].join(' '),
+      role:'img','aria-label':name+' 首层，红点为当前位置，金色为入口，青色为原始陈列位置'},box);
+    draw('polygon',{points:ring.map(p=>p.x+','+p.y).join(' '),fill:'#223746'},svg);
+    for(const p of parts)draw('rect',{x:p.x,y:p.z,width:p.w,height:p.d,fill:'#79ceb9'},svg);
+    for(const [x1,y1,x2,y2] of walls)draw('line',{x1,y1,x2,y2,'stroke-width':thickness,
+      stroke:'#b4cace','stroke-linejoin':'round'},svg);
+    draw('line',{x1:-opening/2,y1:0,x2:opening/2,y2:0,stroke:'#ffd16e','stroke-width':pad*.28},svg);
+    draw('path',{d:'M0 '+pad*.17+' l'+(-pad*.28)+' '+pad*.4+' h'+pad*.56+'Z',fill:'#ffd16e'},svg);
+    if(d.playerWorld)draw('circle',{cx:d.playerWorld.x-portal.thresholdX,cy:d.playerWorld.y-portal.thresholdY,
+      r:pad*.18,fill:'#ff7079',stroke:'#fff9dc','stroke-width':pad*.05},svg);
+    line('small','红点是你，金色是门，青色是初始陈列。');
+    line('small','地图轮廓取自 OSM，室内按游戏规则推演。');
+    box.hidden=false;
+  }
+  function updateLinks(){
+    showFloor();
+    rows.hidden=true;
+    const args=new URLSearchParams(location.search);
+    const at=args.has('worldDistrict')?args.get('lat')+','+args.get('lon'):'anfu';
+    for(const link of nav.querySelectorAll('a[data-target]')){
+      if(link.dataset.target===at)link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+    compare.hidden=!previous;
+    if(previous)compare.href=path+previous+'/index.html'+here();
+    address.hidden=true;hint.textContent='';
+  }
+  pin.onclick=async()=>{
+    const text=location.origin+'/assets/worldmap/r1026/index.html'+here();
+    try{
+      await navigator.clipboard.writeText(text);
+      hint.textContent='已复制本版位置。原点受阻时就近落脚。';
+    }catch{
+      hint.textContent='长按复制本版位置';address.hidden=false;address.value=text;address.focus();address.select();
+    }
+  };
+  latest.onclick=()=>location.assign((newest?path+newest+'/index.html':stable)+here()+'&fresh='+Date.now());
+  const check=async()=>{
+    if(document.hidden)return;
+    try{
+      const r=await fetch(path+'version.html?t='+Math.floor(Date.now()/30000),{cache:'no-store'});
+      if(!r.ok)return;
+      const next=await r.json();
+      // A stale CDN pointer (or a staged predecessor) cannot upgrade a
+      // pinned walk to an older revision. Compare numeric versions first.
+      const parse=value=>typeof value==='string'&&/^r([0-9]+)([a-z]*)$/.exec(value);
+      const fresh=parse(next.rev),shown=parse(newest||'r1026');
+      if(fresh&&shown&&(+fresh[1]>+shown[1]||(+fresh[1]===+shown[1]&&fresh[2]>shown[2]))){
+        newest=next.rev;
+        if(!recording)badge.textContent='新地图';
+        latest.textContent='打开 '+next.rev;
+        panel.querySelector('#version').textContent='当前 r1026 · 可更新至 '+next.rev;
+      }
+    }catch{}
+  };
+  if(location.pathname!==path+'r1026/index.html'||location.search.includes('fresh='))check();
+  document.addEventListener('visibilitychange',check);setInterval(check,45000);
+})();
+</script>
+
+</body>
+</html>
