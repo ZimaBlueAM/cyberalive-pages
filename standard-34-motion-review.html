@@ -405,10 +405,13 @@
         <span>Voidwalker · 34 项标准人体动作母库验收台</span>
       </div>
       <div class="hdr-controls">
-        <a class="pill-btn" href="./split-body-630-review.html" style="text-decoration:none;border-color:rgba(56,189,248,0.75);color:#7dd3fc">🔫 #630 3D骨骼分层跑射试点</a>
+        <a class="pill-btn" href="./mocap-lab.html" style="text-decoration:none;border-color:#5eead4;background:rgba(94,234,212,0.16);color:#5eead4">🦴 3D Blender白模×298动捕选片台</a>
+        <a class="pill-btn" href="./split-body-630-review.html" style="text-decoration:none;border-color:rgba(56,189,248,0.75);color:#7dd3fc">🔫 #630 3D分层跑射台</a>
         <button class="pill-btn" id="btnWhitemodelToggle" type="button" style="border-color:rgba(246,201,120,0.65);color:#f6c978">⚪ 基底白模对照</button>
-        <button class="pill-btn active" id="btnDirD4" type="button">d=4 纯侧面</button>
-        <button class="pill-btn" id="btnDirD0" type="button">d=0 正面</button>
+        <button class="pill-btn" id="btnDirD0" type="button">下 d=0(正)</button>
+        <button class="pill-btn active" id="btnDirD4" type="button">右 d=4(侧)</button>
+        <button class="pill-btn" id="btnDirD8" type="button">上 d=8(背)</button>
+        <button class="pill-btn" id="btnDirD12" type="button">左 d=12(侧)</button>
         <button class="pill-btn active" id="btnSpd1" type="button">1× 实机帧速</button>
         <button class="pill-btn" id="btnSpdSlow" type="button">0.35× 慢放</button>
         <button class="pill-btn" id="btnPause" type="button">暂停/单步</button>
@@ -420,10 +423,25 @@
     <main>
       <section class="card-panel">
         <div class="sec-head">
-          <h2 class="sec-title">烘焙基底素体白模（#593 ZZZ素体 / #508 1.72m标准素体）与全角色复用切换（33 共用母库 + 1 个性待机）</h2>
-          <span class="sec-sub" id="heroSummaryText">正在加载标准 34 动作 VWA 图集…</span>
+          <h2 class="sec-title">烘焙基底素体白模（#593 ZZZ素体 / #508 1.72m标准素体）与全角色复用切换（默认直看 #593 零遮挡素体）</h2>
+          <span class="sec-sub" id="heroSummaryText">正在加载标准 34 动作四向 VWA 图集…</span>
         </div>
         <div class="hero-strip" id="heroStrip"></div>
+      </section>
+
+      <section class="card-panel" style="border-color:rgba(94,234,212,0.45)">
+        <div class="sec-head">
+          <h2 class="sec-title">零遮挡四向同屏放大检视（下 正面 d=0 · 右 横向 d=4 · 上 背面 d=8 · 左 横向 d=12）</h2>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <button class="pill-btn" data-quad-clip="walk" type="button">03 正常行走 (查抱手)</button>
+            <button class="pill-btn" data-quad-clip="sprint" type="button">05 疾跑 (查侧跑肘角)</button>
+            <button class="pill-btn" data-quad-clip="jog" type="button">04 小跑</button>
+            <button class="pill-btn" data-quad-clip="stroll" type="button">02 慢走</button>
+            <button class="pill-btn" data-quad-clip="idle" type="button">01 待机</button>
+            <select id="quadActionSelect" class="pill-btn" style="padding:5px 8px"></select>
+          </div>
+        </div>
+        <div class="tier-grid" id="quadDirGrid"></div>
       </section>
 
       <section class="card-panel">
@@ -818,16 +836,18 @@
         const requestedHeroId = Number(urlParams.get('hero') || 0);
         const heroPackCache = new Map();
         const loadingPromises = new Map();
-        let activeHeroId = HERO_ROSTER.some((h) => h.id === requestedHeroId) ? requestedHeroId : 597;
-        let lastNonWhitemodelHeroId = activeHeroId === 593 || activeHeroId === 508 ? 597 : activeHeroId;
-        let activeDirKey = urlParams.get('dir') === 'd0' ? 'd0' : 'd4';
+        let activeHeroId = HERO_ROSTER.some((h) => h.id === requestedHeroId) ? requestedHeroId : 593;
+        let lastNonWhitemodelHeroId = activeHeroId === 593 || activeHeroId === 508 ? 630 : activeHeroId;
+        const initDir = urlParams.get('dir');
+        let activeDirKey = ['d0', 'd4', 'd8', 'd12'].includes(initDir) ? initDir : 'd4';
+        let quadActiveClip = urlParams.get('clip') || 'walk';
         let activeCategory = 'all';
         let speedMul = 1.0;
         let paused = false;
         let manualStepOffset = 0;
         let lightBg = urlParams.get('bg') === 'light';
         let elapsedMs = 0;
-        const SESSION_BUST = 'v=20261225_std34_v2';
+        const SESSION_BUST = 'v=20261225_std34_4dir';
 
         async function loadHeroBundle(heroId) {
           if (heroPackCache.has(heroId)) return heroPackCache.get(heroId);
@@ -839,15 +859,28 @@
             const manifest = await mfResp.json();
             const v0 = (manifest.packs?.d0?.sha256 || SESSION_BUST).slice(0, 12);
             const v4 = (manifest.packs?.d4?.sha256 || SESSION_BUST).slice(0, 12);
-            const [b0, b4] = await Promise.all([
+            const fetchOptPack = async (packObj) => {
+              if (!packObj?.file) return null;
+              const vv = (packObj.sha256 || SESSION_BUST).slice(0, 12);
+              const r = await fetch(`${base}/${packObj.file}?v=${vv}`);
+              return r.ok ? decodeVwaAtlas(new Uint8Array(await r.arrayBuffer())) : null;
+            };
+            const [b0, b4, d8Decoded, d12Decoded] = await Promise.all([
               fetch(`${base}/${manifest.packs.d0.file}?v=${v0}`).then((r) => r.arrayBuffer()),
               fetch(`${base}/${manifest.packs.d4.file}?v=${v4}`).then((r) => r.arrayBuffer()),
+              fetchOptPack(manifest.packs?.d8),
+              fetchOptPack(manifest.packs?.d12),
             ]);
+            const d0 = decodeVwaAtlas(new Uint8Array(b0));
+            const d4 = decodeVwaAtlas(new Uint8Array(b4));
             const bundle = {
               heroId,
               manifest,
-              d0: decodeVwaAtlas(new Uint8Array(b0)),
-              d4: decodeVwaAtlas(new Uint8Array(b4)),
+              d0,
+              d4,
+              d8: d8Decoded || d0,
+              d12: d12Decoded || d4,
+              hasTrue4Dir: Boolean(d8Decoded && d12Decoded),
             };
             heroPackCache.set(heroId, bundle);
             return bundle;
@@ -882,10 +915,64 @@
         const actionGridEl = document.getElementById('actionGrid');
         const summaryEl = document.getElementById('heroSummaryText');
 
+        const quadDirGridEl = document.getElementById('quadDirGrid');
+        const quadSelectEl = document.getElementById('quadActionSelect');
+        const quadDirCanvases = new Map();
+        const quadDirFootEls = new Map();
         const tierCanvases = new Map();
         const tierMetricEls = new Map();
         const actionCanvases = new Map();
         const actionFootEls = new Map();
+
+        function buildQuadDirGrid() {
+          if (!quadDirGridEl) return;
+          quadDirGridEl.innerHTML = '';
+          quadDirCanvases.clear();
+          quadDirFootEls.clear();
+          const dirs = [
+            { key: 'd0',  title: '下 · 正面朝下 (d=0)', note: '检验双手垂摆是否腹前抱球' },
+            { key: 'd4',  title: '右 · 横向朝右 (d=4)', note: '检验侧跑后摆肘是否反折' },
+            { key: 'd8',  title: '上 · 背面朝上 (d=8)', note: '检验肩胛骨盆与步态对称' },
+            { key: 'd12', title: '左 · 横向朝左 (d=12)', note: '检验左向侧跑摆臂与步幅' },
+          ];
+          for (const d of dirs) {
+            const box = document.createElement('div');
+            box.className = 'tier-box' + (lightBg ? ' light' : '');
+            const cv = document.createElement('canvas');
+            cv.width = 148; cv.height = 148;
+            cv.style.height = '196px';
+            cv.style.width = 'auto';
+            const met = document.createElement('div');
+            met.className = 'tier-metrics';
+            met.innerHTML = `<span>${d.note}</span><span>真3D实烘</span>`;
+            box.innerHTML = `<div class="tier-label"><span style="color:#5eead4">${d.title}</span><span>2.4× 像素放大</span></div>`;
+            const wrap = document.createElement('div');
+            wrap.className = 'tier-canvas-wrap';
+            wrap.style.height = '206px';
+            wrap.appendChild(cv);
+            box.appendChild(wrap);
+            box.appendChild(met);
+            quadDirGridEl.appendChild(box);
+            quadDirCanvases.set(d.key, cv);
+            quadDirFootEls.set(d.key, met);
+          }
+          if (quadSelectEl && !quadSelectEl.options.length) {
+            for (const m of STD34_META) {
+              const opt = document.createElement('option');
+              opt.value = m.id;
+              opt.textContent = `${String(m.slot).padStart(2, '0')} ${m.zh} (${m.en})`;
+              quadSelectEl.appendChild(opt);
+            }
+          }
+          syncQuadClipButtons();
+        }
+
+        function syncQuadClipButtons() {
+          if (quadSelectEl) quadSelectEl.value = quadActiveClip;
+          for (const b of document.querySelectorAll('[data-quad-clip]')) {
+            b.classList.toggle('active', b.dataset.quadClip === quadActiveClip);
+          }
+        }
 
         function syncWhitemodelToggleBtn() {
           const btn = document.getElementById('btnWhitemodelToggle');
@@ -1297,10 +1384,17 @@
             `肩高 ${shoulderY.toFixed(2)}m · 屈膝下沉补偿=<strong>${(squatDrop * 100).toFixed(1)}cm</strong> · 手部软约束肘角=<strong>${elbowDeg.toFixed(1)}°</strong> ∈ [28°, 158°]`;
         }
 
+        function syncDirButtons() {
+          for (const [k, id] of [['d0', 'btnDirD0'], ['d4', 'btnDirD4'], ['d8', 'btnDirD8'], ['d12', 'btnDirD12']]) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('active', activeDirKey === k);
+          }
+        }
+
         // Wire controls
         document.getElementById('btnWhitemodelToggle').addEventListener('click', async () => {
           const isWm = activeHeroId === 593 || activeHeroId === 508;
-          const targetId = isWm ? (lastNonWhitemodelHeroId || 597) : 593;
+          const targetId = isWm ? (lastNonWhitemodelHeroId || 630) : 593;
           const loaded = await loadHeroBundle(targetId);
           if (!loaded) return;
           activeHeroId = targetId;
@@ -1309,16 +1403,27 @@
           refreshHeroLabels();
           updateDofAndIkReadout();
         });
-        document.getElementById('btnDirD4').addEventListener('click', () => {
-          activeDirKey = 'd4';
-          document.getElementById('btnDirD4').classList.add('active');
-          document.getElementById('btnDirD0').classList.remove('active');
-        });
-        document.getElementById('btnDirD0').addEventListener('click', () => {
-          activeDirKey = 'd0';
-          document.getElementById('btnDirD0').classList.add('active');
-          document.getElementById('btnDirD4').classList.remove('active');
-        });
+        for (const [k, id] of [['d0', 'btnDirD0'], ['d4', 'btnDirD4'], ['d8', 'btnDirD8'], ['d12', 'btnDirD12']]) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('click', () => {
+              activeDirKey = k;
+              syncDirButtons();
+            });
+          }
+        }
+        for (const b of document.querySelectorAll('[data-quad-clip]')) {
+          b.addEventListener('click', () => {
+            quadActiveClip = b.dataset.quadClip;
+            syncQuadClipButtons();
+          });
+        }
+        if (quadSelectEl) {
+          quadSelectEl.addEventListener('change', () => {
+            quadActiveClip = quadSelectEl.value;
+            syncQuadClipButtons();
+          });
+        }
         document.getElementById('btnSpd1').addEventListener('click', () => {
           speedMul = 1.0;
           document.getElementById('btnSpd1').classList.add('active');
@@ -1341,6 +1446,7 @@
         document.getElementById('btnBg').addEventListener('click', (e) => {
           lightBg = !lightBg;
           e.currentTarget.classList.toggle('active', lightBg);
+          buildQuadDirGrid();
           buildTierGrid();
           buildActionCards();
         });
@@ -1369,8 +1475,14 @@
 
           const bundle = heroPackCache.get(activeHeroId);
           if (bundle) {
-            const atlas = activeDirKey === 'd0' ? bundle.d0 : bundle.d4;
+            const atlas = bundle[activeDirKey] || bundle.d4;
             const mf = bundle.manifest;
+            const quadMeta = STD34_META.find((m) => m.id === quadActiveClip) || STD34_META[2];
+            const qf = pickSteppedFrame(quadMeta, mf.clips[quadMeta.id], elapsedMs);
+            for (const [dKey, qcv] of quadDirCanvases.entries()) {
+              const dirAtlas = bundle[dKey] || bundle.d4;
+              drawAtlasCell(dirAtlas, quadMeta.id, qf, qcv, lightBg);
+            }
             for (const [tid, cv] of tierCanvases.entries()) {
               const f = pickSteppedFrame({ id: tid, cat: 'daily_locomotion' }, mf.clips[tid], elapsedMs);
               drawAtlasCell(atlas, tid, f, cv, lightBg);
@@ -1393,9 +1505,13 @@
             return {
               activeHeroId,
               activeDirKey,
+              quadActiveClip,
+              hasTrue4Dir: b ? b.hasTrue4Dir : false,
               loadedHeroIds: [...heroPackCache.keys()],
               clipCountD4: b ? b.d4.clips.length : 0,
               clipCountD0: b ? b.d0.clips.length : 0,
+              clipCountD8: b ? b.d8.clips.length : 0,
+              clipCountD12: b ? b.d12.clips.length : 0,
               sheetSizeD4: b ? [b.d4.sheetCanvas.width, b.d4.sheetCanvas.height] : [0, 0],
               deadBlackPaletteColors: b ? b.d4.deadBlack : -1,
               minLumaBt601: b ? +b.d4.minLuma.toFixed(2) : 0,
@@ -1412,14 +1528,18 @@
             updateDofAndIkReadout();
             return true;
           },
+          selectQuadClip: (cid) => {
+            quadActiveClip = cid;
+            syncQuadClipButtons();
+          },
           triggerReactionMode,
         };
 
         (async () => {
-          document.getElementById('btnDirD4').classList.toggle('active', activeDirKey === 'd4');
-          document.getElementById('btnDirD0').classList.toggle('active', activeDirKey === 'd0');
+          syncDirButtons();
           document.getElementById('btnBg').classList.toggle('active', lightBg);
           buildHeroStrip();
+          buildQuadDirGrid();
           buildTierGrid();
           buildCategoryFilter();
           buildActionCards();

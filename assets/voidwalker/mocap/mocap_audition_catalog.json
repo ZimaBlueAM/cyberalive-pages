@@ -1,0 +1,4702 @@
+{
+  "schemaVersion": "voidwalker-mocap-audition-catalog/1",
+  "generatedAt": "2026-12-25T11:36:20.607Z",
+  "totalClips": 298,
+  "packs": [
+    {
+      "file": "mocap_pack_cmu_optical.json",
+      "label": "🎥 CMU 真人光学动捕",
+      "count": 39
+    },
+    {
+      "file": "mocap_pack_xbot.json",
+      "label": "🏃 XBot 光学基础",
+      "count": 7
+    },
+    {
+      "file": "mocap_pack_ual1.json",
+      "label": "📦 UAL1 完整库 (CC0)",
+      "count": 119
+    },
+    {
+      "file": "mocap_pack_ual2.json",
+      "label": "📦 UAL2 完整库 (CC0)",
+      "count": 133
+    }
+  ],
+  "clips": [
+    {
+      "id": "cmu_07_04_slow_walk_a",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "007/07_04",
+      "zh": "真人光学 · 放松慢走 A (07_04)",
+      "cat": "walk",
+      "slots": [
+        2,
+        3
+      ],
+      "durationSec": 3.2,
+      "frameCount": 78,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_07_05_slow_walk_b",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "007/07_05",
+      "zh": "真人光学 · 悠闲慢走 B (07_05)",
+      "cat": "walk",
+      "slots": [
+        2,
+        3
+      ],
+      "durationSec": 3.2,
+      "frameCount": 78,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_08_04_slow_walk_c",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "008/08_04",
+      "zh": "真人光学 · 轻步慢行 C (08_04)",
+      "cat": "walk",
+      "slots": [
+        2,
+        3
+      ],
+      "durationSec": 3.2,
+      "frameCount": 78,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_08_11_slow_stride",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "008/08_11",
+      "zh": "真人光学 · 舒展慢步 D (08_11)",
+      "cat": "walk",
+      "slots": [
+        2,
+        3
+      ],
+      "durationSec": 3.117,
+      "frameCount": 76,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_07_01_walk_steady_a",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "007/07_01",
+      "zh": "真人光学 · 标准自然常走 A (07_01)",
+      "cat": "walk",
+      "slots": [
+        3,
+        2
+      ],
+      "durationSec": 2.625,
+      "frameCount": 64,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_07_02_walk_steady_b",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "007/07_02",
+      "zh": "真人光学 · 平顺常走 B (07_02)",
+      "cat": "walk",
+      "slots": [
+        3
+      ],
+      "durationSec": 2.733,
+      "frameCount": 67,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_07_08_walk_relaxed",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "007/07_08",
+      "zh": "真人光学 · 松弛垂臂常走 C (07_08)",
+      "cat": "walk",
+      "slots": [
+        3,
+        2
+      ],
+      "durationSec": 2.8,
+      "frameCount": 68,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_02_01_walk_natural_a",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "002/02_01",
+      "zh": "真人光学 · 轻快常走 D (02_01)",
+      "cat": "walk",
+      "slots": [
+        3
+      ],
+      "durationSec": 2.8,
+      "frameCount": 68,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_02_02_walk_natural_b",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "002/02_02",
+      "zh": "真人光学 · 日常常走 E (02_02)",
+      "cat": "walk",
+      "slots": [
+        3
+      ],
+      "durationSec": 2.475,
+      "frameCount": 60,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_05_01_walk_graceful",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "005/05_01",
+      "zh": "真人光学 · 挺拔优雅常走 F (05_01)",
+      "cat": "walk",
+      "slots": [
+        3,
+        2
+      ],
+      "durationSec": 2.8,
+      "frameCount": 68,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_06_01_walk_athletic",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "006/06_01",
+      "zh": "真人光学 · 运动清爽常走 G (06_01)",
+      "cat": "walk",
+      "slots": [
+        3
+      ],
+      "durationSec": 2.8,
+      "frameCount": 68,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_07_12_walk_brisk",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "007/07_12",
+      "zh": "真人光学 · 快步健走 Brisk (07_12)",
+      "cat": "walk",
+      "slots": [
+        3,
+        4
+      ],
+      "durationSec": 2.175,
+      "frameCount": 53,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_08_01_walk_stride_a",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "008/08_01",
+      "zh": "真人光学 · 大步常走 H (08_01)",
+      "cat": "walk",
+      "slots": [
+        3
+      ],
+      "durationSec": 2.3,
+      "frameCount": 56,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_08_05_walk_stride_b",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "008/08_05",
+      "zh": "真人光学 · 阔步行走 I (08_05)",
+      "cat": "walk",
+      "slots": [
+        3
+      ],
+      "durationSec": 2.475,
+      "frameCount": 60,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_12_01_walk_calm",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "012/12_01",
+      "zh": "真人光学 · 沉稳常走 J (12_01)",
+      "cat": "walk",
+      "slots": [
+        3,
+        2
+      ],
+      "durationSec": 2.8,
+      "frameCount": 68,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_35_01_walk_clean",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "035/35_01",
+      "zh": "真人光学 · 干净直线常走 K (35_01)",
+      "cat": "walk",
+      "slots": [
+        3
+      ],
+      "durationSec": 2.8,
+      "frameCount": 68,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_35_02_walk_clean_b",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "035/35_02",
+      "zh": "真人光学 · 干净直线常走 L (35_02)",
+      "cat": "walk",
+      "slots": [
+        3
+      ],
+      "durationSec": 2.8,
+      "frameCount": 68,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_02_03_jog_natural",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "002/02_03",
+      "zh": "真人光学 · 自然曲肘小跑 A (02_03)",
+      "cat": "run",
+      "slots": [
+        4
+      ],
+      "durationSec": 1.433,
+      "frameCount": 35,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_16_35_jog_light",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "016/16_35",
+      "zh": "真人光学 · 轻快小跑 B (16_35)",
+      "cat": "run",
+      "slots": [
+        4
+      ],
+      "durationSec": 1.342,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_16_45_jog_steady",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "016/16_45",
+      "zh": "真人光学 · 匀速慢跑 C (16_45)",
+      "cat": "run",
+      "slots": [
+        4
+      ],
+      "durationSec": 1.117,
+      "frameCount": 28,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_35_17_jog_clean",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "035/35_17",
+      "zh": "真人光学 · 标准曲肘慢跑 D (35_17)",
+      "cat": "run",
+      "slots": [
+        4
+      ],
+      "durationSec": 1.383,
+      "frameCount": 34,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_35_18_run_medium",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "035/35_18",
+      "zh": "真人光学 · 中速跑步 E (35_18)",
+      "cat": "run",
+      "slots": [
+        4,
+        5
+      ],
+      "durationSec": 1.45,
+      "frameCount": 36,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_09_01_run_athletic_a",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "009/09_01",
+      "zh": "真人光学 · 收肋曲肘快跑 A (09_01)",
+      "cat": "run",
+      "slots": [
+        4,
+        5
+      ],
+      "durationSec": 1.225,
+      "frameCount": 30,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_09_02_run_athletic_b",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "009/09_02",
+      "zh": "真人光学 · 轻盈快跑 B (09_02)",
+      "cat": "run",
+      "slots": [
+        4,
+        5
+      ],
+      "durationSec": 1.075,
+      "frameCount": 27,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_09_03_run_fast",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "009/09_03",
+      "zh": "真人光学 · 高步频快跑 C (09_03)",
+      "cat": "run",
+      "slots": [
+        5,
+        4
+      ],
+      "durationSec": 1.058,
+      "frameCount": 26,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_09_06_sprint_a",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "009/09_06",
+      "zh": "真人光学 · 前倾大步疾跑 A (09_06)",
+      "cat": "run",
+      "slots": [
+        5
+      ],
+      "durationSec": 1.167,
+      "frameCount": 29,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_09_08_sprint_b",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "009/09_08",
+      "zh": "真人光学 · 爆发冲刺 B (09_08)",
+      "cat": "run",
+      "slots": [
+        5
+      ],
+      "durationSec": 1.058,
+      "frameCount": 26,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_09_10_sprint_c",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "009/09_10",
+      "zh": "真人光学 · 全力疾跑 C (09_10)",
+      "cat": "run",
+      "slots": [
+        5
+      ],
+      "durationSec": 1.058,
+      "frameCount": 26,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_16_55_sprint_clean",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "016/16_55",
+      "zh": "真人光学 · 直线高速冲刺 D (16_55)",
+      "cat": "run",
+      "slots": [
+        5
+      ],
+      "durationSec": 1.5,
+      "frameCount": 37,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_16_08_run_sudden_stop_a",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "016/16_08",
+      "zh": "真人光学 · 快跑急停缓冲 A (16_08)",
+      "cat": "turn_brake",
+      "slots": [
+        6
+      ],
+      "durationSec": 1.983,
+      "frameCount": 49,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_16_57_run_sudden_stop_b",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "016/16_57",
+      "zh": "真人光学 · 奔跑急刹定步 B (16_57)",
+      "cat": "turn_brake",
+      "slots": [
+        6
+      ],
+      "durationSec": 2.225,
+      "frameCount": 54,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_16_33_walk_stop",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "016/16_33",
+      "zh": "真人光学 · 慢走自然停步 (16_33)",
+      "cat": "turn_brake",
+      "slots": [
+        6
+      ],
+      "durationSec": 2.367,
+      "frameCount": 58,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_16_17_walk_turn90_l",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "016/16_17",
+      "zh": "真人光学 · 行走左转 90° (16_17)",
+      "cat": "turn_brake",
+      "slots": [
+        7
+      ],
+      "durationSec": 2.6,
+      "frameCount": 63,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_16_19_walk_turn90_r",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "016/16_19",
+      "zh": "真人光学 · 行走右转 90° (16_19)",
+      "cat": "turn_brake",
+      "slots": [
+        7
+      ],
+      "durationSec": 2.6,
+      "frameCount": 63,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_09_12_omni_walk_fb_lr",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "009/09_12",
+      "zh": "真人光学 · 前进/后退/左右横移 (09_12)",
+      "cat": "combat_move",
+      "slots": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "durationSec": 4,
+      "frameCount": 97,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_16_05_forward_jump",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "016/16_05",
+      "zh": "真人光学 · 助跑前跃落地 (16_05)",
+      "cat": "dodge",
+      "slots": [
+        15,
+        33
+      ],
+      "durationSec": 2.45,
+      "frameCount": 60,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_02_04_jump_balance",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "002/02_04",
+      "zh": "真人光学 · 起跳落地稳重心 (02_04)",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 2.8,
+      "frameCount": 68,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_13_01_sit_and_stand",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "013/13_01",
+      "zh": "真人光学 · 落座与起身全流程 (13_01)",
+      "cat": "interact",
+      "slots": [
+        30,
+        31,
+        32
+      ],
+      "durationSec": 4.2,
+      "frameCount": 102,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "cmu_local_martial_kick",
+      "packFile": "mocap_pack_cmu_optical.json",
+      "sourceGroup": "cmu_optical",
+      "sourceLabel": "🎥 CMU 真人光学动捕",
+      "rawName": "local_cmu_kick",
+      "zh": "真人光学 · 武术回旋踢 (本地样本)",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.967,
+      "frameCount": 24,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "xbot_agree",
+      "packFile": "mocap_pack_xbot.json",
+      "sourceGroup": "xbot_optical",
+      "sourceLabel": "🏃 XBot 光学基础",
+      "rawName": "agree",
+      "zh": "XBot 光学 · 点头确认 (agree)",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 1.833,
+      "frameCount": 45,
+      "loopable": false,
+      "spdxLicense": "MIT"
+    },
+    {
+      "id": "xbot_headShake",
+      "packFile": "mocap_pack_xbot.json",
+      "sourceGroup": "xbot_optical",
+      "sourceLabel": "🏃 XBot 光学基础",
+      "rawName": "headShake",
+      "zh": "XBot 光学 · 摇头否定 (headShake)",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 2.567,
+      "frameCount": 63,
+      "loopable": false,
+      "spdxLicense": "MIT"
+    },
+    {
+      "id": "xbot_idle",
+      "packFile": "mocap_pack_xbot.json",
+      "sourceGroup": "xbot_optical",
+      "sourceLabel": "🏃 XBot 光学基础",
+      "rawName": "idle",
+      "zh": "XBot 光学 · 自然站立待机 (idle)",
+      "cat": "idle",
+      "slots": [
+        1
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": true,
+      "spdxLicense": "MIT"
+    },
+    {
+      "id": "xbot_run",
+      "packFile": "mocap_pack_xbot.json",
+      "sourceGroup": "xbot_optical",
+      "sourceLabel": "🏃 XBot 光学基础",
+      "rawName": "run",
+      "zh": "XBot 光学 · 基础奔跑 (run · 原片未覆写IK)",
+      "cat": "run",
+      "slots": [
+        4,
+        5
+      ],
+      "durationSec": 0.7,
+      "frameCount": 18,
+      "loopable": true,
+      "spdxLicense": "MIT"
+    },
+    {
+      "id": "xbot_sad_pose",
+      "packFile": "mocap_pack_xbot.json",
+      "sourceGroup": "xbot_optical",
+      "sourceLabel": "🏃 XBot 光学基础",
+      "rawName": "sad_pose",
+      "zh": "XBot 光学 · 垂首低落姿态 (sad_pose)",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 0.067,
+      "frameCount": 3,
+      "loopable": true,
+      "spdxLicense": "MIT"
+    },
+    {
+      "id": "xbot_sneak_pose",
+      "packFile": "mocap_pack_xbot.json",
+      "sourceGroup": "xbot_optical",
+      "sourceLabel": "🏃 XBot 光学基础",
+      "rawName": "sneak_pose",
+      "zh": "XBot 光学 · 潜行戒备姿态 (sneak_pose)",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 0.067,
+      "frameCount": 3,
+      "loopable": true,
+      "spdxLicense": "MIT"
+    },
+    {
+      "id": "xbot_walk",
+      "packFile": "mocap_pack_xbot.json",
+      "sourceGroup": "xbot_optical",
+      "sourceLabel": "🏃 XBot 光学基础",
+      "rawName": "walk",
+      "zh": "XBot 光学 · 基础行走 (walk · 宽胸原片)",
+      "cat": "walk",
+      "slots": [
+        3,
+        2
+      ],
+      "durationSec": 0.967,
+      "frameCount": 24,
+      "loopable": true,
+      "spdxLicense": "MIT"
+    },
+    {
+      "id": "ual1_BackFlip",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "BackFlip",
+      "zh": "闪避/机动 · BackFlip",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 1.933,
+      "frameCount": 47,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Celebration",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Celebration",
+      "zh": "人物个性/生活 · Celebration",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 4,
+      "frameCount": 97,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Climb_Down_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Climb_Down_Loop",
+      "zh": "城市交互 · Climb_Down_Loop",
+      "cat": "interact",
+      "slots": [
+        33
+      ],
+      "durationSec": 1.267,
+      "frameCount": 31,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Climb_Enter",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Climb_Enter",
+      "zh": "城市交互 · Climb_Enter",
+      "cat": "interact",
+      "slots": [
+        33
+      ],
+      "durationSec": 1.467,
+      "frameCount": 36,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Climb_Exit",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Climb_Exit",
+      "zh": "城市交互 · Climb_Exit",
+      "cat": "interact",
+      "slots": [
+        33
+      ],
+      "durationSec": 1.467,
+      "frameCount": 36,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Climb_Idle_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Climb_Idle_Loop",
+      "zh": "城市交互 · Climb_Idle_Loop",
+      "cat": "interact",
+      "slots": [
+        33
+      ],
+      "durationSec": 2.933,
+      "frameCount": 71,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Climb_Left_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Climb_Left_Loop",
+      "zh": "城市交互 · Climb_Left_Loop",
+      "cat": "interact",
+      "slots": [
+        33
+      ],
+      "durationSec": 0.867,
+      "frameCount": 22,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Climb_Right_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Climb_Right_Loop",
+      "zh": "城市交互 · Climb_Right_Loop",
+      "cat": "interact",
+      "slots": [
+        33
+      ],
+      "durationSec": 0.867,
+      "frameCount": 22,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Climb_Up_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Climb_Up_Loop",
+      "zh": "城市交互 · Climb_Up_Loop",
+      "cat": "interact",
+      "slots": [
+        33
+      ],
+      "durationSec": 1.267,
+      "frameCount": 31,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_ClimbLedge",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "ClimbLedge",
+      "zh": "城市交互 · ClimbLedge",
+      "cat": "interact",
+      "slots": [
+        33
+      ],
+      "durationSec": 0.633,
+      "frameCount": 16,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Counter_Angry",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Counter_Angry",
+      "zh": "人物个性/生活 · Counter_Angry",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Counter_Enter",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Counter_Enter",
+      "zh": "人物个性/生活 · Counter_Enter",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 1.167,
+      "frameCount": 29,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Counter_Exit",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Counter_Exit",
+      "zh": "人物个性/生活 · Counter_Exit",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 1.167,
+      "frameCount": 29,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Counter_Give",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Counter_Give",
+      "zh": "人物个性/生活 · Counter_Give",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 4.367,
+      "frameCount": 106,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Counter_Idle_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Counter_Idle_Loop",
+      "zh": "人物个性/生活 · Counter_Idle_Loop",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 2.667,
+      "frameCount": 65,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Counter_Show",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Counter_Show",
+      "zh": "人物个性/生活 · Counter_Show",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 4.667,
+      "frameCount": 113,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crawl_Bwd_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crawl_Bwd_Loop",
+      "zh": "格斗/扩展 · Crawl_Bwd_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crawl_Enter",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crawl_Enter",
+      "zh": "格斗/扩展 · Crawl_Enter",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.133,
+      "frameCount": 52,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crawl_Exit",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crawl_Exit",
+      "zh": "格斗/扩展 · Crawl_Exit",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crawl_Fwd_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crawl_Fwd_Loop",
+      "zh": "格斗/扩展 · Crawl_Fwd_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.167,
+      "frameCount": 53,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crawl_Idle_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crawl_Idle_Loop",
+      "zh": "格斗/扩展 · Crawl_Idle_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.333,
+      "frameCount": 57,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crawl_Left_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crawl_Left_Loop",
+      "zh": "格斗/扩展 · Crawl_Left_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.267,
+      "frameCount": 31,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crawl_Right_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crawl_Right_Loop",
+      "zh": "格斗/扩展 · Crawl_Right_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.267,
+      "frameCount": 31,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crouch_Bwd_L_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crouch_Bwd_L_Loop",
+      "zh": "战术八向移动 · Crouch_Bwd_L_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12,
+        13
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crouch_Bwd_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crouch_Bwd_Loop",
+      "zh": "战术八向移动 · Crouch_Bwd_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crouch_Bwd_R_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crouch_Bwd_R_Loop",
+      "zh": "战术八向移动 · Crouch_Bwd_R_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12,
+        14
+      ],
+      "durationSec": 2.4,
+      "frameCount": 59,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crouch_Enter",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crouch_Enter",
+      "zh": "战斗戒备/枪械 · Crouch_Enter",
+      "cat": "combat_move",
+      "slots": [
+        8
+      ],
+      "durationSec": 0.833,
+      "frameCount": 21,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crouch_Exit",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crouch_Exit",
+      "zh": "战斗戒备/枪械 · Crouch_Exit",
+      "cat": "combat_move",
+      "slots": [
+        9
+      ],
+      "durationSec": 0.833,
+      "frameCount": 21,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crouch_Fwd_L_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crouch_Fwd_L_Loop",
+      "zh": "战术八向移动 · Crouch_Fwd_L_Loop",
+      "cat": "combat_move",
+      "slots": [
+        13
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crouch_Fwd_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crouch_Fwd_Loop",
+      "zh": "战斗戒备/枪械 · Crouch_Fwd_Loop",
+      "cat": "combat_move",
+      "slots": [
+        11
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crouch_Fwd_R_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crouch_Fwd_R_Loop",
+      "zh": "战术八向移动 · Crouch_Fwd_R_Loop",
+      "cat": "combat_move",
+      "slots": [
+        14
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crouch_Idle_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crouch_Idle_Loop",
+      "zh": "战斗戒备/枪械 · Crouch_Idle_Loop",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 2.933,
+      "frameCount": 71,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crouch_Left_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crouch_Left_Loop",
+      "zh": "战术八向移动 · Crouch_Left_Loop",
+      "cat": "combat_move",
+      "slots": [
+        13
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crouch_Right_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crouch_Right_Loop",
+      "zh": "战术八向移动 · Crouch_Right_Loop",
+      "cat": "combat_move",
+      "slots": [
+        14
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Crying",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Crying",
+      "zh": "人物个性/生活 · Crying",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 4.833,
+      "frameCount": 117,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Dance_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Dance_Loop",
+      "zh": "人物个性/生活 · Dance_Loop",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 1,
+      "frameCount": 25,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Death01",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Death01",
+      "zh": "受击/倒地/起身 · Death01",
+      "cat": "hit_physics",
+      "slots": [
+        25
+      ],
+      "durationSec": 2.4,
+      "frameCount": 59,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Death02",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Death02",
+      "zh": "受击/倒地/起身 · Death02",
+      "cat": "hit_physics",
+      "slots": [
+        25
+      ],
+      "durationSec": 2.467,
+      "frameCount": 60,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Dodge_Left",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Dodge_Left",
+      "zh": "闪避/机动 · Dodge_Left",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 1.3,
+      "frameCount": 32,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Dodge_Right",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Dodge_Right",
+      "zh": "闪避/机动 · Dodge_Right",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 1.3,
+      "frameCount": 32,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Drink",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Drink",
+      "zh": "人物个性/生活 · Drink",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 3,
+      "frameCount": 73,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Driving_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Driving_Loop",
+      "zh": "城市交互 · Driving_Loop",
+      "cat": "interact",
+      "slots": [],
+      "durationSec": 1.667,
+      "frameCount": 41,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Fixing_Kneeling",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Fixing_Kneeling",
+      "zh": "城市交互 · Fixing_Kneeling",
+      "cat": "interact",
+      "slots": [],
+      "durationSec": 5.2,
+      "frameCount": 126,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_GroundSit_Enter",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "GroundSit_Enter",
+      "zh": "城市交互 · GroundSit_Enter",
+      "cat": "interact",
+      "slots": [
+        30
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_GroundSit_Exit",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "GroundSit_Exit",
+      "zh": "城市交互 · GroundSit_Exit",
+      "cat": "interact",
+      "slots": [
+        32
+      ],
+      "durationSec": 2.167,
+      "frameCount": 53,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_GroundSit_Idle_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "GroundSit_Idle_Loop",
+      "zh": "城市交互 · GroundSit_Idle_Loop",
+      "cat": "interact",
+      "slots": [
+        31
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Hit_Chest",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Hit_Chest",
+      "zh": "受击/倒地/起身 · Hit_Chest",
+      "cat": "hit_physics",
+      "slots": [
+        16
+      ],
+      "durationSec": 0.333,
+      "frameCount": 9,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Hit_Head",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Hit_Head",
+      "zh": "受击/倒地/起身 · Hit_Head",
+      "cat": "hit_physics",
+      "slots": [
+        16
+      ],
+      "durationSec": 0.433,
+      "frameCount": 11,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Hit_Shoulder_L",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Hit_Shoulder_L",
+      "zh": "受击/倒地/起身 · Hit_Shoulder_L",
+      "cat": "hit_physics",
+      "slots": [
+        16
+      ],
+      "durationSec": 0.533,
+      "frameCount": 14,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Hit_Shoulder_R",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Hit_Shoulder_R",
+      "zh": "受击/倒地/起身 · Hit_Shoulder_R",
+      "cat": "hit_physics",
+      "slots": [
+        16
+      ],
+      "durationSec": 0.5,
+      "frameCount": 13,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Hit_Stomach",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Hit_Stomach",
+      "zh": "受击/倒地/起身 · Hit_Stomach",
+      "cat": "hit_physics",
+      "slots": [
+        17
+      ],
+      "durationSec": 0.667,
+      "frameCount": 17,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Idle_LookAround_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Idle_LookAround_Loop",
+      "zh": "待机 · Idle_LookAround_Loop",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 4.6,
+      "frameCount": 111,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Idle_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Idle_Loop",
+      "zh": "待机 · Idle_Loop",
+      "cat": "idle",
+      "slots": [
+        1,
+        34
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Idle_Paper",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Idle_Paper",
+      "zh": "待机 · Idle_Paper",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 3.133,
+      "frameCount": 76,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Idle_Rock",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Idle_Rock",
+      "zh": "待机 · Idle_Rock",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 3.133,
+      "frameCount": 76,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Idle_Scissors",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Idle_Scissors",
+      "zh": "待机 · Idle_Scissors",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 3.133,
+      "frameCount": 76,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Idle_Talking_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Idle_Talking_Loop",
+      "zh": "待机 · Idle_Talking_Loop",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 2.933,
+      "frameCount": 71,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Idle_Tired_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Idle_Tired_Loop",
+      "zh": "待机 · Idle_Tired_Loop",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 2.3,
+      "frameCount": 56,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Idle_Torch_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Idle_Torch_Loop",
+      "zh": "待机 · Idle_Torch_Loop",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 1.267,
+      "frameCount": 31,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Interact",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Interact",
+      "zh": "城市交互 · Interact",
+      "cat": "interact",
+      "slots": [
+        29,
+        28
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jog_Bwd_L_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jog_Bwd_L_Loop",
+      "zh": "战术八向移动 · Jog_Bwd_L_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12,
+        13
+      ],
+      "durationSec": 0.933,
+      "frameCount": 23,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jog_Bwd_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jog_Bwd_Loop",
+      "zh": "战术八向移动 · Jog_Bwd_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12
+      ],
+      "durationSec": 0.933,
+      "frameCount": 23,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jog_Bwd_R_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jog_Bwd_R_Loop",
+      "zh": "战术八向移动 · Jog_Bwd_R_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12,
+        14
+      ],
+      "durationSec": 0.933,
+      "frameCount": 23,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jog_Fwd_L_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jog_Fwd_L_Loop",
+      "zh": "战术八向移动 · Jog_Fwd_L_Loop",
+      "cat": "combat_move",
+      "slots": [
+        13
+      ],
+      "durationSec": 0.933,
+      "frameCount": 23,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jog_Fwd_LeanL_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jog_Fwd_LeanL_Loop",
+      "zh": "小跑 · Jog_Fwd_LeanL_Loop",
+      "cat": "run",
+      "slots": [
+        4,
+        5
+      ],
+      "durationSec": 0.933,
+      "frameCount": 23,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jog_Fwd_LeanR_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jog_Fwd_LeanR_Loop",
+      "zh": "小跑 · Jog_Fwd_LeanR_Loop",
+      "cat": "run",
+      "slots": [
+        4,
+        5
+      ],
+      "durationSec": 0.933,
+      "frameCount": 23,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jog_Fwd_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jog_Fwd_Loop",
+      "zh": "小跑 · Jog_Fwd_Loop",
+      "cat": "run",
+      "slots": [
+        4,
+        5
+      ],
+      "durationSec": 0.933,
+      "frameCount": 23,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jog_Fwd_R_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jog_Fwd_R_Loop",
+      "zh": "战术八向移动 · Jog_Fwd_R_Loop",
+      "cat": "combat_move",
+      "slots": [
+        14
+      ],
+      "durationSec": 0.933,
+      "frameCount": 23,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jog_Left_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jog_Left_Loop",
+      "zh": "战术八向移动 · Jog_Left_Loop",
+      "cat": "combat_move",
+      "slots": [
+        13
+      ],
+      "durationSec": 0.933,
+      "frameCount": 23,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jog_Right_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jog_Right_Loop",
+      "zh": "战术八向移动 · Jog_Right_Loop",
+      "cat": "combat_move",
+      "slots": [
+        14
+      ],
+      "durationSec": 0.933,
+      "frameCount": 23,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jump_Land",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jump_Land",
+      "zh": "闪避/机动 · Jump_Land",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 1.267,
+      "frameCount": 31,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jump_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jump_Loop",
+      "zh": "闪避/机动 · Jump_Loop",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Jump_Start",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Jump_Start",
+      "zh": "闪避/机动 · Jump_Start",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Kick",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Kick",
+      "zh": "格斗/扩展 · Kick",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.1,
+      "frameCount": 27,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_PickUp_Kneeling",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "PickUp_Kneeling",
+      "zh": "城市交互 · PickUp_Kneeling",
+      "cat": "interact",
+      "slots": [
+        28
+      ],
+      "durationSec": 1.933,
+      "frameCount": 47,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_PickUp_Table",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "PickUp_Table",
+      "zh": "城市交互 · PickUp_Table",
+      "cat": "interact",
+      "slots": [
+        29,
+        28
+      ],
+      "durationSec": 0.833,
+      "frameCount": 21,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Pistol_Aim_Down",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Pistol_Aim_Down",
+      "zh": "战斗戒备/枪械 · Pistol_Aim_Down",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 0.167,
+      "frameCount": 5,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Pistol_Aim_Neutral",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Pistol_Aim_Neutral",
+      "zh": "战斗戒备/枪械 · Pistol_Aim_Neutral",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 0.167,
+      "frameCount": 5,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Pistol_Aim_Up",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Pistol_Aim_Up",
+      "zh": "战斗戒备/枪械 · Pistol_Aim_Up",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 0.167,
+      "frameCount": 5,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Pistol_Idle_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Pistol_Idle_Loop",
+      "zh": "战斗戒备/枪械 · Pistol_Idle_Loop",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 1.667,
+      "frameCount": 41,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Pistol_Reload",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Pistol_Reload",
+      "zh": "战斗戒备/枪械 · Pistol_Reload",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 1.667,
+      "frameCount": 41,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Pistol_Shoot",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Pistol_Shoot",
+      "zh": "战斗戒备/枪械 · Pistol_Shoot",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 0.633,
+      "frameCount": 16,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Punch_Cross",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Punch_Cross",
+      "zh": "格斗/扩展 · Punch_Cross",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1,
+      "frameCount": 25,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Punch_Jab",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Punch_Jab",
+      "zh": "格斗/扩展 · Punch_Jab",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.867,
+      "frameCount": 22,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_PunchKick_Enter",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "PunchKick_Enter",
+      "zh": "战斗戒备/枪械 · PunchKick_Enter",
+      "cat": "combat_move",
+      "slots": [
+        8
+      ],
+      "durationSec": 0.667,
+      "frameCount": 17,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_PunchKick_Exit",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "PunchKick_Exit",
+      "zh": "战斗戒备/枪械 · PunchKick_Exit",
+      "cat": "combat_move",
+      "slots": [
+        9
+      ],
+      "durationSec": 0.667,
+      "frameCount": 17,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Push_Enter",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Push_Enter",
+      "zh": "城市交互 · Push_Enter",
+      "cat": "interact",
+      "slots": [
+        26
+      ],
+      "durationSec": 0.667,
+      "frameCount": 17,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Push_Exit",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Push_Exit",
+      "zh": "城市交互 · Push_Exit",
+      "cat": "interact",
+      "slots": [
+        26
+      ],
+      "durationSec": 1.2,
+      "frameCount": 30,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Push_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Push_Loop",
+      "zh": "城市交互 · Push_Loop",
+      "cat": "interact",
+      "slots": [
+        26
+      ],
+      "durationSec": 2.667,
+      "frameCount": 65,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Roll",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Roll",
+      "zh": "闪避/机动 · Roll",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 1.467,
+      "frameCount": 36,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sitting_Enter",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sitting_Enter",
+      "zh": "城市交互 · Sitting_Enter",
+      "cat": "interact",
+      "slots": [
+        30
+      ],
+      "durationSec": 1.3,
+      "frameCount": 32,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sitting_Exit",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sitting_Exit",
+      "zh": "城市交互 · Sitting_Exit",
+      "cat": "interact",
+      "slots": [
+        32
+      ],
+      "durationSec": 1.033,
+      "frameCount": 26,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sitting_Idle02_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sitting_Idle02_Loop",
+      "zh": "城市交互 · Sitting_Idle02_Loop",
+      "cat": "interact",
+      "slots": [
+        31
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sitting_Idle03_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sitting_Idle03_Loop",
+      "zh": "城市交互 · Sitting_Idle03_Loop",
+      "cat": "interact",
+      "slots": [
+        31
+      ],
+      "durationSec": 4.167,
+      "frameCount": 101,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sitting_Idle_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sitting_Idle_Loop",
+      "zh": "城市交互 · Sitting_Idle_Loop",
+      "cat": "interact",
+      "slots": [
+        31
+      ],
+      "durationSec": 1.667,
+      "frameCount": 41,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sitting_Nodding_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sitting_Nodding_Loop",
+      "zh": "城市交互 · Sitting_Nodding_Loop",
+      "cat": "interact",
+      "slots": [
+        31
+      ],
+      "durationSec": 2.933,
+      "frameCount": 71,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sitting_Talking_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sitting_Talking_Loop",
+      "zh": "城市交互 · Sitting_Talking_Loop",
+      "cat": "interact",
+      "slots": [
+        31
+      ],
+      "durationSec": 2.933,
+      "frameCount": 71,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Spell_Double_Enter",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Spell_Double_Enter",
+      "zh": "格斗/扩展 · Spell_Double_Enter",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.633,
+      "frameCount": 16,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Spell_Double_Exit",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Spell_Double_Exit",
+      "zh": "格斗/扩展 · Spell_Double_Exit",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.633,
+      "frameCount": 16,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Spell_Double_Idle_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Spell_Double_Idle_Loop",
+      "zh": "格斗/扩展 · Spell_Double_Idle_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.1,
+      "frameCount": 51,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Spell_Double_Shoot_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Spell_Double_Shoot_Loop",
+      "zh": "格斗/扩展 · Spell_Double_Shoot_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.267,
+      "frameCount": 7,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Spell_Simple_Enter",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Spell_Simple_Enter",
+      "zh": "格斗/扩展 · Spell_Simple_Enter",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.533,
+      "frameCount": 14,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Spell_Simple_Exit",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Spell_Simple_Exit",
+      "zh": "格斗/扩展 · Spell_Simple_Exit",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.433,
+      "frameCount": 11,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Spell_Simple_Idle_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Spell_Simple_Idle_Loop",
+      "zh": "格斗/扩展 · Spell_Simple_Idle_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.1,
+      "frameCount": 51,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Spell_Simple_Shoot",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Spell_Simple_Shoot",
+      "zh": "格斗/扩展 · Spell_Simple_Shoot",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.5,
+      "frameCount": 13,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sprint_Enter",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sprint_Enter",
+      "zh": "起步/急停 · Sprint_Enter",
+      "cat": "turn_brake",
+      "slots": [
+        6
+      ],
+      "durationSec": 0.867,
+      "frameCount": 22,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sprint_Exit",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sprint_Exit",
+      "zh": "起步/急停 · Sprint_Exit",
+      "cat": "turn_brake",
+      "slots": [
+        6
+      ],
+      "durationSec": 1.667,
+      "frameCount": 41,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sprint_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sprint_Loop",
+      "zh": "疾跑 · Sprint_Loop",
+      "cat": "run",
+      "slots": [
+        5,
+        4
+      ],
+      "durationSec": 0.667,
+      "frameCount": 17,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Swim_Fwd_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Swim_Fwd_Loop",
+      "zh": "格斗/扩展 · Swim_Fwd_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Swim_Idle_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Swim_Idle_Loop",
+      "zh": "格斗/扩展 · Swim_Idle_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 3.333,
+      "frameCount": 81,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sword_Attack",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sword_Attack",
+      "zh": "格斗/扩展 · Sword_Attack",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.533,
+      "frameCount": 38,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sword_Attack_Standing",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sword_Attack_Standing",
+      "zh": "格斗/扩展 · Sword_Attack_Standing",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.533,
+      "frameCount": 38,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sword_Enter",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sword_Enter",
+      "zh": "战斗戒备/枪械 · Sword_Enter",
+      "cat": "combat_move",
+      "slots": [
+        8
+      ],
+      "durationSec": 1.3,
+      "frameCount": 32,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sword_Exit",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sword_Exit",
+      "zh": "战斗戒备/枪械 · Sword_Exit",
+      "cat": "combat_move",
+      "slots": [
+        9
+      ],
+      "durationSec": 1.3,
+      "frameCount": 32,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Sword_Idle",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Sword_Idle",
+      "zh": "战斗戒备/枪械 · Sword_Idle",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 1.667,
+      "frameCount": 41,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Turn90_L",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Turn90_L",
+      "zh": "原地转身 · Turn90_L",
+      "cat": "turn_brake",
+      "slots": [
+        7
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Turn90_R",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Turn90_R",
+      "zh": "原地转身 · Turn90_R",
+      "cat": "turn_brake",
+      "slots": [
+        7
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Walk_Formal_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Walk_Formal_Loop",
+      "zh": "行走 · Walk_Formal_Loop",
+      "cat": "walk",
+      "slots": [
+        2,
+        3
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual1_Walk_Loop",
+      "packFile": "mocap_pack_ual1.json",
+      "sourceGroup": "ual1_cc0",
+      "sourceLabel": "📦 UAL1 完整骨骼库 (CC0)",
+      "rawName": "Walk_Loop",
+      "zh": "行走 · Walk_Loop",
+      "cat": "walk",
+      "slots": [
+        2,
+        3
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Bandage_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Bandage_Loop",
+      "zh": "人物个性/生活 · Bandage_Loop",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 0.667,
+      "frameCount": 17,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Bow_Aim_Down",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Bow_Aim_Down",
+      "zh": "战斗戒备/枪械 · Bow_Aim_Down",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Bow_Aim_Neutral",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Bow_Aim_Neutral",
+      "zh": "战斗戒备/枪械 · Bow_Aim_Neutral",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Bow_Aim_Up",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Bow_Aim_Up",
+      "zh": "战斗戒备/枪械 · Bow_Aim_Up",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Bow_Notch",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Bow_Notch",
+      "zh": "战斗戒备/枪械 · Bow_Notch",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Bow_RapidShoot_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Bow_RapidShoot_Loop",
+      "zh": "战斗戒备/枪械 · Bow_RapidShoot_Loop",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 0.433,
+      "frameCount": 11,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Bow_Shoot",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Bow_Shoot",
+      "zh": "战斗戒备/枪械 · Bow_Shoot",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 0.667,
+      "frameCount": 17,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Chest_Open",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Chest_Open",
+      "zh": "城市交互 · Chest_Open",
+      "cat": "interact",
+      "slots": [
+        27
+      ],
+      "durationSec": 1.367,
+      "frameCount": 34,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_ClimbUp_1m",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "ClimbUp_1m",
+      "zh": "城市交互 · ClimbUp_1m",
+      "cat": "interact",
+      "slots": [
+        33
+      ],
+      "durationSec": 0.667,
+      "frameCount": 17,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_ClimbUp_2m",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "ClimbUp_2m",
+      "zh": "城市交互 · ClimbUp_2m",
+      "cat": "interact",
+      "slots": [
+        33
+      ],
+      "durationSec": 1.3,
+      "frameCount": 32,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Consume",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Consume",
+      "zh": "人物个性/生活 · Consume",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_DoubleJump",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "DoubleJump",
+      "zh": "闪避/机动 · DoubleJump",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 0.9,
+      "frameCount": 23,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Farm_Harvest",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Farm_Harvest",
+      "zh": "格斗/扩展 · Farm_Harvest",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Farm_PickingTree",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Farm_PickingTree",
+      "zh": "格斗/扩展 · Farm_PickingTree",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.233,
+      "frameCount": 55,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Farm_PlantSeed",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Farm_PlantSeed",
+      "zh": "格斗/扩展 · Farm_PlantSeed",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.767,
+      "frameCount": 67,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Farm_ScatteringSeeds",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Farm_ScatteringSeeds",
+      "zh": "格斗/扩展 · Farm_ScatteringSeeds",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.567,
+      "frameCount": 39,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Farm_Watering",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Farm_Watering",
+      "zh": "格斗/扩展 · Farm_Watering",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 3.8,
+      "frameCount": 92,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Fish_Cast",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Fish_Cast",
+      "zh": "格斗/扩展 · Fish_Cast",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.833,
+      "frameCount": 45,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Fish_Cast_Idle_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Fish_Cast_Idle_Loop",
+      "zh": "格斗/扩展 · Fish_Cast_Idle_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.333,
+      "frameCount": 57,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Fish_OH_Idle_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Fish_OH_Idle_Loop",
+      "zh": "格斗/扩展 · Fish_OH_Idle_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.333,
+      "frameCount": 57,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Fish_Reel",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Fish_Reel",
+      "zh": "格斗/扩展 · Fish_Reel",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.3,
+      "frameCount": 56,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Fish_Reel_Failed",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Fish_Reel_Failed",
+      "zh": "格斗/扩展 · Fish_Reel_Failed",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.767,
+      "frameCount": 67,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_GetOffWall_2m",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "GetOffWall_2m",
+      "zh": "城市交互 · GetOffWall_2m",
+      "cat": "interact",
+      "slots": [],
+      "durationSec": 0.633,
+      "frameCount": 16,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Hit_Knockback",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Hit_Knockback",
+      "zh": "受击/倒地/起身 · Hit_Knockback",
+      "cat": "hit_physics",
+      "slots": [
+        17
+      ],
+      "durationSec": 0.833,
+      "frameCount": 21,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Idle_FoldArms_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Idle_FoldArms_Loop",
+      "zh": "待机 · Idle_FoldArms_Loop",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Idle_Lantern_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Idle_Lantern_Loop",
+      "zh": "待机 · Idle_Lantern_Loop",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Idle_No_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Idle_No_Loop",
+      "zh": "待机 · Idle_No_Loop",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Idle_Rail_Call",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Idle_Rail_Call",
+      "zh": "待机 · Idle_Rail_Call",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Idle_Rail_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Idle_Rail_Loop",
+      "zh": "待机 · Idle_Rail_Loop",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Idle_Shield_Break",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Idle_Shield_Break",
+      "zh": "受击/倒地/起身 · Idle_Shield_Break",
+      "cat": "hit_physics",
+      "slots": [
+        17
+      ],
+      "durationSec": 1.067,
+      "frameCount": 27,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Idle_Shield_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Idle_Shield_Loop",
+      "zh": "战斗戒备/枪械 · Idle_Shield_Loop",
+      "cat": "combat_move",
+      "slots": [
+        10
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Idle_TalkingPhone_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Idle_TalkingPhone_Loop",
+      "zh": "待机 · Idle_TalkingPhone_Loop",
+      "cat": "personality",
+      "slots": [
+        34,
+        1
+      ],
+      "durationSec": 2.933,
+      "frameCount": 71,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_IdleToLay",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "IdleToLay",
+      "zh": "受击/倒地/起身 · IdleToLay",
+      "cat": "hit_physics",
+      "slots": [
+        22
+      ],
+      "durationSec": 3,
+      "frameCount": 73,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_JogToFlip",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "JogToFlip",
+      "zh": "闪避/机动 · JogToFlip",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 1.2,
+      "frameCount": 30,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_KipUp",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "KipUp",
+      "zh": "受击/倒地/起身 · KipUp",
+      "cat": "hit_physics",
+      "slots": [
+        23,
+        24
+      ],
+      "durationSec": 1.167,
+      "frameCount": 29,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_LayToIdle",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "LayToIdle",
+      "zh": "受击/倒地/起身 · LayToIdle",
+      "cat": "hit_physics",
+      "slots": [
+        23,
+        24
+      ],
+      "durationSec": 1.533,
+      "frameCount": 38,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_LiftAir",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "LiftAir",
+      "zh": "受击/倒地/起身 · LiftAir",
+      "cat": "hit_physics",
+      "slots": [
+        18
+      ],
+      "durationSec": 0.467,
+      "frameCount": 12,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_LiftAir_Fall",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "LiftAir_Fall",
+      "zh": "受击/倒地/起身 · LiftAir_Fall",
+      "cat": "hit_physics",
+      "slots": [
+        21,
+        22
+      ],
+      "durationSec": 0.933,
+      "frameCount": 23,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_LiftAir_Fall_Air_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "LiftAir_Fall_Air_Loop",
+      "zh": "受击/倒地/起身 · LiftAir_Fall_Air_Loop",
+      "cat": "hit_physics",
+      "slots": [
+        19
+      ],
+      "durationSec": 1.3,
+      "frameCount": 32,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_LiftAir_Fall_Impact",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "LiftAir_Fall_Impact",
+      "zh": "受击/倒地/起身 · LiftAir_Fall_Impact",
+      "cat": "hit_physics",
+      "slots": [
+        21,
+        22
+      ],
+      "durationSec": 0.667,
+      "frameCount": 17,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_LiftAir_Hit_L",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "LiftAir_Hit_L",
+      "zh": "受击/倒地/起身 · LiftAir_Hit_L",
+      "cat": "hit_physics",
+      "slots": [
+        19
+      ],
+      "durationSec": 0.5,
+      "frameCount": 13,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_LiftAir_Hit_R",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "LiftAir_Hit_R",
+      "zh": "受击/倒地/起身 · LiftAir_Hit_R",
+      "cat": "hit_physics",
+      "slots": [
+        19
+      ],
+      "durationSec": 0.5,
+      "frameCount": 13,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_LiftAir_Idle_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "LiftAir_Idle_Loop",
+      "zh": "受击/倒地/起身 · LiftAir_Idle_Loop",
+      "cat": "hit_physics",
+      "slots": [
+        19
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Melee_Combo",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Melee_Combo",
+      "zh": "格斗/扩展 · Melee_Combo",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.267,
+      "frameCount": 55,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Melee_Hook",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Melee_Hook",
+      "zh": "格斗/扩展 · Melee_Hook",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.467,
+      "frameCount": 12,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Melee_Hook_Rec",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Melee_Hook_Rec",
+      "zh": "格斗/扩展 · Melee_Hook_Rec",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.6,
+      "frameCount": 15,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Melee_Knee",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Melee_Knee",
+      "zh": "格斗/扩展 · Melee_Knee",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.867,
+      "frameCount": 22,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Melee_Knee_Rec",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Melee_Knee_Rec",
+      "zh": "格斗/扩展 · Melee_Knee_Rec",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.233,
+      "frameCount": 7,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Melee_Uppercut",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Melee_Uppercut",
+      "zh": "格斗/扩展 · Melee_Uppercut",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.067,
+      "frameCount": 27,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Mining_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Mining_Loop",
+      "zh": "格斗/扩展 · Mining_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.9,
+      "frameCount": 23,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_MonsterTransformation",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "MonsterTransformation",
+      "zh": "格斗/扩展 · MonsterTransformation",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.233,
+      "frameCount": 55,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_NinjaJump_Double",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "NinjaJump_Double",
+      "zh": "闪避/机动 · NinjaJump_Double",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 0.9,
+      "frameCount": 23,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_NinjaJump_Idle_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "NinjaJump_Idle_Loop",
+      "zh": "闪避/机动 · NinjaJump_Idle_Loop",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_NinjaJump_Land",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "NinjaJump_Land",
+      "zh": "闪避/机动 · NinjaJump_Land",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 1.267,
+      "frameCount": 31,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_NinjaJump_Start",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "NinjaJump_Start",
+      "zh": "闪避/机动 · NinjaJump_Start",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 0.967,
+      "frameCount": 24,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_OverhandThrow",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "OverhandThrow",
+      "zh": "格斗/扩展 · OverhandThrow",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_SafetyVault",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "SafetyVault",
+      "zh": "城市交互 · SafetyVault",
+      "cat": "interact",
+      "slots": [
+        33
+      ],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Shield_Dash",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Shield_Dash",
+      "zh": "格斗/扩展 · Shield_Dash",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.1,
+      "frameCount": 27,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Shield_OneShot",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Shield_OneShot",
+      "zh": "格斗/扩展 · Shield_OneShot",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.833,
+      "frameCount": 21,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Slide_Exit",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Slide_Exit",
+      "zh": "闪避/机动 · Slide_Exit",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 0.5,
+      "frameCount": 13,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Slide_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Slide_Loop",
+      "zh": "闪避/机动 · Slide_Loop",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Slide_Start",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Slide_Start",
+      "zh": "闪避/机动 · Slide_Start",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 0.833,
+      "frameCount": 21,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sprint_Shield_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sprint_Shield_Loop",
+      "zh": "疾跑 · Sprint_Shield_Loop",
+      "cat": "run",
+      "slots": [
+        5,
+        4
+      ],
+      "durationSec": 0.667,
+      "frameCount": 17,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_StepUp",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "StepUp",
+      "zh": "城市交互 · StepUp",
+      "cat": "interact",
+      "slots": [
+        33
+      ],
+      "durationSec": 0.667,
+      "frameCount": 17,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Surprise",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Surprise",
+      "zh": "人物个性/生活 · Surprise",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 2.467,
+      "frameCount": 60,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Aerial_A",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Aerial_A",
+      "zh": "格斗/扩展 · Sword_Aerial_A",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.4,
+      "frameCount": 11,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Aerial_A_Rec",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Aerial_A_Rec",
+      "zh": "格斗/扩展 · Sword_Aerial_A_Rec",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.433,
+      "frameCount": 11,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Aerial_B",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Aerial_B",
+      "zh": "格斗/扩展 · Sword_Aerial_B",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.567,
+      "frameCount": 15,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Aerial_Combo_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Aerial_Combo_Loop",
+      "zh": "格斗/扩展 · Sword_Aerial_Combo_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1,
+      "frameCount": 25,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Aerial_Idle_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Aerial_Idle_Loop",
+      "zh": "格斗/扩展 · Sword_Aerial_Idle_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.067,
+      "frameCount": 27,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Block",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Block",
+      "zh": "格斗/扩展 · Sword_Block",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.233,
+      "frameCount": 31,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Dash",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Dash",
+      "zh": "格斗/扩展 · Sword_Dash",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.567,
+      "frameCount": 39,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_GroundPound",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_GroundPound",
+      "zh": "格斗/扩展 · Sword_GroundPound",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.167,
+      "frameCount": 29,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Heavy_A",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Heavy_A",
+      "zh": "格斗/扩展 · Sword_Heavy_A",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Heavy_A_Rec",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Heavy_A_Rec",
+      "zh": "格斗/扩展 · Sword_Heavy_A_Rec",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1,
+      "frameCount": 25,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Heavy_B",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Heavy_B",
+      "zh": "格斗/扩展 · Sword_Heavy_B",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.5,
+      "frameCount": 13,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Heavy_B_Rec",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Heavy_B_Rec",
+      "zh": "格斗/扩展 · Sword_Heavy_B_Rec",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.767,
+      "frameCount": 19,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Heavy_C",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Heavy_C",
+      "zh": "格斗/扩展 · Sword_Heavy_C",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.7,
+      "frameCount": 18,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Heavy_C_Rec",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Heavy_C_Rec",
+      "zh": "格斗/扩展 · Sword_Heavy_C_Rec",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.567,
+      "frameCount": 15,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Heavy_Combo",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Heavy_Combo",
+      "zh": "格斗/扩展 · Sword_Heavy_Combo",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 4.333,
+      "frameCount": 105,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Heavy_D",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Heavy_D",
+      "zh": "格斗/扩展 · Sword_Heavy_D",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.333,
+      "frameCount": 57,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Light_A",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Light_A",
+      "zh": "格斗/扩展 · Sword_Light_A",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.367,
+      "frameCount": 10,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Light_A_Rec",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Light_A_Rec",
+      "zh": "格斗/扩展 · Sword_Light_A_Rec",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.5,
+      "frameCount": 13,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Light_B",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Light_B",
+      "zh": "格斗/扩展 · Sword_Light_B",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.433,
+      "frameCount": 11,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Light_B_Rec",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Light_B_Rec",
+      "zh": "格斗/扩展 · Sword_Light_B_Rec",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.567,
+      "frameCount": 15,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Light_C",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Light_C",
+      "zh": "格斗/扩展 · Sword_Light_C",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.867,
+      "frameCount": 22,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Light_C_Rec",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Light_C_Rec",
+      "zh": "格斗/扩展 · Sword_Light_C_Rec",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.7,
+      "frameCount": 18,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Light_Combo",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Light_Combo",
+      "zh": "格斗/扩展 · Sword_Light_Combo",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 3.4,
+      "frameCount": 83,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Light_D",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Light_D",
+      "zh": "格斗/扩展 · Sword_Light_D",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.667,
+      "frameCount": 41,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Regular_A",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Regular_A",
+      "zh": "格斗/扩展 · Sword_Regular_A",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.433,
+      "frameCount": 11,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Regular_A_Rec",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Regular_A_Rec",
+      "zh": "格斗/扩展 · Sword_Regular_A_Rec",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.967,
+      "frameCount": 24,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Regular_B",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Regular_B",
+      "zh": "格斗/扩展 · Sword_Regular_B",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.533,
+      "frameCount": 14,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Regular_B_Rec",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Regular_B_Rec",
+      "zh": "格斗/扩展 · Sword_Regular_B_Rec",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.033,
+      "frameCount": 26,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Regular_C",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Regular_C",
+      "zh": "格斗/扩展 · Sword_Regular_C",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_Regular_Combo",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_Regular_Combo",
+      "zh": "格斗/扩展 · Sword_Regular_Combo",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 3,
+      "frameCount": 73,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Sword_UpperCut",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Sword_UpperCut",
+      "zh": "格斗/扩展 · Sword_UpperCut",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.7,
+      "frameCount": 18,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_TreeChopping_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "TreeChopping_Loop",
+      "zh": "格斗/扩展 · TreeChopping_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.967,
+      "frameCount": 24,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Turn180_L",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Turn180_L",
+      "zh": "原地转身 · Turn180_L",
+      "cat": "turn_brake",
+      "slots": [
+        7
+      ],
+      "durationSec": 1.667,
+      "frameCount": 41,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Turn180_R",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Turn180_R",
+      "zh": "原地转身 · Turn180_R",
+      "cat": "turn_brake",
+      "slots": [
+        7
+      ],
+      "durationSec": 1.667,
+      "frameCount": 41,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Walk_Bwd_L_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Walk_Bwd_L_Loop",
+      "zh": "战术八向移动 · Walk_Bwd_L_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12,
+        13
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Walk_Bwd_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Walk_Bwd_Loop",
+      "zh": "战术八向移动 · Walk_Bwd_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Walk_Bwd_R_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Walk_Bwd_R_Loop",
+      "zh": "战术八向移动 · Walk_Bwd_R_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12,
+        14
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Walk_Carry_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Walk_Carry_Loop",
+      "zh": "行走 · Walk_Carry_Loop",
+      "cat": "walk",
+      "slots": [
+        2,
+        3
+      ],
+      "durationSec": 2,
+      "frameCount": 49,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Walk_Fwd_L_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Walk_Fwd_L_Loop",
+      "zh": "战术八向移动 · Walk_Fwd_L_Loop",
+      "cat": "combat_move",
+      "slots": [
+        13
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Walk_Fwd_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Walk_Fwd_Loop",
+      "zh": "行走 · Walk_Fwd_Loop",
+      "cat": "walk",
+      "slots": [
+        2,
+        3
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Walk_Fwd_R_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Walk_Fwd_R_Loop",
+      "zh": "战术八向移动 · Walk_Fwd_R_Loop",
+      "cat": "combat_move",
+      "slots": [
+        14
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Walk_L_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Walk_L_Loop",
+      "zh": "格斗/扩展 · Walk_L_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Walk_R_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Walk_R_Loop",
+      "zh": "格斗/扩展 · Walk_R_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_WallRun_Jump_L",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "WallRun_Jump_L",
+      "zh": "闪避/机动 · WallRun_Jump_L",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_WallRun_Jump_R",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "WallRun_Jump_R",
+      "zh": "闪避/机动 · WallRun_Jump_R",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_WallRun_L_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "WallRun_L_Loop",
+      "zh": "闪避/机动 · WallRun_L_Loop",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_WallRun_R_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "WallRun_R_Loop",
+      "zh": "闪避/机动 · WallRun_R_Loop",
+      "cat": "dodge",
+      "slots": [
+        15,
+        24
+      ],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Yes",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Yes",
+      "zh": "人物个性/生活 · Yes",
+      "cat": "personality",
+      "slots": [
+        34
+      ],
+      "durationSec": 2.5,
+      "frameCount": 61,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Bite",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Bite",
+      "zh": "格斗/扩展 · Zombie_Bite",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.5,
+      "frameCount": 37,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Idle_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Idle_Loop",
+      "zh": "格斗/扩展 · Zombie_Idle_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Run_Bwd_L_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Run_Bwd_L_Loop",
+      "zh": "战术八向移动 · Zombie_Run_Bwd_L_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12,
+        13
+      ],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Run_Bwd_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Run_Bwd_Loop",
+      "zh": "战术八向移动 · Zombie_Run_Bwd_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12
+      ],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Run_Bwd_R_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Run_Bwd_R_Loop",
+      "zh": "战术八向移动 · Zombie_Run_Bwd_R_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12,
+        14
+      ],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Run_Fwd_L_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Run_Fwd_L_Loop",
+      "zh": "战术八向移动 · Zombie_Run_Fwd_L_Loop",
+      "cat": "combat_move",
+      "slots": [
+        13
+      ],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Run_Fwd_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Run_Fwd_Loop",
+      "zh": "小跑 · Zombie_Run_Fwd_Loop",
+      "cat": "run",
+      "slots": [
+        4,
+        5
+      ],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Run_Fwd_R_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Run_Fwd_R_Loop",
+      "zh": "战术八向移动 · Zombie_Run_Fwd_R_Loop",
+      "cat": "combat_move",
+      "slots": [
+        14
+      ],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Run_L_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Run_L_Loop",
+      "zh": "格斗/扩展 · Zombie_Run_L_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Run_R_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Run_R_Loop",
+      "zh": "格斗/扩展 · Zombie_Run_R_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 0.733,
+      "frameCount": 19,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Scratch",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Scratch",
+      "zh": "格斗/扩展 · Zombie_Scratch",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.8,
+      "frameCount": 44,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Spawn",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Spawn",
+      "zh": "格斗/扩展 · Zombie_Spawn",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 2.833,
+      "frameCount": 69,
+      "loopable": false,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Walk_Bwd_L_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Walk_Bwd_L_Loop",
+      "zh": "战术八向移动 · Zombie_Walk_Bwd_L_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12,
+        13
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Walk_Bwd_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Walk_Bwd_Loop",
+      "zh": "战术八向移动 · Zombie_Walk_Bwd_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Walk_Bwd_R_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Walk_Bwd_R_Loop",
+      "zh": "战术八向移动 · Zombie_Walk_Bwd_R_Loop",
+      "cat": "combat_move",
+      "slots": [
+        12,
+        14
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Walk_Fwd_L_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Walk_Fwd_L_Loop",
+      "zh": "战术八向移动 · Zombie_Walk_Fwd_L_Loop",
+      "cat": "combat_move",
+      "slots": [
+        13
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Walk_Fwd_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Walk_Fwd_Loop",
+      "zh": "行走 · Zombie_Walk_Fwd_Loop",
+      "cat": "walk",
+      "slots": [
+        2,
+        3
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Walk_Fwd_R_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Walk_Fwd_R_Loop",
+      "zh": "战术八向移动 · Zombie_Walk_Fwd_R_Loop",
+      "cat": "combat_move",
+      "slots": [
+        14
+      ],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Walk_L_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Walk_L_Loop",
+      "zh": "格斗/扩展 · Zombie_Walk_L_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    },
+    {
+      "id": "ual2_Zombie_Walk_R_Loop",
+      "packFile": "mocap_pack_ual2.json",
+      "sourceGroup": "ual2_cc0",
+      "sourceLabel": "📦 UAL2 完整骨骼库 (CC0)",
+      "rawName": "Zombie_Walk_R_Loop",
+      "zh": "格斗/扩展 · Zombie_Walk_R_Loop",
+      "cat": "combat_extra",
+      "slots": [],
+      "durationSec": 1.333,
+      "frameCount": 33,
+      "loopable": true,
+      "spdxLicense": "CC0-1.0"
+    }
+  ]
+}
