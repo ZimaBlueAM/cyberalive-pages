@@ -695,6 +695,7 @@
           { id: 593, nameZh: '基底白模(ZZZ)', statureM: 1.74, tag: '#597 原型素体白模 · 零衣发遮挡', dodgeZh: '素体母库', isWhitemodel: true },
           { id: 508, nameZh: '基底白模(1.72m)', statureM: 1.72, tag: '1.72m 标准素体白模 (+Z MH)', dodgeZh: '素体母库', isWhitemodel: true },
           { id: 597, nameZh: '绯丝', statureM: 1.74, tag: '旗舰基准 · 1.74m', dodgeZh: '轻盈闪身' },
+          { id: 700, nameZh: 'bob', label: 'bob', statureM: 1.75, tag: 'MIT Bob v1.3 · #597 绯丝像素烘焙 (+Z)', dodgeZh: 'Bob' },
           { id: 646, nameZh: '璇玑', statureM: 1.57, tag: '娇小成年 · 1.57m', dodgeZh: '轻盈闪身' },
           { id: 630, nameZh: '琥珀', statureM: 1.64, tag: '轻巧曲线 · 1.64m', dodgeZh: '侧手翻' },
           { id: 632, nameZh: '雷汐', statureM: 1.70, tag: '马尾悬绳 · 1.70m', dodgeZh: '喷气位移' },
@@ -1132,7 +1133,7 @@
         let manualStepOffset = 0;
         let lightBg = urlParams.get('bg') === 'light';
         let elapsedMs = 0;
-        const SESSION_BUST = 'v=20261225_std34_seam_lru_v3';
+        const SESSION_BUST = 'v=20261225_std34_seam_lru_v3_bob';
 
         function disposeSingleAtlas(atlas) {
           if (!atlas) return;
@@ -1819,12 +1820,15 @@
             btn.className = 'hero-btn' + (h.id === activeHeroId ? ' active' : '');
             if (h.isWhitemodel && h.id !== activeHeroId) {
               btn.style.borderColor = 'rgba(246, 201, 120, 0.45)';
+            } else if (h.id === 700 && h.id !== activeHeroId) {
+              btn.style.borderColor = 'rgba(94, 234, 212, 0.55)';
             }
             btn.dataset.heroId = String(h.id);
             const prefix = h.isWhitemodel ? '⚪ ' : '#';
+            const displayTitle = h.label || `${prefix}${h.id} ${h.nameZh}`;
             const memBadge = h.id === activeHeroId ? '当前驻留' : (isResident ? 'LRU热备' : '按需懒载');
             btn.innerHTML = `
-              <div class="h-top"><span>${prefix}${h.id} ${h.nameZh}</span><span class="h-tag">${memBadge}</span></div>
+              <div class="h-top"><span>${displayTitle}</span><span class="h-tag">${memBadge}</span></div>
               <div class="h-meta">${h.tag} · ${h.dodgeZh}</div>
             `;
             btn.addEventListener('click', () => { activateHeroById(h.id); });
@@ -1919,7 +1923,8 @@
           const mf = bundle.manifest;
           const d4 = bundle.d4;
           const mem = computeLiveMemoryBreakdown();
-          summaryEl.textContent = `#${mf.heroId} ${mf.nameZh} (${mf.bodyLabel}) · 闪避=${mf.dodgeArchetypeId} · 34号个性=${mf.signatureIdleLabelZh} · 实测已用色=${d4.usedColorCount}/15 · 实测最低明度L=${d4.minLuma.toFixed(2)} · 驻留内存=${mem.totalMiB} MiB (${mem.residentHeroCount}/${MAX_LRU_HEROES}角色)`;
+          const summaryName = mf.heroId === 700 ? mf.nameZh : `#${mf.heroId} ${mf.nameZh}`;
+          summaryEl.textContent = `${summaryName} (${mf.bodyLabel}) · 闪避=${mf.dodgeArchetypeId} · 34号个性=${mf.signatureIdleLabelZh} · 实测已用色=${d4.usedColorCount}/15 · 实测最低明度L=${d4.minLuma.toFixed(2)} · 驻留内存=${mem.totalMiB} MiB (${mem.residentHeroCount}/${MAX_LRU_HEROES}角色)`;
           if (all34HonestSubEl) {
             all34HonestSubEl.textContent = `当前解码实测 (${activeDirKey}): 动作=${d4.clips.length}/34 · 帧数=${d4.totalStoredFrames}f · 图集=${d4.sheetW}×${d4.sheetH} (${(d4.sheetW * d4.sheetH * 4 / 1048576).toFixed(2)} MiB) · 已用色=${d4.usedColorCount}/15 · 最低L=${d4.minLuma.toFixed(2)} · #000000像素=${d4.deadBlackPixels}`;
           }
