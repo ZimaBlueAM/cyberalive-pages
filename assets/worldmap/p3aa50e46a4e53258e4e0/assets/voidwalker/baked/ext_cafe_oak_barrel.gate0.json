@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "uniqueColorCount": 11,
+  "maxAllowedColors": 12,
+  "minLuma": 52.8,
+  "deadBlackPixels": 0,
+  "deadBlackPct": 0,
+  "nonBinaryAlphaPixels": 0,
+  "targetHeightMeters": 0.92,
+  "measuredHeightPx": 60,
+  "expectedHeightPx": 60,
+  "scaleErrorPct": 0,
+  "totalFrames": 24,
+  "binaryBytes": 17021,
+  "violations": []
+}

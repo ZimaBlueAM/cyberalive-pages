@@ -1,0 +1,47 @@
+{
+  "sources": [
+    "https://api.openstreetmap.org/api/0.6/map.json?bbox=121.4280,31.2125,121.4480,31.2192",
+    "https://api.openstreetmap.org/api/0.6/map.json?bbox=121.4280,31.2191,121.4480,31.2261",
+    "https://api.openstreetmap.org/api/0.6/map.json?bbox=121.4290,31.2260,121.4440,31.2390"
+  ],
+  "sourceFiles": [
+    {
+      "file": "anfu-wukang.osm.json",
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=121.4280,31.2125,121.4480,31.2192",
+      "sha256": "6c5dafd6f08adf4f461256141efed0a7bfc50165d16ba6ad1bb1cdd374da85e7"
+    },
+    {
+      "file": "anfu-yanping-link.osm.json",
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=121.4280,31.2191,121.4480,31.2261",
+      "sha256": "f5197c56e3aa92f5adc4f0a33208d04bf66f6ff07a9af95bd82944deb0f06996"
+    },
+    {
+      "file": "yanping.osm.json",
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=121.4290,31.2260,121.4440,31.2390",
+      "sha256": "b46b6d34928adbfc82416d7e487db13301c19a6314dbe385345897a498cc8dff"
+    }
+  ],
+  "sha256": "5a7c750f547e4a3cd35461571e34895e3055dbaa1bb94b3e7bc6fa7dd825a003",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "copyright": "https://www.openstreetmap.org/copyright",
+  "crs": "WGS84",
+  "region": "安福路 × 武康路 — 静安 — 云和花园",
+  "limits": "Selected public OSM tags and geometry from three overlapping map extracts. Each type and ID keeps the highest version. Complete ways may extend beyond the extraction bounds. Only multipolygons consisting of one closed outer way and complete closed inner ways are included. Turn rules retain the existing single via-node representation. Other relations, editor identities and contact fields are omitted. Named parcels do not imply an entrance. No inferred doors, floor assignments, hours or present-day business status.",
+  "skippedMultipolygonIds": [
+    7469147
+  ],
+  "counts": {
+    "buildingWays": 1794,
+    "highwayWays": 662,
+    "shopTags": 215,
+    "mallTags": 6,
+    "entranceTags": 30,
+    "trafficSignalNodes": 81,
+    "multipolygons": 4,
+    "buildingMultipolygons": 3,
+    "indoorTags": 1,
+    "doorTags": 0,
+    "turns": 16
+  }
+}
