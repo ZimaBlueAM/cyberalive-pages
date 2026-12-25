@@ -38,12 +38,17 @@
         background: var(--bg);
         color: var(--text);
         font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
       }
       button, select, input { font-family: inherit; }
       canvas {
         image-rendering: pixelated;
         image-rendering: crisp-edges;
         display: block;
+        user-select: none;
+        -webkit-user-select: none;
+        pointer-events: none;
       }
 
       header {
@@ -400,6 +405,8 @@
         <span>Voidwalker · 34 项标准人体动作母库验收台</span>
       </div>
       <div class="hdr-controls">
+        <a class="pill-btn" href="./split-body-630-review.html" style="text-decoration:none;border-color:rgba(56,189,248,0.75);color:#7dd3fc">🔫 #630 3D骨骼分层跑射试点</a>
+        <button class="pill-btn" id="btnWhitemodelToggle" type="button" style="border-color:rgba(246,201,120,0.65);color:#f6c978">⚪ 基底白模对照</button>
         <button class="pill-btn active" id="btnDirD4" type="button">d=4 纯侧面</button>
         <button class="pill-btn" id="btnDirD0" type="button">d=0 正面</button>
         <button class="pill-btn active" id="btnSpd1" type="button">1× 实机帧速</button>
@@ -413,7 +420,7 @@
     <main>
       <section class="card-panel">
         <div class="sec-head">
-          <h2 class="sec-title">可控角色与跨体型复用切换（33 项共用动作母库 + 1 项专属个性待机）</h2>
+          <h2 class="sec-title">烘焙基底素体白模（#593 ZZZ素体 / #508 1.72m标准素体）与全角色复用切换（33 共用母库 + 1 个性待机）</h2>
           <span class="sec-sub" id="heroSummaryText">正在加载标准 34 动作 VWA 图集…</span>
         </div>
         <div class="hero-strip" id="heroStrip"></div>
@@ -512,14 +519,16 @@
         const IS_LE = new Uint8Array(new Uint32Array([0x11223344]).buffer)[0] === 0x44;
 
         const HERO_ROSTER = [
+          { id: 593, nameZh: '基底白模(ZZZ)', statureM: 1.74, tag: '#597 原型素体白模 · 零衣发遮挡', dodgeZh: '素体母库', isWhitemodel: true },
+          { id: 508, nameZh: '基底白模(1.72m)', statureM: 1.72, tag: '1.72m 标准素体白模 (+Z MH)', dodgeZh: '素体母库', isWhitemodel: true },
           { id: 597, nameZh: '绯丝', statureM: 1.74, tag: '旗舰基准 · 1.74m', dodgeZh: '轻盈闪身' },
           { id: 646, nameZh: '璇玑', statureM: 1.57, tag: '娇小成年 · 1.57m', dodgeZh: '轻盈闪身' },
           { id: 630, nameZh: '琥珀', statureM: 1.64, tag: '轻巧曲线 · 1.64m', dodgeZh: '侧手翻' },
           { id: 632, nameZh: '雷汐', statureM: 1.70, tag: '马尾悬绳 · 1.70m', dodgeZh: '喷气位移' },
           { id: 636, nameZh: '墨碟', statureM: 1.75, tag: '阔腿街头 · 1.75m', dodgeZh: '旋身闪避' },
-          { id: 634, nameZh: '星拍', statureM: 1.75, tag: '纤细运动 · 1.75m', dodgeZh: '旋身闪避' },
+          { id: 634, nameZh: '星拍', statureM: 1.75, tag: '纤细运动 · 1.75m', dodgeZh: '轻盈闪身' },
           { id: 631, nameZh: '岚镜', statureM: 1.80, tag: '高挑重持 · 1.80m', dodgeZh: '后撤滑步' },
-          { id: 146, nameZh: '岳',   statureM: 2.02, tag: '重肌巨汉 · 2.02m', dodgeZh: '后撤滑步' },
+          { id: 146, nameZh: '岳',   statureM: 2.02, tag: '重肌巨汉 · 2.02m', dodgeZh: '轻盈闪身' },
         ];
 
         const CATEGORIES = [
@@ -674,19 +683,62 @@
             pal32[p] = IS_LE ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 255) >>> 0;
           }
 
-          const offCanvas = document.createElement('canvas');
-          offCanvas.width = cellW;
-          offCanvas.height = cellH;
-          const offCtx = offCanvas.getContext('2d');
-          const imgData = offCtx.createImageData(cellW, cellH);
+          // Pre-decode ALL stored frames ONCE at load time onto an IMMUTABLE static sprite-sheet canvas (<= 4096x4096, HC-07).
+          // NEVER mutating a shared offscreen canvas during rAF completely eliminates macOS Metal/WebKit GPU IOSurface flickering!
+          const sheetCols = Math.max(1, Math.min(16, Math.floor(4096 / cellW)));
+          const sheetRows = Math.max(1, Math.ceil(totalStoredFrames / sheetCols));
+          const sheetW = sheetCols * cellW;
+          const sheetH = sheetRows * cellH;
+          if (sheetW > 4096 || sheetH > 4096) {
+            throw new Error(`Sheet ${sheetW}x${sheetH} exceeds 4096x4096 iOS/macOS GPU guard`);
+          }
+          const sheetCanvas = document.createElement('canvas');
+          sheetCanvas.width = sheetW;
+          sheetCanvas.height = sheetH;
+          const sheetCtx = sheetCanvas.getContext('2d');
+          sheetCtx.imageSmoothingEnabled = false;
+
+          const rowBandImg = sheetCtx.createImageData(sheetW, cellH);
+          const rowBand32 = new Uint32Array(rowBandImg.data.buffer);
+          const scr = new Uint8Array(cellW * cellH);
+          let curRow = 0;
+          rowBand32.fill(0);
+
+          for (let c = 0; c < clips.length; c++) {
+            const cm = clips[c];
+            scr.fill(0);
+            for (let f = 0; f < cm.frameCount; f++) {
+              const globalIdx = cm.firstFrameIndex + f;
+              const fm = frames[globalIdx];
+              if (!fm.isXorDelta) scr.fill(0);
+              if (fm.bboxW > 0 && fm.bboxH > 0) {
+                decodeRle6RectInto(payload, fm.payloadOffset, fm.payloadLen, scr, cellW, fm.bboxX, fm.bboxY, fm.bboxW, fm.bboxH, fm.isXorDelta);
+              }
+              const targetRow = Math.floor(globalIdx / sheetCols);
+              const targetCol = globalIdx % sheetCols;
+              if (targetRow !== curRow) {
+                sheetCtx.putImageData(rowBandImg, 0, curRow * cellH);
+                rowBand32.fill(0);
+                curRow = targetRow;
+              }
+              const xOff = targetCol * cellW;
+              for (let y = 0; y < cellH; y++) {
+                const srcRowOff = y * cellW;
+                const dstRowOff = y * sheetW + xOff;
+                for (let x = 0; x < cellW; x++) {
+                  const px = scr[srcRowOff + x];
+                  if (px !== 0) rowBand32[dstRowOff + x] = pal32[px];
+                }
+              }
+            }
+          }
+          sheetCtx.putImageData(rowBandImg, 0, curRow * cellH);
 
           return {
+            uid: `${expectedChecksum.toString(16)}_${cellW}x${cellH}`,
             cellW, cellH, pivotX, pivotY, minLuma, deadBlack,
-            clips, clipByName, frames, payload, pal32,
-            scratch: new Uint8Array(cellW * cellH),
-            offCanvas, offCtx, imgData,
-            out32: new Uint32Array(imgData.data.buffer),
-            lastClip: -1, lastFrame: -1,
+            clips, clipByName, totalStoredFrames,
+            sheetCanvas, sheetCols, sheetRows,
           };
         }
 
@@ -731,84 +783,77 @@
           }
         }
 
-        function materializeVwaFrameToOffscreen(atlas, clipName, frameIdx) {
+        function resolveSheetCellRect(atlas, clipName, frameIdx) {
           const clip = atlas.clipByName.get(clipName);
-          if (!clip) return null;
+          if (!clip || clip.frameCount <= 0) return null;
           const f = ((frameIdx % clip.frameCount) + clip.frameCount) % clip.frameCount;
-          const trackBase = clip.firstFrameIndex;
-          const scr = atlas.scratch;
-          if (!(atlas.lastClip === trackBase && atlas.lastFrame === f)) {
-            let startF = f;
-            if (atlas.frames[trackBase + f].isXorDelta) {
-              let k = f;
-              while (k > 0 && atlas.frames[trackBase + k].isXorDelta) k--;
-              startF = k;
-            }
-            for (let i = startF; i <= f; i++) {
-              const fm = atlas.frames[trackBase + i];
-              if (!fm.isXorDelta) scr.fill(0);
-              if (fm.bboxW > 0 && fm.bboxH > 0) {
-                decodeRle6RectInto(atlas.payload, fm.payloadOffset, fm.payloadLen, scr, atlas.cellW, fm.bboxX, fm.bboxY, fm.bboxW, fm.bboxH, fm.isXorDelta);
-              }
-            }
-            atlas.lastClip = trackBase;
-            atlas.lastFrame = f;
-          }
-          const out32 = atlas.out32;
-          out32.fill(0);
-          const total = atlas.cellW * atlas.cellH;
-          for (let i = 0; i < total; i++) {
-            const p = scr[i];
-            if (p !== 0) out32[i] = atlas.pal32[p];
-          }
-          atlas.offCtx.putImageData(atlas.imgData, 0, 0);
-          return atlas.offCanvas;
+          const globalIdx = clip.firstFrameIndex + f;
+          const col = globalIdx % atlas.sheetCols;
+          const row = Math.floor(globalIdx / atlas.sheetCols);
+          return { sx: col * atlas.cellW, sy: row * atlas.cellH, f };
         }
 
         function drawAtlasCell(atlas, clipName, frameIdx, targetCanvas, lightBg) {
-          const off = materializeVwaFrameToOffscreen(atlas, clipName, frameIdx);
-          if (!off) return;
+          const rect = resolveSheetCellRect(atlas, clipName, frameIdx);
+          if (!rect) return;
           if (targetCanvas.width !== atlas.cellW || targetCanvas.height !== atlas.cellH) {
             targetCanvas.width = atlas.cellW;
             targetCanvas.height = atlas.cellH;
+            targetCanvas.__drawnKey = '';
           }
+          const drawKey = `${atlas.uid}:${clipName}:${rect.f}:${lightBg ? 1 : 0}`;
+          if (targetCanvas.__drawnKey === drawKey) return;
+          targetCanvas.__drawnKey = drawKey;
+
           const ctx = targetCanvas.getContext('2d');
           ctx.imageSmoothingEnabled = false;
           ctx.clearRect(0, 0, atlas.cellW, atlas.cellH);
           ctx.fillStyle = lightBg ? 'rgba(92, 80, 66, 0.42)' : 'rgba(94, 234, 212, 0.32)';
           ctx.fillRect(0, atlas.pivotY, atlas.cellW, 1);
-          ctx.drawImage(off, 0, 0);
+          ctx.drawImage(atlas.sheetCanvas, rect.sx, rect.sy, atlas.cellW, atlas.cellH, 0, 0, atlas.cellW, atlas.cellH);
         }
 
         // State
+        const urlParams = new URLSearchParams(window.location.search);
+        const requestedHeroId = Number(urlParams.get('hero') || 0);
         const heroPackCache = new Map();
-        let activeHeroId = 597;
-        let activeDirKey = 'd4';
+        const loadingPromises = new Map();
+        let activeHeroId = HERO_ROSTER.some((h) => h.id === requestedHeroId) ? requestedHeroId : 597;
+        let lastNonWhitemodelHeroId = activeHeroId === 593 || activeHeroId === 508 ? 597 : activeHeroId;
+        let activeDirKey = urlParams.get('dir') === 'd0' ? 'd0' : 'd4';
         let activeCategory = 'all';
         let speedMul = 1.0;
         let paused = false;
         let manualStepOffset = 0;
-        let lightBg = false;
+        let lightBg = urlParams.get('bg') === 'light';
         let elapsedMs = 0;
+        const SESSION_BUST = 'v=20261225_std34_v2';
 
         async function loadHeroBundle(heroId) {
           if (heroPackCache.has(heroId)) return heroPackCache.get(heroId);
-          const base = './assets/voidwalker/v2';
-          const mfResp = await fetch(`${base}/std34_${heroId}.manifest.json`);
-          if (!mfResp.ok) return null;
-          const manifest = await mfResp.json();
-          const [b0, b4] = await Promise.all([
-            fetch(`${base}/${manifest.packs.d0.file}`).then((r) => r.arrayBuffer()),
-            fetch(`${base}/${manifest.packs.d4.file}`).then((r) => r.arrayBuffer()),
-          ]);
-          const bundle = {
-            heroId,
-            manifest,
-            d0: decodeVwaAtlas(new Uint8Array(b0)),
-            d4: decodeVwaAtlas(new Uint8Array(b4)),
-          };
-          heroPackCache.set(heroId, bundle);
-          return bundle;
+          if (loadingPromises.has(heroId)) return loadingPromises.get(heroId);
+          const p = (async () => {
+            const base = './assets/voidwalker/v2';
+            const mfResp = await fetch(`${base}/std34_${heroId}.manifest.json?${SESSION_BUST}`, { cache: 'no-cache' });
+            if (!mfResp.ok) return null;
+            const manifest = await mfResp.json();
+            const v0 = (manifest.packs?.d0?.sha256 || SESSION_BUST).slice(0, 12);
+            const v4 = (manifest.packs?.d4?.sha256 || SESSION_BUST).slice(0, 12);
+            const [b0, b4] = await Promise.all([
+              fetch(`${base}/${manifest.packs.d0.file}?v=${v0}`).then((r) => r.arrayBuffer()),
+              fetch(`${base}/${manifest.packs.d4.file}?v=${v4}`).then((r) => r.arrayBuffer()),
+            ]);
+            const bundle = {
+              heroId,
+              manifest,
+              d0: decodeVwaAtlas(new Uint8Array(b0)),
+              d4: decodeVwaAtlas(new Uint8Array(b4)),
+            };
+            heroPackCache.set(heroId, bundle);
+            return bundle;
+          })().finally(() => loadingPromises.delete(heroId));
+          loadingPromises.set(heroId, p);
+          return p;
         }
 
         function pickSteppedFrame(clipSpec, manifestClip, tMs) {
@@ -842,21 +887,35 @@
         const actionCanvases = new Map();
         const actionFootEls = new Map();
 
+        function syncWhitemodelToggleBtn() {
+          const btn = document.getElementById('btnWhitemodelToggle');
+          if (!btn) return;
+          const isWm = activeHeroId === 593 || activeHeroId === 508;
+          btn.classList.toggle('active', isWm);
+          btn.textContent = isWm ? '⚪ 切回角色成衣' : '⚪ 基底白模对照';
+        }
+
         function buildHeroStrip() {
           heroStripEl.innerHTML = '';
           for (const h of HERO_ROSTER) {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'hero-btn' + (h.id === activeHeroId ? ' active' : '');
+            if (h.isWhitemodel && h.id !== activeHeroId) {
+              btn.style.borderColor = 'rgba(246, 201, 120, 0.45)';
+            }
             btn.dataset.heroId = String(h.id);
+            const prefix = h.isWhitemodel ? '⚪ ' : '#';
             btn.innerHTML = `
-              <div class="h-top"><span>#${h.id} ${h.nameZh}</span><span class="h-tag">${h.dodgeZh}</span></div>
+              <div class="h-top"><span>${prefix}${h.id} ${h.nameZh}</span><span class="h-tag">${h.dodgeZh}</span></div>
               <div class="h-meta">${h.tag}</div>
             `;
             btn.addEventListener('click', async () => {
               const loaded = await loadHeroBundle(h.id);
               if (!loaded) return;
               activeHeroId = h.id;
+              if (!h.isWhitemodel) lastNonWhitemodelHeroId = h.id;
+              syncWhitemodelToggleBtn();
               buildHeroStrip();
               refreshHeroLabels();
               resetReactionSandbox();
@@ -864,6 +923,7 @@
             });
             heroStripEl.appendChild(btn);
           }
+          syncWhitemodelToggleBtn();
         }
 
         function buildTierGrid() {
@@ -1158,7 +1218,7 @@
           if (!bundle) return;
           const atlas = bundle.d4;
           const { clipId, frame } = resolveReactionClipAndFrame(bundle.manifest);
-          const off = materializeVwaFrameToOffscreen(atlas, clipId, frame);
+          const rect = resolveSheetCellRect(atlas, clipId, frame);
 
           // Ground contact shadow stays pinned at groundY while sprite lifts by physical rx.zPx!
           const shadowScale = Math.max(0.38, 1 - rx.zPx / 220);
@@ -1167,10 +1227,10 @@
           ctx.ellipse(Math.round(rx.xPx), groundY + 2, Math.round(24 * shadowScale), Math.round(6 * shadowScale), 0, 0, Math.PI * 2);
           ctx.fill();
 
-          if (off) {
+          if (rect) {
             const drawX = Math.round(rx.xPx - atlas.pivotX);
             const drawY = Math.round(groundY - rx.zPx - atlas.pivotY);
-            ctx.drawImage(off, drawX, drawY);
+            ctx.drawImage(atlas.sheetCanvas, rect.sx, rect.sy, atlas.cellW, atlas.cellH, drawX, drawY, atlas.cellW, atlas.cellH);
           }
 
           rxTelEl.innerHTML = `
@@ -1238,6 +1298,17 @@
         }
 
         // Wire controls
+        document.getElementById('btnWhitemodelToggle').addEventListener('click', async () => {
+          const isWm = activeHeroId === 593 || activeHeroId === 508;
+          const targetId = isWm ? (lastNonWhitemodelHeroId || 597) : 593;
+          const loaded = await loadHeroBundle(targetId);
+          if (!loaded) return;
+          activeHeroId = targetId;
+          syncWhitemodelToggleBtn();
+          buildHeroStrip();
+          refreshHeroLabels();
+          updateDofAndIkReadout();
+        });
         document.getElementById('btnDirD4').addEventListener('click', () => {
           activeDirKey = 'd4';
           document.getElementById('btnDirD4').classList.add('active');
@@ -1302,7 +1373,7 @@
             const mf = bundle.manifest;
             for (const [tid, cv] of tierCanvases.entries()) {
               const f = pickSteppedFrame({ id: tid, cat: 'daily_locomotion' }, mf.clips[tid], elapsedMs);
-              drawAtlasCell(bundle.d4, tid, f, cv, lightBg);
+              drawAtlasCell(atlas, tid, f, cv, lightBg);
             }
             for (const [aid, cv] of actionCanvases.entries()) {
               const meta = STD34_META.find((m) => m.id === aid);
@@ -1321,9 +1392,11 @@
             const b = heroPackCache.get(activeHeroId);
             return {
               activeHeroId,
+              activeDirKey,
               loadedHeroIds: [...heroPackCache.keys()],
               clipCountD4: b ? b.d4.clips.length : 0,
               clipCountD0: b ? b.d0.clips.length : 0,
+              sheetSizeD4: b ? [b.d4.sheetCanvas.width, b.d4.sheetCanvas.height] : [0, 0],
               deadBlackPaletteColors: b ? b.d4.deadBlack : -1,
               minLumaBt601: b ? +b.d4.minLuma.toFixed(2) : 0,
               reactionState: { ...rx },
@@ -1333,6 +1406,7 @@
             const b = await loadHeroBundle(id);
             if (!b) return false;
             activeHeroId = id;
+            if (id !== 593 && id !== 508) lastNonWhitemodelHeroId = id;
             buildHeroStrip();
             refreshHeroLabels();
             updateDofAndIkReadout();
@@ -1342,17 +1416,20 @@
         };
 
         (async () => {
+          document.getElementById('btnDirD4').classList.toggle('active', activeDirKey === 'd4');
+          document.getElementById('btnDirD0').classList.toggle('active', activeDirKey === 'd0');
+          document.getElementById('btnBg').classList.toggle('active', lightBg);
           buildHeroStrip();
           buildTierGrid();
           buildCategoryFilter();
           buildActionCards();
           updateDofAndIkReadout();
-          await loadHeroBundle(597);
+          await loadHeroBundle(activeHeroId);
           refreshHeroLabels();
           requestAnimationFrame(tick);
-          // Warm-prefetch remaining cross-body verification heroes quietly in background
+          // Warm-prefetch base whitemodel + remaining heroes quietly in background
           for (const h of HERO_ROSTER) {
-            if (h.id !== 597) loadHeroBundle(h.id).catch(() => {});
+            if (h.id !== activeHeroId) loadHeroBundle(h.id).catch(() => {});
           }
         })();
       })();

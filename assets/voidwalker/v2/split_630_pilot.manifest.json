@@ -1,0 +1,316 @@
+{
+  "schema": "voidwalker-hybrid-split-body-manifest/1",
+  "updatedAt": "2026-12-25T10:50:32.096Z",
+  "heroId": 630,
+  "nameZh": "琥珀",
+  "file": "split_630_pilot.vwa2",
+  "sha256": "161b5914d7e5ef9fab0e5d899b9d06d9e83338dc60bf18169907232b38161253",
+  "bytes": 7337328,
+  "gzipBytes": 2996266,
+  "directionCount": 32,
+  "palette15": [
+    [
+      58,
+      54,
+      62
+    ],
+    [
+      82,
+      76,
+      84
+    ],
+    [
+      128,
+      120,
+      130
+    ],
+    [
+      188,
+      184,
+      174
+    ],
+    [
+      226,
+      222,
+      212
+    ],
+    [
+      250,
+      248,
+      242
+    ],
+    [
+      226,
+      166,
+      156
+    ],
+    [
+      238,
+      192,
+      180
+    ],
+    [
+      249,
+      219,
+      206
+    ],
+    [
+      255,
+      236,
+      224
+    ],
+    [
+      84,
+      58,
+      50
+    ],
+    [
+      124,
+      84,
+      72
+    ],
+    [
+      168,
+      122,
+      98
+    ],
+    [
+      228,
+      190,
+      128
+    ],
+    [
+      62,
+      58,
+      72
+    ]
+  ],
+  "minLumaBt601": 56.11,
+  "deadBlackColors": 0,
+  "combinatorialBenchmark": {
+    "locomotionModes": 6,
+    "upperFirearmActions": 8,
+    "directions": 32,
+    "fullCombinedClipDirections": 1536,
+    "splitIndependentClipDirections": 448,
+    "clipDirectionReductionPct": 70.83,
+    "measuredLowerPackRawKB": 2357.8,
+    "measuredUpperPackRawKB": 2593.1,
+    "measuredSingleWeaponRawKB": 399.6,
+    "measuredSplitCharacterRawKB": 4950.9,
+    "measuredSplitCharacterGzipKB": 2135.7,
+    "measuredFullBundle3WeaponsRawKB": 7165.4,
+    "measuredFullBundle3WeaponsGzipKB": 2926,
+    "extrapolated1536CombinedSingleWeaponRawKB": 19011.5,
+    "extrapolated1536CombinedSingleWeaponGzipKB": 8054.6,
+    "extrapolated4608Combined3WeaponsGzipKB": 24163.8,
+    "measured3WeaponsStorageSavingsPct": 87.9
+  },
+  "forensicAudits": [
+    {
+      "label": "Fwd_East+Fire_South",
+      "totalOpaquePx": 1547,
+      "primaryConnectedRatio": 1,
+      "waistShiftPx": [
+        1,
+        8
+      ]
+    },
+    {
+      "label": "Backpedal+Fire_South",
+      "totalOpaquePx": 1403,
+      "primaryConnectedRatio": 1,
+      "waistShiftPx": [
+        0,
+        1
+      ]
+    },
+    {
+      "label": "StrafeL+Reload_SE",
+      "totalOpaquePx": 1579,
+      "primaryConnectedRatio": 1,
+      "waistShiftPx": [
+        -1,
+        1
+      ]
+    },
+    {
+      "label": "StrafeR+LightHit_SW",
+      "totalOpaquePx": 1504,
+      "primaryConnectedRatio": 0.9993,
+      "waistShiftPx": [
+        -1,
+        1
+      ]
+    },
+    {
+      "label": "Fwd_North+Fire_NE",
+      "totalOpaquePx": 1526,
+      "primaryConnectedRatio": 1,
+      "waistShiftPx": [
+        0,
+        1
+      ]
+    },
+    {
+      "label": "ReuseLower+VectorSMG",
+      "totalOpaquePx": 1796,
+      "primaryConnectedRatio": 1,
+      "waistShiftPx": [
+        0,
+        8
+      ]
+    },
+    {
+      "label": "ReuseLower+HK416Rifle",
+      "totalOpaquePx": 1793,
+      "primaryConnectedRatio": 1,
+      "waistShiftPx": [
+        0,
+        8
+      ]
+    }
+  ],
+  "lowerClips": [
+    {
+      "id": "lower_combat_idle",
+      "nameZh": "戒备站立下肢",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "gait": "idle"
+    },
+    {
+      "id": "lower_combat_walk_fwd",
+      "nameZh": "战斗前进下肢",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "gait": "forward"
+    },
+    {
+      "id": "lower_combat_run_fwd",
+      "nameZh": "战斗突进下肢",
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "gait": "forward"
+    },
+    {
+      "id": "lower_combat_backpedal",
+      "nameZh": "战斗后退下肢",
+      "frames": 8,
+      "fps": 10,
+      "loop": true,
+      "gait": "backpedal"
+    },
+    {
+      "id": "lower_combat_strafe_l",
+      "nameZh": "左侧横移下肢",
+      "frames": 8,
+      "fps": 11,
+      "loop": true,
+      "gait": "strafe_left"
+    },
+    {
+      "id": "lower_combat_strafe_r",
+      "nameZh": "右侧横移下肢",
+      "frames": 8,
+      "fps": 11,
+      "loop": true,
+      "gait": "strafe_right"
+    }
+  ],
+  "upperClips": [
+    {
+      "id": "upper_gun_low_ready",
+      "nameZh": "低姿持枪戒备",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "role": "ready"
+    },
+    {
+      "id": "upper_gun_aim",
+      "nameZh": "据枪稳定瞄准",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "role": "aim"
+    },
+    {
+      "id": "upper_gun_fire_single",
+      "nameZh": "单发点射后坐",
+      "frames": 6,
+      "fps": 14,
+      "loop": false,
+      "role": "fire"
+    },
+    {
+      "id": "upper_gun_fire_auto",
+      "nameZh": "连发压枪速射",
+      "frames": 6,
+      "fps": 15,
+      "loop": true,
+      "role": "fire_auto"
+    },
+    {
+      "id": "upper_gun_reload",
+      "nameZh": "移动战术换弹",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "role": "reload"
+    },
+    {
+      "id": "upper_gun_draw",
+      "nameZh": "拔枪上膛入战",
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "role": "draw"
+    },
+    {
+      "id": "upper_gun_holster",
+      "nameZh": "收枪解除戒备",
+      "frames": 6,
+      "fps": 11,
+      "loop": false,
+      "role": "holster"
+    },
+    {
+      "id": "upper_hit_light_overlay",
+      "nameZh": "轻受击上身叠加",
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "role": "hit_overlay"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "wpn_g34_pistol",
+      "nameZh": "G34-MOS 战术手枪",
+      "gripFamily": "1h_spray",
+      "weightClass": "light",
+      "fireRateHz": 5.5,
+      "reloadSec": 0.85
+    },
+    {
+      "id": "wpn_vector_smg",
+      "nameZh": "Vector-K 战术微冲",
+      "gripFamily": "2h_cradle",
+      "weightClass": "light",
+      "fireRateHz": 11,
+      "reloadSec": 0.9
+    },
+    {
+      "id": "wpn_hk416_rifle",
+      "nameZh": "HK416A5 突击卡宾枪",
+      "gripFamily": "2h_cradle",
+      "weightClass": "medium",
+      "fireRateHz": 8.5,
+      "reloadSec": 1.05
+    }
+  ]
+}
