@@ -26,6 +26,9 @@ var __VW_ALIEN_MECHS__ = (() => {
     auditAllAlienSpriteStackUnits: () => auditAllAlienSpriteStackUnits,
     computeBt601Luma: () => computeBt601Luma,
     getAlienSpriteStackUnit: () => getAlienSpriteStackUnit,
+    isBreakableOuterModule: () => isBreakableOuterModule,
+    prebakeAlienUnitSpriteBank: () => prebakeAlienUnitSpriteBank,
+    rasterizeAlienDebrisModule: () => rasterizeAlienDebrisModule,
     rasterizeAlienSpriteStackFrame: () => rasterizeAlienSpriteStackFrame
   });
   var ALIEN_MECH_STATE_LABELS = Object.freeze({
@@ -34,7 +37,10 @@ var __VW_ALIEN_MECHS__ = (() => {
     telegraph_charge: { cn: "\u9B42\u7CFB\u6162\u524D\u6447\u84C4\u80FD", fpsHint: "600\u2013850ms \u9884\u8B66", desc: "\u5916\u73AF/\u62A4\u76FE/\u5206\u8282\u5916\u6269\u505C\u987F\uFF0C\u6838\u5FC3\u5207\u6362\u70BD\u4EAE\u8FC7\u8F7D\u5207\u7247" },
     attack_burst: { cn: "\u7206\u53D1\u9F50\u5C04 / \u91CD\u538B", fpsHint: "\u5F3A\u540E\u5750\u56DE\u5F39", desc: "\u77AC\u95F4\u7206\u53D1\u51B2\u51FB\u4E0E\u58F3\u4F53\u8F74\u5411\u540E\u5750\u9707\u8361 + \u6563\u70ED\u7A97\u53E3" },
     phase2_overdrive: { cn: "\u4E8C\u9636\u6BB5\u8FC7\u70ED\u66B4\u8D70", fpsHint: "\u9AD8\u901F\u9006\u65CB", desc: "\u5168\u673A\u80FD\u91CF\u7F1D\u9699\u8FC7\u8F7D\u70B9\u4EAE\uFF0C\u5916\u73AF\u500D\u901F\u9006\u65CB\u538B\u8FEB" },
-    shatter_death: { cn: "\u51FB\u6BC1\u6563\u7247\u89E3\u4F53", fpsHint: "\u5F84\u5411\u98DE\u6563", desc: "\u96F6\u9AA8\u9ABC\u5207\u7247\u5C42\u7269\u7406\u5F84\u5411\u70B8\u88C2\u5760\u843D\u89E3\u4F53" }
+    hit_spark: { cn: "\u88AB\u51FB\u6253\u786C\u76F4", fpsHint: "60ms \u767D\u95EA\u540E\u4EF0", desc: "\u53D7\u51FB\u9AD8\u4EAE\u95EA\u767D + \u8F74\u5411\u5FAE\u9707\u56DE\u5F39\uFF0C\u89E6\u53D1\u706B\u82B1\u55B7\u5C04" },
+    armor_break: { cn: "\u62A4\u7532\u51FB\u7834\u5265\u79BB", fpsHint: "\u5916\u73AF/\u62A4\u76FE\u5D29\u98DE", desc: "\u7834\u9632\u77AC\u95F4\u5916\u5C42\u78C1\u73AF/\u5723\u76FE/\u88C2\u74E3\u5F39\u98DE\u5265\u79BB\uFF0C\u9732\u51FA\u8FC7\u8F7D\u8106\u6838" },
+    knockback_launch: { cn: "\u5F3A\u529B\u51FB\u98DE\u817E\u7A7A", fpsHint: "\u629B\u7269\u7EBF\u7FFB\u6EDA", desc: "\u6574\u673A\u79BB\u5730\u9AD8\u629B\u7FFB\u6EDA\u5E76\u5FAE\u6563\u5207\u7247\uFF0C\u843D\u5730\u89E6\u53D1\u9707\u5730\u53CD\u5F39" },
+    shatter_death: { cn: "\u51FB\u6BC1\u6563\u7247\u89E3\u4F53", fpsHint: "\u5F84\u5411\u70B8\u88C2", desc: "\u96F6\u9AA8\u9ABC\u5207\u7247\u5C42\u7269\u7406\u5F84\u5411\u70B8\u88C2\u98DE\u6563\u5760\u843D\u89E3\u4F53" }
   });
   function computeBt601Luma(c) {
     return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
@@ -336,11 +342,13 @@ var __VW_ALIEN_MECHS__ = (() => {
       zoneCn: "\u6CA6\u9677\u533A\u7A7A\u4E2D\u5DE1\u903B / \u5149\u5B66\u9501\u5B9A\u88AD\u6270",
       heightMeters: 1.05,
       hoverAltitudePx: 26,
+      muzzleHeightPx: 38,
+      muzzleForwardPx: 14,
       glideSpeedPxPerSec: 125,
       shadowRx: 21,
       shadowRy: 7,
       palette15: PAL_STAREYE_DRONE,
-      states: ["hover_idle", "move_glide", "telegraph_charge", "attack_burst", "shatter_death"],
+      states: ["hover_idle", "move_glide", "telegraph_charge", "attack_burst", "hit_spark", "armor_break", "knockback_launch", "shatter_death"],
       modules: [ringLower, hull, core, ringUpper]
     };
   }
@@ -387,11 +395,13 @@ var __VW_ALIEN_MECHS__ = (() => {
       zoneCn: "\u6CA6\u9677\u533A\u9AD8\u901F\u96C6\u7FA4\u88AD\u6270",
       heightMeters: 0.96,
       hoverAltitudePx: 25,
+      muzzleHeightPx: 41,
+      muzzleForwardPx: 12,
       glideSpeedPxPerSec: 155,
       shadowRx: 19,
       shadowRy: 6,
       palette15: PAL_TRIPRISM_DRONE,
-      states: ["hover_idle", "move_glide", "telegraph_charge", "attack_burst", "shatter_death"],
+      states: ["hover_idle", "move_glide", "telegraph_charge", "attack_burst", "hit_spark", "armor_break", "knockback_launch", "shatter_death"],
       modules: [halo, spine, petals]
     };
   }
@@ -442,11 +452,13 @@ var __VW_ALIEN_MECHS__ = (() => {
       zoneCn: "\u6CA6\u9677\u533A\u8DEF\u53E3 / \u5730\u94C1\u51FA\u5165\u53E3\u5C01\u9501",
       heightMeters: 1.68,
       hoverAltitudePx: 22,
+      muzzleHeightPx: 96,
+      muzzleForwardPx: 8,
       glideSpeedPxPerSec: 105,
       shadowRx: 22,
       shadowRy: 8,
       palette15: PAL_OBELISK_ROBOT,
-      states: ["hover_idle", "move_glide", "telegraph_charge", "attack_burst", "shatter_death"],
+      states: ["hover_idle", "move_glide", "telegraph_charge", "attack_burst", "hit_spark", "armor_break", "knockback_launch", "shatter_death"],
       modules: [obelisk, shields, haloCrown]
     };
   }
@@ -493,11 +505,13 @@ var __VW_ALIEN_MECHS__ = (() => {
       zoneCn: "\u6CA6\u9677\u533A\u5546\u5708\u5DE1\u5F0B / \u529B\u573A\u963B\u622A",
       heightMeters: 1.58,
       hoverAltitudePx: 24,
+      muzzleHeightPx: 60,
+      muzzleForwardPx: 14,
       glideSpeedPxPerSec: 118,
       shadowRx: 25,
       shadowRy: 9,
       palette15: PAL_SPINDLE_ROBOT,
-      states: ["hover_idle", "move_glide", "telegraph_charge", "attack_burst", "shatter_death"],
+      states: ["hover_idle", "move_glide", "telegraph_charge", "attack_burst", "hit_spark", "armor_break", "knockback_launch", "shatter_death"],
       modules: [spindle, innerRing, outerRing]
     };
   }
@@ -599,11 +613,13 @@ var __VW_ALIEN_MECHS__ = (() => {
       zoneCn: "\u6CA6\u9677\u533A\u5730\u6807\u5E7F\u573A / \u5F02\u754C\u7A7A\u6295\u65D7\u8230 Boss",
       heightMeters: 2.25,
       hoverAltitudePx: 26,
+      muzzleHeightPx: 50,
+      muzzleForwardPx: 28,
       glideSpeedPxPerSec: 94,
       shadowRx: 54,
       shadowRy: 17,
       palette15: PAL_ARK_MECH,
-      states: ["hover_idle", "move_glide", "telegraph_charge", "attack_burst", "phase2_overdrive", "shatter_death"],
+      states: ["hover_idle", "move_glide", "telegraph_charge", "attack_burst", "phase2_overdrive", "hit_spark", "armor_break", "knockback_launch", "shatter_death"],
       modules: [gravRing, mainHull, prowOrb, dorsalDeck, twinTurrets, crownSpire]
     };
   }
@@ -680,11 +696,13 @@ var __VW_ALIEN_MECHS__ = (() => {
       zoneCn: "\u6CA6\u9677\u533A\u6838\u5FC3\u88C2\u9699 / \u533A\u57DF\u9547\u5B88 Boss",
       heightMeters: 2.72,
       hoverAltitudePx: 20,
+      muzzleHeightPx: 148,
+      muzzleForwardPx: 10,
       glideSpeedPxPerSec: 72,
       shadowRx: 38,
       shadowRy: 13,
       palette15: PAL_MONOLITH_MECH,
-      states: ["hover_idle", "move_glide", "telegraph_charge", "attack_burst", "phase2_overdrive", "shatter_death"],
+      states: ["hover_idle", "move_glide", "telegraph_charge", "attack_burst", "phase2_overdrive", "hit_spark", "armor_break", "knockback_launch", "shatter_death"],
       modules: [...tiers, apexCrown, ringA, ringB]
     };
   }
@@ -725,6 +743,9 @@ var __VW_ALIEN_MECHS__ = (() => {
     }
   }
   var tierLutScratch = new Uint8Array(27);
+  function isBreakableOuterModule(mod) {
+    return mod.motionRole === "ring_cw" || mod.motionRole === "ring_ccw" || mod.motionRole === "shield_tri" || mod.motionRole === "petal_tri" || mod.motionRole === "turret_twin";
+  }
   function rasterizeAlienSpriteStackFrame(unit, pose) {
     const width = unit.cat === "mech" ? 208 : unit.cat === "robot" ? 148 : 124;
     const height = unit.cat === "mech" ? 244 : unit.cat === "robot" ? 180 : 148;
@@ -736,10 +757,14 @@ var __VW_ALIEN_MECHS__ = (() => {
     const t = pose.timeSec;
     const st = pose.state;
     const explode = Math.max(0, Math.min(1, pose.explodeFactor ?? 0));
+    const armorBrokenPermanent = !!pose.armorBroken;
     let hoverBob = Math.sin(t * 2.6) * 3;
     let globalScaleExpand = 0;
     let globalOffsetX = 0;
     let flareActive = false;
+    let hitFlashActive = !!pose.hitFlash;
+    let armorBreakBurstT = 0;
+    let launchT = 0;
     let shatterT = 0;
     if (st === "move_glide") {
       hoverBob = Math.sin(t * 4.4) * 2.2 - 1.5;
@@ -766,6 +791,32 @@ var __VW_ALIEN_MECHS__ = (() => {
       hoverBob = 5 + Math.sin(t * 5.2) * 3.5;
       globalScaleExpand = 0.55 + Math.sin(t * 6) * 0.15;
       flareActive = true;
+    } else if (st === "hit_spark") {
+      const cyc = t % 0.45 / 0.45;
+      const kick = Math.max(0, 1 - cyc * 2.4);
+      globalOffsetX = -Math.sin(pose.yawRad) * 8 * kick + Math.sin(t * 62) * 2.5 * kick;
+      hoverBob = 4 * kick + Math.cos(t * 48) * 1.5 * kick;
+      hitFlashActive = cyc < 0.26;
+      flareActive = cyc < 0.55;
+    } else if (st === "armor_break") {
+      const cyc = t % 1.35 / 1.35;
+      armorBreakBurstT = Math.min(1, cyc / 0.55);
+      const tremor = Math.sin(t * 44) * (1 - Math.min(1, cyc * 1.1)) * 3.2;
+      globalOffsetX = tremor;
+      hoverBob = -4 + Math.sin(t * 16) * 2.2;
+      flareActive = (Math.floor(t * 16) & 1) === 0;
+      hitFlashActive = cyc < 0.11;
+    } else if (st === "knockback_launch") {
+      const cyc = t % 1.2 / 1.2;
+      launchT = cyc;
+      if (cyc < 0.72) {
+        const p = cyc / 0.72;
+        hoverBob = Math.sin(p * Math.PI) * (unit.cat === "mech" ? 28 : 44);
+      } else {
+        const b = (cyc - 0.72) / 0.28;
+        hoverBob = Math.sin(b * Math.PI) * 11 - 4 * (1 - b);
+      }
+      flareActive = cyc < 0.35;
     } else if (st === "shatter_death") {
       shatterT = Math.min(1, t % 1.6 / 1.15);
       hoverBob = -unit.hoverAltitudePx * 0.75 * shatterT * shatterT;
@@ -775,6 +826,9 @@ var __VW_ALIEN_MECHS__ = (() => {
     const invIsoSquashY = 2;
     for (let mi = 0; mi < unit.modules.length; mi++) {
       const mod = unit.modules[mi];
+      const breakable = isBreakableOuterModule(mod);
+      if (armorBrokenPermanent && breakable) continue;
+      if (st === "armor_break" && breakable && armorBreakBurstT >= 0.92) continue;
       let modYaw = pose.yawRad;
       let modZOff = 0;
       let modRadialExpand = 0;
@@ -799,6 +853,20 @@ var __VW_ALIEN_MECHS__ = (() => {
         modZOff += ti * (globalScaleExpand * 5.2 + (st === "attack_burst" ? -2 : 0));
       } else if (mod.motionRole === "core_eye") {
         modZOff += Math.sin(t * 4) * 1.4;
+      }
+      if (armorBreakBurstT > 0 && breakable) {
+        const bAng = mi * 2.1 + 0.65;
+        const spread = armorBreakBurstT * 32;
+        modExtraX += Math.cos(bAng) * spread;
+        modExtraY += Math.sin(bAng) * spread * isoSquashY + armorBreakBurstT * armorBreakBurstT * 14;
+        modZOff += (mi % 2 ? 10 : 6) * armorBreakBurstT;
+        modYaw += (mi % 2 ? 1 : -1) * armorBreakBurstT * 4.2;
+      }
+      if (launchT > 0) {
+        const spinDir = mi & 1 ? 1 : -1;
+        modYaw += launchT * Math.PI * 3 * (1 + mi * 0.12);
+        modZOff += Math.sin(launchT * Math.PI) * mi * 2.4;
+        modExtraX += Math.sin(launchT * Math.PI) * spinDir * 2.5;
       }
       if (explode > 0) {
         modZOff += mi * (unit.cat === "mech" ? 10 : 12) * explode;
@@ -882,8 +950,11 @@ var __VW_ALIEN_MECHS__ = (() => {
             const mat = voxels[vIdx];
             if (mat === 0) continue;
             depthBuf[pIdx] = depthKey;
-            if (emissive[vIdx] !== 0) {
-              const baseSlot = flareActive ? 13 : mat === 5 ? 13 : 10;
+            if (hitFlashActive) {
+              const tTier = tierLutScratch[normCode[vIdx]];
+              indexed[pIdx] = tTier === 0 ? 12 : 15;
+            } else if (emissive[vIdx] !== 0) {
+              const baseSlot = flareActive || armorBrokenPermanent ? 13 : mat === 5 ? 13 : 10;
               const cIdx = baseSlot + pulseOff;
               indexed[pIdx] = cIdx > 15 ? 15 : cIdx;
             } else {
@@ -939,6 +1010,203 @@ var __VW_ALIEN_MECHS__ = (() => {
       botRelPivot: maxY >= 0 ? maxY - pivotY : 0,
       orphanSpecklePx,
       slicesDrawn
+    };
+  }
+  function rasterizeAlienDebrisModule(unit, moduleIndex, yawRad) {
+    const mod = unit.modules[moduleIndex % unit.modules.length];
+    const maxDim = Math.max(mod.gridW, mod.gridD);
+    const width = Math.min(96, Math.max(32, maxDim + 8));
+    const height = Math.min(96, Math.max(32, Math.ceil(maxDim * 0.55) + mod.sliceCount + 10));
+    const pivotX = width >> 1;
+    const pivotY = height - Math.max(8, Math.ceil(maxDim * 0.25));
+    const indexed = new Uint8Array(width * height);
+    const depthBuf = new Int32Array(width * height);
+    depthBuf.fill(-999999);
+    const cosA = Math.cos(yawRad);
+    const sinA = Math.sin(yawRad);
+    for (let code = 0; code < 27; code++) {
+      if (!NORM27_VALID[code]) {
+        tierLutScratch[code] = 1;
+        continue;
+      }
+      const nx = NORM27_X[code] * cosA - NORM27_Y[code] * sinA;
+      const ny = NORM27_X[code] * sinA + NORM27_Y[code] * cosA;
+      const ndl = nx * LX + ny * LY + NORM27_Z[code] * LZ;
+      tierLutScratch[code] = ndl > 0.3 ? 2 : ndl < -0.18 ? 0 : 1;
+    }
+    const cx = (mod.gridW - 1) * 0.5;
+    const cy = (mod.gridD - 1) * 0.5;
+    const gw = mod.gridW;
+    const gd = mod.gridD;
+    const sliceStride = gw * gd;
+    const zStep = mod.sliceCount > 24 ? 2 : 1;
+    let slicesDrawn = 0;
+    for (let z = 0; z < mod.sliceCount; z += zStep) {
+      const sr = mod.sliceRadius[z];
+      if (sr <= 0) continue;
+      slicesDrawn++;
+      const worldZ = z / zStep;
+      const screenCenterY = pivotY - worldZ;
+      const boundR = Math.min(width * 0.48, sr + 1);
+      const zOff = z * sliceStride;
+      const minSx = Math.max(0, Math.floor(pivotX - boundR));
+      const maxSx = Math.min(width - 1, Math.ceil(pivotX + boundR));
+      const minSy = Math.max(0, Math.floor(screenCenterY - boundR * 0.5 - 1));
+      const maxSy = Math.min(height - 1, Math.ceil(screenCenterY + boundR * 0.5 + 1));
+      for (let sy = minSy; sy <= maxSy; sy++) {
+        const relY = (sy - screenCenterY) * 2;
+        const depthKey = worldZ * 100 + relY * 12 | 0;
+        const dstRow = sy * width;
+        const rySin = relY * sinA;
+        const ryCos = relY * cosA;
+        for (let sx = minSx; sx <= maxSx; sx++) {
+          const pIdx = dstRow + sx;
+          if (depthKey < depthBuf[pIdx]) continue;
+          const relX = sx - pivotX;
+          const fx = relX * cosA + rySin + cx + 0.5;
+          const fy = -relX * sinA + ryCos + cy + 0.5;
+          if (fx < 0 || fx >= gw || fy < 0 || fy >= gd) continue;
+          const vIdx = zOff + (fy | 0) * gw + (fx | 0);
+          const mat = mod.voxels[vIdx];
+          if (mat === 0) continue;
+          depthBuf[pIdx] = depthKey;
+          if (mod.emissive[vIdx] !== 0) {
+            indexed[pIdx] = 14;
+          } else {
+            const clampedMat = mat > 3 ? 3 : mat;
+            indexed[pIdx] = (clampedMat - 1) * 3 + 1 + tierLutScratch[mod.normCode[vIdx]];
+          }
+        }
+      }
+    }
+    let opaquePixels = 0;
+    for (let y = 0; y < height; y++) {
+      const row = y * width;
+      for (let x = 0; x < width; x++) {
+        const idx = row + x;
+        if (indexed[idx] === 0) continue;
+        const up = y > 0 ? indexed[idx - width] : 0;
+        const dn = y + 1 < height ? indexed[idx + width] : 0;
+        const lt = x > 0 ? indexed[idx - 1] : 0;
+        const rt = x + 1 < width ? indexed[idx + 1] : 0;
+        if (!up && !dn && !lt && !rt) {
+          indexed[idx] = 0;
+          continue;
+        }
+        opaquePixels++;
+      }
+    }
+    return { width, height, pivotX, pivotY, indexed, opaquePixels, bboxH: height, botRelPivot: 0, orphanSpecklePx: 0, slicesDrawn };
+  }
+  function prebakeAlienUnitSpriteBank(unit, createCanvas) {
+    const dirCount = 8;
+    const normalPhases = 2;
+    const brokenPhases = 1;
+    const chargePhases = 1;
+    const brokenRow = normalPhases;
+    const chargeRow = brokenRow + brokenPhases;
+    const hitRow = chargeRow + chargePhases;
+    const totalRows = hitRow + 1;
+    const frames = [];
+    let minX = 9999, minY = 9999, maxX = -1, maxY = -1;
+    let origPivotX = 0, origPivotY = 0;
+    const pushFr = (fr, col, row) => {
+      origPivotX = fr.pivotX;
+      origPivotY = fr.pivotY;
+      const w = fr.width, h = fr.height, buf = fr.indexed;
+      for (let y = 0; y < h; y++) {
+        const rOff = y * w;
+        for (let x = 0; x < w; x++) {
+          if (buf[rOff + x] !== 0) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      frames.push({ fr, col, row });
+    };
+    for (let d = 0; d < dirCount; d++) {
+      const yawRad = d / dirCount * Math.PI * 2;
+      for (let p = 0; p < normalPhases; p++) {
+        pushFr(rasterizeAlienSpriteStackFrame(unit, { state: "move_glide", timeSec: p * 1.1, yawRad }), d, p);
+      }
+      pushFr(rasterizeAlienSpriteStackFrame(unit, { state: "move_glide", timeSec: 0.3, yawRad, armorBroken: true }), d, brokenRow);
+      pushFr(rasterizeAlienSpriteStackFrame(unit, { state: "telegraph_charge", timeSec: 0.85, yawRad }), d, chargeRow);
+      pushFr(rasterizeAlienSpriteStackFrame(unit, { state: "hover_idle", timeSec: 0, yawRad, hitFlash: true }), d, hitRow);
+    }
+    const cropX = Math.max(0, minX - 2);
+    const cropY = Math.max(0, minY - 2);
+    const cellW = Math.max(16, maxX - minX + 5);
+    const cellH = Math.max(16, maxY - minY + 5);
+    const pivotX = origPivotX - cropX;
+    const pivotY = origPivotY - cropY;
+    const sheet = createCanvas(cellW * dirCount, cellH * totalRows);
+    const ctx = sheet.getContext("2d");
+    const scratch = createCanvas(cellW, cellH);
+    const sctx = scratch.getContext("2d");
+    const imgData = sctx.createImageData(cellW, cellH);
+    const out32 = new Uint32Array(imgData.data.buffer);
+    const isLe = new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68;
+    const pal32 = new Uint32Array(16);
+    for (let i = 0; i < unit.palette15.length && i < 15; i++) {
+      const c = unit.palette15[i];
+      pal32[i + 1] = isLe ? (255 << 24 | c.b << 16 | c.g << 8 | c.r) >>> 0 : (c.r << 24 | c.g << 16 | c.b << 8 | 255) >>> 0;
+    }
+    for (const { fr, col, row } of frames) {
+      out32.fill(0);
+      const fw = fr.width, fh = fr.height, src = fr.indexed;
+      for (let y = 0; y < cellH; y++) {
+        const sy = cropY + y;
+        if (sy < 0 || sy >= fh) continue;
+        const sRow = sy * fw;
+        const dRow = y * cellW;
+        for (let x = 0; x < cellW; x++) {
+          const sx = cropX + x;
+          if (sx < 0 || sx >= fw) continue;
+          const p = src[sRow + sx];
+          if (p !== 0) out32[dRow + x] = pal32[p];
+        }
+      }
+      sctx.putImageData(imgData, 0, 0);
+      ctx.drawImage(scratch, col * cellW, row * cellH);
+    }
+    const debrisChunks = [];
+    for (let mi = 0; mi < unit.modules.length; mi++) {
+      const dr = rasterizeAlienDebrisModule(unit, mi, mi * 0.9);
+      if (dr.opaquePixels < 12) continue;
+      const dCvs = createCanvas(dr.width, dr.height);
+      const dCtx = dCvs.getContext("2d");
+      const dImg = dCtx.createImageData(dr.width, dr.height);
+      const d32 = new Uint32Array(dImg.data.buffer);
+      for (let i = 0; i < dr.indexed.length; i++) {
+        const p = dr.indexed[i];
+        d32[i] = p === 0 ? 0 : pal32[p];
+      }
+      dCtx.putImageData(dImg, 0, 0);
+      debrisChunks.push({
+        canvas: dCvs,
+        pivotX: dr.pivotX,
+        pivotY: dr.pivotY,
+        isOuterArmor: isBreakableOuterModule(unit.modules[mi])
+      });
+    }
+    return {
+      unit,
+      cellW,
+      cellH,
+      pivotX,
+      pivotY,
+      dirCount,
+      normalPhases,
+      brokenPhases,
+      chargePhases,
+      brokenRow,
+      chargeRow,
+      hitRow,
+      sheet,
+      debrisChunks
     };
   }
   function auditAllAlienSpriteStackUnits() {

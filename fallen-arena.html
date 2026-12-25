@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+    <title>Voidwalker · 沦陷都市 45° 割草战斗实测台（0 骨骼外星机械 + 解耦特效）</title>
+    <style>
+      :root {
+        --bg: #111622;
+        --panel: #192132;
+        --panel-2: #222c42;
+        --border: rgba(148, 176, 224, 0.22);
+        --border-hi: rgba(114, 216, 255, 0.55);
+        --text: #eef4ff;
+        --muted: #93a6c8;
+        --mint: #5fe3ba;
+        --cyan: #72d8ff;
+        --gold: #ebc477;
+        --coral: #f47a74;
+        --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        --sans: 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      }
+      * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+      html, body {
+        margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+        background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 12.5px;
+      }
+      .shell {
+        display: flex; flex-direction: column; width: 100vw; height: 100vh; overflow: hidden;
+      }
+      /* Zero backdrop-filter over canvas (HC-07 iOS 60fps contract!) */
+      .topbar {
+        flex: none;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 7px 12px;
+        background: #141b29;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand { display: flex; align-items: center; gap: 8px; }
+      .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+      .brand h1 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.2px; }
+      .brand-sub { font-size: 11px; color: var(--muted); }
+      .hud-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding: 3px 8px; border-radius: 999px;
+        background: var(--panel-2); border: 1px solid var(--border);
+        color: var(--muted); font-size: 11px; font-family: var(--mono); white-space: nowrap;
+      }
+      .pill strong { color: var(--text); font-weight: 700; }
+      .pill.ok { border-color: rgba(95, 227, 186, 0.45); color: var(--mint); }
+      .pill.ok strong { color: var(--mint); }
+      .pill.gold { border-color: rgba(235, 196, 119, 0.45); color: var(--gold); }
+      .pill.gold strong { color: var(--gold); }
+      .pill.cyan { border-color: rgba(114, 216, 255, 0.45); color: var(--cyan); }
+      .pill.cyan strong { color: var(--cyan); }
+
+      .stage-wrap {
+        position: relative; flex: 1; min-height: 0; width: 100%; background: #1d2436; overflow: hidden;
+      }
+      #arena-canvas {
+        display: block; width: 100%; height: 100%;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        cursor: crosshair;
+      }
+      .loading-banner {
+        position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+        background: #141a28; color: var(--text); z-index: 20; font-size: 13px;
+      }
+      .loading-banner.hidden { display: none; }
+      .decouple-legend {
+        position: absolute; top: 8px; left: 10px; pointer-events: none;
+        display: flex; flex-wrap: wrap; gap: 5px; max-width: calc(100% - 20px);
+      }
+      .legend-chip {
+        padding: 3px 7px; border-radius: 5px;
+        background: rgba(18, 24, 38, 0.86); border: 1px solid var(--border);
+        font-size: 10.5px; color: #c8d8f2;
+      }
+      .legend-chip b { color: var(--cyan); }
+
+      .dock {
+        flex: none;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+        padding: 7px 12px;
+        background: #141b29;
+        border-top: 1px solid var(--border);
+      }
+      .dock-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+      .dock-sep { width: 1px; height: 18px; background: var(--border); margin: 0 3px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding: 5px 9px; border-radius: 7px;
+        background: var(--panel-2); border: 1px solid var(--border);
+        color: var(--text); font-size: 11.5px; font-weight: 600; cursor: pointer;
+        text-decoration: none; white-space: nowrap; transition: background 0.12s, border-color 0.12s;
+      }
+      .btn:hover { background: #2c3852; border-color: var(--border-hi); }
+      .btn.active { background: rgba(95, 227, 186, 0.18); border-color: var(--mint); color: var(--mint); }
+      .btn.gold { border-color: rgba(235, 196, 119, 0.45); color: var(--gold); }
+      .btn.gold.active, .btn.gold:hover { background: rgba(235, 196, 119, 0.18); border-color: var(--gold); }
+      .btn.cyan { border-color: rgba(114, 216, 255, 0.45); color: var(--cyan); }
+      .btn.cyan:hover, .btn.cyan.active { background: rgba(114, 216, 255, 0.18); border-color: var(--cyan); }
+      .btn.coral { border-color: rgba(244, 122, 116, 0.45); color: var(--coral); }
+      .btn.coral:hover { background: rgba(244, 122, 116, 0.18); border-color: var(--coral); }
+      .key-hint { font-size: 10px; color: var(--muted); font-family: var(--mono); padding: 1px 4px; border-radius: 3px; background: rgba(0,0,0,0.28); }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <div>
+            <h1>Voidwalker · 沦陷都市 45° 割草战斗实测台</h1>
+            <div class="brand-sub">解耦架构：主角 #597 技能特效 × 0 骨骼外星机械自反应（击打/击破/击飞/击毁） × 2.5D 精确光柱弹道 · O(1) 预烘焙</div>
+          </div>
+        </div>
+        <div class="hud-pills">
+          <span class="pill ok" id="pill-perf">FPS <strong>60</strong> · 更新 <strong>0.0ms</strong> · 绘制 <strong>0.0ms</strong></span>
+          <span class="pill cyan" id="pill-counts">敌 <strong>0</strong> · 光柱 <strong>0</strong> · 碎片 <strong>0</strong></span>
+          <span class="pill gold" id="pill-reactions">击打 <strong>0</strong> · 击破 <strong>0</strong> · 击飞 <strong>0</strong> · 击毁 <strong>0</strong></span>
+          <a class="btn" href="roster-review.html">← 返回分类验收台</a>
+        </div>
+      </header>
+
+      <main class="stage-wrap" id="stage-wrap">
+        <canvas id="arena-canvas"></canvas>
+        <div class="decouple-legend">
+          <span class="legend-chip"><b>主角技能特效</b>：#597 绯丝香水新月斩 / 6 环绕雾弹 / 冰晶击破波 / 棱镜光柱</span>
+          <span class="legend-chip"><b>机械物体自反应</b>：60ms 白闪 · 破甲崩飞外环 · 抛物线击飞翻滚 · 切片径向解体</span>
+          <span class="legend-chip"><b>非同步 AI</b>：逐体随机浮沉频相 + 环旋速度 + 攻频错峰</span>
+        </div>
+        <div class="loading-banner" id="loading-banner">
+          <div>正在预烘焙 6 套外星精灵堆叠 O(1) 图集 + 解码主角 #597 实装包…</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--muted);" id="loading-detail">初始化中…</div>
+        </div>
+      </main>
+
+      <footer class="dock">
+        <div class="dock-group">
+          <button class="btn active" id="btn-ai" type="button">🤖 AI 自动割草</button>
+          <span class="dock-sep"></span>
+          <button class="btn active" data-swarm="34" type="button">标准 34 怪</button>
+          <button class="btn" data-swarm="60" type="button">密集 60 怪</button>
+          <button class="btn" data-swarm="100" type="button">压测 100 怪</button>
+          <button class="btn gold" id="btn-boss" type="button">👑 召唤双机械 Boss</button>
+        </div>
+        <div class="dock-group">
+          <button class="btn cyan" id="btn-cleave" type="button">⚔ 新月斩(击打) <span class="key-hint">左键</span></button>
+          <button class="btn cyan" id="btn-nova" type="button">❄️ 冰渊波(击破+击飞) <span class="key-hint">Space</span></button>
+          <button class="btn gold" id="btn-pillar" type="button">⚡ 天穹光柱(击毁) <span class="key-hint">Q</span></button>
+          <button class="btn coral" id="btn-volley" type="button">🎯 敌军光柱齐射(验弹道)</button>
+          <span class="dock-sep"></span>
+          <button class="btn" id="btn-slow" type="button">0.4× 慢放</button>
+          <button class="btn" id="btn-debug" type="button">弹道透视框</button>
+        </div>
+      </footer>
+    </div>
+
+    <script src="assets/voidwalker/alienSpriteStackMechs.js"></script>
+    <script src="assets/voidwalker/fallenCityMowingEngine.js"></script>
+    <script>
+      (() => {
+        'use strict';
+
+        const ALIEN = window.__VW_ALIEN_MECHS__;
+        const MOW = window.__VW_FALLEN_MOW__;
+        const ISO_Y = MOW.ISO_Y_SQUASH;
+
+        // =========================================================================
+        // 1. Minimal Lossless .vwa Decoder for Real Playable Hero #597 (Zero Fake Circles!)
+        // =========================================================================
+        const utf8Dec = new TextDecoder();
+        const IS_LE = new Uint8Array(new Uint32Array([0x11223344]).buffer)[0] === 0x44;
+        const pack32 = (r, g, b, a) => IS_LE ? ((a << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | a) >>> 0;
+
+        function decompressLz(src, rawLen) {
+          const dst = new Uint8Array(rawLen);
+          let rp = 0, wp = 0;
+          while (rp < src.length && wp < rawLen) {
+            const tok = src[rp++];
+            let ll = tok >> 4;
+            if (ll === 15) { let b = 255; while (b === 255 && rp < src.length) { b = src[rp++]; ll += b; } }
+            if (ll > 0) { dst.set(src.subarray(rp, rp + ll), wp); rp += ll; wp += ll; }
+            if (rp >= src.length || wp >= rawLen) break;
+            const dist = src[rp++] | (src[rp++] << 8);
+            let ml = (tok & 15) + 4;
+            if ((tok & 15) === 15) { let b = 255; while (b === 255 && rp < src.length) { b = src[rp++]; ml += b; } }
+            let ref = wp - dist;
+            for (let k = 0; k < ml && wp < rawLen; k++) dst[wp++] = dst[ref++];
+          }
+          return dst;
+        }
+
+        function buildMirrorLut(groups) {
+          const lut = new Uint8Array(64);
+          const byC = new Array(16);
+          for (const g of groups) {
+            for (const c of [g.s & 15, g.m & 15, g.l & 15]) if (c >= 1 && c <= 15 && !byC[c]) byC[c] = g;
+          }
+          for (let p = 1; p < 64; p++) {
+            const c = p & 15; if (!c) continue;
+            const tier = (p >> 4) & 3;
+            const g = byC[c];
+            if (!g || g.neutral || tier === 3) { lut[p] = c; continue; }
+            if (tier === 0) lut[p] = g.l & 15;
+            else if (tier === 2) lut[p] = g.s & 15;
+            else if (c === g.s) lut[p] = g.l & 15;
+            else if (c === g.l) lut[p] = g.s & 15;
+            else lut[p] = g.m & 15;
+          }
+          return lut;
+        }
+
+        function decodeVwa(bytes) {
+          const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+          if (dv.getUint32(0, true) !== 0x31415756) throw new Error('Bad .vwa');
+          const flags = dv.getUint16(6, true);
+          const halfCircle = (flags & 1) !== 0, lz = (flags & 2) !== 0;
+          const cellW = dv.getUint16(8, true), cellH = dv.getUint16(10, true);
+          const pivotX = dv.getUint16(12, true), pivotY = dv.getUint16(14, true);
+          const fullDirCount = bytes[16], storedDirCount = bytes[17], clipCount = bytes[19];
+          const totalStored = dv.getUint32(20, true), rawLen = dv.getUint32(24, true), compLen = dv.getUint32(28, true);
+          const metaLen = dv.getUint32(40, true);
+          let rp = 44;
+          const pal = [];
+          for (let i = 0; i < 15; i++) pal.push([bytes[rp++], bytes[rp++], bytes[rp++]]);
+          const gCnt = bytes[rp++];
+          const groups = [];
+          for (let g = 0; g < gCnt; g++) groups.push({ s: bytes[rp++], m: bytes[rp++], l: bytes[rp++], neutral: (bytes[rp++] & 0x80) !== 0 });
+          const clipByName = new Map();
+          for (let c = 0; c < clipCount; c++) {
+            const nl = bytes[rp++];
+            const name = utf8Dec.decode(bytes.subarray(rp, rp + nl)); rp += nl;
+            const frameCount = dv.getUint16(rp, true); rp += 2;
+            const fps = bytes[rp++]; rp++;
+            const firstFrameIndex = dv.getUint32(rp, true); rp += 4;
+            clipByName.set(name, { name, frameCount, fps, firstFrameIndex });
+          }
+          const frames = new Array(totalStored);
+          for (let i = 0; i < totalStored; i++) {
+            frames[i] = {
+              po: dv.getUint32(rp, true), pl: dv.getUint16(rp + 4, true), xor: (bytes[rp + 6] & 1) !== 0,
+              bx: dv.getUint16(rp + 8, true), by: dv.getUint16(rp + 10, true),
+              bw: dv.getUint16(rp + 12, true), bh: dv.getUint16(rp + 14, true),
+            };
+            rp += 16;
+          }
+          const slice = bytes.subarray(44 + metaLen, 44 + metaLen + compLen);
+          const payload = lz ? decompressLz(slice, rawLen) : slice.slice();
+          const mlut = buildMirrorLut(groups);
+          const pal32N = new Uint32Array(64), pal32M = new Uint32Array(64);
+          for (let p = 1; p < 64; p++) {
+            const c = p & 15; if (c < 1 || c > 15) continue;
+            const rgb = pal[c - 1], mrgb = pal[(mlut[p] || c) - 1] || rgb;
+            pal32N[p] = pack32(rgb[0], rgb[1], rgb[2], 255);
+            pal32M[p] = pack32(mrgb[0], mrgb[1], mrgb[2], 255);
+          }
+          return { cellW, cellH, pivotX, pivotY, fullDirCount, storedDirCount, halfCircle, clipByName, frames, payload, pal32N, pal32M, cache: new Map() };
+        }
+
+        function decodeRect(payload, off, len, dst, sw, bx, by, bw, bh, xm) {
+          const tot = bw * bh; if (!tot || !len) return;
+          let rp = off, end = off + len, oi = 0, cy = by, cx = bx, ex = bx + bw;
+          while (rp < end && oi < tot) {
+            const b = payload[rp++], tag = b & 0xc0;
+            if (tag === 0) {
+              if (b) { const p = cy * sw + cx; dst[p] = xm ? dst[p] ^ b : b; }
+              else if (!xm) dst[cy * sw + cx] = 0;
+              oi++; cx++; if (cx === ex) { cx = bx; cy++; }
+            } else if (tag === 0x40) {
+              let r = (b & 63) + 2; if (oi + r > tot) r = tot - oi; oi += r;
+              if (xm) { const adv = (cx - bx) + r; cy += Math.floor(adv / bw); cx = bx + (adv % bw); }
+              else { while (r > 0) { const n = Math.min(r, ex - cx); dst.fill(0, cy * sw + cx, cy * sw + cx + n); r -= n; cx += n; if (cx === ex) { cx = bx; cy++; } } }
+            } else if (tag === 0x80) {
+              let r = (b & 63) + 2, sym = payload[rp++]; if (oi + r > tot) r = tot - oi; oi += r;
+              while (r > 0) {
+                const n = Math.min(r, ex - cx), p = cy * sw + cx;
+                if (xm) { for (let k = 0; k < n; k++) dst[p + k] ^= sym; } else dst.fill(sym, p, p + n);
+                r -= n; cx += n; if (cx === ex) { cx = bx; cy++; }
+              }
+            } else if (b !== 0xff) {
+              const lo = payload[rp++]; let r = (((b & 63) << 8) | lo) + 66; if (oi + r > tot) r = tot - oi; oi += r;
+              if (xm) { const adv = (cx - bx) + r; cy += Math.floor(adv / bw); cx = bx + (adv % bw); }
+              else { while (r > 0) { const n = Math.min(r, ex - cx); dst.fill(0, cy * sw + cx, cy * sw + cx + n); r -= n; cx += n; if (cx === ex) { cx = bx; cy++; } } }
+            } else {
+              const sym = payload[rp++]; let r = payload[rp++] | (payload[rp++] << 8); if (oi + r > tot) r = tot - oi; oi += r;
+              while (r > 0) {
+                const n = Math.min(r, ex - cx), p = cy * sw + cx;
+                if (xm) { if (sym) for (let k = 0; k < n; k++) dst[p + k] ^= sym; } else dst.fill(sym, p, p + n);
+                r -= n; cx += n; if (cx === ex) { cx = bx; cy++; }
+              }
+            }
+          }
+        }
+
+        function getHeroClipStrip(atlas, clipName, dirIdx) {
+          const clip = atlas.clipByName.get(clipName);
+          if (!clip) return null;
+          const n = atlas.fullDirCount;
+          const nd = ((dirIdx % n) + n) % n;
+          const key = `${clipName}:${nd}`;
+          let cached = atlas.cache.get(key);
+          if (cached) return cached;
+          let sd = nd, mir = false;
+          if (atlas.halfCircle && nd > (n >> 1)) { sd = (n - nd) % n; mir = true; }
+          if (sd >= atlas.storedDirCount) sd = sd % atlas.storedDirCount;
+          const w = atlas.cellW, h = atlas.cellH;
+          const cols = Math.max(1, Math.min(clip.frameCount, Math.floor(4096 / Math.max(1, w))));
+          const rows = Math.ceil(clip.frameCount / cols);
+          const strip = document.createElement('canvas');
+          strip.width = w * cols; strip.height = h * rows;
+          const sctx = strip.getContext('2d');
+          const img = sctx.createImageData(w, h);
+          const out32 = new Uint32Array(img.data.buffer);
+          const pal32 = mir ? atlas.pal32M : atlas.pal32N;
+          const acc = new Uint8Array(w * h);
+          for (let f = 0; f < clip.frameCount; f++) {
+            const fm = atlas.frames[clip.firstFrameIndex + sd * clip.frameCount + f];
+            if (!fm.xor) acc.fill(0);
+            decodeRect(atlas.payload, fm.po, fm.pl, acc, w, fm.bx, fm.by, fm.bw, fm.bh, fm.xor);
+            for (let y = 0; y < h; y++) {
+              const row = y * w;
+              for (let x = 0; x < w; x++) {
+                const p = acc[row + (mir ? (w - 1 - x) : x)];
+                out32[row + x] = p === 0 ? 0 : pal32[p];
+              }
+            }
+            sctx.putImageData(img, (f % cols) * w, Math.floor(f / cols) * h);
+          }
+          cached = { strip, clip, cols };
+          atlas.cache.set(key, cached);
+          return cached;
+        }
+
+        // =========================================================================
+        // 2. Pre-Baked 2:1 Fallen Urban Crossroads Tile Canvas (0.1ms O(1) Render!)
+        // =========================================================================
+        function createFallenUrbanTileCanvas() {
+          const W = 768, H = 384; // Pure 2:1 seamless world tile!
+          const c = document.createElement('canvas');
+          c.width = W; c.height = H;
+          const g = c.getContext('2d');
+          g.imageSmoothingEnabled = false;
+
+          // Rain-slick fallen urban slate asphalt (BT.601 L >= 44, zero #000000!)
+          g.fillStyle = '#2d354a';
+          g.fillRect(0, 0, W, H);
+
+          // Sidewalk corner plazas (top-left, top-right, bottom-left, bottom-right around central avenue intersection)
+          const drawSidewalkBlock = (ox, oy, bw, bh) => {
+            g.fillStyle = '#3a4560';
+            g.fillRect(ox, oy, bw, bh);
+            // 2:1 paving slab grid
+            g.fillStyle = '#445170';
+            for (let y = oy; y < oy + bh; y += 16) {
+              const stag = ((y >> 4) & 1) * 16;
+              for (let x = ox; x < ox + bw; x += 32) {
+                if ((((x + stag) >> 5) + (y >> 4)) & 1) g.fillRect(x + 1, y + 1, Math.min(30, ox + bw - x - 1), 14);
+              }
+            }
+            // Curb lip (beveled concrete edge)
+            g.fillStyle = '#58688c';
+            g.fillRect(ox, oy + bh - 3, bw, 3);
+            g.fillRect(ox + bw - 3, oy, 3, bh);
+            g.fillStyle = '#252d40';
+            g.fillRect(ox, oy + bh, bw + 2, 2);
+          };
+          drawSidewalkBlock(0, 0, 212, 106);
+          drawSidewalkBlock(W - 212, 0, 212, 106);
+          drawSidewalkBlock(0, H - 106, 212, 106);
+          drawSidewalkBlock(W - 212, H - 106, 212, 106);
+
+          // Worn crosswalk zebra stripes at the 4 avenue entrances
+          g.fillStyle = '#6f7e9e';
+          for (let i = 0; i < 6; i++) {
+            g.fillRect(236 + i * 52, 88, 30, 14);
+            g.fillRect(236 + i * 52, H - 102, 30, 14);
+          }
+          for (let i = 0; i < 5; i++) {
+            g.fillRect(194, 122 + i * 30, 18, 16);
+            g.fillRect(W - 212, 122 + i * 30, 18, 16);
+          }
+
+          // Faded amber urban lane divider dashes
+          g.fillStyle = '#8b7b56';
+          for (let x = 22; x < 180; x += 42) { g.fillRect(x, H / 2 - 2, 24, 3); g.fillRect(W - 180 + x, H / 2 - 2, 24, 3); }
+          for (let y = 12; y < 80; y += 26) { g.fillRect(W / 2 - 2, y, 4, 14); g.fillRect(W / 2 - 2, H - 84 + y, 4, 14); }
+
+          // Cracked asphalt fissures, wet neon puddles & fallen urban concrete rubble
+          const cracks = [
+            [290, 175, 42, 14], [470, 220, 56, 18], [380, 145, 34, 10], [520, 160, 28, 12],
+          ];
+          for (const [cx, cy, cw, ch] of cracks) {
+            g.fillStyle = '#242b3d';
+            g.fillRect(cx, cy, cw, 2);
+            g.fillRect(cx + 12, cy + 2, cw * 0.6, 2);
+            // Subtle alien cyan/violet puddle reflection near fissure
+            g.fillStyle = 'rgba(102, 186, 232, 0.16)';
+            g.fillRect(cx + 6, cy + 4, cw * 0.8, ch * 0.5);
+          }
+
+          // Abandoned urban concrete roadblocks on sidewalk corners (pixel-art 2:1 blocks)
+          const drawBarrier = (bx, by) => {
+            g.fillStyle = '#232a3c'; g.fillRect(bx - 2, by + 11, 34, 5); // ground contact shadow
+            g.fillStyle = '#536282'; g.fillRect(bx, by, 30, 12);
+            g.fillStyle = '#7c8db2'; g.fillRect(bx, by, 30, 4);
+            g.fillStyle = '#c89b52'; g.fillRect(bx + 4, by + 5, 6, 4); g.fillRect(bx + 18, by + 5, 6, 4);
+          };
+          drawBarrier(158, 86);
+          drawBarrier(W - 190, 86);
+          drawBarrier(158, H - 102);
+          drawBarrier(W - 190, H - 102);
+
+          // Deterministic subtle rain-speckle micro texture (zero noise mud)
+          let s = 1337;
+          for (let i = 0; i < 240; i++) {
+            s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+            const px = s % W;
+            s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+            const py = s % H;
+            g.fillStyle = (i & 1) ? 'rgba(142, 166, 214, 0.12)' : 'rgba(34, 42, 62, 0.22)';
+            g.fillRect(px, py, 2, 1);
+          }
+          return c;
+        }
+
+        // =========================================================================
+        // 3. Boot: Pre-Bake O(1) Alien Sprite Banks + Load Real #597 Hero .vwa
+        // =========================================================================
+        const cvs = document.getElementById('arena-canvas');
+        const ctx = cvs.getContext('2d');
+        const wrap = document.getElementById('stage-wrap');
+
+        function resizeCanvas() {
+          const r = wrap.getBoundingClientRect();
+          const w = Math.max(320, Math.floor(r.width));
+          const h = Math.max(240, Math.floor(r.height));
+          if (cvs.width !== w || cvs.height !== h) { cvs.width = w; cvs.height = h; }
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const engine = new MOW.FallenCityMowingEngine(20261225);
+        const urbanTile = createFallenUrbanTileCanvas();
+        const alienBanks = [];
+        let heroTownAtlas = null;
+        let heroActionAtlas = null;
+        let slowMotion = false;
+        let debugBallistics = false;
+        let lastRenderMs = 0;
+        let fpsSmooth = 60;
+
+        // Input state
+        const keys = new Set();
+        let wantDash = false, wantNova = false, wantPillar = false, wantCleave = false;
+        window.addEventListener('keydown', (e) => {
+          const k = e.key.toLowerCase();
+          keys.add(k);
+          if (k === ' ') { e.preventDefault(); wantNova = true; }
+          else if (k === 'q') { wantPillar = true; }
+          else if (k === 'shift' || k === 'e') { wantDash = true; }
+        });
+        window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+        cvs.addEventListener('pointerdown', (e) => {
+          const rect = cvs.getBoundingClientRect();
+          const sx = (e.clientX - rect.left) * (cvs.width / rect.width);
+          const sy = (e.clientY - rect.top) * (cvs.height / rect.height);
+          const hScr = MOW.projectWorldToScreen(engine.hero.x, engine.hero.y, 0, engine.camX, engine.camY, cvs.width, cvs.height);
+          const wx = sx - hScr.sx;
+          const wy = (sy - hScr.sy) / ISO_Y;
+          engine.triggerHeroCrescentCleave(Math.atan2(wy, wx));
+        });
+
+        // Pre-baked ambient drifting ash motes (O(1) deterministic)
+        const ashMotes = Array.from({ length: 42 }, (_, i) => ({
+          x: (i * 197) % 1200, y: (i * 131) % 700, vx: -14 - (i % 5) * 4, vy: 10 + (i % 4) * 3, sz: (i % 3 === 0) ? 3 : 2,
+        }));
+
+        // Reusable sort list to guarantee zero per-frame array allocations!
+        const drawOrder = [];
+
+        function renderScene() {
+          const t0 = performance.now();
+          const W = cvs.width, H = cvs.height;
+          ctx.imageSmoothingEnabled = false;
+
+          const camX = Math.round(engine.camX + engine.shakeX);
+          const camY = Math.round(engine.camY + engine.shakeY);
+
+          // 1. Pre-baked Fallen Urban Crossroads Tile (O(1) 4-blit scroll!)
+          const tw = urbanTile.width, th = urbanTile.height;
+          const offX = ((-camX + W * 0.5) % tw + tw) % tw - tw;
+          const offY = ((-camY * ISO_Y + H * 0.5) % th + th) % th - th;
+          for (let y = offY; y < H + th; y += th) {
+            for (let x = offX; x < W + tw; x += tw) {
+              ctx.drawImage(urbanTile, Math.round(x), Math.round(y));
+            }
+          }
+
+          // 2. Ground Scorch Decals (left behind by destroyed machines & sky pillars)
+          for (const sc of engine.scorches) {
+            if (!sc.active) continue;
+            const p = MOW.projectWorldToScreen(sc.x, sc.y, 0, camX, camY, W, H);
+            if (p.sx < -120 || p.sx > W + 120 || p.sy < -80 || p.sy > H + 80) continue;
+            const alpha = Math.max(0, 1 - sc.age / sc.maxAge) * 0.55;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = '#202636';
+            ctx.beginPath();
+            ctx.ellipse(Math.round(p.sx), Math.round(p.sy), Math.round(sc.radius), Math.round(sc.radius * ISO_Y), 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#53648a';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // 3. Ground Telegraph Warning Reticles & Lanes (EXACT 2.5D world coordinates!)
+          for (const b of engine.beams) {
+            if (!b.active) continue;
+            const dst = MOW.projectWorldToScreen(b.dstX, b.dstY, 0, camX, camY, W, H);
+            if (b.kind === 'orbital_pillar') {
+              const prog = b.phase === 'telegraph' ? Math.min(1, b.telegraphAge / Math.max(0.05, b.telegraphDuration)) : 1;
+              ctx.save();
+              ctx.fillStyle = b.phase === 'firing' ? 'rgba(255, 240, 178, 0.34)' : 'rgba(235, 196, 119, 0.16)';
+              ctx.beginPath();
+              ctx.ellipse(dst.sx, dst.sy, b.radius, b.radius * ISO_Y, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = b.phase === 'firing' ? '#fff7d6' : b.colorWarn;
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              // Contracting inner Soulslike timing ring!
+              if (b.phase === 'telegraph') {
+                const innerR = Math.max(4, b.radius * (1 - prog));
+                ctx.strokeStyle = '#fff5cc';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.ellipse(dst.sx, dst.sy, innerR, innerR * ISO_Y, 0, 0, Math.PI * 2);
+                ctx.stroke();
+              }
+              ctx.restore();
+            } else if (b.kind === 'eye_laser' || b.kind === 'siege_beam') {
+              ctx.save();
+              ctx.strokeStyle = b.phase === 'firing' ? b.colorCore : b.colorWarn;
+              ctx.lineWidth = b.phase === 'firing' ? 2.5 : 1.5;
+              ctx.beginPath();
+              ctx.ellipse(dst.sx, dst.sy, b.radius, b.radius * ISO_Y, 0, 0, Math.PI * 2);
+              ctx.stroke();
+              if (b.phase === 'telegraph') {
+                const src = MOW.projectWorldToScreen(b.srcX, b.srcY, b.srcZ, camX, camY, W, H);
+                ctx.setLineDash([6, 5]);
+                ctx.strokeStyle = b.colorWarn;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(src.sx, src.sy);
+                ctx.lineTo(dst.sx, dst.sy);
+                ctx.stroke();
+                ctx.setLineDash([]);
+              }
+              ctx.restore();
+            } else if (b.kind === 'repulsor_ring') {
+              const src = MOW.projectWorldToScreen(b.srcX, b.srcY, 0, camX, camY, W, H);
+              const p = b.phase === 'telegraph'
+                ? (b.telegraphAge / Math.max(0.05, b.telegraphDuration)) * 0.22
+                : Math.min(1, b.fireAge / Math.max(0.05, b.fireDuration));
+              const curR = Math.max(16, b.radius * p);
+              ctx.save();
+              ctx.strokeStyle = b.phase === 'firing' ? b.colorCore : b.colorWarn;
+              ctx.lineWidth = b.phase === 'firing' ? 5 : 2;
+              ctx.beginPath();
+              ctx.ellipse(src.sx, src.sy, curR, curR * ISO_Y, 0, 0, Math.PI * 2);
+              ctx.stroke();
+              if (b.phase === 'firing') {
+                ctx.strokeStyle = b.colorMid;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.ellipse(src.sx, src.sy, Math.max(6, curR - 7), Math.max(3, (curR - 7) * ISO_Y), 0, 0, Math.PI * 2);
+                ctx.stroke();
+              }
+              ctx.restore();
+            }
+          }
+
+          // 4. Ground-level Hero AoE Rings (`nova_ring` like Screenshot 4!)
+          for (const v of engine.heroVfx) {
+            if (!v.active || v.kind !== 'nova_ring') continue;
+            const p = MOW.projectWorldToScreen(v.x, v.y, 0, camX, camY, W, H);
+            const t = Math.min(1, v.age / v.duration);
+            const ease = 1 - Math.pow(1 - t, 3);
+            const curR = v.radius + (v.maxRadius - v.radius) * ease;
+            const alpha = Math.max(0, 1 - t);
+            ctx.save();
+            ctx.globalAlpha = alpha * 0.26;
+            ctx.fillStyle = v.colorMid;
+            ctx.beginPath();
+            ctx.ellipse(p.sx, p.sy, curR, curR * ISO_Y, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = alpha * 0.95;
+            ctx.strokeStyle = v.colorCore;
+            ctx.lineWidth = Math.max(2, 7 * (1 - t));
+            ctx.beginPath();
+            ctx.ellipse(p.sx, p.sy, curR, curR * ISO_Y, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.strokeStyle = v.colorEdge;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.ellipse(p.sx, p.sy, curR * 0.84, curR * 0.84 * ISO_Y, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // 5. Depth-Sorted Entities (Hero #597 + All Active Alien Sprite-Stack Units + Bouncing Module Debris!)
+          drawOrder.length = 0;
+          drawOrder.push({ kind: 'hero', sortY: engine.hero.y, ref: engine.hero });
+          for (const e of engine.enemies) {
+            if (!e.active) continue;
+            drawOrder.push({ kind: 'enemy', sortY: e.y, ref: e });
+          }
+          for (const d of engine.debris) {
+            if (!d.active) continue;
+            drawOrder.push({ kind: 'debris', sortY: d.y, ref: d });
+          }
+          drawOrder.sort((a, b) => a.sortY - b.sortY);
+
+          for (let i = 0; i < drawOrder.length; i++) {
+            const item = drawOrder[i];
+            if (item.kind === 'hero') {
+              drawHero597(camX, camY, W, H);
+            } else if (item.kind === 'enemy') {
+              drawAlienEnemy(item.ref, camX, camY, W, H);
+            } else {
+              drawDebrisChunk(item.ref, camX, camY, W, H);
+            }
+          }
+
+          // 6. Hero Orbiting Perfume Mist Orbs (6 crisp glowing orbs on exact 2:1 ellipse — Screenshot 3!)
+          const h = engine.hero;
+          for (let k = 0; k < 6; k++) {
+            const a = h.orbAngle + (k * Math.PI * 2) / 6;
+            const ox = h.x + Math.cos(a) * 92;
+            const oy = h.y + Math.sin(a) * 92;
+            const p = MOW.projectWorldToScreen(ox, oy, 24 + Math.sin(engine.elapsedSec * 6 + k) * 4, camX, camY, W, H);
+            const gnd = MOW.projectWorldToScreen(ox, oy, 0, camX, camY, W, H);
+            ctx.fillStyle = 'rgba(114, 216, 255, 0.25)';
+            ctx.beginPath(); ctx.ellipse(gnd.sx, gnd.sy, 8, 4, 0, 0, Math.PI * 2); ctx.fill();
+            // Trailing perfume crystal motes (strictly #597 Feisi Lavender/Ice-Cyan skill palette!)
+            for (let tr = 3; tr >= 1; tr--) {
+              const ta = a - tr * 0.14;
+              const tp = MOW.projectWorldToScreen(h.x + Math.cos(ta) * 92, h.y + Math.sin(ta) * 92, 24, camX, camY, W, H);
+              ctx.fillStyle = tr === 1 ? '#a2eaff' : '#b78cff';
+              const sz = 7 - tr;
+              ctx.fillRect(Math.round(tp.sx - sz / 2), Math.round(tp.sy - sz / 2), sz, sz);
+            }
+            ctx.fillStyle = '#c292ff';
+            ctx.fillRect(Math.round(p.sx - 6), Math.round(p.sy - 6), 12, 12);
+            ctx.fillStyle = '#8ef0ff';
+            ctx.fillRect(Math.round(p.sx - 4), Math.round(p.sy - 4), 8, 8);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(Math.round(p.sx - 2), Math.round(p.sy - 2), 4, 4);
+          }
+
+          // 7. Hero Crescent Kick Arcs, Prism Pillars, Blast Domes & Star Impact Flares (Screenshots 1, 2, 4!)
+          for (const v of engine.heroVfx) {
+            if (!v.active || v.kind === 'nova_ring') continue;
+            const t = Math.min(1, v.age / v.duration);
+            const alpha = Math.max(0, 1 - t);
+            if (v.kind === 'crescent_arc') {
+              const p = MOW.projectWorldToScreen(v.x, v.y, v.z, camX, camY, W, H);
+              const r = v.radius + (v.maxRadius - v.radius) * t;
+              const span = 1.35;
+              ctx.save();
+              ctx.translate(p.sx, p.sy);
+              ctx.scale(1, ISO_Y);
+              ctx.globalAlpha = alpha * 0.92;
+              // Outer lavender perfume energy arc
+              ctx.strokeStyle = v.colorEdge;
+              ctx.lineWidth = Math.max(3, 22 * (1 - t * 0.6));
+              ctx.beginPath(); ctx.arc(0, 0, r - 6, v.angle - span, v.angle + span); ctx.stroke();
+              // Mid icy-cyan arc
+              ctx.strokeStyle = v.colorMid;
+              ctx.lineWidth = Math.max(2, 13 * (1 - t * 0.5));
+              ctx.beginPath(); ctx.arc(0, 0, r, v.angle - span * 0.92, v.angle + span * 0.92); ctx.stroke();
+              // Razor white-hot leading edge
+              ctx.strokeStyle = v.colorCore;
+              ctx.lineWidth = Math.max(2, 6 * (1 - t * 0.4));
+              ctx.beginPath(); ctx.arc(0, 0, r + 4, v.angle - span * 0.8, v.angle + span * 0.8); ctx.stroke();
+              ctx.restore();
+            } else if (v.kind === 'prism_pillar') {
+              const dst = MOW.projectWorldToScreen(v.x, v.y, 0, camX, camY, W, H);
+              const wBeam = Math.max(6, v.radius * (1.2 - t * 0.9));
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              ctx.fillStyle = v.colorEdge;
+              ctx.fillRect(Math.round(dst.sx - wBeam * 1.15), 0, Math.round(wBeam * 2.3), Math.round(dst.sy));
+              ctx.fillStyle = v.colorMid;
+              ctx.fillRect(Math.round(dst.sx - wBeam * 0.68), 0, Math.round(wBeam * 1.36), Math.round(dst.sy));
+              ctx.fillStyle = v.colorCore;
+              ctx.fillRect(Math.round(dst.sx - wBeam * 0.30), 0, Math.round(wBeam * 0.60), Math.round(dst.sy));
+              ctx.restore();
+            } else if (v.kind === 'blast_dome') {
+              const p = MOW.projectWorldToScreen(v.x, v.y, v.z, camX, camY, W, H);
+              const ease = 1 - Math.pow(1 - t, 3);
+              const curR = v.radius + (v.maxRadius - v.radius) * ease;
+              ctx.save();
+              ctx.globalAlpha = alpha * 0.78;
+              ctx.fillStyle = v.colorEdge;
+              ctx.beginPath(); ctx.ellipse(p.sx, p.sy, curR, curR * 0.68, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = v.colorMid;
+              ctx.beginPath(); ctx.ellipse(p.sx, p.sy - curR * 0.08, curR * 0.78, curR * 0.52, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = v.colorCore;
+              ctx.beginPath(); ctx.ellipse(p.sx, p.sy - curR * 0.14, curR * 0.45, curR * 0.30, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            } else if (v.kind === 'star_flare') {
+              const p = MOW.projectWorldToScreen(v.x, v.y, v.z, camX, camY, W, H);
+              const len = v.radius * (1.2 - t * 0.5);
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              ctx.strokeStyle = v.colorMid;
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.moveTo(p.sx - len, p.sy); ctx.lineTo(p.sx + len, p.sy);
+              ctx.moveTo(p.sx, p.sy - len * 0.85); ctx.lineTo(p.sx, p.sy + len * 0.85);
+              ctx.stroke();
+              ctx.fillStyle = v.colorCore;
+              ctx.fillRect(Math.round(p.sx - 4), Math.round(p.sy - 4), 8, 8);
+              ctx.restore();
+            }
+          }
+
+          // 8. Active Firing Enemy Lasers & Orbital Light Pillars (Exact 2.5D Muzzle -> Ground Target!)
+          for (const b of engine.beams) {
+            if (!b.active || b.phase !== 'firing' || b.kind === 'repulsor_ring') continue;
+            const p = Math.min(1, b.fireAge / Math.max(0.05, b.fireDuration));
+            const fade = Math.max(0, 1 - p * 0.75);
+            const src = MOW.projectWorldToScreen(b.srcX, b.srcY, b.srcZ, camX, camY, W, H);
+            const dst = MOW.projectWorldToScreen(b.dstX, b.dstY, 0, camX, camY, W, H);
+            ctx.save();
+            ctx.globalAlpha = fade;
+            ctx.lineCap = 'round';
+            // Outer beam band
+            ctx.strokeStyle = b.colorMid;
+            ctx.lineWidth = Math.max(4, b.widthPx * (1.35 - p * 0.4));
+            ctx.beginPath(); ctx.moveTo(src.sx, src.sy); ctx.lineTo(dst.sx, dst.sy); ctx.stroke();
+            // White-hot inner core
+            ctx.strokeStyle = b.colorCore;
+            ctx.lineWidth = Math.max(2, b.widthPx * 0.45 * (1.2 - p * 0.4));
+            ctx.beginPath(); ctx.moveTo(src.sx, src.sy); ctx.lineTo(dst.sx, dst.sy); ctx.stroke();
+            // Ground impact flare right on the locked target reticle!
+            ctx.fillStyle = b.colorCore;
+            ctx.beginPath();
+            ctx.ellipse(dst.sx, dst.sy, b.radius * 0.72, b.radius * 0.72 * ISO_Y, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // 9. Elevated 2.5D Enemy Plasma Bolts (WITH exact ground shadows directly underneath!)
+          for (const bolt of engine.bolts) {
+            if (!bolt.active) continue;
+            const gnd = MOW.projectWorldToScreen(bolt.x, bolt.y, 0, camX, camY, W, H);
+            const pos = MOW.projectWorldToScreen(bolt.x, bolt.y, bolt.z, camX, camY, W, H);
+            ctx.fillStyle = 'rgba(10, 16, 28, 0.55)';
+            ctx.beginPath(); ctx.ellipse(gnd.sx, gnd.sy, 7, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+            const ang = Math.atan2(bolt.vy * ISO_Y, bolt.vx);
+            ctx.save();
+            ctx.translate(pos.sx, pos.sy);
+            ctx.rotate(ang);
+            ctx.fillStyle = bolt.colorMid;
+            ctx.fillRect(-10, -4, 18, 8);
+            ctx.fillStyle = bolt.colorCore;
+            ctx.fillRect(-5, -2, 11, 4);
+            ctx.restore();
+          }
+
+          // 10. Crisp Pixel Sparks (Target-Owned Material Sparks!)
+          for (const sp of engine.sparks) {
+            if (!sp.active) continue;
+            const p = MOW.projectWorldToScreen(sp.x, sp.y, sp.z, camX, camY, W, H);
+            ctx.fillStyle = sp.color;
+            const sz = Math.max(2, Math.round(sp.size * (1 - sp.age / sp.maxAge * 0.5)));
+            ctx.fillRect(Math.round(p.sx - sz * 0.5), Math.round(p.sy - sz * 0.5), sz, sz);
+          }
+
+          // 11. Floating Crisp Damage & BREAK! Numbers (Screenshots 1–4!)
+          ctx.textAlign = 'center';
+          for (const pop of engine.popups) {
+            if (!pop.active) continue;
+            const p = MOW.projectWorldToScreen(pop.x, pop.y, pop.z, camX, camY, W, H);
+            const alpha = Math.max(0, 1 - Math.pow(pop.age / pop.maxAge, 2));
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.font = `800 ${Math.round(13 * pop.scale)}px ui-monospace, Menlo, monospace`;
+            ctx.fillStyle = '#1b2336';
+            ctx.fillText(pop.text, Math.round(p.sx) + 1, Math.round(p.sy) + 1);
+            ctx.fillStyle = pop.color;
+            ctx.fillText(pop.text, Math.round(p.sx), Math.round(p.sy));
+            ctx.restore();
+          }
+          ctx.textAlign = 'left';
+
+          // 12. Subtle Fallen-City Drifting Ash Motes
+          ctx.fillStyle = 'rgba(206, 222, 248, 0.32)';
+          for (const m of ashMotes) {
+            const sx = ((m.x + engine.elapsedSec * m.vx) % W + W) % W;
+            const sy = ((m.y + engine.elapsedSec * m.vy) % H + H) % H;
+            ctx.fillRect(Math.round(sx), Math.round(sy), m.sz, m.sz);
+          }
+
+          // 13. Optional Ballistics & Hitbox Audit Overlay (`弹道透视框`)
+          if (debugBallistics) {
+            drawBallisticsDebugOverlay(camX, camY, W, H);
+          }
+
+          lastRenderMs = performance.now() - t0;
+        }
+
+        function drawHero597(camX, camY, W, H) {
+          const h = engine.hero;
+          const p = MOW.projectWorldToScreen(h.x, h.y, 0, camX, camY, W, H);
+          // Ground shadow + subtle hero locator ring
+          ctx.fillStyle = 'rgba(10, 16, 28, 0.56)';
+          ctx.beginPath(); ctx.ellipse(p.sx, p.sy + 2, 18, 9, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(114, 216, 255, 0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.ellipse(p.sx, p.sy + 2, 22, 11, 0, 0, Math.PI * 2); ctx.stroke();
+
+          const useAction = h.activeClip !== 'idle' && h.activeClip !== 'run' && heroActionAtlas;
+          const atlas = useAction ? heroActionAtlas : heroTownAtlas;
+          if (atlas) {
+            const clipName = atlas.clipByName.has(h.activeClip) ? h.activeClip : (atlas.clipByName.has('run') ? 'run' : 'idle');
+            const normYaw = ((h.facingRad % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+            const dirIdx = Math.round((normYaw / (Math.PI * 2)) * atlas.fullDirCount) % atlas.fullDirCount;
+            const res = getHeroClipStrip(atlas, clipName, dirIdx);
+            if (res) {
+              const fIdx = Math.floor(engine.elapsedSec * Math.max(8, res.clip.fps || 12)) % res.clip.frameCount;
+              const col = fIdx % res.cols;
+              const row = Math.floor(fIdx / res.cols);
+              ctx.drawImage(
+                res.strip,
+                col * atlas.cellW, row * atlas.cellH, atlas.cellW, atlas.cellH,
+                Math.round(p.sx - atlas.pivotX), Math.round(p.sy - atlas.pivotY), atlas.cellW, atlas.cellH,
+              );
+            }
+          }
+          // Compact Hero HP Bar above head
+          const bw = 42, bx = Math.round(p.sx - bw / 2), by = Math.round(p.sy - 118);
+          ctx.fillStyle = '#1f283d'; ctx.fillRect(bx, by, bw, 5);
+          ctx.fillStyle = '#5fe3ba'; ctx.fillRect(bx + 1, by + 1, Math.round((bw - 2) * (h.hp / h.maxHp)), 3);
+        }
+
+        function drawAlienEnemy(e, camX, camY, W, H) {
+          const bank = alienBanks[e.specIndex];
+          if (!bank) return;
+          const restZ = e.spec.hoverAltitudePx;
+          const bob = Math.sin(engine.elapsedSec * e.bobFreq + e.bobPhase) * 2.8;
+          const extraLaunchZ = Math.max(0, e.z - restZ);
+          const gnd = MOW.projectWorldToScreen(e.x, e.y, 0, camX, camY, W, H);
+          if (gnd.sx < -160 || gnd.sx > W + 160 || gnd.sy < -160 || gnd.sy > H + 220) return;
+
+          // Dynamic low-altitude hover contact shadow (shrinks dramatically when launched high in the air!)
+          const shScale = Math.max(0.45, 1.0 - extraLaunchZ * 0.0055);
+          ctx.fillStyle = 'rgba(10, 15, 28, 0.56)';
+          ctx.beginPath();
+          ctx.ellipse(Math.round(gnd.sx), Math.round(gnd.sy + 2), Math.round(e.spec.shadowRx * shScale), Math.round(e.spec.shadowRy * shScale), 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          const normYaw = ((e.yawRad % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const dir = Math.round((normYaw / (Math.PI * 2)) * bank.dirCount) % bank.dirCount;
+          let row = Math.floor(e.animPhase * bank.normalPhases) % bank.normalPhases;
+          if (e.hitFlashTimer > 0) {
+            row = bank.hitRow;
+          } else if (e.attackPhase === 'telegraph' || e.attackPhase === 'firing') {
+            row = bank.chargeRow + (bank.chargePhases > 1 && e.attackTimer > e.attackDuration * 0.5 ? 1 : 0);
+          } else if (e.armorBroken) {
+            row = bank.brokenRow + (Math.floor(e.animPhase * bank.brokenPhases) % bank.brokenPhases);
+          }
+
+          const drawY = Math.round(gnd.sy - extraLaunchZ - bob);
+          if (Math.abs(e.launchTumbleAngle) > 0.05) {
+            // Parabolic Launch (`击飞`) spinning sprite cleanly above shadow!
+            ctx.save();
+            ctx.translate(Math.round(gnd.sx), drawY - Math.round(e.spec.heightMeters * 30));
+            ctx.rotate(e.launchTumbleAngle);
+            ctx.drawImage(
+              bank.sheet,
+              dir * bank.cellW, row * bank.cellH, bank.cellW, bank.cellH,
+              -bank.pivotX, -bank.pivotY + Math.round(e.spec.heightMeters * 30), bank.cellW, bank.cellH,
+            );
+            ctx.restore();
+          } else {
+            ctx.drawImage(
+              bank.sheet,
+              dir * bank.cellW, row * bank.cellH, bank.cellW, bank.cellH,
+              Math.round(gnd.sx - bank.pivotX), Math.round(drawY - bank.pivotY), bank.cellW, bank.cellH,
+            );
+          }
+
+          // Slim crisp HP + Poise/Armor bar overhead (Screenshots 1–4 style!)
+          const bw = e.cat === 'mech' ? 76 : e.cat === 'robot' ? 38 : 26;
+          const barTop = Math.round(drawY - e.spec.heightMeters * 64 - 8);
+          const bx = Math.round(gnd.sx - bw * 0.5);
+          ctx.fillStyle = '#1b2234';
+          ctx.fillRect(bx, barTop, bw, e.armorBroken ? 4 : 6);
+          ctx.fillStyle = e.cat === 'mech' ? '#f47a74' : '#e6635e';
+          ctx.fillRect(bx + 1, barTop + 1, Math.max(1, Math.round((bw - 2) * Math.max(0, e.hp / e.maxHp))), 2);
+          if (!e.armorBroken) {
+            ctx.fillStyle = '#72d8ff';
+            ctx.fillRect(bx + 1, barTop + 4, Math.max(0, Math.round((bw - 2) * Math.max(0, e.poise / e.maxPoise))), 1);
+          }
+        }
+
+        function drawDebrisChunk(d, camX, camY, W, H) {
+          const bank = alienBanks[d.specIndex];
+          if (!bank || !bank.debrisChunks.length) return;
+          const chunk = bank.debrisChunks[d.chunkIdx % bank.debrisChunks.length];
+          const gnd = MOW.projectWorldToScreen(d.x, d.y, 0, camX, camY, W, H);
+          if (gnd.sx < -80 || gnd.sx > W + 80 || gnd.sy < -80 || gnd.sy > H + 80) return;
+          const alpha = d.age > d.maxAge - 0.6 ? Math.max(0, (d.maxAge - d.age) / 0.6) : 1;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = 'rgba(10, 15, 28, 0.45)';
+          ctx.beginPath(); ctx.ellipse(gnd.sx, gnd.sy + 1, 7, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.translate(Math.round(gnd.sx), Math.round(gnd.sy - d.z));
+          ctx.rotate(d.rot);
+          ctx.drawImage(chunk.canvas, -chunk.pivotX, -chunk.pivotY);
+          ctx.restore();
+        }
+
+        function drawBallisticsDebugOverlay(camX, camY, W, H) {
+          ctx.save();
+          for (const e of engine.enemies) {
+            if (!e.active) continue;
+            const gnd = MOW.projectWorldToScreen(e.x, e.y, 0, camX, camY, W, H);
+            const muz = MOW.computeAlienMuzzleWorldPos(e, engine.elapsedSec);
+            const mp = MOW.projectWorldToScreen(muz.mx, muz.my, muz.mz, camX, camY, W, H);
+            const mg = MOW.projectWorldToScreen(muz.mx, muz.my, 0, camX, camY, W, H);
+            ctx.strokeStyle = 'rgba(95, 227, 186, 0.55)';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.ellipse(gnd.sx, gnd.sy, e.hitRadius, e.hitRadius * ISO_Y, 0, 0, Math.PI * 2); ctx.stroke();
+            // Vertical drop line proving exact 2.5D muzzle alignment above ground!
+            ctx.strokeStyle = 'rgba(235, 196, 119, 0.65)';
+            ctx.beginPath(); ctx.moveTo(mp.sx, mp.sy); ctx.lineTo(mg.sx, mg.sy); ctx.stroke();
+            ctx.fillStyle = '#ebc477';
+            ctx.fillRect(Math.round(mp.sx - 2), Math.round(mp.sy - 2), 4, 4);
+          }
+          ctx.restore();
+        }
+
+        // =========================================================================
+        // 4. UI Controls + 60fps Main Loop + Forensic Telemetry Bus
+        // =========================================================================
+        function syncAiBtn() {
+          const btn = document.getElementById('btn-ai');
+          btn.classList.toggle('active', engine.hero.aiAutoMow);
+          btn.textContent = engine.hero.aiAutoMow ? '🤖 AI 自动割草 (开)' : '🎮 手动 WASD 控制';
+        }
+        document.getElementById('btn-ai').addEventListener('click', () => {
+          engine.hero.aiAutoMow = !engine.hero.aiAutoMow;
+          syncAiBtn();
+        });
+        document.querySelectorAll('[data-swarm]').forEach((b) => b.addEventListener('click', () => {
+          const n = Number(b.dataset.swarm);
+          engine.setSwarmDensity(n);
+          document.querySelectorAll('[data-swarm]').forEach((x) => x.classList.toggle('active', x === b));
+        }));
+        document.getElementById('btn-boss').addEventListener('click', () => engine.spawnBossPair());
+        document.getElementById('btn-cleave').addEventListener('click', () => engine.triggerHeroCrescentCleave());
+        document.getElementById('btn-nova').addEventListener('click', () => engine.triggerHeroFrostNova());
+        document.getElementById('btn-pillar').addEventListener('click', () => engine.triggerHeroPrismPillar());
+        document.getElementById('btn-volley').addEventListener('click', () => engine.triggerEnemyVolleyTest());
+        document.getElementById('btn-slow').addEventListener('click', () => {
+          slowMotion = !slowMotion;
+          document.getElementById('btn-slow').classList.toggle('active', slowMotion);
+        });
+        document.getElementById('btn-debug').addEventListener('click', () => {
+          debugBallistics = !debugBallistics;
+          document.getElementById('btn-debug').classList.toggle('active', debugBallistics);
+        });
+
+        let lastTs = performance.now();
+        let hudAcc = 0;
+
+        function tick(ts) {
+          const rawDt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+          lastTs = ts;
+          fpsSmooth = fpsSmooth * 0.9 + (1 / rawDt) * 0.1;
+
+          const moveX = (keys.has('d') || keys.has('arrowright') ? 1 : 0) - (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
+          const moveY = (keys.has('s') || keys.has('arrowdown') ? 1 : 0) - (keys.has('w') || keys.has('arrowup') ? 1 : 0);
+          if (moveX !== 0 || moveY !== 0) {
+            if (engine.hero.aiAutoMow) { engine.hero.aiAutoMow = false; syncAiBtn(); }
+          }
+
+          engine.step(rawDt * (slowMotion ? 0.4 : 1.0), { moveX, moveY, wantDash, wantNova, wantPillar, wantCleave });
+          wantDash = wantNova = wantPillar = wantCleave = false;
+          renderScene();
+
+          hudAcc += rawDt;
+          if (hudAcc >= 0.18) {
+            hudAcc = 0;
+            const t = engine.getTelemetry();
+            document.getElementById('pill-perf').innerHTML =
+              `FPS <strong>${Math.round(fpsSmooth)}</strong> · 模拟 <strong>${t.lastStepMs.toFixed(2)}ms</strong> · 绘制 <strong>${lastRenderMs.toFixed(2)}ms</strong>`;
+            document.getElementById('pill-counts').innerHTML =
+              `敌 <strong>${t.activeEnemies}</strong> · 光柱 <strong>${t.activeBeams}</strong> · 弹 <strong>${t.activeBolts}</strong> · 碎片 <strong>${t.activeDebris}</strong>`;
+            document.getElementById('pill-reactions').innerHTML =
+              `击打 <strong>${t.hitsDealt}</strong> · 击破 <strong>${t.armorBreaks}</strong> · 击飞 <strong>${t.launches}</strong> · 击毁 <strong>${t.destroys}</strong>`;
+          }
+          requestAnimationFrame(tick);
+        }
+
+        // Forensic Bus (Iron Law #5)
+        window.__VW_FALLEN_ARENA__ = {
+          version: 'voidwalker-fallen-arena-v1',
+          ready: false,
+          bakeMs: 0,
+          getTelemetry() {
+            return {
+              ...engine.getTelemetry(),
+              fps: Math.round(fpsSmooth),
+              lastRenderMs: Number(lastRenderMs.toFixed(2)),
+              bakeMs: Number(this.bakeMs.toFixed(1)),
+              overflowX: document.documentElement.scrollWidth - window.innerWidth,
+            };
+          },
+          setSwarm(n) { engine.setSwarmDensity(n); return this.getTelemetry(); },
+          spawnBosses() { engine.spawnBossPair(); return this.getTelemetry(); },
+          triggerFrostNova() { return engine.triggerHeroFrostNova(); },
+          triggerPrismPillar() { return engine.triggerHeroPrismPillar(); },
+          triggerVolley() { return engine.triggerEnemyVolleyTest(); },
+          setDebugBallistics(on) { debugBallistics = !!on; document.getElementById('btn-debug').classList.toggle('active', debugBallistics); },
+        };
+
+        async function boot() {
+          const detailEl = document.getElementById('loading-detail');
+          const t0 = performance.now();
+          const makeCvs = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+          for (let i = 0; i < ALIEN.ALIEN_SPRITE_STACK_UNITS.length; i++) {
+            const u = ALIEN.ALIEN_SPRITE_STACK_UNITS[i];
+            detailEl.textContent = `预烘焙 ${u.code} ${u.nameCn} (${i + 1}/${ALIEN.ALIEN_SPRITE_STACK_UNITS.length})…`;
+            alienBanks.push(ALIEN.prebakeAlienUnitSpriteBank(u, makeCvs));
+          }
+          window.__VW_FALLEN_ARENA__.bakeMs = performance.now() - t0;
+
+          detailEl.textContent = '解码主角 #597 绯丝实装图集…';
+          try {
+            const [tRes, aRes] = await Promise.all([
+              fetch('assets/voidwalker/v2/town_597_v2.vwa'),
+              fetch('assets/voidwalker/v2/action_597_v2.vwa'),
+            ]);
+            if (tRes.ok) heroTownAtlas = decodeVwa(new Uint8Array(await tRes.arrayBuffer()));
+            if (aRes.ok) heroActionAtlas = decodeVwa(new Uint8Array(await aRes.arrayBuffer()));
+          } catch {}
+
+          document.getElementById('loading-banner').classList.add('hidden');
+          window.__VW_FALLEN_ARENA__.ready = true;
+          syncAiBtn();
+          requestAnimationFrame(tick);
+        }
+
+        void boot();
+      })();
+    </script>
+  </body>
+</html>
