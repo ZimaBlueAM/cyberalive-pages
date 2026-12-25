@@ -1410,12 +1410,12 @@
         </div>
       </section>
 
-      <!-- 31-Enemy 3-Tier Real 3D .vwa Monster & 4 Street Bosses Showcase -->
+      <!-- 35-Enemy 3-Tier Real 3D .vwa Monster & 8 Street Bosses (4 Creative Humanoid Bosses + 4 Heavy Colossi) Showcase -->
       <section class="panel-box" id="enemy-boss-panel">
         <div class="panel-title-row" style="flex-wrap:wrap;gap:6px;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="panel-title">31 种分级怪物与四大街头 Boss · 真 3D 骨骼实烘 .vwa 展台</span>
-            <span class="confirmed-pill">✓ T1(18) / T2(9) / T3 Boss(4) 全量 0-diff 实烘</span>
+            <span class="panel-title">35 种分级怪物与八大街头 Boss（含 4 大多形体创意人形魔王）· 真 3D 骨骼实烘 .vwa 展台</span>
+            <span class="confirmed-pill">✓ 创意人形Boss(4) + 巨像Boss(4) + T2(9) + T1(18) 全量 0-diff</span>
           </div>
           <span style="font-size:11px;color:var(--cyan);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;" id="enemy-showcase-metrics">加载中…</span>
         </div>
@@ -5670,10 +5670,14 @@
         }
 
         // =========================================================================
-        // 9. 31-Enemy 3-Tier Real 3D .vwa Monster & 4 Street Bosses Showcase
+        // 9. 35-Enemy 3-Tier Real 3D .vwa Monster & 8 Street Bosses Showcase
         // =========================================================================
         const ENEMY_SHOWCASE_UNITS = [
-          { heroId: 146, tier: 'T3 Boss', name: '岳·铁壁巨像', heightM: 2.02, vwa: 'assets/voidwalker/v2/enemies/w5_iron_colossus_146_poe_t3.vwa', defaultClip: 'boss_slam', note: '二阶段 ≤55%HP 触发 boss_warcry 狂暴战吼 + 148px 巨震红圈；闪避冲锋/扑击开启 1.35s +35% 破防弱点！' },
+          { heroId: 680, tier: '创意Boss', name: '绒星·巨剪裁缝女皇', heightM: 1.88, vwa: 'assets/voidwalker/v2/enemies/boss_680_tailor_shears_poe_t3.vwa', defaultClip: 'boss_warcry', note: '1.88m 九头身高挑燕尾服御姐 + 2.1× 巨型鎏金裁缝剪刀 (15招×16向 454KB)；二阶段解锁「十字双刃交叉裁断」与高速赤红剪冲！' },
+          { heroId: 681, tier: '创意Boss', name: '糖锤·甜心暴走兔', heightM: 1.53, vwa: 'assets/voidwalker/v2/enemies/boss_681_candy_gavel_poe_t3.vwa', defaultClip: 'boss_slam', note: '1.53m 娇小双丸子头怪力少女 + 2.6× 巨型旋涡棒棒糖重锤 (15招×16向 475KB)；极快步法，二阶段重锤触发「三连弹跳糖霜爆震」！' },
+          { heroId: 682, tier: '创意Boss', name: '鼎炎·铁镬总厨', heightM: 2.04, vwa: 'assets/voidwalker/v2/enemies/boss_682_wok_chef_poe_t3.vwa', defaultClip: 'boss_warcry', note: '2.04m 魁梧高帽行政总厨 + 左手 2.2× 玄铁烈焰炒锅圆盾 & 右手 1.95× 精钢大锅铲 (15招×16向 477KB)；二阶段爆发「猛火锅气环+三连烈焰油锅坑」！' },
+          { heroId: 683, tier: '创意Boss', name: '弦影·霓虹电音魔导', heightM: 1.79, vwa: 'assets/voidwalker/v2/enemies/boss_683_bass_virtuoso_poe_t3.vwa', defaultClip: 'boss_slam', note: '1.79m 修长倒三角摇滚乐手 + 2.15× 飞翼 V 型霓虹电贝斯战斧 (15招×16向 431KB)；中距三连音浪弹幕、舞台滑铲冲锋与二阶段双频超载电音场！' },
+          { heroId: 146, tier: '巨像Boss', name: '岳·铁壁巨像', heightM: 2.02, vwa: 'assets/voidwalker/v2/enemies/w5_iron_colossus_146_poe_t3.vwa', defaultClip: 'boss_slam', note: '二阶段 ≤55%HP 触发 boss_warcry 狂暴战吼 + 148px 巨震红圈；闪避冲锋/扑击开启 1.35s +35% 破防弱点！' },
           { heroId: 578, tier: 'T3 Boss', name: '焰熊·熔拳巨兽', heightM: 2.06, vwa: 'assets/voidwalker/v2/enemies/mh_578_yanxiong_poe_t3.vwa', defaultClip: 'boss_warcry', note: '15招×16向(9hc) 真3D骨骼实烘；狂暴二阶段重锤砸地追加前向 96px 熔岩连环余震坑！' },
           { heroId: 579, tier: 'T3 Boss', name: '涡鳄·涡轮暴君', heightM: 2.06, vwa: 'assets/voidwalker/v2/enemies/mh_579_woe_poe_t3.vwa', defaultClip: 'boss_charge', note: '15招×16向(9hc) 真3D骨骼实烘；狂暴二阶段解锁 330px 青蓝超载涡轮高频蛮牛冲锋！' },
           { heroId: 580, tier: 'T3 Boss', name: '金霸·黑金督军', heightM: 2.06, vwa: 'assets/voidwalker/v2/enemies/mh_580_jinba_poe_t3.vwa', defaultClip: 'boss_slam', note: '15招×16向(9hc) 真3D骨骼实烘；狂暴二阶段重锤落点同步爆发 136px 黑金督军震波环！' },
@@ -5914,7 +5918,7 @@
               rosterBar.appendChild(btn);
             }
           }
-          void selectEnemyShowcaseUnit(146, 'boss_slam', 2);
+          void selectEnemyShowcaseUnit(680, 'boss_warcry', 3);
         }
       })();
     </script>
