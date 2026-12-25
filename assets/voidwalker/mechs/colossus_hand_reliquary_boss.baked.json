@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "colossus_hand_reliquary_boss",
+  "code": "MECH-RELICHAND-18",
+  "bakedPngFile": "colossus_hand_reliquary_boss.baked.png",
+  "bakedPngBytes": 353426,
+  "sheetWidth": 2384,
+  "sheetHeight": 3218,
+  "dirCount": 32,
+  "dirsPerRow": 16,
+  "palette15": [
+    [
+      46,
+      54,
+      58
+    ],
+    [
+      84,
+      122,
+      118
+    ],
+    [
+      134,
+      182,
+      174
+    ],
+    [
+      196,
+      234,
+      226
+    ],
+    [
+      144,
+      108,
+      56
+    ],
+    [
+      198,
+      156,
+      84
+    ],
+    [
+      246,
+      212,
+      136
+    ],
+    [
+      52,
+      64,
+      74
+    ],
+    [
+      82,
+      98,
+      114
+    ],
+    [
+      122,
+      144,
+      166
+    ],
+    [
+      62,
+      68,
+      74
+    ],
+    [
+      92,
+      100,
+      108
+    ],
+    [
+      228,
+      148,
+      44
+    ],
+    [
+      255,
+      194,
+      78
+    ],
+    [
+      255,
+      246,
+      206
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 89,
+      "cellH": 99,
+      "pivotX": 44,
+      "pivotY": 75,
+      "intactY": 0,
+      "scrapY": -1,
+      "frontOverlayY": 198
+    },
+    {
+      "partId": "wrist_thruster",
+      "cellW": 71,
+      "cellH": 82,
+      "pivotX": 35,
+      "pivotY": 63,
+      "intactY": 396,
+      "scrapY": 560
+    },
+    {
+      "partId": "wrist_halo",
+      "cellW": 101,
+      "cellH": 71,
+      "pivotX": 50,
+      "pivotY": 44,
+      "intactY": 724,
+      "scrapY": -1
+    },
+    {
+      "partId": "knuckle_shield",
+      "cellW": 60,
+      "cellH": 74,
+      "pivotX": 30,
+      "pivotY": 58,
+      "intactY": 866,
+      "scrapY": 1014
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 33,
+      "cellH": 37,
+      "pivotX": 16,
+      "pivotY": 27,
+      "intactY": 1162,
+      "scrapY": 1236
+    },
+    {
+      "partId": "finger_thumb",
+      "cellW": 56,
+      "cellH": 70,
+      "pivotX": 28,
+      "pivotY": 55,
+      "intactY": 1310,
+      "scrapY": 1450
+    },
+    {
+      "partId": "finger_index",
+      "cellW": 51,
+      "cellH": 78,
+      "pivotX": 25,
+      "pivotY": 64,
+      "intactY": 1590,
+      "scrapY": 1746
+    },
+    {
+      "partId": "finger_middle",
+      "cellW": 51,
+      "cellH": 78,
+      "pivotX": 25,
+      "pivotY": 64,
+      "intactY": 1590,
+      "scrapY": 1746
+    },
+    {
+      "partId": "finger_ring",
+      "cellW": 51,
+      "cellH": 78,
+      "pivotX": 25,
+      "pivotY": 64,
+      "intactY": 1590,
+      "scrapY": 1746
+    },
+    {
+      "partId": "finger_pinky",
+      "cellW": 51,
+      "cellH": 78,
+      "pivotX": 25,
+      "pivotY": 64,
+      "intactY": 1590,
+      "scrapY": 1746
+    },
+    {
+      "partId": "seal_0",
+      "cellW": 30,
+      "cellH": 35,
+      "pivotX": 15,
+      "pivotY": 26,
+      "intactY": 1902,
+      "scrapY": 1972
+    },
+    {
+      "partId": "seal_1",
+      "cellW": 30,
+      "cellH": 35,
+      "pivotX": 15,
+      "pivotY": 26,
+      "intactY": 1902,
+      "scrapY": 1972
+    },
+    {
+      "partId": "seal_2",
+      "cellW": 30,
+      "cellH": 35,
+      "pivotX": 15,
+      "pivotY": 26,
+      "intactY": 1902,
+      "scrapY": 1972
+    },
+    {
+      "partId": "seal_3",
+      "cellW": 30,
+      "cellH": 35,
+      "pivotX": 15,
+      "pivotY": 26,
+      "intactY": 1902,
+      "scrapY": 1972
+    }
+  ],
+  "swarm": {
+    "cellW": 149,
+    "cellH": 196,
+    "pivotX": 74,
+    "pivotY": 163,
+    "stateY": [
+      2042,
+      2434,
+      2826
+    ]
+  },
+  "audit": {
+    "uniqueColors": 11,
+    "minLuma": 66.9,
+    "deadBlackPx": 0,
+    "orphanSpecklePx": 0,
+    "strayPlanePixelsCleaned": 124779
+  }
+}

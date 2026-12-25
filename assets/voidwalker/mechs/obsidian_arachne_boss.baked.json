@@ -3,9 +3,9 @@
   "modelId": "obsidian_arachne_boss",
   "code": "MECH-ARACHNE-14",
   "bakedPngFile": "obsidian_arachne_boss.baked.png",
-  "bakedPngBytes": 484625,
+  "bakedPngBytes": 527458,
   "sheetWidth": 2688,
-  "sheetHeight": 3330,
+  "sheetHeight": 3494,
   "dirCount": 32,
   "dirsPerRow": 16,
   "palette15": [
@@ -160,13 +160,49 @@
       "scrapY": 1894
     },
     {
+      "partId": "spindle_l0",
+      "cellW": 46,
+      "cellH": 41,
+      "pivotX": 23,
+      "pivotY": 28,
+      "intactY": 2022,
+      "scrapY": 2104
+    },
+    {
+      "partId": "spindle_r0",
+      "cellW": 46,
+      "cellH": 41,
+      "pivotX": 23,
+      "pivotY": 28,
+      "intactY": 2022,
+      "scrapY": 2104
+    },
+    {
+      "partId": "spindle_l1",
+      "cellW": 46,
+      "cellH": 41,
+      "pivotX": 23,
+      "pivotY": 28,
+      "intactY": 2022,
+      "scrapY": 2104
+    },
+    {
+      "partId": "spindle_r1",
+      "cellW": 46,
+      "cellH": 41,
+      "pivotX": 23,
+      "pivotY": 28,
+      "intactY": 2022,
+      "scrapY": 2104
+    },
+    {
       "partId": "leg_fl_foot",
       "cellW": 26,
       "cellH": 33,
       "pivotX": 13,
       "pivotY": 25,
-      "intactY": 2022,
-      "scrapY": 2088
+      "intactY": 2186,
+      "scrapY": 2252
     },
     {
       "partId": "leg_ml_foot",
@@ -174,8 +210,8 @@
       "cellH": 33,
       "pivotX": 13,
       "pivotY": 25,
-      "intactY": 2022,
-      "scrapY": 2088
+      "intactY": 2186,
+      "scrapY": 2252
     },
     {
       "partId": "leg_rl_foot",
@@ -183,8 +219,8 @@
       "cellH": 33,
       "pivotX": 13,
       "pivotY": 25,
-      "intactY": 2022,
-      "scrapY": 2088
+      "intactY": 2186,
+      "scrapY": 2252
     },
     {
       "partId": "leg_fr_foot",
@@ -192,8 +228,8 @@
       "cellH": 33,
       "pivotX": 13,
       "pivotY": 25,
-      "intactY": 2022,
-      "scrapY": 2088
+      "intactY": 2186,
+      "scrapY": 2252
     },
     {
       "partId": "leg_mr_foot",
@@ -201,8 +237,8 @@
       "cellH": 33,
       "pivotX": 13,
       "pivotY": 25,
-      "intactY": 2022,
-      "scrapY": 2088
+      "intactY": 2186,
+      "scrapY": 2252
     },
     {
       "partId": "leg_rr_foot",
@@ -210,8 +246,8 @@
       "cellH": 33,
       "pivotX": 13,
       "pivotY": 25,
-      "intactY": 2022,
-      "scrapY": 2088
+      "intactY": 2186,
+      "scrapY": 2252
     }
   ],
   "swarm": {
@@ -220,9 +256,9 @@
     "pivotX": 84,
     "pivotY": 152,
     "stateY": [
-      2154,
-      2546,
-      2938
+      2318,
+      2710,
+      3102
     ]
   },
   "audit": {
@@ -230,6 +266,6 @@
     "minLuma": 60.6,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 190272
+    "strayPlanePixelsCleaned": 199909
   }
 }

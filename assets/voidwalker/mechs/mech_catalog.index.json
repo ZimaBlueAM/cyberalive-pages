@@ -1,5 +1,5 @@
 {
-  "generatedAtIso": "2026-12-25T13:15:33.184Z",
+  "generatedAtIso": "2026-12-25T13:54:23.056Z",
   "reuse": {
     "baseModelId": "mech_spider_01",
     "secondModelId": "mech_hover_02",
@@ -49,6 +49,20 @@
       "bakeMs": 3793.7
     },
     {
+      "modelId": "colossus_hand_reliquary_boss",
+      "code": "MECH-RELICHAND-18",
+      "parts": 14,
+      "sliceAtlasDim": "504x1230",
+      "slicePngKB": 339.86,
+      "bakedSheetDim": "2384x3218",
+      "bakedPngKB": 345.14,
+      "strayPlanePixelsCleaned": 124779,
+      "orphanSpecklePx": 0,
+      "minLuma": 66.9,
+      "deadBlackPx": 0,
+      "bakeMs": 15272.8
+    },
+    {
       "modelId": "colossus_limb_seraph_boss",
       "code": "MECH-SERAPH-17",
       "parts": 14,
@@ -93,16 +107,16 @@
     {
       "modelId": "obsidian_arachne_boss",
       "code": "MECH-ARACHNE-14",
-      "parts": 26,
-      "sliceAtlasDim": "512x1716",
-      "slicePngKB": 581,
-      "bakedSheetDim": "2688x3330",
-      "bakedPngKB": 473.27,
-      "strayPlanePixelsCleaned": 190272,
+      "parts": 30,
+      "sliceAtlasDim": "512x1754",
+      "slicePngKB": 589.29,
+      "bakedSheetDim": "2688x3494",
+      "bakedPngKB": 515.1,
+      "strayPlanePixelsCleaned": 199909,
       "orphanSpecklePx": 0,
       "minLuma": 60.6,
       "deadBlackPx": 0,
-      "bakeMs": 19535.6
+      "bakeMs": 21178
     },
     {
       "modelId": "awakened_empress_boss",

@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "colossus_hand_reliquary_boss",
+  "code": "MECH-RELICHAND-18",
+  "nameCn": "巨掌圣囚·青玉金骨浮空魔手",
+  "chassisArchetype": "hover_gunship",
+  "generatorVersion": "voidwalker-mech-gen-2.7.0",
+  "seed": 18018,
+  "slicePngFile": "colossus_hand_reliquary_boss.slices.png",
+  "slicePngBytes": 348012,
+  "atlasWidth": 504,
+  "atlasHeight": 1230,
+  "totalSolidVoxels": 106714,
+  "palette15": [
+    [
+      46,
+      54,
+      58
+    ],
+    [
+      84,
+      122,
+      118
+    ],
+    [
+      134,
+      182,
+      174
+    ],
+    [
+      196,
+      234,
+      226
+    ],
+    [
+      144,
+      108,
+      56
+    ],
+    [
+      198,
+      156,
+      84
+    ],
+    [
+      246,
+      212,
+      136
+    ],
+    [
+      52,
+      64,
+      74
+    ],
+    [
+      82,
+      98,
+      114
+    ],
+    [
+      122,
+      144,
+      166
+    ],
+    [
+      62,
+      68,
+      74
+    ],
+    [
+      92,
+      100,
+      108
+    ],
+    [
+      228,
+      148,
+      44
+    ],
+    [
+      255,
+      194,
+      78
+    ],
+    [
+      255,
+      246,
+      206
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "width": 62,
+      "depth": 58,
+      "sliceCount": 50,
+      "atlasX": 0,
+      "atlasY": 0,
+      "cols": 8,
+      "pivotX": 30.5,
+      "pivotY": 28.5
+    },
+    {
+      "partId": "wrist_thruster",
+      "width": 48,
+      "depth": 46,
+      "sliceCount": 42,
+      "atlasX": 0,
+      "atlasY": 406,
+      "cols": 10,
+      "pivotX": 23.5,
+      "pivotY": 22.5
+    },
+    {
+      "partId": "wrist_halo",
+      "width": 68,
+      "depth": 68,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 636,
+      "cols": 7,
+      "pivotX": 33.5,
+      "pivotY": 33.5
+    },
+    {
+      "partId": "knuckle_shield",
+      "width": 48,
+      "depth": 28,
+      "sliceCount": 40,
+      "atlasX": 0,
+      "atlasY": 840,
+      "cols": 10,
+      "pivotX": 23.5,
+      "pivotY": 13.5
+    },
+    {
+      "partId": "energy_core",
+      "width": 20,
+      "depth": 20,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 952,
+      "cols": 16,
+      "pivotX": 9.5,
+      "pivotY": 9.5
+    },
+    {
+      "partId": "finger_thumb",
+      "width": 42,
+      "depth": 30,
+      "sliceCount": 38,
+      "atlasX": 0,
+      "atlasY": 972,
+      "cols": 12,
+      "pivotX": 20.5,
+      "pivotY": 14.5
+    },
+    {
+      "partId": "finger_index",
+      "width": 24,
+      "depth": 40,
+      "sliceCount": 48,
+      "atlasX": 0,
+      "atlasY": 1092,
+      "cols": 21,
+      "pivotX": 11.5,
+      "pivotY": 19.5
+    },
+    {
+      "partId": "finger_middle",
+      "width": 24,
+      "depth": 40,
+      "sliceCount": 48,
+      "atlasX": 0,
+      "atlasY": 1092,
+      "cols": 21,
+      "pivotX": 11.5,
+      "pivotY": 19.5
+    },
+    {
+      "partId": "finger_ring",
+      "width": 24,
+      "depth": 40,
+      "sliceCount": 48,
+      "atlasX": 0,
+      "atlasY": 1092,
+      "cols": 21,
+      "pivotX": 11.5,
+      "pivotY": 19.5
+    },
+    {
+      "partId": "finger_pinky",
+      "width": 24,
+      "depth": 40,
+      "sliceCount": 48,
+      "atlasX": 0,
+      "atlasY": 1092,
+      "cols": 21,
+      "pivotX": 11.5,
+      "pivotY": 19.5
+    },
+    {
+      "partId": "seal_0",
+      "width": 18,
+      "depth": 18,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 1212,
+      "cols": 16,
+      "pivotX": 8.5,
+      "pivotY": 8.5
+    },
+    {
+      "partId": "seal_1",
+      "width": 18,
+      "depth": 18,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 1212,
+      "cols": 16,
+      "pivotX": 8.5,
+      "pivotY": 8.5
+    },
+    {
+      "partId": "seal_2",
+      "width": 18,
+      "depth": 18,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 1212,
+      "cols": 16,
+      "pivotX": 8.5,
+      "pivotY": 8.5
+    },
+    {
+      "partId": "seal_3",
+      "width": 18,
+      "depth": 18,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 1212,
+      "cols": 16,
+      "pivotX": 8.5,
+      "pivotY": 8.5
+    }
+  ],
+  "audit": {
+    "blueprint": {
+      "partCount": 14,
+      "breakablePartCount": 12,
+      "uniquePaletteColors": 15,
+      "minLuma": 52.1,
+      "deadBlackCount": 0,
+      "totalMassKg": 1109,
+      "standingHeightPx": 166
+    },
+    "atlas": {
+      "pass": true,
+      "uniqueColors": 15,
+      "minLuma": 52.1,
+      "deadBlackPx": 0,
+      "atlasBytesRaw": 2479680
+    }
+  }
+}

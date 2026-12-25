@@ -7,10 +7,10 @@
   "generatorVersion": "voidwalker-mech-gen-2.3.0",
   "seed": 14014,
   "slicePngFile": "obsidian_arachne_boss.slices.png",
-  "slicePngBytes": 594942,
+  "slicePngBytes": 603430,
   "atlasWidth": 512,
-  "atlasHeight": 1716,
-  "totalSolidVoxels": 185250,
+  "atlasHeight": 1754,
+  "totalSolidVoxels": 187610,
   "palette15": [
     [
       50,
@@ -178,12 +178,56 @@
       "pivotY": 31.5
     },
     {
+      "partId": "spindle_l0",
+      "width": 16,
+      "depth": 38,
+      "sliceCount": 14,
+      "atlasX": 0,
+      "atlasY": 1686,
+      "cols": 14,
+      "pivotX": 7.5,
+      "pivotY": 18.5
+    },
+    {
+      "partId": "spindle_r0",
+      "width": 16,
+      "depth": 38,
+      "sliceCount": 14,
+      "atlasX": 0,
+      "atlasY": 1686,
+      "cols": 14,
+      "pivotX": 7.5,
+      "pivotY": 18.5
+    },
+    {
+      "partId": "spindle_l1",
+      "width": 16,
+      "depth": 38,
+      "sliceCount": 14,
+      "atlasX": 0,
+      "atlasY": 1686,
+      "cols": 14,
+      "pivotX": 7.5,
+      "pivotY": 18.5
+    },
+    {
+      "partId": "spindle_r1",
+      "width": 16,
+      "depth": 38,
+      "sliceCount": 14,
+      "atlasX": 0,
+      "atlasY": 1686,
+      "cols": 14,
+      "pivotX": 7.5,
+      "pivotY": 18.5
+    },
+    {
       "partId": "leg_fl",
       "width": 14,
       "depth": 14,
       "sliceCount": 22,
       "atlasX": 0,
-      "atlasY": 1686,
+      "atlasY": 1724,
       "cols": 22,
       "pivotX": 6.5,
       "pivotY": 6.5
@@ -194,7 +238,7 @@
       "depth": 12,
       "sliceCount": 24,
       "atlasX": 0,
-      "atlasY": 1700,
+      "atlasY": 1738,
       "cols": 24,
       "pivotX": 5.5,
       "pivotY": 5.5
@@ -205,7 +249,7 @@
       "depth": 16,
       "sliceCount": 16,
       "atlasX": 288,
-      "atlasY": 1700,
+      "atlasY": 1738,
       "cols": 16,
       "pivotX": 6.5,
       "pivotY": 7.5
@@ -216,7 +260,7 @@
       "depth": 14,
       "sliceCount": 22,
       "atlasX": 0,
-      "atlasY": 1686,
+      "atlasY": 1724,
       "cols": 22,
       "pivotX": 6.5,
       "pivotY": 6.5
@@ -227,7 +271,7 @@
       "depth": 12,
       "sliceCount": 24,
       "atlasX": 0,
-      "atlasY": 1700,
+      "atlasY": 1738,
       "cols": 24,
       "pivotX": 5.5,
       "pivotY": 5.5
@@ -238,7 +282,7 @@
       "depth": 16,
       "sliceCount": 16,
       "atlasX": 288,
-      "atlasY": 1700,
+      "atlasY": 1738,
       "cols": 16,
       "pivotX": 6.5,
       "pivotY": 7.5
@@ -249,7 +293,7 @@
       "depth": 14,
       "sliceCount": 22,
       "atlasX": 0,
-      "atlasY": 1686,
+      "atlasY": 1724,
       "cols": 22,
       "pivotX": 6.5,
       "pivotY": 6.5
@@ -260,7 +304,7 @@
       "depth": 12,
       "sliceCount": 24,
       "atlasX": 0,
-      "atlasY": 1700,
+      "atlasY": 1738,
       "cols": 24,
       "pivotX": 5.5,
       "pivotY": 5.5
@@ -271,7 +315,7 @@
       "depth": 16,
       "sliceCount": 16,
       "atlasX": 288,
-      "atlasY": 1700,
+      "atlasY": 1738,
       "cols": 16,
       "pivotX": 6.5,
       "pivotY": 7.5
@@ -282,7 +326,7 @@
       "depth": 14,
       "sliceCount": 22,
       "atlasX": 0,
-      "atlasY": 1686,
+      "atlasY": 1724,
       "cols": 22,
       "pivotX": 6.5,
       "pivotY": 6.5
@@ -293,7 +337,7 @@
       "depth": 12,
       "sliceCount": 24,
       "atlasX": 0,
-      "atlasY": 1700,
+      "atlasY": 1738,
       "cols": 24,
       "pivotX": 5.5,
       "pivotY": 5.5
@@ -304,7 +348,7 @@
       "depth": 16,
       "sliceCount": 16,
       "atlasX": 288,
-      "atlasY": 1700,
+      "atlasY": 1738,
       "cols": 16,
       "pivotX": 6.5,
       "pivotY": 7.5
@@ -315,7 +359,7 @@
       "depth": 14,
       "sliceCount": 22,
       "atlasX": 0,
-      "atlasY": 1686,
+      "atlasY": 1724,
       "cols": 22,
       "pivotX": 6.5,
       "pivotY": 6.5
@@ -326,7 +370,7 @@
       "depth": 12,
       "sliceCount": 24,
       "atlasX": 0,
-      "atlasY": 1700,
+      "atlasY": 1738,
       "cols": 24,
       "pivotX": 5.5,
       "pivotY": 5.5
@@ -337,7 +381,7 @@
       "depth": 16,
       "sliceCount": 16,
       "atlasX": 288,
-      "atlasY": 1700,
+      "atlasY": 1738,
       "cols": 16,
       "pivotX": 6.5,
       "pivotY": 7.5
@@ -348,7 +392,7 @@
       "depth": 14,
       "sliceCount": 22,
       "atlasX": 0,
-      "atlasY": 1686,
+      "atlasY": 1724,
       "cols": 22,
       "pivotX": 6.5,
       "pivotY": 6.5
@@ -359,7 +403,7 @@
       "depth": 12,
       "sliceCount": 24,
       "atlasX": 0,
-      "atlasY": 1700,
+      "atlasY": 1738,
       "cols": 24,
       "pivotX": 5.5,
       "pivotY": 5.5
@@ -370,7 +414,7 @@
       "depth": 16,
       "sliceCount": 16,
       "atlasX": 288,
-      "atlasY": 1700,
+      "atlasY": 1738,
       "cols": 16,
       "pivotX": 6.5,
       "pivotY": 7.5
@@ -378,12 +422,12 @@
   ],
   "audit": {
     "blueprint": {
-      "partCount": 26,
-      "breakablePartCount": 23,
+      "partCount": 30,
+      "breakablePartCount": 27,
       "uniquePaletteColors": 15,
       "minLuma": 52.3,
       "deadBlackCount": 0,
-      "totalMassKg": 1078,
+      "totalMassKg": 1182,
       "standingHeightPx": 186
     },
     "atlas": {
@@ -391,7 +435,7 @@
       "uniqueColors": 15,
       "minLuma": 52.3,
       "deadBlackPx": 0,
-      "atlasBytesRaw": 3514368
+      "atlasBytesRaw": 3592192
     }
   }
 }
