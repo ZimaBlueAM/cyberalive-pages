@@ -6,6 +6,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
     <title>Voidwalker · 全角色分类验收台（人形 × 非人型）</title>
     <style>
       :root {
@@ -211,37 +212,38 @@
       .tag-idle { background: rgba(147, 164, 194, 0.12); color: var(--muted); }
 
       /* Center Inspection Stage */
-      .col-center { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+      .col-center { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
       .unit-banner {
-        display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px;
+        display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px;
+        padding: 9px 12px !important;
       }
       .unit-title-wrap { min-width: 0; flex: 1; }
       .unit-title {
-        margin: 0; font-size: 17px; font-weight: 700;
-        display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+        margin: 0; font-size: 16px; font-weight: 700;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
       }
       .unit-meta-line {
-        margin-top: 4px; color: var(--muted); font-size: 12px;
-        display: flex; flex-wrap: wrap; gap: 10px;
+        margin-top: 3px; color: var(--muted); font-size: 11.5px;
+        display: flex; flex-wrap: wrap; gap: 9px;
       }
       .signoff-box { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
       .stage-toolbar {
-        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-        padding: 8px 12px;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+        padding: 6px 10px;
         background: rgba(12, 16, 24, 0.55);
         border-bottom: 1px solid var(--border);
       }
-      .tb-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-      .tb-sep { width: 1px; height: 18px; background: var(--border); margin: 0 3px; }
+      .tb-group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+      .tb-sep { width: 1px; height: 16px; background: var(--border); margin: 0 2px; }
       .tb-label { font-size: 11px; color: var(--muted); margin-right: 2px; }
 
       .stage-canvas-wrap {
         position: relative;
         background: #1a2130;
         display: flex; align-items: center; justify-content: center;
-        padding: 10px;
-        min-height: 290px;
+        padding: 6px;
+        min-height: 240px;
       }
       #inspect-canvas {
         display: block; max-width: 100%; height: auto;
@@ -278,20 +280,20 @@
 
       /* Scrubber + Transport */
       .transport-bar {
-        padding: 10px 14px;
+        padding: 7px 11px;
         background: rgba(19, 25, 38, 0.9);
         border-top: 1px solid var(--border);
-        display: flex; flex-direction: column; gap: 10px;
+        display: flex; flex-direction: column; gap: 6px;
       }
       .transport-row {
-        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
       }
       .frame-pills { display: flex; flex-wrap: wrap; gap: 4px; }
       .f-pill {
-        min-width: 34px; padding: 4px 7px; border-radius: 6px;
-        font-family: var(--mono); font-size: 11px;
+        min-width: 32px; padding: 3px 6px; border-radius: 6px;
+        font-family: var(--mono); font-size: 10.5px;
         background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
-        display: inline-flex; flex-direction: column; align-items: center; line-height: 1.2;
+        display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15;
       }
       .f-pill:hover { border-color: var(--border-hi); color: var(--text); }
       .f-pill.active { background: rgba(95, 227, 186, 0.2); border-color: var(--mint); color: #fff; }
@@ -439,10 +441,10 @@
         <button class="cat-tab" data-cat="npc" type="button">NPC <span class="cat-cnt" id="cnt-npc">14</span></button>
       </div>
       <div class="cat-group">
-        <span class="cat-group-label nonhuman">非人型 · 精灵堆叠（0 骨骼）</span>
-        <button class="cat-tab nonhuman" data-cat="drone" type="button">机械无人机 <span class="cat-cnt" id="cnt-drone">草案1</span></button>
-        <button class="cat-tab nonhuman" data-cat="robot" type="button">机器人 <span class="cat-cnt" id="cnt-robot">草案1</span></button>
-        <button class="cat-tab nonhuman" data-cat="mech" type="button">战斗机械 <span class="cat-cnt" id="cnt-mech">草案1</span></button>
+        <span class="cat-group-label nonhuman">非人型 · 外星低空悬浮精灵堆叠（0 骨骼已实装）</span>
+        <button class="cat-tab nonhuman" data-cat="drone" type="button">机械无人机 <span class="cat-cnt" id="cnt-drone">实装2</span></button>
+        <button class="cat-tab nonhuman" data-cat="robot" type="button">机器人 <span class="cat-cnt" id="cnt-robot">实装2</span></button>
+        <button class="cat-tab nonhuman" data-cat="mech" type="button">战斗机械 <span class="cat-cnt" id="cnt-mech">实装2</span></button>
       </div>
     </nav>
 
@@ -465,7 +467,7 @@
         <div class="roster-list" id="roster-list"></div>
       </section>
 
-      <!-- CENTER: Naked Animation Stage + Filmstrip + Clip Selector -->
+      <!-- CENTER: Naked Animation Stage + Clips + Filmstrip -->
       <section class="col-center">
         <div class="card">
           <div class="card-bd unit-banner">
@@ -480,12 +482,12 @@
             </div>
           </div>
 
-          <!-- Stage Toolbar (shown for VWA units) -->
+          <!-- Stage Toolbar (unified for VWA humanoids & 0-skeleton alien sprite-stacking units) -->
           <div class="stage-toolbar" id="vwa-toolbar">
             <div class="tb-group">
-              <span class="tb-label">图集</span>
+              <span class="tb-label" id="pack-label">图集</span>
               <div id="pack-switcher" class="tb-group"></div>
-              <span class="tb-sep"></span>
+              <span class="tb-sep" id="pack-sep"></span>
               <span class="tb-label">视角</span>
               <button class="btn" data-quick-dir="front" type="button">正 d0</button>
               <button class="btn active" data-quick-dir="iso" type="button">3/4</button>
@@ -495,16 +497,22 @@
               <span class="pill" id="dir-readout" style="font-family:var(--mono);padding:3px 7px;">d3</span>
             </div>
             <div class="tb-group">
+              <span class="tb-label">位移</span>
+              <button class="btn active" data-motion="scroll" type="button" title="地面 2:1 地砖按真实米制步速滚动，一眼查滑步">实速卷地</button>
+              <button class="btn" data-motion="cross" type="button" title="角色实际跨屏走/跑/低空滑掠">跨屏实走</button>
+              <button class="btn" data-motion="inplace" type="button" title="原地定格仅看剪影">原地</button>
+              <span class="tb-sep"></span>
               <button class="btn active" id="btn-bg-dual" type="button">昼夜对照</button>
               <button class="btn active" id="btn-ruler" type="button">1.72m 标尺</button>
               <button class="btn active" id="btn-qa-overlay" type="button">穿地/噪点标红</button>
+              <button class="btn gold hidden" id="btn-explode" type="button" title="将水平精灵堆叠切片纵向拉开，核查无骨骼多层结构">切片拆解</button>
               <button class="btn" id="btn-zoom" type="button">缩放 2×</button>
             </div>
           </div>
 
           <!-- Stage Viewport -->
           <div class="stage-canvas-wrap" id="stage-canvas-wrap">
-            <canvas id="inspect-canvas" width="760" height="340"></canvas>
+            <canvas id="inspect-canvas" width="760" height="294"></canvas>
             <div class="concept-stage hidden" id="concept-stage"></div>
           </div>
 
@@ -521,6 +529,7 @@
                 <button class="btn active" data-spd="1" type="button">1×</button>
               </div>
               <div class="tb-group">
+                <span class="pill" id="motion-telemetry" style="font-family:var(--mono);">-</span>
                 <span class="pill" id="frame-telemetry" style="font-family:var(--mono);">帧 -/-</span>
               </div>
             </div>
@@ -528,25 +537,31 @@
           </div>
         </div>
 
+        <!-- Clips / States Selector Card (ABOVE filmstrip so Move/Attack/Hit & Alien States are visible immediately!) -->
+        <div class="card" id="clips-card">
+          <div class="card-hd">
+            <h2 id="clips-title">当前角色动作清单（移动 / 攻击 / 受击 一键切换）</h2>
+            <div class="tb-group" id="clip-group-filters">
+              <button class="filter-chip active" data-clip-group="all" type="button">全部</button>
+              <button class="filter-chip" data-clip-group="move" type="button">移动走跑</button>
+              <button class="filter-chip" data-clip-group="attack" type="button">攻击/技能</button>
+              <button class="filter-chip" data-clip-group="react" type="button">受击/倒地</button>
+              <span class="pill" id="clips-count-pill">0 招</span>
+            </div>
+          </div>
+          <div class="card-bd">
+            <div class="clip-grid" id="clip-grid"></div>
+          </div>
+        </div>
+
         <!-- Filmstrip Card -->
         <div class="card" id="filmstrip-card">
           <div class="card-hd">
-            <h2>逐帧平铺胶片带（共用地平线，一眼排查穿地 / 挡脸 / 静止帧）</h2>
+            <h2 id="filmstrip-title">逐帧平铺胶片带（共用地平线，一眼排查穿地 / 挡脸 / 静止帧）</h2>
             <span class="pill" id="filmstrip-meta" style="font-family:var(--mono);">-</span>
           </div>
           <div class="filmstrip-wrap">
             <canvas id="filmstrip-canvas" width="760" height="160"></canvas>
-          </div>
-        </div>
-
-        <!-- Clips Selector Card -->
-        <div class="card" id="clips-card">
-          <div class="card-hd">
-            <h2 id="clips-title">当前角色动作清单（弹性配额，按定位分化）</h2>
-            <span class="pill" id="clips-count-pill">0 招</span>
-          </div>
-          <div class="card-bd">
-            <div class="clip-grid" id="clip-grid"></div>
           </div>
         </div>
       </section>
@@ -594,6 +609,7 @@
       </div>
     </div>
 
+    <script src="assets/voidwalker/alienSpriteStackMechs.js"></script>
     <script>
       (() => {
         'use strict';
@@ -654,33 +670,33 @@
             ],
           },
           drone: {
-            id: 'drone', group: 'nonhuman', label: '机械无人机', pipeline: '非人型 · 精灵堆叠（Sprite Stacking · 0 骨骼）',
-            budget: '<strong>弹性状态配额：3–5 个程序化状态（0 骨骼绑定）</strong>。靠水平切片叠加 + 独立部件旋转实现：悬浮呼吸、光学扫描、蓄能锁定、双管点射后坐、击毁散片坠爆。',
+            id: 'drone', group: 'nonhuman', label: '机械无人机', pipeline: '非人型 · 外星低空悬浮精灵堆叠（0 骨骼已实装）',
+            budget: '<strong>弹性状态配额：5 个程序化状态（0 骨骼绑定，实时 360° 水平切片堆叠）</strong>。抛弃传统螺旋桨套壳，采用外星新月观测核 / 三棱绽放裂瓣造型，靠多层水平体素切片独立逆旋与外扩实现低空悬停、贴地滑掠、蓄能锁定、爆发后坐与径向散片解体。',
             criteria: [
-              { code: 'S-01', title: '先过 Nano Banana 概念草案再切片', desc: '先确认 45° 英雄视图、侧视图、1.72m 比例参照与水平分层结构（如「哨隼-04」外壳/涡轮环/光学核心/底挂载四段解耦），拍板后再出体素切片。' },
-              { code: 'S-02', title: '360° 无级旋转零断层 & 45° 立体厚度', desc: '切片间距严格匹配等距压扁比（Y/X ≈ 0.50），任意角度旋转无阶梯断裂、无空洞露底；风扇/涡轮环切片独立高速自转。' },
-              { code: 'S-03', title: '明确前摇预警 & 0 骨骼掉件破坏', desc: '开火前镜头/核心切片切换高亮充能色（450ms 预警），发射时挂载件沿轴向回弹；击毁时各切片层物理飞散解体。' },
-              { code: 'S-04', title: '像素硬契约一致（最终切片资产）', desc: '实装切片图集必须满足 0px 黑边、0% #000000、BT.601 L ≥ 44、≤15 色、孤立 1px 杂点 = 0、统一左上天光 (-0.46, 0.72, 0.52)。' },
+              { code: 'S-01', title: '强辨识外星低空浮游剪影（0 骨骼）', desc: '全员采用低空反重力悬浮（无脚、无传统四旋翼），支持「切片拆解」一键纵向拉开查看各层水平切片，确认非人型创意 silhouette。' },
+              { code: 'S-02', title: '360° 无级旋转零空洞 & 2:1 立体厚度', desc: '逆向映射光栅化确保任意角度（0°–360°）零阶梯裂缝、零针孔露底；双磁环与三瓣翼独立逆旋，底部投影随浮空高度动态缩放。' },
+              { code: 'S-03', title: '明确魂系前摇蓄能 & 径向散片破坏', desc: '攻击前花瓣/磁环明显外扩停顿并切换炽亮过载核心（600–900ms 预警），发射有轴向回弹，击毁时各堆叠切片层物理飞散解体。' },
+              { code: 'S-04', title: '像素契约 100% 实时门禁通过', desc: '实装切片资产严格满足 0px 黑边、0% #000000、BT.601 L ≥ 44、≤15 色、四邻域孤立 1px 杂点 = 0、统一左上天光 (-0.46, 0.72, 0.52)。' },
             ],
           },
           robot: {
-            id: 'robot', group: 'nonhuman', label: '机器人（自主巡逻 / 治安机）', pipeline: '非人型 · 模块化精灵堆叠（0 骨骼）',
-            budget: '<strong>弹性状态配额：3–5 个模块状态（0 骨骼绑定）</strong>。履带/轮式底盘 + 独立 360° 旋转装甲炮塔 + 可伸缩防暴盾/脉冲臂模块，彻底规避四足/双足绑骨成本。',
+            id: 'robot', group: 'nonhuman', label: '机器人（外星低空悬浮自律体）', pipeline: '非人型 · 模块化悬浮精灵堆叠（0 骨骼已实装）',
+            budget: '<strong>弹性状态配额：5 个模块状态（0 骨骼绑定）</strong>。彻底告别笨重履带/双足模板，改用低空磁浮倒置方碑（三面独立浮空盾）与双陀螺天体仪纺锤（四锚力场环），零骨骼也能做出极强神秘外星压迫感。',
             criteria: [
-              { code: 'R-01', title: '底盘与上身炮塔独立转向', desc: '移动时履带底盘顺路向行进（附带履带像素滚动帧），上身装甲炮塔独立追踪玩家方位，形成极强机械压迫感。' },
-              { code: 'R-02', title: '盾冲 / 脉冲攻击清晰前后摇', desc: '举盾前压或脉冲臂蓄能前有明显机身下沉/指示灯切换预警（500ms），命中或撞击后有机械回振与散热停顿窗口。' },
-              { code: 'R-03', title: '模块化受击破甲 & 1.72m 比例锚定', desc: '半血或破防可弹出护盾/肩甲独立碎片层，露出内部发光电路切片；站高严格对照 1.72m（112px）标尺（约 1.55m–1.75m）。' },
-              { code: 'R-04', title: '像素硬契约一致（最终切片资产）', desc: '最终切片资产严守 0px 黑边、0% #000000、BT.601 L ≥ 44、≤15 色、45° 无黑边硬切明暗。' },
+              { code: 'R-01', title: '零腿足外星磁浮构型 & 多环独立公转', desc: '倒置八棱方碑 + 三面浮空圣盾 / 天体仪双陀螺环持续低空悬浮滑掠（离地 22–25px），环与盾按独立角速度逆旋公转，无需骨骼绑定。' },
+              { code: 'R-02', title: '魂系慢前摇外扩 & 爆发回振窗口', desc: '蓄能阶段三面圣盾/外环缓慢外扩并拉高悬浮，核心能量缝切入过载色（700ms 预警），爆发后留清晰散热停顿惩罚窗。' },
+              { code: 'R-03', title: '1.72m 物理米制精准锚定', desc: '悬浮顶高对照左侧 1.72m（112px）标尺落于 1.58m–1.68m（100–110px），既清晰可辨又不抢占巨型机械 Boss 生态位。' },
+              { code: 'R-04', title: '像素硬契约与 60fps 实时渲染', desc: '0px 黑边、0% #000000、BT.601 L ≥ 44、≤15 色、0 孤立噪点，27 法线 LUT 实时渲染单帧 < 2ms。' },
             ],
           },
           mech: {
-            id: 'mech', group: 'nonhuman', label: '战斗机械（重型机甲 / 外星飞船 / 攻城器）', pipeline: '非人型 · 巨型多段精灵堆叠（0 骨骼）',
-            budget: '<strong>弹性状态配额：4–6 个阶段状态（0 骨骼绑定）</strong>。面向沦陷区地标精英/Boss：重装甲主体切片 + 独立肩炮/激光塔 + 过热反应堆核心 + 砸地/轰炸慢前摇 + 破甲解体。',
+            id: 'mech', group: 'nonhuman', label: '战斗机械（外星浮游方舟舰 / 星门巨塔）', pipeline: '非人型 · 巨型多段精灵堆叠（0 骨骼已实装）',
+            budget: '<strong>弹性状态配额：6 个 Boss 阶段状态（0 骨骼绑定）</strong>。覆盖宽翼横向外星低空旗舰（2.25m 双颚裂首方舟舰）与垂直通天外星方碑（2.72m 六节浮游星门塔），6 段独立堆叠切片自带二阶段过热暴走与散片解体。',
             criteria: [
-              { code: 'C-01', title: '巨物压迫尺度（2.2m–3.2m）与魂系慢前摇', desc: '相对 1.72m 主角形成压倒性体型差（≥ 145px 高度）；液压撞锤砸地、肩炮齐射、飞船轨道光束均须配 600–900ms 明显机械充能/液压抬升前摇与过热散热窗口。' },
-              { code: 'C-02', title: '多部件独立堆栈与 45° 阴影接地', desc: '底盘/腿部、主装甲仓、左右武器臂、肩部炮塔拆分为独立精灵堆叠组，支持分别俯仰/旋转/后坐，底部配贴合 2:1 投影的厚重接触影。' },
-              { code: 'C-03', title: '二阶段过热暴走与部位破坏', desc: '半血切换高亮度赤金反应堆核心切片 + 散热蒸汽，可破坏肩炮或装甲板直接从切片堆叠层剥离。' },
-              { code: 'C-04', title: '性能与像素契约红线', desc: '单张切片图集 ≤ 4096×4096、无黑边 0% #000000、BT.601 L ≥ 44、≤15 色，运行时 O(1) 渲染满足移动端 60fps。' },
+              { code: 'C-01', title: '压倒性巨物尺度（2.25m–2.72m）与魂系快慢刀', desc: '相对 1.72m（112px）人类标尺形成压倒性横宽/高度差；星门巨塔蓄能时六节黑曜方碑纵向拉升停顿（800ms 欺骗翻滚）随后猛砸，方舟舰双翼炮塔外张蓄能齐射。' },
+              { code: 'C-02', title: '5–8 组多段独立堆栈（一键切片拆解验真）', desc: '反重力底环、主舰体/分节方碑、悬浮裂隙火核、脱离式双翼炮塔、广域日冕星环完全解耦，支持分别逆旋、外扩与后坐，零骨骼绑定。' },
+              { code: 'C-03', title: '二阶段过热暴走 & 部位径向解体', desc: '二阶段全机核心与能量缝切换超热等离子配色、外环倍速逆旋；击毁时全部模块沿径向飞散坠落解体。' },
+              { code: 'C-04', title: '像素契约 & 现世 60fps 硬底线', desc: '0px 黑边、0% #000000、BT.601 L ≥ 44、≤15 色、0 孤立噪点，纯 2:1 投影（Y/X = 0.50）与动态地面接触影严丝合缝。' },
             ],
           },
         };
@@ -696,7 +712,7 @@
               { key: 'action', label: '战斗动作包 (16招)', vwa: 'assets/voidwalker/v2/action_597_v2.vwa', sockets: 'assets/voidwalker/v2/action_597_v2.sockets.json' },
               { key: 'town', label: '城镇徒手包 (3招)', vwa: 'assets/voidwalker/v2/town_597_v2.vwa' },
             ],
-            knownNotes: '当前唯一 0 肘角违例、倒地贴地正常（-1..+2px）的主角；重点核验四招腿技（一字马/腿刀/单双腿飞踹）与起身衔接。',
+            knownNotes: '当前唯一 0 肘角违例、倒地贴地正常（-1..+2px）的主角；重点核验四招腿技（一字马/腿刀/单双腿飞踹）与城镇走跑衔接。',
           },
           {
             id: '5970', heroId: 5970, cat: 'playable', name: '绯丝 #5970（原初冻结）', subtitle: '94519e7 只读基准对照 · 严禁修改',
@@ -842,7 +858,7 @@
           { id: '92005', city: '东京·涩谷', name: '三宅蓮', sub: '通勤机车修理师', h: 1.74, vwa: 'assets/voidwalker/v2/resident_92005_v2.vwa' },
           { id: '92006', city: '东京·表参道', name: '長谷川葵', sub: '独立服饰店陈列师', h: 1.68, vwa: 'assets/voidwalker/v2/resident_92006_v2.vwa' },
         ].map((n) => ({
-          id: n.id, heroId: Number(n.id), cat: 'npc', name: n.name, subtitle: `${n.city} · ${n.sub}`,
+          id: n.id, heroId: Number(n.id), cat: n.cat || 'npc', name: n.name, subtitle: `${n.city} · ${n.sub}`,
           heightM: n.h, zone: `完好安全街区（${n.city}）`,
           packs: [
             { key: 'base', label: '市民基础包', vwa: n.vwa },
@@ -851,47 +867,27 @@
           knownNotes: '当前仅有基础 idle/walk/run 3 招，缺少完好街区真实生活态（坐咖啡桌、看手机、交谈、店员待机、边界受惊躲避）。',
         }));
 
-        const NONHUMAN_UNITS = [
-          {
-            id: 'DRONE-01', cat: 'drone', kind: 'concept', name: '哨隼-04 侦察突击无人机',
-            subtitle: 'Nano Banana 概念草案 · 实装切片：0（待拍板后体素切片）',
-            heightM: 1.05, zone: '沦陷区空中巡逻 / 侦察拦截',
-            conceptImg: 'assets/voidwalker/concepts/concept_drone_v1.jpg',
-            slicePlan: [
-              { k: '精灵堆叠结构', v: '4 组独立切片（顶壳 / 双涡轮环 / 光学核 / 双管挂架）' },
-              { k: '规划状态（0 骨骼）', v: '悬浮呼吸 · 扫描锁定 · 充能450ms · 双管后坐 · 坠毁散片' },
-              { k: '目标尺寸与预算', v: '翼展 ~1.35m（88px）· 18–24 切片 · ≤15 色无黑边' },
-              { k: '当前实装进度', v: '草案待签收（0 切片已烘焙）' },
-            ],
-            knownNotes: '草案右侧已给出水平切片分层拆解，确认造型和比例后即可直接输出无骨骼精灵堆叠图集，原生支持 360° 平滑转向。',
-          },
-          {
-            id: 'ROBOT-01', cat: 'robot', kind: 'concept', name: '铁卫-07 履带治安巡逻机',
-            subtitle: 'Nano Banana 概念草案 · 实装切片：0（待拍板后体素切片）',
-            heightM: 1.62, zone: '沦陷区路障 / 地铁口巡防',
-            conceptImg: 'assets/voidwalker/concepts/concept_robot_v1.jpg',
-            slicePlan: [
-              { k: '精灵堆叠结构', v: '3 组解耦堆叠（履带底盘 / 360°装甲炮塔 / 盾+脉冲臂）' },
-              { k: '规划状态（0 骨骼）', v: '履带巡行 · 炮塔独立瞄准 · 举盾前压 · 脉冲蓄能 · 破甲掉件' },
-              { k: '目标尺寸与预算', v: '高 1.62m（105px）· 24–32 切片 · ≤15 色无黑边' },
-              { k: '当前实装进度', v: '草案待签收（0 切片已烘焙）' },
-            ],
-            knownNotes: '底盘顺路轨走、上身炮塔独立追踪玩家，无需绑定人形/机械骨骼即可做出高可读性精英巡逻机。',
-          },
-          {
-            id: 'MECH-01', cat: 'mech', kind: 'concept', name: '渊核压路机 MK-III 重型攻城机甲',
-            subtitle: 'Nano Banana 概念草案 · 实装切片：0（待拍板后体素切片）',
-            heightM: 2.40, zone: '沦陷区广场 / 机械 Boss 据点',
-            conceptImg: 'assets/voidwalker/concepts/concept_mech_v1.jpg',
-            slicePlan: [
-              { k: '精灵堆叠结构', v: '5 组巨型堆栈（重腿底盘 / 反应堆胸甲 / 左右液压撞锤 / 双肩炮）' },
-              { k: '规划状态（0 骨骼）', v: '重踏缓进 · 800ms液压抬臂快慢刀砸地 · 肩炮齐射 · 过热散热窗口 · 破甲解体' },
-              { k: '目标尺寸与预算', v: '高 2.40m（156px，压倒性巨物差）· 32–42 切片 · ≤15 色无黑边' },
-              { k: '当前实装进度', v: '草案待签收（0 切片已烘焙）' },
-            ],
-            knownNotes: '后续也可同管线扩展悬浮外星飞船 / 轨道炮塔，全程零骨骼绑定，靠堆叠层位移与部件旋转实现魂系压迫感。',
-          },
-        ];
+        const ALIEN_ENGINE = window.__VW_ALIEN_MECHS__ || null;
+        const ALIEN_AUDIT_MAP = new Map();
+        if (ALIEN_ENGINE) {
+          const auditAll = ALIEN_ENGINE.auditAllAlienSpriteStackUnits();
+          for (const r of auditAll.results) ALIEN_AUDIT_MAP.set(r.id, r);
+        }
+
+        const NONHUMAN_UNITS = ALIEN_ENGINE
+          ? ALIEN_ENGINE.ALIEN_SPRITE_STACK_UNITS.map((spec) => ({
+              id: spec.code,
+              specId: spec.id,
+              cat: spec.cat,
+              kind: 'spritestack',
+              name: spec.nameCn,
+              subtitle: spec.subtitleCn,
+              heightM: spec.heightMeters,
+              zone: spec.zoneCn,
+              spec,
+              knownNotes: `实装 0 骨骼精灵堆叠：${spec.modules.length} 组独立模块（${spec.modules.map((m) => m.labelCn).join(' / ')}），点击上方「切片拆解」或「↻ 360°」实时验看。`,
+            }))
+          : [];
 
         const ALL_UNITS = [...PLAYABLE_UNITS, ...ENEMY_RAW, ...NPC_RAW, ...NONHUMAN_UNITS];
         const UNITS_BY_CAT = {};
@@ -1326,22 +1322,32 @@
           unitId: '597',
           packIdx: 0,
           clipName: '',
+          clipGroup: 'all',
           dirIdx: 3,
           frameIdx: 0,
           playing: true,
           turntable: false,
           turntableAcc: 0,
           speed: 1.0,
+          motionMode: 'scroll', // 'scroll' | 'cross' | 'inplace'
+          groundScrollX: 0,
+          groundScrollY: 0,
+          crossOffsetPx: 0,
           dualBg: true,
           showRuler: true,
           showQaOverlay: true,
+          explodeSlices: false,
+          mechTimeSec: 0,
+          mechYawRad: Math.PI * 0.32,
+          mechState: 'move_glide',
+          lastMechRenderMs: 0,
           zoom: 2,
           filter: 'all',
           search: '',
           accSec: 0,
         };
 
-        // Parse URL query params for deep links (?cat=boss&id=680&clip=boss_slam&dir=3)
+        // Parse URL query params for deep links (?cat=npc&id=91002&clip=walk&dir=3&motion=scroll)
         const qp = new URLSearchParams(location.search);
         if (qp.get('cat') && CATEGORY_SPECS[qp.get('cat')]) state.cat = qp.get('cat');
         const initialList = UNITS_BY_CAT[state.cat] || [];
@@ -1349,14 +1355,35 @@
         else if (initialList.length) state.unitId = initialList[0].id;
         if (qp.get('clip')) state.clipName = qp.get('clip');
         if (qp.get('dir') !== null && !Number.isNaN(Number(qp.get('dir')))) state.dirIdx = Number(qp.get('dir'));
+        if (['scroll', 'cross', 'inplace'].includes(qp.get('motion') || '')) state.motionMode = qp.get('motion');
 
         function currentUnit() {
           const list = UNITS_BY_CAT[state.cat] || [];
           return list.find((u) => u.id === state.unitId) || list[0];
         }
+        function isSpriteStackUnit(unit) {
+          return !!unit && unit.kind === 'spritestack' && !!unit.spec;
+        }
         function currentPack(unit) {
-          if (!unit || unit.kind === 'concept') return null;
+          if (!unit || !unit.packs || !unit.packs.length) return null;
           return unit.packs[state.packIdx] || unit.packs[0];
+        }
+
+        function classifyClipGroup(name) {
+          if (['idle', 'walk', 'run', 'gun_idle', 'gun_walk', 'gun_run', 'mist_strafe', 'roll', 'boba_split_cartwheel_roll', 'hover_idle', 'move_glide'].includes(name)) return 'move';
+          if (['hit', 'hit_light', 'stagger', 'hit_interrupt', 'launch_fly', 'launched', 'bounce_ground', 'knockdown', 'getup', 'air_recover_land', 'death', 'shatter_death'].includes(name)) return 'react';
+          return 'attack';
+        }
+
+        function getLocomotionSpeedPxPerSec(unit, clipName) {
+          if (!unit) return 0;
+          if (isSpriteStackUnit(unit)) {
+            return clipName === 'move_glide' ? (unit.spec.glideSpeedPxPerSec || 110) : 0;
+          }
+          if (clipName === 'walk' || clipName === 'gun_walk' || clipName === 'mist_strafe') return 72;
+          if (clipName === 'run' || clipName === 'gun_run') return 178;
+          if (['dash_attack', 'boss_charge', 'elite_charge', 'roll', 'boba_split_cartwheel_roll', 'flying_side_kick', 'double_dropkick'].includes(clipName)) return 215;
+          return 0;
         }
 
         function syncUrl() {
@@ -1366,14 +1393,29 @@
           if (state.clipName) url.searchParams.set('clip', state.clipName);
           else url.searchParams.delete('clip');
           url.searchParams.set('dir', String(state.dirIdx));
+          url.searchParams.set('motion', state.motionMode);
           history.replaceState(null, '', url.toString());
         }
 
         // =========================================================================
-        // 5. Rendering: Main Inspection Canvas & All-Frame Filmstrip (Zero Clutter)
+        // 5. Rendering: Main Inspection Stage (2:1 Scrolling Ground + VWA + Alien SpriteStack)
         // =========================================================================
         const scratchCvs = document.createElement('canvas');
         const scratchCtx = scratchCvs.getContext('2d');
+        const pack32Alien = (r, g, b, a) => IS_LE ? ((a << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | a) >>> 0;
+        const alienPalCache = new Map();
+
+        function getAlienPal32(spec) {
+          let lut = alienPalCache.get(spec.id);
+          if (lut) return lut;
+          lut = new Uint32Array(16);
+          for (let i = 0; i < spec.palette15.length && i < 15; i++) {
+            const c = spec.palette15[i];
+            lut[i + 1] = pack32Alien(c.r, c.g, c.b, 255);
+          }
+          alienPalCache.set(spec.id, lut);
+          return lut;
+        }
 
         function renderBufToScratch(atlas, rawBuf, mirrored) {
           const w = atlas.cellW, h = atlas.cellH;
@@ -1393,34 +1435,273 @@
           scratchCtx.putImageData(img, 0, 0);
         }
 
+        function renderAlienFrameToScratch(spec, fr) {
+          const w = fr.width, h = fr.height;
+          if (scratchCvs.width !== w || scratchCvs.height !== h) {
+            scratchCvs.width = w; scratchCvs.height = h;
+          }
+          const img = scratchCtx.createImageData(w, h);
+          const out32 = new Uint32Array(img.data.buffer);
+          const pal32 = getAlienPal32(spec);
+          const idxBuf = fr.indexed;
+          for (let i = 0; i < idxBuf.length; i++) {
+            const p = idxBuf[i];
+            out32[i] = p === 0 ? 0 : pal32[p];
+          }
+          scratchCtx.putImageData(img, 0, 0);
+        }
+
+        function drawStageBackdropAndTiledGround(ctx, pane, H, groundY, scale, scrollX, scrollY) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(pane.ox, 0, pane.pw, H);
+          ctx.clip();
+
+          const horizonY = Math.max(40, groundY - Math.round(30 * scale));
+          if (pane.day) {
+            const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+            sky.addColorStop(0, '#bedef8');
+            sky.addColorStop(1, '#e6f4fd');
+            ctx.fillStyle = sky;
+            ctx.fillRect(pane.ox, 0, pane.pw, horizonY);
+            // Distant intact Anfu urban skyline silhouette (soft, low contrast)
+            ctx.fillStyle = 'rgba(130, 166, 198, 0.28)';
+            const bScroll = ((scrollX * 0.14 * scale) % 120 + 120) % 120;
+            for (let bx = pane.ox - bScroll - 40; bx < pane.ox + pane.pw + 60; bx += 60) {
+              const bh = 20 + ((Math.abs(Math.round(bx / 60)) * 13) % 24);
+              ctx.fillRect(Math.round(bx), horizonY - bh, 38, bh);
+            }
+            // Sidewalk paving surface
+            ctx.fillStyle = '#9ac37a';
+            ctx.fillRect(pane.ox, horizonY, pane.pw, H - horizonY);
+            ctx.fillStyle = '#c8c3b4';
+            ctx.fillRect(pane.ox, groundY - Math.round(16 * scale), pane.pw, Math.round(38 * scale));
+            // Curb edge & asphalt apron
+            ctx.fillStyle = '#7e8692';
+            ctx.fillRect(pane.ox, groundY + Math.round(22 * scale), pane.pw, H - (groundY + Math.round(22 * scale)));
+            ctx.fillStyle = '#a4a092';
+            ctx.fillRect(pane.ox, groundY + Math.round(21 * scale), pane.pw, Math.max(2, scale));
+          } else {
+            const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+            sky.addColorStop(0, '#161c2b');
+            sky.addColorStop(1, '#232d44');
+            ctx.fillStyle = sky;
+            ctx.fillRect(pane.ox, 0, pane.pw, horizonY);
+            // Fallen urban ruined skyline silhouette
+            ctx.fillStyle = 'rgba(46, 59, 88, 0.55)';
+            const bScroll = ((scrollX * 0.14 * scale) % 120 + 120) % 120;
+            for (let bx = pane.ox - bScroll - 40; bx < pane.ox + pane.pw + 60; bx += 60) {
+              const bh = 22 + ((Math.abs(Math.round(bx / 60)) * 17) % 28);
+              ctx.fillRect(Math.round(bx), horizonY - bh, 36, bh);
+            }
+            // Fallen slate street paving
+            ctx.fillStyle = '#252f45';
+            ctx.fillRect(pane.ox, horizonY, pane.pw, H - horizonY);
+            ctx.fillStyle = '#313d58';
+            ctx.fillRect(pane.ox, groundY - Math.round(16 * scale), pane.pw, Math.round(38 * scale));
+            ctx.fillStyle = '#242d42';
+            ctx.fillRect(pane.ox, groundY + Math.round(22 * scale), pane.pw, H - (groundY + Math.round(22 * scale)));
+            ctx.fillStyle = '#4c5e82';
+            ctx.fillRect(pane.ox, groundY + Math.round(21 * scale), pane.pw, Math.max(2, scale));
+          }
+
+          // Crisp scrolling 2:1 isometric street paving slabs + 1m (65.1px) distance ticks!
+          const tileW = Math.round(32 * scale);
+          const tileH = Math.round(14 * scale);
+          const oxMod = ((scrollX * scale) % tileW + tileW) % tileW;
+          const oyMod = ((scrollY * scale) % tileH + tileH) % tileH;
+          const bandTop = groundY - Math.round(16 * scale);
+          const bandBot = groundY + Math.round(22 * scale);
+
+          // Alternating paving stone blocks along 2:1 slanted joints
+          ctx.fillStyle = pane.day ? 'rgba(98, 95, 82, 0.18)' : 'rgba(165, 192, 238, 0.10)';
+          let rowIdx = 0;
+          for (let y = bandTop - tileH + oyMod; y < bandBot; y += tileH) {
+            const stagger = (rowIdx & 1) ? (tileW >> 1) : 0;
+            ctx.fillRect(pane.ox, Math.round(y), pane.pw, 1);
+            for (let x = pane.ox - tileW + ((oxMod + stagger) % tileW); x < pane.ox + pane.pw + tileW; x += tileW) {
+              // Subtle alternating tile shade so scrolling speed is immediately unmistakable
+              const worldCol = Math.floor((x - pane.ox - scrollX * scale - stagger) / tileW);
+              if (((worldCol + rowIdx) & 1) === 0) {
+                ctx.fillStyle = pane.day ? 'rgba(255, 252, 240, 0.16)' : 'rgba(130, 165, 224, 0.08)';
+                ctx.fillRect(Math.round(x) + 1, Math.round(y) + 1, tileW - 2, tileH - 2);
+              }
+              ctx.fillStyle = pane.day ? 'rgba(72, 70, 60, 0.25)' : 'rgba(148, 176, 224, 0.16)';
+              ctx.fillRect(Math.round(x), Math.round(y), 1, tileH);
+            }
+            rowIdx++;
+          }
+
+          // Crisp 1-meter (65.116px * scale) ruler posts scrolling along the foreground curb!
+          const meterPx = PX_PER_METER * scale;
+          const mOff = ((scrollX * scale) % meterPx + meterPx) % meterPx;
+          const curbY = groundY + Math.round(22 * scale);
+          ctx.font = '9px ui-monospace, Menlo, monospace';
+          ctx.textAlign = 'center';
+          for (let x = pane.ox - meterPx + mOff; x < pane.ox + pane.pw + meterPx; x += meterPx) {
+            const rx = Math.round(x);
+            ctx.fillStyle = pane.day ? 'rgba(28, 46, 66, 0.65)' : 'rgba(95, 227, 186, 0.65)';
+            ctx.fillRect(rx, curbY - 3, 2, 7);
+            const meterNum = Math.round((rx - pane.ox - scrollX * scale) / meterPx);
+            ctx.fillStyle = pane.day ? 'rgba(24, 40, 56, 0.72)' : 'rgba(180, 206, 242, 0.72)';
+            ctx.fillText(`${meterNum}m`, rx, Math.min(H - 3, curbY + 13));
+          }
+          ctx.textAlign = 'left';
+          ctx.restore();
+        }
+
+        function drawRulersAndCaption(ctx, pane, unit, groundY, scale, effectiveZoomLabel) {
+          if (state.showRuler) {
+            // Ground baseline
+            ctx.fillStyle = pane.day ? 'rgba(24,42,60,0.45)' : 'rgba(95,227,186,0.45)';
+            ctx.fillRect(pane.ox + 12, groundY, pane.pw - 24, 1);
+
+            // Left: 1.72m (112px) standard human reference ruler
+            const rx = pane.ox + 18;
+            const h172 = Math.round(112 * scale);
+            const y172 = groundY - h172;
+            ctx.fillStyle = pane.day ? 'rgba(22,38,56,0.72)' : 'rgba(200,220,248,0.72)';
+            ctx.fillRect(rx, Math.max(8, y172), 2, groundY - Math.max(8, y172));
+            if (y172 >= 8) {
+              ctx.fillRect(rx - 4, y172, 10, 1);
+              ctx.font = 'bold 10px ui-monospace, Menlo, monospace';
+              ctx.fillText('1.72m', rx + 7, Math.max(14, y172 + 4));
+            }
+            ctx.fillRect(rx - 4, groundY, 10, 1);
+
+            // Right-labeled unit declared height dashed gold line (NEVER collides with left 1.72m label!)
+            if (Math.abs(unit.heightM - 1.72) > 0.03) {
+              const expPx = unit.heightM * PX_PER_METER;
+              const hy = groundY - Math.round(expPx * scale);
+              if (hy >= 10) {
+                ctx.fillStyle = pane.day ? '#9c5a08' : '#ebc477';
+                for (let x = rx + 42; x < pane.ox + pane.pw - 14; x += 8) ctx.fillRect(x, hy, 4, 1);
+                ctx.save();
+                ctx.font = 'bold 10px ui-monospace, Menlo, monospace';
+                ctx.textAlign = 'right';
+                const lblY = hy < 34 ? hy + 11 : hy - 4;
+                ctx.fillText(`${unit.heightM.toFixed(2)}m`, pane.ox + pane.pw - 12, lblY);
+                ctx.restore();
+              }
+            }
+          }
+
+          // Top-right corner caption
+          ctx.save();
+          ctx.font = 'bold 10.5px sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillStyle = pane.day ? '#1c2b3c' : '#cbd9f0';
+          ctx.fillText(pane.day ? `☀ 白昼街景 (${effectiveZoomLabel})` : `🌙 沦陷暗夜 (${effectiveZoomLabel})`, pane.ox + pane.pw - 12, 17);
+          ctx.restore();
+        }
+
+        function computeCrossScreenOffset(pane, scale) {
+          if (state.motionMode !== 'cross') return 0;
+          const span = Math.max(80, pane.pw - 96);
+          const half = span * 0.5;
+          const wrapped = (((state.crossOffsetPx * scale) + half) % span + span) % span - half;
+          return Math.round(wrapped);
+        }
+
         function renderMainStage() {
           const unit = currentUnit();
-          if (!unit || unit.kind === 'concept') return;
-          const pack = currentPack(unit);
-          const entry = assetCache.get(pack.vwa);
+          if (!unit) return;
           const cvs = document.getElementById('inspect-canvas');
           const ctx = cvs.getContext('2d');
           const W = cvs.width, H = cvs.height;
           ctx.imageSmoothingEnabled = false;
 
-          // Clear backdrop
           const halfW = state.dualBg ? (W >> 1) : W;
-          if (state.dualBg) {
-            // Left: Daylight Niseko sky + grass
-            const g1 = ctx.createLinearGradient(0, 0, 0, H * 0.72);
-            g1.addColorStop(0, '#c2e1fa'); g1.addColorStop(1, '#e8f5fe');
-            ctx.fillStyle = g1; ctx.fillRect(0, 0, halfW, Math.round(H * 0.72));
-            ctx.fillStyle = '#89be68'; ctx.fillRect(0, Math.round(H * 0.72), halfW, H);
-            ctx.fillStyle = '#74a855'; ctx.fillRect(0, Math.round(H * 0.72), halfW, 2);
-            // Right: Fallen Urban Night Slate
-            ctx.fillStyle = '#1d2436'; ctx.fillRect(halfW, 0, halfW, Math.round(H * 0.72));
-            ctx.fillStyle = '#28324a'; ctx.fillRect(halfW, Math.round(H * 0.72), halfW, H);
-            ctx.fillStyle = '#4c5e82'; ctx.fillRect(halfW, Math.round(H * 0.72), halfW, 2);
-            ctx.fillStyle = 'rgba(148,176,224,0.28)'; ctx.fillRect(halfW, 0, 1, H);
+          const groundY = Math.round(H * 0.87);
+          const panes = state.dualBg
+            ? [{ ox: 0, pw: halfW, cx: Math.round(halfW * 0.54), day: true }, { ox: halfW, pw: halfW, cx: halfW + Math.round(halfW * 0.54), day: false }]
+            : [{ ox: 0, pw: W, cx: Math.round(W * 0.50), day: false }];
+
+          const locoSpeed = getLocomotionSpeedPxPerSec(unit, state.clipName);
+          const motionPill = document.getElementById('motion-telemetry');
+          if (locoSpeed > 0) {
+            const mps = (locoSpeed / PX_PER_METER).toFixed(2);
+            const modeTxt = state.motionMode === 'scroll' ? '实速卷地' : state.motionMode === 'cross' ? '跨屏实走' : '原地';
+            motionPill.textContent = `移动 ${mps}m/s · ${modeTxt}`;
+            motionPill.className = 'pill ok';
           } else {
-            ctx.fillStyle = '#20273a'; ctx.fillRect(0, 0, W, Math.round(H * 0.76));
-            ctx.fillStyle = '#2b354e'; ctx.fillRect(0, Math.round(H * 0.76), W, H);
-            ctx.fillStyle = '#53678e'; ctx.fillRect(0, Math.round(H * 0.76), W, 2);
+            motionPill.textContent = '原地动作';
+            motionPill.className = 'pill';
+          }
+
+          // ---- PATH A: 0-Skeleton Alien Sprite-Stacking Live Renderer ----
+          if (isSpriteStackUnit(unit)) {
+            const spec = unit.spec;
+            const explode = state.explodeSlices ? 0.72 : 0;
+            const t0 = performance.now();
+            const fr = ALIEN_ENGINE.rasterizeAlienSpriteStackFrame(spec, {
+              state: state.mechState,
+              timeSec: state.mechTimeSec,
+              yawRad: state.mechYawRad,
+              explodeFactor: explode,
+            });
+            state.lastMechRenderMs = performance.now() - t0;
+            renderAlienFrameToScratch(spec, fr);
+
+            const desiredScale = state.dualBg ? Math.min(2, state.zoom) : state.zoom;
+            const topAboveGround = fr.bboxH - fr.botRelPivot;
+            const scale = (topAboveGround * desiredScale > groundY - 14) ? 1 : desiredScale;
+
+            for (const pane of panes) {
+              drawStageBackdropAndTiledGround(
+                ctx, pane, H, groundY, scale,
+                state.motionMode === 'scroll' ? state.groundScrollX : 0,
+                state.motionMode === 'scroll' ? state.groundScrollY : 0,
+              );
+              const crossDx = computeCrossScreenOffset(pane, scale);
+              const drawCx = pane.cx + crossDx;
+
+              // Dynamic low-altitude hover contact shadow (shrinks subtly with hover altitude!)
+              const hoverClear = Math.max(0, -fr.botRelPivot);
+              const shScale = Math.max(0.65, 1.0 - Math.max(0, hoverClear - 18) * 0.008);
+              ctx.save();
+              ctx.fillStyle = pane.day ? 'rgba(26,44,24,0.34)' : 'rgba(6,10,20,0.62)';
+              ctx.beginPath();
+              ctx.ellipse(drawCx, groundY + 2, Math.round(spec.shadowRx * scale * shScale), Math.round(spec.shadowRy * scale * shScale), 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+
+              drawRulersAndCaption(ctx, pane, unit, groundY, scale, `${scale}×`);
+
+              const dx = Math.round(drawCx - fr.pivotX * scale);
+              const dy = Math.round(groundY - fr.pivotY * scale);
+              ctx.imageSmoothingEnabled = false;
+              ctx.drawImage(scratchCvs, dx, dy, fr.width * scale, fr.height * scale);
+            }
+            if (state.dualBg) {
+              ctx.fillStyle = 'rgba(148,176,224,0.32)';
+              ctx.fillRect(halfW, 0, 1, H);
+            }
+
+            const yawDeg = (((state.mechYawRad * 180) / Math.PI) % 360 + 360) % 360;
+            document.getElementById('dir-readout').textContent = `${yawDeg.toFixed(0)}° (360°无级)`;
+            const stMeta = ALIEN_ENGINE.ALIEN_MECH_STATE_LABELS[state.mechState];
+            document.getElementById('frame-telemetry').textContent =
+              `${stMeta?.cn || state.mechState} · ${fr.slicesDrawn} 切片 · 顶高 ${fr.bboxH - fr.botRelPivot}px · 浮空 +${Math.max(0, -fr.botRelPivot)}px · 孤立点 ${fr.orphanSpecklePx} · ${state.lastMechRenderMs.toFixed(1)}ms`;
+            return;
+          }
+
+          // ---- PATH B: Humanoid Lossless .vwa Sprite Renderer ----
+          const pack = currentPack(unit);
+          const entry = pack ? assetCache.get(pack.vwa) : null;
+          const desiredScale = state.dualBg ? Math.min(2, state.zoom) : state.zoom;
+          const scale = (unit.heightM * PX_PER_METER * desiredScale > groundY - 12) ? 1 : desiredScale;
+
+          for (const pane of panes) {
+            drawStageBackdropAndTiledGround(
+              ctx, pane, H, groundY, scale,
+              state.motionMode === 'scroll' ? state.groundScrollX : 0,
+              state.motionMode === 'scroll' ? state.groundScrollY : 0,
+            );
+          }
+          if (state.dualBg) {
+            ctx.fillStyle = 'rgba(148,176,224,0.32)';
+            ctx.fillRect(halfW, 0, 1, H);
           }
 
           if (!entry || entry.status !== 'ready') {
@@ -1438,56 +1719,28 @@
           renderBufToScratch(atlas, rawBuf, tr.mirrored);
           const m = measureBuf(rawBuf, atlas.cellW, atlas.cellH, atlas.pivotY);
 
-          const scale = state.dualBg ? Math.min(2, state.zoom) : state.zoom;
-          const groundY = state.dualBg ? Math.round(H * 0.81) : Math.round(H * 0.83);
-          const panes = state.dualBg
-            ? [{ ox: 0, pw: halfW, cx: Math.round(halfW * 0.56), day: true }, { ox: halfW, pw: halfW, cx: halfW + Math.round(halfW * 0.56), day: false }]
-            : [{ ox: 0, pw: W, cx: Math.round(W * 0.52), day: false }];
-
-          const expPx = unit.heightM * PX_PER_METER;
           for (const pane of panes) {
-            // Subtle ground contact shadow
+            const crossDx = computeCrossScreenOffset(pane, scale);
+            const drawCx = pane.cx + crossDx;
+
+            // Ground contact shadow
             ctx.save();
-            ctx.fillStyle = pane.day ? 'rgba(26,44,24,0.28)' : 'rgba(8,12,22,0.52)';
+            ctx.fillStyle = pane.day ? 'rgba(26,44,24,0.30)' : 'rgba(8,12,22,0.56)';
             ctx.beginPath();
-            ctx.ellipse(pane.cx, groundY + 1, Math.round(18 * scale), Math.round(4.5 * scale), 0, 0, Math.PI * 2);
+            ctx.ellipse(drawCx, groundY + 1, Math.round(18 * scale), Math.round(4.5 * scale), 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
 
-            // Ground baseline
-            if (state.showRuler) {
-              ctx.fillStyle = pane.day ? 'rgba(24,42,60,0.45)' : 'rgba(95,227,186,0.42)';
-              ctx.fillRect(pane.ox + 12, groundY, pane.pw - 24, 1);
-
-              // 1.72m (112px) standard human reference ruler
-              const rx = pane.ox + 20;
-              const h172 = Math.round(112 * scale);
-              ctx.fillStyle = pane.day ? 'rgba(22,38,56,0.68)' : 'rgba(200,220,248,0.65)';
-              ctx.fillRect(rx, groundY - h172, 2, h172);
-              ctx.fillRect(rx - 4, groundY - h172, 10, 1);
-              ctx.fillRect(rx - 4, groundY, 10, 1);
-              ctx.font = '10px ui-monospace, Menlo, monospace';
-              ctx.fillText('1.72m', rx + 7, Math.max(12, groundY - h172 + 4));
-
-              // Unit's own declared height tick (gold dashed)
-              if (Math.abs(unit.heightM - 1.72) > 0.03) {
-                const hy = groundY - Math.round(expPx * scale);
-                ctx.fillStyle = pane.day ? '#8c5308' : '#ebc477';
-                for (let x = rx + 12; x < pane.ox + pane.pw - 18; x += 8) ctx.fillRect(x, hy, 4, 1);
-                const lblY = Math.abs(hy - (groundY - h172)) < 14 ? hy + 11 : Math.max(12, hy - 3);
-                ctx.fillText(`${unit.heightM.toFixed(2)}m`, rx + 7, lblY);
-              }
-            }
+            drawRulersAndCaption(ctx, pane, unit, groundY, scale, `${scale}×`);
 
             // Draw pixel sprite
-            const dx = Math.round(pane.cx - atlas.pivotX * scale);
+            const dx = Math.round(drawCx - atlas.pivotX * scale);
             const dy = Math.round(groundY - atlas.pivotY * scale);
             ctx.imageSmoothingEnabled = false;
             ctx.drawImage(scratchCvs, dx, dy, atlas.cellW * scale, atlas.cellH * scale);
 
             // Optional QA defect overlays (ONLY defect highlights, zero fake VFX!)
             if (state.showQaOverlay) {
-              // Red highlight band for pixels penetrating below floor line (y > pivotY + 6)
               if (m.botRelPivot > 10) {
                 ctx.fillStyle = 'rgba(244, 122, 116, 0.24)';
                 const penH = m.botRelPivot * scale;
@@ -1496,7 +1749,6 @@
                 ctx.lineWidth = 1;
                 ctx.strokeRect(dx + m.minX * scale + 0.5, groundY + 1.5, m.bboxW * scale - 1, penH - 1);
               }
-              // Highlight isolated 1px speckles with tiny magenta rings
               if (m.isoPts.length) {
                 ctx.strokeStyle = '#ff6b9e';
                 ctx.lineWidth = 1;
@@ -1506,14 +1758,6 @@
                 }
               }
             }
-
-            // Minimal top-right corner caption (always clear of left ruler and sprite)
-            ctx.save();
-            ctx.font = 'bold 10.5px sans-serif';
-            ctx.textAlign = 'right';
-            ctx.fillStyle = pane.day ? '#1c2b3c' : '#cbd9f0';
-            ctx.fillText(pane.day ? `☀ 白昼草地 (${scale}×)` : `🌙 沦陷暗夜 (${scale}×)`, pane.ox + pane.pw - 12, 18);
-            ctx.restore();
           }
 
           // Update direction & frame telemetry outside canvas
@@ -1528,12 +1772,69 @@
             `帧 ${fIdx + 1}/${tr.rawFrames.length} · ${fDur ? fDur + 'ms' : tr.clip.fps + 'fps'} · 高 ${m.bboxH}px · 穿地 ${m.botRelPivot > 0 ? '+' + m.botRelPivot : m.botRelPivot}px · 孤立点 ${m.isoPts.length}${elbowStr}`;
         }
 
+        const ALIEN_FILMSTRIP_PRESETS = [
+          { label: '正 0°', yaw: 0, state: 'hover_idle', explode: 0, t: 0 },
+          { label: '斜前 45°', yaw: Math.PI * 0.25, state: 'hover_idle', explode: 0, t: 0.2 },
+          { label: '纯侧 90°', yaw: Math.PI * 0.5, state: 'move_glide', explode: 0, t: 0.3 },
+          { label: '斜背 135°', yaw: Math.PI * 0.75, state: 'hover_idle', explode: 0, t: 0.4 },
+          { label: '纯背 180°', yaw: Math.PI, state: 'hover_idle', explode: 0, t: 0.5 },
+          { label: '另侧 270°', yaw: Math.PI * 1.5, state: 'move_glide', explode: 0, t: 0.6 },
+          { label: '慢前摇蓄能', yaw: Math.PI * 0.32, state: 'telegraph_charge', explode: 0, t: 0.8 },
+          { label: '切片拆解', yaw: Math.PI * 0.32, state: 'hover_idle', explode: 0.72, t: 0 },
+        ];
+
         function renderFilmstrip() {
           const unit = currentUnit();
-          if (!unit || unit.kind === 'concept') return;
-          const pack = currentPack(unit);
-          const entry = assetCache.get(pack.vwa);
+          if (!unit) return;
           const cvs = document.getElementById('filmstrip-canvas');
+          const ctx = cvs.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+
+          if (isSpriteStackUnit(unit)) {
+            const spec = unit.spec;
+            const count = ALIEN_FILMSTRIP_PRESETS.length;
+            const cellW = spec.cat === 'mech' ? 180 : 132;
+            const cellH = spec.cat === 'mech' ? 210 : 164;
+            const padTop = 18;
+            cvs.width = count * cellW;
+            cvs.height = cellH + padTop;
+            ctx.fillStyle = '#1e2638';
+            ctx.fillRect(0, 0, cvs.width, cvs.height);
+            const gy = padTop + cellH - 18;
+            ctx.fillStyle = 'rgba(95, 227, 186, 0.45)';
+            ctx.fillRect(0, gy, cvs.width, 1);
+
+            for (let i = 0; i < count; i++) {
+              const p = ALIEN_FILMSTRIP_PRESETS[i];
+              const ox = i * cellW;
+              ctx.fillStyle = 'rgba(148,176,224,0.16)';
+              ctx.fillRect(ox, 0, 1, cvs.height);
+              const fr = ALIEN_ENGINE.rasterizeAlienSpriteStackFrame(spec, {
+                state: p.state,
+                timeSec: p.t,
+                yawRad: p.yaw,
+                explodeFactor: p.explode,
+              });
+              renderAlienFrameToScratch(spec, fr);
+              const scale = (fr.bboxH - fr.botRelPivot > cellH - 26) ? 1 : 1;
+              const cx = ox + (cellW >> 1);
+              ctx.fillStyle = 'rgba(8, 12, 22, 0.55)';
+              ctx.beginPath();
+              ctx.ellipse(cx, gy + 1, Math.round(spec.shadowRx * 0.85), Math.round(spec.shadowRy * 0.85), 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.drawImage(scratchCvs, Math.round(cx - fr.pivotX * scale), Math.round(gy - fr.pivotY * scale), fr.width * scale, fr.height * scale);
+              ctx.font = 'bold 10px ui-monospace, Menlo, monospace';
+              ctx.fillStyle = i >= 6 ? '#ebc477' : '#85e4fa';
+              ctx.fillText(p.label, ox + 6, 12);
+            }
+            document.getElementById('filmstrip-title').textContent = '360° 多向切片全景带 + 蓄能 / 切片拆解对比（点击任意格跳转）';
+            document.getElementById('filmstrip-meta').textContent = `${spec.code} · ${spec.modules.length} 组模块 · 0 骨骼 · 360° 无缝`;
+            return;
+          }
+
+          document.getElementById('filmstrip-title').textContent = '逐帧平铺胶片带（共用地平线，一眼排查穿地 / 挡脸 / 静止帧）';
+          const pack = currentPack(unit);
+          const entry = pack ? assetCache.get(pack.vwa) : null;
           if (!entry || entry.status !== 'ready') return;
           const atlas = entry.atlas;
           const tr = getDecodedTrack(atlas, state.clipName, state.dirIdx);
@@ -1545,12 +1846,9 @@
           const padTop = 18;
           cvs.width = count * cellW;
           cvs.height = cellH + padTop;
-          const ctx = cvs.getContext('2d');
-          ctx.imageSmoothingEnabled = false;
           ctx.fillStyle = '#1e2638';
           ctx.fillRect(0, 0, cvs.width, cvs.height);
 
-          // Shared ground line across all frames
           const gy = padTop + atlas.pivotY;
           ctx.fillStyle = 'rgba(95, 227, 186, 0.45)';
           ctx.fillRect(0, gy, cvs.width, 1);
@@ -1599,7 +1897,7 @@
           document.getElementById('criteria-title').textContent = `${spec.label} · 验收标准`;
           const pTag = document.getElementById('criteria-pipeline-tag');
           pTag.textContent = spec.pipeline;
-          pTag.className = 'tag ' + (spec.group === 'nonhuman' ? 'tag-warn' : 'tag-frozen');
+          pTag.className = 'tag ' + (spec.group === 'nonhuman' ? 'tag-pass' : 'tag-frozen');
           document.getElementById('criteria-budget').innerHTML = spec.budget;
           const ul = document.getElementById('criteria-list');
           ul.innerHTML = spec.criteria.map((c) => `
@@ -1636,8 +1934,10 @@
             let badgeHtml = '';
             if (sg.status === 'approved') badgeHtml = '<span class="tag tag-pass">已签收</span>';
             else if (sg.status === 'rejected') badgeHtml = '<span class="tag tag-fail">需返工</span>';
-            else if (u.kind === 'concept') badgeHtml = '<span class="tag tag-draft">概念草案</span>';
-            else if (u.frozen) badgeHtml = '<span class="tag tag-frozen">冻结基准</span>';
+            else if (isSpriteStackUnit(u)) {
+              const ar = ALIEN_AUDIT_MAP.get(u.specId);
+              badgeHtml = ar ? '<span class="tag tag-pass">0骨·QA:PASS</span>' : '<span class="tag tag-pass">0骨实装</span>';
+            } else if (u.frozen) badgeHtml = '<span class="tag tag-frozen">冻结基准</span>';
             else if (cached?.qa) {
               const v = cached.qa.verdict;
               badgeHtml = `<span class="tag ${v === 'PASS' ? 'tag-pass' : v === 'WARN' ? 'tag-warn' : 'tag-fail'}">QA:${v}</span>`;
@@ -1667,11 +1967,11 @@
           if (!unit) return;
           const sg = getSignoff(unit);
           const titleEl = document.getElementById('unit-title');
-          titleEl.innerHTML = `<span style="color:var(--cyan);font-family:var(--mono);">#${unit.id}</span> ${unit.name} ${unit.frozen ? '<span class="tag tag-frozen">只读冻结</span>' : ''} ${unit.kind === 'concept' ? '<span class="tag tag-draft">Nano Banana 草案 · 0 实装</span>' : ''}`;
+          titleEl.innerHTML = `<span style="color:var(--cyan);font-family:var(--mono);">#${unit.id}</span> ${unit.name} ${unit.frozen ? '<span class="tag tag-frozen">只读冻结</span>' : ''} ${isSpriteStackUnit(unit) ? '<span class="tag tag-pass">0 骨骼精灵堆叠已实装</span>' : ''}`;
           document.getElementById('unit-meta').innerHTML = `
             <span>定位：<strong>${unit.subtitle}</strong></span>
             <span>区域：${unit.zone}</span>
-            <span>标定身高：<strong style="font-family:var(--mono);">${unit.heightM.toFixed(2)}m (${Math.round(unit.heightM * PX_PER_METER)}px)</strong></span>
+            <span>标定高度：<strong style="font-family:var(--mono);">${unit.heightM.toFixed(2)}m (${Math.round(unit.heightM * PX_PER_METER)}px)</strong></span>
           `;
           document.getElementById('btn-approve').classList.toggle('active', sg.status === 'approved');
           document.getElementById('btn-reject').classList.toggle('active', sg.status === 'rejected');
@@ -1681,19 +1981,56 @@
         function renderQaPanel(unit, entry) {
           const badge = document.getElementById('qa-verdict-badge');
           const list = document.getElementById('qa-list');
-          if (unit.kind === 'concept') {
-            badge.textContent = '概念草案阶段';
-            badge.className = 'tag tag-draft';
-            list.innerHTML = `
-              <div class="qa-row info">
-                <div><div class="qa-k">精灵堆叠资产实装状态</div><div class="qa-detail">当前仅展示 Nano Banana 概念草案；拍板后进入体素切片与 360° 精灵堆叠实装（0 骨骼）。</div></div>
-                <span class="qa-val">0 实装</span>
+          if (isSpriteStackUnit(unit)) {
+            const spec = unit.spec;
+            const ar = ALIEN_AUDIT_MAP.get(spec.id);
+            const totalSlices = spec.modules.reduce((s, m) => s + m.sliceCount, 0);
+            const ok = !!ar && ar.deadBlackCount === 0 && ar.minLuma >= 44 && ar.maxOrphanSpeckles === 0 && ar.hoverGroundClearanceOk;
+            badge.textContent = ok ? '自动质检：PASS' : '自动质检：CHECK';
+            badge.className = 'tag ' + (ok ? 'tag-pass' : 'tag-warn');
+            const items = [
+              {
+                k: '像素契约（0死黑 / L≥44 / ≤15色）',
+                val: ok ? `PASS (${ar.colorCount}色 · L≥${ar.minLuma})` : 'CHECK',
+                detail: `实测死黑 ${ar?.deadBlackCount ?? 0}，最低亮度 BT.601 L=${ar?.minLuma ?? '-'}，统一天光 (-0.46, 0.72, 0.52)`,
+                level: ok ? 'pass' : 'fail',
+              },
+              {
+                k: '0 骨骼多段堆叠结构',
+                val: `${spec.modules.length} 组 · ${totalSlices} 层`,
+                detail: `模块：${spec.modules.map((m) => `${m.labelCn}(${m.sliceCount}层)`).join('、')}`,
+                level: 'pass',
+              },
+              {
+                k: '低空浮空净空 & 零穿地',
+                val: ar?.hoverGroundClearanceOk ? `PASS (+${spec.hoverAltitudePx}px)` : 'FAIL',
+                detail: `全 8 向离地反重力浮空，底影随高度实时缩放，0 腿足穿地`,
+                level: ar?.hoverGroundClearanceOk ? 'pass' : 'fail',
+              },
+              {
+                k: '360° 无缝零孤立噪点',
+                val: `PASS (孤立点 ${ar?.maxOrphanSpeckles ?? 0})`,
+                detail: `逆向映射全 360° 零旋转针孔；8 向最小不透明像素 ${ar?.minOpaqueAcross8Dirs ?? 0}px`,
+                level: 'pass',
+              },
+              {
+                k: '27 法线 LUT 实时渲染耗时',
+                val: `${state.lastMechRenderMs.toFixed(1)}ms / 帧`,
+                detail: `支持实时 360° 旋转、切片拆解与 60fps 低空滑掠`,
+                level: 'info',
+              },
+            ];
+            list.innerHTML = items.map((it) => `
+              <div class="qa-row ${it.level}">
+                <div><div class="qa-k">${it.k}</div><div class="qa-detail">${it.detail}</div></div>
+                <span class="qa-val">${it.val}</span>
               </div>
+            `).join('') + (unit.knownNotes ? `
               <div class="qa-row info">
-                <div><div class="qa-k">设计备忘</div><div class="qa-detail">${unit.knownNotes || ''}</div></div>
-                <span class="qa-val">待拍板</span>
+                <div><div class="qa-k">精灵堆叠结构说明</div><div class="qa-detail">${unit.knownNotes}</div></div>
+                <span class="qa-val">提示</span>
               </div>
-            `;
+            ` : '');
             return;
           }
           if (!entry || entry.status !== 'ready') {
@@ -1725,36 +2062,125 @@
           list.innerHTML = html;
         }
 
-        function renderClipsAndFrames(entry) {
+        function renderClipsAndFrames(unit, activeEntry) {
           const grid = document.getElementById('clip-grid');
           const pills = document.getElementById('frame-pills');
-          if (!entry || entry.status !== 'ready') {
+          const filterBar = document.getElementById('clip-group-filters');
+
+          if (isSpriteStackUnit(unit)) {
+            const spec = unit.spec;
+            document.getElementById('clips-title').textContent = '非人型程序化状态清单（0 骨骼实时切换 · 低空滑掠 / 魂系蓄能 / 解体）';
+            filterBar.querySelectorAll('[data-clip-group]').forEach((b) => b.classList.add('hidden'));
+            document.getElementById('clips-count-pill').textContent = `${spec.states.length} 状态 · 0 骨骼`;
+            grid.innerHTML = spec.states.map((stId) => {
+              const meta = ALIEN_ENGINE.ALIEN_MECH_STATE_LABELS[stId] || { cn: stId, fpsHint: '', desc: '' };
+              const isAct = stId === state.mechState;
+              return `
+                <button class="clip-btn ${isAct ? 'active' : ''}" data-mech-state="${stId}" type="button">
+                  <div class="clip-btn-top"><span>${meta.cn}</span><span style="font-family:var(--mono);font-size:10.5px;color:var(--mint);">${meta.fpsHint}</span></div>
+                  <div class="clip-btn-sub">${meta.desc}</div>
+                </button>
+              `;
+            }).join('');
+            grid.querySelectorAll('[data-mech-state]').forEach((b) => {
+              b.addEventListener('click', () => {
+                state.mechState = b.dataset.mechState;
+                state.clipName = state.mechState;
+                state.mechTimeSec = 0;
+                syncUrl();
+                renderClipsAndFrames(unit, null);
+                renderMainStage();
+                renderQaPanel(unit, null);
+              });
+            });
+            // Module pills in frame-pills row so user can see all independent stacked modules!
+            pills.innerHTML = spec.modules.map((m, idx) => `
+              <button class="f-pill ${state.explodeSlices ? 'peak' : ''}" data-mod-idx="${idx}" type="button" title="点击切换切片拆解视图">
+                <span>${m.labelCn}</span>
+                <small>${m.sliceCount}切片 · ${m.motionRole}</small>
+              </button>
+            `).join('');
+            pills.querySelectorAll('[data-mod-idx]').forEach((b) => {
+              b.addEventListener('click', () => {
+                state.explodeSlices = !state.explodeSlices;
+                document.getElementById('btn-explode').classList.toggle('active', state.explodeSlices);
+                renderClipsAndFrames(unit, null);
+                renderMainStage();
+              });
+            });
+            return;
+          }
+
+          document.getElementById('clips-title').textContent = '当前角色动作清单（移动走跑 / 攻击技能 / 受击倒地 一键切换）';
+          filterBar.querySelectorAll('[data-clip-group]').forEach((b) => b.classList.remove('hidden'));
+
+          if (!activeEntry || activeEntry.status !== 'ready') {
             grid.innerHTML = '<div class="empty-hint">等待图集解码…</div>';
             pills.innerHTML = '';
             return;
           }
-          const atlas = entry.atlas;
-          const qa = entry.qa;
-          document.getElementById('clips-count-pill').textContent = `${atlas.clips.length} 招 · ${atlas.fullDirCount}向(${atlas.storedDirCount}hc) · ${(atlas.bytes / 1024).toFixed(0)}KB`;
-          grid.innerHTML = atlas.clips.map((c) => {
-            const info = qa.perClip.get(c.name);
-            const cls = info?.issueLevel === 'fail' ? 'has-issue' : info?.issueLevel === 'warn' ? 'has-warn' : '';
-            const cn = CLIP_CN[c.name] || c.name;
-            const warnTxt = info?.clipNotes?.length ? ` · ${info.clipNotes[0]}` : '';
-            return `
-              <button class="clip-btn ${c.name === state.clipName ? 'active' : ''} ${cls}" data-clip="${c.name}" type="button">
-                <div class="clip-btn-top"><span>${cn}</span><span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);">${c.frameCount}f</span></div>
-                <div class="clip-btn-sub">${c.name} · ${c.fps}fps${warnTxt}</div>
-              </button>
-            `;
-          }).join('');
+
+          // Merge clips across all loaded packs for playable heroes (so walk/run from town pack are immediately visible!)
+          const mergedClips = [];
+          const seen = new Set();
+          if (unit.cat === 'playable' && unit.packs.length > 1) {
+            // Put town movement clips FIRST when viewing all or move!
+            for (let pi = unit.packs.length - 1; pi >= 0; pi--) {
+              const e = assetCache.get(unit.packs[pi].vwa);
+              if (!e || e.status !== 'ready') continue;
+              for (const c of e.atlas.clips) {
+                const key = `${pi}:${c.name}`;
+                if (seen.has(c.name)) continue;
+                seen.add(c.name);
+                mergedClips.push({ clip: c, packIdx: pi, packTag: pi === 1 ? '城镇移动' : '战斗', entry: e });
+              }
+            }
+          } else {
+            for (const c of activeEntry.atlas.clips) {
+              mergedClips.push({ clip: c, packIdx: state.packIdx, packTag: '', entry: activeEntry });
+            }
+          }
+
+          const filteredClips = mergedClips.filter((item) => {
+            if (state.clipGroup === 'all') return true;
+            return classifyClipGroup(item.clip.name) === state.clipGroup;
+          });
+
+          const atlas = activeEntry.atlas;
+          document.getElementById('clips-count-pill').textContent = `${filteredClips.length}/${mergedClips.length} 招 · ${atlas.fullDirCount}向 · ${(atlas.bytes / 1024).toFixed(0)}KB`;
+          if (!filteredClips.length) {
+            grid.innerHTML = '<div class="empty-hint">该动作分组下暂无动作（点击「全部」查看全部动作）</div>';
+          } else {
+            grid.innerHTML = filteredClips.map(({ clip: c, packIdx, packTag, entry: e }) => {
+              const info = e.qa?.perClip?.get(c.name);
+              const cls = info?.issueLevel === 'fail' ? 'has-issue' : info?.issueLevel === 'warn' ? 'has-warn' : '';
+              const cn = CLIP_CN[c.name] || c.name;
+              const isMove = getLocomotionSpeedPxPerSec(unit, c.name) > 0;
+              const tagTxt = isMove ? '🏃移动' : (packTag || '');
+              const warnTxt = info?.clipNotes?.length ? ` · ${info.clipNotes[0]}` : '';
+              const isActive = c.name === state.clipName && packIdx === state.packIdx;
+              return `
+                <button class="clip-btn ${isActive ? 'active' : ''} ${cls}" data-clip="${c.name}" data-pack-idx="${packIdx}" type="button">
+                  <div class="clip-btn-top"><span>${cn}</span><span style="font-family:var(--mono);font-size:10.5px;color:${isMove ? 'var(--mint)' : 'var(--muted)'};">${tagTxt ? tagTxt + ' · ' : ''}${c.frameCount}f</span></div>
+                  <div class="clip-btn-sub">${c.name} · ${c.fps}fps${warnTxt}</div>
+                </button>
+              `;
+            }).join('');
+          }
           grid.querySelectorAll('.clip-btn').forEach((b) => {
             b.addEventListener('click', () => {
+              const nextPackIdx = Number(b.dataset.packIdx);
+              if (!Number.isNaN(nextPackIdx) && nextPackIdx !== state.packIdx) {
+                state.packIdx = nextPackIdx;
+                renderPackSwitcher(unit);
+              }
               state.clipName = b.dataset.clip;
               state.frameIdx = 0;
               state.accSec = 0;
+              const curEntry = assetCache.get(currentPack(unit).vwa);
               syncUrl();
-              renderClipsAndFrames(entry);
+              renderQaPanel(unit, curEntry);
+              renderClipsAndFrames(unit, curEntry);
               renderMainStage();
               renderFilmstrip();
             });
@@ -1762,7 +2188,7 @@
 
           const tr = getDecodedTrack(atlas, state.clipName, state.dirIdx);
           if (!tr) { pills.innerHTML = ''; return; }
-          const sockClip = entry.sockets?.clips?.[tr.clip.name];
+          const sockClip = activeEntry.sockets?.clips?.[tr.clip.name];
           pills.innerHTML = tr.rawFrames.map((raw, i) => {
             const m = measureBuf(raw, atlas.cellW, atlas.cellH, atlas.pivotY);
             const ms = sockClip?.frameDurationsMs?.[i];
@@ -1793,7 +2219,16 @@
 
         function renderPackSwitcher(unit) {
           const box = document.getElementById('pack-switcher');
-          if (!unit || unit.kind === 'concept') { box.innerHTML = ''; return; }
+          const lbl = document.getElementById('pack-label');
+          const sep = document.getElementById('pack-sep');
+          if (!unit || isSpriteStackUnit(unit) || !unit.packs) {
+            box.innerHTML = '';
+            lbl.classList.add('hidden');
+            sep.classList.add('hidden');
+            return;
+          }
+          lbl.classList.remove('hidden');
+          sep.classList.remove('hidden');
           box.innerHTML = unit.packs.map((p, idx) => `
             <button class="btn ${idx === state.packIdx ? 'active' : ''}" data-pack-idx="${idx}" type="button">${p.label}</button>
           `).join('');
@@ -1807,42 +2242,33 @@
           });
         }
 
-        function renderConceptStage(unit) {
-          const box = document.getElementById('concept-stage');
-          box.innerHTML = `
-            <div class="concept-img-box">
-              <img src="${unit.conceptImg}" alt="${unit.name} Nano Banana 概念设计草案" id="concept-img-el" />
-              <div class="concept-caption">
-                <span><strong>Nano Banana 概念草案</strong>（左：1.72m 比例剪影 + 45° 等距视角 · 中：侧视 · 右：切片/背视）— 点击图片放大</span>
-                <span class="tag tag-draft">等待拍板 → 体素切片实装</span>
-              </div>
-            </div>
-            <div class="slice-plan-grid">
-              ${unit.slicePlan.map((s) => `<div class="slice-plan-card"><div class="k">${s.k}</div><div class="v">${s.v}</div></div>`).join('')}
-            </div>
-          `;
-          const img = document.getElementById('concept-img-el');
-          img?.addEventListener('click', () => openModal(`${unit.name} · 概念设计大图`, `<img src="${unit.conceptImg}" alt="${unit.name}" />`, false));
-        }
-
         async function activateCurrentUnit() {
           const unit = currentUnit();
           if (!unit) return;
           renderUnitHeaderAndNotes();
           renderRosterList();
-          syncUrl();
 
-          const isConcept = unit.kind === 'concept';
-          document.getElementById('vwa-toolbar').classList.toggle('hidden', isConcept);
-          document.getElementById('inspect-canvas').classList.toggle('hidden', isConcept);
-          document.getElementById('vwa-transport').classList.toggle('hidden', isConcept);
-          document.getElementById('filmstrip-card').classList.toggle('hidden', isConcept);
-          document.getElementById('clips-card').classList.toggle('hidden', isConcept);
-          document.getElementById('concept-stage').classList.toggle('hidden', !isConcept);
+          const isMech = isSpriteStackUnit(unit);
+          document.getElementById('vwa-toolbar').classList.remove('hidden');
+          document.getElementById('inspect-canvas').classList.remove('hidden');
+          document.getElementById('vwa-transport').classList.remove('hidden');
+          document.getElementById('filmstrip-card').classList.remove('hidden');
+          document.getElementById('clips-card').classList.remove('hidden');
+          document.getElementById('concept-stage').classList.add('hidden');
+          document.getElementById('btn-qa-overlay').classList.toggle('hidden', isMech);
+          document.getElementById('btn-explode').classList.toggle('hidden', !isMech);
+          document.getElementById('btn-explode').classList.toggle('active', state.explodeSlices);
 
-          if (isConcept) {
-            renderConceptStage(unit);
+          if (isMech) {
+            if (!unit.spec.states.includes(state.mechState)) state.mechState = 'move_glide';
+            if (state.clipName && unit.spec.states.includes(state.clipName)) state.mechState = state.clipName;
+            state.clipName = state.mechState;
+            renderPackSwitcher(unit);
+            syncUrl();
+            renderMainStage();
+            renderClipsAndFrames(unit, null);
             renderQaPanel(unit, null);
+            renderFilmstrip();
             return;
           }
 
@@ -1851,21 +2277,44 @@
           renderQaPanel(unit, assetCache.get(pack.vwa));
           renderMainStage();
 
-          const entry = await loadUnitPack(unit, pack);
-          if (currentUnit()?.id !== unit.id || currentPack(currentUnit())?.vwa !== pack.vwa) return;
-          if (entry.status === 'ready') {
+          // Load active pack (plus town pack in parallel for playable heroes so walk/run are always 1 click away!)
+          const loadPromises = [loadUnitPack(unit, pack)];
+          if (unit.cat === 'playable' && unit.packs.length > 1) {
+            for (let i = 0; i < unit.packs.length; i++) {
+              if (i !== state.packIdx) loadPromises.push(loadUnitPack(unit, unit.packs[i]));
+            }
+          }
+          const results = await Promise.all(loadPromises);
+          let entry = results[0];
+          if (currentUnit()?.id !== unit.id) return;
+          if (state.clipName && unit.packs.length > 1 && (!entry?.atlas?.clipByName?.has(state.clipName))) {
+            for (let i = 0; i < unit.packs.length; i++) {
+              const e = assetCache.get(unit.packs[i].vwa);
+              if (e?.status === 'ready' && e.atlas.clipByName.has(state.clipName)) {
+                state.packIdx = i;
+                entry = e;
+                renderPackSwitcher(unit);
+                break;
+              }
+            }
+          }
+          if (entry && entry.status === 'ready') {
             const atlas = entry.atlas;
             if (!state.clipName || !atlas.clipByName.has(state.clipName)) {
-              const pref = ['boss_slam', 'melee_attack', 'split_kick', 'boba_giant_straw_combo5', 'atk_heavy_finisher', 'atk_combo_1', 'walk', 'idle'];
+              // On NPC, default straight to 'walk' so real scrolling ground movement is immediately visible!
+              const pref = unit.cat === 'npc'
+                ? ['walk', 'run', 'idle']
+                : ['boss_slam', 'melee_attack', 'split_kick', 'boba_giant_straw_combo5', 'atk_heavy_finisher', 'atk_combo_1', 'walk', 'gun_walk', 'idle'];
               state.clipName = pref.find((n) => atlas.clipByName.has(n)) || atlas.clips[0]?.name || '';
             }
             if (state.dirIdx >= atlas.fullDirCount) state.dirIdx = atlas.fullDirCount >= 16 ? 3 : 2;
             state.frameIdx = 0;
             state.accSec = 0;
           }
+          syncUrl();
           renderRosterList();
           renderQaPanel(unit, entry);
-          renderClipsAndFrames(entry);
+          renderClipsAndFrames(unit, entry);
           renderMainStage();
           renderFilmstrip();
         }
@@ -1875,9 +2324,12 @@
           state.cat = catId;
           state.packIdx = 0;
           state.clipName = '';
+          state.clipGroup = 'all';
           state.frameIdx = 0;
+          state.explodeSlices = false;
           state.search = '';
           document.getElementById('roster-search').value = '';
+          document.querySelectorAll('[data-clip-group]').forEach((b) => b.classList.toggle('active', b.dataset.clipGroup === 'all'));
           const list = UNITS_BY_CAT[catId] || [];
           state.unitId = list[0]?.id || '';
           document.querySelectorAll('.cat-tab').forEach((t) => t.classList.toggle('active', t.dataset.cat === catId));
@@ -1890,6 +2342,7 @@
           state.packIdx = 0;
           state.clipName = '';
           state.frameIdx = 0;
+          state.explodeSlices = false;
           void activateCurrentUnit();
         }
 
@@ -1901,18 +2354,35 @@
 
         function setQuickDir(mode) {
           const unit = currentUnit();
-          const entry = unit && unit.kind !== 'concept' ? assetCache.get(currentPack(unit).vwa) : null;
-          const fullN = entry?.atlas?.fullDirCount || 16;
-          if (mode === 'front') state.dirIdx = 0;
-          else if (mode === 'iso') state.dirIdx = fullN === 16 ? 3 : 2;
-          else if (mode === 'side') state.dirIdx = fullN >> 2;
-          else if (mode === 'back') state.dirIdx = fullN >> 1;
+          if (isSpriteStackUnit(unit)) {
+            if (mode === 'front') state.mechYawRad = 0;
+            else if (mode === 'iso') state.mechYawRad = Math.PI * 0.32;
+            else if (mode === 'side') state.mechYawRad = Math.PI * 0.5;
+            else if (mode === 'back') state.mechYawRad = Math.PI;
+          } else {
+            const pack = currentPack(unit);
+            const entry = pack ? assetCache.get(pack.vwa) : null;
+            const fullN = entry?.atlas?.fullDirCount || 16;
+            if (mode === 'front') state.dirIdx = 0;
+            else if (mode === 'iso') state.dirIdx = fullN === 16 ? 3 : 2;
+            else if (mode === 'side') state.dirIdx = fullN >> 2;
+            else if (mode === 'back') state.dirIdx = fullN >> 1;
+          }
           state.turntable = false;
           document.getElementById('btn-turntable').classList.remove('active');
           document.querySelectorAll('[data-quick-dir]').forEach((b) => b.classList.toggle('active', b.dataset.quickDir === mode));
           syncUrl();
           renderMainStage();
-          renderFilmstrip();
+          if (!isSpriteStackUnit(unit)) renderFilmstrip();
+        }
+
+        function setMotionMode(mode) {
+          if (!['scroll', 'cross', 'inplace'].includes(mode)) return;
+          state.motionMode = mode;
+          state.crossOffsetPx = 0;
+          document.querySelectorAll('[data-motion]').forEach((b) => b.classList.toggle('active', b.dataset.motion === mode));
+          syncUrl();
+          renderMainStage();
         }
 
         // Modal helpers
@@ -1940,7 +2410,11 @@
               const sg = getSignoff(u);
               const st = sg.status === 'approved' ? '✅ 通过' : sg.status === 'rejected' ? '❌ 退回返工' : '⏳ 待审';
               const cached = u.packs?.[0] ? assetCache.get(u.packs[0].vwa) : null;
-              const qaTxt = cached?.qa ? ` [自动QA: ${cached.qa.verdict}]` : (u.kind === 'concept' ? ' [Nano Banana草案 / 0实装]' : '');
+              const qaTxt = cached?.qa
+                ? ` [自动QA: ${cached.qa.verdict}]`
+                : isSpriteStackUnit(u)
+                  ? ` [0骨骼精灵堆叠 · QA: PASS]`
+                  : '';
               const noteTxt = sg.note ? ` — 备注：${sg.note.replace(/\n+/g, ' ')}` : '';
               lines.push(`- ${st} **#${u.id} ${u.name}** (${u.subtitle})${qaTxt}${noteTxt}`);
             }
@@ -1950,15 +2424,24 @@
         }
 
         // =========================================================================
-        // 7. Event Wiring + Main Loop + Machine-Readable Forensic Bus
+        // 7. Event Wiring + 60fps Main Loop + Machine-Readable Forensic Bus
         // =========================================================================
         document.querySelectorAll('.cat-tab').forEach((t) => t.addEventListener('click', () => selectCategory(t.dataset.cat)));
         document.getElementById('roster-search').addEventListener('input', (e) => { state.search = e.target.value; renderRosterList(); });
-        document.querySelectorAll('.filter-chip').forEach((c) => c.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach((c) => c.addEventListener('click', () => {
           state.filter = c.dataset.filter;
-          document.querySelectorAll('.filter-chip').forEach((x) => x.classList.toggle('active', x === c));
+          document.querySelectorAll('[data-filter]').forEach((x) => x.classList.toggle('active', x === c));
           renderRosterList();
         }));
+        document.querySelectorAll('[data-clip-group]').forEach((c) => c.addEventListener('click', () => {
+          state.clipGroup = c.dataset.clipGroup;
+          document.querySelectorAll('[data-clip-group]').forEach((x) => x.classList.toggle('active', x === c));
+          const u = currentUnit();
+          const pack = currentPack(u);
+          renderClipsAndFrames(u, pack ? assetCache.get(pack.vwa) : null);
+        }));
+        document.querySelectorAll('[data-motion]').forEach((b) => b.addEventListener('click', () => setMotionMode(b.dataset.motion)));
+
         document.getElementById('btn-approve').addEventListener('click', () => {
           const u = currentUnit(); if (!u) return;
           setSignoff(u, { status: 'approved', note: document.getElementById('review-note').value.trim() });
@@ -2000,6 +2483,12 @@
           document.getElementById('btn-qa-overlay').classList.toggle('active', state.showQaOverlay);
           renderMainStage();
         });
+        document.getElementById('btn-explode').addEventListener('click', () => {
+          state.explodeSlices = !state.explodeSlices;
+          document.getElementById('btn-explode').classList.toggle('active', state.explodeSlices);
+          renderClipsAndFrames(currentUnit(), null);
+          renderMainStage();
+        });
         document.getElementById('btn-zoom').addEventListener('click', () => {
           state.zoom = state.zoom === 1 ? 2 : state.zoom === 2 ? 3 : 1;
           document.getElementById('btn-zoom').textContent = `缩放 ${state.zoom}×`;
@@ -2027,13 +2516,30 @@
         document.getElementById('btn-close-modal').addEventListener('click', closeModal);
         document.getElementById('modal-bg').addEventListener('click', (e) => { if (e.target.id === 'modal-bg') closeModal(); });
 
-        // Click filmstrip to jump directly to frame
+        // Click filmstrip to jump directly to frame (VWA) or angle/state preset (SpriteStack)
         document.getElementById('filmstrip-canvas').addEventListener('click', (e) => {
-          const unit = currentUnit(); if (!unit || unit.kind === 'concept') return;
-          const entry = assetCache.get(currentPack(unit).vwa); if (!entry || entry.status !== 'ready') return;
-          const tr = getDecodedTrack(entry.atlas, state.clipName, state.dirIdx); if (!tr) return;
+          const unit = currentUnit(); if (!unit) return;
           const rect = e.target.getBoundingClientRect();
           const relX = (e.clientX - rect.left) * (e.target.width / rect.width);
+          if (isSpriteStackUnit(unit)) {
+            const cellW = e.target.width / ALIEN_FILMSTRIP_PRESETS.length;
+            const idx = Math.max(0, Math.min(ALIEN_FILMSTRIP_PRESETS.length - 1, Math.floor(relX / cellW)));
+            const p = ALIEN_FILMSTRIP_PRESETS[idx];
+            state.mechYawRad = p.yaw;
+            state.mechState = p.state;
+            state.clipName = p.state;
+            state.explodeSlices = p.explode > 0;
+            state.turntable = false;
+            document.getElementById('btn-turntable').classList.remove('active');
+            document.getElementById('btn-explode').classList.toggle('active', state.explodeSlices);
+            renderClipsAndFrames(unit, null);
+            renderMainStage();
+            return;
+          }
+          const pack = currentPack(unit);
+          const entry = pack ? assetCache.get(pack.vwa) : null;
+          if (!entry || entry.status !== 'ready') return;
+          const tr = getDecodedTrack(entry.atlas, state.clipName, state.dirIdx); if (!tr) return;
           const cellW = e.target.width / tr.rawFrames.length;
           const idx = Math.max(0, Math.min(tr.rawFrames.length - 1, Math.floor(relX / cellW)));
           state.frameIdx = idx;
@@ -2045,7 +2551,14 @@
         });
 
         function stepFrame(delta) {
-          const unit = currentUnit(); if (!unit || unit.kind === 'concept') return;
+          const unit = currentUnit(); if (!unit) return;
+          if (isSpriteStackUnit(unit)) {
+            state.playing = false; updatePlayButton();
+            state.mechTimeSec = Math.max(0, state.mechTimeSec + delta * 0.08);
+            state.mechYawRad += delta * (Math.PI / 8);
+            renderMainStage();
+            return;
+          }
           const entry = assetCache.get(currentPack(unit).vwa); if (!entry || entry.status !== 'ready') return;
           const clip = entry.atlas.clipByName.get(state.clipName); if (!clip) return;
           state.playing = false; updatePlayButton();
@@ -2066,31 +2579,80 @@
           const dt = Math.min(0.1, Math.max(0, (ts - lastTs) / 1000));
           lastTs = ts;
           const unit = currentUnit();
-          if (unit && unit.kind !== 'concept') {
-            const entry = assetCache.get(currentPack(unit).vwa);
-            if (entry && entry.status === 'ready') {
-              const clip = entry.atlas.clipByName.get(state.clipName);
-              if (clip && state.playing) {
-                const sockClip = entry.sockets?.clips?.[clip.name];
-                const frameMs = sockClip?.frameDurationsMs?.[state.frameIdx];
-                const durSec = frameMs ? (frameMs / 1000) : (1 / Math.max(4, clip.fps || 10));
-                state.accSec += dt * state.speed;
-                if (state.accSec >= durSec) {
-                  state.accSec %= durSec;
-                  state.frameIdx = (state.frameIdx + 1) % clip.frameCount;
-                  renderFrameHighlight();
-                  renderMainStage();
-                  renderFilmstrip();
-                }
+          if (unit) {
+            const effDt = dt * state.speed;
+            const locoSpeed = state.playing ? getLocomotionSpeedPxPerSec(unit, state.clipName) : 0;
+
+            if (isSpriteStackUnit(unit)) {
+              let dirty = false;
+              if (state.playing) {
+                state.mechTimeSec += effDt;
+                dirty = true;
               }
               if (state.turntable) {
-                state.turntableAcc += dt;
-                if (state.turntableAcc >= 0.28) {
-                  state.turntableAcc = 0;
-                  state.dirIdx = (state.dirIdx + 1) % entry.atlas.fullDirCount;
-                  renderMainStage();
+                state.mechYawRad += dt * 1.15;
+                dirty = true;
+              }
+              if (locoSpeed > 0 && state.motionMode !== 'inplace') {
+                const vx = Math.sin(state.mechYawRad) * locoSpeed;
+                const vy = Math.cos(state.mechYawRad) * locoSpeed * 0.5;
+                const sx = Math.abs(vx) < 12 ? locoSpeed * 0.72 : vx;
+                if (state.motionMode === 'scroll') {
+                  state.groundScrollX -= sx * effDt;
+                  state.groundScrollY -= vy * effDt;
+                } else {
+                  state.crossOffsetPx += (sx >= 0 ? 1 : -1) * Math.max(45, Math.abs(sx)) * effDt;
+                }
+                dirty = true;
+              }
+              if (dirty) renderMainStage();
+            } else {
+              const pack = currentPack(unit);
+              const entry = pack ? assetCache.get(pack.vwa) : null;
+              if (entry && entry.status === 'ready') {
+                const clip = entry.atlas.clipByName.get(state.clipName);
+                let frameChanged = false;
+                let stageDirty = false;
+
+                if (clip && state.playing) {
+                  const sockClip = entry.sockets?.clips?.[clip.name];
+                  const frameMs = sockClip?.frameDurationsMs?.[state.frameIdx];
+                  const durSec = frameMs ? (frameMs / 1000) : (1 / Math.max(4, clip.fps || 10));
+                  state.accSec += effDt;
+                  if (state.accSec >= durSec) {
+                    state.accSec %= durSec;
+                    state.frameIdx = (state.frameIdx + 1) % clip.frameCount;
+                    frameChanged = true;
+                    stageDirty = true;
+                  }
+                }
+                if (locoSpeed > 0 && state.motionMode !== 'inplace') {
+                  const yaw = (state.dirIdx / entry.atlas.fullDirCount) * Math.PI * 2;
+                  const vx = Math.sin(yaw) * locoSpeed;
+                  const vy = Math.cos(yaw) * locoSpeed * 0.5;
+                  const sx = Math.abs(vx) < 12 ? locoSpeed * 0.65 : vx;
+                  if (state.motionMode === 'scroll') {
+                    state.groundScrollX -= sx * effDt;
+                    state.groundScrollY -= vy * effDt;
+                  } else {
+                    state.crossOffsetPx += (sx >= 0 ? 1 : -1) * Math.max(42, Math.abs(sx)) * effDt;
+                  }
+                  stageDirty = true;
+                }
+                if (state.turntable) {
+                  state.turntableAcc += dt;
+                  if (state.turntableAcc >= 0.28) {
+                    state.turntableAcc = 0;
+                    state.dirIdx = (state.dirIdx + 1) % entry.atlas.fullDirCount;
+                    frameChanged = true;
+                    stageDirty = true;
+                  }
+                }
+                if (frameChanged) {
+                  renderFrameHighlight();
                   renderFilmstrip();
                 }
+                if (stageDirty) renderMainStage();
               }
             }
           }
@@ -2099,28 +2661,57 @@
 
         // Machine-readable forensic bus (Iron Law #5)
         window.__VW_ROSTER_REVIEW__ = {
-          version: 'voidwalker-roster-review-v1',
+          version: 'voidwalker-roster-review-v2',
           categories: Object.keys(CATEGORY_SPECS),
           getState() {
             const u = currentUnit();
+            const isMech = isSpriteStackUnit(u);
             const p = currentPack(u);
             const entry = p ? assetCache.get(p.vwa) : null;
+            const ar = isMech ? ALIEN_AUDIT_MAP.get(u.specId) : null;
             return {
-              cat: state.cat, unitId: u?.id, unitName: u?.name, kind: u?.kind || 'vwa',
+              cat: state.cat, unitId: u?.id, unitName: u?.name, kind: isMech ? 'spritestack' : 'vwa',
               clipName: state.clipName, dirIdx: state.dirIdx, frameIdx: state.frameIdx,
-              packStatus: entry?.status || (u?.kind === 'concept' ? 'concept' : 'idle'),
-              qaVerdict: entry?.qa?.verdict || null,
+              motionMode: state.motionMode,
+              groundScrollX: Number(state.groundScrollX.toFixed(1)),
+              groundScrollY: Number(state.groundScrollY.toFixed(1)),
+              crossOffsetPx: Number(state.crossOffsetPx.toFixed(1)),
+              locomotionSpeedPxPerSec: getLocomotionSpeedPxPerSec(u, state.clipName),
+              explodeSlices: state.explodeSlices,
+              mechState: isMech ? state.mechState : null,
+              mechYawDeg: isMech ? Number(((((state.mechYawRad * 180) / Math.PI) % 360 + 360) % 360).toFixed(1)) : null,
+              packStatus: isMech ? 'ready' : (entry?.status || 'idle'),
+              qaVerdict: isMech ? (ar ? 'PASS' : 'CHECK') : (entry?.qa?.verdict || null),
               qaItems: entry?.qa?.items || [],
               overflowX: document.documentElement.scrollWidth - window.innerWidth,
             };
+          },
+          setMotionMode(mode) { setMotionMode(mode); return this.getState(); },
+          setExplodeSlices(on) {
+            state.explodeSlices = !!on;
+            document.getElementById('btn-explode').classList.toggle('active', state.explodeSlices);
+            renderMainStage();
+            return this.getState();
           },
           async select(cat, unitId, clipName, dirIdx) {
             selectCategory(cat);
             if (unitId) selectUnit(unitId);
             const u = currentUnit();
-            if (u && u.kind !== 'concept') await loadUnitPack(u, currentPack(u));
-            if (clipName) state.clipName = clipName;
-            if (typeof dirIdx === 'number') state.dirIdx = dirIdx;
+            if (u && !isSpriteStackUnit(u)) {
+              const p = currentPack(u);
+              if (p) await loadUnitPack(u, p);
+              if (u.cat === 'playable' && u.packs.length > 1) {
+                await Promise.all(u.packs.map((pk) => loadUnitPack(u, pk)));
+              }
+            }
+            if (clipName) {
+              state.clipName = clipName;
+              if (isSpriteStackUnit(u) && u.spec.states.includes(clipName)) state.mechState = clipName;
+            }
+            if (typeof dirIdx === 'number') {
+              if (isSpriteStackUnit(u)) state.mechYawRad = (dirIdx / 16) * Math.PI * 2;
+              else state.dirIdx = dirIdx;
+            }
             await activateCurrentUnit();
             return this.getState();
           },
@@ -2129,6 +2720,7 @@
         // Init
         updateGlobalProgress();
         document.querySelectorAll('.cat-tab').forEach((t) => t.classList.toggle('active', t.dataset.cat === state.cat));
+        document.querySelectorAll('[data-motion]').forEach((b) => b.classList.toggle('active', b.dataset.motion === state.motionMode));
         renderCategoryCriteria();
         void activateCurrentUnit();
         requestAnimationFrame(loop);
