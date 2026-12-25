@@ -396,6 +396,101 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
+
+      /* Honest Live Memory / FPS / Seam Telemetry Strip (zero backdrop-filter, HC-07) */
+      .perf-telemetry-bar {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding-top: 4px;
+        border-top: 1px solid rgba(40, 52, 73, 0.72);
+      }
+      .perf-chip {
+        font-size: 11px;
+        color: var(--text-soft);
+        background: #121926;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+        white-space: nowrap;
+      }
+      .perf-chip strong { color: var(--teal); }
+      .perf-chip.warn strong { color: var(--rose); }
+
+      /* Continuous Action Entry/Exit Seam Continuity Player */
+      .seam-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.35fr);
+        gap: 10px;
+      }
+      @media (max-width: 900px) {
+        .seam-layout { grid-template-columns: minmax(0, 1fr); }
+      }
+      .seam-stage-col {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .seam-stage {
+        width: 100%;
+        background: var(--stage);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .seam-stage.light { background: var(--stage-light); }
+      #seamChainCanvas {
+        width: 100%;
+        height: 214px;
+      }
+      .seam-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap;
+        font-size: 11px;
+      }
+      .seam-step-pill {
+        padding: 3px 7px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: #101622;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .seam-step-pill.active {
+        border-color: var(--teal);
+        background: rgba(94, 234, 212, 0.16);
+        color: var(--teal);
+      }
+      .seam-table {
+        background: #101622;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 9px 10px;
+        font-size: 11px;
+        line-height: 1.55;
+        color: var(--text-soft);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .seam-row-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+        gap: 5px;
+      }
+      .seam-kv {
+        padding: 5px 7px;
+        border-radius: 6px;
+        border: 1px solid rgba(40, 52, 73, 0.85);
+        background: #141c2b;
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+      }
     </style>
   </head>
   <body>
@@ -405,8 +500,9 @@
         <span>Voidwalker · 34 项标准人体动作母库验收台</span>
       </div>
       <div class="hdr-controls">
-        <a class="pill-btn" href="./mocap-lab.html" style="text-decoration:none;border-color:#5eead4;background:rgba(94,234,212,0.16);color:#5eead4">🦴 3D Blender白模×298动捕选片台</a>
-        <a class="pill-btn" href="./split-body-630-review.html" style="text-decoration:none;border-color:rgba(56,189,248,0.75);color:#7dd3fc">🔫 #630 3D分层跑射台</a>
+        <a class="pill-btn" href="./split-body-630-review.html?hero=597" style="text-decoration:none;border-color:rgba(56,189,248,0.85);background:rgba(56,189,248,0.16);color:#7dd3fc">🔫 上下身分离 · 边跑边开枪实时合成台</a>
+        <a class="pill-btn" href="./mocap-lab.html?rig=zzz_593" style="text-decoration:none;border-color:#5eead4;background:rgba(94,234,212,0.16);color:#5eead4">🦴 3D白模 × 跟随朝向像素 × 动作&amp;枪械组合台</a>
+        <a class="pill-btn" href="./grip-lab.html?rig=zzz_593" style="text-decoration:none;border-color:rgba(246,201,120,0.85);background:rgba(246,201,120,0.14);color:#f6c978">🎯 7大枪械握姿 × 5档上半身后坐力台</a>
         <button class="pill-btn" id="btnWhitemodelToggle" type="button" style="border-color:rgba(246,201,120,0.65);color:#f6c978">⚪ 基底白模对照</button>
         <button class="pill-btn" id="btnDirD0" type="button">下 d=0(正)</button>
         <button class="pill-btn active" id="btnDirD4" type="button">右 d=4(侧)</button>
@@ -418,26 +514,85 @@
         <button class="pill-btn" id="btnStep" type="button">+1 帧</button>
         <button class="pill-btn" id="btnBg" type="button">浅底核验</button>
       </div>
+      <div class="perf-telemetry-bar" id="livePerfBar">
+        <span class="perf-chip" id="perfMemChip">当前已解码像素内存: <strong>计算中…</strong></span>
+        <span class="perf-chip" id="perfLoadChip">角色按需解码: <strong>-- ms</strong></span>
+        <span class="perf-chip" id="perfFpsChip">实时渲染: <strong>-- FPS</strong></span>
+        <span class="perf-chip" id="perfAuditChip">实测像素审计: <strong>等待解码…</strong></span>
+        <span class="perf-chip" id="perfSeamChip">23起身末帧→10待机首帧: <strong>等待实测…</strong></span>
+      </div>
     </header>
 
     <main>
       <section class="card-panel">
         <div class="sec-head">
-          <h2 class="sec-title">烘焙基底素体白模（#593 ZZZ素体 / #508 1.72m标准素体）与全角色复用切换（默认直看 #593 零遮挡素体）</h2>
-          <span class="sec-sub" id="heroSummaryText">正在加载标准 34 动作四向 VWA 图集…</span>
+          <h2 class="sec-title">按需单角懒加载与 LRU(&le;2) 驻留切换（默认仅加载 #597 绯丝 · 彻底停用 10 角色全量预加载）</h2>
+          <span class="sec-sub" id="heroSummaryText">正在按需加载当前选中角色四向 VWA 图集…</span>
         </div>
         <div class="hero-strip" id="heroStrip"></div>
+      </section>
+
+      <section class="card-panel" id="seamChainPanel" style="border-color:rgba(94,234,212,0.65)">
+        <div class="sec-head">
+          <h2 class="sec-title">🔗 连续动作衔接实测播放器（逐帧检验动作入口 / 出口双脚前后步距与像素连续性）</h2>
+          <span class="sec-sub" id="seamChainSub">实测读取当前解码图集与骨骼关节真值（零硬编码）</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <button class="pill-btn active" data-chain-id="getup_combat" type="button">① 受击倒地→23起身→10战斗待机→开火移动→09收枪→01站立</button>
+            <button class="pill-btn" data-chain-id="daily_tiers" type="button">② 01站立→慢走→常走→小跑→疾跑→06急停→01站立</button>
+            <button class="pill-btn" data-chain-id="turn_equip_dodge" type="button">③ 01站立→07转身→08拔枪→10待机→15闪避→10待机</button>
+            <button class="pill-btn" data-chain-id="hits_air_recover" type="button">④ 10待机→16轻受击→17重受击→18击飞→24受身→10待机</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <button class="pill-btn" id="btnJumpGetUpSeam" type="button" style="border-color:rgba(246,201,120,0.75);color:#f6c978">🎯 定格 23起身[末帧]→10待机[首帧]</button>
+            <button class="pill-btn" id="btnChainPrev" type="button">◀ 上一帧</button>
+            <button class="pill-btn" id="btnChainPause" type="button">⏸ 暂停串联</button>
+            <button class="pill-btn" id="btnChainNext" type="button">下一帧 ▶</button>
+          </div>
+        </div>
+        <div class="seam-layout">
+          <div class="seam-stage-col">
+            <div class="seam-stage" id="seamStageWrap">
+              <canvas id="seamChainCanvas" width="460" height="214"></canvas>
+            </div>
+            <div class="seam-breadcrumb" id="seamBreadcrumb"></div>
+          </div>
+          <div class="seam-table" id="seamAuditTable">正在计算当前角色入口/出口步距与像素连续性…</div>
+        </div>
+      </section>
+
+      <section class="card-panel" style="border-color:rgba(56,189,248,0.55)">
+        <div class="sec-head">
+          <h2 class="sec-title">上半身真枪战术姿态接入 &amp; 上下身分离跑射联动台（08 拔枪 → 10 持枪戒备待机 → 11–14 持枪战术移动 → 09 收枪）</h2>
+          <span class="sec-sub">紧凑持枪戒备步距（~18cm 前后步距 · 双脚世界空间锁死）+ C-Clamp 真枪上身</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px">
+          <a href="./split-body-630-review.html?hero=597" style="text-decoration:none;padding:9px 11px;border-radius:9px;border:1px solid rgba(56,189,248,0.75);background:rgba(56,189,248,0.12);color:#eef3fb;display:flex;flex-direction:column;gap:3px">
+            <span style="font-size:12.5px;font-weight:800;color:#7dd3fc">🔫 上下身分离 · 边跑边开枪实时合成台 →</span>
+            <span style="font-size:11px;color:#c9d5e8">split-body-630-review.html?hero=597 · 6下肢 × 8真枪上身 × 32向 Z8 深度合成</span>
+          </a>
+          <a href="./mocap-lab.html?rig=zzz_593" style="text-decoration:none;padding:9px 11px;border-radius:9px;border:1px solid rgba(94,234,212,0.75);background:rgba(94,234,212,0.11);color:#eef3fb;display:flex;flex-direction:column;gap:3px">
+            <span style="font-size:12.5px;font-weight:800;color:#5eead4">🦴 3D白模 × 跟随朝向像素 × 动作&amp;枪械组合台 →</span>
+            <span style="font-size:11px;color:#c9d5e8">mocap-lab.html?rig=zzz_593 · 实时三维白模骨骼与像素枪械朝向联动</span>
+          </a>
+          <a href="./grip-lab.html?rig=zzz_593" style="text-decoration:none;padding:9px 11px;border-radius:9px;border:1px solid rgba(246,201,120,0.75);background:rgba(246,201,120,0.11);color:#eef3fb;display:flex;flex-direction:column;gap:3px">
+            <span style="font-size:12.5px;font-weight:800;color:#f6c978">🎯 7大枪械握姿 × 5档上半身后坐力台 →</span>
+            <span style="font-size:11px;color:#c9d5e8">grip-lab.html?rig=zzz_593 · C-Clamp 步枪 / 双手手枪 / 肩扛 / 提把全握姿矩阵</span>
+          </a>
+        </div>
+        <div class="tier-grid" id="firearmCombatGrid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"></div>
       </section>
 
       <section class="card-panel" style="border-color:rgba(94,234,212,0.45)">
         <div class="sec-head">
           <h2 class="sec-title">零遮挡四向同屏放大检视（下 正面 d=0 · 右 横向 d=4 · 上 背面 d=8 · 左 横向 d=12）</h2>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <button class="pill-btn" data-quad-clip="combat_idle" type="button">10 持枪戒备 (查马步/枪姿)</button>
+            <button class="pill-btn" data-quad-clip="idle" type="button">01 自然站立 (查衣摆避手/接地)</button>
+            <button class="pill-btn" data-quad-clip="pivot" type="button">07 原地转身 (查碎步防冰箱)</button>
             <button class="pill-btn" data-quad-clip="walk" type="button">03 正常行走 (查抱手)</button>
             <button class="pill-btn" data-quad-clip="sprint" type="button">05 疾跑 (查侧跑肘角)</button>
-            <button class="pill-btn" data-quad-clip="jog" type="button">04 小跑</button>
-            <button class="pill-btn" data-quad-clip="stroll" type="button">02 慢走</button>
-            <button class="pill-btn" data-quad-clip="idle" type="button">01 待机</button>
             <select id="quadActionSelect" class="pill-btn" style="padding:5px 8px"></select>
           </div>
         </div>
@@ -446,7 +601,7 @@
 
       <section class="card-panel">
         <div class="sec-head">
-          <h2 class="sec-title">一、四档真实移动同屏对比（严禁仅改播放倍速：步幅 / 抬膝 / 前倾角均来自独立骨骼母片）</h2>
+          <h2 class="sec-title">一、四档真实移动同屏对比（步幅 / 抬膝 / 前倾角均来自独立骨骼母片实测）</h2>
           <span class="sec-sub">02 慢走 Stroll · 03 正常行走 Walk · 04 小跑 Jog · 05 疾跑 Sprint</span>
         </div>
         <div class="tier-grid" id="tierGrid"></div>
@@ -454,8 +609,8 @@
 
       <section class="card-panel">
         <div class="sec-head">
-          <h2 class="sec-title">四、受击与物理抛物线状态机沙盒（10 项公共能力 · 彻底根治 #597 横着悬空 / 重复倒地 / 重复起身）</h2>
-          <span class="sec-sub">空中轨迹 100% 归物理抛物线 z(t)，人物姿态 100% 归骨骼动画（精灵内烘焙悬空 = 0mm）</span>
+          <h2 class="sec-title">四、受击与物理抛物线状态机沙盒（正面右侧来袭 → 向左后方击退撞墙反弹 → 弹地平躺 → 起身无缝回持枪戒备）</h2>
+          <span class="sec-sub">空中轨迹由物理抛物线 z(t) 驱动，精灵内烘焙悬空实测见下方遥测</span>
         </div>
         <div class="sandbox-layout">
           <div class="arena-stage" id="arenaStage">
@@ -479,8 +634,8 @@
 
       <section class="card-panel">
         <div class="sec-head">
-          <h2 class="sec-title">二 & 五、边移动边战斗三轴解耦（移动 × 身体朝向 × 视线）与城市多高度手部目标 IK</h2>
-          <span class="sec-sub">人体关节硬约束：腰胸扭转 &le; 45° · 头颈转向 &le; 60° · 双侧肘角 ∈ [25°, 162°]</span>
+          <h2 class="sec-title">二 &amp; 五、边移动边战斗三轴解耦（移动 × 身体朝向 × 视线）与城市多高度手部目标 IK</h2>
+          <span class="sec-sub">人体关节约束解算器：腰胸扭转 &le; 45° · 头颈转向 &le; 60° · 双侧肘角 ∈ [25°, 162°]</span>
         </div>
         <div class="dof-grid">
           <div class="slider-box">
@@ -522,7 +677,7 @@
       <section class="card-panel">
         <div class="sec-head">
           <h2 class="sec-title">全量 34 项非攻击标准动作逐帧检视（01–34）</h2>
-          <span class="sec-sub">100% 无黑边（0% #000000 · BT.601 L &ge; 42 · &le; 15 色 · 1x1 Zero-Mixels）</span>
+          <span class="sec-sub" id="all34HonestSub">正在统计当前角色解码色板与帧数据…</span>
         </div>
         <div class="cat-row" id="catFilterRow"></div>
         <div class="action-grid" id="actionGrid"></div>
@@ -566,14 +721,14 @@
           { slot: 4,  id: 'jog',                 zh: '小跑',       en: 'Jog',             cat: 'daily_locomotion',      shared: true,  req: '曲肘、身体轻微前倾' },
           { slot: 5,  id: 'sprint',              zh: '疾跑',       en: 'Sprint',          cat: 'daily_locomotion',      shared: true,  req: '大步幅、高抬腿、明显前倾' },
           { slot: 6,  id: 'brake',               zh: '急停',       en: 'Brake',           cat: 'daily_locomotion',      shared: true,  req: '重心下沉、惯性缓冲' },
-          { slot: 7,  id: 'pivot',               zh: '原地转身',   en: 'Pivot',           cat: 'daily_locomotion',      shared: true,  req: '脚步调整、身体跟随转向' },
-          { slot: 8,  id: 'equip_prop',          zh: '取出器物',   en: 'Equip Prop',      cat: 'combat_locomotion',     shared: true,  req: '从日常空手进入战斗持物' },
-          { slot: 9,  id: 'holster_prop',        zh: '收起器物',   en: 'Holster Prop',    cat: 'combat_locomotion',     shared: true,  req: '从战斗持物恢复日常自然垂手' },
-          { slot: 10, id: 'combat_idle',         zh: '战斗待机',   en: 'Combat Idle',     cat: 'combat_locomotion',     shared: true,  req: '保持戒备、略微降低重心' },
-          { slot: 11, id: 'combat_move_fwd',     zh: '战斗前进',   en: 'Combat Forward',  cat: 'combat_locomotion',     shared: true,  req: '保持面朝目标推进' },
-          { slot: 12, id: 'combat_move_bwd',     zh: '战斗后退',   en: 'Combat Backward', cat: 'combat_locomotion',     shared: true,  req: '面朝目标向后退步移动' },
-          { slot: 13, id: 'combat_strafe_left',  zh: '左侧移动',   en: 'Strafe Left',     cat: 'combat_locomotion',     shared: true,  req: '保持上身朝向向左侧移' },
-          { slot: 14, id: 'combat_strafe_right', zh: '右侧移动',   en: 'Strafe Right',    cat: 'combat_locomotion',     shared: true,  req: '保持上身朝向向右侧移' },
+          { slot: 7,  id: 'pivot',               zh: '原地转身',   en: 'Pivot',           cat: 'daily_locomotion',      shared: true,  req: '头胸先导28°+双脚交替碎步扎稳(零90°冰箱跳变)' },
+          { slot: 8,  id: 'equip_prop',          zh: '拔枪举枪',   en: 'Equip Firearm',   cat: 'combat_locomotion',     shared: true,  req: '从日常空手拔枪抵肩进入持枪戒备' },
+          { slot: 9,  id: 'holster_prop',        zh: '收枪归位',   en: 'Holster Firearm', cat: 'combat_locomotion',     shared: true,  req: '从持枪戒备收枪归位恢复自然站立' },
+          { slot: 10, id: 'combat_idle',         zh: '战斗待机',   en: 'Combat Idle',     cat: 'combat_locomotion',     shared: true,  req: '现代双手持枪战术戒备·双脚世界空间锁死0滑步' },
+          { slot: 11, id: 'combat_move_fwd',     zh: '持枪前进',   en: 'Combat Forward',  cat: 'combat_locomotion',     shared: true,  req: '上半身稳定持枪瞄准·下肢向目标推进' },
+          { slot: 12, id: 'combat_move_bwd',     zh: '持枪后退',   en: 'Combat Backward', cat: 'combat_locomotion',     shared: true,  req: '上半身稳定持枪瞄准·下肢向后退步' },
+          { slot: 13, id: 'combat_strafe_left',  zh: '持枪左移',   en: 'Strafe Left',     cat: 'combat_locomotion',     shared: true,  req: '上半身持枪锁敌·下肢向左侧移' },
+          { slot: 14, id: 'combat_strafe_right', zh: '持枪右移',   en: 'Strafe Right',    cat: 'combat_locomotion',     shared: true,  req: '上半身持枪锁敌·下肢向右侧移' },
           { slot: 15, id: 'directional_dodge',   zh: '定向闪避',   en: 'Dodge',           cat: 'active_dodge',          shared: true,  req: '明确起步、位移、落脚、恢复' },
           { slot: 16, id: 'hit_light',           zh: '轻受击',     en: 'Hit',             cat: 'hit_physics_feedback',  shared: true,  req: '局部震动，不轻易打断行动' },
           { slot: 17, id: 'stagger',             zh: '重受击',     en: 'Stagger',         cat: 'hit_physics_feedback',  shared: true,  req: '身体折腰、失衡、打断行动' },
@@ -649,13 +804,13 @@
 
           let rp = 44;
           const palette15 = [];
-          let minLuma = 255, deadBlack = 0;
+          let paletteMinLuma = 255, paletteDeadBlack = 0;
           for (let i = 0; i < 15; i++) {
             const r = bytes[rp++], g = bytes[rp++], b = bytes[rp++];
             palette15.push([r, g, b]);
-            if (r === 0 && g === 0 && b === 0) deadBlack++;
+            if (r === 0 && g === 0 && b === 0) paletteDeadBlack++;
             const lum = bt601Luma(r, g, b);
-            if (lum < minLuma) minLuma = lum;
+            if (lum < paletteMinLuma) paletteMinLuma = lum;
           }
           const groupCount = bytes[rp++];
           rp += groupCount * 4;
@@ -701,26 +856,29 @@
             pal32[p] = IS_LE ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 255) >>> 0;
           }
 
-          // Pre-decode ALL stored frames ONCE at load time onto an IMMUTABLE static sprite-sheet canvas (<= 4096x4096, HC-07).
-          // NEVER mutating a shared offscreen canvas during rAF completely eliminates macOS Metal/WebKit GPU IOSurface flickering!
-          const sheetCols = Math.max(1, Math.min(16, Math.floor(4096 / cellW)));
-          const sheetRows = Math.max(1, Math.ceil(totalStoredFrames / sheetCols));
-          const sheetW = sheetCols * cellW;
-          const sheetH = sheetRows * cellH;
-          if (sheetW > 4096 || sheetH > 4096) {
-            throw new Error(`Sheet ${sheetW}x${sheetH} exceeds 4096x4096 iOS/macOS GPU guard`);
-          }
-          const sheetCanvas = document.createElement('canvas');
-          sheetCanvas.width = sheetW;
-          sheetCanvas.height = sheetH;
-          const sheetCtx = sheetCanvas.getContext('2d');
-          sheetCtx.imageSmoothingEnabled = false;
+          // Tight-BBox Shelf Packer (eliminates ~75% transparent padding -> ~4.5 MiB/dir instead of ~22.4 MiB/dir, <= 4096x4096 HC-07!)
+          const packShelf = (targetW) => {
+            const rects = new Array(totalStoredFrames);
+            let cx = 0, cy = 0, rowH = 0;
+            for (let c = 0; c < clips.length; c++) {
+              const cm = clips[c];
+              let maxClipW = 0, maxClipH = 0;
+              // Note: XOR-delta frames inside a clip can modify pixels outside fm.bbox if previous frame had pixels;
+              // compute each decoded frame's true union opaque bbox during sequential decode!
+              void maxClipW; void maxClipH;
+            }
+            for (let i = 0; i < totalStoredFrames; i++) {
+              rects[i] = null;
+            }
+            return { rects, cx, cy, rowH, targetW };
+          };
+          void packShelf;
 
-          const rowBandImg = sheetCtx.createImageData(sheetW, cellH);
-          const rowBand32 = new Uint32Array(rowBandImg.data.buffer);
+          // Pass 1: Sequential RLE6/XOR decode to find exact per-frame tight opaque bounds (handles XOR-delta carry-over 100% losslessly!)
           const scr = new Uint8Array(cellW * cellH);
-          let curRow = 0;
-          rowBand32.fill(0);
+          const tightBoxes = new Array(totalStoredFrames);
+          const usedSlotMask = new Uint16Array(16);
+          let deadBlackPixels = 0;
 
           for (let c = 0; c < clips.length; c++) {
             const cm = clips[c];
@@ -732,31 +890,148 @@
               if (fm.bboxW > 0 && fm.bboxH > 0) {
                 decodeRle6RectInto(payload, fm.payloadOffset, fm.payloadLen, scr, cellW, fm.bboxX, fm.bboxY, fm.bboxW, fm.bboxH, fm.isXorDelta);
               }
-              const targetRow = Math.floor(globalIdx / sheetCols);
-              const targetCol = globalIdx % sheetCols;
-              if (targetRow !== curRow) {
-                sheetCtx.putImageData(rowBandImg, 0, curRow * cellH);
-                rowBand32.fill(0);
-                curRow = targetRow;
-              }
-              const xOff = targetCol * cellW;
+              let minX = cellW, minY = cellH, maxX = -1, maxY = -1;
               for (let y = 0; y < cellH; y++) {
-                const srcRowOff = y * cellW;
-                const dstRowOff = y * sheetW + xOff;
+                const rowOff = y * cellW;
                 for (let x = 0; x < cellW; x++) {
-                  const px = scr[srcRowOff + x];
-                  if (px !== 0) rowBand32[dstRowOff + x] = pal32[px];
+                  const px = scr[rowOff + x];
+                  if (px !== 0) {
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                    const slot = px & 0x0f;
+                    if (slot >= 1 && slot <= 15) {
+                      usedSlotMask[slot] = 1;
+                      const rgb = palette15[slot - 1];
+                      if (rgb[0] === 0 && rgb[1] === 0 && rgb[2] === 0) deadBlackPixels++;
+                    }
+                  }
+                }
+              }
+              if (maxX >= minX && maxY >= minY) {
+                tightBoxes[globalIdx] = { bx: minX, by: minY, bw: maxX - minX + 1, bh: maxY - minY + 1 };
+              } else {
+                tightBoxes[globalIdx] = { bx: 0, by: 0, bw: 0, bh: 0 };
+              }
+            }
+          }
+
+          let usedColorCount = 0;
+          let minUsedLuma = 255;
+          const distinctRgb = new Set();
+          for (let s = 1; s <= 15; s++) {
+            if (!usedSlotMask[s]) continue;
+            const [r, g, b] = palette15[s - 1];
+            distinctRgb.add(`${r},${g},${b}`);
+            const lum = bt601Luma(r, g, b);
+            if (lum < minUsedLuma) minUsedLuma = lum;
+          }
+          usedColorCount = distinctRgb.size;
+          if (usedColorCount === 0) minUsedLuma = paletteMinLuma;
+
+          const layoutShelves = (sheetW) => {
+            const rects = new Array(totalStoredFrames);
+            let cx = 0, cy = 0, rowH = 0;
+            for (let i = 0; i < totalStoredFrames; i++) {
+              const tb = tightBoxes[i];
+              if (tb.bw <= 0 || tb.bh <= 0) {
+                rects[i] = { sx: 0, sy: 0, bx: 0, by: 0, bw: 0, bh: 0 };
+                continue;
+              }
+              if (cx > 0 && cx + tb.bw > sheetW) {
+                cy += rowH + 1;
+                cx = 0;
+                rowH = 0;
+              }
+              rects[i] = { sx: cx, sy: cy, bx: tb.bx, by: tb.by, bw: tb.bw, bh: tb.bh };
+              cx += tb.bw + 1;
+              if (tb.bh > rowH) rowH = tb.bh;
+            }
+            return { sheetW, sheetH: Math.max(1, cy + rowH), rects };
+          };
+
+          let layout = layoutShelves(1024);
+          if (layout.sheetH > 4096) layout = layoutShelves(2048);
+          if (layout.sheetW > 4096 || layout.sheetH > 4096) {
+            throw new Error(`Sheet ${layout.sheetW}x${layout.sheetH} exceeds 4096x4096 iOS/macOS GPU guard`);
+          }
+
+          const { sheetW, sheetH, rects: frameRects } = layout;
+          const sheetCanvas = document.createElement('canvas');
+          sheetCanvas.width = sheetW;
+          sheetCanvas.height = sheetH;
+          const sheetCtx = sheetCanvas.getContext('2d');
+          sheetCtx.imageSmoothingEnabled = false;
+
+          // Pass 2: Blit tight rectangles in <= 512px vertical bands (HC-07 streamed band upload!)
+          const fullRgba32 = new Uint32Array(sheetW * sheetH);
+          for (let c = 0; c < clips.length; c++) {
+            const cm = clips[c];
+            scr.fill(0);
+            for (let f = 0; f < cm.frameCount; f++) {
+              const globalIdx = cm.firstFrameIndex + f;
+              const fm = frames[globalIdx];
+              if (!fm.isXorDelta) scr.fill(0);
+              if (fm.bboxW > 0 && fm.bboxH > 0) {
+                decodeRle6RectInto(payload, fm.payloadOffset, fm.payloadLen, scr, cellW, fm.bboxX, fm.bboxY, fm.bboxW, fm.bboxH, fm.isXorDelta);
+              }
+              const rc = frameRects[globalIdx];
+              if (rc.bw <= 0 || rc.bh <= 0) continue;
+              for (let y = 0; y < rc.bh; y++) {
+                const srcOff = (rc.by + y) * cellW + rc.bx;
+                const dstOff = (rc.sy + y) * sheetW + rc.sx;
+                for (let x = 0; x < rc.bw; x++) {
+                  const px = scr[srcOff + x];
+                  if (px !== 0) fullRgba32[dstOff + x] = pal32[px];
                 }
               }
             }
           }
-          sheetCtx.putImageData(rowBandImg, 0, curRow * cellH);
+          const bandMaxH = 512;
+          for (let y0 = 0; y0 < sheetH; y0 += bandMaxH) {
+            const bh = Math.min(bandMaxH, sheetH - y0);
+            const bandImg = sheetCtx.createImageData(sheetW, bh);
+            new Uint32Array(bandImg.data.buffer).set(fullRgba32.subarray(y0 * sheetW, (y0 + bh) * sheetW));
+            sheetCtx.putImageData(bandImg, 0, y0);
+          }
+
+          // Fast on-demand single-frame RLE6 decoder for zero-getImageData pixel seam auditing!
+          function decodeClipFrameIndexed(clipName, frameIdx) {
+            const cm = clipByName.get(clipName);
+            if (!cm || cm.frameCount <= 0) return null;
+            const targetF = ((frameIdx % cm.frameCount) + cm.frameCount) % cm.frameCount;
+            const out = new Uint8Array(cellW * cellH);
+            for (let f = 0; f <= targetF; f++) {
+              const fm = frames[cm.firstFrameIndex + f];
+              if (!fm.isXorDelta) out.fill(0);
+              if (fm.bboxW > 0 && fm.bboxH > 0) {
+                decodeRle6RectInto(payload, fm.payloadOffset, fm.payloadLen, out, cellW, fm.bboxX, fm.bboxY, fm.bboxW, fm.bboxH, fm.isXorDelta);
+              }
+            }
+            return out;
+          }
 
           return {
             uid: `${expectedChecksum.toString(16)}_${cellW}x${cellH}`,
-            cellW, cellH, pivotX, pivotY, minLuma, deadBlack,
-            clips, clipByName, totalStoredFrames,
-            sheetCanvas, sheetCols, sheetRows,
+            cellW,
+            cellH,
+            pivotX,
+            pivotY,
+            minLuma: minUsedLuma,
+            paletteMinLuma,
+            deadBlack: paletteDeadBlack,
+            deadBlackPixels,
+            usedColorCount,
+            clips,
+            clipByName,
+            totalStoredFrames,
+            sheetCanvas,
+            sheetW,
+            sheetH,
+            frameRects,
+            payload,
+            decodeClipFrameIndexed,
           };
         }
 
@@ -802,13 +1077,13 @@
         }
 
         function resolveSheetCellRect(atlas, clipName, frameIdx) {
+          if (!atlas || !atlas.sheetCanvas) return null;
           const clip = atlas.clipByName.get(clipName);
           if (!clip || clip.frameCount <= 0) return null;
           const f = ((frameIdx % clip.frameCount) + clip.frameCount) % clip.frameCount;
           const globalIdx = clip.firstFrameIndex + f;
-          const col = globalIdx % atlas.sheetCols;
-          const row = Math.floor(globalIdx / atlas.sheetCols);
-          return { sx: col * atlas.cellW, sy: row * atlas.cellH, f };
+          const rc = atlas.frameRects[globalIdx];
+          return { ...rc, f };
         }
 
         function drawAtlasCell(atlas, clipName, frameIdx, targetCanvas, lightBg) {
@@ -828,29 +1103,257 @@
           ctx.clearRect(0, 0, atlas.cellW, atlas.cellH);
           ctx.fillStyle = lightBg ? 'rgba(92, 80, 66, 0.42)' : 'rgba(94, 234, 212, 0.32)';
           ctx.fillRect(0, atlas.pivotY, atlas.cellW, 1);
-          ctx.drawImage(atlas.sheetCanvas, rect.sx, rect.sy, atlas.cellW, atlas.cellH, 0, 0, atlas.cellW, atlas.cellH);
+          if (rect.bw > 0 && rect.bh > 0) {
+            ctx.drawImage(atlas.sheetCanvas, rect.sx, rect.sy, rect.bw, rect.bh, rect.bx, rect.by, rect.bw, rect.bh);
+          }
         }
 
-        // State
+        // =====================================================================
+        // Lazy On-Demand Bounded 2-Hero LRU Cache (< 35 MiB Uncompressed Canvas Storage!)
+        // Default hero = `?hero=597` (ZERO 10-hero preload!).
+        // Evicted canvases are zeroed (`.width = 0; .height = 0`) & buffers freed immediately.
+        // =====================================================================
+        const MAX_LRU_HEROES = 2;
         const urlParams = new URLSearchParams(window.location.search);
         const requestedHeroId = Number(urlParams.get('hero') || 0);
         const heroPackCache = new Map();
         const loadingPromises = new Map();
-        let activeHeroId = HERO_ROSTER.some((h) => h.id === requestedHeroId) ? requestedHeroId : 593;
-        let lastNonWhitemodelHeroId = activeHeroId === 593 || activeHeroId === 508 ? 630 : activeHeroId;
+        let lruEvictionCount = 0;
+        let lastLoadDurationMs = 0;
+        let lastLoadedVwaBytes = 0;
+        let activeHeroId = HERO_ROSTER.some((h) => h.id === requestedHeroId) ? requestedHeroId : 597;
+        let lastNonWhitemodelHeroId = activeHeroId === 593 || activeHeroId === 508 ? 597 : activeHeroId;
         const initDir = urlParams.get('dir');
         let activeDirKey = ['d0', 'd4', 'd8', 'd12'].includes(initDir) ? initDir : 'd4';
-        let quadActiveClip = urlParams.get('clip') || 'walk';
+        let quadActiveClip = urlParams.get('clip') || 'combat_idle';
         let activeCategory = 'all';
         let speedMul = 1.0;
         let paused = false;
         let manualStepOffset = 0;
         let lightBg = urlParams.get('bg') === 'light';
         let elapsedMs = 0;
-        const SESSION_BUST = 'v=20261225_std34_4dir';
+        const SESSION_BUST = 'v=20261225_std34_seam_lru_v3';
+
+        function disposeSingleAtlas(atlas) {
+          if (!atlas) return;
+          if (atlas.sheetCanvas) {
+            atlas.sheetCanvas.width = 0;
+            atlas.sheetCanvas.height = 0;
+            atlas.sheetCanvas = null;
+          }
+          if (atlas.imageBitmap && typeof atlas.imageBitmap.close === 'function') {
+            atlas.imageBitmap.close();
+            atlas.imageBitmap = null;
+          }
+          atlas.payload = null;
+          atlas.frameRects = null;
+        }
+
+        function compactInactiveBundle(bundle) {
+          if (!bundle) return;
+          // Keep `d4` + compact `rawVwaBytes` (~0.55 MiB) on the 2nd LRU hero while freeing its 3 secondary direction canvases!
+          for (const k of ['d0', 'd8', 'd12']) {
+            if (bundle[k] && bundle[k] !== bundle.d4) {
+              disposeSingleAtlas(bundle[k]);
+              bundle[k] = null;
+            }
+          }
+        }
+
+        function hydrateActiveBundleDirections(bundle) {
+          if (!bundle || !bundle.rawVwaBytes) return;
+          if (!bundle.d4 || !bundle.d4.sheetCanvas) {
+            bundle.d4 = decodeVwaAtlas(bundle.rawVwaBytes.d4);
+          }
+          if (!bundle.d0 || !bundle.d0.sheetCanvas) {
+            bundle.d0 = decodeVwaAtlas(bundle.rawVwaBytes.d0);
+          }
+          if (bundle.rawVwaBytes.d8) {
+            if (!bundle.d8 || !bundle.d8.sheetCanvas) bundle.d8 = decodeVwaAtlas(bundle.rawVwaBytes.d8);
+          } else {
+            bundle.d8 = bundle.d0;
+          }
+          if (bundle.rawVwaBytes.d12) {
+            if (!bundle.d12 || !bundle.d12.sheetCanvas) bundle.d12 = decodeVwaAtlas(bundle.rawVwaBytes.d12);
+          } else {
+            bundle.d12 = bundle.d4;
+          }
+        }
+
+        function disposeHeroBundle(bundle) {
+          if (!bundle) return;
+          const seen = new Set();
+          for (const k of ['d0', 'd4', 'd8', 'd12']) {
+            const a = bundle[k];
+            if (a && !seen.has(a)) {
+              seen.add(a);
+              disposeSingleAtlas(a);
+            }
+            bundle[k] = null;
+          }
+          bundle.rawVwaBytes = null;
+          bundle.seamReport = null;
+        }
+
+        function promoteAndEnforceLru(heroId, bundle) {
+          if (heroPackCache.has(heroId)) heroPackCache.delete(heroId);
+          // Compact any other resident hero before inserting active hero at MRU tail
+          for (const [, other] of heroPackCache.entries()) {
+            compactInactiveBundle(other);
+          }
+          heroPackCache.set(heroId, bundle);
+          while (heroPackCache.size > MAX_LRU_HEROES) {
+            const oldestId = heroPackCache.keys().next().value;
+            const oldestBundle = heroPackCache.get(oldestId);
+            disposeHeroBundle(oldestBundle);
+            heroPackCache.delete(oldestId);
+            lruEvictionCount++;
+          }
+        }
+
+        function computeLiveMemoryBreakdown() {
+          const seenSheets = new Set();
+          let offscreenCanvasBytes = 0;
+          let rawVwaBufferBytes = 0;
+          for (const [, b] of heroPackCache.entries()) {
+            if (b.rawVwaBytes) {
+              for (const u8 of Object.values(b.rawVwaBytes)) {
+                if (u8) rawVwaBufferBytes += u8.byteLength;
+              }
+            }
+            for (const k of ['d0', 'd4', 'd8', 'd12']) {
+              const a = b[k];
+              if (a && a.sheetCanvas && !seenSheets.has(a.sheetCanvas)) {
+                seenSheets.add(a.sheetCanvas);
+                offscreenCanvasBytes += a.sheetCanvas.width * a.sheetCanvas.height * 4;
+                if (a.payload) rawVwaBufferBytes += a.payload.byteLength;
+              }
+            }
+          }
+          let domCanvasBytes = 0;
+          for (const cv of document.querySelectorAll('canvas')) {
+            domCanvasBytes += cv.width * cv.height * 4;
+          }
+          const totalBytes = offscreenCanvasBytes + domCanvasBytes + rawVwaBufferBytes;
+          return {
+            offscreenMiB: +(offscreenCanvasBytes / (1024 * 1024)).toFixed(2),
+            domCanvasMiB: +(domCanvasBytes / (1024 * 1024)).toFixed(2),
+            rawVwaMiB: +(rawVwaBufferBytes / (1024 * 1024)).toFixed(2),
+            totalMiB: +(totalBytes / (1024 * 1024)).toFixed(2),
+            totalBytes,
+            residentHeroCount: heroPackCache.size,
+            maxLruHeroes: MAX_LRU_HEROES,
+            lruHeroIds: [...heroPackCache.keys()],
+            lruEvictionCount,
+          };
+        }
+
+        // Honest Browser-Side 3D Ankle & Decoded Pixel Seam Continuity Auditor (zero hardcoded values!)
+        function computeHonestLiveSeamReport(bundle) {
+          if (!bundle || !bundle.manifest || !bundle.d4) return null;
+          if (bundle.seamReport) return bundle.seamReport;
+          const mf = bundle.manifest;
+          const atlas = bundle.d4;
+          const calcFoot = (pf) => {
+            const aL = pf?.jointsM?.ankleL;
+            const aR = pf?.jointsM?.ankleR;
+            if (!aL || !aR) return { spread3dCm: NaN, foreAftZCm: NaN, aL: [0, 0, 0], aR: [0, 0, 0] };
+            return {
+              aL,
+              aR,
+              spread3dCm: +(Math.hypot(aL[0] - aR[0], aL[2] - aR[2]) * 100).toFixed(2),
+              foreAftZCm: +(Math.abs(aL[2] - aR[2]) * 100).toFixed(2),
+            };
+          };
+          const measureSoleSpan = (idxBuf) => {
+            if (!idxBuf) return 0;
+            let minX = 1e9, maxX = -1e9;
+            const y0 = Math.max(0, atlas.pivotY - 7);
+            const y1 = Math.min(atlas.cellH - 1, atlas.pivotY - 1);
+            for (let y = y0; y <= y1; y++) {
+              for (let x = 0; x < atlas.cellW; x++) {
+                if (idxBuf[y * atlas.cellW + x] !== 0) {
+                  if (x < minX) minX = x;
+                  if (x > maxX) maxX = x;
+                }
+              }
+            }
+            return maxX >= minX ? maxX - minX + 1 : 0;
+          };
+          const probePair = (id, labelZh, clipA, idxA, clipB, idxB) => {
+            const cA = mf.clips?.[clipA];
+            const cB = mf.clips?.[clipB];
+            if (!cA || !cB) return null;
+            const fA = idxA < 0 ? cA.frameCount + idxA : idxA;
+            const fB = idxB < 0 ? cB.frameCount + idxB : idxB;
+            const mA = calcFoot(cA.perFrame?.[fA]);
+            const mB = calcFoot(cB.perFrame?.[fB]);
+            const deltaZCm = +Math.abs(mA.foreAftZCm - mB.foreAftZCm).toFixed(2);
+            const delta3dCm = +Math.abs(mA.spread3dCm - mB.spread3dCm).toFixed(2);
+            const bufA = atlas.decodeClipFrameIndexed(clipA, fA);
+            const bufB = atlas.decodeClipFrameIndexed(clipB, fB);
+            let diffPixelsD4 = 0;
+            if (bufA && bufB) {
+              for (let i = 0; i < bufA.length; i++) {
+                if (bufA[i] !== bufB[i]) diffPixelsD4++;
+              }
+            }
+            const soleA = measureSoleSpan(bufA);
+            const soleB = measureSoleSpan(bufB);
+            return {
+              id,
+              labelZh,
+              fromTag: `${clipA}[f${fA}]`,
+              toTag: `${clipB}[f${fB}]`,
+              fromZCm: mA.foreAftZCm,
+              toZCm: mB.foreAftZCm,
+              deltaZCm,
+              from3dCm: mA.spread3dCm,
+              to3dCm: mB.spread3dCm,
+              delta3dCm,
+              soleSpanPx: [soleA, soleB],
+              soleSpanDeltaPx: Math.abs(soleA - soleB),
+              diffPixelsD4,
+            };
+          };
+          const pairs = [
+            probePair('get_up_to_combat_idle', '23 起身[末] → 10 待机[0]', 'get_up', -1, 'combat_idle', 0),
+            probePair('equip_entry_from_idle', '01 站立[0] → 08 拔枪[0]', 'idle', 0, 'equip_prop', 0),
+            probePair('equip_exit_to_combat', '08 拔枪[末] → 10 待机[0]', 'equip_prop', -1, 'combat_idle', 0),
+            probePair('holster_exit_to_idle', '09 收枪[末] → 01 站立[0]', 'holster_prop', -1, 'idle', 0),
+            probePair('brake_exit_to_idle', '06 急停[末] → 01 站立[0]', 'brake', -1, 'idle', 0),
+            probePair('pivot_exit_to_idle', '07 转身[末] → 01 站立[0]', 'pivot', -1, 'idle', 0),
+            probePair('dodge_exit_to_combat', '15 闪避[末] → 10 待机[0]', 'directional_dodge', -1, 'combat_idle', 0),
+            probePair('hit_light_exit_to_combat', '16 轻受击[末] → 10 待机[0]', 'hit_light', -1, 'combat_idle', 0),
+            probePair('stagger_exit_to_combat', '17 重受击[末] → 10 待机[0]', 'stagger', -1, 'combat_idle', 0),
+            probePair('air_recovery_exit_to_combat', '24 受身[末] → 10 待机[0]', 'air_recovery', -1, 'combat_idle', 0),
+          ].filter(Boolean);
+          const getUpProgression = (mf.clips?.get_up?.perFrame || []).map((pf, fi) => ({
+            f: fi,
+            ...calcFoot(pf),
+          }));
+          const report = {
+            heroId: bundle.heroId,
+            combatIdle0ForeAftZCm: calcFoot(mf.clips?.combat_idle?.perFrame?.[0]).foreAftZCm,
+            combatIdle0Spread3dCm: calcFoot(mf.clips?.combat_idle?.perFrame?.[0]).spread3dCm,
+            getUpToCombatIdle: pairs[0] || null,
+            getUpProgression,
+            pairs,
+          };
+          bundle.seamReport = report;
+          return report;
+        }
 
         async function loadHeroBundle(heroId) {
-          if (heroPackCache.has(heroId)) return heroPackCache.get(heroId);
+          const t0 = performance.now();
+          if (heroPackCache.has(heroId)) {
+            const cached = heroPackCache.get(heroId);
+            hydrateActiveBundleDirections(cached);
+            promoteAndEnforceLru(heroId, cached);
+            computeHonestLiveSeamReport(cached);
+            lastLoadDurationMs = +(performance.now() - t0).toFixed(1);
+            return cached;
+          }
           if (loadingPromises.has(heroId)) return loadingPromises.get(heroId);
           const p = (async () => {
             const base = './assets/voidwalker/v2';
@@ -859,30 +1362,39 @@
             const manifest = await mfResp.json();
             const v0 = (manifest.packs?.d0?.sha256 || SESSION_BUST).slice(0, 12);
             const v4 = (manifest.packs?.d4?.sha256 || SESSION_BUST).slice(0, 12);
-            const fetchOptPack = async (packObj) => {
+            const fetchOptBytes = async (packObj) => {
               if (!packObj?.file) return null;
               const vv = (packObj.sha256 || SESSION_BUST).slice(0, 12);
               const r = await fetch(`${base}/${packObj.file}?v=${vv}`);
-              return r.ok ? decodeVwaAtlas(new Uint8Array(await r.arrayBuffer())) : null;
+              return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;
             };
-            const [b0, b4, d8Decoded, d12Decoded] = await Promise.all([
+            const [b0Buf, b4Buf, u8D8, u8D12] = await Promise.all([
               fetch(`${base}/${manifest.packs.d0.file}?v=${v0}`).then((r) => r.arrayBuffer()),
               fetch(`${base}/${manifest.packs.d4.file}?v=${v4}`).then((r) => r.arrayBuffer()),
-              fetchOptPack(manifest.packs?.d8),
-              fetchOptPack(manifest.packs?.d12),
+              fetchOptBytes(manifest.packs?.d8),
+              fetchOptBytes(manifest.packs?.d12),
             ]);
-            const d0 = decodeVwaAtlas(new Uint8Array(b0));
-            const d4 = decodeVwaAtlas(new Uint8Array(b4));
+            const u8D0 = new Uint8Array(b0Buf);
+            const u8D4 = new Uint8Array(b4Buf);
+            const d0 = decodeVwaAtlas(u8D0);
+            const d4 = decodeVwaAtlas(u8D4);
+            const d8 = u8D8 ? decodeVwaAtlas(u8D8) : d0;
+            const d12 = u8D12 ? decodeVwaAtlas(u8D12) : d4;
             const bundle = {
               heroId,
               manifest,
+              rawVwaBytes: { d0: u8D0, d4: u8D4, d8: u8D8, d12: u8D12 },
               d0,
               d4,
-              d8: d8Decoded || d0,
-              d12: d12Decoded || d4,
-              hasTrue4Dir: Boolean(d8Decoded && d12Decoded),
+              d8,
+              d12,
+              hasTrue4Dir: Boolean(u8D8 && u8D12),
+              seamReport: null,
             };
-            heroPackCache.set(heroId, bundle);
+            lastLoadedVwaBytes = u8D0.byteLength + u8D4.byteLength + (u8D8 ? u8D8.byteLength : 0) + (u8D12 ? u8D12.byteLength : 0);
+            promoteAndEnforceLru(heroId, bundle);
+            computeHonestLiveSeamReport(bundle);
+            lastLoadDurationMs = +(performance.now() - t0).toFixed(1);
             return bundle;
           })().finally(() => loadingPromises.delete(heroId));
           loadingPromises.set(heroId, p);
@@ -908,21 +1420,322 @@
           return fc - 1;
         }
 
+        // =====================================================================
+        // P0(c): Continuous Action Entry/Exit Seam Continuity Player
+        // =====================================================================
+        const CHAIN_PRESETS = {
+          getup_combat: {
+            id: 'getup_combat',
+            labelZh: '受击倒地 → 23起身 → 10战斗待机 → 开火移动 → 09收枪 → 01自然站立',
+            steps: [
+              { clipId: 'combat_idle', loops: 1 },
+              { clipId: 'knockdown', loops: 1, holdLastMs: 280 },
+              { clipId: 'get_up', loops: 1 },
+              { clipId: 'combat_idle', loops: 1 },
+              { clipId: 'combat_move_fwd', loops: 2 },
+              { clipId: 'holster_prop', loops: 1 },
+              { clipId: 'idle', loops: 1 },
+            ],
+          },
+          daily_tiers: {
+            id: 'daily_tiers',
+            labelZh: '01自然站立 → 02慢走 → 03常走 → 04小跑 → 05疾跑 → 06急停 → 01自然站立',
+            steps: [
+              { clipId: 'idle', loops: 1 },
+              { clipId: 'stroll', loops: 1 },
+              { clipId: 'walk', loops: 1 },
+              { clipId: 'jog', loops: 1 },
+              { clipId: 'sprint', loops: 1 },
+              { clipId: 'brake', loops: 1 },
+              { clipId: 'idle', loops: 1 },
+            ],
+          },
+          turn_equip_dodge: {
+            id: 'turn_equip_dodge',
+            labelZh: '01自然站立 → 07原地转身 → 08拔枪举枪 → 10战斗待机 → 15定向闪避 → 10战斗待机',
+            steps: [
+              { clipId: 'idle', loops: 1 },
+              { clipId: 'pivot', loops: 1 },
+              { clipId: 'equip_prop', loops: 1 },
+              { clipId: 'combat_idle', loops: 1 },
+              { clipId: 'directional_dodge', loops: 1 },
+              { clipId: 'combat_idle', loops: 1 },
+            ],
+          },
+          hits_air_recover: {
+            id: 'hits_air_recover',
+            labelZh: '10战斗待机 → 16轻受击 → 17重受击 → 18被击飞 → 24空中受身 → 10战斗待机',
+            steps: [
+              { clipId: 'combat_idle', loops: 1 },
+              { clipId: 'hit_light', loops: 1 },
+              { clipId: 'stagger', loops: 1 },
+              { clipId: 'launch', loops: 1 },
+              { clipId: 'air_recovery', loops: 1 },
+              { clipId: 'combat_idle', loops: 1 },
+            ],
+          },
+        };
+
+        const chainPlayer = {
+          chainId: 'getup_combat',
+          paused: false,
+          cursorIdx: 0,
+          frameElapsedMs: 0,
+          timeline: [],
+        };
+
+        function rebuildChainTimeline(mf) {
+          chainPlayer.timeline = [];
+          if (!mf || !mf.clips) return;
+          const preset = CHAIN_PRESETS[chainPlayer.chainId] || CHAIN_PRESETS.getup_combat;
+          preset.steps.forEach((st, stepIdx) => {
+            const cm = mf.clips[st.clipId];
+            const meta = STD34_META.find((m) => m.id === st.clipId);
+            if (!cm) return;
+            const reps = Math.max(1, st.loops || 1);
+            for (let r = 0; r < reps; r++) {
+              for (let f = 0; f < cm.frameCount; f++) {
+                let dur = cm.frameDurationsMs?.[f] || 95;
+                if (r === reps - 1 && f === cm.frameCount - 1 && st.holdLastMs) {
+                  dur += st.holdLastMs;
+                }
+                chainPlayer.timeline.push({
+                  stepIdx,
+                  clipId: st.clipId,
+                  slot: meta ? meta.slot : 0,
+                  zh: meta ? meta.zh : st.clipId,
+                  frame: f,
+                  frameCount: cm.frameCount,
+                  durationMs: dur,
+                  isExitFrame: r === reps - 1 && f === cm.frameCount - 1,
+                  isEntryFrame: r === 0 && f === 0,
+                });
+              }
+            }
+          });
+          if (chainPlayer.cursorIdx >= chainPlayer.timeline.length) {
+            chainPlayer.cursorIdx = 0;
+          }
+          renderChainBreadcrumb();
+        }
+
+        function stepChainPlayer(dtMs) {
+          const tl = chainPlayer.timeline;
+          if (!tl.length || chainPlayer.paused || paused) return;
+          chainPlayer.frameElapsedMs += dtMs;
+          while (tl.length > 0 && chainPlayer.frameElapsedMs >= tl[chainPlayer.cursorIdx].durationMs) {
+            chainPlayer.frameElapsedMs -= tl[chainPlayer.cursorIdx].durationMs;
+            chainPlayer.cursorIdx = (chainPlayer.cursorIdx + 1) % tl.length;
+          }
+        }
+
+        function stepChainFrameManual(delta) {
+          const tl = chainPlayer.timeline;
+          if (!tl.length) return;
+          chainPlayer.paused = true;
+          document.getElementById('btnChainPause')?.classList.add('active');
+          chainPlayer.frameElapsedMs = 0;
+          chainPlayer.cursorIdx = ((chainPlayer.cursorIdx + delta) % tl.length + tl.length) % tl.length;
+        }
+
+        function jumpToGetUpCombatSeam() {
+          const b = heroPackCache.get(activeHeroId);
+          if (chainPlayer.chainId !== 'getup_combat') {
+            chainPlayer.chainId = 'getup_combat';
+            for (const btn of document.querySelectorAll('[data-chain-id]')) {
+              btn.classList.toggle('active', btn.dataset.chainId === 'getup_combat');
+            }
+            if (b) rebuildChainTimeline(b.manifest);
+          }
+          const idx = chainPlayer.timeline.findIndex((t) => t.clipId === 'get_up' && t.isExitFrame);
+          if (idx >= 0) {
+            chainPlayer.paused = true;
+            document.getElementById('btnChainPause')?.classList.add('active');
+            chainPlayer.cursorIdx = idx;
+            chainPlayer.frameElapsedMs = 0;
+          }
+        }
+
+        const seamChainCanvas = document.getElementById('seamChainCanvas');
+        const seamBreadcrumbEl = document.getElementById('seamBreadcrumb');
+        const seamAuditTableEl = document.getElementById('seamAuditTable');
+        let lastBreadcrumbStep = -1;
+
+        function renderChainBreadcrumb() {
+          if (!seamBreadcrumbEl) return;
+          const preset = CHAIN_PRESETS[chainPlayer.chainId] || CHAIN_PRESETS.getup_combat;
+          const cur = chainPlayer.timeline[chainPlayer.cursorIdx];
+          lastBreadcrumbStep = cur ? cur.stepIdx : -1;
+          seamBreadcrumbEl.innerHTML = preset.steps
+            .map((st, idx) => {
+              const meta = STD34_META.find((m) => m.id === st.clipId);
+              const label = meta ? `${String(meta.slot).padStart(2, '0')} ${meta.zh}` : st.clipId;
+              const isAct = cur && cur.stepIdx === idx;
+              const frameTag = isAct ? ` [f${cur.frame + 1}/${cur.frameCount}]` : '';
+              return `<span class="seam-step-pill${isAct ? ' active' : ''}">${label}${frameTag}</span>`;
+            })
+            .join('<span style="color:var(--muted)">→</span>');
+        }
+
+        function renderChainStage(bundle) {
+          if (!seamChainCanvas || !bundle) return;
+          const tl = chainPlayer.timeline;
+          if (!tl.length) rebuildChainTimeline(bundle.manifest);
+          const cur = chainPlayer.timeline[chainPlayer.cursorIdx];
+          if (!cur) return;
+          if (cur.stepIdx !== lastBreadcrumbStep || chainPlayer.paused || paused) {
+            renderChainBreadcrumb();
+          }
+
+          const atlas = bundle[activeDirKey] || bundle.d4;
+          const ctx = seamChainCanvas.getContext('2d');
+          const W = seamChainCanvas.width, H = seamChainCanvas.height;
+          ctx.imageSmoothingEnabled = false;
+          ctx.fillStyle = lightBg ? '#e6e0d6' : '#161c2b';
+          ctx.fillRect(0, 0, W, H);
+
+          const groundY = 182;
+          ctx.fillStyle = lightBg ? '#c8bfb2' : '#232d42';
+          ctx.fillRect(0, groundY, W, H - groundY);
+          ctx.fillStyle = lightBg ? '#6e6254' : '#5eead4';
+          ctx.fillRect(16, groundY, W - 32, 2);
+
+          // Physical 10cm ground ruler ticks around center X=230 (1.72m = 112px -> ~32.56px/m at dsDiv=2; 1.4x zoom -> ~4.56px per 10cm)
+          const zoom = 1.4;
+          const dsDiv = bundle.manifest?.downsampleDiv || 2;
+          const pxPer10Cm = (65.116279 / dsDiv) * 0.10 * zoom;
+          const centerX = Math.round(W * 0.5);
+          ctx.fillStyle = lightBg ? 'rgba(70,60,48,0.55)' : 'rgba(125,211,252,0.42)';
+          for (let k = -8; k <= 8; k++) {
+            const tx = Math.round(centerX + k * pxPer10Cm);
+            const th = k === 0 ? 8 : (k % 2 === 0 ? 5 : 3);
+            ctx.fillRect(tx, groundY + 2, 1, th);
+          }
+
+          const liftPx = cur.clipId === 'launch' ? 28 * ((cur.frame + 1) / Math.max(1, cur.frameCount)) : 0;
+          const rect = resolveSheetCellRect(atlas, cur.clipId, cur.frame);
+          if (rect && rect.bw > 0 && rect.bh > 0) {
+            const dw = Math.round(rect.bw * zoom);
+            const dh = Math.round(rect.bh * zoom);
+            const dx = Math.round(centerX + (rect.bx - atlas.pivotX) * zoom);
+            const dy = Math.round(groundY - liftPx + (rect.by - atlas.pivotY) * zoom);
+            ctx.drawImage(atlas.sheetCanvas, rect.sx, rect.sy, rect.bw, rect.bh, dx, dy, dw, dh);
+          }
+
+          const pf = bundle.manifest?.clips?.[cur.clipId]?.perFrame?.[cur.frame];
+          const aL = pf?.jointsM?.ankleL;
+          const aR = pf?.jointsM?.ankleR;
+          const curZCm = aL && aR ? (Math.abs(aL[2] - aR[2]) * 100).toFixed(2) : '--';
+          const cur3dCm = aL && aR ? (Math.hypot(aL[0] - aR[0], aL[2] - aR[2]) * 100).toFixed(2) : '--';
+
+          ctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.fillStyle = lightBg ? '#1e293b' : '#eef3fb';
+          ctx.fillText(
+            `当前帧: ${String(cur.slot).padStart(2, '0')} ${cur.zh} [f${cur.frame + 1}/${cur.frameCount}] (${activeDirKey})`,
+            16,
+            20,
+          );
+          ctx.fillStyle = lightBg ? '#0f766e' : '#5eead4';
+          ctx.fillText(
+            `双脚前后距离 Z=${curZCm} cm · 3D总步距=${cur3dCm} cm ${cur.isExitFrame ? '· [出口末帧]' : (cur.isEntryFrame ? '· [入口首帧]' : '')}`,
+            16,
+            37,
+          );
+        }
+
+        function renderSeamAuditPanel(bundle) {
+          if (!seamAuditTableEl || !bundle) return;
+          const rep = computeHonestLiveSeamReport(bundle);
+          if (!rep) return;
+          const g = rep.getUpToCombatIdle;
+          const progHtml = rep.getUpProgression
+            .map((p) => `<span style="color:${p.f === rep.getUpProgression.length - 1 ? '#5eead4' : '#c9d5e8'}">f${p.f}:${p.foreAftZCm.toFixed(1)}cm</span>`)
+            .join(' → ');
+          const rowsHtml = rep.pairs
+            .map((p) => {
+              const ok = p.delta3dCm < 2.0 && p.deltaZCm < 2.0;
+              const col = ok ? '#5eead4' : '#fb7185';
+              return `
+                <div class="seam-kv">
+                  <span>${p.labelZh}</span>
+                  <strong style="color:${col}">Z ${p.fromZCm.toFixed(1)}→${p.toZCm.toFixed(1)}cm (Δ3D=${p.delta3dCm.toFixed(2)}cm · ${p.diffPixelsD4}px)</strong>
+                </div>
+              `;
+            })
+            .join('');
+          const subEl = document.getElementById('seamChainSub');
+          if (subEl && g) {
+            subEl.textContent = `10战斗待机[0] 前后步距=${rep.combatIdle0ForeAftZCm}cm (3D=${rep.combatIdle0Spread3dCm}cm) · 23起身[末]→10待机[0] ΔZ=${g.deltaZCm}cm / Δ3D=${g.delta3dCm}cm / d4像素差=${g.diffPixelsD4}px`;
+          }
+          seamAuditTableEl.innerHTML = `
+            <div><strong style="color:#f6c978">23 起身 (get_up) 8 帧迈步与重心调整前后步距轨迹:</strong><br>${progHtml} → <strong style="color:#5eead4">10待机[0]:${rep.combatIdle0ForeAftZCm.toFixed(1)}cm</strong></div>
+            <div class="seam-row-grid">${rowsHtml}</div>
+          `;
+        }
+
         // Build UI DOM
         const heroStripEl = document.getElementById('heroStrip');
+        const firearmGridEl = document.getElementById('firearmCombatGrid');
         const tierGridEl = document.getElementById('tierGrid');
         const catRowEl = document.getElementById('catFilterRow');
         const actionGridEl = document.getElementById('actionGrid');
         const summaryEl = document.getElementById('heroSummaryText');
+        const all34HonestSubEl = document.getElementById('all34HonestSub');
 
         const quadDirGridEl = document.getElementById('quadDirGrid');
         const quadSelectEl = document.getElementById('quadActionSelect');
         const quadDirCanvases = new Map();
         const quadDirFootEls = new Map();
+        const firearmCanvases = new Map();
+        const firearmFootEls = new Map();
         const tierCanvases = new Map();
         const tierMetricEls = new Map();
         const actionCanvases = new Map();
         const actionFootEls = new Map();
+        const firearmHeadMetaEls = new Map();
+
+        function buildFirearmGrid() {
+          if (!firearmGridEl) return;
+          firearmGridEl.innerHTML = '';
+          firearmCanvases.clear();
+          firearmFootEls.clear();
+          firearmHeadMetaEls.clear();
+          const slots = [
+            { id: 'equip_prop',      title: '08 拔枪举枪', tag: '空手 → 迈步拔枪' },
+            { id: 'combat_idle',     title: '10 持枪戒备待机', tag: '紧凑战术步距' },
+            { id: 'combat_move_fwd', title: '11 持枪战术前进', tag: '上下身分层推进' },
+            { id: 'combat_move_bwd', title: '12 持枪战术后退', tag: '面朝目标退步压制' },
+            { id: 'holster_prop',    title: '09 收枪归位', tag: '收枪收步 → 站立' },
+          ];
+          for (const s of slots) {
+            const box = document.createElement('div');
+            box.className = 'tier-box' + (lightBg ? ' light' : '');
+            const cv = document.createElement('canvas');
+            cv.width = 148; cv.height = 148;
+            const headR = document.createElement('span');
+            headR.textContent = s.tag;
+            const headDiv = document.createElement('div');
+            headDiv.className = 'tier-label';
+            const headL = document.createElement('span');
+            headL.style.color = '#7dd3fc';
+            headL.textContent = s.title;
+            headDiv.appendChild(headL);
+            headDiv.appendChild(headR);
+            const met = document.createElement('div');
+            met.className = 'tier-metrics';
+            met.innerHTML = `<span>${s.tag}</span><span>等待实测…</span>`;
+            const wrap = document.createElement('div');
+            wrap.className = 'tier-canvas-wrap';
+            wrap.appendChild(cv);
+            box.appendChild(headDiv);
+            box.appendChild(wrap);
+            box.appendChild(met);
+            firearmGridEl.appendChild(box);
+            firearmCanvases.set(s.id, cv);
+            firearmFootEls.set(s.id, met);
+            firearmHeadMetaEls.set(s.id, headR);
+          }
+        }
 
         function buildQuadDirGrid() {
           if (!quadDirGridEl) return;
@@ -930,10 +1743,10 @@
           quadDirCanvases.clear();
           quadDirFootEls.clear();
           const dirs = [
-            { key: 'd0',  title: '下 · 正面朝下 (d=0)', note: '检验双手垂摆是否腹前抱球' },
-            { key: 'd4',  title: '右 · 横向朝右 (d=4)', note: '检验侧跑后摆肘是否反折' },
+            { key: 'd0',  title: '下 · 正面朝下 (d=0)', note: '检验衣摆避手与正面持枪视线' },
+            { key: 'd4',  title: '右 · 横向朝右 (d=4)', note: '检验持枪戒备步距与侧跑肘角' },
             { key: 'd8',  title: '上 · 背面朝上 (d=8)', note: '检验肩胛骨盆与步态对称' },
-            { key: 'd12', title: '左 · 横向朝左 (d=12)', note: '检验左向侧跑摆臂与步幅' },
+            { key: 'd12', title: '左 · 横向朝左 (d=12)', note: '检验左向持枪与摆臂步幅' },
           ];
           for (const d of dirs) {
             const box = document.createElement('div');
@@ -944,7 +1757,7 @@
             cv.style.width = 'auto';
             const met = document.createElement('div');
             met.className = 'tier-metrics';
-            met.innerHTML = `<span>${d.note}</span><span>真3D实烘</span>`;
+            met.innerHTML = `<span>${d.note}</span><span>等待核验…</span>`;
             box.innerHTML = `<div class="tier-label"><span style="color:#5eead4">${d.title}</span><span>2.4× 像素放大</span></div>`;
             const wrap = document.createElement('div');
             wrap.className = 'tier-canvas-wrap';
@@ -982,9 +1795,25 @@
           btn.textContent = isWm ? '⚪ 切回角色成衣' : '⚪ 基底白模对照';
         }
 
+        async function activateHeroById(id) {
+          const loaded = await loadHeroBundle(id);
+          if (!loaded) return false;
+          activeHeroId = id;
+          if (id !== 593 && id !== 508) lastNonWhitemodelHeroId = id;
+          syncWhitemodelToggleBtn();
+          buildHeroStrip();
+          rebuildChainTimeline(loaded.manifest);
+          refreshHeroLabels();
+          resetReactionSandbox();
+          updateDofAndIkReadout();
+          refreshPerfHeaderChips();
+          return true;
+        }
+
         function buildHeroStrip() {
           heroStripEl.innerHTML = '';
           for (const h of HERO_ROSTER) {
+            const isResident = heroPackCache.has(h.id);
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'hero-btn' + (h.id === activeHeroId ? ' active' : '');
@@ -993,21 +1822,12 @@
             }
             btn.dataset.heroId = String(h.id);
             const prefix = h.isWhitemodel ? '⚪ ' : '#';
+            const memBadge = h.id === activeHeroId ? '当前驻留' : (isResident ? 'LRU热备' : '按需懒载');
             btn.innerHTML = `
-              <div class="h-top"><span>${prefix}${h.id} ${h.nameZh}</span><span class="h-tag">${h.dodgeZh}</span></div>
-              <div class="h-meta">${h.tag}</div>
+              <div class="h-top"><span>${prefix}${h.id} ${h.nameZh}</span><span class="h-tag">${memBadge}</span></div>
+              <div class="h-meta">${h.tag} · ${h.dodgeZh}</div>
             `;
-            btn.addEventListener('click', async () => {
-              const loaded = await loadHeroBundle(h.id);
-              if (!loaded) return;
-              activeHeroId = h.id;
-              if (!h.isWhitemodel) lastNonWhitemodelHeroId = h.id;
-              syncWhitemodelToggleBtn();
-              buildHeroStrip();
-              refreshHeroLabels();
-              resetReactionSandbox();
-              updateDofAndIkReadout();
-            });
+            btn.addEventListener('click', () => { activateHeroById(h.id); });
             heroStripEl.appendChild(btn);
           }
           syncWhitemodelToggleBtn();
@@ -1097,7 +1917,19 @@
           const bundle = heroPackCache.get(activeHeroId);
           if (!bundle) return;
           const mf = bundle.manifest;
-          summaryEl.textContent = `#${mf.heroId} ${mf.nameZh} (${mf.bodyLabel}) · 闪避=${mf.dodgeArchetypeId} · 34号个性=${mf.signatureIdleLabelZh} · 色数=${mf.packs.d4.usedColors}/15 · minL=${mf.packs.d4.minLumaBt601}`;
+          const d4 = bundle.d4;
+          const mem = computeLiveMemoryBreakdown();
+          summaryEl.textContent = `#${mf.heroId} ${mf.nameZh} (${mf.bodyLabel}) · 闪避=${mf.dodgeArchetypeId} · 34号个性=${mf.signatureIdleLabelZh} · 实测已用色=${d4.usedColorCount}/15 · 实测最低明度L=${d4.minLuma.toFixed(2)} · 驻留内存=${mem.totalMiB} MiB (${mem.residentHeroCount}/${MAX_LRU_HEROES}角色)`;
+          if (all34HonestSubEl) {
+            all34HonestSubEl.textContent = `当前解码实测 (${activeDirKey}): 动作=${d4.clips.length}/34 · 帧数=${d4.totalStoredFrames}f · 图集=${d4.sheetW}×${d4.sheetH} (${(d4.sheetW * d4.sheetH * 4 / 1048576).toFixed(2)} MiB) · 已用色=${d4.usedColorCount}/15 · 最低L=${d4.minLuma.toFixed(2)} · #000000像素=${d4.deadBlackPixels}`;
+          }
+          for (const [dKey, el] of quadDirFootEls.entries()) {
+            const da = bundle[dKey];
+            const isTrueDir = dKey === 'd0' || dKey === 'd4' || bundle.hasTrue4Dir;
+            if (da && da.sheetCanvas) {
+              el.innerHTML = `<span>${da.sheetW}×${da.sheetH} (${(da.sheetW * da.sheetH * 4 / 1048576).toFixed(1)}MiB)</span><span>${isTrueDir ? '四向独立实烘' : '回退镜像'}</span>`;
+            }
+          }
           const lt = mf.locomotionTierTelemetry || {};
           for (const [tid, el] of tierMetricEls.entries()) {
             const t = lt[tid];
@@ -1105,31 +1937,87 @@
               el.innerHTML = `<span>步幅 ${t.maxFootSpanM.toFixed(2)}m</span><span>抬膝 ${t.maxKneeYM.toFixed(2)}m</span><span>前倾 ${t.meanForwardLeanDeg.toFixed(1)}°</span>`;
             }
           }
+          for (const [fid, el] of firearmFootEls.entries()) {
+            const cm = mf.clips?.[fid];
+            if (!cm) continue;
+            const eL = cm.elbowLRangeDeg || [0, 0];
+            const eR = cm.elbowRRangeDeg || [0, 0];
+            const durMs = (cm.frameDurationsMs || []).reduce((a, b) => a + b, 0);
+            el.innerHTML = `<span>肘角 L[${eL[0].toFixed(0)}°,${eL[1].toFixed(0)}°] R[${eR[0].toFixed(0)}°,${eR[1].toFixed(0)}°]</span><span>${cm.frameCount}f · ${durMs}ms</span>`;
+            const headR = firearmHeadMetaEls.get(fid);
+            if (headR) headR.textContent = `${d4.usedColorCount}色 · L≥${d4.minLuma.toFixed(0)}`;
+          }
           for (const [aid, el] of actionFootEls.entries()) {
             const cm = mf.clips?.[aid];
             if (!cm) continue;
             const labelOverride = aid === 'signature_idle' ? ` · ${mf.signatureIdleLabelZh}` : '';
             const eL = cm.elbowLRangeDeg || [0, 0];
             const eR = cm.elbowRRangeDeg || [0, 0];
+            const durMs = (cm.frameDurationsMs || []).reduce((a, b) => a + b, 0);
             el.innerHTML = `
-              <span>${cm.frameCount}f · ${cm.mocapSource}${labelOverride}</span>
+              <span>${cm.frameCount}f (${durMs}ms @ ${cm.fps}fps) · ${cm.mocapSource}${labelOverride}</span>
               <span>肘角 L[${eL[0].toFixed(0)}°,${eL[1].toFixed(0)}°] R[${eR[0].toFixed(0)}°,${eR[1].toFixed(0)}°]</span>
             `;
+          }
+          renderSeamAuditPanel(bundle);
+        }
+
+        // Live honest FPS & memory header updater
+        let fpsFrameAccum = 0;
+        let fpsTimeAccumMs = 0;
+        let liveMeasuredFps = 60.0;
+        let lastFrameDrawMs = 0.0;
+        let lastChipUpdateTs = 0;
+
+        function refreshPerfHeaderChips() {
+          const mem = computeLiveMemoryBreakdown();
+          const bundle = heroPackCache.get(activeHeroId);
+          const memEl = document.getElementById('perfMemChip');
+          const loadEl = document.getElementById('perfLoadChip');
+          const fpsEl = document.getElementById('perfFpsChip');
+          const audEl = document.getElementById('perfAuditChip');
+          const seamEl = document.getElementById('perfSeamChip');
+
+          if (memEl) {
+            memEl.classList.toggle('warn', mem.totalMiB > 35.0);
+            memEl.innerHTML = `当前已解码像素内存: <strong>${mem.totalMiB.toFixed(2)} MiB</strong> (图集 ${mem.offscreenMiB} + 画布 ${mem.domCanvasMiB} + 缓存 ${mem.rawVwaMiB} MiB · 按需驻留 ${mem.residentHeroCount}/${MAX_LRU_HEROES} 角色 · 已淘汰 ${mem.lruEvictionCount})`;
+          }
+          if (loadEl) {
+            loadEl.innerHTML = `当前角色加载解码: <strong>${lastLoadDurationMs.toFixed(1)} ms</strong> (VWA传输 ${(lastLoadedVwaBytes / 1024).toFixed(1)} KB)`;
+          }
+          if (fpsEl) {
+            fpsEl.innerHTML = `实时帧率: <strong>${liveMeasuredFps.toFixed(1)} FPS</strong> · 单帧绘制 <strong>${lastFrameDrawMs.toFixed(2)} ms</strong>`;
+          }
+          if (audEl && bundle) {
+            const a = bundle[activeDirKey] || bundle.d4;
+            audEl.classList.toggle('warn', a.usedColorCount > 15 || a.minLuma < 42 || a.deadBlackPixels > 0);
+            audEl.innerHTML = `实测色板 (${activeDirKey}): <strong>${a.usedColorCount}/15 色</strong> · 最低 L=<strong>${a.minLuma.toFixed(2)}</strong> · 死黑=<strong>${a.deadBlackPixels} px</strong>`;
+          }
+          if (seamEl && bundle) {
+            const rep = computeHonestLiveSeamReport(bundle);
+            const g = rep?.getUpToCombatIdle;
+            if (g) {
+              const warn = g.delta3dCm >= 2.0 || g.deltaZCm >= 2.0;
+              seamEl.classList.toggle('warn', warn);
+              seamEl.innerHTML = `23起身[末]→10待机[0]: <strong>Z ${g.fromZCm.toFixed(2)}→${g.toZCm.toFixed(2)}cm</strong> (Δ3D=<strong>${g.delta3dCm.toFixed(2)}cm</strong> · d4像素差=<strong>${g.diffPixelsD4}px</strong>)`;
+            }
           }
         }
 
         // =====================================================================
         // 10-State Physics-Decoupled Hit & Reaction State Machine Sandbox
+        // Character stands on the RIGHT (`xPx = 468`) facing RIGHT (`+X` incoming fire),
+        // knocked BACKWARD (`vx < 0`) toward the rebound wall BEHIND HER BACK on the LEFT (`wallX = 82`, drawn at `x = 56`)!
         // =====================================================================
         const rx = {
           state: 'stand',
           stateTimeMs: 0,
-          xPx: 190,
+          xPx: 468,
           zPx: 0,
           vx: 0,
           vz: 0,
           gravity: 1120,
-          wallX: 548,
+          wallX: 82,
           airRecoverScheduled: false,
           knockdownCount: 0,
           getUpCount: 0,
@@ -1139,10 +2027,11 @@
         function resetReactionSandbox() {
           rx.state = 'stand';
           rx.stateTimeMs = 0;
-          rx.xPx = 190;
+          rx.xPx = 468;
           rx.zPx = 0;
           rx.vx = 0;
           rx.vz = 0;
+          rx.wallX = 82;
           rx.airRecoverScheduled = false;
           rx.knockdownCount = 0;
           rx.getUpCount = 0;
@@ -1152,19 +2041,19 @@
         function triggerReactionMode(mode) {
           resetReactionSandbox();
           if (mode === 'light') {
-            rx.state = 'hit_light'; rx.vx = 48;
+            rx.state = 'hit_light'; rx.vx = -52;
           } else if (mode === 'stagger') {
-            rx.state = 'stagger'; rx.vx = 115;
+            rx.state = 'stagger'; rx.vx = -125;
           } else if (mode === 'knockdown') {
-            rx.state = 'knockdown'; rx.vx = 135; rx.knockdownCount = 1;
+            rx.state = 'knockdown'; rx.vx = -145; rx.knockdownCount = 1;
           } else if (mode === 'launch_bounce') {
-            rx.state = 'launch'; rx.vx = 165; rx.vz = 410;
+            rx.state = 'launch'; rx.vx = -175; rx.vz = 410;
           } else if (mode === 'launch_recover') {
-            rx.state = 'launch'; rx.vx = 155; rx.vz = 430; rx.airRecoverScheduled = true;
+            rx.state = 'launch'; rx.vx = -165; rx.vz = 430; rx.airRecoverScheduled = true;
           } else if (mode === 'launch_wall') {
-            rx.xPx = 280; rx.state = 'launch'; rx.vx = 360; rx.vz = 390;
+            rx.xPx = 365; rx.state = 'launch'; rx.vx = -360; rx.vz = 468;
           } else if (mode === 'death') {
-            rx.state = 'death'; rx.vx = 95;
+            rx.state = 'death'; rx.vx = -95;
           }
         }
 
@@ -1183,15 +2072,15 @@
             rx.xPx += rx.vx * dtSec;
             rx.zPx += rx.vz * dtSec;
             rx.vz -= rx.gravity * dtSec;
-            if ((rx.state === 'launch' || rx.state === 'airborne') && rx.xPx >= rx.wallX && rx.vx > 0) {
+            if ((rx.state === 'launch' || rx.state === 'airborne' || rx.state === 'ground_bounce') && rx.xPx <= rx.wallX && rx.vx < 0) {
               rx.xPx = rx.wallX;
-              rx.vx = -rx.vx * 0.52;
-              rx.vz = Math.max(rx.vz * 0.4, 85);
+              rx.vx = -rx.vx * 0.50;
+              rx.vz = Math.max(rx.vz * 0.4, 95);
               rx.state = 'wall_bounce';
               rx.stateTimeMs = 0;
             }
           } else {
-            rx.xPx = Math.min(rx.wallX - 18, rx.xPx + rx.vx * dtSec);
+            rx.xPx = Math.max(rx.wallX + 20, rx.xPx + rx.vx * dtSec);
             rx.vx *= Math.exp(-7.5 * dtSec);
             rx.zPx = 0;
             rx.vz = 0;
@@ -1227,7 +2116,6 @@
           } else if (rx.state === 'ground_bounce') {
             if (rx.zPx < 0) { rx.zPx = 0; rx.vz = 0; rx.vx *= 0.6; }
             if (rx.stateTimeMs >= getClipTotalMs(mf, 'ground_bounce') && rx.zPx <= 0.5) {
-              // Seamless lie_flat holding knockdown[lastFrame] — ZERO duplicate standing knockdown!
               rx.zPx = 0; rx.vz = 0;
               rx.state = 'lie_flat'; rx.stateTimeMs = 0;
             }
@@ -1289,42 +2177,52 @@
           ctx.fillRect(0, 0, W, H);
 
           const groundY = 198;
-          // Isometric ground datum & rebound wall
           ctx.fillStyle = lightBg ? '#c8bfb2' : '#232d42';
           ctx.fillRect(0, groundY, W, H - groundY);
           ctx.fillStyle = lightBg ? '#6e6254' : '#5eead4';
           ctx.fillRect(16, groundY, W - 32, 2);
 
-          // Rebound wall at wallX + 26
-          const wallDrawX = rx.wallX + 26;
+          const wallDrawX = 56;
           ctx.fillStyle = lightBg ? '#8c7a6b' : '#33425e';
           ctx.fillRect(wallDrawX, 34, 12, groundY - 34);
           ctx.fillStyle = '#fb7185';
-          ctx.fillRect(wallDrawX, 34, 2, groundY - 34);
+          ctx.fillRect(wallDrawX + 10, 34, 2, groundY - 34);
+
+          ctx.fillStyle = '#fb7185';
+          ctx.fillRect(534, 124, 31, 2);
+          ctx.beginPath();
+          ctx.moveTo(530, 125);
+          ctx.lineTo(538, 120);
+          ctx.lineTo(538, 130);
+          ctx.closePath();
+          ctx.fill();
+          ctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.fillStyle = lightBg ? '#9f1239' : '#fda4af';
+          ctx.fillText('← 正面火力来袭', 530, 113);
 
           if (!bundle) return;
           const atlas = bundle.d4;
           const { clipId, frame } = resolveReactionClipAndFrame(bundle.manifest);
           const rect = resolveSheetCellRect(atlas, clipId, frame);
 
-          // Ground contact shadow stays pinned at groundY while sprite lifts by physical rx.zPx!
           const shadowScale = Math.max(0.38, 1 - rx.zPx / 220);
           ctx.fillStyle = 'rgba(28, 34, 52, 0.42)';
           ctx.beginPath();
           ctx.ellipse(Math.round(rx.xPx), groundY + 2, Math.round(24 * shadowScale), Math.round(6 * shadowScale), 0, 0, Math.PI * 2);
           ctx.fill();
 
-          if (rect) {
-            const drawX = Math.round(rx.xPx - atlas.pivotX);
-            const drawY = Math.round(groundY - rx.zPx - atlas.pivotY);
-            ctx.drawImage(atlas.sheetCanvas, rect.sx, rect.sy, atlas.cellW, atlas.cellH, drawX, drawY, atlas.cellW, atlas.cellH);
+          if (rect && rect.bw > 0 && rect.bh > 0) {
+            const drawX = Math.round(rx.xPx - atlas.pivotX) + rect.bx;
+            const drawY = Math.round(groundY - rx.zPx - atlas.pivotY) + rect.by;
+            ctx.drawImage(atlas.sheetCanvas, rect.sx, rect.sy, rect.bw, rect.bh, drawX, drawY, rect.bw, rect.bh);
           }
 
+          const bakedLiftMm = bundle.manifest?.clips?.[clipId]?.perFrame?.[frame]?.bakedAirLiftMm ?? 0;
           rxTelEl.innerHTML = `
             <div class="rx-kv">状态: <strong>${rx.state}</strong></div>
             <div class="rx-kv">动作帧: <strong>${clipId}[f${frame}]</strong></div>
-            <div class="rx-kv">物理高度 z: <strong>${rx.zPx.toFixed(1)} px</strong></div>
-            <div class="rx-kv">烘焙悬空: <strong>0 mm (物理接管)</strong></div>
+            <div class="rx-kv">水平速度 vx: <strong>${rx.vx.toFixed(0)} px/s</strong></div>
+            <div class="rx-kv">物理高度 z: <strong>${rx.zPx.toFixed(1)} px (烘焙${bakedLiftMm}mm)</strong></div>
             <div class="rx-kv">倒地进入次数: <strong>${rx.knockdownCount} (&le;1)</strong></div>
             <div class="rx-kv">起身进入次数: <strong>${rx.getUpCount} (&le;1)</strong></div>
           `;
@@ -1353,10 +2251,10 @@
           const deltaMove = normDeg(moveYaw - desBody);
           const absD = Math.abs(deltaMove);
           let clip = '11 combat_move_fwd', pelvisOffset = deltaMove;
-          if (absD <= 50) { clip = '11 战斗前进 (combat_move_fwd)'; pelvisOffset = deltaMove; }
-          else if (absD >= 130) { clip = '12 战斗后退 (combat_move_bwd)'; pelvisOffset = normDeg(deltaMove - (deltaMove >= 0 ? 180 : -180)); }
-          else if (deltaMove > 0) { clip = '13 左侧移动 (combat_strafe_left)'; pelvisOffset = deltaMove - 90; }
-          else { clip = '14 右侧移动 (combat_strafe_right)'; pelvisOffset = deltaMove + 90; }
+          if (absD <= 50) { clip = '11 持枪前进 (combat_move_fwd)'; pelvisOffset = deltaMove; }
+          else if (absD >= 130) { clip = '12 持枪后退 (combat_move_bwd)'; pelvisOffset = normDeg(deltaMove - (deltaMove >= 0 ? 180 : -180)); }
+          else if (deltaMove > 0) { clip = '13 持枪左移 (combat_strafe_left)'; pelvisOffset = deltaMove - 90; }
+          else { clip = '14 持枪右移 (combat_strafe_right)'; pelvisOffset = deltaMove + 90; }
 
           const pelvisYaw = normDeg(desBody + Math.max(-35, Math.min(35, pelvisOffset)));
           const spineTwist = Math.max(-45, Math.min(45, normDeg(desBody - pelvisYaw)));
@@ -1394,14 +2292,8 @@
         // Wire controls
         document.getElementById('btnWhitemodelToggle').addEventListener('click', async () => {
           const isWm = activeHeroId === 593 || activeHeroId === 508;
-          const targetId = isWm ? (lastNonWhitemodelHeroId || 630) : 593;
-          const loaded = await loadHeroBundle(targetId);
-          if (!loaded) return;
-          activeHeroId = targetId;
-          syncWhitemodelToggleBtn();
-          buildHeroStrip();
-          refreshHeroLabels();
-          updateDofAndIkReadout();
+          const targetId = isWm ? (lastNonWhitemodelHeroId || 597) : 593;
+          await activateHeroById(targetId);
         });
         for (const [k, id] of [['d0', 'btnDirD0'], ['d4', 'btnDirD4'], ['d8', 'btnDirD8'], ['d12', 'btnDirD12']]) {
           const el = document.getElementById(id);
@@ -1409,6 +2301,8 @@
             el.addEventListener('click', () => {
               activeDirKey = k;
               syncDirButtons();
+              refreshHeroLabels();
+              refreshPerfHeaderChips();
             });
           }
         }
@@ -1424,6 +2318,28 @@
             syncQuadClipButtons();
           });
         }
+        for (const b of document.querySelectorAll('[data-chain-id]')) {
+          b.addEventListener('click', () => {
+            chainPlayer.chainId = b.dataset.chainId;
+            chainPlayer.cursorIdx = 0;
+            chainPlayer.frameElapsedMs = 0;
+            chainPlayer.paused = false;
+            document.getElementById('btnChainPause')?.classList.remove('active');
+            for (const x of document.querySelectorAll('[data-chain-id]')) {
+              x.classList.toggle('active', x.dataset.chainId === chainPlayer.chainId);
+            }
+            const bundle = heroPackCache.get(activeHeroId);
+            if (bundle) rebuildChainTimeline(bundle.manifest);
+          });
+        }
+        document.getElementById('btnJumpGetUpSeam')?.addEventListener('click', jumpToGetUpCombatSeam);
+        document.getElementById('btnChainPrev')?.addEventListener('click', () => stepChainFrameManual(-1));
+        document.getElementById('btnChainNext')?.addEventListener('click', () => stepChainFrameManual(1));
+        document.getElementById('btnChainPause')?.addEventListener('click', (e) => {
+          chainPlayer.paused = !chainPlayer.paused;
+          e.currentTarget.classList.toggle('active', chainPlayer.paused);
+        });
+
         document.getElementById('btnSpd1').addEventListener('click', () => {
           speedMul = 1.0;
           document.getElementById('btnSpd1').classList.add('active');
@@ -1446,6 +2362,8 @@
         document.getElementById('btnBg').addEventListener('click', (e) => {
           lightBg = !lightBg;
           e.currentTarget.classList.toggle('active', lightBg);
+          document.getElementById('seamStageWrap')?.classList.toggle('light', lightBg);
+          buildFirearmGrid();
           buildQuadDirGrid();
           buildTierGrid();
           buildActionCards();
@@ -1468,7 +2386,9 @@
 
         let lastTs = performance.now();
         function tick(now) {
-          const rawDt = Math.min(0.05, Math.max(0, (now - lastTs) / 1000));
+          const drawT0 = performance.now();
+          const rawDtMs = Math.max(0, now - lastTs);
+          const rawDt = Math.min(0.05, rawDtMs / 1000);
           lastTs = now;
           const effDt = paused ? 0 : rawDt * speedMul;
           elapsedMs += effDt * 1000;
@@ -1477,7 +2397,15 @@
           if (bundle) {
             const atlas = bundle[activeDirKey] || bundle.d4;
             const mf = bundle.manifest;
-            const quadMeta = STD34_META.find((m) => m.id === quadActiveClip) || STD34_META[2];
+            stepChainPlayer(effDt * 1000);
+            renderChainStage(bundle);
+
+            for (const [fid, fcv] of firearmCanvases.entries()) {
+              const meta = STD34_META.find((m) => m.id === fid);
+              const ff = pickSteppedFrame(meta || { id: fid, cat: 'combat_locomotion' }, mf.clips[fid], elapsedMs);
+              drawAtlasCell(atlas, fid, ff, fcv, lightBg);
+            }
+            const quadMeta = STD34_META.find((m) => m.id === quadActiveClip) || STD34_META[9];
             const qf = pickSteppedFrame(quadMeta, mf.clips[quadMeta.id], elapsedMs);
             for (const [dKey, qcv] of quadDirCanvases.entries()) {
               const dirAtlas = bundle[dKey] || bundle.d4;
@@ -1495,6 +2423,19 @@
             stepReactionSandbox(effDt, mf);
             renderReactionArena(bundle);
           }
+
+          lastFrameDrawMs = performance.now() - drawT0;
+          fpsFrameAccum++;
+          fpsTimeAccumMs += rawDtMs;
+          if (fpsTimeAccumMs >= 320) {
+            liveMeasuredFps = (fpsFrameAccum * 1000) / Math.max(1, fpsTimeAccumMs);
+            fpsFrameAccum = 0;
+            fpsTimeAccumMs = 0;
+          }
+          if (now - lastChipUpdateTs >= 320) {
+            lastChipUpdateTs = now;
+            refreshPerfHeaderChips();
+          }
           requestAnimationFrame(tick);
         }
 
@@ -1502,36 +2443,58 @@
         window.__STD34_REVIEW__ = {
           getState: () => {
             const b = heroPackCache.get(activeHeroId);
+            const mem = computeLiveMemoryBreakdown();
+            const seam = b ? computeHonestLiveSeamReport(b) : null;
+            const curChainFrame = chainPlayer.timeline[chainPlayer.cursorIdx] || null;
             return {
               activeHeroId,
               activeDirKey,
               quadActiveClip,
               hasTrue4Dir: b ? b.hasTrue4Dir : false,
               loadedHeroIds: [...heroPackCache.keys()],
-              clipCountD4: b ? b.d4.clips.length : 0,
-              clipCountD0: b ? b.d0.clips.length : 0,
-              clipCountD8: b ? b.d8.clips.length : 0,
-              clipCountD12: b ? b.d12.clips.length : 0,
-              sheetSizeD4: b ? [b.d4.sheetCanvas.width, b.d4.sheetCanvas.height] : [0, 0],
-              deadBlackPaletteColors: b ? b.d4.deadBlack : -1,
-              minLumaBt601: b ? +b.d4.minLuma.toFixed(2) : 0,
+              memoryBreakdown: mem,
+              lastLoadDurationMs,
+              liveMeasuredFps: +liveMeasuredFps.toFixed(1),
+              lastFrameDrawMs: +lastFrameDrawMs.toFixed(3),
+              clipCountD4: b?.d4 ? b.d4.clips.length : 0,
+              clipCountD0: b?.d0 ? b.d0.clips.length : 0,
+              clipCountD8: b?.d8 ? b.d8.clips.length : 0,
+              clipCountD12: b?.d12 ? b.d12.clips.length : 0,
+              sheetSizeD4: b?.d4?.sheetCanvas ? [b.d4.sheetCanvas.width, b.d4.sheetCanvas.height] : [0, 0],
+              usedColorCountD4: b?.d4 ? b.d4.usedColorCount : 0,
+              deadBlackPaletteColors: b?.d4 ? b.d4.deadBlack : -1,
+              deadBlackPixelsD4: b?.d4 ? b.d4.deadBlackPixels : -1,
+              minLumaBt601: b?.d4 ? +b.d4.minLuma.toFixed(2) : 0,
+              seamReport: seam,
+              chainState: {
+                chainId: chainPlayer.chainId,
+                paused: chainPlayer.paused,
+                cursorIdx: chainPlayer.cursorIdx,
+                totalFrames: chainPlayer.timeline.length,
+                currentFrame: curChainFrame,
+              },
               reactionState: { ...rx },
             };
           },
-          selectHero: async (id) => {
-            const b = await loadHeroBundle(id);
-            if (!b) return false;
-            activeHeroId = id;
-            if (id !== 593 && id !== 508) lastNonWhitemodelHeroId = id;
-            buildHeroStrip();
-            refreshHeroLabels();
-            updateDofAndIkReadout();
-            return true;
-          },
+          selectHero: activateHeroById,
           selectQuadClip: (cid) => {
             quadActiveClip = cid;
             syncQuadClipButtons();
           },
+          selectChain: (chainId) => {
+            if (!CHAIN_PRESETS[chainId]) return false;
+            chainPlayer.chainId = chainId;
+            chainPlayer.cursorIdx = 0;
+            chainPlayer.frameElapsedMs = 0;
+            for (const x of document.querySelectorAll('[data-chain-id]')) {
+              x.classList.toggle('active', x.dataset.chainId === chainId);
+            }
+            const b = heroPackCache.get(activeHeroId);
+            if (b) rebuildChainTimeline(b.manifest);
+            return true;
+          },
+          jumpToGetUpCombatSeam,
+          stepChainFrame: stepChainFrameManual,
           triggerReactionMode,
         };
 
@@ -1539,18 +2502,21 @@
           syncDirButtons();
           document.getElementById('btnBg').classList.toggle('active', lightBg);
           buildHeroStrip();
+          buildFirearmGrid();
           buildQuadDirGrid();
           buildTierGrid();
           buildCategoryFilter();
           buildActionCards();
           updateDofAndIkReadout();
-          await loadHeroBundle(activeHeroId);
-          refreshHeroLabels();
-          requestAnimationFrame(tick);
-          // Warm-prefetch base whitemodel + remaining heroes quietly in background
-          for (const h of HERO_ROSTER) {
-            if (h.id !== activeHeroId) loadHeroBundle(h.id).catch(() => {});
+          // Lazy on-demand boot: load ONLY the currently selected hero (default #597) — ZERO 10-hero preload!
+          const loaded = await loadHeroBundle(activeHeroId);
+          if (loaded) {
+            buildHeroStrip();
+            rebuildChainTimeline(loaded.manifest);
+            refreshHeroLabels();
+            refreshPerfHeaderChips();
           }
+          requestAnimationFrame(tick);
         })();
       })();
     </script>

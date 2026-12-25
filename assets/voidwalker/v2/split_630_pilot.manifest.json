@@ -1,12 +1,15 @@
 {
-  "schema": "voidwalker-hybrid-split-body-manifest/1",
-  "updatedAt": "2026-12-25T10:50:32.096Z",
+  "schema": "voidwalker-hybrid-split-body-manifest/2",
+  "updatedAt": "2026-12-25T14:02:20.296Z",
   "heroId": 630,
   "nameZh": "琥珀",
+  "subtitleZh": "都市轻巧标杆 · 1.64m 轻巧女 (-Z)",
+  "hasStockings": false,
+  "softBodyPreset": "lush",
   "file": "split_630_pilot.vwa2",
-  "sha256": "161b5914d7e5ef9fab0e5d899b9d06d9e83338dc60bf18169907232b38161253",
-  "bytes": 7337328,
-  "gzipBytes": 2996266,
+  "sha256": "2ae7e28f4ec7ecc12c0b450408bf3a348f38dbe468ec07259ad3524fd2c0d7f9",
+  "bytes": 15755836,
+  "gzipBytes": 5919791,
   "directionCount": 32,
   "palette15": [
     [
@@ -87,87 +90,218 @@
   ],
   "minLumaBt601": 56.11,
   "deadBlackColors": 0,
+  "seamTearPx": 0,
+  "p0ForensicVerification": {
+    "p0_1_backpedal": {
+      "backpedalMocapSource": "mixamo_std34:Jog_Backward",
+      "runtimePlaybackSign": 1,
+      "framesChecked": 256,
+      "identicalToWalkFwdFrames": 0,
+      "identicalToReversedWalkFwdFrames": 0,
+      "minVsWalkFwdPixelDiff": 516,
+      "meanVsWalkFwdPixelDiff": 878.7
+    },
+    "p0_2_distinctWeaponUpperPoses": {
+      "sharedLowerPackReused": true,
+      "distinctUpperPoseFamilies": [
+        {
+          "weaponId": "wpn_g34_pistol",
+          "poseFamily": "pistol",
+          "gripArchetype": "1h_2h_pistol",
+          "configuredHandSpanCm": 1.6,
+          "measured3DHandSpanCm": 5.9
+        },
+        {
+          "weaponId": "wpn_vector_smg",
+          "poseFamily": "smg",
+          "gripArchetype": "2h_smg_foregrip",
+          "configuredHandSpanCm": 19.5,
+          "measured3DHandSpanCm": 22.6
+        },
+        {
+          "weaponId": "wpn_hk416_rifle",
+          "poseFamily": "rifle",
+          "gripArchetype": "2h_rifle_shoulder",
+          "configuredHandSpanCm": 33.2,
+          "measured3DHandSpanCm": 36.5
+        },
+        {
+          "weaponId": "wpn_m870_shotgun",
+          "poseFamily": "shotgun",
+          "gripArchetype": "2h_shotgun_pump",
+          "configuredHandSpanCm": 29.5,
+          "measured3DHandSpanCm": 32.2
+        }
+      ],
+      "pairwiseUpperPixelDiff": {
+        "pistol_vs_smg": {
+          "minDiffPx": 190,
+          "meanDiffPx": 382.5,
+          "framesChecked": 768
+        },
+        "pistol_vs_rifle": {
+          "minDiffPx": 308,
+          "meanDiffPx": 486.5,
+          "framesChecked": 768
+        },
+        "smg_vs_rifle": {
+          "minDiffPx": 184,
+          "meanDiffPx": 385.2,
+          "framesChecked": 768
+        }
+      }
+    },
+    "p0_3_muzzleAccuracy": {
+      "wpn_g34_pistol": {
+        "fireFramesChecked": 384,
+        "framesOver1Px": 0,
+        "maxMuzzleCompensationErrPx": 0,
+        "maxRenderedBarrelTipTouchDistPx": 1
+      },
+      "wpn_vector_smg": {
+        "fireFramesChecked": 384,
+        "framesOver1Px": 0,
+        "maxMuzzleCompensationErrPx": 0,
+        "maxRenderedBarrelTipTouchDistPx": 1
+      },
+      "wpn_hk416_rifle": {
+        "fireFramesChecked": 384,
+        "framesOver1Px": 0,
+        "maxMuzzleCompensationErrPx": 0,
+        "maxRenderedBarrelTipTouchDistPx": 1.414
+      },
+      "wpn_m870_shotgun": {
+        "fireFramesChecked": 384,
+        "framesOver1Px": 0,
+        "maxMuzzleCompensationErrPx": 0,
+        "maxRenderedBarrelTipTouchDistPx": 1.414
+      }
+    }
+  },
+  "biomechanicalTelemetry": {
+    "maxIdleFootSlipMm": 0,
+    "kneeAngleRangeDeg": [
+      46.2,
+      169.7
+    ],
+    "backwardKneeSnapFrames": 0,
+    "elbowAngleRangeDeg": [
+      34.7,
+      158
+    ]
+  },
   "combinatorialBenchmark": {
     "locomotionModes": 6,
     "upperFirearmActions": 8,
+    "upperWeaponArchetypes": 4,
+    "modularWeaponsCount": 4,
     "directions": 32,
-    "fullCombinedClipDirections": 1536,
-    "splitIndependentClipDirections": 448,
-    "clipDirectionReductionPct": 70.83,
-    "measuredLowerPackRawKB": 2357.8,
-    "measuredUpperPackRawKB": 2593.1,
-    "measuredSingleWeaponRawKB": 399.6,
-    "measuredSplitCharacterRawKB": 4950.9,
-    "measuredSplitCharacterGzipKB": 2135.7,
-    "measuredFullBundle3WeaponsRawKB": 7165.4,
-    "measuredFullBundle3WeaponsGzipKB": 2926,
-    "extrapolated1536CombinedSingleWeaponRawKB": 19011.5,
-    "extrapolated1536CombinedSingleWeaponGzipKB": 8054.6,
-    "extrapolated4608Combined3WeaponsGzipKB": 24163.8,
-    "measured3WeaponsStorageSavingsPct": 87.9
+    "fullCombinedClipDirections": 6144,
+    "splitIndependentClipDirections": 1216,
+    "clipDirectionReductionPct": 80.21,
+    "measuredLowerPackRawKB": 2350.8,
+    "measuredUpperPackRawKB": 2583.8,
+    "measuredSingleWeaponRawKB": 404,
+    "measuredSplitCharacterRawKB": 4934.6,
+    "measuredSplitCharacterGzipKB": 2125.6,
+    "measuredFullBundleRawKB": 15386.6,
+    "measuredFullBundleGzipKB": 5781,
+    "measuredFullBundle3WeaponsRawKB": 15386.6,
+    "measuredFullBundle3WeaponsGzipKB": 5781,
+    "extrapolated1536CombinedSingleWeaponRawKB": 18948.9,
+    "extrapolated1536CombinedSingleWeaponGzipKB": 8016.5,
+    "extrapolated4608Combined3WeaponsGzipKB": 32066,
+    "extrapolatedCombinedAllWeaponsGzipKB": 32066,
+    "measured3WeaponsStorageSavingsPct": 82,
+    "measuredAllWeaponsStorageSavingsPct": 82
   },
   "forensicAudits": [
     {
-      "label": "Fwd_East+Fire_South",
-      "totalOpaquePx": 1547,
+      "label": "Fwd_East+Pistol_Fire",
+      "upperClipId": "upper_gun_fire_single",
+      "totalOpaquePx": 1564,
       "primaryConnectedRatio": 1,
+      "seamTearPx": 0,
       "waistShiftPx": [
         1,
         8
       ]
     },
     {
-      "label": "Backpedal+Fire_South",
-      "totalOpaquePx": 1403,
+      "label": "Backpedal+Pistol_Auto",
+      "upperClipId": "upper_gun_fire_auto",
+      "totalOpaquePx": 1377,
       "primaryConnectedRatio": 1,
+      "seamTearPx": 0,
       "waistShiftPx": [
         0,
         1
       ]
     },
     {
-      "label": "StrafeL+Reload_SE",
-      "totalOpaquePx": 1579,
+      "label": "StrafeL+SMG_Foregrip",
+      "upperClipId": "smg__upper_gun_fire_auto",
+      "totalOpaquePx": 1676,
       "primaryConnectedRatio": 1,
+      "seamTearPx": 0,
       "waistShiftPx": [
         -1,
+        5
+      ]
+    },
+    {
+      "label": "RunFwd+SMG_Reload",
+      "upperClipId": "smg__upper_gun_reload",
+      "totalOpaquePx": 1602,
+      "primaryConnectedRatio": 1,
+      "seamTearPx": 0,
+      "waistShiftPx": [
+        0,
+        2
+      ]
+    },
+    {
+      "label": "WalkFwd+Rifle_Shoulder",
+      "upperClipId": "rifle__upper_gun_aim",
+      "totalOpaquePx": 1661,
+      "primaryConnectedRatio": 1,
+      "seamTearPx": 0,
+      "waistShiftPx": [
+        0,
         1
+      ]
+    },
+    {
+      "label": "Backpedal+Rifle_Fire",
+      "upperClipId": "rifle__upper_gun_fire_single",
+      "totalOpaquePx": 1308,
+      "primaryConnectedRatio": 1,
+      "seamTearPx": 0,
+      "waistShiftPx": [
+        0,
+        3
+      ]
+    },
+    {
+      "label": "RunFwd+Shotgun_Pump",
+      "upperClipId": "shotgun__upper_gun_fire_single",
+      "totalOpaquePx": 1629,
+      "primaryConnectedRatio": 1,
+      "seamTearPx": 0,
+      "waistShiftPx": [
+        0,
+        8
       ]
     },
     {
       "label": "StrafeR+LightHit_SW",
-      "totalOpaquePx": 1504,
-      "primaryConnectedRatio": 0.9993,
+      "upperClipId": "rifle__upper_hit_light_overlay",
+      "totalOpaquePx": 1414,
+      "primaryConnectedRatio": 1,
+      "seamTearPx": 0,
       "waistShiftPx": [
         -1,
-        1
-      ]
-    },
-    {
-      "label": "Fwd_North+Fire_NE",
-      "totalOpaquePx": 1526,
-      "primaryConnectedRatio": 1,
-      "waistShiftPx": [
-        0,
-        1
-      ]
-    },
-    {
-      "label": "ReuseLower+VectorSMG",
-      "totalOpaquePx": 1796,
-      "primaryConnectedRatio": 1,
-      "waistShiftPx": [
-        0,
-        8
-      ]
-    },
-    {
-      "label": "ReuseLower+HK416Rifle",
-      "totalOpaquePx": 1793,
-      "primaryConnectedRatio": 1,
-      "waistShiftPx": [
-        0,
-        8
+        3
       ]
     }
   ],
@@ -290,27 +424,151 @@
   "weapons": [
     {
       "id": "wpn_g34_pistol",
-      "nameZh": "G34-MOS 战术手枪",
+      "nameZh": "G34 战术手枪",
+      "poseFamily": "pistol",
+      "gripArchetype": "1h_2h_pistol",
+      "handSpanCm": 1.6,
       "gripFamily": "1h_spray",
       "weightClass": "light",
       "fireRateHz": 5.5,
-      "reloadSec": 0.85
+      "reloadSec": 0.85,
+      "upperClipByAction": {
+        "upper_gun_low_ready": "upper_gun_low_ready",
+        "upper_gun_aim": "upper_gun_aim",
+        "upper_gun_fire_single": "upper_gun_fire_single",
+        "upper_gun_fire_auto": "upper_gun_fire_auto",
+        "upper_gun_reload": "upper_gun_reload",
+        "upper_gun_draw": "upper_gun_draw",
+        "upper_gun_holster": "upper_gun_holster",
+        "upper_hit_light_overlay": "upper_hit_light_overlay"
+      },
+      "clipByUpperAction": {
+        "upper_gun_low_ready": "wpn_g34_pistol__upper_gun_low_ready",
+        "upper_gun_aim": "wpn_g34_pistol__upper_gun_aim",
+        "upper_gun_fire_single": "wpn_g34_pistol__upper_gun_fire_single",
+        "upper_gun_fire_auto": "wpn_g34_pistol__upper_gun_fire_auto",
+        "upper_gun_reload": "wpn_g34_pistol__upper_gun_reload",
+        "upper_gun_draw": "wpn_g34_pistol__upper_gun_draw",
+        "upper_gun_holster": "wpn_g34_pistol__upper_gun_holster",
+        "upper_hit_light_overlay": "wpn_g34_pistol__upper_hit_light_overlay"
+      }
     },
     {
       "id": "wpn_vector_smg",
-      "nameZh": "Vector-K 战术微冲",
+      "nameZh": "Vector-K 冲锋枪",
+      "poseFamily": "smg",
+      "gripArchetype": "2h_smg_foregrip",
+      "handSpanCm": 19.5,
       "gripFamily": "2h_cradle",
       "weightClass": "light",
       "fireRateHz": 11,
-      "reloadSec": 0.9
+      "reloadSec": 0.9,
+      "upperClipByAction": {
+        "upper_gun_low_ready": "smg__upper_gun_low_ready",
+        "upper_gun_aim": "smg__upper_gun_aim",
+        "upper_gun_fire_single": "smg__upper_gun_fire_single",
+        "upper_gun_fire_auto": "smg__upper_gun_fire_auto",
+        "upper_gun_reload": "smg__upper_gun_reload",
+        "upper_gun_draw": "smg__upper_gun_draw",
+        "upper_gun_holster": "smg__upper_gun_holster",
+        "upper_hit_light_overlay": "smg__upper_hit_light_overlay"
+      },
+      "clipByUpperAction": {
+        "upper_gun_low_ready": "wpn_vector_smg__upper_gun_low_ready",
+        "smg__upper_gun_low_ready": "wpn_vector_smg__upper_gun_low_ready",
+        "upper_gun_aim": "wpn_vector_smg__upper_gun_aim",
+        "smg__upper_gun_aim": "wpn_vector_smg__upper_gun_aim",
+        "upper_gun_fire_single": "wpn_vector_smg__upper_gun_fire_single",
+        "smg__upper_gun_fire_single": "wpn_vector_smg__upper_gun_fire_single",
+        "upper_gun_fire_auto": "wpn_vector_smg__upper_gun_fire_auto",
+        "smg__upper_gun_fire_auto": "wpn_vector_smg__upper_gun_fire_auto",
+        "upper_gun_reload": "wpn_vector_smg__upper_gun_reload",
+        "smg__upper_gun_reload": "wpn_vector_smg__upper_gun_reload",
+        "upper_gun_draw": "wpn_vector_smg__upper_gun_draw",
+        "smg__upper_gun_draw": "wpn_vector_smg__upper_gun_draw",
+        "upper_gun_holster": "wpn_vector_smg__upper_gun_holster",
+        "smg__upper_gun_holster": "wpn_vector_smg__upper_gun_holster",
+        "upper_hit_light_overlay": "wpn_vector_smg__upper_hit_light_overlay",
+        "smg__upper_hit_light_overlay": "wpn_vector_smg__upper_hit_light_overlay"
+      }
     },
     {
       "id": "wpn_hk416_rifle",
-      "nameZh": "HK416A5 突击卡宾枪",
+      "nameZh": "HK416A5 突击步枪",
+      "poseFamily": "rifle",
+      "gripArchetype": "2h_rifle_shoulder",
+      "handSpanCm": 33.2,
       "gripFamily": "2h_cradle",
       "weightClass": "medium",
       "fireRateHz": 8.5,
-      "reloadSec": 1.05
+      "reloadSec": 1.05,
+      "upperClipByAction": {
+        "upper_gun_low_ready": "rifle__upper_gun_low_ready",
+        "upper_gun_aim": "rifle__upper_gun_aim",
+        "upper_gun_fire_single": "rifle__upper_gun_fire_single",
+        "upper_gun_fire_auto": "rifle__upper_gun_fire_auto",
+        "upper_gun_reload": "rifle__upper_gun_reload",
+        "upper_gun_draw": "rifle__upper_gun_draw",
+        "upper_gun_holster": "rifle__upper_gun_holster",
+        "upper_hit_light_overlay": "rifle__upper_hit_light_overlay"
+      },
+      "clipByUpperAction": {
+        "upper_gun_low_ready": "wpn_hk416_rifle__upper_gun_low_ready",
+        "rifle__upper_gun_low_ready": "wpn_hk416_rifle__upper_gun_low_ready",
+        "upper_gun_aim": "wpn_hk416_rifle__upper_gun_aim",
+        "rifle__upper_gun_aim": "wpn_hk416_rifle__upper_gun_aim",
+        "upper_gun_fire_single": "wpn_hk416_rifle__upper_gun_fire_single",
+        "rifle__upper_gun_fire_single": "wpn_hk416_rifle__upper_gun_fire_single",
+        "upper_gun_fire_auto": "wpn_hk416_rifle__upper_gun_fire_auto",
+        "rifle__upper_gun_fire_auto": "wpn_hk416_rifle__upper_gun_fire_auto",
+        "upper_gun_reload": "wpn_hk416_rifle__upper_gun_reload",
+        "rifle__upper_gun_reload": "wpn_hk416_rifle__upper_gun_reload",
+        "upper_gun_draw": "wpn_hk416_rifle__upper_gun_draw",
+        "rifle__upper_gun_draw": "wpn_hk416_rifle__upper_gun_draw",
+        "upper_gun_holster": "wpn_hk416_rifle__upper_gun_holster",
+        "rifle__upper_gun_holster": "wpn_hk416_rifle__upper_gun_holster",
+        "upper_hit_light_overlay": "wpn_hk416_rifle__upper_hit_light_overlay",
+        "rifle__upper_hit_light_overlay": "wpn_hk416_rifle__upper_hit_light_overlay"
+      }
+    },
+    {
+      "id": "wpn_m870_shotgun",
+      "nameZh": "M870 霰弹枪",
+      "poseFamily": "shotgun",
+      "gripArchetype": "2h_shotgun_pump",
+      "handSpanCm": 29.5,
+      "gripFamily": "2h_cradle",
+      "weightClass": "heavy",
+      "fireRateHz": 1.8,
+      "reloadSec": 1.15,
+      "upperClipByAction": {
+        "upper_gun_low_ready": "shotgun__upper_gun_low_ready",
+        "upper_gun_aim": "shotgun__upper_gun_aim",
+        "upper_gun_fire_single": "shotgun__upper_gun_fire_single",
+        "upper_gun_fire_auto": "shotgun__upper_gun_fire_auto",
+        "upper_gun_reload": "shotgun__upper_gun_reload",
+        "upper_gun_draw": "shotgun__upper_gun_draw",
+        "upper_gun_holster": "shotgun__upper_gun_holster",
+        "upper_hit_light_overlay": "shotgun__upper_hit_light_overlay"
+      },
+      "clipByUpperAction": {
+        "upper_gun_low_ready": "wpn_m870_shotgun__upper_gun_low_ready",
+        "shotgun__upper_gun_low_ready": "wpn_m870_shotgun__upper_gun_low_ready",
+        "upper_gun_aim": "wpn_m870_shotgun__upper_gun_aim",
+        "shotgun__upper_gun_aim": "wpn_m870_shotgun__upper_gun_aim",
+        "upper_gun_fire_single": "wpn_m870_shotgun__upper_gun_fire_single",
+        "shotgun__upper_gun_fire_single": "wpn_m870_shotgun__upper_gun_fire_single",
+        "upper_gun_fire_auto": "wpn_m870_shotgun__upper_gun_fire_auto",
+        "shotgun__upper_gun_fire_auto": "wpn_m870_shotgun__upper_gun_fire_auto",
+        "upper_gun_reload": "wpn_m870_shotgun__upper_gun_reload",
+        "shotgun__upper_gun_reload": "wpn_m870_shotgun__upper_gun_reload",
+        "upper_gun_draw": "wpn_m870_shotgun__upper_gun_draw",
+        "shotgun__upper_gun_draw": "wpn_m870_shotgun__upper_gun_draw",
+        "upper_gun_holster": "wpn_m870_shotgun__upper_gun_holster",
+        "shotgun__upper_gun_holster": "wpn_m870_shotgun__upper_gun_holster",
+        "upper_hit_light_overlay": "wpn_m870_shotgun__upper_hit_light_overlay",
+        "shotgun__upper_hit_light_overlay": "wpn_m870_shotgun__upper_hit_light_overlay"
+      }
     }
   ]
 }
