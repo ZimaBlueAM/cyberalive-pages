@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "mech_mortar_06",
+  "code": "MECH-MORTAR-06",
+  "nameCn": "重履带迫击炮车·穹顶炮台",
+  "chassisArchetype": "tracked_siege",
+  "generatorVersion": "1.0.0",
+  "seed": 59706,
+  "slicePngFile": "mech_mortar_06.slices.png",
+  "slicePngBytes": 114110,
+  "atlasWidth": 510,
+  "atlasHeight": 260,
+  "totalSolidVoxels": 37596,
+  "palette15": [
+    [
+      54,
+      48,
+      46
+    ],
+    [
+      156,
+      86,
+      62
+    ],
+    [
+      198,
+      116,
+      84
+    ],
+    [
+      238,
+      162,
+      124
+    ],
+    [
+      62,
+      66,
+      74
+    ],
+    [
+      92,
+      98,
+      110
+    ],
+    [
+      134,
+      142,
+      158
+    ],
+    [
+      148,
+      124,
+      74
+    ],
+    [
+      196,
+      168,
+      104
+    ],
+    [
+      236,
+      212,
+      148
+    ],
+    [
+      68,
+      66,
+      68
+    ],
+    [
+      96,
+      94,
+      98
+    ],
+    [
+      232,
+      116,
+      52
+    ],
+    [
+      255,
+      168,
+      78
+    ],
+    [
+      255,
+      244,
+      210
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "width": 48,
+      "depth": 54,
+      "sliceCount": 20,
+      "atlasX": 0,
+      "atlasY": 0,
+      "cols": 10,
+      "pivotX": 23.5,
+      "pivotY": 26.5
+    },
+    {
+      "partId": "energy_core",
+      "width": 20,
+      "depth": 20,
+      "sliceCount": 14,
+      "atlasX": 0,
+      "atlasY": 108,
+      "cols": 14,
+      "pivotX": 9.5,
+      "pivotY": 9.5
+    },
+    {
+      "partId": "dorsal_armor",
+      "width": 40,
+      "depth": 42,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 128,
+      "cols": 12,
+      "pivotX": 19.5,
+      "pivotY": 20.5
+    },
+    {
+      "partId": "attack_turret",
+      "width": 30,
+      "depth": 34,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 170,
+      "cols": 17,
+      "pivotX": 14.5,
+      "pivotY": 16.5
+    },
+    {
+      "partId": "sensor_pod",
+      "width": 22,
+      "depth": 22,
+      "sliceCount": 8,
+      "atlasX": 0,
+      "atlasY": 238,
+      "cols": 8,
+      "pivotX": 10.5,
+      "pivotY": 10.5
+    },
+    {
+      "partId": "thermal_vents",
+      "width": 26,
+      "depth": 14,
+      "sliceCount": 12,
+      "atlasX": 176,
+      "atlasY": 238,
+      "cols": 12,
+      "pivotX": 12.5,
+      "pivotY": 6.5
+    }
+  ],
+  "audit": {
+    "blueprint": {
+      "partCount": 6,
+      "breakablePartCount": 4,
+      "uniquePaletteColors": 15,
+      "minLuma": 49.6,
+      "deadBlackCount": 0,
+      "totalMassKg": 370,
+      "standingHeightPx": 90
+    },
+    "atlas": {
+      "pass": true,
+      "uniqueColors": 15,
+      "minLuma": 49.6,
+      "deadBlackPx": 0,
+      "atlasBytesRaw": 530400
+    }
+  }
+}

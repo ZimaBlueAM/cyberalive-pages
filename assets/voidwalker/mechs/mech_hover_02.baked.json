@@ -3,9 +3,9 @@
   "modelId": "mech_hover_02",
   "code": "MECH-HOVER-02",
   "bakedPngFile": "mech_hover_02.baked.png",
-  "bakedPngBytes": 78869,
-  "sheetWidth": 1888,
-  "sheetHeight": 943,
+  "bakedPngBytes": 83472,
+  "sheetWidth": 1952,
+  "sheetHeight": 991,
   "dirCount": 16,
   "palette15": [
     [
@@ -87,7 +87,7 @@
   "parts": [
     {
       "partId": "chassis",
-      "cellW": 72,
+      "cellW": 73,
       "cellH": 57,
       "pivotX": 36,
       "pivotY": 37,
@@ -168,14 +168,14 @@
     }
   ],
   "swarm": {
-    "cellW": 118,
-    "cellH": 128,
-    "pivotX": 59,
-    "pivotY": 100,
+    "cellW": 122,
+    "cellH": 144,
+    "pivotX": 61,
+    "pivotY": 117,
     "stateY": [
       559,
-      687,
-      815
+      703,
+      847
     ]
   },
   "audit": {
@@ -183,6 +183,6 @@
     "minLuma": 62.9,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 7277
+    "strayPlanePixelsCleaned": 7459
   }
 }

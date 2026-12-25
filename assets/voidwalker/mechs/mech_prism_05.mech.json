@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "mech_prism_05",
+  "code": "MECH-PRISM-05",
+  "nameCn": "三棱镜方尖碑·折光塔",
+  "chassisArchetype": "hover_gunship",
+  "generatorVersion": "1.0.0",
+  "seed": 59705,
+  "slicePngFile": "mech_prism_05.slices.png",
+  "slicePngBytes": 54117,
+  "atlasWidth": 512,
+  "atlasHeight": 200,
+  "totalSolidVoxels": 15118,
+  "palette15": [
+    [
+      44,
+      54,
+      68
+    ],
+    [
+      114,
+      156,
+      174
+    ],
+    [
+      156,
+      206,
+      224
+    ],
+    [
+      212,
+      244,
+      252
+    ],
+    [
+      56,
+      66,
+      92
+    ],
+    [
+      88,
+      102,
+      138
+    ],
+    [
+      134,
+      152,
+      196
+    ],
+    [
+      118,
+      92,
+      168
+    ],
+    [
+      164,
+      132,
+      220
+    ],
+    [
+      212,
+      186,
+      250
+    ],
+    [
+      60,
+      68,
+      82
+    ],
+    [
+      88,
+      98,
+      114
+    ],
+    [
+      84,
+      214,
+      228
+    ],
+    [
+      140,
+      246,
+      255
+    ],
+    [
+      244,
+      252,
+      255
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "width": 32,
+      "depth": 32,
+      "sliceCount": 36,
+      "atlasX": 0,
+      "atlasY": 0,
+      "cols": 16,
+      "pivotX": 15.5,
+      "pivotY": 15.5
+    },
+    {
+      "partId": "energy_core",
+      "width": 20,
+      "depth": 20,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 96,
+      "cols": 16,
+      "pivotX": 9.5,
+      "pivotY": 9.5
+    },
+    {
+      "partId": "dorsal_armor",
+      "width": 28,
+      "depth": 28,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 116,
+      "cols": 12,
+      "pivotX": 13.5,
+      "pivotY": 13.5
+    },
+    {
+      "partId": "sensor_pod",
+      "width": 32,
+      "depth": 32,
+      "sliceCount": 8,
+      "atlasX": 0,
+      "atlasY": 144,
+      "cols": 8,
+      "pivotX": 15.5,
+      "pivotY": 15.5
+    },
+    {
+      "partId": "attack_turret",
+      "width": 14,
+      "depth": 24,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 176,
+      "cols": 24,
+      "pivotX": 6.5,
+      "pivotY": 11.5
+    },
+    {
+      "partId": "thruster_right",
+      "width": 14,
+      "depth": 24,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 176,
+      "cols": 24,
+      "pivotX": 6.5,
+      "pivotY": 11.5
+    }
+  ],
+  "audit": {
+    "blueprint": {
+      "partCount": 6,
+      "breakablePartCount": 5,
+      "uniquePaletteColors": 15,
+      "minLuma": 52.6,
+      "deadBlackCount": 0,
+      "totalMassKg": 192,
+      "standingHeightPx": 115
+    },
+    "atlas": {
+      "pass": true,
+      "uniqueColors": 15,
+      "minLuma": 52.6,
+      "deadBlackPx": 0,
+      "atlasBytesRaw": 409600
+    }
+  }
+}

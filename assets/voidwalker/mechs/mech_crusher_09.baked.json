@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "mech_crusher_09",
+  "code": "MECH-CRUSHER-09",
+  "bakedPngFile": "mech_crusher_09.baked.png",
+  "bakedPngBytes": 78949,
+  "sheetWidth": 1952,
+  "sheetHeight": 801,
+  "dirCount": 16,
+  "palette15": [
+    [
+      50,
+      52,
+      58
+    ],
+    [
+      104,
+      114,
+      128
+    ],
+    [
+      148,
+      160,
+      178
+    ],
+    [
+      198,
+      210,
+      228
+    ],
+    [
+      118,
+      76,
+      56
+    ],
+    [
+      164,
+      108,
+      78
+    ],
+    [
+      212,
+      152,
+      114
+    ],
+    [
+      64,
+      72,
+      86
+    ],
+    [
+      96,
+      108,
+      128
+    ],
+    [
+      144,
+      160,
+      184
+    ],
+    [
+      66,
+      68,
+      74
+    ],
+    [
+      94,
+      98,
+      106
+    ],
+    [
+      236,
+      166,
+      56
+    ],
+    [
+      255,
+      212,
+      104
+    ],
+    [
+      255,
+      250,
+      224
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 61,
+      "cellH": 63,
+      "pivotX": 30,
+      "pivotY": 46,
+      "intactY": 0,
+      "scrapY": -1
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 30,
+      "cellH": 35,
+      "pivotX": 15,
+      "pivotY": 26,
+      "intactY": 63,
+      "scrapY": 98
+    },
+    {
+      "partId": "dorsal_armor",
+      "cellW": 45,
+      "cellH": 43,
+      "pivotX": 22,
+      "pivotY": 30,
+      "intactY": 133,
+      "scrapY": 176
+    },
+    {
+      "partId": "attack_turret",
+      "cellW": 48,
+      "cellH": 48,
+      "pivotX": 24,
+      "pivotY": 35,
+      "intactY": 219,
+      "scrapY": 267
+    },
+    {
+      "partId": "hammer_arm_left",
+      "cellW": 48,
+      "cellH": 48,
+      "pivotX": 24,
+      "pivotY": 35,
+      "intactY": 219,
+      "scrapY": 267
+    },
+    {
+      "partId": "leg_l_foot",
+      "cellW": 29,
+      "cellH": 27,
+      "pivotX": 14,
+      "pivotY": 18,
+      "intactY": 315,
+      "scrapY": 342
+    },
+    {
+      "partId": "leg_r_foot",
+      "cellW": 29,
+      "cellH": 27,
+      "pivotX": 14,
+      "pivotY": 18,
+      "intactY": 315,
+      "scrapY": 342
+    }
+  ],
+  "swarm": {
+    "cellW": 122,
+    "cellH": 144,
+    "pivotX": 61,
+    "pivotY": 119,
+    "stateY": [
+      369,
+      513,
+      657
+    ]
+  },
+  "audit": {
+    "uniqueColors": 14,
+    "minLuma": 68.1,
+    "deadBlackPx": 0,
+    "orphanSpecklePx": 0,
+    "strayPlanePixelsCleaned": 4020
+  }
+}

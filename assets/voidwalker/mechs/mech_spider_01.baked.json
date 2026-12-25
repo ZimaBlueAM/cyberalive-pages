@@ -3,9 +3,9 @@
   "modelId": "mech_spider_01",
   "code": "MECH-SPIDER-01",
   "bakedPngFile": "mech_spider_01.baked.png",
-  "bakedPngBytes": 121213,
+  "bakedPngBytes": 120749,
   "sheetWidth": 2048,
-  "sheetHeight": 915,
+  "sheetHeight": 963,
   "dirCount": 16,
   "palette15": [
     [
@@ -205,13 +205,13 @@
   ],
   "swarm": {
     "cellW": 128,
-    "cellH": 128,
+    "cellH": 144,
     "pivotX": 64,
-    "pivotY": 95,
+    "pivotY": 113,
     "stateY": [
       531,
-      659,
-      787
+      675,
+      819
     ]
   },
   "audit": {
@@ -219,6 +219,6 @@
     "minLuma": 63.3,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 14272
+    "strayPlanePixelsCleaned": 14163
   }
 }

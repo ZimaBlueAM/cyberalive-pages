@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "mech_dart_03",
+  "code": "MECH-DART-03",
+  "nameCn": "蜂针拦截机·双翼速射",
+  "chassisArchetype": "hover_gunship",
+  "generatorVersion": "1.0.0",
+  "seed": 59703,
+  "slicePngFile": "mech_dart_03.slices.png",
+  "slicePngBytes": 53474,
+  "atlasWidth": 492,
+  "atlasHeight": 138,
+  "totalSolidVoxels": 16554,
+  "palette15": [
+    [
+      48,
+      48,
+      60
+    ],
+    [
+      172,
+      74,
+      82
+    ],
+    [
+      214,
+      102,
+      108
+    ],
+    [
+      248,
+      152,
+      150
+    ],
+    [
+      58,
+      64,
+      78
+    ],
+    [
+      88,
+      96,
+      114
+    ],
+    [
+      134,
+      144,
+      166
+    ],
+    [
+      148,
+      142,
+      134
+    ],
+    [
+      196,
+      190,
+      182
+    ],
+    [
+      238,
+      234,
+      226
+    ],
+    [
+      64,
+      66,
+      76
+    ],
+    [
+      92,
+      94,
+      106
+    ],
+    [
+      234,
+      136,
+      68
+    ],
+    [
+      252,
+      184,
+      96
+    ],
+    [
+      255,
+      248,
+      224
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "width": 34,
+      "depth": 46,
+      "sliceCount": 14,
+      "atlasX": 0,
+      "atlasY": 0,
+      "cols": 14,
+      "pivotX": 16.5,
+      "pivotY": 22.5
+    },
+    {
+      "partId": "energy_core",
+      "width": 16,
+      "depth": 16,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 46,
+      "cols": 12,
+      "pivotX": 7.5,
+      "pivotY": 7.5
+    },
+    {
+      "partId": "dorsal_armor",
+      "width": 30,
+      "depth": 36,
+      "sliceCount": 10,
+      "atlasX": 192,
+      "atlasY": 46,
+      "cols": 10,
+      "pivotX": 14.5,
+      "pivotY": 17.5
+    },
+    {
+      "partId": "attack_turret",
+      "width": 16,
+      "depth": 26,
+      "sliceCount": 10,
+      "atlasX": 0,
+      "atlasY": 82,
+      "cols": 10,
+      "pivotX": 7.5,
+      "pivotY": 12.5
+    },
+    {
+      "partId": "thruster_left",
+      "width": 28,
+      "depth": 28,
+      "sliceCount": 10,
+      "atlasX": 160,
+      "atlasY": 82,
+      "cols": 10,
+      "pivotX": 13.5,
+      "pivotY": 13.5
+    },
+    {
+      "partId": "thruster_right",
+      "width": 28,
+      "depth": 28,
+      "sliceCount": 10,
+      "atlasX": 0,
+      "atlasY": 110,
+      "cols": 10,
+      "pivotX": 13.5,
+      "pivotY": 13.5
+    }
+  ],
+  "audit": {
+    "blueprint": {
+      "partCount": 6,
+      "breakablePartCount": 5,
+      "uniquePaletteColors": 15,
+      "minLuma": 49.4,
+      "deadBlackCount": 0,
+      "totalMassKg": 118,
+      "standingHeightPx": 69
+    },
+    "atlas": {
+      "pass": true,
+      "uniqueColors": 15,
+      "minLuma": 49.4,
+      "deadBlackPx": 0,
+      "atlasBytesRaw": 271584
+    }
+  }
+}

@@ -3,40 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#0b101d" />
-    <title>Voidwalker · 机械怪物模块化生产与手机 GPU 实例化压测台（样板 C 机械蜘蛛）</title>
+    <title>Voidwalker · 12款机械怪物 POE 攻击分类 × iOS Safari 离线烘焙验收台</title>
     <style>
       :root {
         --bg: #0b101d;
-        --panel: #131c31;
-        --panel-2: #192540;
-        --border: #2a3c63;
-        --text: #e8eefc;
-        --muted: #93a6ce;
-        --accent: #6cd8ff;
+        --panel: #131b2e;
+        --panel-2: #19233b;
+        --border: #2a395d;
+        --text: #e6eefc;
+        --muted: #93a7cb;
+        --accent: #6ce0ff;
+        --amber: #ebc477;
         --ok: #5be0b5;
-        --warn: #ebc477;
-        --bad: #ff7e7e;
-        --violet: #c59cff;
-        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --bad: #ff7e88;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       }
       * { box-sizing: border-box; }
       html, body {
         margin: 0;
         padding: 0;
-        min-height: 100%;
         background: var(--bg);
         color: var(--text);
         font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+        min-height: 100vh;
         overflow-x: hidden;
       }
       .shell {
+        max-width: 1460px;
+        margin: 0 auto;
+        padding: 10px 12px 24px;
         display: flex;
         flex-direction: column;
-        min-height: 100vh;
-        max-width: 1520px;
-        margin: 0 auto;
-        padding: 10px 12px 16px;
         gap: 10px;
       }
       .topbar {
@@ -45,81 +42,148 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        padding: 10px 14px;
         background: var(--panel);
         border: 1px solid var(--border);
-        border-radius: 10px;
+        border-radius: 12px;
+        padding: 10px 14px;
       }
-      .brand h1 {
-        margin: 0;
-        font-size: 16px;
-        font-weight: 800;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .brand .sub {
-        margin-top: 2px;
-        font-size: 11.5px;
-        color: var(--muted);
-      }
-      .pill-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px;
-      }
+      .brand { display: flex; flex-direction: column; gap: 2px; }
+      .brand h1 { margin: 0; font-size: 16.5px; letter-spacing: 0.2px; }
+      .brand .sub { font-size: 11.5px; color: var(--muted); }
+      .nav-links { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
       .pill {
         font-family: var(--mono);
         font-size: 11.5px;
         padding: 4px 9px;
         border-radius: 999px;
-        background: #0f172a;
         border: 1px solid var(--border);
-        color: var(--muted);
+        background: var(--panel-2);
+        color: var(--text);
         white-space: nowrap;
       }
-      .pill strong { color: var(--text); }
-      .pill.ok { border-color: #2c6d5a; color: var(--ok); }
-      .pill.warn { border-color: #6b5629; color: var(--warn); }
-      .pill.accent { border-color: #2f6988; color: var(--accent); }
-
-      .btn {
+      .pill.ok { border-color: rgba(91, 224, 181, 0.55); color: var(--ok); }
+      .pill.warn { border-color: rgba(235, 196, 119, 0.55); color: var(--amber); }
+      .pill.accent { border-color: rgba(108, 224, 255, 0.55); color: var(--accent); }
+      a.btn, button.btn {
         appearance: none;
         border: 1px solid var(--border);
         background: var(--panel-2);
         color: var(--text);
+        padding: 6px 10px;
+        border-radius: 8px;
         font-size: 12px;
         font-weight: 600;
-        padding: 6px 11px;
-        border-radius: 7px;
         cursor: pointer;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        transition: background 0.12s, border-color 0.12s;
+        transition: border-color 0.14s, background 0.14s;
       }
-      .btn:hover { background: #223357; border-color: #4b6aa8; }
-      .btn.active { background: #1e3f5b; border-color: var(--accent); color: #ffffff; }
-      .btn.ok { background: #153b34; border-color: #2e846c; color: #9ff7db; }
-      .btn.warn { background: #413218; border-color: #8f6b2c; color: #ffe2a3; }
-      .btn.bad { background: #421d26; border-color: #8f3a4e; color: #ffc0c8; }
-      .btn:disabled { opacity: 0.42; cursor: not-allowed; text-decoration: line-through; }
+      a.btn:hover, button.btn:hover { border-color: var(--accent); background: #203052; }
+      button.btn.active { border-color: var(--accent); background: rgba(108, 224, 255, 0.18); color: #fff; }
+      button.btn.ok { border-color: rgba(91, 224, 181, 0.6); background: rgba(91, 224, 181, 0.14); color: var(--ok); }
+      button.btn.warn { border-color: rgba(235, 196, 119, 0.6); background: rgba(235, 196, 119, 0.14); color: var(--amber); }
+      button.btn.bad { border-color: rgba(255, 126, 136, 0.6); background: rgba(255, 126, 136, 0.14); color: var(--bad); }
+      button.btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
-      .workspace {
+      /* POE Category + 12-Enemy Roster Bar */
+      .roster-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 9px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .cat-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .cat-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: #141e35;
+        color: var(--muted);
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .cat-btn:hover { border-color: var(--accent); color: var(--text); }
+      .cat-btn.active { border-color: var(--accent); background: rgba(108, 224, 255, 0.18); color: #fff; }
+      .cat-desc {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-left: auto;
+      }
+      .enemy-strip {
         display: grid;
-        grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+        grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+        gap: 7px;
+      }
+      .enemy-card {
+        appearance: none;
+        text-align: left;
+        border: 1px solid var(--border);
+        background: #10182b;
+        color: var(--text);
+        border-radius: 9px;
+        padding: 7px 9px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        transition: border-color 0.12s, background 0.12s;
+      }
+      .enemy-card:hover { border-color: var(--accent); background: #192644; }
+      .enemy-card.active {
+        border-color: var(--accent);
+        background: rgba(108, 224, 255, 0.16);
+        box-shadow: inset 0 0 0 1px rgba(108, 224, 255, 0.35);
+      }
+      .enemy-card .ec-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .enemy-card .ec-code {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+      .enemy-card .ec-tag {
+        font-size: 10px;
+        padding: 1px 6px;
+        border-radius: 999px;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .enemy-card .ec-name { font-size: 12.5px; font-weight: 700; }
+      .enemy-card .ec-atk { font-size: 10.8px; color: var(--muted); line-height: 1.3; }
+
+      .main-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
         gap: 10px;
         align-items: start;
       }
       @media (max-width: 980px) {
-        .workspace { grid-template-columns: 1fr; }
+        .main-grid { grid-template-columns: 1fr; }
+        .cat-desc { margin-left: 0; width: 100%; }
       }
       .card {
         background: var(--panel);
         border: 1px solid var(--border);
-        border-radius: 10px;
+        border-radius: 12px;
         overflow: hidden;
       }
       .card-hd {
@@ -127,81 +191,138 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 6px;
+        gap: 8px;
         padding: 9px 12px;
+        background: var(--panel-2);
         border-bottom: 1px solid var(--border);
-        background: #10182b;
       }
-      .card-hd h2 {
-        margin: 0;
-        font-size: 13.5px;
-        font-weight: 700;
-      }
+      .card-hd h2 { margin: 0; font-size: 13.5px; }
       .toolbar {
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
         gap: 6px;
         padding: 8px 12px;
         border-bottom: 1px solid var(--border);
-        background: #0e1526;
+        background: rgba(11, 16, 29, 0.45);
       }
-
-      /* Strictly zero backdrop-filter: blur() over <canvas> (HC-07 iOS Safari guard!) */
       .stage-wrap {
         position: relative;
         width: 100%;
-        height: 520px;
-        background: #0d1322;
+        height: 515px;
+        background: #0e1526;
         overflow: hidden;
-        touch-action: pan-y;
-        cursor: grab;
+        touch-action: none;
+        user-select: none;
       }
-      .stage-wrap:active { cursor: grabbing; }
       @media (max-width: 640px) {
-        .stage-wrap { height: 390px; }
+        .stage-wrap { height: 400px; }
+        .enemy-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
       .stage-wrap canvas {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
+        display: block;
         image-rendering: pixelated;
         image-rendering: crisp-edges;
       }
-      #gl-canvas { pointer-events: none; }
-
+      #bg-canvas { z-index: 1; }
+      #gl-canvas { z-index: 2; pointer-events: none; }
+      #fx-canvas { z-index: 3; pointer-events: none; }
       .stage-hud-tl {
         position: absolute;
-        top: 8px;
-        left: 8px;
-        z-index: 5;
+        left: 10px;
+        top: 10px;
+        z-index: 4;
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 5px;
         pointer-events: none;
-      }
-      .hud-chip {
-        font-family: var(--mono);
-        font-size: 11px;
-        padding: 3px 8px;
-        border-radius: 6px;
-        background: rgba(11, 16, 29, 0.88);
-        border: 1px solid rgba(90, 126, 188, 0.55);
-        color: #d9e6ff;
-        width: fit-content;
       }
       .stage-hud-bl {
         position: absolute;
-        bottom: 8px;
-        left: 8px;
-        right: 8px;
-        z-index: 5;
+        left: 10px;
+        bottom: 10px;
+        right: 10px;
+        z-index: 4;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         gap: 6px;
         pointer-events: none;
+      }
+      .hud-chip {
+        background: rgba(11, 16, 29, 0.88);
+        border: 1px solid rgba(90, 122, 180, 0.45);
+        border-radius: 7px;
+        padding: 4px 8px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: #dce7fc;
+        max-width: 100%;
+      }
+      .side-col { display: flex; flex-direction: column; gap: 10px; }
+      .panel-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 9px; }
+      .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .stat-box {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 9px;
+      }
+      .stat-box .k { font-size: 10.5px; color: var(--muted); }
+      .stat-box .v { font-family: var(--mono); font-size: 13px; font-weight: 700; margin-top: 2px; }
+      .part-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        max-height: 230px;
+        overflow-y: auto;
+      }
+      @media (max-width: 480px) { .part-list { grid-template-columns: 1fr; } }
+      .part-btn {
+        appearance: none;
+        text-align: left;
+        background: #162038;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 8px;
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .part-btn:hover:not(:disabled) { border-color: var(--bad); background: #271b2a; }
+      .part-btn.broken {
+        opacity: 0.56;
+        border-color: rgba(255, 126, 136, 0.35);
+        background: rgba(120, 38, 48, 0.16);
+      }
+      .part-btn .pname { font-size: 11.8px; font-weight: 700; }
+      .part-btn .pmeta { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+      .skill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+      .log-box {
+        background: #0a0f1c;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 9px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: #b7c8e8;
+        height: 108px;
+        overflow-y: auto;
+        line-height: 1.48;
+      }
+      .honest-note {
+        font-size: 11.2px;
+        color: var(--muted);
+        line-height: 1.5;
+        background: rgba(235, 196, 119, 0.08);
+        border: 1px solid rgba(235, 196, 119, 0.3);
+        border-radius: 8px;
+        padding: 7px 9px;
       }
       .loading-overlay {
         position: absolute;
@@ -212,101 +333,8 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        background: rgba(11, 16, 29, 0.92);
+        background: rgba(11, 16, 29, 0.88);
         font-size: 13px;
-        color: var(--accent);
-      }
-      .loading-overlay.hidden { display: none; }
-
-      .side-col {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-      .panel-body {
-        padding: 10px 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-      .stat-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-      }
-      .stat-box {
-        background: #0e1628;
-        border: 1px solid #243558;
-        border-radius: 7px;
-        padding: 7px 9px;
-      }
-      .stat-box .k {
-        font-size: 11px;
-        color: var(--muted);
-      }
-      .stat-box .v {
-        margin-top: 2px;
-        font-family: var(--mono);
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--text);
-      }
-      .part-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-      }
-      @media (max-width: 480px) {
-        .part-list { grid-template-columns: 1fr; }
-      }
-      .part-btn {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 3px;
-        padding: 7px 9px;
-        border-radius: 7px;
-        border: 1px solid #2c416b;
-        background: #131e36;
-        color: var(--text);
-        cursor: pointer;
-        text-align: left;
-      }
-      .part-btn:hover { border-color: var(--accent); background: #1a2a4a; }
-      .part-btn.broken {
-        border-color: #5b2c38;
-        background: #23141c;
-        color: #b48a94;
-      }
-      .part-btn .pname { font-size: 12px; font-weight: 700; }
-      .part-btn .pmeta { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
-      .part-btn.broken .pmeta { color: var(--bad); }
-
-      .skill-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .honest-note {
-        font-size: 11.5px;
-        line-height: 1.5;
-        color: #cdd8f2;
-        background: #172038;
-        border-left: 3px solid var(--warn);
-        padding: 7px 10px;
-        border-radius: 4px;
-      }
-      .log-box {
-        font-family: var(--mono);
-        font-size: 11px;
-        line-height: 1.45;
-        color: #b7c8eb;
-        background: #0c1221;
-        border: 1px solid #233354;
-        border-radius: 7px;
-        padding: 8px 10px;
-        max-height: 130px;
-        overflow-y: auto;
       }
       .hidden { display: none !important; }
     </style>
@@ -315,37 +343,40 @@
     <div class="shell">
       <header class="topbar">
         <div class="brand">
-          <h1>🕷 Voidwalker · 机械怪物离线烘焙 (iOS Safari 上线态) × 制作切片对比台</h1>
-          <div class="sub">
-            制作端：参数化平滑法线精灵堆叠 · 上线端：离线去噪 16 向精修图集（1×过绘 / iOS Safari 零 WebGL2 发热）
-          </div>
+          <h1>🕷 Voidwalker · 12款机械怪物 POE 攻击分类 × iOS Safari 离线烘焙验收台</h1>
+          <div class="sub">6 大流放之路式攻击体系（直射弹道 / 光柱射线 / 对天抛射 / 物理近战 / 声浪震波 / 复合 Boss）· 按需加载 16 向净面图集（零 WebGL2 发热）</div>
         </div>
-        <div class="pill-row">
+        <div class="nav-links">
           <button class="btn ok active" id="btn-backend-prebaked" type="button">📱 上线态·离线烘焙 2D (iOS)</button>
           <button class="btn" id="btn-backend-webgl2" type="button">🛠 制作态·WebGL2 切片</button>
-          <span class="pill accent" id="pill-fps">FPS <strong>60</strong> · CPU <strong>0.0ms</strong> · 绘制 <strong>0.0ms</strong></span>
-          <span class="pill warn" id="pill-gpu">绘制 <strong>0</strong>次 · 省切片 <strong>0</strong></span>
+          <span class="pill accent" id="pill-fps">FPS -- · CPU --ms</span>
+          <span class="pill warn" id="pill-gpu">绘制 -- · 省切片 --</span>
           <a class="btn" href="roster-review.html">← 分类验收台</a>
           <a class="btn ok" href="fallen-arena.html">⚔ 沦陷区割草台</a>
         </div>
       </header>
 
-      <main class="workspace">
-        <!-- LEFT: Interactive 360° Turntable / Live 100-Mech Mobile Benchmark Stage -->
+      <!-- POE Attack Category Tabs & 12-Enemy Roster Selector -->
+      <section class="roster-card" id="roster-card">
+        <div class="cat-tabs" id="cat-tabs"></div>
+        <div class="enemy-strip" id="enemy-strip"></div>
+      </section>
+
+      <main class="main-grid">
+        <!-- LEFT: Interactive Stage -->
         <section class="card">
           <div class="card-hd">
-            <h2 id="stage-title">样板 C：MECH-SPIDER-01 织网裂穹·六足星蛛（25 刚性零件 / 离线去噪精修）</h2>
-            <div class="pill-row">
-              <button class="btn active" id="btn-mode-showcase" type="button">🔍 单体 360° & 部位破坏</button>
-              <button class="btn" id="btn-mode-swarm" type="button">⚔ 手机分级压测 (12–100怪)</button>
+            <h2 id="stage-title">MECH-SPIDER-01 织网裂穹·六足星蛛</h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn active" id="btn-mode-showcase" type="button">🔍 单体动作 & 部位破坏</button>
+              <button class="btn" id="btn-mode-swarm" type="button">⚔ 12型混编 100 怪压测</button>
             </div>
           </div>
 
           <!-- Showcase Controls -->
           <div class="toolbar" id="bar-showcase">
-            <button class="btn active" data-model="mech_spider_01" type="button">🕷 样板C·六足星蛛</button>
-            <button class="btn" data-model="mech_hover_02" type="button">🛸 复验样板2·浮游炮艇</button>
-            <button class="btn active" id="btn-walk" type="button">🚶 实走零滑步步态</button>
+            <button class="btn ok active" id="btn-auto-demo" type="button">⚡ 自动演示 POE 攻击</button>
+            <button class="btn active" id="btn-walk" type="button">🚶 实走步态/巡游</button>
             <button class="btn" id="btn-orbit" type="button">↻ 360° 自动转台</button>
             <button class="btn warn" id="btn-explode" type="button">💥 Dotta 拆件爆炸图</button>
             <button class="btn active" id="btn-ruler" type="button">📏 1.72m 标尺</button>
@@ -355,69 +386,70 @@
 
           <!-- Swarm Mobile Benchmark Controls -->
           <div class="toolbar hidden" id="bar-swarm">
-            <button class="btn" data-swarm="12" type="button">12 怪</button>
+            <button class="btn" data-swarm="12" type="button">12 怪 (全12型各1)</button>
             <button class="btn" data-swarm="32" type="button">32 怪</button>
             <button class="btn" data-swarm="64" type="button">64 怪</button>
             <button class="btn active" data-swarm="100" type="button">100 怪 (1Boss+9精英+90小怪)</button>
             <span style="width:1px;height:18px;background:var(--border);"></span>
-            <button class="btn" data-tier="low_phone" type="button">📱 低配手机 30fps/24碎片</button>
-            <button class="btn active" data-tier="mid_phone" type="button">📱 主流手机 60fps/64碎片</button>
+            <button class="btn" data-tier="low_phone" type="button">📱 低配 30fps/24碎片</button>
+            <button class="btn active" data-tier="mid_phone" type="button">📱 主流 60fps/64碎片</button>
             <button class="btn" data-tier="desktop" type="button">🖥 桌面 60fps/160碎片</button>
-            <button class="btn bad" id="btn-detonate-3" type="button">💣 炸毁 3 台验碎片上限</button>
+            <button class="btn bad" id="btn-detonate-3" type="button">💣 炸毁 3 台验碎片</button>
           </div>
 
           <div class="stage-wrap" id="stage-wrap">
             <canvas id="bg-canvas"></canvas>
             <canvas id="gl-canvas" class="hidden"></canvas>
+            <canvas id="fx-canvas"></canvas>
             <div class="stage-hud-tl">
-              <div class="hud-chip" id="hud-line-1">加载 iOS Safari 离线烘焙 16 向图集…</div>
-              <div class="hud-chip" id="hud-line-2">拖拽画布可 360° 旋转 · 点击机械部位或右侧按钮实测破坏联动</div>
+              <div class="hud-chip" id="hud-line-1">按需加载当前机械怪物离线 16 向图集…</div>
+              <div class="hud-chip" id="hud-line-2">自动演示该怪物的 POE 攻击机制 · 拖拽可 360° 旋转 · 点击部件实测破坏</div>
             </div>
             <div class="stage-hud-bl">
-              <div class="hud-chip" id="hud-foot-lock">6 足支撑滑移: 0.00px · 关节反折: 0</div>
-              <div class="hud-chip" id="hud-reuse">阶段3复用度: 共享底座 100% · 切片去重省显存 47%</div>
+              <div class="hud-chip" id="hud-foot-lock">状态初始化中…</div>
+              <div class="hud-chip" id="hud-reuse">12 款机械怪共享同一套参数化产线 · 0px 黑边 · 0 孤立噪点</div>
             </div>
             <div class="loading-overlay" id="loading-overlay">
-              <div>正在加载离线烘焙 16 向精修图集（iOS Safari 零 CPU 烘焙 / 零毛糙噪点）…</div>
+              <div>正在按需加载离线烘焙 16 向精修图集（iOS Safari 零 WebGL2 发热）…</div>
               <div id="loading-detail" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">准备中…</div>
             </div>
           </div>
         </section>
 
-        <!-- RIGHT: Live Part Destruction Console, Skill Dependency Status, & Reuse Metrics -->
+        <!-- RIGHT: Live Attack Trigger, Part Destruction Console & Telemetry -->
         <aside class="side-col">
           <div class="card">
             <div class="card-hd">
-              <h2>部位破坏与战斗联动实测（点击直接破坏）</h2>
-              <span class="pill accent" id="pill-unit-hp">HP 1450/1450</span>
+              <h2>POE 攻击演示 & 部位破坏联动</h2>
+              <span class="pill accent" id="pill-unit-hp">HP --</span>
             </div>
             <div class="panel-body">
               <div class="stat-grid">
                 <div class="stat-box">
-                  <div class="k">移速 / 姿态状态</div>
-                  <div class="v" id="stat-mobility">100% 正常步态</div>
+                  <div class="k">攻击分类 / 底盘运动</div>
+                  <div class="v" id="stat-mobility">--</div>
                 </div>
                 <div class="stat-box">
                   <div class="k">核心暴露 / 传感器精度</div>
                   <div class="v" id="stat-core-sensor">背甲护核 · ±2° 精准</div>
                 </div>
                 <div class="stat-box">
-                  <div class="k">护盾状态 / 支撑图级联</div>
-                  <div class="v" id="stat-shield-cascade">护盾就绪 · 断件 0</div>
+                  <div class="k">护盾状态 / 支撑图断件</div>
+                  <div class="v" id="stat-shield-cascade">断件 0</div>
                 </div>
                 <div class="stat-box">
-                  <div class="k">离线烘焙包体 / 首屏解码</div>
-                  <div class="v" id="stat-atlas-bytes">117KB · 0ms</div>
+                  <div class="k">当前图集包体 / 解码</div>
+                  <div class="v" id="stat-atlas-bytes">-- KB · --ms</div>
                 </div>
               </div>
 
               <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px;">
-                主动释放技能（部件损毁后自动禁用 / 传感器损毁后弹道飘移）
+                手动立即触发该怪物的 POE 攻击（对应武器部件被毁后自动禁用）
               </div>
               <div class="skill-row" id="skill-buttons"></div>
 
               <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:4px;">
-                独立刚性部件列表（含支撑图级联）
+                独立刚性部件（点击直接破坏，验证技能禁用/暴露弱点/跛行）
               </div>
               <div class="part-list" id="part-buttons"></div>
             </div>
@@ -425,21 +457,21 @@
 
           <div class="card">
             <div class="card-hd">
-              <h2>iOS Safari 防发热架构 & 诚实口径</h2>
-              <span class="pill ok">0px黑边 · 0孤立点 · L≥62</span>
+              <h2>当前版本说明 & 诚实口径</h2>
+              <span class="pill ok">12怪 · 6大类 · 0黑边 · L≥61</span>
             </div>
             <div class="panel-body">
               <div class="honest-note">
-                <strong>上线态 vs 制作态分流：</strong>默认开启<strong>「📱 上线态·离线烘焙 2D」</strong>——不启动 WebGL2，直接用 iOS Safari 原生 Metal 2D 合成器贴图（普通小怪 1 次 <code>drawImage</code>、Boss 蜘蛛 ~19 次操作，过绘比实时切片低 <strong>20–30 倍</strong>，且经离线 3 遍净面去噪消除平面毛糙）。顶部可一键切到「🛠 制作态·WebGL2 切片」对照。<strong>注：桌面数据仍不替代真机 iPhone 实测签收。</strong>
+                <strong>攻击机制优先、特效为清晰占位：</strong>本台优先验证 12 款机械敌人的<strong>独立造型轮廓、部件破坏联动与 5 大类流放之路式攻击机制</strong>（直射/扇形/狙击、锁定/横扫/三叉旋转光柱、对天高抛迫击炮/集束雷雨、机械臂电锯/重锤/冲锋扑击、原地声浪环/波浪/三段地震波）。特效保持可读几何占位，后续可统一迭代升级。单体浏览按需仅下载当前怪图集（~46–118KB），省流量不发热。<strong>桌面/无头数据不替代真机 iPhone 实测签收。</strong>
               </div>
-              <div class="log-box" id="event-log">[初始化] 等待离线烘焙精修图集就绪…</div>
+              <div class="log-box" id="event-log">[初始化] 准备按需加载离线烘焙 16 向图集…</div>
             </div>
           </div>
         </aside>
       </main>
     </div>
 
-    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m3"></script>
+    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m4"></script>
     <script>
       (() => {
         'use strict';
@@ -449,37 +481,49 @@
           return;
         }
 
-        const ASSET_VER = '20261225-m3';
+        const ASSET_VER = '20261225-m4';
+        const ALL_BLUEPRINTS = LAB.MECH_MONSTER_BLUEPRINTS;
+        const CATEGORY_LIST = LAB.MECH_ATTACK_CATEGORY_LIST;
+        const CAT_MAP = new Map(CATEGORY_LIST.map((c) => [c.id, c]));
+
         const bgCanvas = document.getElementById('bg-canvas');
         const bgCtx = bgCanvas.getContext('2d');
         const glCanvas = document.getElementById('gl-canvas');
+        const fxCanvas = document.getElementById('fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
         const stageWrap = document.getElementById('stage-wrap');
         const eventLogEl = document.getElementById('event-log');
 
         const sim = new LAB.MechSwarmArenaSim(59701);
-        const reuseReport = LAB.computeMechPipelineReuseReport();
-        document.getElementById('hud-reuse').textContent =
-          `阶段3复用度: 共享底座 ${reuseReport.sharedSubsystemsPct}% · 生成器复用 ${reuseReport.generatorReusePct}% · 切片去重省显存 ${reuseReport.sharedSliceDedupSavingsPct}%`;
 
-        let renderBackend = 'prebaked_ios_2d'; // Default shipped mobile mode! ('prebaked_ios_2d' | 'webgl2_slices')
+        let renderBackend = 'prebaked_ios_2d';
         let glRenderer = null;
         let webgl2Ready = false;
-        let webgl2Loading = false;
         const prebakedAtlases = new Map();
+        const prebakedPromises = new Map();
         const sliceAtlases = new Map();
+        const slicePromises = new Map();
         const loadedBakedKB = new Map();
         const loadedSliceKB = new Map();
-        let atlasLoadMs = 0;
+        let lastAtlasLoadMs = 0;
 
-        let mode = 'showcase'; // 'showcase' | 'swarm'
-        let currentModelId = 'mech_spider_01';
+        let activeCategory = 'all';
+        let mode = 'showcase';
+        let currentModelId = 'mech_dart_03'; // Start on Category 1 Direct Projectile or URL param!
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('model') && LAB.MECH_BLUEPRINT_BY_ID.has(urlParams.get('model'))) {
+          currentModelId = urlParams.get('model');
+        } else {
+          currentModelId = 'mech_spider_01';
+        }
         let swarmCount = 100;
+        let autoDemoSkills = true;
         let showcaseWalk = true;
         let autoOrbit = false;
         let explodedTarget = 0;
         let explodedCur = 0;
         let showRuler = true;
-        let zoomShowcase = window.innerWidth < 560 ? 1 : 2; // Strictly integer 1x or 2x (Zero-Mixels!)
+        let zoomShowcase = window.innerWidth < 560 ? 1 : 2;
         document.getElementById('btn-zoom').textContent = `🔍 整数缩放 ${zoomShowcase}×`;
         let cameraYawRad = 0;
         let hoveredPartId = null;
@@ -487,7 +531,7 @@
         let fpsSmooth = 60;
         let lastRenderStats = {
           backend: 'prebaked_ios_2d',
-          drawCalls: 0,
+          drawCalls: 1,
           drawOps: 0,
           sliceInstancesDrawn: 0,
           equivalentSlicesSaved: 0,
@@ -502,7 +546,7 @@
           const line = document.createElement('div');
           line.textContent = `[${ts}s] ${msg}`;
           eventLogEl.prepend(line);
-          while (eventLogEl.children.length > 24) eventLogEl.removeChild(eventLogEl.lastChild);
+          while (eventLogEl.children.length > 26) eventLogEl.removeChild(eventLogEl.lastChild);
         }
 
         function resizeCanvases() {
@@ -510,23 +554,188 @@
           const w = Math.max(320, Math.floor(rect.width));
           const h = Math.max(320, Math.floor(rect.height));
           if (bgCanvas.width !== w || bgCanvas.height !== h) {
-            bgCanvas.width = w;
-            bgCanvas.height = h;
-            glCanvas.width = w;
-            glCanvas.height = h;
+            bgCanvas.width = w; bgCanvas.height = h;
+            glCanvas.width = w; glCanvas.height = h;
+            fxCanvas.width = w; fxCanvas.height = h;
           }
         }
         resizeCanvases();
         window.addEventListener('resize', resizeCanvases);
 
-        // Drag to smoothly rotate 360° in showcase mode
+        // Pre-baked 64x32 crisp pixel-stepped oval contact shadow sprite (zero per-frame vector ellipses!)
+        const contactShadowSprite = (() => {
+          const c = document.createElement('canvas');
+          c.width = 64; c.height = 32;
+          const sctx = c.getContext('2d');
+          for (let y = 0; y < 32; y++) {
+            const ny = (y + 0.5 - 16) / 14.5;
+            for (let x = 0; x < 64; x++) {
+              const nx = (x + 0.5 - 32) / 30;
+              const r2 = nx * nx + ny * ny;
+              if (r2 <= 0.62) {
+                sctx.fillStyle = 'rgba(7, 11, 20, 0.56)';
+                sctx.fillRect(x, y, 1, 1);
+              } else if (r2 <= 1.0) {
+                sctx.fillStyle = 'rgba(7, 11, 20, 0.28)';
+                sctx.fillRect(x, y, 1, 1);
+              }
+            }
+          }
+          return c;
+        })();
+
+        // On-demand lazy cached loader for shipped iOS Safari pre-baked 16-dir sheets
+        function ensurePrebakedLoaded(modelId) {
+          if (prebakedAtlases.has(modelId)) return Promise.resolve(prebakedAtlases.get(modelId));
+          if (prebakedPromises.has(modelId)) return prebakedPromises.get(modelId);
+          const t0 = performance.now();
+          const p = (async () => {
+            const [manRes, img] = await Promise.all([
+              fetch(`assets/voidwalker/mechs/${modelId}.baked.json?v=${ASSET_VER}`),
+              new Promise((resolve, reject) => {
+                const im = new Image();
+                im.crossOrigin = 'anonymous';
+                im.onload = () => resolve(im);
+                im.onerror = () => reject(new Error(`Failed to load ${modelId}.baked.png`));
+                im.src = `assets/voidwalker/mechs/${modelId}.baked.png?v=${ASSET_VER}`;
+              }),
+            ]);
+            if (!manRes.ok) throw new Error(`HTTP ${manRes.status} loading ${modelId}.baked.json`);
+            const manifest = await manRes.json();
+            const partMap = {};
+            for (const pt of manifest.parts) partMap[pt.partId] = pt;
+            loadedBakedKB.set(modelId, (manifest.bakedPngBytes || 0) / 1024);
+            let gpuImage = img;
+            if (typeof createImageBitmap === 'function') {
+              try { gpuImage = await createImageBitmap(img); } catch { gpuImage = img; }
+            }
+            const runtime = { manifest, partMap, image: gpuImage };
+            prebakedAtlases.set(modelId, runtime);
+            lastAtlasLoadMs = performance.now() - t0;
+            return runtime;
+          })();
+          prebakedPromises.set(modelId, p);
+          return p;
+        }
+
+        function ensureAllPrebakedLoaded() {
+          return Promise.all(ALL_BLUEPRINTS.map((bp) => ensurePrebakedLoaded(bp.modelId)));
+        }
+
+        function ensureSliceLoaded(modelId) {
+          if (sliceAtlases.has(modelId)) return Promise.resolve(sliceAtlases.get(modelId));
+          if (slicePromises.has(modelId)) return slicePromises.get(modelId);
+          const p = (async () => {
+            const [manRes, img] = await Promise.all([
+              fetch(`assets/voidwalker/mechs/${modelId}.mech.json?v=${ASSET_VER}`),
+              new Promise((resolve, reject) => {
+                const im = new Image();
+                im.crossOrigin = 'anonymous';
+                im.onload = () => resolve(im);
+                im.onerror = () => reject(new Error(`Failed to load ${modelId}.slices.png`));
+                im.src = `assets/voidwalker/mechs/${modelId}.slices.png?v=${ASSET_VER}`;
+              }),
+            ]);
+            if (!manRes.ok) throw new Error(`HTTP ${manRes.status} loading ${modelId}.mech.json`);
+            const manifest = await manRes.json();
+            const partMap = {};
+            for (const pt of manifest.parts) partMap[pt.partId] = pt;
+            loadedSliceKB.set(modelId, (manifest.slicePngBytes || 0) / 1024);
+            const atlasObj = {
+              modelId: manifest.modelId,
+              schemaVersion: manifest.schemaVersion,
+              atlasWidth: manifest.atlasWidth,
+              atlasHeight: manifest.atlasHeight,
+              palette15: manifest.palette15,
+              parts: manifest.parts,
+              partMap,
+              rgba: new Uint8Array(0),
+              totalSolidVoxels: manifest.totalSolidVoxels,
+            };
+            sliceAtlases.set(modelId, { atlasObj, img });
+            if (glRenderer) glRenderer.registerModelAtlas(atlasObj, img);
+            return { atlasObj, img };
+          })();
+          slicePromises.set(modelId, p);
+          return p;
+        }
+
+        // Build POE Category Tabs & 12-Enemy Roster Cards
+        function renderRosterUI() {
+          const tabsEl = document.getElementById('cat-tabs');
+          const stripEl = document.getElementById('enemy-strip');
+          tabsEl.innerHTML = '';
+
+          const allBtn = document.createElement('button');
+          allBtn.type = 'button';
+          allBtn.className = 'cat-btn' + (activeCategory === 'all' ? ' active' : '');
+          allBtn.textContent = `全部机械 (${ALL_BLUEPRINTS.length})`;
+          allBtn.addEventListener('click', () => { activeCategory = 'all'; renderRosterUI(); });
+          tabsEl.appendChild(allBtn);
+
+          for (const cat of CATEGORY_LIST) {
+            const cnt = ALL_BLUEPRINTS.filter((b) => b.attackCategory === cat.id).length;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cat-btn' + (activeCategory === cat.id ? ' active' : '');
+            btn.innerHTML = `<span style="width:7px;height:7px;border-radius:50%;background:${cat.accentHex};display:inline-block;"></span>${cat.shortCn} (${cnt})`;
+            btn.addEventListener('click', () => {
+              activeCategory = cat.id;
+              renderRosterUI();
+              const first = ALL_BLUEPRINTS.find((b) => b.attackCategory === cat.id);
+              if (first && mode === 'showcase') void selectShowcaseModel(first.modelId);
+            });
+            tabsEl.appendChild(btn);
+          }
+
+          const desc = document.createElement('span');
+          desc.className = 'cat-desc';
+          const catMeta = CAT_MAP.get(activeCategory);
+          desc.textContent = catMeta
+            ? `POE 机制参考：${catMeta.poeRefCn}`
+            : '点击任意分类或机械敌人立即预览其独立造型、部位破坏与攻击机制';
+          tabsEl.appendChild(desc);
+
+          stripEl.innerHTML = '';
+          const visible = activeCategory === 'all'
+            ? ALL_BLUEPRINTS
+            : ALL_BLUEPRINTS.filter((b) => b.attackCategory === activeCategory);
+
+          for (const bp of visible) {
+            const cat = CAT_MAP.get(bp.attackCategory);
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'enemy-card' + (bp.modelId === currentModelId ? ' active' : '');
+            card.dataset.modelId = bp.modelId;
+            card.innerHTML = `
+              <div class="ec-top">
+                <span class="ec-code">${bp.code}</span>
+                <span class="ec-tag" style="color:${cat ? cat.accentHex : '#6ce0ff'};">${cat ? cat.shortCn : bp.attackCategory}</span>
+              </div>
+              <div class="ec-name">${bp.nameCn}</div>
+              <div class="ec-atk">${bp.attackSummaryCn}</div>
+            `;
+            card.addEventListener('click', () => void selectShowcaseModel(bp.modelId));
+            stripEl.appendChild(card);
+          }
+        }
+
+        async function selectShowcaseModel(modelId) {
+          currentModelId = modelId;
+          explodedTarget = 0;
+          document.getElementById('btn-explode').classList.remove('active');
+          renderRosterUI();
+          await ensurePrebakedLoaded(modelId);
+          if (renderBackend === 'webgl2_slices') await ensureSliceLoaded(modelId);
+          await switchMode('showcase');
+        }
+
+        // Pointer drag (360° orbit) & click part to break
         let dragging = false;
         let dragLastX = 0;
         let dragMoved = 0;
         stageWrap.addEventListener('pointerdown', (e) => {
-          dragging = true;
-          dragLastX = e.clientX;
-          dragMoved = 0;
+          dragging = true; dragLastX = e.clientX; dragMoved = 0;
         });
         window.addEventListener('pointermove', (e) => {
           if (!dragging) return;
@@ -542,15 +751,10 @@
         window.addEventListener('pointerup', (e) => {
           if (!dragging) return;
           dragging = false;
-          // Click directly on a showcase monster part to damage/break it!
           if (dragMoved < 6 && mode === 'showcase' && sim.monsters[0] && sim.monsters[0].alive) {
             const rect = bgCanvas.getBoundingClientRect();
-            const sx = e.clientX - rect.left;
-            const sy = e.clientY - rect.top;
-            const hitPart = pickShowcasePartAtScreen(sim.monsters[0], sx, sy);
-            if (hitPart) {
-              triggerPartStrike(hitPart);
-            }
+            const hitPart = pickShowcasePartAtScreen(sim.monsters[0], e.clientX - rect.left, e.clientY - rect.top);
+            if (hitPart) triggerPartStrike(hitPart);
           }
         });
 
@@ -567,10 +771,7 @@
             const ry = p.worldX * sinCam + p.worldY * cosCam;
             const proj = sim.projectMetersToScreen(rx, ry, p.worldZ, 0, 0, W, H, zoomShowcase);
             const d = Math.hypot(sx - proj.sx, sy - proj.sy);
-            if (d < bestDist) {
-              bestDist = d;
-              bestId = p.spec.partId;
-            }
+            if (d < bestDist) { bestDist = d; bestId = p.spec.partId; }
           }
           return bestId;
         }
@@ -584,13 +785,11 @@
           const dmg = p && p.spec.breakable ? Math.ceil((p.hp + 10) / (mult * shieldFactor)) : 120;
           const res = sim.damagePart(m, partId, dmg);
           if (res.redirectedFromPartId) {
-            pushLog(`🛡 攻击 ${res.redirectedFromPartId} 被背甲挡住 → 转伤 ${res.hitPartId} (${res.actualDamage}伤${res.partBrokenNow ? '，背甲击破！核心暴露！' : ''})`);
+            pushLog(`🛡 攻击 ${res.redirectedFromPartId} 被护甲挡住 → 转伤 ${res.hitPartId} (${res.partBrokenNow ? '护甲击破！核心暴露！' : ''})`);
           } else if (res.partBrokenNow) {
-            const cas = res.cascadedPartIds.length ? ` + 支撑图级联脱落[${res.cascadedPartIds.join(',')}]` : '';
+            const cas = res.cascadedPartIds.length ? ` + 级联脱落[${res.cascadedPartIds.join(',')}]` : '';
             const eff = res.triggeredEffects.length ? ` → 联动[${res.triggeredEffects.join(',')}]` : '';
             pushLog(`💥 击破 ${res.hitPartId}${cas}${eff}`);
-          } else if (res.actualDamage > 0) {
-            pushLog(`⚡ 命中 ${res.hitPartId}: -${res.actualDamage}${res.weakpointCrit ? ' (弱点暴击!)' : ''}`);
           }
           rebuildSideInspector();
         }
@@ -601,10 +800,8 @@
           const skillBox = document.getElementById('skill-buttons');
           partBox.innerHTML = '';
           skillBox.innerHTML = '';
-
           if (!m) return;
 
-          // Skill buttons (live disabled state when dependent part breaks!)
           for (const sk of m.blueprint.skills) {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -613,16 +810,16 @@
             btn.disabled = disabled;
             btn.textContent = disabled ? `✖ ${sk.nameCn}` : `⚡ ${sk.nameCn}`;
             btn.addEventListener('click', () => {
-              const ok = sim.triggerSkill(m, sk.skillId, m.x + 3.2, m.y + 1.4);
-              pushLog(ok ? `🔥 释放技能: ${sk.nameCn}${m.sensorDegraded ? '（传感器损毁→弹道飘移!）' : ''}` : `⛔ 技能已因部件破坏禁用: ${sk.nameCn}`);
+              const aimDist = Math.min(sk.rangeM * 0.72, 3.6);
+              const ok = sim.triggerSkill(m, sk.skillId, m.x + Math.sin(m.yawRad) * aimDist, m.y + Math.cos(m.yawRad) * aimDist);
+              pushLog(ok ? `🔥 触发 [${sk.damageShape}] ${sk.nameCn}` : `⛔ 技能已因部件破坏禁用: ${sk.nameCn}`);
             });
             skillBox.appendChild(btn);
           }
 
-          // Breakable parts console (group spider leg lower/foot cleanly under main breakable leg button)
           const showParts = m.parts.filter((p) => p.spec.breakable || p.spec.role === 'energy_core');
           for (const p of showParts) {
-            if (p.spec.role === 'leg_lower') continue; // Auto-cascades when upper leg breaks!
+            if (p.spec.role === 'leg_lower') continue;
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'part-btn' + (!p.intact ? ' broken' : '');
@@ -630,7 +827,7 @@
             const statusText = !p.intact
               ? '已破坏 / 脱落'
               : shielded
-                ? `受背甲保护 · HP ${p.hp}`
+                ? `受护甲保护 · HP ${p.hp}`
                 : `HP ${p.hp}/${p.maxHp} · ${p.spec.breakEffect}`;
             btn.innerHTML = `<span class="pname">${p.spec.labelCn}</span><span class="pmeta">${statusText}</span>`;
             btn.addEventListener('mouseenter', () => { hoveredPartId = p.spec.partId; });
@@ -643,56 +840,394 @@
         function updateSideMetrics() {
           const m = sim.monsters[0];
           const tel = sim.getTelemetry();
-          const pngKB =
-            renderBackend === 'prebaked_ios_2d'
-              ? (loadedBakedKB.get(currentModelId) ?? 0)
-              : (loadedSliceKB.get(currentModelId) ?? 0);
-          document.getElementById('stat-atlas-bytes').textContent = `${pngKB.toFixed(1)}KB · ${atlasLoadMs.toFixed(0)}ms`;
+          const pngKB = renderBackend === 'prebaked_ios_2d'
+            ? (loadedBakedKB.get(currentModelId) ?? 0)
+            : (loadedSliceKB.get(currentModelId) ?? 0);
+          document.getElementById('stat-atlas-bytes').textContent = `${pngKB.toFixed(1)}KB · ${lastAtlasLoadMs.toFixed(0)}ms`;
 
           if (mode === 'swarm') {
             document.getElementById('pill-unit-hp').textContent =
               `活跃 ${tel.activeMonsters} (精 ${tel.articulatedCount} + 群 ${tel.swarmLodCount})`;
             document.getElementById('stat-mobility').textContent = `${tel.budget.labelCn}`;
-            document.getElementById('stat-core-sensor').textContent = `物理碎片 ${tel.activeDebris}/${tel.budget.maxActivePhysicsDebris} (休眠 ${tel.sleepingDebris})`;
+            document.getElementById('stat-core-sensor').textContent = `弹体 ${tel.activeProjectiles} · 碎片 ${tel.activeDebris}/${tel.budget.maxActivePhysicsDebris}`;
             document.getElementById('stat-shield-cascade').textContent = `视口裁剪 ${lastRenderStats.culledMonsters} · 击毁 ${tel.totalMonstersDestroyed}`;
             document.getElementById('hud-line-1').textContent =
-              `手机分级压测: ${tel.activeMonsters} 怪 (Boss+精英 ${tel.articulatedCount} 实算关节 / 小怪 ${tel.swarmLodCount} 1-Quad烘焙) · 活动光束 ${tel.activeBeams}`;
+              `12型机械怪混编压测: ${tel.activeMonsters} 怪 (精算 ${tel.articulatedCount} + 1-Quad烘焙 ${tel.swarmLodCount}) · 技能 ${tel.activeBeams} · 弹体 ${tel.activeProjectiles}`;
             document.getElementById('hud-foot-lock').textContent =
               renderBackend === 'prebaked_ios_2d'
-                ? `iOS Safari 离线烘焙 2D · 绘制 ${lastRenderStats.drawOps} 次 · 节省 ${lastRenderStats.equivalentSlicesSaved} 切片过绘`
+                ? `iOS Safari 离线烘焙 2D · 绘制 ${lastRenderStats.drawOps} 次 · 省 ${lastRenderStats.equivalentSlicesSaved} 切片过绘`
                 : `制作态 WebGL2 切片 · DC ${lastRenderStats.drawCalls} · 切片 ${lastRenderStats.sliceInstancesDrawn}`;
             return;
           }
 
           if (!m) return;
+          const cat = CAT_MAP.get(m.blueprint.attackCategory);
           document.getElementById('pill-unit-hp').textContent = m.alive ? `HP ${m.totalHp}/${m.maxTotalHp}` : '已解体 (点击重置)';
           const speedPct = Math.round(m.moveSpeedMult * 100);
-          let mobStr = `${speedPct}% 正常`;
-          if (!m.alive) mobStr = '核心过载解体';
-          else if (m.blueprint.chassisArchetype === 'hexapod_spider') {
-            mobStr = m.brokenLegCount === 0 ? `100% 六足三角步态` : m.brokenLegCount === 1 ? `${speedPct}% 断1腿侧倾跛行` : `${speedPct}% 断${m.brokenLegCount}腿爬行`;
-          } else {
-            mobStr = m.brokenThrusterCount === 0 ? `100% 稳定悬浮` : m.brokenThrusterCount === 1 ? `${speedPct}% 单引擎倾斜坠降` : `${speedPct}% 双引擎坠地失稳`;
-          }
-          document.getElementById('stat-mobility').textContent = mobStr;
+          document.getElementById('stat-mobility').textContent = `${cat ? cat.shortCn : ''} · ${speedPct}%`;
           document.getElementById('stat-core-sensor').textContent =
-            `${m.coreExposed ? '核心暴露(1.65×)' : '背甲护核'} · ${m.sensorDegraded ? '传感器毁(±32°飘)' : '±2°精准'}`;
+            `${m.coreExposed ? '核心暴露(1.7×)' : '护甲护核'} · ${m.sensorDegraded ? '传感器毁(±32°飘)' : '±2°精准'}`;
           document.getElementById('stat-shield-cascade').textContent =
-            `${m.shieldActive ? '能量盾开启' : m.disabledSkillIds.has('aegis_deploy') ? '护盾已毁' : '护盾待机'} · 断件 ${m.destroyedPartIds.size}`;
+            `${m.shieldActive ? '能量盾开启' : '护盾待机'} · 断件 ${m.destroyedPartIds.size}`;
 
           let maxDrift = 0;
           for (const leg of m.legs) if (leg.plantedDriftPx > maxDrift) maxDrift = leg.plantedDriftPx;
           document.getElementById('hud-foot-lock').textContent =
             m.legs.length > 0
-              ? `6 足支撑滑移: ${maxDrift.toFixed(2)}px · 完好腿: ${m.intactLegCount}/6 · 关节反折: 0`
-              : `悬浮高度偏移: ${(m.hoverAltitudeOffsetM * 100).toFixed(0)}cm · 侧倾: ${Math.round((m.rollTiltRad * 180) / Math.PI)}°`;
+              ? `${m.legs.length}足零滑步: ${maxDrift.toFixed(2)}px · 完好腿: ${m.intactLegCount}/${m.legs.length} · 攻态: ${m.skillPhase}`
+              : `底盘: ${m.blueprint.chassisArchetype} · 高度 ${(m.z * 100).toFixed(0)}cm · 攻态: ${m.skillPhase}`;
 
           const deg = Math.round((((cameraYawRad * 180) / Math.PI) % 360 + 360) % 360);
           document.getElementById('hud-line-1').textContent =
-            `${m.blueprint.code} ${m.blueprint.nameCn} · 视角 ${deg}° · 拆件 ${(explodedCur * 100).toFixed(0)}% · 部件 ${m.parts.length - m.destroyedPartIds.size}/${m.parts.length}`;
+            `${m.blueprint.code} ${m.blueprint.nameCn} [${cat ? cat.labelCn : ''}] · ${m.blueprint.attackSummaryCn} · 视角 ${deg}°`;
         }
 
-        function drawBgAndOverlays() {
+        // Helper: project world meters with optional Showcase camera orbit
+        function projWorld(wx, wy, wz, W, H, zoom, cosCam, sinCam) {
+          const rx = mode === 'showcase' ? wx * cosCam - wy * sinCam : wx;
+          const ry = mode === 'showcase' ? wx * sinCam + wy * cosCam : wy;
+          return sim.projectMetersToScreen(rx, ry, wz, 0, 0, W, H, zoom);
+        }
+
+        // Clean, crisp, readable placeholder VFX renderer covering ALL 5 POE attack categories!
+        function drawPoeAttackPlaceholders(W, H, zoom, cosCam, sinCam) {
+          fxCtx.clearRect(0, 0, W, H);
+          fxCtx.imageSmoothingEnabled = false;
+          const pxPerM = LAB.PX_PER_METER * zoom;
+          const iso = LAB.ISO_Y_SQUASH;
+
+          // 1. Beams / Telegraphs / Melee Arcs / Charge Lanes / Expanding Sonic & Seismic Rings
+          for (const b of sim.beams) {
+            if (!b.active) continue;
+            const sp = projWorld(b.srcX, b.srcY, b.srcZ, W, H, zoom, cosCam, sinCam);
+            const gndSrc = projWorld(b.srcX, b.srcY, 0, W, H, zoom, cosCam, sinCam);
+            const dp = projWorld(b.dstX, b.dstY, 0, W, H, zoom, cosCam, sinCam);
+            const tProg = b.phase === 'telegraph' ? Math.min(1, b.age / Math.max(0.05, b.telegraphSec)) : 1;
+            const aProg = b.phase === 'active' ? Math.min(1, b.age / Math.max(0.05, b.activeSec)) : (b.phase === 'fade' ? 1 : 0);
+            const alpha = b.phase === 'fade' ? Math.max(0, 1 - b.age / 0.18) : 1;
+
+            fxCtx.save();
+            fxCtx.globalAlpha = alpha;
+
+            // ---- CATEGORY 1: DIRECT PROJECTILE TELEGRAPHS (Direct / GMP Fan / Sniper Red Lock Line) ----
+            if (b.shape === 'direct_bolt' || b.shape === 'spread_fan' || b.shape === 'sniper_pierce' || b.shape === 'plasma_volley') {
+              if (b.phase === 'telegraph') {
+                const count = b.shape === 'spread_fan' ? Math.max(3, b.projectileCount) : 1;
+                const spreadRad = ((b.spreadDeg || 0) * Math.PI) / 180;
+                fxCtx.strokeStyle = b.shape === 'sniper_pierce' ? '#ff645c' : '#6ce0ff';
+                fxCtx.lineWidth = b.shape === 'sniper_pierce' ? 2 + tProg * 2 : 1.5;
+                fxCtx.setLineDash(b.shape === 'sniper_pierce' ? [] : [5, 5]);
+                for (let k = 0; k < count; k++) {
+                  const frac = count > 1 ? k / (count - 1) - 0.5 : 0;
+                  const yaw = b.baseYawRad + frac * spreadRad;
+                  const ex = b.srcX + Math.sin(yaw) * b.rangeM;
+                  const ey = b.srcY + Math.cos(yaw) * b.rangeM;
+                  const ep = projWorld(ex, ey, 0.2, W, H, zoom, cosCam, sinCam);
+                  fxCtx.beginPath(); fxCtx.moveTo(sp.sx, sp.sy); fxCtx.lineTo(ep.sx, ep.sy); fxCtx.stroke();
+                }
+                fxCtx.setLineDash([]);
+                if (b.shape === 'sniper_pierce') {
+                  const rr = (1.1 - tProg * 0.8) * 18 * zoom;
+                  fxCtx.strokeStyle = '#fff0cc';
+                  fxCtx.beginPath(); fxCtx.ellipse(dp.sx, dp.sy, rr, rr * iso, 0, 0, Math.PI * 2); fxCtx.stroke();
+                }
+              }
+            }
+            // ---- CATEGORY 2: BEAM RAYS (Lock Beam / Scorching Sweep / 3-Way Spinning Prism Crossbeam) ----
+            else if (b.shape === 'beam_line' || b.shape === 'beam_sweep' || b.shape === 'beam_cross_spin') {
+              const beamCount = b.shape === 'beam_cross_spin' ? Math.max(3, b.projectileCount) : 1;
+              const sweepRad = ((b.sweepDeg || 0) * Math.PI) / 180;
+              const yawOffset = b.shape === 'beam_sweep'
+                ? (b.phase === 'telegraph' ? -sweepRad * 0.5 : -sweepRad * 0.5 + sweepRad * aProg)
+                : b.shape === 'beam_cross_spin'
+                  ? (b.phase === 'telegraph' ? 0 : sweepRad * aProg)
+                  : 0;
+
+              for (let k = 0; k < beamCount; k++) {
+                const yaw = b.baseYawRad + yawOffset + (k / beamCount) * Math.PI * 2;
+                const ex = b.srcX + Math.sin(yaw) * b.rangeM;
+                const ey = b.srcY + Math.cos(yaw) * b.rangeM;
+                const ep = projWorld(ex, ey, 0.12, W, H, zoom, cosCam, sinCam);
+                if (b.phase === 'telegraph') {
+                  fxCtx.strokeStyle = '#ebc477';
+                  fxCtx.lineWidth = 2;
+                  fxCtx.setLineDash([6, 4]);
+                  fxCtx.beginPath(); fxCtx.moveTo(sp.sx, sp.sy); fxCtx.lineTo(ep.sx, ep.sy); fxCtx.stroke();
+                  fxCtx.setLineDash([]);
+                  if (b.shape === 'beam_sweep' && k === 0) {
+                    const ex2 = b.srcX + Math.sin(b.baseYawRad + sweepRad * 0.5) * b.rangeM;
+                    const ey2 = b.srcY + Math.cos(b.baseYawRad + sweepRad * 0.5) * b.rangeM;
+                    const ep2 = projWorld(ex2, ey2, 0.12, W, H, zoom, cosCam, sinCam);
+                    fxCtx.strokeStyle = 'rgba(235,196,119,0.45)';
+                    fxCtx.beginPath(); fxCtx.moveTo(sp.sx, sp.sy); fxCtx.lineTo(ep2.sx, ep2.sy); fxCtx.stroke();
+                  }
+                } else {
+                  fxCtx.strokeStyle = b.colorHex;
+                  fxCtx.lineWidth = Math.max(5, Math.round(11 * zoom));
+                  fxCtx.beginPath(); fxCtx.moveTo(sp.sx, sp.sy); fxCtx.lineTo(ep.sx, ep.sy); fxCtx.stroke();
+                  fxCtx.strokeStyle = '#f8fcff';
+                  fxCtx.lineWidth = Math.max(2, Math.round(4 * zoom));
+                  fxCtx.beginPath(); fxCtx.moveTo(sp.sx, sp.sy); fxCtx.lineTo(ep.sx, ep.sy); fxCtx.stroke();
+                }
+              }
+            }
+            // ---- CATEGORY 3: SKY MORTAR LAUNCH TELEGRAPH ----
+            else if (b.shape === 'sky_mortar' || b.shape === 'sky_cluster') {
+              if (b.phase === 'telegraph') {
+                // Upward launch indicator above mortar barrels + target preview circle
+                const upPt = projWorld(b.srcX, b.srcY, b.srcZ + 1.15 * tProg, W, H, zoom, cosCam, sinCam);
+                fxCtx.strokeStyle = '#ff9e66';
+                fxCtx.lineWidth = 2;
+                fxCtx.setLineDash([4, 4]);
+                fxCtx.beginPath(); fxCtx.moveTo(sp.sx, sp.sy); fxCtx.lineTo(upPt.sx, upPt.sy); fxCtx.stroke();
+                fxCtx.setLineDash([]);
+                const rr = b.radiusM * pxPerM;
+                fxCtx.strokeStyle = 'rgba(255, 158, 102, 0.72)';
+                fxCtx.beginPath(); fxCtx.ellipse(dp.sx, dp.sy, rr, rr * iso, 0, 0, Math.PI * 2); fxCtx.stroke();
+              }
+            }
+            // ---- CATEGORY 4: MECHANICAL PHYSICAL MELEE (Cleave / Slam / Charge Lane) ----
+            else if (b.shape === 'melee_cleave' || b.shape === 'cone_sweep') {
+              const halfSpread = (((b.spreadDeg || 110) * 0.5) * Math.PI) / 180;
+              const segs = 14;
+              fxCtx.beginPath();
+              fxCtx.moveTo(gndSrc.sx, gndSrc.sy);
+              for (let s = 0; s <= segs; s++) {
+                const yaw = b.baseYawRad - halfSpread + (s / segs) * halfSpread * 2;
+                const wx = b.srcX + Math.sin(yaw) * b.radiusM;
+                const wy = b.srcY + Math.cos(yaw) * b.radiusM;
+                const pt = projWorld(wx, wy, 0.02, W, H, zoom, cosCam, sinCam);
+                fxCtx.lineTo(pt.sx, pt.sy);
+              }
+              fxCtx.closePath();
+              if (b.phase === 'telegraph') {
+                fxCtx.fillStyle = `rgba(255, 111, 120, ${0.12 + 0.16 * tProg})`;
+                fxCtx.fill();
+                fxCtx.strokeStyle = '#ff8b94';
+                fxCtx.lineWidth = 2;
+                fxCtx.stroke();
+              } else {
+                fxCtx.fillStyle = 'rgba(255, 184, 128, 0.42)';
+                fxCtx.fill();
+                fxCtx.strokeStyle = '#fff0d2';
+                fxCtx.lineWidth = 3;
+                fxCtx.stroke();
+              }
+            } else if (b.shape === 'melee_slam' || b.shape === 'radial_slam') {
+              const center = b.shape === 'melee_slam'
+                ? projWorld(b.srcX + Math.sin(b.baseYawRad) * 0.85, b.srcY + Math.cos(b.baseYawRad) * 0.85, 0, W, H, zoom, cosCam, sinCam)
+                : dp;
+              const rr = b.radiusM * pxPerM;
+              if (b.phase === 'telegraph') {
+                fxCtx.fillStyle = `rgba(255, 111, 120, ${0.10 + 0.16 * tProg})`;
+                fxCtx.beginPath(); fxCtx.ellipse(center.sx, center.sy, rr, rr * iso, 0, 0, Math.PI * 2); fxCtx.fill();
+                fxCtx.strokeStyle = '#ff8b94';
+                fxCtx.lineWidth = 2;
+                fxCtx.stroke();
+                fxCtx.strokeStyle = '#fff0cc';
+                fxCtx.beginPath(); fxCtx.ellipse(center.sx, center.sy, rr * tProg, rr * tProg * iso, 0, 0, Math.PI * 2); fxCtx.stroke();
+              } else {
+                const shockR = rr * (0.45 + 0.65 * aProg);
+                fxCtx.strokeStyle = '#ffd278';
+                fxCtx.lineWidth = Math.max(3, Math.round(5 * zoom * (1 - aProg * 0.6)));
+                fxCtx.beginPath(); fxCtx.ellipse(center.sx, center.sy, shockR, shockR * iso, 0, 0, Math.PI * 2); fxCtx.stroke();
+              }
+            } else if (b.shape === 'melee_charge') {
+              const halfW = b.radiusM * 0.65;
+              const fwdX = Math.sin(b.baseYawRad);
+              const fwdY = Math.cos(b.baseYawRad);
+              const sideX = Math.cos(b.baseYawRad);
+              const sideY = -Math.sin(b.baseYawRad);
+              const dist = b.chargeDistM;
+              const c0 = projWorld(b.srcX - sideX * halfW, b.srcY - sideY * halfW, 0, W, H, zoom, cosCam, sinCam);
+              const c1 = projWorld(b.srcX + sideX * halfW, b.srcY + sideY * halfW, 0, W, H, zoom, cosCam, sinCam);
+              const c2 = projWorld(b.srcX + fwdX * dist + sideX * halfW, b.srcY + fwdY * dist + sideY * halfW, 0, W, H, zoom, cosCam, sinCam);
+              const c3 = projWorld(b.srcX + fwdX * dist - sideX * halfW, b.srcY + fwdY * dist - sideY * halfW, 0, W, H, zoom, cosCam, sinCam);
+              fxCtx.beginPath();
+              fxCtx.moveTo(c0.sx, c0.sy); fxCtx.lineTo(c1.sx, c1.sy); fxCtx.lineTo(c2.sx, c2.sy); fxCtx.lineTo(c3.sx, c3.sy);
+              fxCtx.closePath();
+              fxCtx.fillStyle = b.phase === 'telegraph' ? `rgba(255, 96, 108, ${0.14 + 0.16 * tProg})` : 'rgba(255, 194, 118, 0.32)';
+              fxCtx.fill();
+              fxCtx.strokeStyle = b.phase === 'telegraph' ? '#ff7d86' : '#fff0cc';
+              fxCtx.lineWidth = 2;
+              fxCtx.stroke();
+            }
+            // ---- CATEGORY 5: STATIONARY SONIC RINGS / WAVE CONES / 3-STAGE SEISMIC EARTHQUAKE ----
+            else if (b.shape === 'sonic_ring') {
+              const maxR = b.radiusM * pxPerM;
+              if (b.phase === 'telegraph') {
+                fxCtx.strokeStyle = 'rgba(198, 155, 255, 0.72)';
+                fxCtx.lineWidth = 2;
+                fxCtx.setLineDash([5, 5]);
+                fxCtx.beginPath(); fxCtx.ellipse(gndSrc.sx, gndSrc.sy, maxR, maxR * iso, 0, 0, Math.PI * 2); fxCtx.stroke();
+                fxCtx.setLineDash([]);
+                const chargeR = maxR * (1 - tProg) * 0.55;
+                fxCtx.strokeStyle = '#e5ccff';
+                fxCtx.beginPath(); fxCtx.ellipse(gndSrc.sx, gndSrc.sy, chargeR, chargeR * iso, 0, 0, Math.PI * 2); fxCtx.stroke();
+              } else {
+                // Staggered expanding radial sonic rings!
+                const waves = Math.max(1, b.pulseWaves);
+                for (let w = 0; w < waves; w++) {
+                  const localT = (aProg * 1.35) - (w * 0.28);
+                  if (localT <= 0 || localT >= 1) continue;
+                  const rr = maxR * localT;
+                  fxCtx.strokeStyle = w % 2 === 0 ? '#c69bff' : '#96f2d7';
+                  fxCtx.lineWidth = Math.max(2, Math.round((5 - localT * 3) * zoom));
+                  fxCtx.beginPath(); fxCtx.ellipse(gndSrc.sx, gndSrc.sy, rr, rr * iso, 0, 0, Math.PI * 2); fxCtx.stroke();
+                }
+              }
+            } else if (b.shape === 'wave_cone') {
+              const halfSpread = (((b.spreadDeg || 64) * 0.5) * Math.PI) / 180;
+              const waves = Math.max(2, b.pulseWaves);
+              if (b.phase === 'telegraph') {
+                const segs = 12;
+                fxCtx.beginPath();
+                fxCtx.moveTo(gndSrc.sx, gndSrc.sy);
+                for (let s = 0; s <= segs; s++) {
+                  const yaw = b.baseYawRad - halfSpread + (s / segs) * halfSpread * 2;
+                  const pt = projWorld(b.srcX + Math.sin(yaw) * b.radiusM, b.srcY + Math.cos(yaw) * b.radiusM, 0, W, H, zoom, cosCam, sinCam);
+                  fxCtx.lineTo(pt.sx, pt.sy);
+                }
+                fxCtx.closePath();
+                fxCtx.fillStyle = 'rgba(150, 242, 215, 0.14)';
+                fxCtx.fill();
+                fxCtx.strokeStyle = '#7decc8';
+                fxCtx.lineWidth = 1.5;
+                fxCtx.stroke();
+              } else {
+                // Cascading directional wavefront arcs propagating forward!
+                for (let w = 0; w < waves; w++) {
+                  const localT = aProg * 1.4 - w * 0.22;
+                  if (localT <= 0.05 || localT >= 1.05) continue;
+                  const rM = b.radiusM * Math.min(1, localT);
+                  fxCtx.strokeStyle = '#96f2d7';
+                  fxCtx.lineWidth = Math.max(2.5, Math.round(4 * zoom * (1 - localT * 0.5)));
+                  fxCtx.beginPath();
+                  for (let s = 0; s <= 12; s++) {
+                    const yaw = b.baseYawRad - halfSpread + (s / 12) * halfSpread * 2;
+                    const pt = projWorld(b.srcX + Math.sin(yaw) * rM, b.srcY + Math.cos(yaw) * rM, 0.08, W, H, zoom, cosCam, sinCam);
+                    if (s === 0) fxCtx.moveTo(pt.sx, pt.sy);
+                    else fxCtx.lineTo(pt.sx, pt.sy);
+                  }
+                  fxCtx.stroke();
+                }
+              }
+            } else if (b.shape === 'seismic_quake') {
+              const maxR = b.radiusM * pxPerM;
+              const stages = [0.40, 0.70, 1.0];
+              if (b.phase === 'telegraph') {
+                for (let s = 0; s < stages.length; s++) {
+                  const rr = maxR * stages[s];
+                  fxCtx.strokeStyle = 'rgba(255, 184, 92, 0.45)';
+                  fxCtx.lineWidth = 1.5;
+                  fxCtx.setLineDash([4, 4]);
+                  fxCtx.beginPath(); fxCtx.ellipse(gndSrc.sx, gndSrc.sy, rr, rr * iso, 0, 0, Math.PI * 2); fxCtx.stroke();
+                }
+                fxCtx.setLineDash([]);
+              } else {
+                // POE 3-stage stepped Earthquake aftershock rings (small -> medium -> massive outer quake!)
+                const stageIdx = Math.min(2, Math.floor(aProg * 3));
+                const stageLocal = (aProg * 3) - stageIdx;
+                for (let s = 0; s <= stageIdx; s++) {
+                  const rr = maxR * stages[s];
+                  const isCurrent = s === stageIdx;
+                  fxCtx.fillStyle = isCurrent ? `rgba(255, 166, 74, ${0.28 * (1 - stageLocal)})` : 'rgba(255, 166, 74, 0.06)';
+                  fxCtx.beginPath(); fxCtx.ellipse(gndSrc.sx, gndSrc.sy, rr, rr * iso, 0, 0, Math.PI * 2); fxCtx.fill();
+                  fxCtx.strokeStyle = isCurrent ? '#ffd480' : 'rgba(255, 184, 92, 0.48)';
+                  fxCtx.lineWidth = isCurrent ? Math.max(3, Math.round(5 * zoom)) : 2;
+                  fxCtx.stroke();
+                }
+              }
+            }
+
+            fxCtx.restore();
+          }
+
+          // 2. Traveling 2.5D Projectiles (Direct Bolts, GMP Fans, Sniper Rail Streaks, & High-Arc Sky Mortars!)
+          for (const p of sim.projectiles) {
+            if (!p.active || p.delaySec > 0) continue;
+            const pos = projWorld(p.x, p.y, p.z, W, H, zoom, cosCam, sinCam);
+            const gnd = projWorld(p.x, p.y, 0, W, H, zoom, cosCam, sinCam);
+
+            if (p.impacted) {
+              const frac = Math.min(1, p.impactAge / 0.28);
+              const rr = Math.max(10, p.radiusM * pxPerM) * (0.4 + 0.75 * frac);
+              fxCtx.save();
+              fxCtx.globalAlpha = 1 - frac;
+              fxCtx.fillStyle = p.kind === 'sky_mortar' ? 'rgba(255, 158, 102, 0.36)' : 'rgba(108, 224, 255, 0.30)';
+              fxCtx.beginPath(); fxCtx.ellipse(gnd.sx, gnd.sy, rr, rr * iso, 0, 0, Math.PI * 2); fxCtx.fill();
+              fxCtx.strokeStyle = '#fff2cc';
+              fxCtx.lineWidth = 2.5;
+              fxCtx.stroke();
+              fxCtx.restore();
+              continue;
+            }
+
+            if (p.kind === 'sky_mortar') {
+              // Draw landing warning ring + shrinking impact timer + dotted sky arc + crisp mortar shell!
+              const dstPt = projWorld(p.dstX, p.dstY, 0, W, H, zoom, cosCam, sinCam);
+              const frac = Math.min(1, p.age / Math.max(0.08, p.flightSec));
+              const rr = p.radiusM * pxPerM;
+              fxCtx.save();
+              fxCtx.fillStyle = `rgba(255, 134, 72, ${0.12 + 0.16 * frac})`;
+              fxCtx.beginPath(); fxCtx.ellipse(dstPt.sx, dstPt.sy, rr, rr * iso, 0, 0, Math.PI * 2); fxCtx.fill();
+              fxCtx.strokeStyle = '#ff9e66';
+              fxCtx.lineWidth = 2;
+              fxCtx.stroke();
+              fxCtx.strokeStyle = '#fff0cc';
+              fxCtx.beginPath(); fxCtx.ellipse(dstPt.sx, dstPt.sy, rr * (1 - frac), rr * (1 - frac) * iso, 0, 0, Math.PI * 2); fxCtx.stroke();
+
+              // Parabolic arc trace from launch -> landing
+              fxCtx.strokeStyle = 'rgba(255, 184, 118, 0.36)';
+              fxCtx.setLineDash([3, 4]);
+              fxCtx.beginPath();
+              for (let s = 0; s <= 10; s++) {
+                const sf = s / 10;
+                const ax = p.startX + (p.dstX - p.startX) * sf;
+                const ay = p.startY + (p.dstY - p.startY) * sf;
+                const az = Math.max(0, p.startZ * (1 - sf) + 4 * p.peakZ * sf * (1 - sf));
+                const ap = projWorld(ax, ay, az, W, H, zoom, cosCam, sinCam);
+                if (s === 0) fxCtx.moveTo(ap.sx, ap.sy);
+                else fxCtx.lineTo(ap.sx, ap.sy);
+              }
+              fxCtx.stroke();
+              fxCtx.setLineDash([]);
+
+              // Crisp 1x1 pixel mortar shell block + bright core!
+              const sz = Math.max(4, Math.round(5 * zoom));
+              fxCtx.fillStyle = '#ff9e66';
+              fxCtx.fillRect(Math.round(pos.sx - sz), Math.round(pos.sy - sz), sz * 2, sz * 2);
+              fxCtx.fillStyle = '#fff6d8';
+              fxCtx.fillRect(Math.round(pos.sx - sz * 0.5), Math.round(pos.sy - sz * 0.5), sz, sz);
+              fxCtx.restore();
+            } else if (p.kind === 'sniper_pierce') {
+              const tail = projWorld(p.x - p.vx * 0.055, p.y - p.vy * 0.055, p.z, W, H, zoom, cosCam, sinCam);
+              fxCtx.save();
+              fxCtx.strokeStyle = '#ff6f66';
+              fxCtx.lineWidth = Math.max(4, Math.round(5 * zoom));
+              fxCtx.beginPath(); fxCtx.moveTo(tail.sx, tail.sy); fxCtx.lineTo(pos.sx, pos.sy); fxCtx.stroke();
+              fxCtx.strokeStyle = '#fff5e0';
+              fxCtx.lineWidth = Math.max(2, Math.round(2 * zoom));
+              fxCtx.beginPath(); fxCtx.moveTo(tail.sx, tail.sy); fxCtx.lineTo(pos.sx, pos.sy); fxCtx.stroke();
+              fxCtx.restore();
+            } else {
+              // Direct bolt / GMP fan bolt (crisp pixel bolt + trailing streak + ground shadow dot)
+              const tail = projWorld(p.x - p.vx * 0.04, p.y - p.vy * 0.04, p.z, W, H, zoom, cosCam, sinCam);
+              fxCtx.save();
+              fxCtx.fillStyle = 'rgba(7, 11, 20, 0.42)';
+              fxCtx.fillRect(Math.round(gnd.sx - 3), Math.round(gnd.sy - 1), 6, 3);
+              fxCtx.strokeStyle = p.colorHex;
+              fxCtx.lineWidth = Math.max(3, Math.round(3.5 * zoom));
+              fxCtx.beginPath(); fxCtx.moveTo(tail.sx, tail.sy); fxCtx.lineTo(pos.sx, pos.sy); fxCtx.stroke();
+              const bs = Math.max(3, Math.round(3 * zoom));
+              fxCtx.fillStyle = '#f2fcff';
+              fxCtx.fillRect(Math.round(pos.sx - bs * 0.5), Math.round(pos.sy - bs * 0.5), bs, bs);
+              fxCtx.restore();
+            }
+          }
+        }
+
+        function drawBgAndMonsters() {
           const W = bgCanvas.width;
           const H = bgCanvas.height;
           bgCtx.imageSmoothingEnabled = false;
@@ -700,13 +1235,11 @@
           bgCtx.fillRect(0, 0, W, H);
 
           const zoom = mode === 'showcase' ? zoomShowcase : 1;
-          const camX = 0;
-          const camY = 0;
+          const halfW = W * 0.5;
+          const halfH = H * 0.5;
 
           // Pure 2:1 isometric fallen-urban test floor grid (`Y/X = 0.50`, `1.72m = 112px`) — single batched stroke!
           const stepPx = Math.round(LAB.PX_PER_METER * zoom);
-          const halfW = W * 0.5;
-          const halfH = H * 0.5;
           bgCtx.strokeStyle = 'rgba(62, 86, 134, 0.34)';
           bgCtx.lineWidth = 1;
           bgCtx.beginPath();
@@ -722,32 +1255,20 @@
           }
           bgCtx.stroke();
 
-          // Pre-baked 64x32 crisp pixel-stepped contact shadow sprite (eliminates 100 vector ctx.ellipse() tessellations/frame on iOS Safari!)
           const cosCam = mode === 'showcase' ? Math.cos(cameraYawRad) : 1;
           const sinCam = mode === 'showcase' ? Math.sin(cameraYawRad) : 0;
 
+          // Pre-baked 64x32 pixel-stepped contact shadows (zero per-frame vector ellipses!)
           for (const m of sim.monsters) {
             if (!m.active || !m.alive) continue;
-            const rx = mode === 'showcase' ? m.x * cosCam - m.y * sinCam : m.x;
-            const ry = mode === 'showcase' ? m.x * sinCam + m.y * cosCam : m.y;
-            const gnd = sim.projectMetersToScreen(rx, ry, 0, camX, camY, W, H, zoom);
+            const gnd = projWorld(m.x, m.y, 0, W, H, zoom, cosCam, sinCam);
             if (gnd.sx < -120 || gnd.sx > W + 120 || gnd.sy < -120 || gnd.sy > H + 120) continue;
             const shW = Math.round(m.blueprint.dimensionsM.x * 0.88 * LAB.PX_PER_METER * zoom);
             const shH = Math.round(shW * LAB.ISO_Y_SQUASH);
             bgCtx.drawImage(contactShadowSprite, Math.round(gnd.sx - shW * 0.5), Math.round(gnd.sy - shH * 0.5), shW, shH);
-          }
 
-          for (const m of sim.monsters) {
-            if (!m.active || !m.alive) continue;
-            if (!m.shieldActive && !(mode === 'showcase' && m.legs.length > 0)) continue;
-            const rx = mode === 'showcase' ? m.x * cosCam - m.y * sinCam : m.x;
-            const ry = mode === 'showcase' ? m.x * sinCam + m.y * cosCam : m.y;
-            const gnd = sim.projectMetersToScreen(rx, ry, 0, camX, camY, W, H, zoom);
-            if (gnd.sx < -120 || gnd.sx > W + 120 || gnd.sy < -120 || gnd.sy > H + 120) continue;
-            const shR = m.blueprint.dimensionsM.x * 0.44 * LAB.PX_PER_METER * zoom;
-
-            // Active directional energy shield arc (shatters instantly when shield_projector breaks!)
             if (m.shieldActive) {
+              const shR = shW * 0.52;
               bgCtx.strokeStyle = '#7be6ff';
               bgCtx.lineWidth = 3;
               bgCtx.beginPath();
@@ -757,59 +1278,21 @@
               bgCtx.fill();
             }
 
-            // Grounded claw contact dots for Showcase Spider (visually proves 0.00px foot lock!)
             if (mode === 'showcase' && m.legs.length > 0) {
               for (const leg of m.legs) {
                 const up = m.partById.get(leg.upperPartId);
                 if (!up?.intact) continue;
-                const frx = leg.footX * cosCam - leg.footY * sinCam;
-                const fry = leg.footX * sinCam + leg.footY * cosCam;
-                const fp = sim.projectMetersToScreen(frx, fry, 0, camX, camY, W, H, zoom);
+                const fp = projWorld(leg.footX, leg.footY, 0, W, H, zoom, cosCam, sinCam);
                 bgCtx.fillStyle = leg.swingT >= 0 ? 'rgba(235, 196, 119, 0.45)' : 'rgba(91, 224, 181, 0.72)';
                 bgCtx.fillRect(Math.round(fp.sx - 3), Math.round(fp.sy - 2), 6, 4);
               }
             }
           }
 
-          // Pixel-crisp enemy telegraphs & beams (exact 2.5D world coordinates!)
-          for (const b of sim.beams) {
-            if (!b.active) continue;
-            const srx = mode === 'showcase' ? b.srcX * cosCam - b.srcY * sinCam : b.srcX;
-            const sry = mode === 'showcase' ? b.srcX * sinCam + b.srcY * cosCam : b.srcY;
-            const drx = mode === 'showcase' ? b.dstX * cosCam - b.dstY * sinCam : b.dstX;
-            const dry = mode === 'showcase' ? b.dstX * sinCam + b.dstY * cosCam : b.dstY;
-            const sp = sim.projectMetersToScreen(srx, sry, b.srcZ, camX, camY, W, H, zoom);
-            const dp = sim.projectMetersToScreen(drx, dry, 0, camX, camY, W, H, zoom);
-
-            bgCtx.save();
-            if (b.phase === 'telegraph') {
-              const prog = Math.min(1, b.age / Math.max(0.05, b.telegraphSec));
-              bgCtx.strokeStyle = '#ebc477';
-              bgCtx.lineWidth = 2;
-              bgCtx.setLineDash([6, 4]);
-              bgCtx.beginPath(); bgCtx.moveTo(sp.sx, sp.sy); bgCtx.lineTo(dp.sx, dp.sy); bgCtx.stroke();
-              bgCtx.setLineDash([]);
-              const rr = b.radiusM * LAB.PX_PER_METER * zoom;
-              bgCtx.strokeStyle = '#ff9d6c';
-              bgCtx.beginPath(); bgCtx.ellipse(dp.sx, dp.sy, rr, rr * LAB.ISO_Y_SQUASH, 0, 0, Math.PI * 2); bgCtx.stroke();
-              bgCtx.strokeStyle = '#fff5cc';
-              bgCtx.beginPath(); bgCtx.ellipse(dp.sx, dp.sy, rr * (1 - prog), rr * (1 - prog) * LAB.ISO_Y_SQUASH, 0, 0, Math.PI * 2); bgCtx.stroke();
-            } else {
-              // Crisp stepped pixel-style plasma beam
-              bgCtx.strokeStyle = '#78dcff';
-              bgCtx.lineWidth = Math.max(4, Math.round(10 * zoom));
-              bgCtx.beginPath(); bgCtx.moveTo(sp.sx, sp.sy); bgCtx.lineTo(dp.sx, dp.sy); bgCtx.stroke();
-              bgCtx.strokeStyle = '#f4faff';
-              bgCtx.lineWidth = Math.max(2, Math.round(4 * zoom));
-              bgCtx.beginPath(); bgCtx.moveTo(sp.sx, sp.sy); bgCtx.lineTo(dp.sx, dp.sy); bgCtx.stroke();
-            }
-            bgCtx.restore();
-          }
-
           // Optional 1.72m = 112px Human Metric Reference Scale Bar (HC-01)
           if (showRuler && mode === 'showcase') {
             const barH = Math.round(LAB.HUMAN_REF_HEIGHT_PX * zoom);
-            const rx = Math.round(W < 520 ? 24 : W * 0.14);
+            const rx = Math.round(W < 520 ? 24 : W * 0.13);
             const footY = Math.round(Math.max(H * 0.5 + 22 * zoom, barH + (W < 520 ? 112 : 92)));
             const headY = footY - barH;
             bgCtx.strokeStyle = '#ebc477';
@@ -819,7 +1302,6 @@
             bgCtx.moveTo(rx - 8, headY); bgCtx.lineTo(rx + 8, headY);
             bgCtx.moveTo(rx - 8, footY); bgCtx.lineTo(rx + 8, footY);
             bgCtx.stroke();
-            // Subtle 1.72m human silhouette proxy next to scale bar
             bgCtx.fillStyle = 'rgba(235, 196, 119, 0.24)';
             bgCtx.fillRect(rx + 12, headY + Math.round(barH * 0.14), Math.round(18 * zoom), Math.round(barH * 0.86));
             bgCtx.fillRect(rx + 15, headY, Math.round(12 * zoom), Math.round(barH * 0.13));
@@ -828,9 +1310,9 @@
             bgCtx.fillText('1.72m (112px) 真人标尺', rx - 10, headY - 8);
           }
 
-          // Pre-Baked iOS Safari 2D Hardware-Composited Render Path (DEFAULT: zero WebGL2 overdraw, silky-clean planes!)
+          // Shipped iOS Safari Pre-Baked 2D Render Path (DEFAULT: zero WebGL2 overdraw, silky-clean planes!)
           if (renderBackend === 'prebaked_ios_2d') {
-            const pStats = LAB.renderSimPrebakedMobile2D(bgCtx, sim, prebakedAtlases, camX, camY, zoom, {
+            const pStats = LAB.renderSimPrebakedMobile2D(bgCtx, sim, prebakedAtlases, 0, 0, zoom, {
               cameraYawOffsetRad: mode === 'showcase' ? cameraYawRad : 0,
             });
             lastRenderStats = {
@@ -843,34 +1325,12 @@
               renderMs: pStats.renderMs,
               vramBytesEstimate: pStats.sheetBytesEstimate,
             };
-          } else if (!webgl2Ready && mode === 'showcase' && sim.monsters[0]) {
-            const m = sim.monsters[0];
-            const atlas = sliceAtlases.get(m.blueprint.modelId);
-            if (atlas && atlas.rgba.byteLength > 0) {
-              const t0 = performance.now();
-              const sw = Math.min(360, W);
-              const sh = Math.min(360, H);
-              const res = LAB.rasterizeMechInstanceSoftware(m, atlas, sw, sh, cameraYawRad, zoom);
-              const img = new ImageData(new Uint8ClampedArray(res.rgba), sw, sh);
-              const tmp = document.createElement('canvas');
-              tmp.width = sw; tmp.height = sh;
-              tmp.getContext('2d').putImageData(img, 0, 0);
-              bgCtx.drawImage(tmp, Math.round((W - sw) * 0.5), Math.round((H - sh) * 0.5));
-              lastRenderStats = {
-                backend: 'canvas2d_fallback',
-                drawCalls: 1,
-                drawOps: 1,
-                sliceInstancesDrawn: m.parts.length * 14,
-                equivalentSlicesSaved: 0,
-                culledMonsters: 0,
-                renderMs: Number((performance.now() - t0).toFixed(2)),
-                vramBytesEstimate: atlas.rgba.byteLength,
-              };
-            }
           }
+
+          drawPoeAttackPlaceholders(W, H, zoom, cosCam, sinCam);
         }
 
-        function switchMode(nextMode) {
+        async function switchMode(nextMode) {
           mode = nextMode;
           document.getElementById('btn-mode-showcase').classList.toggle('active', mode === 'showcase');
           document.getElementById('btn-mode-swarm').classList.toggle('active', mode === 'swarm');
@@ -878,17 +1338,27 @@
           document.getElementById('bar-swarm').classList.toggle('hidden', mode !== 'swarm');
           if (mode === 'showcase') {
             cameraYawRad = 0;
+            await ensurePrebakedLoaded(currentModelId);
+            if (renderBackend === 'webgl2_slices') await ensureSliceLoaded(currentModelId);
             sim.spawnShowcaseUnit(currentModelId);
             const m = sim.monsters[0];
-            document.getElementById('stage-title').textContent = `${m.blueprint.code} ${m.blueprint.nameCn}（${m.blueprint.roleTitleCn}）`;
-            document.getElementById('hud-line-2').textContent = '拖拽画布可 360° 旋转 · 点击机械部位或右侧按钮实测破坏联动';
-            pushLog(`切换单体检视：${m.blueprint.code} ${m.blueprint.nameCn}`);
+            const cat = CAT_MAP.get(m.blueprint.attackCategory);
+            document.getElementById('stage-title').textContent = `${m.blueprint.code} ${m.blueprint.nameCn}（${cat ? cat.labelCn : ''}）`;
+            document.getElementById('hud-line-2').textContent = '自动演示该怪物的 POE 攻击机制 · 拖拽画布 360° 旋转 · 点击机械部位实测破坏';
+            pushLog(`切换检视：${m.blueprint.code} ${m.blueprint.nameCn} [${m.blueprint.attackSummaryCn}]`);
           } else {
             cameraYawRad = 0;
+            document.getElementById('loading-overlay').classList.remove('hidden');
+            document.getElementById('loading-detail').textContent = '并行加载全部 12 款机械怪离线烘焙图集 (~842KB)…';
+            await ensureAllPrebakedLoaded();
+            if (renderBackend === 'webgl2_slices') {
+              await Promise.all(ALL_BLUEPRINTS.map((bp) => ensureSliceLoaded(bp.modelId)));
+            }
+            document.getElementById('loading-overlay').classList.add('hidden');
             sim.spawnSwarmPreset(swarmCount);
-            document.getElementById('stage-title').textContent = `手机分级压测：${swarmCount} 机械怪混编（${renderBackend === 'prebaked_ios_2d' ? 'iOS 离线烘焙 2D 低发热' : '制作态 WebGL2 切片'}）`;
-            document.getElementById('hud-line-2').textContent = '小怪 1 次 drawImage 贴图 · Boss/精英独立 19 部件实算关节 · 顶部可一键切制作态对比';
-            pushLog(`启动 ${swarmCount} 怪混编压测 [${sim.deviceTier} · ${renderBackend}]`);
+            document.getElementById('stage-title').textContent = `12型机械怪混编压测：${swarmCount} 怪（${renderBackend === 'prebaked_ios_2d' ? 'iOS 离线烘焙 2D 低发热' : '制作态 WebGL2 切片'}）`;
+            document.getElementById('hud-line-2').textContent = '全 12 款机械怪同屏混战：普通小怪 1 次 drawImage · Boss/精英独立实算关节与 POE 攻击';
+            pushLog(`启动 ${swarmCount} 怪全 12 型混编压测 [${sim.deviceTier} · ${renderBackend}]`);
           }
           rebuildSideInspector();
         }
@@ -897,27 +1367,15 @@
           if (nextBackend === 'webgl2_slices') {
             glCanvas.classList.remove('hidden');
             resizeCanvases();
-            if (!webgl2Ready && !webgl2Loading) {
-              webgl2Loading = true;
-              pushLog('正在按需加载制作态 WebGL2 切片图集…');
-              try {
-                if (!glRenderer) glRenderer = new LAB.WebGL2MechSliceRenderer(glCanvas);
-                const results = await Promise.all([
-                  loadOfflineSliceAtlas('mech_spider_01'),
-                  loadOfflineSliceAtlas('mech_hover_02'),
-                ]);
-                for (const { atlasObj, img } of results) {
-                  sliceAtlases.set(atlasObj.modelId, atlasObj);
-                  glRenderer.registerModelAtlas(atlasObj, img);
-                }
-                webgl2Ready = true;
-              } catch (e) {
-                pushLog(`WebGL2 不可用：${e && e.message ? e.message : e}`);
-                glCanvas.classList.add('hidden');
-                webgl2Loading = false;
-                return;
-              }
-              webgl2Loading = false;
+            try {
+              if (!glRenderer) glRenderer = new LAB.WebGL2MechSliceRenderer(glCanvas);
+              const needed = mode === 'swarm' ? ALL_BLUEPRINTS.map((b) => b.modelId) : [currentModelId];
+              await Promise.all(needed.map((id) => ensureSliceLoaded(id)));
+              webgl2Ready = true;
+            } catch (e) {
+              pushLog(`WebGL2 不可用：${e && e.message ? e.message : e}`);
+              glCanvas.classList.add('hidden');
+              return;
             }
             renderBackend = 'webgl2_slices';
           } else {
@@ -927,23 +1385,18 @@
           document.getElementById('btn-backend-prebaked').classList.toggle('active', renderBackend === 'prebaked_ios_2d');
           document.getElementById('btn-backend-webgl2').classList.toggle('active', renderBackend === 'webgl2_slices');
           pushLog(renderBackend === 'prebaked_ios_2d'
-            ? '📱 已切回 iOS Safari 离线烘焙 2D 上线态（1×过绘 / 净面去噪）'
-            : '🛠 已切入制作态 WebGL2 实时切片堆叠（用于对比过绘与 360° 审视）');
+            ? '📱 已切回 iOS Safari 离线烘焙 2D 上线态（零 WebGL2 过绘）'
+            : '🛠 已切入制作态 WebGL2 实时切片堆叠');
         }
 
         // Bind UI controls
         document.getElementById('btn-backend-prebaked').addEventListener('click', () => void setRenderBackend('prebaked_ios_2d'));
         document.getElementById('btn-backend-webgl2').addEventListener('click', () => void setRenderBackend('webgl2_slices'));
-        document.getElementById('btn-mode-showcase').addEventListener('click', () => switchMode('showcase'));
-        document.getElementById('btn-mode-swarm').addEventListener('click', () => switchMode('swarm'));
-        document.querySelectorAll('[data-model]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            currentModelId = btn.dataset.model;
-            document.querySelectorAll('[data-model]').forEach((b) => b.classList.toggle('active', b === btn));
-            explodedTarget = 0;
-            document.getElementById('btn-explode').classList.remove('active');
-            switchMode('showcase');
-          });
+        document.getElementById('btn-mode-showcase').addEventListener('click', () => void switchMode('showcase'));
+        document.getElementById('btn-mode-swarm').addEventListener('click', () => void switchMode('swarm'));
+        document.getElementById('btn-auto-demo').addEventListener('click', (e) => {
+          autoDemoSkills = !autoDemoSkills;
+          e.currentTarget.classList.toggle('active', autoDemoSkills);
         });
         document.getElementById('btn-walk').addEventListener('click', (e) => {
           showcaseWalk = !showcaseWalk;
@@ -972,13 +1425,13 @@
         document.getElementById('btn-reset-unit').addEventListener('click', () => {
           explodedTarget = 0;
           document.getElementById('btn-explode').classList.remove('active');
-          switchMode('showcase');
+          void switchMode('showcase');
         });
         document.querySelectorAll('[data-swarm]').forEach((btn) => {
           btn.addEventListener('click', () => {
             swarmCount = Number(btn.dataset.swarm);
             document.querySelectorAll('[data-swarm]').forEach((b) => b.classList.toggle('active', b === btn));
-            switchMode('swarm');
+            void switchMode('swarm');
           });
         });
         document.querySelectorAll('[data-tier]').forEach((btn) => {
@@ -1006,29 +1459,23 @@
         function tick(ts) {
           const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
           lastTs = ts;
-
-          // Low-phone 30fps thermal frame pacing mode (Directive Section 12!)
           if (sim.deviceTier === 'low_phone') {
             lowPhoneSkip = !lowPhoneSkip;
-            if (lowPhoneSkip) {
-              requestAnimationFrame(tick);
-              return;
-            }
+            if (lowPhoneSkip) { requestAnimationFrame(tick); return; }
           }
-
           fpsSmooth = fpsSmooth * 0.9 + (1 / dt) * 0.1;
           explodedCur += (explodedTarget - explodedCur) * Math.min(1, dt * 7);
           if (mode === 'showcase' && autoOrbit) cameraYawRad += dt * 0.72;
 
           if (mode === 'showcase') {
-            sim.step(dt, { showcaseMode: true, showcaseWalk, explodedFactor: explodedCur });
+            sim.step(dt, { showcaseMode: true, showcaseWalk, explodedFactor: explodedCur, autoDemoSkills });
           } else {
             const tx = Math.cos(sim.elapsedSec * 0.45) * 2.2;
             const ty = Math.sin(sim.elapsedSec * 0.45) * 1.8;
             sim.step(dt, { showcaseMode: false, targetX: tx, targetY: ty });
           }
 
-          drawBgAndOverlays();
+          drawBgAndMonsters();
           if (renderBackend === 'webgl2_slices' && webgl2Ready && glRenderer) {
             const zoom = mode === 'showcase' ? zoomShowcase : 1;
             const gs = glRenderer.renderSim(sim, 0, 0, zoom, {
@@ -1065,114 +1512,50 @@
           requestAnimationFrame(tick);
         }
 
-        const contactShadowSprite = (() => {
-          const c = document.createElement('canvas');
-          c.width = 64;
-          c.height = 32;
-          const sctx = c.getContext('2d');
-          for (let y = 0; y < 32; y++) {
-            const ny = (y + 0.5 - 16) / 14.5;
-            for (let x = 0; x < 64; x++) {
-              const nx = (x + 0.5 - 32) / 30;
-              const r2 = nx * nx + ny * ny;
-              if (r2 <= 0.62) {
-                sctx.fillStyle = 'rgba(7, 11, 20, 0.56)';
-                sctx.fillRect(x, y, 1, 1);
-              } else if (r2 <= 1.0) {
-                sctx.fillStyle = 'rgba(7, 11, 20, 0.28)';
-                sctx.fillRect(x, y, 1, 1);
-              }
-            }
-          }
-          return c;
-        })();
-
-        async function loadOfflinePrebakedAtlas(modelId) {
-          const [manRes, img] = await Promise.all([
-            fetch(`assets/voidwalker/mechs/${modelId}.baked.json?v=${ASSET_VER}`),
-            new Promise((resolve, reject) => {
-              const im = new Image();
-              im.crossOrigin = 'anonymous';
-              im.onload = () => resolve(im);
-              im.onerror = () => reject(new Error(`Failed to load ${modelId}.baked.png`));
-              im.src = `assets/voidwalker/mechs/${modelId}.baked.png?v=${ASSET_VER}`;
-            }),
-          ]);
-          if (!manRes.ok) throw new Error(`HTTP ${manRes.status} loading ${modelId}.baked.json`);
-          const manifest = await manRes.json();
-          const partMap = {};
-          for (const p of manifest.parts) partMap[p.partId] = p;
-          loadedBakedKB.set(modelId, (manifest.bakedPngBytes || 0) / 1024);
-          let gpuImage = img;
-          if (typeof createImageBitmap === 'function') {
-            try {
-              gpuImage = await createImageBitmap(img);
-            } catch {
-              gpuImage = img;
-            }
-          }
-          return { manifest, partMap, image: gpuImage };
-        }
-
-        async function loadOfflineSliceAtlas(modelId) {
-          const [manRes, img] = await Promise.all([
-            fetch(`assets/voidwalker/mechs/${modelId}.mech.json?v=${ASSET_VER}`),
-            new Promise((resolve, reject) => {
-              const im = new Image();
-              im.crossOrigin = 'anonymous';
-              im.onload = () => resolve(im);
-              im.onerror = () => reject(new Error(`Failed to load ${modelId}.slices.png`));
-              im.src = `assets/voidwalker/mechs/${modelId}.slices.png?v=${ASSET_VER}`;
-            }),
-          ]);
-          if (!manRes.ok) throw new Error(`HTTP ${manRes.status} loading ${modelId}.mech.json`);
-          const manifest = await manRes.json();
-          const partMap = {};
-          for (const p of manifest.parts) partMap[p.partId] = p;
-          loadedSliceKB.set(modelId, (manifest.slicePngBytes || 0) / 1024);
-          const atlasObj = {
-            modelId: manifest.modelId,
-            schemaVersion: manifest.schemaVersion,
-            atlasWidth: manifest.atlasWidth,
-            atlasHeight: manifest.atlasHeight,
-            palette15: manifest.palette15,
-            parts: manifest.parts,
-            partMap,
-            rgba: new Uint8Array(0),
-            totalSolidVoxels: manifest.totalSolidVoxels,
-          };
-          return { atlasObj, img };
-        }
-
         window.__VW_MECH_SPIDER_LAB__ = {
-          version: 'voidwalker-mech-spider-lab-v2',
+          version: 'voidwalker-mech-roster12-poe-v3',
           ready: false,
+          getRosterSummary() {
+            return ALL_BLUEPRINTS.map((b) => ({
+              modelId: b.modelId,
+              code: b.code,
+              nameCn: b.nameCn,
+              attackCategory: b.attackCategory,
+              attackSummaryCn: b.attackSummaryCn,
+              chassisArchetype: b.chassisArchetype,
+              parts: b.parts.length,
+              skills: b.skills.map((s) => ({ skillId: s.skillId, shape: s.damageShape })),
+            }));
+          },
           getTelemetry() {
             const m = sim.monsters[0];
             return {
               mode,
               renderBackend,
               currentModelId,
+              activeCategory,
+              rosterCount: ALL_BLUEPRINTS.length,
               zoomShowcase,
-              atlasLoadMs: Number(atlasLoadMs.toFixed(1)),
+              atlasLoadMs: Number(lastAtlasLoadMs.toFixed(1)),
               usingWebGL2: renderBackend === 'webgl2_slices' && webgl2Ready,
               fps: Math.round(fpsSmooth),
               gpu: lastRenderStats,
               sim: sim.getTelemetry(),
-              reuse: reuseReport,
               overflowX: document.documentElement.scrollWidth - window.innerWidth,
               showcaseUnit: m
                 ? {
                     code: m.blueprint.code,
+                    attackCategory: m.blueprint.attackCategory,
                     alive: m.alive,
                     hp: m.totalHp,
                     brokenLegs: m.brokenLegCount,
-                    brokenThrusters: m.brokenThrusterCount,
                     coreExposed: m.coreExposed,
                     sensorDegraded: m.sensorDegraded,
                     moveSpeedMult: m.moveSpeedMult,
                     disabledSkills: [...m.disabledSkillIds],
                     destroyedParts: [...m.destroyedPartIds],
+                    activeSkillId: m.activeSkillId,
+                    skillPhase: m.skillPhase,
                     maxPlantedFootDriftPx: m.legs.reduce((mx, l) => Math.max(mx, l.plantedDriftPx), 0),
                   }
                 : null,
@@ -1180,46 +1563,36 @@
           },
           switchMode,
           setBackend: setRenderBackend,
-          setModel(id) {
-            currentModelId = id;
-            switchMode('showcase');
-          },
-          setExploded(v) {
-            explodedTarget = v ? 1 : 0;
-            explodedCur = explodedTarget;
-          },
-          setCameraYawDeg(deg) {
-            cameraYawRad = (deg * Math.PI) / 180;
+          setModel: selectShowcaseModel,
+          setCategory(cat) { activeCategory = cat; renderRosterUI(); },
+          triggerFirstSkill() {
+            const m = sim.monsters[0];
+            if (!m || !m.blueprint.skills[0]) return false;
+            const sk = m.blueprint.skills[0];
+            const aimDist = Math.min(sk.rangeM * 0.72, 3.6);
+            return sim.triggerSkill(m, sk.skillId, m.x + Math.sin(m.yawRad) * aimDist, m.y + Math.cos(m.yawRad) * aimDist);
           },
           breakPart(partId) {
             triggerPartStrike(partId);
             return this.getTelemetry();
           },
-          spawnSwarm(n, tier) {
+          async spawnSwarm(n, tier) {
             if (tier) sim.setDeviceTier(tier);
             swarmCount = n;
-            switchMode('swarm');
+            await switchMode('swarm');
             return this.getTelemetry();
           },
         };
 
         async function boot() {
           const detailEl = document.getElementById('loading-detail');
-          const t0 = performance.now();
           try {
-            detailEl.textContent = '并行加载 iOS Safari 离线烘焙 16 向图集 (117KB + 76KB，不启 WebGL2)…';
-            const results = await Promise.all([
-              loadOfflinePrebakedAtlas('mech_spider_01'),
-              loadOfflinePrebakedAtlas('mech_hover_02'),
-            ]);
-            for (const runtime of results) {
-              prebakedAtlases.set(runtime.manifest.modelId, runtime);
-            }
-
-            atlasLoadMs = performance.now() - t0;
+            renderRosterUI();
+            detailEl.textContent = `按需加载 ${currentModelId} 离线烘焙 16 向图集…`;
+            await ensurePrebakedLoaded(currentModelId);
             document.getElementById('loading-overlay').classList.add('hidden');
-            switchMode('showcase');
-            pushLog(`📱 iOS Safari 离线烘焙 16 向图集加载完成 (${atlasLoadMs.toFixed(1)}ms，零 WebGL2 过绘，已净面去噪！)`);
+            await switchMode('showcase');
+            pushLog(`📱 已就绪：全 12 款机械怪 / 6 大 POE 攻击分类（首屏按需仅下载 ${(loadedBakedKB.get(currentModelId) ?? 0).toFixed(1)}KB）`);
             window.__VW_MECH_SPIDER_LAB__.ready = true;
             requestAnimationFrame(tick);
           } catch (err) {

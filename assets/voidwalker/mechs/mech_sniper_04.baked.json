@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "mech_sniper_04",
+  "code": "MECH-SNIPER-04",
+  "bakedPngFile": "mech_sniper_04.baked.png",
+  "bakedPngBytes": 81098,
+  "sheetWidth": 1904,
+  "sheetHeight": 847,
+  "dirCount": 16,
+  "palette15": [
+    [
+      48,
+      56,
+      52
+    ],
+    [
+      154,
+      142,
+      112
+    ],
+    [
+      198,
+      184,
+      146
+    ],
+    [
+      236,
+      226,
+      192
+    ],
+    [
+      54,
+      76,
+      66
+    ],
+    [
+      82,
+      112,
+      98
+    ],
+    [
+      122,
+      158,
+      140
+    ],
+    [
+      136,
+      102,
+      58
+    ],
+    [
+      186,
+      144,
+      82
+    ],
+    [
+      232,
+      194,
+      126
+    ],
+    [
+      64,
+      72,
+      68
+    ],
+    [
+      92,
+      102,
+      96
+    ],
+    [
+      230,
+      92,
+      76
+    ],
+    [
+      255,
+      138,
+      112
+    ],
+    [
+      255,
+      244,
+      228
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 61,
+      "cellH": 51,
+      "pivotX": 30,
+      "pivotY": 34,
+      "intactY": 0,
+      "scrapY": -1
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 30,
+      "cellH": 33,
+      "pivotX": 15,
+      "pivotY": 24,
+      "intactY": 51,
+      "scrapY": 84
+    },
+    {
+      "partId": "dorsal_armor",
+      "cellW": 55,
+      "cellH": 44,
+      "pivotX": 27,
+      "pivotY": 29,
+      "intactY": 117,
+      "scrapY": 161
+    },
+    {
+      "partId": "sensor_pod",
+      "cellW": 29,
+      "cellH": 29,
+      "pivotX": 14,
+      "pivotY": 20,
+      "intactY": 205,
+      "scrapY": 234
+    },
+    {
+      "partId": "attack_turret",
+      "cellW": 57,
+      "cellH": 55,
+      "pivotX": 28,
+      "pivotY": 39,
+      "intactY": 263,
+      "scrapY": 318
+    },
+    {
+      "partId": "leg_fl_foot",
+      "cellW": 21,
+      "cellH": 21,
+      "pivotX": 10,
+      "pivotY": 14,
+      "intactY": 373,
+      "scrapY": 394
+    },
+    {
+      "partId": "leg_rl_foot",
+      "cellW": 21,
+      "cellH": 21,
+      "pivotX": 10,
+      "pivotY": 14,
+      "intactY": 373,
+      "scrapY": 394
+    },
+    {
+      "partId": "leg_fr_foot",
+      "cellW": 21,
+      "cellH": 21,
+      "pivotX": 10,
+      "pivotY": 14,
+      "intactY": 373,
+      "scrapY": 394
+    },
+    {
+      "partId": "leg_rr_foot",
+      "cellW": 21,
+      "cellH": 21,
+      "pivotX": 10,
+      "pivotY": 14,
+      "intactY": 373,
+      "scrapY": 394
+    }
+  ],
+  "swarm": {
+    "cellW": 119,
+    "cellH": 144,
+    "pivotX": 59,
+    "pivotY": 114,
+    "stateY": [
+      415,
+      559,
+      703
+    ]
+  },
+  "audit": {
+    "uniqueColors": 14,
+    "minLuma": 68.3,
+    "deadBlackPx": 0,
+    "orphanSpecklePx": 0,
+    "strayPlanePixelsCleaned": 7346
+  }
+}
