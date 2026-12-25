@@ -489,20 +489,20 @@
           <div class="card">
             <div class="card-hd">
               <h2>当前版本说明 & 诚实口径</h2>
-              <span class="pill ok">32向底座 · 双层腰槽零穿模 · L≥44</span>
+              <span class="pill ok">32向底座 · Dot-E曲面柔和 · L≥44</span>
             </div>
             <div class="panel-body">
               <div class="honest-note">
-                <strong>32 角度离线烘焙底座 × 腰部前后双层包覆（零穿模）：</strong>全 13 款机械底座已升级为 <strong>32 角度（11.25°/档，16×2 网格排布，单图严格 ≤ 4096×4096）</strong>。女皇腰部融接舱槽在烘焙期按相机深度拆分为「后半深槽」与「前半包覆唇甲」，360° 任一角度角色下半身均真实嵌进机械底座内部、前唇甲严实包在腰部前方，杜绝浮空或穿模。当前<strong>默认关闭全部占位特效</strong>以纯看造型与嵌合，上半身半身图集暂沿用现成占位槽位待后续热替换。<strong>桌面/无头数据不替代真机 iPhone 实测签收。</strong>
+                <strong>32 角度曲面柔和烘焙 × 腰部前后双层包覆（零穿模）：</strong>全 13 款机械底座已升级为 <strong>3D 高斯连续曲面法线 + 2×2 子像素超采样 + Voidwalker Dot-E 像素曲面柔和（5-Pass 阶梯圆化与无黑边手绘 AA）</strong>，消除平面斑马纹与锯齿棱角；32 角度（11.25°/档）单图严格 ≤ 4096×4096。女皇腰部融接舱槽拆分为「后半深槽」与「前半包覆唇甲」，360° 零穿模；当前默认关闭占位特效。<strong>桌面/无头数据不替代真机 iPhone 实测签收。</strong>
               </div>
-              <div class="log-box" id="event-log">[初始化] 准备按需加载 32 向大型机械女皇底座离线图集…</div>
+              <div class="log-box" id="event-log">[初始化] 准备按需加载 32 向曲面柔和机械底座离线图集…</div>
             </div>
           </div>
         </aside>
       </main>
     </div>
 
-    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m8"></script>
+    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m9"></script>
     <script>
       (() => {
         'use strict';
@@ -512,7 +512,7 @@
           return;
         }
 
-        const ASSET_VER = '20261225-m8';
+        const ASSET_VER = '20261225-m9';
         const ALL_BLUEPRINTS = LAB.MECH_MONSTER_BLUEPRINTS;
         const CATEGORY_LIST = LAB.MECH_ATTACK_CATEGORY_LIST;
         const CAT_MAP = new Map(CATEGORY_LIST.map((c) => [c.id, c]));

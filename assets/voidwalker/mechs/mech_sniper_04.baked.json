@@ -3,7 +3,7 @@
   "modelId": "mech_sniper_04",
   "code": "MECH-SNIPER-04",
   "bakedPngFile": "mech_sniper_04.baked.png",
-  "bakedPngBytes": 162679,
+  "bakedPngBytes": 161463,
   "sheetWidth": 1904,
   "sheetHeight": 1736,
   "dirCount": 32,
@@ -184,6 +184,6 @@
     "minLuma": 68.3,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 14905
+    "strayPlanePixelsCleaned": 42966
   }
 }

@@ -3,7 +3,7 @@
   "modelId": "mech_saw_08",
   "code": "MECH-SAW-08",
   "bakedPngFile": "mech_saw_08.baked.png",
-  "bakedPngBytes": 94193,
+  "bakedPngBytes": 95268,
   "sheetWidth": 1712,
   "sheetHeight": 1336,
   "dirCount": 32,
@@ -157,6 +157,6 @@
     "minLuma": 61.7,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 4906
+    "strayPlanePixelsCleaned": 20444
   }
 }

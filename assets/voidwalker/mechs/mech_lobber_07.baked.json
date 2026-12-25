@@ -3,7 +3,7 @@
   "modelId": "mech_lobber_07",
   "code": "MECH-LOBBER-07",
   "bakedPngFile": "mech_lobber_07.baked.png",
-  "bakedPngBytes": 100779,
+  "bakedPngBytes": 99149,
   "sheetWidth": 1552,
   "sheetHeight": 1540,
   "dirCount": 32,
@@ -157,6 +157,6 @@
     "minLuma": 63.5,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 11720
+    "strayPlanePixelsCleaned": 24365
   }
 }

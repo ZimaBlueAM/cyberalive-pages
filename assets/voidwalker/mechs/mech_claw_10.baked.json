@@ -3,7 +3,7 @@
   "modelId": "mech_claw_10",
   "code": "MECH-CLAW-10",
   "bakedPngFile": "mech_claw_10.baked.png",
-  "bakedPngBytes": 155920,
+  "bakedPngBytes": 156616,
   "sheetWidth": 1856,
   "sheetHeight": 1632,
   "dirCount": 32,
@@ -184,6 +184,6 @@
     "minLuma": 63.6,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 11847
+    "strayPlanePixelsCleaned": 40805
   }
 }

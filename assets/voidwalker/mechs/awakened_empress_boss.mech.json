@@ -7,85 +7,85 @@
   "generatorVersion": "voidwalker-mech-gen-2.2.0",
   "seed": 13013,
   "slicePngFile": "awakened_empress_boss.slices.png",
-  "slicePngBytes": 469704,
+  "slicePngBytes": 441524,
   "atlasWidth": 512,
   "atlasHeight": 1144,
-  "totalSolidVoxels": 141380,
+  "totalSolidVoxels": 131524,
   "palette15": [
     [
-      46,
       48,
-      60
+      50,
+      64
+    ],
+    [
+      158,
+      166,
+      184
+    ],
+    [
+      202,
+      208,
+      224
+    ],
+    [
+      238,
+      243,
+      252
+    ],
+    [
+      66,
+      74,
+      94
+    ],
+    [
+      102,
+      112,
+      136
+    ],
+    [
+      146,
+      156,
+      180
     ],
     [
       148,
-      154,
-      168
+      124,
+      84
     ],
     [
-      198,
-      204,
-      218
-    ],
-    [
-      242,
-      246,
-      254
-    ],
-    [
-      54,
-      60,
-      76
-    ],
-    [
-      86,
-      94,
-      116
-    ],
-    [
-      134,
-      144,
-      170
-    ],
-    [
-      136,
-      112,
-      74
-    ],
-    [
-      188,
-      156,
-      102
-    ],
-    [
-      236,
-      210,
-      152
-    ],
-    [
-      64,
-      66,
-      78
-    ],
-    [
-      94,
-      98,
+      194,
+      164,
       112
     ],
     [
-      208,
+      236,
+      212,
+      160
+    ],
+    [
       68,
+      72,
       86
     ],
     [
-      248,
-      114,
-      126
+      98,
+      104,
+      120
     ],
     [
-      255,
+      196,
+      74,
+      92
+    ],
+    [
+      238,
+      116,
+      132
+    ],
+    [
+      254,
       242,
-      236
+      238
     ]
   ],
   "parts": [
@@ -348,7 +348,7 @@
       "partCount": 23,
       "breakablePartCount": 19,
       "uniquePaletteColors": 15,
-      "minLuma": 48.8,
+      "minLuma": 51,
       "deadBlackCount": 0,
       "totalMassKg": 1046,
       "standingHeightPx": 199
@@ -356,7 +356,7 @@
     "atlas": {
       "pass": true,
       "uniqueColors": 15,
-      "minLuma": 48.8,
+      "minLuma": 51,
       "deadBlackPx": 0,
       "atlasBytesRaw": 2342912
     }
