@@ -1,0 +1,1583 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d12" />
+    <title>Voidwalker · 全球漫游与街区规划</title>
+    <style>
+      :root {
+        --bg: #0b0d12;
+        --surface: #131722;
+        --surface-2: #1a2030;
+        --surface-3: #222a3d;
+        --border: rgba(255, 255, 255, 0.11);
+        --text: #eef1f7;
+        --muted: #98a2b3;
+        --gold: #e7c27d;
+        --accent: #6ce5c2;
+        --danger: #ff6b6b;
+        --blue: #7cc4ff;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.55;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(11, 13, 18, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--gold);
+      }
+      .brand small {
+        display: block;
+        font-size: 11px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .nav-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-pill {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--text);
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        cursor: pointer;
+      }
+      .nav-pill.active {
+        background: rgba(231, 194, 125, 0.18);
+        color: var(--gold);
+        border-color: rgba(231, 194, 125, 0.45);
+      }
+      .nav-pill.cta {
+        background: var(--gold);
+        color: #111319;
+        border-color: var(--gold);
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 20px 16px 72px;
+      }
+      .hero-banner {
+        background: linear-gradient(145deg, #141926 0%, #10141e 100%);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 20px;
+        margin-bottom: 22px;
+      }
+      .hero-banner h1 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+      .hero-banner p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .street-plans .nav-row { margin: 12px 0; }
+      .street-plans .nav-pill {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+      }
+      .street-plans a:hover, .street-plans a:focus-visible { border-color: var(--accent); }
+      .roam { display: grid; gap: 14px; }
+      .roam h2 { margin: 0; font-size: 18px; }
+      .roam h2 small { margin-left: 10px; font-size: 12px; color: var(--accent); font-weight: 500; }
+      .roam .cities { display: grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+      .roam .cities a {
+        position:relative; padding: 10px 12px; border: 1px solid var(--border); border-radius:10px;
+        background:var(--surface-2); color:var(--text); text-decoration:none; font-size:15px; font-weight:650;
+      }
+      .roam .cities a::after { content: "↗"; position:absolute; top:8px; right:12px; color:var(--accent); }
+      .roam .cities small { display:block; font-size:12px; font-weight:400; color:var(--muted); }
+      .roam .cities a:hover,.roam .cities a:focus-visible { border-color:var(--accent); }
+      .city-lookup { min-width:0; border-block:1px solid var(--border); padding-block:12px; }
+      .city-fields { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+      #shibuya-doors {margin-top:12px}
+      #shibuya-doors [hidden] {display:none}
+      #shibuya-doors .lookup {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin:10px 0}
+      #shibuya-doors .lookup label {font-size:13px;display:flex;align-items:center;min-height:44px;gap:5px;cursor:pointer}
+      #shibuya-doors .lookup input[type="checkbox"] {accent-color:var(--gold);width:18px;height:18px}
+      #shibuya-doors .lookup input[type="search"],
+      #shibuya-doors select {font:16px system-ui;min-height:44px;box-sizing:border-box;color:var(--text);background:var(--surface-2);border-radius:6px;border:1px solid var(--border);width:100%;min-width:0;padding:9px}
+      #shibuya-doors .choose {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+      #city-query { min-width:0; width:100%; font:inherit; color:var(--text); background:var(--surface-2);
+        padding:8px 12px; border:1px solid var(--border); border-radius:8px; font-size:16px; }
+      .city-lookup button { font-size:13px; padding-inline:14px; }
+      .city-lookup button:disabled { opacity:.45; cursor:default; }
+      .city-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; margin-top:6px;
+        font-size:12px; color:var(--muted); }
+      .city-meta a { color:var(--blue); }
+      #city-results a { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.95fr);
+        gap:6px; min-height:44px; align-items:center; padding:7px 4px; border-bottom:1px solid var(--border);
+        text-decoration:none; font-size:14px; color:var(--text); overflow-wrap:anywhere; }
+      #city-results a:hover,#city-results a:focus-visible { background:var(--surface-2); }
+      #city-results span:nth-child(2) { font-size:12px; color:var(--muted); }
+      #city-results span:last-child { text-align:right; font-size:12px; color:var(--accent); }
+      #city-paging:not([hidden]) { display:flex; justify-content:space-between; margin-top:8px; }
+      .roam form { display:grid; grid-template-columns:1fr 1fr auto; align-items:end; gap:10px; }
+      .roam label { min-width:0; color:var(--muted); font-size:12px; }
+      .roam input[type="text"] { width:100%; height:44px; margin-top:4px; font-size:16px; font-variant-numeric:tabular-nums; }
+      .roam button { height:44px; padding-inline:20px; font-size:14px; }
+      .roam p a { color:var(--blue); }
+      .roam .curated { padding-top:12px; border-top:1px solid var(--border); color:var(--gold); font-size:13px; }
+      .roam .curated a { min-height:44px; display:inline-flex; align-items:center; }
+      @media (max-width: 820px) {
+        header { position:static; padding:10px 14px; gap:8px; }
+        header .brand small { display:none; }
+        .roam .cities { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      }
+      @media (max-width: 520px) {
+        main { padding:12px 10px 48px; }
+        .roam,.street-plans { padding:14px 12px; margin-bottom:12px; }
+        .roam .cities { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .roam .cities a { padding:8px 10px; }
+        .roam form { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .roam button,.roam .curated strong { grid-column:1/-1; }
+        .roam .curated { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .roam .curated a { justify-content:center; padding-inline:4px; }
+        .street-plans .nav-row { display: grid; grid-template-columns: 1fr 1fr; }
+        .street-plans .nav-pill:last-child { grid-column: 1 / -1; }
+      }
+      .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .kpi {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+      .kpi label {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .kpi strong {
+        font-size: 18px;
+        color: var(--accent);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .kpi span {
+        display: block;
+        font-size: 11px;
+        color: var(--text);
+      }
+      .section-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 28px 0 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .section-title-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .section-title-left::before {
+        content: "";
+        width: 4px;
+        height: 16px;
+        border-radius: 2px;
+        background: var(--gold);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 18px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1.05fr 1.25fr;
+        gap: 16px;
+      }
+      @media (max-width: 880px) {
+        .grid-2 { grid-template-columns: 1fr; }
+      }
+      .control-row {
+        margin-bottom: 12px;
+      }
+      .control-row label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .control-row label b {
+        color: var(--gold);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: #e7c27d;
+      }
+      .tier-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .tier-item {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .tier-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .bar-track {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.2s ease;
+      }
+      .tier-sub {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .badge.pass {
+        background: rgba(108, 229, 194, 0.14);
+        color: var(--accent);
+        border: 1px solid rgba(108, 229, 194, 0.4);
+      }
+      .badge.warn {
+        background: rgba(255, 107, 107, 0.15);
+        color: var(--danger);
+        border: 1px solid rgba(255, 107, 107, 0.45);
+      }
+      .recipe-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 14px;
+      }
+      .recipe-btn {
+        background: var(--surface-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 7px 11px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .recipe-btn.active {
+        background: rgba(108, 229, 194, 0.16);
+        color: var(--accent);
+        border-color: var(--accent);
+        font-weight: 700;
+      }
+      .recipe-btn small {
+        opacity: 0.7;
+        margin-left: 4px;
+      }
+      .canvas-stage {
+        background: #0d1017;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      canvas#shopCanvas {
+        width: 100%;
+        max-width: 576px;
+        aspect-ratio: 3 / 2;
+        image-rendering: pixelated;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #171c26;
+      }
+      .option-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        width: 100%;
+      }
+      select, input[type="text"], textarea {
+        background: var(--surface-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 10px;
+        font-size: 12px;
+        font-family: inherit;
+      }
+      .swatch-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .swatch {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 7px;
+        border-radius: 6px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        font-size: 11px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .swatch-dot {
+        width: 13px;
+        height: 13px;
+        border-radius: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      th, td {
+        text-align: left;
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        color: var(--gold);
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+        color: var(--accent);
+        word-break: break-all;
+      }
+      .wp-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+        gap: 14px;
+      }
+      .wp-card {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .wp-card h3 {
+        margin: 0;
+        font-size: 14px;
+        color: var(--gold);
+      }
+      .wp-meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .btn {
+        background: var(--surface-3);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn.primary {
+        background: var(--gold);
+        color: #111319;
+        border-color: var(--gold);
+      }
+      .link-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 10px;
+      }
+      .link-item {
+        display: block;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 12px;
+      }
+      .link-item strong {
+        display: block;
+        color: var(--blue);
+        margin-bottom: 2px;
+      }
+      pre.md-box {
+        background: #090b10;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        overflow-x: auto;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #d6deeb;
+        max-height: 440px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 99;
+        background: var(--accent);
+        color: #0b1114;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .toast.show { opacity: 1; }
+      .shibuya-tour {margin:16px 0;padding:12px 0;border-block:1px solid var(--border)}
+      .shibuya-tour summary {cursor:pointer;color:var(--gold);font-size:14px;font-weight:600}
+      .shibuya-stops {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr));gap:8px;margin-top:12px}
+      .shibuya-stops a {font-size:14px;color:var(--text);padding:10px;background:var(--surface-2);border-radius:8px;text-decoration:none;border:1px solid var(--border)}
+      .shibuya-tour:not([id]) > .shibuya-stops a:nth-child(3),.shibuya-stops a:hover {border-color:var(--gold);color:var(--gold)}
+      .earth-edit {display:flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:13px;cursor:pointer;color:var(--text)}
+      .earth-edit input {accent-color:var(--gold);width:18px;height:18px;margin:0}
+      #earth-terrain .shibuya-stops {margin-top:4px}
+      .shibuya-stops small {display:block;color:var(--muted);font-size:12px;margin-top:4px}
+      .shibuya-tour p {margin:8px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        VOIDWALKER · 城市地图
+        <small>精选街区 · 全球漫游 · 社区规划 · 店铺预览</small>
+      </div>
+      <nav class="nav-row">
+        <a class="nav-pill" href="./index.html">返回地图测试</a>
+        <a class="nav-pill" href="https://cyberalive.com/concepts.html" target="_blank" rel="noopener">线上角色设定台 ↗</a>
+        <a class="nav-pill active" href="./map-hub.html">地图与店铺总台</a>
+        <a class="nav-pill" href="./map-storage.html">货位与容器 · 尺寸试排</a>
+        <a class="nav-pill" href="https://cyberalive.com/design-hub.html">角色决策与动作台</a>
+        <button class="nav-pill cta" id="copyFullMdBtn" type="button">复制纯 Markdown 规范</button>
+      </nav>
+    </header>
+
+    <main id="appMain">
+      <section class="hero-banner roam" aria-labelledby="roam-title">
+        <h2 id="roam-title">全球漫游<small>按坐标走进街区与山海</small></h2>
+        <nav class="cities" aria-label="选择漫游坐标">
+          <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=31.214947&amp;lon=121.435431">上海<small>安福路口</small></a>
+          <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.65949&amp;lon=139.70056">东京<small>涩谷十字路口</small></a>
+          <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=40.75800&amp;lon=-73.98550">纽约<small>时代广场</small></a>
+          <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=48.87197&amp;lon=2.33157">巴黎<small>歌剧院广场</small></a>
+          <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=51.51010&amp;lon=-0.13400">伦敦<small>皮卡迪利广场</small></a>
+          <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=1.28398&amp;lon=103.84397">新加坡<small>牛车水</small></a>
+        </nav>
+        <details class="shibuya-tour" open>
+          <summary>东京 · 涩谷站前</summary>
+          <nav class="shibuya-stops" aria-label="涩谷站前">
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shibuya&amp;streetView=crossing">站前全景<small>交叉口与行人灯</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shibuya&amp;arrival=metro&amp;streetView=front">A6b 站口<small>樱树与商店橱窗</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shibuya&amp;arrival=metro&amp;streetView=front&amp;streetParts=1">拆件与取放<small>逐窗拆除、容器试装</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shibuya&amp;arrival=shop&amp;shopWay=way_116806281&amp;streetView=front&amp;streetParts=1">唱片室<small>街角大屏与店招</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.6598048&amp;lon=139.7002335&amp;streetView=front&amp;streetParts=1">漫游街景<small>沿街试拆窗户</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.65953038495172&amp;lon=139.70117337885674&amp;streetView=front&amp;streetParts=1">站前露台<small>伞面、伞骨与两张木椅</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shibuya&amp;streetView=build&amp;streetParts=1">街区建造<small>逐层搭建 · 整街生长</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shibuya&amp;arrival=metro&amp;stationWay=way_155807210&amp;streetView=front&amp;streetParts=1">A6a 站口<small>格栅长椅 · 步行下楼</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shibuya&amp;arrival=metro&amp;stationWay=way_142438895&amp;streetView=front&amp;streetParts=1">A7a 站口<small>步行下楼 · 拆装栏杆</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shibuya&amp;arrival=metro&amp;stationWay=way_142438894&amp;streetView=front&amp;streetParts=1">A7b 站口<small>步行下楼 · 拆装栏杆</small></a>
+          </nav>
+          <p>「站前露台」按餐饮点位布置。点伞布露出伞骨，再点椅背或桌面。用「复原」还原当前街景。</p>
+          <p>在「街区建造」里，点楼顶加层，或选「整街生长」。方案只在本机的建造入口保存。</p>
+          <p>在「拆件与取放」里，点窗户可单独拆下。选「取放」，再点伞桶取伞，点旁边的回收桶试装。复原只重置本次演示。</p>
+          <p><a href="#shibuya-doors">按楼名和店铺查找东京入口</a></p>
+        </details>
+        <details class="shibuya-tour" id="tokyo-walk">
+          <summary>东京散步 · 从涩谷到表参道</summary>
+          <p>从任一处出发，沿街自由走动。路口和建筑轮廓取自地图，店面、绿植和未标注的入口按街区风格生成。</p>
+          <label class="earth-edit"><input type="checkbox" id="tokyo-edit">查看可拆下和复原的街具</label>
+          <nav class="shibuya-stops" aria-label="东京街头">
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.6594821&amp;lon=139.7005723">渋谷駅<small>八公口 · 站前交叉口</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.66161488&amp;lon=139.70235548&amp;timePreset=night_rain&amp;env=night">明治通り<small>雨夜 · 双臂街灯</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.661019&amp;lon=139.702429">明治通り支路<small>路缘 · 过街斑马线</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.661497&amp;lon=139.702117">明治通り西侧<small>铸铁井盖 · 四层</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.6597743&amp;lon=139.7033337">宮益坂<small>路北 · 缓坡步道</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.660905&amp;lon=139.704929">美竹通り<small>沿街橱窗</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.6602013&amp;lon=139.7061661">青山通り<small>金王坂附近</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.6648216&amp;lon=139.7109337">南青山<small>表参道西侧巷口</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.665253&amp;lon=139.7125087">表参道<small>青山通交叉口</small></a>
+          </nav>
+          <details id="shibuya-doors">
+            <summary>沿街选楼 · 涩谷、青山通、表参道</summary>
+            <select id="tokyo-zone" aria-label="选择东京街区" disabled>
+              <option value="">全部街区</option>
+              <option value="shibuya">涩谷站周边</option>
+              <option value="aoyama">青山通一带</option>
+              <option value="omotesando">表参道周边</option>
+            </select>
+            <div class="lookup">
+              <input id="shibuya-search" aria-label="按楼名、业态或编号筛选" type="search" placeholder="楼名、业态、编号或 PLATEAU" maxlength="80" autocomplete="off" disabled>
+              <label><input type="checkbox" id="shibuya-surveyed" disabled>地图标注入口</label>
+            </div>
+            <p id="shibuya-door-note" role="status">展开后读取街区目录</p>
+            <div class="choose">
+              <select id="shibuya-door" aria-label="选择东京建筑" disabled></select>
+              <a id="shibuya-door-link" class="nav-pill" hidden>去门前</a>
+            </div>
+            <p id="shibuya-door-info"></p>
+            <p id="tokyo-lot-size" aria-live="polite" hidden></p>
+            <p>建筑轮廓来自 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>。店内布局、站厅和未标注的开口由游戏推演。<a href="/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/tokyo-entrances.json">查看点位和未收录原因</a></p>
+          </details>
+          <p>楼高和层数参考日本国土交通省 Project PLATEAU 2025 年<a href="https://www.geospatial.jp/ckan/dataset/plateau-13113-shibuya-ku-2025">涩谷区</a>与<a href="https://www.geospatial.jp/ckan/dataset/plateau-13103-minato-ku-2025">港区</a>的三维城市模型（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。模型经投影和轮廓匹配。<a href="/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/tokyo-heights.json">下载逐栋匹配记录</a></p>
+          <p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/tokyo-corridor.source.json">测区范围与来源</a> · <a href="/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/tokyo-corridor.json">下载地图数据（ODbL）</a></p>
+        </details>
+        <details class="shibuya-tour" id="earth-terrain">
+          <summary>山海漫游 · 地形与交界</summary>
+          <label class="earth-edit"><input type="checkbox" id="eco-edit">进入后可点选、拆下和复原地物</label>
+          <nav class="shibuya-stops" aria-label="地形坐标">
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=51.1&amp;lon=1.216548">多佛附近<small>海岸与潮痕</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=25.04&amp;lon=14.12">撒哈拉<small>背风沙脊</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=46.3&amp;lon=8.3">阿尔卑斯<small>层岩与苔痕</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=-17&amp;lon=-57.5">潘塔纳尔<small>湿地与浅洼</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=-4&amp;lon=-63">亚马孙流域<small>林地与落叶</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=-89.9&amp;lon=0">南极高原<small>冰盖与积雪</small></a>
+          </nav>
+          <p>走到两种地貌相遇的地方</p>
+          <nav class="shibuya-stops" aria-label="气候过渡地带">
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=23.441666666666666&amp;lon=102.18333333333334">滇南山地<small>旱草与林下蕨丛</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=-9.925&amp;lon=-67.08333333333333">亚马孙南缘<small>棕榈与稀树草地</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=28.108333333333334&amp;lon=100.45">横断山脉<small>冻土与裸岩</small></a>
+            <a href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=23.191666666666666&amp;lon=70.18333333333334">卡奇半岛<small>沙脊与旱草</small></a>
+          </nav>
+          <p>按坐标进入。优先使用测绘街区，缺少时依据 <a href="/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/ne_10m_surface.source.json">Natural Earth 概略地形</a>及 <a href="/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/earth_climate.source.json">Beck 等的气候分区（1991–2020，CC BY 4.0）</a>推演。岸线、植被和纹理仅供游戏使用，水域可预览。</p>
+        </details>
+        <div class="city-lookup" role="search" aria-label="查找城市">
+          <div class="city-fields">
+            <input type="search" id="city-query" aria-label="城市、国家或地区的中文或英文名"
+              aria-controls="city-results" placeholder="搜城市或国家，如 京都、France" maxlength="80"
+              autocomplete="off" spellcheck="false" disabled>
+            <button type="button" id="city-toggle" class="nav-pill" aria-expanded="false" aria-controls="city-results" disabled>浏览</button>
+          </div>
+          <div class="city-meta">
+            <span id="city-status" role="status">正在读取城市目录…</span>
+            <a href="/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/ne_10m_cities.source.json" target="_blank" rel="noopener">Natural Earth 数据来源 ↗</a>
+          </div>
+          <nav id="city-results" aria-label="点击城市前往漫游"></nav>
+          <div id="city-paging" hidden>
+            <button type="button" class="nav-pill" id="city-back">← 上一页</button>
+            <button type="button" class="nav-pill" id="city-next">下一页 →</button>
+          </div>
+          <div class="city-meta">点选城市，从参考坐标出发。未测绘的街区会按当地坐标模拟生成。</div>
+        </div>
+        <form id="roam-form" action="/assets/worldmap/r1020/index.html" method="get" autocomplete="off" aria-label="自定义 WGS84 坐标">
+          <input type="hidden" name="autostart" value="1"><input type="hidden" name="scene" value="jingan">
+          <input type="hidden" name="agentScene" value="anfu_iso"><input type="hidden" name="hero" value="597">
+          <input type="hidden" name="mode" value="poe3min"><input type="hidden" name="map" value="6">
+          <input type="hidden" name="worldDistrict" value="gps">
+          <label>纬度 · WGS84<input type="text" name="lat" required maxlength="16" spellcheck="false" placeholder="31.214947"></label>
+          <label>经度 · WGS84<input type="text" name="lon" required maxlength="16" spellcheck="false" placeholder="121.435431"></label>
+          <button type="submit" class="nav-pill cta">前往坐标 →</button>
+        </form>
+        <p>南纬、西经请用负数。进入后会向外部地图服务请求所选地点附近的 <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap 数据</a>，不读取设备定位。缺少资料时会标注模拟街区或粗略海岸。</p>
+        <nav class="nav-row curated" aria-label="尝试进店">
+          <strong>走进店里</strong>
+          <a class="nav-pill active" href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shanghaiWest&amp;place=node_603891408&amp;arrival=shop&amp;shopWay=way_1199485191">安福路口 · 时装店</a>
+          <a class="nav-pill active" href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shanghaiWest&amp;place=way_1432015449&amp;arrival=shop&amp;shopWay=way_317629055">云和花园 · 烘焙坊</a>
+          <a class="nav-pill active" href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shanghaiWest&amp;place=way_1432015449&amp;arrival=shop&amp;shopWay=way_894522652">云和花园 · 共用门厅</a>
+          <a class="nav-pill active" href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=31.228904471&amp;lon=121.438027107&amp;arrival=shop&amp;shopWay=way_1220988211">云和花园 · 住宅</a>
+          <a class="nav-pill active" href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=gps&amp;lat=35.664688386&amp;lon=139.711833877&amp;arrival=shop&amp;shopWay=way_96350535">表参道 · 西侧门</a>
+        </nav>
+        <p>表参道西侧门向右进，其余门向上进。云和花园进门厅后，沿右上方的通道走进展廊。沿原路退回街道。入口按楼体轮廓推算，店名与室内布局由游戏生成。</p>
+        <nav class="nav-row curated" aria-label="精修街区">
+          <strong>精修街区</strong>
+          <a class="nav-pill active" href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;arrival=cafe">上海 · 安福路</a>
+          <a class="nav-pill active" href="/assets/worldmap/r1020/index.html?autostart=1&amp;scene=jingan&amp;agentScene=anfu_iso&amp;hero=597&amp;mode=poe3min&amp;map=6&amp;worldDistrict=shibuya">东京 · 涩谷</a>
+        </nav>
+      </section>
+      <section class="hero-banner street-plans" aria-labelledby="street-plans-title">
+        <strong id="street-plans-title">街区规划试做 · 63 米 × 63 米</strong>
+        <nav class="nav-row" aria-label="打开街区规划器">
+          <a class="nav-pill active" href="https://cyberalive.com/tile-lab.html?tab=plan&amp;site=anfu">安福路 × 武康路</a>
+          <a class="nav-pill active" href="https://cyberalive.com/tile-lab.html?tab=plan&amp;site=garden">云和花园附近</a>
+          <a class="nav-pill" href="https://cyberalive.com/tile-lab.html?tab=plan">固定种子生成街区 →</a>
+        </nav>
+        <p>选一处上海街区，对照真实路网和楼框改画用地，或用固定种子生成新街区。方案仅保存在本机浏览器，游戏地图不受影响。</p>
+      </section>
+      <section class="hero-banner">
+        <h1>从安福路 9 个基准入口到上海全街区 80 处模块化生活店铺</h1>
+        <p>本总台同时服务主创交互推演与外部 AI 代理（支持 <code>window.__VOIDWALKER_MAP_HUB__</code> 全局探针总线与 <code>?json=1</code> 机器直读模式）。所有扩展遵循 <code>1.72m = 112px</code> 米制、背景 <code>0px</code> 外描边、单资产 <code>&lt;= 15</code> 色（<code>BT.601 L &gt;= 42</code>，<code>0% #000000</code>）与 <code>0 KB</code> 新增网络下载预算。</p>
+        <div class="kpi-strip">
+          <div class="kpi"><label>真实 GIS 已收录对象</label><strong>4,371</strong><span>1,794 建筑 / 215 商铺 / 81 信号灯</span></div>
+          <div class="kpi"><label>全街区可进入空间</label><strong id="kpiEnterable">80</strong><span>69 街铺 + 10 商场首层切片 + 1 地铁</span></div>
+          <div class="kpi"><label>固定离屏显存封顶</label><strong id="kpiVram">1.50 MiB</strong><span>4 × 384×256 OffscreenCanvas LRU</span></div>
+          <div class="kpi"><label>120Hz 室内单帧总耗时</label><strong id="kpiFrameMs">0.110 ms</strong><span>R-Tree 0.015 + 热插拔 0.035 + 贴图 0.060</span></div>
+          <div class="kpi"><label>额外资源下载流量</label><strong>0 KB</strong><span>11 套纯代码配方 × 396 种子变体</span></div>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <span class="section-title-left">一、1,794 条建筑轮廓四级空间漏斗与 120Hz 性能预算仿真器</span>
+        <span class="badge pass" id="funnelGateBadge">120Hz 门禁 PASS（calm3 p50 ≈ 3.91ms &lt; 4.50ms）</span>
+      </div>
+      <section class="card grid-2">
+        <div>
+          <div class="control-row">
+            <label><span>T2 最小可进入面宽（米 / 像素）</span><b id="lblMinW">4.8m (312px)</b></label>
+            <input type="range" id="rngMinW" min="3.6" max="8.0" step="0.2" value="4.8" />
+          </div>
+          <div class="control-row">
+            <label><span>T2 最小可进入进深（米 / 像素）</span><b id="lblMinD">5.5m (358px)</b></label>
+            <input type="range" id="rngMinD" min="4.0" max="9.0" step="0.5" value="5.5" />
+          </div>
+          <div class="control-row">
+            <label><span>同侧相邻门洞防抖最小间距（米 / 像素）</span><b id="lblSpacing">18m (1172px)</b></label>
+            <input type="range" id="rngSpacing" min="8" max="30" step="1" value="18" />
+          </div>
+          <div class="control-row">
+            <label><span>OffscreenCanvas 静态底图 LRU 槽位数</span><b id="lblSlots">4 槽 (1.50 MiB)</b></label>
+            <input type="range" id="rngSlots" min="2" max="8" step="1" value="4" />
+          </div>
+          <div style="font-size:12px;color:var(--muted);background:var(--surface-2);padding:10px 12px;border-radius:10px;border:1px solid var(--border);">
+            <strong>为什么必须做四级漏斗？</strong> 既有 <code>buildEnterableBuildingsFromOsm</code> 会把每栋楼拆成 6–8 段碎墙并双次全表遍历；开启漏斗 + <code>24m</code> 单店碰撞热插拔后，任意时刻全局活跃室内碎墙不超过 <strong>14 段</strong>，其余 1,793 栋均退化为单 AABB。
+          </div>
+        </div>
+        <div class="tier-bars" id="tierBarsBox"></div>
+      </section>
+
+      <div class="section-title">
+        <span class="section-title-left">二、11 套模块化生活店铺 384×256 硬像素剖面预览与 15 色法医校验台</span>
+        <span class="badge pass" id="paletteBadge">色板门禁 PASS</span>
+      </div>
+      <section class="card">
+        <div class="recipe-tabs" id="recipeTabs"></div>
+        <div class="grid-2">
+          <div class="canvas-stage">
+            <canvas id="shopCanvas" width="384" height="256"></canvas>
+            <div class="option-bar">
+              <select id="selMood">
+                <option value="0">色板 1 · 海派暖木黄铜</option>
+                <option value="1">色板 2 · 水磨石极简冷灰</option>
+                <option value="2">色板 3 · 梧桐复古绿铁</option>
+              </select>
+              <select id="selDoor">
+                <option value="south">门洞 · 南向临街主门</option>
+                <option value="corner">门洞 · 街角双门斜穿贯通</option>
+                <option value="east">门洞 · 东向侧街门</option>
+              </select>
+              <select id="selLayout">
+                <option value="island">拓扑 · 中岛环绕 CQB</option>
+                <option value="aisle">拓扑 · 双平行窄巷</option>
+                <option value="bar">拓扑 · L 型吧台卡座</option>
+              </select>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--gold);cursor:pointer;">
+                <input type="checkbox" id="chkVectors" checked /> 显示 +180% 撞墙矢量与 180ms 迟滞区
+              </label>
+            </div>
+          </div>
+          <div>
+            <h3 id="recipeTitle" style="margin:0 0 6px;font-size:16px;color:var(--gold);"></h3>
+            <p id="recipeDesc" style="margin:0 0 10px;font-size:12.5px;color:var(--muted);"></p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;font-size:12px;">
+              <div style="background:var(--surface-2);padding:9px 11px;border-radius:9px;border:1px solid var(--border);">
+                <div style="color:var(--muted);font-size:11px;">OSM 标签选择器</div>
+                <code id="recipeOsm"></code>
+              </div>
+              <div style="background:var(--surface-2);padding:9px 11px;border-radius:9px;border:1px solid var(--border);">
+                <div style="color:var(--muted);font-size:11px;">角色专武共鸣 &amp; 目标实例</div>
+                <div id="recipeHero"></div>
+              </div>
+            </div>
+            <div style="background:var(--surface-2);padding:10px 12px;border-radius:9px;border:1px solid var(--border);margin-bottom:10px;font-size:12px;">
+              <div style="color:var(--muted);font-size:11px;">零 UI 穿堂微物理 &amp; +180% 撞墙战术</div>
+              <div id="recipePhysics"></div>
+            </div>
+            <div style="font-size:12px;font-weight:600;margin-bottom:4px;" id="swatchSummary"></div>
+            <div class="swatch-row" id="swatchRow"></div>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+              <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px;">自定义色板粘贴自检（供其他 AI 提交前校验 &lt;=15 色、BT.601 L &gt;= 42、0% #000000）：</label>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="customHexInput" style="flex:1;" placeholder="#525a66, #6d7888, #a5845c, #d9c49e ..." />
+                <button class="btn" id="auditCustomBtn" type="button">校验色板</button>
+              </div>
+              <div id="customAuditOut" style="font-size:11.5px;margin-top:5px;color:var(--accent);"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <span class="section-title-left">三、多 AI 并行认领派工板（点击一键复制给 Codex / Antigravity / Claude 的独立施工 Prompt）</span>
+      </div>
+      <section class="wp-grid" id="wpGrid"></section>
+
+      <div class="section-title">
+        <span class="section-title-left">四、安福路—武康路 9 个已验收基准入口与全局链接索引</span>
+        <input type="text" id="entranceSearch" placeholder="按 ID / 店名 / 配方过滤..." style="width:220px;" />
+      </div>
+      <section class="card" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>锚点 ID</th>
+              <th>真实街景地点</th>
+              <th>独立验收代号</th>
+              <th>既有配方</th>
+              <th>扩展后目标配方</th>
+              <th>特殊机制</th>
+            </tr>
+          </thead>
+          <tbody id="entranceTbody"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:10px;">地图与世界框架权威 GitHub / 线上链接索引</div>
+        <div class="link-grid" id="linkGrid"></div>
+      </section>
+
+      <div class="section-title">
+        <span class="section-title-left">五、纯粹 Markdown 原始文档（docs/voidwalker-control/MAP-MASTER-SPEC.md）</span>
+        <button class="btn primary" id="copyMdBottomBtn" type="button">一键复制全文 Markdown</button>
+      </div>
+      <pre class="md-box" id="rawMdBox"></pre>
+    </main>
+
+    <div class="toast" id="toast">已复制到剪贴板</div>
+
+    <script>
+      document.querySelectorAll('.shibuya-tour[id]').forEach(section=>{
+        const reveal=()=>{
+          if(location.hash!=='#'+section.id)return;
+          section.open=true;
+          section.scrollIntoView({block:'start'});
+        };
+        window.addEventListener('hashchange',reveal);
+        reveal();
+        const edit=section.querySelector('.earth-edit input');
+        if(!edit)return;
+        const apply=()=>section.querySelectorAll('nav a').forEach(a=>{
+          const target=new URL(a.href);
+          if(edit.checked)target.searchParams.set('streetParts','1');
+          else target.searchParams.delete('streetParts');
+          a.href=target.toString();
+        });
+        edit.addEventListener('change',apply);
+        window.addEventListener('pageshow',apply);
+        apply();
+      });
+      (() => {
+        const selector=document.getElementById('shibuya-door');
+        const note=document.getElementById('shibuya-door-note');
+        const link=document.getElementById('shibuya-door-link');
+        const info=document.getElementById('shibuya-door-info');
+        const panel=document.getElementById('shibuya-doors');
+        let loading=false,loaded=false;
+        panel.addEventListener('toggle',async()=>{
+          if(!panel.open||loaded||loading)return;
+          loading=true;
+          note.textContent='正在读取东京楼宇目录…';
+          try{
+            const res=await fetch('/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/tokyo-entrances.json');
+            if(!res.ok)throw new Error('Unavailable');
+            const data=await res.json();
+            const entries=data.entries;
+            const zones={shibuya:'涩谷站周边',aoyama:'青山通一带',omotesando:'表参道周边'};
+            const zone=document.getElementById('tokyo-zone');
+            const edit=document.getElementById('tokyo-edit');
+            if(data.district!=='tokyo-corridor'||!entries.length||!entries.every(e=>Object.hasOwn(zones,e.zone)&&
+              /^(?:way|relation)_\d+$/.test(e.id)&&Number.isFinite(e.lat)&&Number.isFinite(e.lon)))throw new Error('Bad catalog');
+            const query=document.getElementById('shibuya-search');
+            const surveyed=document.getElementById('shibuya-surveyed');
+            const aliases={
+              way_55895868:'涩谷109 渋谷109 shibuya109',
+              way_617560918:'涩谷广场 涩谷scramblesquare Shibuya Scramble Square',
+              way_136691387:'唐吉诃德 Don Quijote',
+              way_136691386:'QFront',
+            };
+            const key=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·_-]/g,'').replace(/渋谷/g,'涩谷');
+            const rows=entries.map(e=>({...e,
+              find:key([e.name,e.id,e.use,e.nodeId,aliases[e.id],e.zone,zones[e.zone],e.size?.heightSource==='plateau'?'PLATEAU':''].join(' '))}));
+            rows.sort((a,b)=>Number(b.source==='mapped')-Number(a.source==='mapped')||
+              Number(!!aliases[b.id])-Number(!!aliases[a.id]));
+            const mapped=rows.filter(e=>e.source==='mapped').length;
+            let visible=[];
+            const size=document.getElementById('tokyo-lot-size');
+            const basis={map:'原图包',plateau:'PLATEAU',estimated:'推算'};
+            const select=()=>{
+              const e=visible[selector.selectedIndex];
+              size.hidden=!e?.size;
+              if(e?.size){
+                const {heightM,levels,heightSource,floorSource}=e.size;
+                size.textContent='楼高 '+heightM+' 米（'+basis[heightSource]+'） · 地上 '+levels+' 层（'+basis[floorSource]+'）';
+              }
+              link.hidden=!e;
+              if(!e){link.removeAttribute('href');info.textContent='';return;}
+              const params=new URLSearchParams({autostart:1,scene:'jingan',agentScene:'anfu_iso',hero:597,mode:'poe3min',map:6,
+                worldDistrict:'gps',lat:e.lat,lon:e.lon,arrival:'shop',shopWay:e.id,streetView:'front'});
+              if(edit.checked)params.set('streetParts','1');
+              link.href='/assets/worldmap/r1020/index.html?'+params;
+              const direction={west:'向右',south:'向上',east:'向左',north:'向下'};
+              info.textContent=zones[e.zone]+' · '+e.use+' · '+direction[e.side]+'进门 · '+(e.source==='mapped'?'地图标注':'推演入口')+' · '+e.id;
+            };
+            const filter=()=>{
+              const text=key(query.value),previous=selector.value;
+              visible=rows.filter(e=>(!zone.value||zone.value===e.zone)&&(!surveyed.checked||e.source==='mapped')&&e.find.includes(text));
+              selector.replaceChildren(...visible.map(e=>new Option(e.name+' · '+e.use.replace(/（(?:游戏|布局)推演）$/,''),e.id)));
+              if(visible.some(e=>e.id===previous))selector.value=previous;
+              selector.disabled=visible.length===0;
+              selector.parentElement.hidden=!visible.length;
+              note.textContent=!visible.length?'没有匹配的楼宇，请试试其他楼名或取消筛选。':
+                text||surveyed.checked||zone.value?'找到 '+visible.length+' 处入口':
+                data.summary.buildings+' 个建筑轮廓中开放 '+entries.length+' 个候选落点，含 '+mapped+' 个地图标注入口。';
+              select();
+            };
+            zone.disabled=query.disabled=surveyed.disabled=false;
+            zone.addEventListener('change',filter);
+            edit.addEventListener('change',select);
+            window.addEventListener('pageshow',filter);
+            query.addEventListener('input',filter);
+            surveyed.addEventListener('change',filter);
+            selector.addEventListener('change',select);
+            filter();loaded=true;
+          }catch{
+            note.textContent='目录暂时不可用，收起后重新展开可重试。';
+          }finally{loading=false;}
+        });
+        const showDoors=()=>{
+          if(location.hash!=='#shibuya-doors')return;
+          document.getElementById('tokyo-walk').open=true;
+          panel.open=true;
+          panel.scrollIntoView({block:'start'});
+        };
+        window.addEventListener('hashchange',showDoors);
+        showDoors();
+        const form = document.getElementById('roam-form');
+        const validate = (input, limit, label) => {
+          const value = input.value.trim();
+          const valid = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(value) && Math.abs(Number(value)) <= limit;
+          input.setCustomValidity(valid ? '' : label+'请输入 −'+limit+' 到 '+limit+' 之间的十进制度数。');
+          return valid;
+        };
+        const fields = [[form.elements.lat, 90, '纬度'], [form.elements.lon, 180, '经度']];
+        for (const [input] of fields) input.addEventListener('input', () => input.setCustomValidity(''));
+        form.addEventListener('submit', event => {
+          for (const field of fields) {
+            if (!validate(...field)) {
+              event.preventDefault();
+              form.reportValidity();
+              return;
+            }
+          }
+          for (const [input] of fields) input.value = input.value.trim().replace(/^\+/, '');
+        });
+      })();
+    </script>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        const query = get('city-query'), toggle = get('city-toggle'), results = get('city-results');
+        const status = get('city-status'), paging = get('city-paging');
+        const previous = get('city-back'), next = get('city-next');
+        const form = get('roam-form');
+        const normalize = value => value.toLowerCase().normalize('NFKD')
+          .replace(/[\u0300-\u036f'’\s.\-]/g, '');
+        const size = 6;
+        let all = [], matches = [], start = 0;
+
+        function render() {
+          results.replaceChildren();
+          const end = Math.min(start + size, matches.length);
+          status.textContent = matches.length
+            ? (start+1)+'–'+end+' / '+matches.length+' 个地点'
+            : '没有匹配项，可改用下方经纬度。';
+          for (const {zh,en,region,lat,lon} of matches.slice(start,end)) {
+            const link = document.createElement('a');
+            const params = new URLSearchParams(new FormData(form));
+            params.set('lat',lat);
+            params.set('lon',lon);
+            link.href = form.action+'?'+params;
+            link.title = zh+' · '+lat+', '+lon;
+            for (const text of [zh,en,region+' →']) {
+              const span = document.createElement('span');
+              span.textContent = text;
+              link.append(span);
+            }
+            results.append(link);
+          }
+          paging.hidden = matches.length <= size;
+          previous.disabled = start === 0;
+          next.disabled = end === matches.length;
+        }
+
+        function search(expand = false) {
+          const word = normalize(query.value.trim());
+          const opened = !!word || expand;
+          toggle.textContent = opened ? '收起' : '浏览';
+          toggle.setAttribute('aria-expanded',String(opened));
+          if (!opened) {
+            results.replaceChildren();
+            paging.hidden = true;
+            status.textContent = all.length+' 个城市参考点';
+            return;
+          }
+          const score = row => row.names.includes(word) ? 0 :
+            row.regions.includes(word) ? 1 : row.names.some(n => n.startsWith(word)) ? 2 : 3;
+          matches = word ? all.filter(row => row.keys.some(name => name.includes(word)))
+            .sort((a,b) => score(a)-score(b)) : all;
+          start = 0;
+          render();
+        }
+
+        query.addEventListener('input', () => search());
+        query.addEventListener('keydown', event => {
+          if (event.isComposing) return;
+          if (event.key === 'Escape') { query.value = ''; search(); }
+          if (event.key === 'ArrowDown') results.firstElementChild?.focus();
+          if (event.key === 'Enter' && results.childElementCount === 1) results.firstElementChild.click();
+        });
+        toggle.addEventListener('click', () => {
+          if (!all.length) { load(); return; }
+          const expand = toggle.getAttribute('aria-expanded') !== 'true';
+          query.value = '';
+          search(expand);
+        });
+        previous.addEventListener('click', () => { start -= size; render(); });
+        next.addEventListener('click', () => { start += size; render(); });
+
+        async function load() {
+          toggle.disabled = true;
+          status.textContent = '正在读取城市目录…';
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(),6000);
+          try {
+            const response = await fetch('/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/ne_10m_cities.json',{signal:controller.signal});
+            if (!response.ok) throw Error('City directory unavailable');
+            const {regions,cities} = await response.json();
+            if (!cities.length) throw Error('Empty city directory');
+            all = cities.map(([zh,en,index,lat,lon]) => {
+              if (!Number.isFinite(lat) || Math.abs(lat)>90 || !Number.isFinite(lon) || Math.abs(lon)>180)
+                throw Error('Invalid city coordinates');
+              const names = [zh,en].map(normalize);
+              const terms = regions[index].map(normalize);
+              return {zh,en,lat,lon,region:regions[index][0],names,regions:terms,keys:[...names,...terms]};
+            });
+            query.disabled = false;
+            search();
+          } catch {
+            status.textContent = '目录暂不可用，仍可用快捷入口或经纬度。';
+            toggle.textContent = '重试';
+          } finally {
+            toggle.disabled = false;
+            clearTimeout(timer);
+          }
+        }
+        load();
+      })();
+    </script>
+    <script>
+      const ANFU_9_ENTRANCES = [
+        { id: "anfu300_duozhuayu_iso", name: "安福路 300 号多抓鱼循环书店", code: "bookshop", current: "vinyl_bar", target: "book_florist", note: "从黑胶渲染器解耦为独立书店花房配方" },
+        { id: "anfu308_flagship_iso", name: "安福路 308 号潮流旗舰店", code: "boutique", current: "boutique", target: "boutique", note: "中岛展台 + 金属龙门衣架" },
+        { id: "anfu322_rac_iso", name: "安福路 322 号 RAC 咖啡馆", code: "cafe", current: "cafe", target: "cafe", note: "法式街角浓缩吧台 + 蒸汽微加速" },
+        { id: "anfu_villa_south_mid", name: "安福路南街设计师买手店", code: "select", current: "boutique", target: "boutique", note: "高净空试衣镜面反射" },
+        { id: "anfu_villa_sw", name: "西南老洋房当代画廊", code: "gallery", current: "villa_gallery", target: "villa_gallery", note: "留白回字形硬墙，高效率撞墙连段" },
+        { id: "wukang_villa_se", name: "武康路东南角街角咖啡馆", code: "corner", current: "cafe", target: "cafe", note: "街角临窗圆桌 + 1.8m 外摆联动" },
+        { id: "wukang_villa_nw", name: "武康路西北历史洋房展厅", code: "villa", current: "villa_gallery", target: "villa_gallery", note: "中央雕塑基座环绕走位" },
+        { id: "wukang_villa_ne", name: "武康路东北黑胶唱片行", code: "vinyl", current: "vinyl_bar", target: "vinyl_bar", note: "共鸣 #636 墨碟，低音节拍脉冲圈" },
+        { id: "wukang_metro_canopy_iso", name: "地铁雨棚出入口及 B1 站厅", code: "metro", current: "metro_station", target: "metro_station", note: "18.0s 动态像素列车进站与活塞风场" }
+      ];
+
+      const PALETTE_MOODS = [
+        ["#3e4654", "#4f5868", "#657082", "#7d6348", "#9c7c59", "#bfa07a", "#dcc7a6", "#546b5c", "#73917c", "#c97a53", "#e2a96d", "#eef1f5"],
+        ["#3d4552", "#515b6b", "#6c778a", "#8995a8", "#a9b4c4", "#cad2de", "#e5eaf0", "#4d6b78", "#6a93a3", "#9ec4d1", "#c79a63", "#f2e6d0"],
+        ["#3c4743", "#4c5c56", "#62756e", "#7d9189", "#a3b5ad", "#c9d6cf", "#6e5a47", "#8f755d", "#b59879", "#d9c2a3", "#cf7e57", "#f0e8dc"]
+      ];
+
+      const SHOP_RECIPES = [
+        { id: "cafe", status: "既有", title: "精品咖啡与烘焙坊 (cafe)", count: 12, osm: "amenity=cafe | shop=coffee,tea", hero: "UNCLE-01 咖啡手柄大叔 · 12 间", physics: "L 型浓缩吧台 + 圆桌阵；穿过意式蒸汽云清散减速并获 4s +8% 移速", accent: "#d99b52" },
+        { id: "boutique", status: "既有", title: "设计师买手与香氛旗舰 (boutique)", count: 11, osm: "shop=clothes,fashion,shoes,bag,perfumery", hero: "#597 绯丝香水 · 11 间", physics: "中岛展台 + 双侧金属挂衣架；试衣镜折射闪光与衣架受击缓冲", accent: "#d9788f" },
+        { id: "vinyl_bar", status: "既有", title: "黑胶唱片与微醺夜酒廊 (vinyl_bar)", count: 6, osm: "shop=music | amenity=bar,pub,nightclub", hero: "#636 墨碟 / #637 音箱 / #638 调酒 · 6 间", physics: "黑胶试听格栅墙 + 高脚凳窄巷；低音驻波地面涟漪强化硬直", accent: "#c96655" },
+        { id: "villa_gallery", status: "既有", title: "老洋房画廊与艺术空间 (villa_gallery)", count: 5, osm: "tourism=gallery | historic=manor", hero: "#631 岚镜 600mm 长焦 · 5 间", physics: "回字形高净空留白硬墙 + 雕塑基座；极利 +180% 撞墙眩晕连段", accent: "#88a9d6" },
+        { id: "metro_station", status: "既有", title: "地铁雨棚与 B1 站厅 (metro_station)", count: 1, osm: "railway=subway_entrance,station", hero: "全角色高速穿行枢纽 · 1 座", physics: "闸机走廊 + 安全门站台；18.0s 列车进站活塞风场与冷白扫光", accent: "#5ec4b6" },
+        { id: "book_florist", status: "新增", title: "循环书店与街角花房 (book_florist)", count: 7, osm: "shop=books,florist,stationery,gift", hero: "安福 300 号多抓鱼独立配方 · 7 间", physics: "错层木书架迷宫 + 湿润花桶阵；受击飘散书页花瓣遮蔽敌方远程视线 0.6s", accent: "#6eb886" },
+        { id: "bistro_bakery", status: "新增", title: "梧桐西餐酒馆与明档烘焙 (bistro_bakery)", count: 10, osm: "amenity=restaurant,bistro | shop=bakery", hero: "#638 雪克杯 / 法棍托特包 · 10 间", physics: "不锈钢明档岛台 + 双排卡座；餐桌受重击翻倒转化为单向矮掩体", accent: "#de9554" },
+        { id: "convenience_konbini", status: "新增", title: "24h 街角双门便利店 (convenience_konbini)", count: 8, osm: "shop=convenience,supermarket,chemist,kiosk", hero: "#630 琥珀饮品补给站 · 8 间", physics: "4500K 高亮冷白灯箱 + 双平行货架 + 街角双门斜向穿堂绕后甩怪", accent: "#63b9e8" },
+        { id: "salon_wellness", status: "新增", title: "造型沙龙与理容买手室 (salon_wellness)", count: 6, osm: "shop=hairdresser,beauty,optician", hero: "#632 雷汐生物电吹风机 · 6 间", physics: "双排带灯化妆镜台 + 洗护椅；吹风气流区微幅推开贴脸近战杂兵", accent: "#c494e0" },
+        { id: "sport_clubhouse", status: "新增", title: "都市网球/高尔夫/飞盘馆 (sport_clubhouse)", count: 4, osm: "shop=sports,outdoor,bicycle | fitness_centre", hero: "#633 高尔夫 / #634 网球 / #635 飞盘 · 4 间", physics: "室内推杆果岭条 + 发球网笼；弹性草坪区受击击退初速 +15%", accent: "#78c96b" },
+        { id: "mall_atrium_alcove", status: "新增", title: "商场首层临街快闪切片 (mall_atrium_alcove)", count: 10, osm: "shop=mall,department_store (6 座商场切片)", hero: "81 红绿灯斑马线人流口 · 10 处", physics: "主体保持实心 AABB，沿路口切出 <=384x256 双门快闪中庭 + 扶梯封板", accent: "#e7c27d" }
+      ];
+
+      const WORK_PACKAGES = [
+        {
+          id: "MAP-AI-01",
+          title: "声明式商铺分类与 1,794 建筑四级漏斗筛分器",
+          branch: "collab/ai-shop-taxonomy-sieve",
+          files: ["src/games/voidwalker/world/shopTaxonomyRegistry.ts", "src/games/voidwalker/world/shopTaxonomyRegistry.test.ts"],
+          gate: "输入 1,794 轮廓与 215 标签严格闭合输出 T0=1579/T1=140/T2=69/T3=6(10)，同侧门洞间距 >=18m，安福 9 入口 100% 兼容"
+        },
+        {
+          id: "MAP-AI-02",
+          title: "6 座超尺度商场首层临街 384×256 抽屉切片器",
+          branch: "collab/ai-mall-alcove-slicer",
+          files: ["src/games/voidwalker/world/mallAlcoveSlicer.ts", "src/games/voidwalker/world/mallAlcoveSlicer.test.ts"],
+          gate: "跨度 >28m 商场主体维持单实心 AABB，沿 30 入口/81 信号灯转角裁出 1-2 个 <=384x256 首层铺位，零漏缝穿墙"
+        },
+        {
+          id: "MAP-AI-03",
+          title: "Flatbush 24m 空间索引 + 单店热插拔 + 4 槽离屏缓存",
+          branch: "collab/ai-interior-lru-rtree",
+          files: ["src/games/voidwalker/world/interiorSpatialCache.ts", "src/games/voidwalker/world/interiorSpatialCache.test.ts"],
+          gate: "24m 查询 <=0.015ms，4 槽 OffscreenCanvas 锁死 1.50 MiB，180ms 门槛驻留防抖，getImageData=0，putImageDataMain=0"
+        },
+        {
+          id: "MAP-AI-04",
+          title: "新增配方绘制器 A：循环书店花房 & 梧桐西餐酒馆",
+          branch: "collab/ai-recipes-culture-food",
+          files: ["src/games/voidwalker/world/recipes/cultureFoodRecipes.ts", "src/games/voidwalker/world/recipes/cultureFoodRecipes.test.ts"],
+          gate: "实现 book_florist 与 bistro_bakery 三色板×三拓扑纯硬像素绘制，单变体 <=15 色、BT.601 L>=42、0% #000000"
+        },
+        {
+          id: "MAP-AI-05",
+          title: "新增配方绘制器 B：街角双门便利店 & 造型沙龙",
+          branch: "collab/ai-recipes-street-daily",
+          files: ["src/games/voidwalker/world/recipes/streetDailyRecipes.ts", "src/games/voidwalker/world/recipes/streetDailyRecipes.test.ts"],
+          gate: "实现 convenience_konbini（含转角双门斜穿碰撞墙体生成）与 salon_wellness，单测覆盖穿堂连通性与色板门禁"
+        },
+        {
+          id: "MAP-AI-06",
+          title: "新增配方绘制器 C：都市运动馆 & 商场首层快闪中庭",
+          branch: "collab/ai-recipes-sport-mall",
+          files: ["src/games/voidwalker/world/recipes/sportMallRecipes.ts", "src/games/voidwalker/world/recipes/sportMallRecipes.test.ts"],
+          gate: "实现 sport_clubhouse 与 mall_atrium_alcove（含扶梯景深封板），并注册到 __VOIDWALKER_WORLD_TELEMETRY__"
+        }
+      ];
+
+      const MASTER_LINKS = [
+        { title: "WORLD.md · 城市与室内生成总控", desc: "docs/voidwalker-control/WORLD.md", url: "https://github.com/ZimaBlueAM/dice-source/blob/41650dd2655bc5ad8b2045f5a2fc8ad8c0dc8dc7/docs/voidwalker-control/WORLD.md" },
+        { title: "CAMERA.md · 镜头与 1.56× 剖面规范", desc: "docs/voidwalker-control/CAMERA.md", url: "https://github.com/ZimaBlueAM/dice-source/blob/41650dd2655bc5ad8b2045f5a2fc8ad8c0dc8dc7/docs/voidwalker-control/CAMERA.md" },
+        { title: "GENERATION.md · 精灵堆叠与组件生成", desc: "docs/voidwalker-control/GENERATION.md", url: "https://github.com/ZimaBlueAM/dice-source/blob/41650dd2655bc5ad8b2045f5a2fc8ad8c0dc8dc7/docs/voidwalker-control/GENERATION.md" },
+        { title: "安福路街区生活系统", desc: "街区、43 白名单市民、宠物与信号灯交通", url: "https://github.com/ZimaBlueAM/dice-source/blob/e0eb48cc6d04c3ad340e9a158adae5362d1537c4/docs/voidwalker-anfu-street-life.md" },
+        { title: "COLLAB_BOARD.md · 多代理协作白板", desc: "分支归属与冻结大文件红线", url: "https://github.com/ZimaBlueAM/dice-source/blob/e0eb48cc6d04c3ad340e9a158adae5362d1537c4/COLLAB_BOARD.md" },
+        { title: "R2 城市实机验收报告", desc: "qa-reports/city-live-r2/README.md", url: "https://github.com/ZimaBlueAM/dice-source/blob/dfec06020b13608b4fde3f4fe075490c101be6d6/qa-reports/city-live-r2/README.md" },
+        { title: "GitHub 验收回传工单 #1", desc: "提交分支 SHA 与定量验收回执", url: "https://github.com/ZimaBlueAM/dice-source/issues/1" },
+        { title: "线上角色概念设定台", desc: "cyberalive.com/concepts.html", url: "https://cyberalive.com/concepts.html" }
+      ];
+
+      const RAW_MARKDOWN = `# Voidwalker 世界与上海真实街区地图总控规范（MAP-MASTER-SPEC）
+
+- 物理米制：1.72m = 112px（65.116 px/m），45° 轴测投影，主光 (-0.46, 0.72, 0.52)
+- 像素契约：背景静态层 0px 外描边，前景动态层 1px 有色描边（L >= 36），单资产 <= 15 色，BT.601 L >= 42，0% #000000，全域 1x1 Zero-Mixels
+- 上海真实 GIS 底座：4,371 对象 = 1,794 建筑轮廓 + 215 商铺标签（含 6 商场）+ 30 显式入口 + 81 交通信号灯
+- 四级空间漏斗（1,794 栋 100% 闭合）：
+  1. T0 实心街廓壳：1,579 栋（单 AABB，0px 外描边）
+  2. T1 街窗外摆轻交互铺：140 栋（面宽 < 4.8m / 进深 < 5.5m / 同侧门洞间距 < 18m -> 暖光窗景 + 1.8m 外摆微掩体）
+  3. T2 独立可进入街铺：69 栋（含安福路既有 8 间地面店，1.56x 无缝剖面，<= 384x256 px 包络）
+  4. T3 商场首层临街切片：6 座商场切出 10 个 <= 384x256 px 首层快闪铺位 + 1 座地铁 B1（18.0s 列车）= 全街区 80 处可进入空间
+- 11 套程序化生活店铺配方（0 KB 网络下载，fnv1a32(osmId) 驱动 396 变体）：
+  既有 5 套：cafe(12) / boutique(11) / vinyl_bar(6) / villa_gallery(5) / metro_station(1)
+  新增 6 套：book_florist(7, 承接安福 300 多抓鱼) / bistro_bakery(10) / convenience_konbini(8, 支持转角双门穿堂) / salon_wellness(6, 共鸣 #632 吹风机) / sport_clubhouse(4, 共鸣 #633-#635) / mall_atrium_alcove(10)
+- 120Hz O(1) 预算：Flatbush 24m 查询 0.015ms + 单店墙体热插拔 0.035ms + 180ms 门槛驻留迟滞 + 4 槽 OffscreenCanvas LRU（1.50 MiB）0.060ms = ~0.11ms/帧（calm3 p50 < 4.5ms，getImageData === 0，putImageDataMain === 0）`;
+
+      function hexToRgb(hex) {
+        const clean = String(hex).trim().replace(/^#/, "");
+        if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+        return {
+          r: parseInt(clean.slice(0, 2), 16),
+          g: parseInt(clean.slice(2, 4), 16),
+          b: parseInt(clean.slice(4, 6), 16),
+          hex: "#" + clean.toLowerCase()
+        };
+      }
+
+      function bt601Luma(rgb) {
+        return +(0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b).toFixed(2);
+      }
+
+      function auditPalette(hexList) {
+        const normalized = [];
+        const seen = new Set();
+        let pureBlackCount = 0;
+        let minL = 255;
+        let minHex = "";
+        for (const raw of hexList) {
+          const rgb = hexToRgb(raw);
+          if (!rgb) continue;
+          if (rgb.r === 0 && rgb.g === 0 && rgb.b === 0) pureBlackCount++;
+          if (!seen.has(rgb.hex)) {
+            seen.add(rgb.hex);
+            const l = bt601Luma(rgb);
+            if (l < minL) { minL = l; minHex = rgb.hex; }
+            normalized.push({ hex: rgb.hex, luma: l });
+          }
+        }
+        const colorCount = normalized.length;
+        const pass = colorCount > 0 && colorCount <= 15 && minL >= 42 && pureBlackCount === 0;
+        return { pass, colorCount, minL: colorCount ? minL : 0, minHex, pureBlackCount, swatches: normalized };
+      }
+
+      function simulateFunnel(params = {}) {
+        const minWidthM = Number(params.minWidthM ?? 4.8);
+        const minDepthM = Number(params.minDepthM ?? 5.5);
+        const sameSideSpacingM = Number(params.sameSideSpacingM ?? 18);
+        const lruSlots = Number(params.lruSlots ?? 4);
+        const totalBuildings = 1794;
+        const totalShopTags = 215;
+        const malls = 6;
+        const streetShops = totalShopTags - malls; // 209
+        const t0 = totalBuildings - totalShopTags; // 1579
+
+        const wFactor = Math.max(0.45, Math.min(1.28, 4.8 / minWidthM));
+        const dFactor = Math.max(0.45, Math.min(1.25, 5.5 / minDepthM));
+        const sFactor = Math.max(0.42, Math.min(1.38, Math.pow(18 / sameSideSpacingM, 0.55)));
+        const t2 = Math.max(9, Math.min(165, Math.round(69 * wFactor * dFactor * sFactor)));
+        const t1 = streetShops - t2;
+        const mallAlcoves = 10;
+        const metroCount = 1;
+        const totalEnterable = t2 + mallAlcoves + metroCount;
+        const vramMiB = +((lruSlots * 384 * 256 * 4) / (1024 * 1024)).toFixed(2);
+        const flickerRisk = sameSideSpacingM < 14;
+        const frameMs = +(0.015 + (sameSideSpacingM < 12 ? 0.065 : 0.035) + (lruSlots < 3 ? 0.14 : 0.060)).toFixed(3);
+        const calm3P50 = +(3.8 + frameMs).toFixed(2);
+        const verdict = !flickerRisk && vramMiB <= 2.5 && calm3P50 < 4.5 ? "PASS" : "WARN";
+        return {
+          totalBuildings,
+          t0,
+          t1,
+          t2,
+          t3Malls: malls,
+          mallAlcoves,
+          metroCount,
+          totalEnterable,
+          vramMiB,
+          frameMs,
+          calm3P50,
+          flickerRisk,
+          verdict
+        };
+      }
+
+      function buildAgentPrompt(taskId) {
+        const wp = WORK_PACKAGES.find((w) => w.id === taskId) || WORK_PACKAGES[0];
+        return [
+          `你正在协同开发 Voidwalker（仓库 https://github.com/ZimaBlueAM/dice-source ，基准分支 feat/feisi-597-motion-hair-cloth）。`,
+          `请认领独立地图扩展任务 【${wp.id} · ${wp.title}】：`,
+          `1. 必须从最新基准切出独立分支：\`${wp.branch}\`，严禁修改 OneThumbDuelArena.tsx / ArenaPwaShell.tsx / CharacterSelect.tsx 等冻结大文件。`,
+          `2. 严格只允许新增或修改以下隔离文件：`,
+          ...wp.files.map((f) => `   - \`${f}\``),
+          `3. 核心物理与美学铁律：`,
+          `   - 米制比例尺 1.72m = 112px（65.116 px/m），背景静态层 0px 外描边，单资产色数 <= 15，感知亮度 BT.601 L >= 42，0% #000000；`,
+          `   - 现世 120Hz 热路径严禁 getImageData / putImageData / shadowBlur / 每帧堆分配，新增网络下载必须为 0 KB。`,
+          `4. 定量验收门禁：${wp.gate}`,
+          `5. 交付前必须跑通 \`npx tsc --noEmit\` 与 \`npx vitest run ${wp.files[1]}\`（退出码 0），并将分支 SHA 与测试摘要回传至 GitHub Issue #1。`
+        ].join("\n");
+      }
+
+      // Mount headless AI bus immediately
+      window.__VOIDWALKER_MAP_HUB__ = {
+        version: "1.0.0",
+        getSpec: () => ({
+          scale: "1.72m = 112px (65.116 px/m)",
+          dataset: { taggedObjects: 4371, buildings: 1794, shopTags: 215, malls: 6, entrances: 30, trafficSignals: 81 },
+          defaultFunnel: simulateFunnel(),
+          anfuBaselineEntrances: ANFU_9_ENTRANCES,
+          recipes: SHOP_RECIPES,
+          workPackages: WORK_PACKAGES
+        }),
+        simulateFunnel,
+        auditPalette,
+        listRecipes: () => SHOP_RECIPES,
+        listWorkPackages: () => WORK_PACKAGES,
+        getAgentPrompt: buildAgentPrompt
+      };
+
+      if (new URLSearchParams(window.location.search).get("json") === "1") {
+        document.addEventListener("DOMContentLoaded", () => {
+          document.body.innerHTML = "<pre style='margin:0;padding:16px;color:#6ce5c2;background:#0b0d12;font-family:monospace;font-size:12px;white-space:pre-wrap;'>" +
+            JSON.stringify(window.__VOIDWALKER_MAP_HUB__.getSpec(), null, 2) + "</pre>";
+        });
+      }
+
+      let activeRecipeIdx = 0;
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 1800);
+      }
+
+      function copyText(txt, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast(label));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast(label);
+        }
+      }
+
+      function updateFunnelUI() {
+        const minWidthM = parseFloat(document.getElementById("rngMinW").value);
+        const minDepthM = parseFloat(document.getElementById("rngMinD").value);
+        const sameSideSpacingM = parseFloat(document.getElementById("rngSpacing").value);
+        const lruSlots = parseInt(document.getElementById("rngSlots").value, 10);
+
+        document.getElementById("lblMinW").textContent = `${minWidthM.toFixed(1)}m (${Math.round(minWidthM * 65.116)}px)`;
+        document.getElementById("lblMinD").textContent = `${minDepthM.toFixed(1)}m (${Math.round(minDepthM * 65.116)}px)`;
+        document.getElementById("lblSpacing").textContent = `${sameSideSpacingM}m (${Math.round(sameSideSpacingM * 65.116)}px)`;
+        const res = simulateFunnel({ minWidthM, minDepthM, sameSideSpacingM, lruSlots });
+        document.getElementById("lblSlots").textContent = `${lruSlots} 槽 (${res.vramMiB.toFixed(2)} MiB)`;
+
+        document.getElementById("kpiEnterable").textContent = String(res.totalEnterable);
+        document.getElementById("kpiVram").textContent = `${res.vramMiB.toFixed(2)} MiB`;
+        document.getElementById("kpiFrameMs").textContent = `${res.frameMs.toFixed(3)} ms`;
+
+        const badge = document.getElementById("funnelGateBadge");
+        if (res.verdict === "PASS") {
+          badge.className = "badge pass";
+          badge.textContent = `120Hz 门禁 PASS（calm3 p50 ≈ ${res.calm3P50}ms < 4.50ms · 1,794 栋闭合）`;
+        } else {
+          badge.className = "badge warn";
+          badge.textContent = `门禁预警 WARN（间距过密易引起镜头抽搐或显存超 2.5MiB · p50 ≈ ${res.calm3P50}ms）`;
+        }
+
+        const tiers = [
+          { name: "T0 · 实心街廓建筑壳（无商铺标签）", count: res.t0, color: "#667387", sub: "合并单 AABB · 三阶受光屋顶 · 0px 外描边 · 0ms 室内开销" },
+          { name: "T1 · 街窗橱窗与 1.8m 外摆轻交互铺", count: res.t1, color: "#7cc4ff", sub: "不开门洞不缩放镜头 · 透光暖窗试片 + 人行道可破坏桌椅花桶微掩体" },
+          { name: "T2 · 独立模块化可进入生活街铺", count: res.t2, color: "#6ce5c2", sub: `1.56× 无缝剖面缩放 · <=384×256 包络 · 24m 圈内单店墙体热插拔` },
+          { name: "T3 · 大型商场首层切片母体（6 座切出 10 铺 + 1 地铁）", count: res.t3Malls, color: "#e7c27d", sub: `主体实心阻挡 · 沿斑马线/入口切出 ${res.mallAlcoves} 个首层快闪铺 + 1 地铁 = 共 ${res.totalEnterable} 处可进入` }
+        ];
+        document.getElementById("tierBarsBox").innerHTML = tiers.map((t) => {
+          const pct = Math.max(2, (t.count / 1794) * 100).toFixed(1);
+          return `<div class="tier-item">
+            <div class="tier-head"><span>${t.name}</span><span style="color:${t.color};font-family:monospace;">${t.count} 栋</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${t.color};"></div></div>
+            <div class="tier-sub">${t.sub}</div>
+          </div>`;
+        }).join("");
+      }
+
+      function renderRecipeStudio() {
+        const recipe = SHOP_RECIPES[activeRecipeIdx];
+        const moodIdx = parseInt(document.getElementById("selMood").value, 10);
+        const doorMode = document.getElementById("selDoor").value;
+        const layoutMode = document.getElementById("selLayout").value;
+        const showVectors = document.getElementById("chkVectors").checked;
+
+        const basePalette = PALETTE_MOODS[moodIdx];
+        const activeHexes = [...basePalette.slice(0, 12), recipe.accent];
+        const audit = auditPalette(activeHexes);
+
+        document.getElementById("recipeTitle").textContent = `[${recipe.status}] ${recipe.title}`;
+        document.getElementById("recipeDesc").textContent = `确定性种子 fnv1a32(osmId) 驱动 3 色板 × 4 门洞 × 3 拓扑 · 静态底图烘焙于 384×256 OffscreenCanvas`;
+        document.getElementById("recipeOsm").textContent = recipe.osm;
+        document.getElementById("recipeHero").textContent = recipe.hero;
+        document.getElementById("recipePhysics").textContent = recipe.physics;
+
+        const pBadge = document.getElementById("paletteBadge");
+        pBadge.className = audit.pass ? "badge pass" : "badge warn";
+        pBadge.textContent = audit.pass
+          ? `色板门禁 PASS · ${audit.colorCount}/15 色 · minL=${audit.minL} (>=42) · 0% 纯黑`
+          : `色板违规 · ${audit.colorCount}/15 色 · minL=${audit.minL} · 纯黑=${audit.pureBlackCount}`;
+
+        document.getElementById("swatchSummary").textContent = `当前配方使用色板（共 ${audit.colorCount} 色 <= 15 色上限，最暗色 ${audit.minHex} L=${audit.minL}）：`;
+        document.getElementById("swatchRow").innerHTML = audit.swatches.map((s) =>
+          `<span class="swatch"><i class="swatch-dot" style="background:${s.hex};"></i>${s.hex} (L:${Math.round(s.luma)})</span>`
+        ).join("");
+
+        const canvas = document.getElementById("shopCanvas");
+        const ctx = canvas.getContext("2d");
+        const [cWallDark, cWallMid, cWallLit, cWoodDark, cWoodMid, cFloorA, cFloorB, cPlantD, cPlantL, cPropA, cPropB, cGlow] = basePalette;
+
+        // Sidewalk exterior margin (0px black outline!)
+        ctx.fillStyle = cWallDark;
+        ctx.fillRect(0, 0, 384, 256);
+        // Sidewalk paving grid
+        ctx.fillStyle = cWallMid;
+        for (let x = 0; x < 384; x += 24) ctx.fillRect(x, 224, 22, 30);
+
+        // Interior floor checkerboard (crisp 16x16 hard pixels)
+        const rx = 28, ry = 24, rw = 328, rh = 192;
+        for (let y = ry; y < ry + rh; y += 16) {
+          for (let x = rx; x < rx + rw; x += 16) {
+            ctx.fillStyle = ((x + y) / 16) % 2 === 0 ? cFloorA : cFloorB;
+            ctx.fillRect(x, y, 16, 16);
+          }
+        }
+
+        // 3-step planar walls (Top/Left lit by (-0.46, 0.72, 0.52), 0px #000000)
+        ctx.fillStyle = cWallMid;
+        ctx.fillRect(rx - 8, ry - 10, rw + 16, 12); // North back wall
+        ctx.fillStyle = cWallLit;
+        ctx.fillRect(rx - 8, ry - 10, rw + 16, 4);  // Top planar bevel
+
+        // Left & Right perimeter walls
+        ctx.fillStyle = cWallMid;
+        ctx.fillRect(rx - 8, ry, 8, rh);
+        ctx.fillRect(rx + rw, ry, 8, rh);
+
+        // South wall with doorway opening(s)
+        ctx.fillStyle = cWallDark;
+        if (doorMode === "south") {
+          ctx.fillRect(rx - 8, ry + rh, 128, 10);
+          ctx.fillRect(rx + 188, ry + rh, rw - 180, 10);
+          // Warm doorway light spill
+          ctx.fillStyle = cGlow;
+          ctx.fillRect(rx + 122, ry + rh - 2, 64, 14);
+        } else if (doorMode === "corner") {
+          // Dual-doorway corner konbini / mall alcove shortcut!
+          ctx.fillRect(rx + 72, ry + rh, rw - 64, 10);
+          ctx.fillStyle = cGlow;
+          ctx.fillRect(rx + 8, ry + rh - 2, 62, 14);
+          ctx.fillRect(rx + rw - 2, ry + 116, 12, 60);
+        } else {
+          ctx.fillRect(rx - 8, ry + rh, rw + 16, 10);
+          ctx.fillStyle = cGlow;
+          ctx.fillRect(rx + rw - 2, ry + 72, 12, 60);
+        }
+
+        // Back wall modular shelving / counter
+        ctx.fillStyle = cWoodDark;
+        ctx.fillRect(rx + 16, ry + 8, rw - 32, 22);
+        ctx.fillStyle = recipe.accent;
+        for (let sx = rx + 24; sx < rx + rw - 36; sx += 36) {
+          ctx.fillRect(sx, ry + 12, 24, 10);
+        }
+
+        // Interior CQB obstacle topology
+        if (layoutMode === "island") {
+          ctx.fillStyle = cWoodDark;
+          ctx.fillRect(132, 92, 120, 56);
+          ctx.fillStyle = cWoodMid;
+          ctx.fillRect(132, 88, 120, 44);
+          ctx.fillStyle = recipe.accent;
+          ctx.fillRect(146, 98, 92, 14);
+        } else if (layoutMode === "aisle") {
+          for (const ay of [78, 134]) {
+            ctx.fillStyle = cWoodDark;
+            ctx.fillRect(82, ay, 216, 26);
+            ctx.fillStyle = cWoodMid;
+            ctx.fillRect(82, ay - 4, 216, 20);
+            ctx.fillStyle = cPropB;
+            for (let gx = 92; gx < 284; gx += 24) ctx.fillRect(gx, ay, 16, 8);
+          }
+        } else {
+          // L-bar + bistro tables
+          ctx.fillStyle = cWoodDark;
+          ctx.fillRect(64, 72, 34, 104);
+          ctx.fillRect(64, 146, 124, 30);
+          ctx.fillStyle = cWoodMid;
+          ctx.fillRect(64, 68, 34, 98);
+          ctx.fillRect(64, 142, 124, 24);
+          for (const [tx, ty] of [[242, 86], [296, 86], [268, 148]]) {
+            ctx.fillStyle = cPropA;
+            ctx.fillRect(tx, ty, 28, 24);
+            ctx.fillStyle = cGlow;
+            ctx.fillRect(tx + 8, ty + 6, 10, 8);
+          }
+        }
+
+        // Entrance greenery / T1-T2 street frontage micro-props
+        ctx.fillStyle = cPlantD;
+        ctx.fillRect(36, 190, 18, 18);
+        ctx.fillRect(328, 190, 18, 18);
+        ctx.fillStyle = cPlantL;
+        ctx.fillRect(38, 186, 14, 12);
+        ctx.fillRect(330, 186, 14, 12);
+
+        if (showVectors) {
+          // 180ms doorway hysteresis zone
+          ctx.strokeStyle = "#6ce5c2";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 3]);
+          if (doorMode === "south") {
+            ctx.strokeRect(rx + 114, ry + rh - 16, 80, 36);
+          } else if (doorMode === "corner") {
+            ctx.strokeRect(rx + 4, ry + rh - 16, 72, 36);
+            ctx.strokeRect(rx + rw - 16, ry + 110, 32, 72);
+          } else {
+            ctx.strokeRect(rx + rw - 16, ry + 66, 32, 72);
+          }
+          ctx.setLineDash([]);
+
+          // +180% CQB Wall-Slam Vector Callout
+          ctx.strokeStyle = "#e7c27d";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(192, 168);
+          ctx.lineTo(192, 42);
+          ctx.moveTo(185, 50);
+          ctx.lineTo(192, 42);
+          ctx.lineTo(199, 50);
+          ctx.stroke();
+
+          ctx.fillStyle = "#3e4654";
+          ctx.fillRect(138, 53, 110, 15);
+          ctx.fillStyle = "#e7c27d";
+          ctx.font = "bold 10px monospace";
+          ctx.fillText("+180% WALL SLAM", 144, 64);
+          ctx.fillStyle = "#6ce5c2";
+          ctx.fillText("180ms DWELL", 24, 246);
+        }
+      }
+
+      function renderEntrances(filter = "") {
+        const q = filter.trim().toLowerCase();
+        const rows = ANFU_9_ENTRANCES.filter((e) =>
+          !q || e.id.toLowerCase().includes(q) || e.name.toLowerCase().includes(q) || e.target.toLowerCase().includes(q) || e.code.includes(q)
+        );
+        document.getElementById("entranceTbody").innerHTML = rows.map((e) => `
+          <tr>
+            <td><code>${e.id}</code></td>
+            <td>${e.name}</td>
+            <td><code>${e.code}</code></td>
+            <td><code>${e.current}</code></td>
+            <td><strong style="color:var(--gold);">${e.target}</strong></td>
+            <td style="color:var(--muted);">${e.note}</td>
+          </tr>
+        `).join("");
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        if (new URLSearchParams(window.location.search).get("json") === "1") return;
+
+        // Recipe Tabs
+        const tabsEl = document.getElementById("recipeTabs");
+        tabsEl.innerHTML = SHOP_RECIPES.map((r, idx) =>
+          `<button type="button" class="recipe-btn ${idx === 0 ? "active" : ""}" data-idx="${idx}">${r.id}<small>(${r.count})</small></button>`
+        ).join("");
+        tabsEl.querySelectorAll(".recipe-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeRecipeIdx = parseInt(btn.getAttribute("data-idx"), 10);
+            tabsEl.querySelectorAll(".recipe-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            if (SHOP_RECIPES[activeRecipeIdx].id === "convenience_konbini" || SHOP_RECIPES[activeRecipeIdx].id === "mall_atrium_alcove") {
+              document.getElementById("selDoor").value = "corner";
+            }
+            renderRecipeStudio();
+          });
+        });
+
+        ["rngMinW", "rngMinD", "rngSpacing", "rngSlots"].forEach((id) =>
+          document.getElementById(id).addEventListener("input", updateFunnelUI)
+        );
+        ["selMood", "selDoor", "selLayout", "chkVectors"].forEach((id) =>
+          document.getElementById(id).addEventListener("change", renderRecipeStudio)
+        );
+
+        document.getElementById("auditCustomBtn").addEventListener("click", () => {
+          const raw = document.getElementById("customHexInput").value.split(/[\s,;]+/).filter(Boolean);
+          const res = auditPalette(raw);
+          const out = document.getElementById("customAuditOut");
+          out.style.color = res.pass ? "var(--accent)" : "var(--danger)";
+          out.textContent = res.colorCount === 0
+            ? "请输入至少 1 个 6 位 HEX 色值（如 #525a66）"
+            : `${res.pass ? "PASS" : "BLOCK"} · 唯一色数 ${res.colorCount}/15 · 最暗亮度 L=${res.minL} (${res.minHex}) · 纯黑数量=${res.pureBlackCount}`;
+        });
+
+        // Work packages
+        document.getElementById("wpGrid").innerHTML = WORK_PACKAGES.map((wp) => `
+          <article class="wp-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <h3>${wp.id} · ${wp.title}</h3>
+                <span class="badge pass">可独立认领</span>
+              </div>
+              <div class="wp-meta" style="margin-bottom:6px;">分支：<code>${wp.branch}</code></div>
+              <div class="wp-meta" style="margin-bottom:6px;">隔离文件：<br/>${wp.files.map((f) => `<code>${f}</code>`).join("<br/>")}</div>
+              <div class="wp-meta">验收门禁：${wp.gate}</div>
+            </div>
+            <button type="button" class="btn primary" data-wp="${wp.id}">一键复制给其他 AI 的施工 Prompt</button>
+          </article>
+        `).join("");
+        document.querySelectorAll("[data-wp]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-wp");
+            copyText(buildAgentPrompt(id), `已复制 ${id} 完整施工 Prompt`);
+          });
+        });
+
+        // Links & Entrances
+        renderEntrances();
+        document.getElementById("entranceSearch").addEventListener("input", (e) => renderEntrances(e.target.value));
+        document.getElementById("linkGrid").innerHTML = MASTER_LINKS.map((l) => `
+          <a class="link-item" href="${l.url}" target="_blank" rel="noopener">
+            <strong>${l.title} ↗</strong>
+            <span style="color:var(--muted);">${l.desc}</span>
+          </a>
+        `).join("");
+
+        document.getElementById("rawMdBox").textContent = RAW_MARKDOWN;
+        document.getElementById("copyFullMdBtn").addEventListener("click", () => copyText(RAW_MARKDOWN, "已复制地图总控纯 Markdown"));
+        document.getElementById("copyMdBottomBtn").addEventListener("click", () => copyText(RAW_MARKDOWN, "已复制地图总控纯 Markdown"));
+
+        updateFunnelUI();
+        renderRecipeStudio();
+      });
+    </script>
+  </body>
+</html>
