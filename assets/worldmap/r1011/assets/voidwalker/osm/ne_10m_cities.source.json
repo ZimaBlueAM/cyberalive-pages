@@ -1,0 +1,41 @@
+{
+  "title": "Natural Earth 1:10m populated places",
+  "attribution": "Made with Natural Earth",
+  "license": "Public domain",
+  "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson",
+      "sha256": "fd3fa867a320cbd5c5b6bb5bc550afeec2939fb2cef688e508007282a55ac42f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson",
+      "sha256": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    }
+  ],
+  "generator": "node scripts/build-voidwalker-cities.mjs",
+  "icu": "78.3",
+  "selection": "Simple product rows with ADM0CAP=1, FEATURECLA starting with Admin-0 (including regional and alternate capitals), WORLDCITY=1 or POP_MAX >= 1000000. NE_ID joins NAME_ZH and NAME_EN in the full product.",
+  "coordinates": "WGS84 reference coordinates from the latitude and longitude attributes. Geometry used to position map labels can differ.",
+  "schema": {
+    "cities": [
+      "Chinese name",
+      "English name",
+      "region array index",
+      "latitude",
+      "longitude"
+    ],
+    "regions": [
+      "Chinese name (Intl.DisplayNames or manual fallback)",
+      "ADM0NAME",
+      "ISO_A2 if available",
+      "ADM0_A3"
+    ]
+  },
+  "counts": {
+    "places": 638,
+    "regions": 216,
+    "adm0cap": 200
+  },
+  "limits": "Reference points only. Not a current population ranking, political classification, street survey, promise of a walkable landing point or offline availability."
+}
