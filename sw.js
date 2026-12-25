@@ -1,5 +1,5 @@
-const CACHE_VERSION = '20261225031932';
-const SHELL_CACHE = 'voidwalker-shell-20261225031932';
+const CACHE_VERSION = '20261225085045';
+const SHELL_CACHE = 'voidwalker-shell-20261225085045';
 const MEDIA_CACHE = 'voidwalker-media-v4';
 const STALE_PRUNE_DEBOUNCE_MS = 12000;
 const latestVersionByPath = new Map();
@@ -177,7 +177,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname === '/sw.js' || url.pathname === '/combat-preview.html' || url.pathname === '/action-lab.html') {
+  if (url.pathname === '/sw.js' || url.pathname === '/combat-preview.html' || url.pathname === '/grip-lab.html' || url.pathname === '/action-lab.html') {
     event.respondWith(
       fetch(new Request(req, { cache: 'no-store' })).catch(async () => {
         const cached = await caches.match(req);
