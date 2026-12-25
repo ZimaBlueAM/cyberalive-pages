@@ -1,5 +1,5 @@
 {
-  "generatedAtIso": "2026-12-25T11:11:14.671Z",
+  "generatedAtIso": "2026-12-25T11:42:01.694Z",
   "reuse": {
     "baseModelId": "mech_spider_01",
     "secondModelId": "mech_hover_02",
@@ -32,7 +32,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 63.3,
       "deadBlackPx": 0,
-      "bakeMs": 2726.6
+      "bakeMs": 2678.9
     },
     {
       "modelId": "mech_hover_02",
@@ -46,7 +46,21 @@
       "orphanSpecklePx": 0,
       "minLuma": 62.9,
       "deadBlackPx": 0,
-      "bakeMs": 1763.3
+      "bakeMs": 1671
+    },
+    {
+      "modelId": "inverted_scorpion_boss",
+      "code": "MECH-SCORPION-15",
+      "parts": 34,
+      "sliceAtlasDim": "510x904",
+      "slicePngKB": 336.39,
+      "bakedSheetDim": "2688x2938",
+      "bakedPngKB": 480.01,
+      "strayPlanePixelsCleaned": 112873,
+      "orphanSpecklePx": 0,
+      "minLuma": 69,
+      "deadBlackPx": 0,
+      "bakeMs": 5452.7
     },
     {
       "modelId": "obsidian_arachne_boss",
@@ -60,7 +74,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 60.6,
       "deadBlackPx": 0,
-      "bakeMs": 8094.5
+      "bakeMs": 7673.8
     },
     {
       "modelId": "awakened_empress_boss",
@@ -74,7 +88,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 72.4,
       "deadBlackPx": 0,
-      "bakeMs": 6810.9
+      "bakeMs": 6624.2
     },
     {
       "modelId": "mech_dart_03",
@@ -88,7 +102,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 63.8,
       "deadBlackPx": 0,
-      "bakeMs": 834.7
+      "bakeMs": 876.1
     },
     {
       "modelId": "mech_sniper_04",
@@ -102,7 +116,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 68.3,
       "deadBlackPx": 0,
-      "bakeMs": 1538.5
+      "bakeMs": 1556
     },
     {
       "modelId": "mech_prism_05",
@@ -116,7 +130,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 66,
       "deadBlackPx": 0,
-      "bakeMs": 1014.4
+      "bakeMs": 1065.2
     },
     {
       "modelId": "mech_mortar_06",
@@ -130,7 +144,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 65.7,
       "deadBlackPx": 0,
-      "bakeMs": 1504.1
+      "bakeMs": 1510.2
     },
     {
       "modelId": "mech_lobber_07",
@@ -144,7 +158,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 63.5,
       "deadBlackPx": 0,
-      "bakeMs": 1039.5
+      "bakeMs": 1068
     },
     {
       "modelId": "mech_saw_08",
@@ -158,7 +172,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 61.7,
       "deadBlackPx": 0,
-      "bakeMs": 950.6
+      "bakeMs": 1025.8
     },
     {
       "modelId": "mech_crusher_09",
@@ -172,7 +186,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 68.1,
       "deadBlackPx": 0,
-      "bakeMs": 1644.8
+      "bakeMs": 1626.6
     },
     {
       "modelId": "mech_claw_10",
@@ -186,7 +200,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 63.6,
       "deadBlackPx": 0,
-      "bakeMs": 1273.1
+      "bakeMs": 1219.5
     },
     {
       "modelId": "mech_sonic_11",
@@ -200,7 +214,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 66.6,
       "deadBlackPx": 0,
-      "bakeMs": 1343.5
+      "bakeMs": 1325.1
     },
     {
       "modelId": "mech_seismic_12",
@@ -214,7 +228,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 67.7,
       "deadBlackPx": 0,
-      "bakeMs": 1582.9
+      "bakeMs": 1581.2
     }
   ]
 }

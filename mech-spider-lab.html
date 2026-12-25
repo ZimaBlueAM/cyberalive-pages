@@ -368,8 +368,8 @@
     <div class="shell">
       <header class="topbar">
         <div class="brand">
-          <h1>⚔ Voidwalker · 机械女皇 Boss 系列 × 32向曲面柔和离线底座验收台</h1>
-          <div class="sub">最新交付 Boss #2「暗月蛛后·黑曜弦琴机械蛛座」× Boss #1「苍白觉醒·银骸机械女皇」· 全 14 款 32 向 Dot-E 曲面柔和 · 腰槽零穿模</div>
+          <h1>⚔ Voidwalker · 异形机械女皇 Boss 系列 × 32向曲面柔和离线底座验收台</h1>
+          <div class="sub">最新交付 Boss #3「倒悬圣蝎·青铜毒尾刑架机械蝎」(蝎尾倒吊人形 + 6件脱体飞出组合连击) · 全 15 款 32 向 Dot-E 曲面柔和</div>
         </div>
         <div class="nav-links">
           <button class="btn ok active" id="btn-backend-prebaked" type="button">📱 上线态·32向烘焙 2D (iOS)</button>
@@ -380,7 +380,7 @@
         </div>
       </header>
 
-      <!-- POE Attack Category Tabs & 14-Enemy Roster Selector -->
+      <!-- POE Attack Category Tabs & 15-Enemy Roster Selector -->
       <section class="roster-card" id="roster-card">
         <div class="cat-tabs" id="cat-tabs"></div>
         <div class="enemy-strip" id="enemy-strip"></div>
@@ -390,10 +390,10 @@
         <!-- LEFT: Interactive Stage -->
         <section class="card">
           <div class="card-hd">
-            <h2 id="stage-title">MECH-ARACHNE-14 暗月蛛后·黑曜弦琴机械蛛座</h2>
+            <h2 id="stage-title">MECH-SCORPION-15 倒悬圣蝎·青铜毒尾刑架机械蝎</h2>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button class="btn active" id="btn-mode-showcase" type="button">🔍 单体 32向 & 部位破坏</button>
-              <button class="btn" id="btn-mode-swarm" type="button">⚔ 14型混编 100 怪压测</button>
+              <button class="btn" id="btn-mode-swarm" type="button">⚔ 15型混编 100 怪压测</button>
             </div>
           </div>
 
@@ -411,13 +411,13 @@
 
           <!-- Modular Real Female Beauty Upper-Body Swapper (Plug-in Expression Layer on Sprite-Stacked Mechanical Base) -->
           <div class="beauty-bar" id="bar-beauty-swap">
-            <span class="beauty-bar-label">💃 上半身装饰槽（已嵌进机械腰槽内 · 后续直接替换更好半身）：</span>
+            <span class="beauty-bar-label">💃 上半身装饰槽（支持正坐 / 蝎尾倒吊 · 后续直接替换更好半身）：</span>
             <div style="display:flex;flex-wrap:wrap;gap:5px;" id="beauty-swap-buttons"></div>
           </div>
 
           <!-- Swarm Mobile Benchmark Controls -->
           <div class="toolbar hidden" id="bar-swarm">
-            <button class="btn" data-swarm="14" type="button">14 怪 (全14型各1)</button>
+            <button class="btn" data-swarm="15" type="button">15 怪 (全15型各1)</button>
             <button class="btn" data-swarm="32" type="button">32 怪</button>
             <button class="btn" data-swarm="64" type="button">64 怪</button>
             <button class="btn active" data-swarm="100" type="button">100 怪 (1Boss+9精英+90小怪)</button>
@@ -502,7 +502,7 @@
       </main>
     </div>
 
-    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m10"></script>
+    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m11"></script>
     <script>
       (() => {
         'use strict';
@@ -512,7 +512,7 @@
           return;
         }
 
-        const ASSET_VER = '20261225-m10';
+        const ASSET_VER = '20261225-m11';
         const ALL_BLUEPRINTS = LAB.MECH_MONSTER_BLUEPRINTS;
         const CATEGORY_LIST = LAB.MECH_ATTACK_CATEGORY_LIST;
         const CAT_MAP = new Map(CATEGORY_LIST.map((c) => [c.id, c]));
@@ -544,12 +544,12 @@
         let activeCategory = 'all';
         let mode = 'showcase';
         const urlParams = new URLSearchParams(window.location.search);
-        let currentModelId = 'obsidian_arachne_boss';
+        let currentModelId = 'inverted_scorpion_boss';
         if (urlParams.get('model') && LAB.MECH_BLUEPRINT_BY_ID.has(urlParams.get('model'))) {
           currentModelId = urlParams.get('model');
         }
         const initialBp = LAB.MECH_BLUEPRINT_BY_ID.get(currentModelId);
-        let activeBustId = urlParams.get('bust') || (initialBp && initialBp.beautyGraft ? initialBp.beautyGraft.defaultBustId : 'bust_ballroom_215');
+        let activeBustId = urlParams.get('bust') || (initialBp && initialBp.beautyGraft ? initialBp.beautyGraft.defaultBustId : 'bust_silver_237');
         let swarmCount = 100;
         let autoDemoSkills = true;
         let showcaseWalk = true;
@@ -568,7 +568,9 @@
         function getShowcaseCamY() {
           if (mode !== 'showcase') return 0;
           const m = sim.monsters[0];
-          return m && m.blueprint.dimensionsM.z > 2.2 ? -1.68 : -0.25;
+          if (!m) return -0.25;
+          if (m.blueprint.dimensionsM.z > 3.0) return -2.05;
+          return m.blueprint.dimensionsM.z > 2.2 ? -1.68 : -0.25;
         }
 
         let fpsSmooth = 60;

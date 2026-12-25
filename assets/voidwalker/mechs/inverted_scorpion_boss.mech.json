@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "inverted_scorpion_boss",
+  "code": "MECH-SCORPION-15",
+  "nameCn": "倒悬圣蝎·青铜毒尾刑架机械蝎",
+  "chassisArchetype": "hexapod_spider",
+  "generatorVersion": "voidwalker-mech-gen-2.4.1",
+  "seed": 15015,
+  "slicePngFile": "inverted_scorpion_boss.slices.png",
+  "slicePngBytes": 344462,
+  "atlasWidth": 510,
+  "atlasHeight": 904,
+  "totalSolidVoxels": 98598,
+  "palette15": [
+    [
+      48,
+      56,
+      58
+    ],
+    [
+      64,
+      96,
+      98
+    ],
+    [
+      92,
+      134,
+      134
+    ],
+    [
+      132,
+      178,
+      174
+    ],
+    [
+      156,
+      146,
+      134
+    ],
+    [
+      198,
+      188,
+      172
+    ],
+    [
+      238,
+      230,
+      214
+    ],
+    [
+      144,
+      102,
+      66
+    ],
+    [
+      192,
+      142,
+      92
+    ],
+    [
+      236,
+      188,
+      128
+    ],
+    [
+      62,
+      72,
+      72
+    ],
+    [
+      94,
+      106,
+      106
+    ],
+    [
+      76,
+      188,
+      132
+    ],
+    [
+      124,
+      236,
+      172
+    ],
+    [
+      232,
+      254,
+      238
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "width": 60,
+      "depth": 70,
+      "sliceCount": 26,
+      "atlasX": 0,
+      "atlasY": 0,
+      "cols": 8,
+      "pivotX": 29.5,
+      "pivotY": 34.5
+    },
+    {
+      "partId": "energy_core",
+      "width": 26,
+      "depth": 26,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 280,
+      "cols": 19,
+      "pivotX": 12.5,
+      "pivotY": 12.5
+    },
+    {
+      "partId": "pincer_l",
+      "width": 38,
+      "depth": 62,
+      "sliceCount": 26,
+      "atlasX": 0,
+      "atlasY": 332,
+      "cols": 13,
+      "pivotX": 18.5,
+      "pivotY": 30.5
+    },
+    {
+      "partId": "pincer_r",
+      "width": 38,
+      "depth": 62,
+      "sliceCount": 26,
+      "atlasX": 0,
+      "atlasY": 456,
+      "cols": 13,
+      "pivotX": 18.5,
+      "pivotY": 30.5
+    },
+    {
+      "partId": "tail_stinger_socket",
+      "width": 46,
+      "depth": 46,
+      "sliceCount": 28,
+      "atlasX": 0,
+      "atlasY": 580,
+      "cols": 11,
+      "pivotX": 22.5,
+      "pivotY": 22.5
+    },
+    {
+      "partId": "scute_l0",
+      "width": 24,
+      "depth": 34,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 718,
+      "cols": 16,
+      "pivotX": 11.5,
+      "pivotY": 16.5
+    },
+    {
+      "partId": "scute_r0",
+      "width": 24,
+      "depth": 34,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 752,
+      "cols": 16,
+      "pivotX": 11.5,
+      "pivotY": 16.5
+    },
+    {
+      "partId": "scute_l1",
+      "width": 24,
+      "depth": 34,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 718,
+      "cols": 16,
+      "pivotX": 11.5,
+      "pivotY": 16.5
+    },
+    {
+      "partId": "scute_r1",
+      "width": 24,
+      "depth": 34,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 752,
+      "cols": 16,
+      "pivotX": 11.5,
+      "pivotY": 16.5
+    },
+    {
+      "partId": "tail_0",
+      "width": 30,
+      "depth": 36,
+      "sliceCount": 26,
+      "atlasX": 0,
+      "atlasY": 786,
+      "cols": 17,
+      "pivotX": 14.5,
+      "pivotY": 17.5
+    },
+    {
+      "partId": "tail_1",
+      "width": 30,
+      "depth": 36,
+      "sliceCount": 26,
+      "atlasX": 0,
+      "atlasY": 786,
+      "cols": 17,
+      "pivotX": 14.5,
+      "pivotY": 17.5
+    },
+    {
+      "partId": "tail_2",
+      "width": 30,
+      "depth": 36,
+      "sliceCount": 26,
+      "atlasX": 0,
+      "atlasY": 786,
+      "cols": 17,
+      "pivotX": 14.5,
+      "pivotY": 17.5
+    },
+    {
+      "partId": "tail_3",
+      "width": 30,
+      "depth": 36,
+      "sliceCount": 26,
+      "atlasX": 0,
+      "atlasY": 786,
+      "cols": 17,
+      "pivotX": 14.5,
+      "pivotY": 17.5
+    },
+    {
+      "partId": "tail_4",
+      "width": 30,
+      "depth": 36,
+      "sliceCount": 26,
+      "atlasX": 0,
+      "atlasY": 786,
+      "cols": 17,
+      "pivotX": 14.5,
+      "pivotY": 17.5
+    },
+    {
+      "partId": "tail_5",
+      "width": 30,
+      "depth": 36,
+      "sliceCount": 26,
+      "atlasX": 0,
+      "atlasY": 786,
+      "cols": 17,
+      "pivotX": 14.5,
+      "pivotY": 17.5
+    },
+    {
+      "partId": "tail_6",
+      "width": 30,
+      "depth": 36,
+      "sliceCount": 26,
+      "atlasX": 0,
+      "atlasY": 786,
+      "cols": 17,
+      "pivotX": 14.5,
+      "pivotY": 17.5
+    },
+    {
+      "partId": "leg_fl",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 858,
+      "cols": 22,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_fl_lower",
+      "width": 12,
+      "depth": 12,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 872,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 5.5
+    },
+    {
+      "partId": "leg_fl_foot",
+      "width": 16,
+      "depth": 20,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 884,
+      "cols": 16,
+      "pivotX": 7.5,
+      "pivotY": 9.5
+    },
+    {
+      "partId": "leg_ml",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 858,
+      "cols": 22,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_ml_lower",
+      "width": 12,
+      "depth": 12,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 872,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 5.5
+    },
+    {
+      "partId": "leg_ml_foot",
+      "width": 16,
+      "depth": 20,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 884,
+      "cols": 16,
+      "pivotX": 7.5,
+      "pivotY": 9.5
+    },
+    {
+      "partId": "leg_rl",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 858,
+      "cols": 22,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_rl_lower",
+      "width": 12,
+      "depth": 12,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 872,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 5.5
+    },
+    {
+      "partId": "leg_rl_foot",
+      "width": 16,
+      "depth": 20,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 884,
+      "cols": 16,
+      "pivotX": 7.5,
+      "pivotY": 9.5
+    },
+    {
+      "partId": "leg_fr",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 858,
+      "cols": 22,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_fr_lower",
+      "width": 12,
+      "depth": 12,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 872,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 5.5
+    },
+    {
+      "partId": "leg_fr_foot",
+      "width": 16,
+      "depth": 20,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 884,
+      "cols": 16,
+      "pivotX": 7.5,
+      "pivotY": 9.5
+    },
+    {
+      "partId": "leg_mr",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 858,
+      "cols": 22,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_mr_lower",
+      "width": 12,
+      "depth": 12,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 872,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 5.5
+    },
+    {
+      "partId": "leg_mr_foot",
+      "width": 16,
+      "depth": 20,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 884,
+      "cols": 16,
+      "pivotX": 7.5,
+      "pivotY": 9.5
+    },
+    {
+      "partId": "leg_rr",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 858,
+      "cols": 22,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_rr_lower",
+      "width": 12,
+      "depth": 12,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 872,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 5.5
+    },
+    {
+      "partId": "leg_rr_foot",
+      "width": 16,
+      "depth": 20,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 884,
+      "cols": 16,
+      "pivotX": 7.5,
+      "pivotY": 9.5
+    }
+  ],
+  "audit": {
+    "blueprint": {
+      "partCount": 34,
+      "breakablePartCount": 25,
+      "uniquePaletteColors": 15,
+      "minLuma": 53.8,
+      "deadBlackCount": 0,
+      "totalMassKg": 1216,
+      "standingHeightPx": 205
+    },
+    "atlas": {
+      "pass": true,
+      "uniqueColors": 15,
+      "minLuma": 53.8,
+      "deadBlackPx": 0,
+      "atlasBytesRaw": 1844160
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "inverted_scorpion_boss",
+  "code": "MECH-SCORPION-15",
+  "bakedPngFile": "inverted_scorpion_boss.baked.png",
+  "bakedPngBytes": 491533,
+  "sheetWidth": 2688,
+  "sheetHeight": 2938,
+  "dirCount": 32,
+  "dirsPerRow": 16,
+  "palette15": [
+    [
+      48,
+      56,
+      58
+    ],
+    [
+      64,
+      96,
+      98
+    ],
+    [
+      92,
+      134,
+      134
+    ],
+    [
+      132,
+      178,
+      174
+    ],
+    [
+      156,
+      146,
+      134
+    ],
+    [
+      198,
+      188,
+      172
+    ],
+    [
+      238,
+      230,
+      214
+    ],
+    [
+      144,
+      102,
+      66
+    ],
+    [
+      192,
+      142,
+      92
+    ],
+    [
+      236,
+      188,
+      128
+    ],
+    [
+      62,
+      72,
+      72
+    ],
+    [
+      94,
+      106,
+      106
+    ],
+    [
+      76,
+      188,
+      132
+    ],
+    [
+      124,
+      236,
+      172
+    ],
+    [
+      232,
+      254,
+      238
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 97,
+      "cellH": 79,
+      "pivotX": 48,
+      "pivotY": 53,
+      "intactY": 0,
+      "scrapY": -1
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 41,
+      "cellH": 47,
+      "pivotX": 20,
+      "pivotY": 35,
+      "intactY": 158,
+      "scrapY": 252
+    },
+    {
+      "partId": "pincer_l",
+      "cellW": 77,
+      "cellH": 69,
+      "pivotX": 38,
+      "pivotY": 48,
+      "intactY": 346,
+      "scrapY": 484
+    },
+    {
+      "partId": "pincer_r",
+      "cellW": 77,
+      "cellH": 69,
+      "pivotX": 38,
+      "pivotY": 48,
+      "intactY": 622,
+      "scrapY": 760
+    },
+    {
+      "partId": "tail_stinger_socket",
+      "cellW": 70,
+      "cellH": 67,
+      "pivotX": 35,
+      "pivotY": 48,
+      "intactY": 898,
+      "scrapY": -1,
+      "frontOverlayY": 1032
+    },
+    {
+      "partId": "scute_l0",
+      "cellW": 46,
+      "cellH": 43,
+      "pivotX": 23,
+      "pivotY": 30,
+      "intactY": 1166,
+      "scrapY": 1252
+    },
+    {
+      "partId": "scute_r0",
+      "cellW": 46,
+      "cellH": 43,
+      "pivotX": 23,
+      "pivotY": 30,
+      "intactY": 1338,
+      "scrapY": 1424
+    },
+    {
+      "partId": "scute_l1",
+      "cellW": 46,
+      "cellH": 43,
+      "pivotX": 23,
+      "pivotY": 30,
+      "intactY": 1166,
+      "scrapY": 1252
+    },
+    {
+      "partId": "scute_r1",
+      "cellW": 46,
+      "cellH": 43,
+      "pivotX": 23,
+      "pivotY": 30,
+      "intactY": 1338,
+      "scrapY": 1424
+    },
+    {
+      "partId": "tail_0",
+      "cellW": 51,
+      "cellH": 56,
+      "pivotX": 25,
+      "pivotY": 42,
+      "intactY": 1510,
+      "scrapY": -1
+    },
+    {
+      "partId": "tail_1",
+      "cellW": 51,
+      "cellH": 56,
+      "pivotX": 25,
+      "pivotY": 42,
+      "intactY": 1510,
+      "scrapY": -1
+    },
+    {
+      "partId": "tail_2",
+      "cellW": 51,
+      "cellH": 56,
+      "pivotX": 25,
+      "pivotY": 42,
+      "intactY": 1510,
+      "scrapY": -1
+    },
+    {
+      "partId": "tail_3",
+      "cellW": 51,
+      "cellH": 56,
+      "pivotX": 25,
+      "pivotY": 42,
+      "intactY": 1510,
+      "scrapY": -1
+    },
+    {
+      "partId": "tail_4",
+      "cellW": 51,
+      "cellH": 56,
+      "pivotX": 25,
+      "pivotY": 42,
+      "intactY": 1510,
+      "scrapY": -1
+    },
+    {
+      "partId": "tail_5",
+      "cellW": 51,
+      "cellH": 56,
+      "pivotX": 25,
+      "pivotY": 42,
+      "intactY": 1510,
+      "scrapY": -1
+    },
+    {
+      "partId": "tail_6",
+      "cellW": 51,
+      "cellH": 56,
+      "pivotX": 25,
+      "pivotY": 42,
+      "intactY": 1510,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_fl_foot",
+      "cellW": 30,
+      "cellH": 35,
+      "pivotX": 15,
+      "pivotY": 26,
+      "intactY": 1622,
+      "scrapY": 1692
+    },
+    {
+      "partId": "leg_ml_foot",
+      "cellW": 30,
+      "cellH": 35,
+      "pivotX": 15,
+      "pivotY": 26,
+      "intactY": 1622,
+      "scrapY": 1692
+    },
+    {
+      "partId": "leg_rl_foot",
+      "cellW": 30,
+      "cellH": 35,
+      "pivotX": 15,
+      "pivotY": 26,
+      "intactY": 1622,
+      "scrapY": 1692
+    },
+    {
+      "partId": "leg_fr_foot",
+      "cellW": 30,
+      "cellH": 35,
+      "pivotX": 15,
+      "pivotY": 26,
+      "intactY": 1622,
+      "scrapY": 1692
+    },
+    {
+      "partId": "leg_mr_foot",
+      "cellW": 30,
+      "cellH": 35,
+      "pivotX": 15,
+      "pivotY": 26,
+      "intactY": 1622,
+      "scrapY": 1692
+    },
+    {
+      "partId": "leg_rr_foot",
+      "cellW": 30,
+      "cellH": 35,
+      "pivotX": 15,
+      "pivotY": 26,
+      "intactY": 1622,
+      "scrapY": 1692
+    }
+  ],
+  "swarm": {
+    "cellW": 168,
+    "cellH": 196,
+    "pivotX": 84,
+    "pivotY": 149,
+    "stateY": [
+      1762,
+      2154,
+      2546
+    ]
+  },
+  "audit": {
+    "uniqueColors": 14,
+    "minLuma": 69,
+    "deadBlackPx": 0,
+    "orphanSpecklePx": 0,
+    "strayPlanePixelsCleaned": 112873
+  }
+}
