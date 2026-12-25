@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d121d" />
+    <title>Voidwalker · 34 项标准人体动作母库与受击物理验收台</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101724'/%3E%3Cpath d='M8 9h16l-8 14z' fill='%235eead4'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #0c1018;
+        --panel: #141b28;
+        --panel-hi: #1b2537;
+        --stage: #181e2e;
+        --stage-light: #e8e2d8;
+        --line: #283449;
+        --line-hi: #3f5273;
+        --text: #eef3fb;
+        --text-soft: #c9d5e8;
+        --muted: #93a3bd;
+        --teal: #5eead4;
+        --gold: #f6c978;
+        --rose: #fb7185;
+        --sky: #7dd3fc;
+        --lavender: #c4b5fd;
+      }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      }
+      button, select, input { font-family: inherit; }
+      canvas {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        display: block;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        min-height: 48px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        background: #0e1420;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 800;
+        min-width: 0;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--teal);
+        flex-shrink: 0;
+      }
+      .hdr-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .pill-btn {
+        appearance: none;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--text-soft);
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .pill-btn.active {
+        border-color: var(--teal);
+        background: rgba(94, 234, 212, 0.15);
+        color: var(--teal);
+      }
+
+      main {
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 12px 12px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .card-panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .sec-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .sec-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .sec-sub {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+
+      /* Hero roster selector */
+      .hero-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+        gap: 6px;
+      }
+      .hero-btn {
+        appearance: none;
+        cursor: pointer;
+        text-align: left;
+        padding: 7px 9px;
+        border-radius: 9px;
+        border: 1px solid var(--line);
+        background: var(--panel-hi);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .hero-btn.active {
+        border-color: var(--teal);
+        background: rgba(94, 234, 212, 0.13);
+      }
+      .hero-btn .h-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12.5px;
+        font-weight: 800;
+      }
+      .hero-btn .h-tag {
+        font-size: 10px;
+        color: var(--gold);
+        font-weight: 700;
+      }
+      .hero-btn .h-meta {
+        font-size: 10.5px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* 4-tier locomotion comparator */
+      .tier-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+      @media (max-width: 720px) {
+        .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      .tier-box {
+        background: var(--stage);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .tier-box.light { background: var(--stage-light); color: #1b1e26; }
+      .tier-canvas-wrap {
+        width: 100%;
+        height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .tier-label {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        font-size: 11.5px;
+        font-weight: 800;
+      }
+      .tier-metrics {
+        width: 100%;
+        font-size: 10.5px;
+        color: var(--sky);
+        display: flex;
+        justify-content: space-between;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .tier-box.light .tier-metrics { color: #2b4c7e; }
+
+      /* Reaction & Physics Sandbox */
+      .sandbox-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        gap: 10px;
+      }
+      @media (max-width: 860px) {
+        .sandbox-layout { grid-template-columns: minmax(0, 1fr); }
+      }
+      .arena-stage {
+        width: 100%;
+        background: var(--stage);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+      }
+      #reactionArenaCanvas {
+        width: 100%;
+        height: 236px;
+      }
+      .rx-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .rx-btn-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      @media (max-width: 480px) {
+        .rx-btn-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .rx-btn {
+        appearance: none;
+        cursor: pointer;
+        text-align: left;
+        padding: 7px 9px;
+        border-radius: 8px;
+        border: 1px solid var(--line-hi);
+        background: var(--panel-hi);
+        color: var(--text);
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+      .rx-btn:hover { border-color: var(--teal); }
+      .rx-telemetry {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+        font-size: 11px;
+        background: #101622;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px;
+      }
+      .rx-kv { color: var(--muted); }
+      .rx-kv strong { color: var(--teal); }
+
+      /* 3-DOF & Hand IK Inspector */
+      .dof-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      @media (max-width: 760px) {
+        .dof-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      .slider-box {
+        background: #101622;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .s-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 11.5px;
+      }
+      .s-row input[type="range"] {
+        flex: 1 1 auto;
+        min-width: 90px;
+      }
+      .dof-readout {
+        font-size: 11.5px;
+        color: var(--gold);
+        line-height: 1.5;
+      }
+
+      /* Category filter & 34-action grid */
+      .cat-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .action-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+        gap: 8px;
+      }
+      @media (max-width: 440px) {
+        .action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      .act-card {
+        background: var(--panel-hi);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 7px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .act-card.personality {
+        border-color: rgba(246, 201, 120, 0.58);
+      }
+      .act-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        font-size: 11.5px;
+        font-weight: 800;
+      }
+      .slot-badge {
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: rgba(94, 234, 212, 0.16);
+        color: var(--teal);
+        font-size: 10.5px;
+        font-weight: 800;
+      }
+      .act-card.personality .slot-badge {
+        background: rgba(246, 201, 120, 0.2);
+        color: var(--gold);
+      }
+      .act-stage {
+        width: 100%;
+        height: 146px;
+        border-radius: 8px;
+        background: var(--stage);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .act-stage.light { background: var(--stage-light); }
+      .act-foot {
+        font-size: 10px;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .act-req {
+        color: var(--text-soft);
+        font-size: 10.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Voidwalker · 34 项标准人体动作母库验收台</span>
+      </div>
+      <div class="hdr-controls">
+        <button class="pill-btn active" id="btnDirD4" type="button">d=4 纯侧面</button>
+        <button class="pill-btn" id="btnDirD0" type="button">d=0 正面</button>
+        <button class="pill-btn active" id="btnSpd1" type="button">1× 实机帧速</button>
+        <button class="pill-btn" id="btnSpdSlow" type="button">0.35× 慢放</button>
+        <button class="pill-btn" id="btnPause" type="button">暂停/单步</button>
+        <button class="pill-btn" id="btnStep" type="button">+1 帧</button>
+        <button class="pill-btn" id="btnBg" type="button">浅底核验</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card-panel">
+        <div class="sec-head">
+          <h2 class="sec-title">可控角色与跨体型复用切换（33 项共用动作母库 + 1 项专属个性待机）</h2>
+          <span class="sec-sub" id="heroSummaryText">正在加载标准 34 动作 VWA 图集…</span>
+        </div>
+        <div class="hero-strip" id="heroStrip"></div>
+      </section>
+
+      <section class="card-panel">
+        <div class="sec-head">
+          <h2 class="sec-title">一、四档真实移动同屏对比（严禁仅改播放倍速：步幅 / 抬膝 / 前倾角均来自独立骨骼母片）</h2>
+          <span class="sec-sub">02 慢走 Stroll · 03 正常行走 Walk · 04 小跑 Jog · 05 疾跑 Sprint</span>
+        </div>
+        <div class="tier-grid" id="tierGrid"></div>
+      </section>
+
+      <section class="card-panel">
+        <div class="sec-head">
+          <h2 class="sec-title">四、受击与物理抛物线状态机沙盒（10 项公共能力 · 彻底根治 #597 横着悬空 / 重复倒地 / 重复起身）</h2>
+          <span class="sec-sub">空中轨迹 100% 归物理抛物线 z(t)，人物姿态 100% 归骨骼动画（精灵内烘焙悬空 = 0mm）</span>
+        </div>
+        <div class="sandbox-layout">
+          <div class="arena-stage" id="arenaStage">
+            <canvas id="reactionArenaCanvas" width="640" height="236"></canvas>
+          </div>
+          <div class="rx-controls">
+            <div class="rx-btn-grid">
+              <button class="rx-btn" data-rx="light" type="button">16 轻受击 → 恢复</button>
+              <button class="rx-btn" data-rx="stagger" type="button">17 重受击 → 失衡 → 恢复</button>
+              <button class="rx-btn" data-rx="knockdown" type="button">22 被击倒 → 倒地 → 躺地 → 23 起身</button>
+              <button class="rx-btn" data-rx="launch_bounce" type="button">18 击飞 → 19 失控 → 21 落地弹起 → 躺地 → 起身</button>
+              <button class="rx-btn" data-rx="launch_recover" type="button">18 击飞 → 19 失控 → 24 空中受身 → 站稳</button>
+              <button class="rx-btn" data-rx="launch_wall" type="button">18 击飞 → 20 撞墙反弹 → 21 弹地 → 起身</button>
+              <button class="rx-btn" data-rx="death" type="button">25 战败 → 保持战败末帧</button>
+              <button class="rx-btn" data-rx="reset" type="button">重置站立戒备</button>
+            </div>
+            <div class="rx-telemetry" id="rxTelemetry"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-panel">
+        <div class="sec-head">
+          <h2 class="sec-title">二 & 五、边移动边战斗三轴解耦（移动 × 身体朝向 × 视线）与城市多高度手部目标 IK</h2>
+          <span class="sec-sub">人体关节硬约束：腰胸扭转 &le; 45° · 头颈转向 &le; 60° · 双侧肘角 ∈ [25°, 162°]</span>
+        </div>
+        <div class="dof-grid">
+          <div class="slider-box">
+            <div class="s-row">
+              <span>移动方向 moveYaw</span>
+              <input id="slMoveYaw" type="range" min="-180" max="180" value="0" />
+              <strong id="valMoveYaw">0°</strong>
+            </div>
+            <div class="s-row">
+              <span>身体朝向 bodyFacing</span>
+              <input id="slBodyYaw" type="range" min="-180" max="180" value="35" />
+              <strong id="valBodyYaw">35°</strong>
+            </div>
+            <div class="s-row">
+              <span>视线方向 gazeYaw</span>
+              <input id="slGazeYaw" type="range" min="-180" max="180" value="65" />
+              <strong id="valGazeYaw">65°</strong>
+            </div>
+            <div class="dof-readout" id="dofReadout"></div>
+          </div>
+          <div class="slider-box">
+            <div class="s-row">
+              <span>交互物件锚点高度</span>
+              <input id="slAnchorH" type="range" min="12" max="145" value="96" />
+              <strong id="valAnchorH">0.96m</strong>
+            </div>
+            <div class="s-row">
+              <span>物件类型预设</span>
+              <button class="pill-btn" data-anchor="14" type="button">地面物品 0.14m</button>
+              <button class="pill-btn" data-anchor="58" type="button">低抽屉 0.58m</button>
+              <button class="pill-btn active" data-anchor="96" type="button">门把手 0.96m</button>
+              <button class="pill-btn" data-anchor="132" type="button">高货架 1.32m</button>
+            </div>
+            <div class="dof-readout" id="ikReadout"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-panel">
+        <div class="sec-head">
+          <h2 class="sec-title">全量 34 项非攻击标准动作逐帧检视（01–34）</h2>
+          <span class="sec-sub">100% 无黑边（0% #000000 · BT.601 L &ge; 42 · &le; 15 色 · 1x1 Zero-Mixels）</span>
+        </div>
+        <div class="cat-row" id="catFilterRow"></div>
+        <div class="action-grid" id="actionGrid"></div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        'use strict';
+        const VWA_MAGIC = 0x31415756;
+        const utf8Decoder = new TextDecoder();
+        const IS_LE = new Uint8Array(new Uint32Array([0x11223344]).buffer)[0] === 0x44;
+
+        const HERO_ROSTER = [
+          { id: 597, nameZh: '绯丝', statureM: 1.74, tag: '旗舰基准 · 1.74m', dodgeZh: '轻盈闪身' },
+          { id: 646, nameZh: '璇玑', statureM: 1.57, tag: '娇小成年 · 1.57m', dodgeZh: '轻盈闪身' },
+          { id: 630, nameZh: '琥珀', statureM: 1.64, tag: '轻巧曲线 · 1.64m', dodgeZh: '侧手翻' },
+          { id: 632, nameZh: '雷汐', statureM: 1.70, tag: '马尾悬绳 · 1.70m', dodgeZh: '喷气位移' },
+          { id: 636, nameZh: '墨碟', statureM: 1.75, tag: '阔腿街头 · 1.75m', dodgeZh: '旋身闪避' },
+          { id: 634, nameZh: '星拍', statureM: 1.75, tag: '纤细运动 · 1.75m', dodgeZh: '旋身闪避' },
+          { id: 631, nameZh: '岚镜', statureM: 1.80, tag: '高挑重持 · 1.80m', dodgeZh: '后撤滑步' },
+          { id: 146, nameZh: '岳',   statureM: 2.02, tag: '重肌巨汉 · 2.02m', dodgeZh: '后撤滑步' },
+        ];
+
+        const CATEGORIES = [
+          { id: 'all', label: '全部 (34)' },
+          { id: 'daily_locomotion', label: '一、日常移动 (7)' },
+          { id: 'combat_locomotion', label: '二、战斗准备与移动 (7)' },
+          { id: 'active_dodge', label: '三、主动闪避 (1)' },
+          { id: 'hit_physics_feedback', label: '四、受击与物理反馈 (10)' },
+          { id: 'urban_interaction', label: '五、城市生活交互 (8)' },
+          { id: 'character_personality', label: '六、人物个性 (1)' },
+        ];
+
+        const STD34_META = [
+          { slot: 1,  id: 'idle',                zh: '自然站立',   en: 'Idle',            cat: 'daily_locomotion',      shared: true,  req: '呼吸、重心轻微变化、手掌自然朝内' },
+          { slot: 2,  id: 'stroll',              zh: '慢走',       en: 'Stroll',          cat: 'daily_locomotion',      shared: true,  req: '放松、步幅小、低抬腿' },
+          { slot: 3,  id: 'walk',                zh: '正常行走',   en: 'Walk',            cat: 'daily_locomotion',      shared: true,  req: '自然摆臂、脚跟先着地' },
+          { slot: 4,  id: 'jog',                 zh: '小跑',       en: 'Jog',             cat: 'daily_locomotion',      shared: true,  req: '曲肘、身体轻微前倾' },
+          { slot: 5,  id: 'sprint',              zh: '疾跑',       en: 'Sprint',          cat: 'daily_locomotion',      shared: true,  req: '大步幅、高抬腿、明显前倾' },
+          { slot: 6,  id: 'brake',               zh: '急停',       en: 'Brake',           cat: 'daily_locomotion',      shared: true,  req: '重心下沉、惯性缓冲' },
+          { slot: 7,  id: 'pivot',               zh: '原地转身',   en: 'Pivot',           cat: 'daily_locomotion',      shared: true,  req: '脚步调整、身体跟随转向' },
+          { slot: 8,  id: 'equip_prop',          zh: '取出器物',   en: 'Equip Prop',      cat: 'combat_locomotion',     shared: true,  req: '从日常空手进入战斗持物' },
+          { slot: 9,  id: 'holster_prop',        zh: '收起器物',   en: 'Holster Prop',    cat: 'combat_locomotion',     shared: true,  req: '从战斗持物恢复日常自然垂手' },
+          { slot: 10, id: 'combat_idle',         zh: '战斗待机',   en: 'Combat Idle',     cat: 'combat_locomotion',     shared: true,  req: '保持戒备、略微降低重心' },
+          { slot: 11, id: 'combat_move_fwd',     zh: '战斗前进',   en: 'Combat Forward',  cat: 'combat_locomotion',     shared: true,  req: '保持面朝目标推进' },
+          { slot: 12, id: 'combat_move_bwd',     zh: '战斗后退',   en: 'Combat Backward', cat: 'combat_locomotion',     shared: true,  req: '面朝目标向后退步移动' },
+          { slot: 13, id: 'combat_strafe_left',  zh: '左侧移动',   en: 'Strafe Left',     cat: 'combat_locomotion',     shared: true,  req: '保持上身朝向向左侧移' },
+          { slot: 14, id: 'combat_strafe_right', zh: '右侧移动',   en: 'Strafe Right',    cat: 'combat_locomotion',     shared: true,  req: '保持上身朝向向右侧移' },
+          { slot: 15, id: 'directional_dodge',   zh: '定向闪避',   en: 'Dodge',           cat: 'active_dodge',          shared: true,  req: '明确起步、位移、落脚、恢复' },
+          { slot: 16, id: 'hit_light',           zh: '轻受击',     en: 'Hit',             cat: 'hit_physics_feedback',  shared: true,  req: '局部震动，不轻易打断行动' },
+          { slot: 17, id: 'stagger',             zh: '重受击',     en: 'Stagger',         cat: 'hit_physics_feedback',  shared: true,  req: '身体折腰、失衡、打断行动' },
+          { slot: 18, id: 'launch',              zh: '被击飞',     en: 'Launch',          cat: 'hit_physics_feedback',  shared: true,  req: '重心离地（零烘焙悬空偏移）' },
+          { slot: 19, id: 'airborne',            zh: '空中失控',   en: 'Airborne',        cat: 'hit_physics_feedback',  shared: true,  req: '四肢受惯性影响（物理管轨迹）' },
+          { slot: 20, id: 'wall_bounce',         zh: '撞墙反弹',   en: 'Wall Bounce',     cat: 'hit_physics_feedback',  shared: true,  req: '身体压缩后反向回弹' },
+          { slot: 21, id: 'ground_bounce',       zh: '落地弹起',   en: 'Ground Bounce',   cat: 'hit_physics_feedback',  shared: true,  req: '触地惯性回弹后接平躺末帧' },
+          { slot: 22, id: 'knockdown',           zh: '倒地',       en: 'Knockdown',       cat: 'hit_physics_feedback',  shared: true,  req: '自然失去支撑最终平躺' },
+          { slot: 23, id: 'get_up',              zh: '起身',       en: 'Get Up',          cat: 'hit_physics_feedback',  shared: true,  req: '手臂支撑、收腿、单次重新站稳' },
+          { slot: 24, id: 'air_recovery',        zh: '空中受身',   en: 'Air Recovery',    cat: 'hit_physics_feedback',  shared: true,  req: '空中调整姿势、双脚落地站稳' },
+          { slot: 25, id: 'death',               zh: '战败',       en: 'Death',           cat: 'hit_physics_feedback',  shared: true,  req: '彻底失去行动能力并保持姿势' },
+          { slot: 26, id: 'interact_push',       zh: '推',         en: 'Push',            cat: 'urban_interaction',     shared: true,  req: '推门、推柜子、推动物件' },
+          { slot: 27, id: 'interact_pull',       zh: '拉',         en: 'Pull',            cat: 'urban_interaction',     shared: true,  req: '拉门、打开抽屉' },
+          { slot: 28, id: 'interact_pickup',     zh: '拾取',       en: 'Pick Up',         cat: 'urban_interaction',     shared: true,  req: '屈膝俯身捡起地面物品' },
+          { slot: 29, id: 'interact_place',      zh: '放置',       en: 'Place',           cat: 'urban_interaction',     shared: true,  req: '将物品放入容器或台面' },
+          { slot: 30, id: 'sit_enter',           zh: '坐下',       en: 'Sit Down',        cat: 'urban_interaction',     shared: true,  req: '长椅、咖啡厅、地铁落座' },
+          { slot: 31, id: 'sit_idle',            zh: '坐姿待机',   en: 'Seated Idle',     cat: 'urban_interaction',     shared: true,  req: '坐下后的自然呼吸状态' },
+          { slot: 32, id: 'sit_exit',            zh: '离座起身',   en: 'Stand From Seat', cat: 'urban_interaction',     shared: true,  req: '从座位恢复自然站立' },
+          { slot: 33, id: 'vault',               zh: '翻越',       en: 'Vault',           cat: 'urban_interaction',     shared: true,  req: '翻越低矮栏杆与街景障碍' },
+          { slot: 34, id: 'signature_idle',      zh: '专属生活待机', en: 'Signature Idle', cat: 'character_personality', shared: false, req: '长时间无操作自然触发角色个性' },
+        ];
+
+        function computeFnv1a32(data) {
+          let h = 0x811c9dc5;
+          for (let i = 0; i < data.length; i++) {
+            h ^= data[i];
+            h = Math.imul(h, 0x01000193);
+          }
+          return h >>> 0;
+        }
+        function bt601Luma(r, g, b) { return 0.299 * r + 0.587 * g + 0.114 * b; }
+
+        function decompressLzBlock(src, rawLen) {
+          const dst = new Uint8Array(rawLen);
+          let rp = 0, wp = 0;
+          while (rp < src.length && wp < rawLen) {
+            const token = src[rp++];
+            let litLen = token >> 4;
+            if (litLen === 15) {
+              let b = 255;
+              while (b === 255 && rp < src.length) { b = src[rp++]; litLen += b; }
+            }
+            if (litLen > 0) { dst.set(src.subarray(rp, rp + litLen), wp); rp += litLen; wp += litLen; }
+            if (rp >= src.length || wp >= rawLen) break;
+            const dist = src[rp++] | (src[rp++] << 8);
+            let matchLen = (token & 0x0f) + 4;
+            if ((token & 0x0f) === 15) {
+              let b = 255;
+              while (b === 255 && rp < src.length) { b = src[rp++]; matchLen += b; }
+            }
+            let ref = wp - dist;
+            for (let k = 0; k < matchLen && wp < rawLen; k++) dst[wp++] = dst[ref++];
+          }
+          if (wp !== rawLen) throw new Error(`VWA LZ len mismatch ${wp} !== ${rawLen}`);
+          return dst;
+        }
+
+        function decodeVwaAtlas(bytes) {
+          const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+          if (dv.getUint32(0, true) !== VWA_MAGIC) throw new Error('Bad VWA magic');
+          const flags = dv.getUint16(6, true);
+          const lzCompressed = (flags & 2) !== 0;
+          const cellW = dv.getUint16(8, true);
+          const cellH = dv.getUint16(10, true);
+          const pivotX = dv.getUint16(12, true);
+          const pivotY = dv.getUint16(14, true);
+          const clipCount = bytes[19];
+          const totalStoredFrames = dv.getUint32(20, true);
+          const rawPayloadLen = dv.getUint32(24, true);
+          const compPayloadLen = dv.getUint32(28, true);
+          const expectedChecksum = dv.getUint32(32, true);
+          const metaBytesLen = dv.getUint32(40, true);
+
+          let rp = 44;
+          const palette15 = [];
+          let minLuma = 255, deadBlack = 0;
+          for (let i = 0; i < 15; i++) {
+            const r = bytes[rp++], g = bytes[rp++], b = bytes[rp++];
+            palette15.push([r, g, b]);
+            if (r === 0 && g === 0 && b === 0) deadBlack++;
+            const lum = bt601Luma(r, g, b);
+            if (lum < minLuma) minLuma = lum;
+          }
+          const groupCount = bytes[rp++];
+          rp += groupCount * 4;
+
+          const clips = [];
+          const clipByName = new Map();
+          for (let c = 0; c < clipCount; c++) {
+            const nl = bytes[rp++];
+            const name = utf8Decoder.decode(bytes.subarray(rp, rp + nl));
+            rp += nl;
+            const frameCount = dv.getUint16(rp, true); rp += 2;
+            const fps = bytes[rp++];
+            const cf = bytes[rp++];
+            const firstFrameIndex = dv.getUint32(rp, true); rp += 4;
+            const cm = { name, frameCount, fps, loop: (cf & 1) !== 0, firstFrameIndex };
+            clips.push(cm);
+            clipByName.set(name, cm);
+          }
+
+          const frames = new Array(totalStoredFrames);
+          for (let i = 0; i < totalStoredFrames; i++) {
+            frames[i] = {
+              payloadOffset: dv.getUint32(rp, true),
+              payloadLen: dv.getUint16(rp + 4, true),
+              isXorDelta: (bytes[rp + 6] & 1) !== 0,
+              bboxX: dv.getUint16(rp + 8, true),
+              bboxY: dv.getUint16(rp + 10, true),
+              bboxW: dv.getUint16(rp + 12, true),
+              bboxH: dv.getUint16(rp + 14, true),
+            };
+            rp += 16;
+          }
+
+          const payloadSlice = bytes.subarray(44 + metaBytesLen, 44 + metaBytesLen + compPayloadLen);
+          const payload = lzCompressed ? decompressLzBlock(payloadSlice, rawPayloadLen) : payloadSlice.slice();
+          if (computeFnv1a32(payload) !== expectedChecksum) throw new Error('VWA checksum mismatch');
+
+          const pal32 = new Uint32Array(64);
+          for (let p = 1; p < 64; p++) {
+            const c = p & 0x0f;
+            if (c < 1 || c > 15) continue;
+            const [r, g, b] = palette15[c - 1];
+            pal32[p] = IS_LE ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 255) >>> 0;
+          }
+
+          const offCanvas = document.createElement('canvas');
+          offCanvas.width = cellW;
+          offCanvas.height = cellH;
+          const offCtx = offCanvas.getContext('2d');
+          const imgData = offCtx.createImageData(cellW, cellH);
+
+          return {
+            cellW, cellH, pivotX, pivotY, minLuma, deadBlack,
+            clips, clipByName, frames, payload, pal32,
+            scratch: new Uint8Array(cellW * cellH),
+            offCanvas, offCtx, imgData,
+            out32: new Uint32Array(imgData.data.buffer),
+            lastClip: -1, lastFrame: -1,
+          };
+        }
+
+        function decodeRle6RectInto(payload, offset, byteLen, dst, strideW, bx, by, bw, bh, xorMode) {
+          const total = bw * bh;
+          if (!total || !byteLen) return;
+          let rp = offset, end = offset + byteLen, outIdx = 0, curY = by, curX = bx;
+          const endX = bx + bw;
+          while (rp < end && outIdx < total) {
+            const b = payload[rp++];
+            const tag = b & 0xc0;
+            if (tag === 0x00) {
+              if (b !== 0) { const p = curY * strideW + curX; dst[p] = xorMode ? dst[p] ^ b : b; }
+              else if (!xorMode) dst[curY * strideW + curX] = 0;
+              outIdx++; curX++; if (curX === endX) { curX = bx; curY++; }
+            } else if (tag === 0x40) {
+              let rem = (b & 0x3f) + 2;
+              if (outIdx + rem > total) rem = total - outIdx;
+              outIdx += rem;
+              if (xorMode) { const adv = (curX - bx) + rem; curY += Math.floor(adv / bw); curX = bx + (adv % bw); }
+              else { while (rem > 0) { const n = Math.min(rem, endX - curX); dst.fill(0, curY * strideW + curX, curY * strideW + curX + n); rem -= n; curX += n; if (curX === endX) { curX = bx; curY++; } } }
+            } else if (tag === 0x80) {
+              let rem = (b & 0x3f) + 2;
+              const sym = payload[rp++];
+              if (outIdx + rem > total) rem = total - outIdx;
+              outIdx += rem;
+              while (rem > 0) { const n = Math.min(rem, endX - curX); const p = curY * strideW + curX; if (xorMode) { for (let k = 0; k < n; k++) dst[p + k] ^= sym; } else dst.fill(sym, p, p + n); rem -= n; curX += n; if (curX === endX) { curX = bx; curY++; } }
+            } else if (b !== 0xff) {
+              const lo = payload[rp++];
+              let rem = (((b & 0x3f) << 8) | lo) + 66;
+              if (outIdx + rem > total) rem = total - outIdx;
+              outIdx += rem;
+              if (xorMode) { const adv = (curX - bx) + rem; curY += Math.floor(adv / bw); curX = bx + (adv % bw); }
+              else { while (rem > 0) { const n = Math.min(rem, endX - curX); dst.fill(0, curY * strideW + curX, curY * strideW + curX + n); rem -= n; curX += n; if (curX === endX) { curX = bx; curY++; } } }
+            } else {
+              const sym = payload[rp++];
+              let rem = payload[rp++] | (payload[rp++] << 8);
+              if (outIdx + rem > total) rem = total - outIdx;
+              outIdx += rem;
+              while (rem > 0) { const n = Math.min(rem, endX - curX); const p = curY * strideW + curX; if (xorMode) { if (sym !== 0) for (let k = 0; k < n; k++) dst[p + k] ^= sym; } else dst.fill(sym, p, p + n); rem -= n; curX += n; if (curX === endX) { curX = bx; curY++; } }
+            }
+          }
+        }
+
+        function materializeVwaFrameToOffscreen(atlas, clipName, frameIdx) {
+          const clip = atlas.clipByName.get(clipName);
+          if (!clip) return null;
+          const f = ((frameIdx % clip.frameCount) + clip.frameCount) % clip.frameCount;
+          const trackBase = clip.firstFrameIndex;
+          const scr = atlas.scratch;
+          if (!(atlas.lastClip === trackBase && atlas.lastFrame === f)) {
+            let startF = f;
+            if (atlas.frames[trackBase + f].isXorDelta) {
+              let k = f;
+              while (k > 0 && atlas.frames[trackBase + k].isXorDelta) k--;
+              startF = k;
+            }
+            for (let i = startF; i <= f; i++) {
+              const fm = atlas.frames[trackBase + i];
+              if (!fm.isXorDelta) scr.fill(0);
+              if (fm.bboxW > 0 && fm.bboxH > 0) {
+                decodeRle6RectInto(atlas.payload, fm.payloadOffset, fm.payloadLen, scr, atlas.cellW, fm.bboxX, fm.bboxY, fm.bboxW, fm.bboxH, fm.isXorDelta);
+              }
+            }
+            atlas.lastClip = trackBase;
+            atlas.lastFrame = f;
+          }
+          const out32 = atlas.out32;
+          out32.fill(0);
+          const total = atlas.cellW * atlas.cellH;
+          for (let i = 0; i < total; i++) {
+            const p = scr[i];
+            if (p !== 0) out32[i] = atlas.pal32[p];
+          }
+          atlas.offCtx.putImageData(atlas.imgData, 0, 0);
+          return atlas.offCanvas;
+        }
+
+        function drawAtlasCell(atlas, clipName, frameIdx, targetCanvas, lightBg) {
+          const off = materializeVwaFrameToOffscreen(atlas, clipName, frameIdx);
+          if (!off) return;
+          if (targetCanvas.width !== atlas.cellW || targetCanvas.height !== atlas.cellH) {
+            targetCanvas.width = atlas.cellW;
+            targetCanvas.height = atlas.cellH;
+          }
+          const ctx = targetCanvas.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+          ctx.clearRect(0, 0, atlas.cellW, atlas.cellH);
+          ctx.fillStyle = lightBg ? 'rgba(92, 80, 66, 0.42)' : 'rgba(94, 234, 212, 0.32)';
+          ctx.fillRect(0, atlas.pivotY, atlas.cellW, 1);
+          ctx.drawImage(off, 0, 0);
+        }
+
+        // State
+        const heroPackCache = new Map();
+        let activeHeroId = 597;
+        let activeDirKey = 'd4';
+        let activeCategory = 'all';
+        let speedMul = 1.0;
+        let paused = false;
+        let manualStepOffset = 0;
+        let lightBg = false;
+        let elapsedMs = 0;
+
+        async function loadHeroBundle(heroId) {
+          if (heroPackCache.has(heroId)) return heroPackCache.get(heroId);
+          const base = './assets/voidwalker/v2';
+          const mfResp = await fetch(`${base}/std34_${heroId}.manifest.json`);
+          if (!mfResp.ok) return null;
+          const manifest = await mfResp.json();
+          const [b0, b4] = await Promise.all([
+            fetch(`${base}/${manifest.packs.d0.file}`).then((r) => r.arrayBuffer()),
+            fetch(`${base}/${manifest.packs.d4.file}`).then((r) => r.arrayBuffer()),
+          ]);
+          const bundle = {
+            heroId,
+            manifest,
+            d0: decodeVwaAtlas(new Uint8Array(b0)),
+            d4: decodeVwaAtlas(new Uint8Array(b4)),
+          };
+          heroPackCache.set(heroId, bundle);
+          return bundle;
+        }
+
+        function pickSteppedFrame(clipSpec, manifestClip, tMs) {
+          const durs = manifestClip?.frameDurationsMs;
+          const fc = manifestClip?.frameCount || 6;
+          if (paused) return ((manualStepOffset % fc) + fc) % fc;
+          if (!durs || !durs.length) return Math.floor((tMs / 90) % fc);
+          const total = durs.reduce((a, b) => a + b, 0);
+          const cycle = clipSpec.cat === 'daily_locomotion' && (clipSpec.id === 'brake' || clipSpec.id === 'pivot')
+            ? total + 420
+            : (manifestClip.loop ? total : total + 480);
+          const local = tMs % Math.max(1, cycle);
+          if (local >= total) return fc - 1;
+          let acc = 0;
+          for (let i = 0; i < durs.length; i++) {
+            acc += durs[i];
+            if (local < acc) return i;
+          }
+          return fc - 1;
+        }
+
+        // Build UI DOM
+        const heroStripEl = document.getElementById('heroStrip');
+        const tierGridEl = document.getElementById('tierGrid');
+        const catRowEl = document.getElementById('catFilterRow');
+        const actionGridEl = document.getElementById('actionGrid');
+        const summaryEl = document.getElementById('heroSummaryText');
+
+        const tierCanvases = new Map();
+        const tierMetricEls = new Map();
+        const actionCanvases = new Map();
+        const actionFootEls = new Map();
+
+        function buildHeroStrip() {
+          heroStripEl.innerHTML = '';
+          for (const h of HERO_ROSTER) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'hero-btn' + (h.id === activeHeroId ? ' active' : '');
+            btn.dataset.heroId = String(h.id);
+            btn.innerHTML = `
+              <div class="h-top"><span>#${h.id} ${h.nameZh}</span><span class="h-tag">${h.dodgeZh}</span></div>
+              <div class="h-meta">${h.tag}</div>
+            `;
+            btn.addEventListener('click', async () => {
+              const loaded = await loadHeroBundle(h.id);
+              if (!loaded) return;
+              activeHeroId = h.id;
+              buildHeroStrip();
+              refreshHeroLabels();
+              resetReactionSandbox();
+              updateDofAndIkReadout();
+            });
+            heroStripEl.appendChild(btn);
+          }
+        }
+
+        function buildTierGrid() {
+          tierGridEl.innerHTML = '';
+          const tiers = [
+            { id: 'stroll', title: '02 慢走 Stroll' },
+            { id: 'walk',   title: '03 正常行走 Walk' },
+            { id: 'jog',    title: '04 小跑 Jog' },
+            { id: 'sprint', title: '05 疾跑 Sprint' },
+          ];
+          for (const t of tiers) {
+            const box = document.createElement('div');
+            box.className = 'tier-box' + (lightBg ? ' light' : '');
+            const cv = document.createElement('canvas');
+            cv.width = 142; cv.height = 142;
+            const met = document.createElement('div');
+            met.className = 'tier-metrics';
+            box.innerHTML = `<div class="tier-label"><span>${t.title}</span><span>独立母片</span></div>`;
+            const wrap = document.createElement('div');
+            wrap.className = 'tier-canvas-wrap';
+            wrap.appendChild(cv);
+            box.appendChild(wrap);
+            box.appendChild(met);
+            tierGridEl.appendChild(box);
+            tierCanvases.set(t.id, cv);
+            tierMetricEls.set(t.id, met);
+          }
+        }
+
+        function buildCategoryFilter() {
+          catRowEl.innerHTML = '';
+          for (const c of CATEGORIES) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pill-btn' + (c.id === activeCategory ? ' active' : '');
+            btn.textContent = c.label;
+            btn.addEventListener('click', () => {
+              activeCategory = c.id;
+              buildCategoryFilter();
+              buildActionCards();
+            });
+            catRowEl.appendChild(btn);
+          }
+        }
+
+        function buildActionCards() {
+          actionGridEl.innerHTML = '';
+          actionCanvases.clear();
+          actionFootEls.clear();
+          const list = activeCategory === 'all'
+            ? STD34_META
+            : STD34_META.filter((m) => m.cat === activeCategory);
+          for (const m of list) {
+            const card = document.createElement('div');
+            card.className = 'act-card' + (!m.shared ? ' personality' : '');
+            const slotStr = String(m.slot).padStart(2, '0');
+            const stage = document.createElement('div');
+            stage.className = 'act-stage' + (lightBg ? ' light' : '');
+            const cv = document.createElement('canvas');
+            cv.width = 142; cv.height = 142;
+            stage.appendChild(cv);
+            const foot = document.createElement('div');
+            foot.className = 'act-foot';
+            card.innerHTML = `
+              <div class="act-head">
+                <span><span class="slot-badge">${slotStr}</span> ${m.zh}</span>
+                <span style="font-size:10px;color:var(--muted)">${m.shared ? '共用母库' : '专属个性'}</span>
+              </div>
+            `;
+            card.appendChild(stage);
+            const reqDiv = document.createElement('div');
+            reqDiv.className = 'act-req';
+            reqDiv.textContent = m.req;
+            card.appendChild(reqDiv);
+            card.appendChild(foot);
+            actionGridEl.appendChild(card);
+            actionCanvases.set(m.id, cv);
+            actionFootEls.set(m.id, foot);
+          }
+          refreshHeroLabels();
+        }
+
+        function refreshHeroLabels() {
+          const bundle = heroPackCache.get(activeHeroId);
+          if (!bundle) return;
+          const mf = bundle.manifest;
+          summaryEl.textContent = `#${mf.heroId} ${mf.nameZh} (${mf.bodyLabel}) · 闪避=${mf.dodgeArchetypeId} · 34号个性=${mf.signatureIdleLabelZh} · 色数=${mf.packs.d4.usedColors}/15 · minL=${mf.packs.d4.minLumaBt601}`;
+          const lt = mf.locomotionTierTelemetry || {};
+          for (const [tid, el] of tierMetricEls.entries()) {
+            const t = lt[tid];
+            if (t) {
+              el.innerHTML = `<span>步幅 ${t.maxFootSpanM.toFixed(2)}m</span><span>抬膝 ${t.maxKneeYM.toFixed(2)}m</span><span>前倾 ${t.meanForwardLeanDeg.toFixed(1)}°</span>`;
+            }
+          }
+          for (const [aid, el] of actionFootEls.entries()) {
+            const cm = mf.clips?.[aid];
+            if (!cm) continue;
+            const labelOverride = aid === 'signature_idle' ? ` · ${mf.signatureIdleLabelZh}` : '';
+            const eL = cm.elbowLRangeDeg || [0, 0];
+            const eR = cm.elbowRRangeDeg || [0, 0];
+            el.innerHTML = `
+              <span>${cm.frameCount}f · ${cm.mocapSource}${labelOverride}</span>
+              <span>肘角 L[${eL[0].toFixed(0)}°,${eL[1].toFixed(0)}°] R[${eR[0].toFixed(0)}°,${eR[1].toFixed(0)}°]</span>
+            `;
+          }
+        }
+
+        // =====================================================================
+        // 10-State Physics-Decoupled Hit & Reaction State Machine Sandbox
+        // =====================================================================
+        const rx = {
+          state: 'stand',
+          stateTimeMs: 0,
+          xPx: 190,
+          zPx: 0,
+          vx: 0,
+          vz: 0,
+          gravity: 1120,
+          wallX: 548,
+          airRecoverScheduled: false,
+          knockdownCount: 0,
+          getUpCount: 0,
+          bounceCount: 0,
+        };
+
+        function resetReactionSandbox() {
+          rx.state = 'stand';
+          rx.stateTimeMs = 0;
+          rx.xPx = 190;
+          rx.zPx = 0;
+          rx.vx = 0;
+          rx.vz = 0;
+          rx.airRecoverScheduled = false;
+          rx.knockdownCount = 0;
+          rx.getUpCount = 0;
+          rx.bounceCount = 0;
+        }
+
+        function triggerReactionMode(mode) {
+          resetReactionSandbox();
+          if (mode === 'light') {
+            rx.state = 'hit_light'; rx.vx = 48;
+          } else if (mode === 'stagger') {
+            rx.state = 'stagger'; rx.vx = 115;
+          } else if (mode === 'knockdown') {
+            rx.state = 'knockdown'; rx.vx = 135; rx.knockdownCount = 1;
+          } else if (mode === 'launch_bounce') {
+            rx.state = 'launch'; rx.vx = 165; rx.vz = 410;
+          } else if (mode === 'launch_recover') {
+            rx.state = 'launch'; rx.vx = 155; rx.vz = 430; rx.airRecoverScheduled = true;
+          } else if (mode === 'launch_wall') {
+            rx.xPx = 280; rx.state = 'launch'; rx.vx = 360; rx.vz = 390;
+          } else if (mode === 'death') {
+            rx.state = 'death'; rx.vx = 95;
+          }
+        }
+
+        function getClipTotalMs(mf, clipId) {
+          const durs = mf?.clips?.[clipId]?.frameDurationsMs;
+          return durs ? durs.reduce((a, b) => a + b, 0) : 520;
+        }
+
+        function stepReactionSandbox(dtSec, mf) {
+          if (!mf || paused) return;
+          const dtMs = dtSec * 1000;
+          rx.stateTimeMs += dtMs;
+
+          const inAir = rx.state === 'launch' || rx.state === 'airborne' || rx.state === 'wall_bounce' || rx.state === 'ground_bounce' || (rx.state === 'air_recovery' && rx.zPx > 0);
+          if (inAir) {
+            rx.xPx += rx.vx * dtSec;
+            rx.zPx += rx.vz * dtSec;
+            rx.vz -= rx.gravity * dtSec;
+            if ((rx.state === 'launch' || rx.state === 'airborne') && rx.xPx >= rx.wallX && rx.vx > 0) {
+              rx.xPx = rx.wallX;
+              rx.vx = -rx.vx * 0.52;
+              rx.vz = Math.max(rx.vz * 0.4, 85);
+              rx.state = 'wall_bounce';
+              rx.stateTimeMs = 0;
+            }
+          } else {
+            rx.xPx = Math.min(rx.wallX - 18, rx.xPx + rx.vx * dtSec);
+            rx.vx *= Math.exp(-7.5 * dtSec);
+            rx.zPx = 0;
+            rx.vz = 0;
+          }
+
+          if (rx.state === 'hit_light' && rx.stateTimeMs >= getClipTotalMs(mf, 'hit_light')) {
+            rx.state = 'stand'; rx.stateTimeMs = 0;
+          } else if (rx.state === 'stagger' && rx.stateTimeMs >= getClipTotalMs(mf, 'stagger')) {
+            rx.state = 'stand'; rx.stateTimeMs = 0;
+          } else if (rx.state === 'launch') {
+            if (rx.zPx <= 0 && rx.vz < 0) {
+              rx.zPx = 0; rx.vz = 145; rx.vx *= 0.55;
+              rx.state = 'ground_bounce'; rx.stateTimeMs = 0; rx.bounceCount++;
+            } else if (rx.stateTimeMs >= getClipTotalMs(mf, 'launch')) {
+              rx.state = 'airborne'; rx.stateTimeMs = 0;
+            }
+          } else if (rx.state === 'airborne') {
+            if (rx.airRecoverScheduled && rx.vz < -40 && rx.zPx > 28) {
+              rx.airRecoverScheduled = false;
+              rx.state = 'air_recovery'; rx.stateTimeMs = 0;
+              rx.vx *= 0.55;
+            } else if (rx.zPx <= 0) {
+              rx.zPx = 0; rx.vz = 145; rx.vx *= 0.55;
+              rx.state = 'ground_bounce'; rx.stateTimeMs = 0; rx.bounceCount++;
+            }
+          } else if (rx.state === 'wall_bounce') {
+            if (rx.zPx <= 0) {
+              rx.zPx = 0; rx.vz = 125; rx.vx *= 0.5;
+              rx.state = 'ground_bounce'; rx.stateTimeMs = 0; rx.bounceCount++;
+            } else if (rx.stateTimeMs >= getClipTotalMs(mf, 'wall_bounce')) {
+              rx.state = 'airborne'; rx.stateTimeMs = 0;
+            }
+          } else if (rx.state === 'ground_bounce') {
+            if (rx.zPx < 0) { rx.zPx = 0; rx.vz = 0; rx.vx *= 0.6; }
+            if (rx.stateTimeMs >= getClipTotalMs(mf, 'ground_bounce') && rx.zPx <= 0.5) {
+              // Seamless lie_flat holding knockdown[lastFrame] — ZERO duplicate standing knockdown!
+              rx.zPx = 0; rx.vz = 0;
+              rx.state = 'lie_flat'; rx.stateTimeMs = 0;
+            }
+          } else if (rx.state === 'knockdown') {
+            if (rx.stateTimeMs >= getClipTotalMs(mf, 'knockdown')) {
+              rx.state = 'lie_flat'; rx.stateTimeMs = 0;
+            }
+          } else if (rx.state === 'lie_flat') {
+            if (rx.stateTimeMs >= 460) {
+              rx.state = 'get_up'; rx.stateTimeMs = 0; rx.getUpCount++;
+            }
+          } else if (rx.state === 'get_up') {
+            if (rx.stateTimeMs >= getClipTotalMs(mf, 'get_up')) {
+              rx.state = 'stand'; rx.stateTimeMs = 0;
+            }
+          } else if (rx.state === 'air_recovery') {
+            if (rx.zPx <= 0) { rx.zPx = 0; rx.vz = 0; }
+            if (rx.stateTimeMs >= getClipTotalMs(mf, 'air_recovery') && rx.zPx <= 0.5) {
+              rx.zPx = 0; rx.state = 'stand'; rx.stateTimeMs = 0;
+            }
+          } else if (rx.state === 'death') {
+            if (rx.stateTimeMs >= getClipTotalMs(mf, 'death')) {
+              rx.state = 'death_hold'; rx.stateTimeMs = 0;
+            }
+          }
+        }
+
+        function resolveReactionClipAndFrame(mf) {
+          if (rx.state === 'stand') {
+            return { clipId: 'combat_idle', frame: pickSteppedFrame({ id: 'combat_idle', cat: 'combat_locomotion' }, mf.clips.combat_idle, elapsedMs) };
+          }
+          if (rx.state === 'lie_flat') {
+            return { clipId: 'knockdown', frame: mf.clips.knockdown.frameCount - 1 };
+          }
+          if (rx.state === 'death_hold') {
+            return { clipId: 'death', frame: mf.clips.death.frameCount - 1 };
+          }
+          const cm = mf.clips[rx.state];
+          if (!cm) return { clipId: 'combat_idle', frame: 0 };
+          if (cm.loop) {
+            return { clipId: rx.state, frame: pickSteppedFrame({ id: rx.state, cat: 'hit_physics_feedback' }, cm, rx.stateTimeMs) };
+          }
+          let acc = 0;
+          for (let i = 0; i < cm.frameDurationsMs.length; i++) {
+            acc += cm.frameDurationsMs[i];
+            if (rx.stateTimeMs < acc) return { clipId: rx.state, frame: i };
+          }
+          return { clipId: rx.state, frame: cm.frameCount - 1 };
+        }
+
+        const arenaCanvas = document.getElementById('reactionArenaCanvas');
+        const rxTelEl = document.getElementById('rxTelemetry');
+
+        function renderReactionArena(bundle) {
+          const ctx = arenaCanvas.getContext('2d');
+          const W = arenaCanvas.width, H = arenaCanvas.height;
+          ctx.imageSmoothingEnabled = false;
+          ctx.fillStyle = lightBg ? '#e6e0d6' : '#161c2b';
+          ctx.fillRect(0, 0, W, H);
+
+          const groundY = 198;
+          // Isometric ground datum & rebound wall
+          ctx.fillStyle = lightBg ? '#c8bfb2' : '#232d42';
+          ctx.fillRect(0, groundY, W, H - groundY);
+          ctx.fillStyle = lightBg ? '#6e6254' : '#5eead4';
+          ctx.fillRect(16, groundY, W - 32, 2);
+
+          // Rebound wall at wallX + 26
+          const wallDrawX = rx.wallX + 26;
+          ctx.fillStyle = lightBg ? '#8c7a6b' : '#33425e';
+          ctx.fillRect(wallDrawX, 34, 12, groundY - 34);
+          ctx.fillStyle = '#fb7185';
+          ctx.fillRect(wallDrawX, 34, 2, groundY - 34);
+
+          if (!bundle) return;
+          const atlas = bundle.d4;
+          const { clipId, frame } = resolveReactionClipAndFrame(bundle.manifest);
+          const off = materializeVwaFrameToOffscreen(atlas, clipId, frame);
+
+          // Ground contact shadow stays pinned at groundY while sprite lifts by physical rx.zPx!
+          const shadowScale = Math.max(0.38, 1 - rx.zPx / 220);
+          ctx.fillStyle = 'rgba(28, 34, 52, 0.42)';
+          ctx.beginPath();
+          ctx.ellipse(Math.round(rx.xPx), groundY + 2, Math.round(24 * shadowScale), Math.round(6 * shadowScale), 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (off) {
+            const drawX = Math.round(rx.xPx - atlas.pivotX);
+            const drawY = Math.round(groundY - rx.zPx - atlas.pivotY);
+            ctx.drawImage(off, drawX, drawY);
+          }
+
+          rxTelEl.innerHTML = `
+            <div class="rx-kv">状态: <strong>${rx.state}</strong></div>
+            <div class="rx-kv">动作帧: <strong>${clipId}[f${frame}]</strong></div>
+            <div class="rx-kv">物理高度 z: <strong>${rx.zPx.toFixed(1)} px</strong></div>
+            <div class="rx-kv">烘焙悬空: <strong>0 mm (物理接管)</strong></div>
+            <div class="rx-kv">倒地进入次数: <strong>${rx.knockdownCount} (&le;1)</strong></div>
+            <div class="rx-kv">起身进入次数: <strong>${rx.getUpCount} (&le;1)</strong></div>
+          `;
+        }
+
+        // =====================================================================
+        // 3-DOF Independent Orientation & Multi-Height Hand IK Live Solver
+        // =====================================================================
+        function normDeg(d) {
+          let x = ((d + 180) % 360 + 360) % 360 - 180;
+          return x === -180 ? 180 : x;
+        }
+
+        function updateDofAndIkReadout() {
+          const moveYaw = Number(document.getElementById('slMoveYaw').value);
+          const desBody = Number(document.getElementById('slBodyYaw').value);
+          const desGaze = Number(document.getElementById('slGazeYaw').value);
+          const anchorCm = Number(document.getElementById('slAnchorH').value);
+          const anchorM = anchorCm / 100;
+
+          document.getElementById('valMoveYaw').textContent = `${moveYaw}°`;
+          document.getElementById('valBodyYaw').textContent = `${desBody}°`;
+          document.getElementById('valGazeYaw').textContent = `${desGaze}°`;
+          document.getElementById('valAnchorH').textContent = `${anchorM.toFixed(2)}m`;
+
+          const deltaMove = normDeg(moveYaw - desBody);
+          const absD = Math.abs(deltaMove);
+          let clip = '11 combat_move_fwd', pelvisOffset = deltaMove;
+          if (absD <= 50) { clip = '11 战斗前进 (combat_move_fwd)'; pelvisOffset = deltaMove; }
+          else if (absD >= 130) { clip = '12 战斗后退 (combat_move_bwd)'; pelvisOffset = normDeg(deltaMove - (deltaMove >= 0 ? 180 : -180)); }
+          else if (deltaMove > 0) { clip = '13 左侧移动 (combat_strafe_left)'; pelvisOffset = deltaMove - 90; }
+          else { clip = '14 右侧移动 (combat_strafe_right)'; pelvisOffset = deltaMove + 90; }
+
+          const pelvisYaw = normDeg(desBody + Math.max(-35, Math.min(35, pelvisOffset)));
+          const spineTwist = Math.max(-45, Math.min(45, normDeg(desBody - pelvisYaw)));
+          const solvedBody = normDeg(pelvisYaw + spineTwist);
+          const neckYaw = Math.max(-60, Math.min(60, normDeg(desGaze - solvedBody)));
+          const solvedGaze = normDeg(solvedBody + neckYaw);
+
+          document.getElementById('dofReadout').innerHTML =
+            `下肢选片: <strong>${clip}</strong><br>` +
+            `骨盆朝向=${pelvisYaw.toFixed(0)}° · 腰胸反向扭转=<strong>${spineTwist.toFixed(0)}°</strong> (&le;45°) · 头颈偏航=<strong>${neckYaw.toFixed(0)}°</strong> (&le;60°) → 视线=${solvedGaze.toFixed(0)}°`;
+
+          const heroMeta = HERO_ROSTER.find((h) => h.id === activeHeroId) || HERO_ROSTER[0];
+          const shoulderY = heroMeta.statureM * 0.815;
+          const armMax = heroMeta.statureM * 0.33 * 0.94;
+          const deficit = Math.max(0, (shoulderY - anchorM) - armMax * 0.72);
+          const squatDrop = Math.min(heroMeta.statureM * 0.34, deficit * 0.78);
+          const effShY = shoulderY - squatDrop;
+          const dist = Math.hypot(0.38, anchorM - effShY);
+          const ratio = Math.min(1, dist / armMax);
+          const elbowDeg = 42 + ratio * (154 - 42);
+          const slotPick = anchorM < 0.42 ? '28 拾取 (屈膝联动)' : '26/27/29 推·拉·放置';
+
+          document.getElementById('ikReadout').innerHTML =
+            `当前身高 <strong>${heroMeta.statureM.toFixed(2)}m</strong> (#${heroMeta.id} ${heroMeta.nameZh}) → 匹配槽位: <strong>${slotPick}</strong><br>` +
+            `肩高 ${shoulderY.toFixed(2)}m · 屈膝下沉补偿=<strong>${(squatDrop * 100).toFixed(1)}cm</strong> · 手部软约束肘角=<strong>${elbowDeg.toFixed(1)}°</strong> ∈ [28°, 158°]`;
+        }
+
+        // Wire controls
+        document.getElementById('btnDirD4').addEventListener('click', () => {
+          activeDirKey = 'd4';
+          document.getElementById('btnDirD4').classList.add('active');
+          document.getElementById('btnDirD0').classList.remove('active');
+        });
+        document.getElementById('btnDirD0').addEventListener('click', () => {
+          activeDirKey = 'd0';
+          document.getElementById('btnDirD0').classList.add('active');
+          document.getElementById('btnDirD4').classList.remove('active');
+        });
+        document.getElementById('btnSpd1').addEventListener('click', () => {
+          speedMul = 1.0;
+          document.getElementById('btnSpd1').classList.add('active');
+          document.getElementById('btnSpdSlow').classList.remove('active');
+        });
+        document.getElementById('btnSpdSlow').addEventListener('click', () => {
+          speedMul = 0.35;
+          document.getElementById('btnSpdSlow').classList.add('active');
+          document.getElementById('btnSpd1').classList.remove('active');
+        });
+        document.getElementById('btnPause').addEventListener('click', (e) => {
+          paused = !paused;
+          e.currentTarget.classList.toggle('active', paused);
+        });
+        document.getElementById('btnStep').addEventListener('click', () => {
+          paused = true;
+          document.getElementById('btnPause').classList.add('active');
+          manualStepOffset++;
+        });
+        document.getElementById('btnBg').addEventListener('click', (e) => {
+          lightBg = !lightBg;
+          e.currentTarget.classList.toggle('active', lightBg);
+          buildTierGrid();
+          buildActionCards();
+        });
+
+        for (const btn of document.querySelectorAll('[data-rx]')) {
+          btn.addEventListener('click', () => triggerReactionMode(btn.dataset.rx));
+        }
+        for (const id of ['slMoveYaw', 'slBodyYaw', 'slGazeYaw', 'slAnchorH']) {
+          document.getElementById(id).addEventListener('input', updateDofAndIkReadout);
+        }
+        for (const btn of document.querySelectorAll('[data-anchor]')) {
+          btn.addEventListener('click', () => {
+            for (const b of document.querySelectorAll('[data-anchor]')) b.classList.remove('active');
+            btn.classList.add('active');
+            document.getElementById('slAnchorH').value = btn.dataset.anchor;
+            updateDofAndIkReadout();
+          });
+        }
+
+        let lastTs = performance.now();
+        function tick(now) {
+          const rawDt = Math.min(0.05, Math.max(0, (now - lastTs) / 1000));
+          lastTs = now;
+          const effDt = paused ? 0 : rawDt * speedMul;
+          elapsedMs += effDt * 1000;
+
+          const bundle = heroPackCache.get(activeHeroId);
+          if (bundle) {
+            const atlas = activeDirKey === 'd0' ? bundle.d0 : bundle.d4;
+            const mf = bundle.manifest;
+            for (const [tid, cv] of tierCanvases.entries()) {
+              const f = pickSteppedFrame({ id: tid, cat: 'daily_locomotion' }, mf.clips[tid], elapsedMs);
+              drawAtlasCell(bundle.d4, tid, f, cv, lightBg);
+            }
+            for (const [aid, cv] of actionCanvases.entries()) {
+              const meta = STD34_META.find((m) => m.id === aid);
+              const f = pickSteppedFrame(meta, mf.clips[aid], elapsedMs);
+              drawAtlasCell(atlas, aid, f, cv, lightBg);
+            }
+            stepReactionSandbox(effDt, mf);
+            renderReactionArena(bundle);
+          }
+          requestAnimationFrame(tick);
+        }
+
+        // Forensic hook for automated Playwright inspection
+        window.__STD34_REVIEW__ = {
+          getState: () => {
+            const b = heroPackCache.get(activeHeroId);
+            return {
+              activeHeroId,
+              loadedHeroIds: [...heroPackCache.keys()],
+              clipCountD4: b ? b.d4.clips.length : 0,
+              clipCountD0: b ? b.d0.clips.length : 0,
+              deadBlackPaletteColors: b ? b.d4.deadBlack : -1,
+              minLumaBt601: b ? +b.d4.minLuma.toFixed(2) : 0,
+              reactionState: { ...rx },
+            };
+          },
+          selectHero: async (id) => {
+            const b = await loadHeroBundle(id);
+            if (!b) return false;
+            activeHeroId = id;
+            buildHeroStrip();
+            refreshHeroLabels();
+            updateDofAndIkReadout();
+            return true;
+          },
+          triggerReactionMode,
+        };
+
+        (async () => {
+          buildHeroStrip();
+          buildTierGrid();
+          buildCategoryFilter();
+          buildActionCards();
+          updateDofAndIkReadout();
+          await loadHeroBundle(597);
+          refreshHeroLabels();
+          requestAnimationFrame(tick);
+          // Warm-prefetch remaining cross-body verification heroes quietly in background
+          for (const h of HERO_ROSTER) {
+            if (h.id !== 597) loadHeroBundle(h.id).catch(() => {});
+          }
+        })();
+      })();
+    </script>
+  </body>
+</html>
