@@ -1,0 +1,3664 @@
+{
+  "version": 1,
+  "district": "tokyo_shibuya",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "source": "/assets/voidwalker/osm/shibuya-walk.json",
+  "sourceSha256": "779788a3dcb8f754faedf340c1f66b9162567b0abb02b3e20bea2bef900fc603",
+  "scope": "Derived GPS landing points. Mapped uses are distinguished from inferred uses. All interior layouts and inferred doors are game designs. Static geometry only. No claim of pedestrian reachability.",
+  "summary": {
+    "buildings": 416,
+    "entrances": 329,
+    "rejected": 87
+  },
+  "entries": [
+    {
+      "id": "way_1126072432",
+      "lat": 35.661065973,
+      "lon": 139.701994029,
+      "name": "街区楼宇 1126072432",
+      "use": "共用大堂（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_1126072433",
+      "lat": 35.661056701,
+      "lon": 139.702893696,
+      "name": "街区楼宇 1126072433",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_114755219",
+      "lat": 35.659663826,
+      "lon": 139.699576646,
+      "name": "渋谷第一勧銀共同ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "mapped",
+      "nodeId": "node_14026374241",
+      "rear": false
+    },
+    {
+      "id": "way_116710254",
+      "lat": 35.659406733,
+      "lon": 139.699554184,
+      "name": "ビックカメラ",
+      "use": "电器店（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_116710255",
+      "lat": 35.659314228,
+      "lon": 139.698509671,
+      "name": "THE PRIME",
+      "use": "购物中心（布局推演）",
+      "side": "south",
+      "source": "mapped",
+      "nodeId": "node_14026374242",
+      "rear": false
+    },
+    {
+      "id": "way_116806276",
+      "lat": 35.659417964,
+      "lon": 139.699640892,
+      "name": "街区楼宇 116806276",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_116806279",
+      "lat": 35.659581849,
+      "lon": 139.701931224,
+      "name": "FPG Links Shibuya",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_116806280",
+      "lat": 35.65957012,
+      "lon": 139.701795947,
+      "name": "渋谷パークサイド共同ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_116806281",
+      "lat": 35.659567539,
+      "lon": 139.700948219,
+      "name": "MAGNET SHIBUYA",
+      "use": "收藏品店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105789",
+      "lat": 35.659728516,
+      "lon": 139.702653226,
+      "name": "街区楼宇 120105789",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105791",
+      "lat": 35.660878159,
+      "lon": 139.702141007,
+      "name": "Doctor's Building",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_120105793",
+      "lat": 35.660112609,
+      "lon": 139.702487095,
+      "name": "カラオケ館",
+      "use": "卡拉 OK（布局推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105794",
+      "lat": 35.660306174,
+      "lon": 139.702472586,
+      "name": "街区楼宇 120105794",
+      "use": "共用大堂（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105795",
+      "lat": 35.659730105,
+      "lon": 139.702963419,
+      "name": "街区楼宇 120105795",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105796",
+      "lat": 35.660444229,
+      "lon": 139.701844087,
+      "name": "渋谷東京海上日動ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105797",
+      "lat": 35.659888065,
+      "lon": 139.703023371,
+      "name": "街区楼宇 120105797",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105798",
+      "lat": 35.660187317,
+      "lon": 139.702480513,
+      "name": "街区楼宇 120105798",
+      "use": "共用大堂（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105799",
+      "lat": 35.660718876,
+      "lon": 139.701900184,
+      "name": "街区楼宇 120105799",
+      "use": "共用大堂（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105800",
+      "lat": 35.659712427,
+      "lon": 139.7028669,
+      "name": "街区楼宇 120105800",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105803",
+      "lat": 35.660110535,
+      "lon": 139.70303625,
+      "name": "街区楼宇 120105803",
+      "use": "试听室（游戏推演）",
+      "side": "west",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_120105804",
+      "lat": 35.659799084,
+      "lon": 139.702126527,
+      "name": "渋谷東映プラザ",
+      "use": "共用大堂（游戏推演）",
+      "side": "west",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105805",
+      "lat": 35.659984026,
+      "lon": 139.70249777,
+      "name": "街区楼宇 120105805",
+      "use": "共用大堂（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105807",
+      "lat": 35.660518252,
+      "lon": 139.701855007,
+      "name": "街区楼宇 120105807",
+      "use": "共用大堂（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105810",
+      "lat": 35.660147955,
+      "lon": 139.701808453,
+      "name": "街区楼宇 120105810",
+      "use": "共用大堂（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_120105814",
+      "lat": 35.660907789,
+      "lon": 139.701956806,
+      "name": "街区楼宇 120105814",
+      "use": "共用大堂（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_1233446447",
+      "lat": 35.659934179,
+      "lon": 139.700055707,
+      "name": "街区楼宇 1233446447",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_1233446448",
+      "lat": 35.65989919,
+      "lon": 139.700109347,
+      "name": "街区楼宇 1233446448",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_123592007",
+      "lat": 35.659197525,
+      "lon": 139.702845042,
+      "name": "渋谷協和ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_123592018",
+      "lat": 35.659258539,
+      "lon": 139.702751668,
+      "name": "街区楼宇 123592018",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_1251343320",
+      "lat": 35.659026295,
+      "lon": 139.69920591,
+      "name": "美奈津ビル",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_129061808",
+      "lat": 35.660621395,
+      "lon": 139.699308007,
+      "name": "江島屋ビル",
+      "use": "咖啡店（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_129061813",
+      "lat": 35.660198262,
+      "lon": 139.699527405,
+      "name": "高木ビルディング",
+      "use": "零售店（布局推演）",
+      "side": "south",
+      "source": "mapped",
+      "nodeId": "node_1424672753",
+      "rear": false
+    },
+    {
+      "id": "way_129061815",
+      "lat": 35.657909813,
+      "lon": 139.699326342,
+      "name": "街区楼宇 129061815",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_129061816",
+      "lat": 35.65768681,
+      "lon": 139.699328484,
+      "name": "街区楼宇 129061816",
+      "use": "试听室（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_129061818",
+      "lat": 35.657718113,
+      "lon": 139.69942511,
+      "name": "街区楼宇 129061818",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_129061819",
+      "lat": 35.657704678,
+      "lon": 139.699668833,
+      "name": "第一渋観ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_129061821",
+      "lat": 35.657743357,
+      "lon": 139.699501163,
+      "name": "渋谷グローリアビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_129061822",
+      "lat": 35.65772975,
+      "lon": 139.699397677,
+      "name": "街区楼宇 129061822",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_129061823",
+      "lat": 35.657572333,
+      "lon": 139.698943883,
+      "name": "街区楼宇 129061823",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_129061825",
+      "lat": 35.658222081,
+      "lon": 139.699580054,
+      "name": "街区楼宇 129061825",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_129061827",
+      "lat": 35.657872056,
+      "lon": 139.699384862,
+      "name": "街区楼宇 129061827",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_129061828",
+      "lat": 35.657475113,
+      "lon": 139.699576491,
+      "name": "街区楼宇 129061828",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_129061829",
+      "lat": 35.657986129,
+      "lon": 139.699193106,
+      "name": "東京 FIVE BLD",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_129061831",
+      "lat": 35.657556232,
+      "lon": 139.698893008,
+      "name": "街区楼宇 129061831",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_1333090435",
+      "lat": 35.661058528,
+      "lon": 139.697896373,
+      "name": "街区楼宇 1333090435",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_1333090437",
+      "lat": 35.660003072,
+      "lon": 139.69854501,
+      "name": "喜山ビル",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_1333090438",
+      "lat": 35.660074818,
+      "lon": 139.698893938,
+      "name": "メトロビル",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_1333409426",
+      "lat": 35.659079881,
+      "lon": 139.701604404,
+      "name": "街区楼宇 1333409426",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136396895",
+      "lat": 35.657183512,
+      "lon": 139.699712486,
+      "name": "大和ビル",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136396903",
+      "lat": 35.657146811,
+      "lon": 139.699596019,
+      "name": "街区楼宇 136396903",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136396917",
+      "lat": 35.657215059,
+      "lon": 139.699779042,
+      "name": "SNT渋谷ビル",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136396937",
+      "lat": 35.657053065,
+      "lon": 139.698805235,
+      "name": "街区楼宇 136396937",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136396938",
+      "lat": 35.65725026,
+      "lon": 139.699461691,
+      "name": "渋谷スクエアA",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397653",
+      "lat": 35.657196109,
+      "lon": 139.698298047,
+      "name": "街区楼宇 136397653",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397660",
+      "lat": 35.657496633,
+      "lon": 139.698222631,
+      "name": "街区楼宇 136397660",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397704",
+      "lat": 35.657235011,
+      "lon": 139.699858349,
+      "name": "街区楼宇 136397704",
+      "use": "电器店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397709",
+      "lat": 35.657286565,
+      "lon": 139.697979611,
+      "name": "街区楼宇 136397709",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397965",
+      "lat": 35.657280558,
+      "lon": 139.698756233,
+      "name": "街区楼宇 136397965",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397966",
+      "lat": 35.657682432,
+      "lon": 139.698613679,
+      "name": "街区楼宇 136397966",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397968",
+      "lat": 35.657666459,
+      "lon": 139.699221927,
+      "name": "街区楼宇 136397968",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397970",
+      "lat": 35.657322726,
+      "lon": 139.698919424,
+      "name": "セブン-イレブン",
+      "use": "便利店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397971",
+      "lat": 35.657833787,
+      "lon": 139.698950862,
+      "name": "街区楼宇 136397971",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397972",
+      "lat": 35.657760822,
+      "lon": 139.69899149,
+      "name": "楠本第2ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397973",
+      "lat": 35.65748678,
+      "lon": 139.699126659,
+      "name": "街区楼宇 136397973",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397975",
+      "lat": 35.657469063,
+      "lon": 139.69864066,
+      "name": "街区楼宇 136397975",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397977",
+      "lat": 35.657822356,
+      "lon": 139.698475378,
+      "name": "街区楼宇 136397977",
+      "use": "试听室（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136397979",
+      "lat": 35.657544568,
+      "lon": 139.698462042,
+      "name": "街区楼宇 136397979",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397981",
+      "lat": 35.657687601,
+      "lon": 139.699274275,
+      "name": "街区楼宇 136397981",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397983",
+      "lat": 35.657702851,
+      "lon": 139.699330686,
+      "name": "街区楼宇 136397983",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397985",
+      "lat": 35.657692992,
+      "lon": 139.699018674,
+      "name": "SUSAビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397986",
+      "lat": 35.657716303,
+      "lon": 139.69856675,
+      "name": "街区楼宇 136397986",
+      "use": "街头服饰（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136397987",
+      "lat": 35.657540373,
+      "lon": 139.698549293,
+      "name": "街区楼宇 136397987",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397988",
+      "lat": 35.657896444,
+      "lon": 139.698917344,
+      "name": "街区楼宇 136397988",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397989",
+      "lat": 35.657648173,
+      "lon": 139.69917157,
+      "name": "街区楼宇 136397989",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397992",
+      "lat": 35.657950089,
+      "lon": 139.698887073,
+      "name": "街区楼宇 136397992",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397993",
+      "lat": 35.657630395,
+      "lon": 139.699077298,
+      "name": "街区楼宇 136397993",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397994",
+      "lat": 35.657513268,
+      "lon": 139.699068586,
+      "name": "ホテル・マヨビエント",
+      "use": "旅馆大堂（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136397995",
+      "lat": 35.657767978,
+      "lon": 139.698572294,
+      "name": "街区楼宇 136397995",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397996",
+      "lat": 35.657569111,
+      "lon": 139.698695213,
+      "name": "街区楼宇 136397996",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397997",
+      "lat": 35.658061784,
+      "lon": 139.699059137,
+      "name": "街区楼宇 136397997",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136397998",
+      "lat": 35.657660189,
+      "lon": 139.698404862,
+      "name": "ホテル・シルク",
+      "use": "旅馆大堂（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136397999",
+      "lat": 35.6574056,
+      "lon": 139.698868001,
+      "name": "街区楼宇 136397999",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398000",
+      "lat": 35.657293444,
+      "lon": 139.698583779,
+      "name": "街区楼宇 136398000",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398002",
+      "lat": 35.657637158,
+      "lon": 139.699203525,
+      "name": "街区楼宇 136398002",
+      "use": "试听室（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136398003",
+      "lat": 35.657428489,
+      "lon": 139.699276967,
+      "name": "街区楼宇 136398003",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398534",
+      "lat": 35.658021761,
+      "lon": 139.700137046,
+      "name": "街区楼宇 136398534",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398535",
+      "lat": 35.658075441,
+      "lon": 139.699649918,
+      "name": "渋谷三菱ビルヂング",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398537",
+      "lat": 35.657960756,
+      "lon": 139.699958532,
+      "name": "街区楼宇 136398537",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398538",
+      "lat": 35.657930149,
+      "lon": 139.699405781,
+      "name": "街区楼宇 136398538",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398539",
+      "lat": 35.657964079,
+      "lon": 139.699324158,
+      "name": "街区楼宇 136398539",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398541",
+      "lat": 35.657883795,
+      "lon": 139.699474785,
+      "name": "照力ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398543",
+      "lat": 35.658081654,
+      "lon": 139.699120679,
+      "name": "街区楼宇 136398543",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398544",
+      "lat": 35.65794257,
+      "lon": 139.69971563,
+      "name": "街区楼宇 136398544",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398547",
+      "lat": 35.658057518,
+      "lon": 139.699166635,
+      "name": "街区楼宇 136398547",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398548",
+      "lat": 35.658015067,
+      "lon": 139.699227601,
+      "name": "THE RENGA",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136398549",
+      "lat": 35.657824683,
+      "lon": 139.699625065,
+      "name": "街区楼宇 136398549",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587665",
+      "lat": 35.658780172,
+      "lon": 139.698796473,
+      "name": "街区楼宇 136587665",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587666",
+      "lat": 35.65871447,
+      "lon": 139.698584168,
+      "name": "街区楼宇 136587666",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587671",
+      "lat": 35.658755258,
+      "lon": 139.698720787,
+      "name": "街区楼宇 136587671",
+      "use": "独立唱片行（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587674",
+      "lat": 35.658529748,
+      "lon": 139.698367824,
+      "name": "街区楼宇 136587674",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587675",
+      "lat": 35.65863526,
+      "lon": 139.698206329,
+      "name": "第二英鮨",
+      "use": "餐厅（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587679",
+      "lat": 35.658726403,
+      "lon": 139.699097326,
+      "name": "街区楼宇 136587679",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587683",
+      "lat": 35.658718704,
+      "lon": 139.698302831,
+      "name": "街区楼宇 136587683",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587688",
+      "lat": 35.658876349,
+      "lon": 139.699139835,
+      "name": "街区楼宇 136587688",
+      "use": "独立唱片行（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587702",
+      "lat": 35.658677431,
+      "lon": 139.698215458,
+      "name": "LEE-ONEビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587704",
+      "lat": 35.659139333,
+      "lon": 139.698574667,
+      "name": "道玄坂調剤薬局",
+      "use": "药店（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587709",
+      "lat": 35.658539022,
+      "lon": 139.698754894,
+      "name": "三喜ビル",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587710",
+      "lat": 35.658745803,
+      "lon": 139.698901765,
+      "name": "街区楼宇 136587710",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587714",
+      "lat": 35.658768233,
+      "lon": 139.698758174,
+      "name": "街区楼宇 136587714",
+      "use": "试听室（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587715",
+      "lat": 35.658748924,
+      "lon": 139.699009513,
+      "name": "街区楼宇 136587715",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587717",
+      "lat": 35.659045206,
+      "lon": 139.698153455,
+      "name": "街区楼宇 136587717",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587718",
+      "lat": 35.65857264,
+      "lon": 139.698819626,
+      "name": "街区楼宇 136587718",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587719",
+      "lat": 35.658687877,
+      "lon": 139.698428848,
+      "name": "渋谷道玄坂ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587721",
+      "lat": 35.65925477,
+      "lon": 139.699156232,
+      "name": "岩崎ビル",
+      "use": "咖啡店（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587722",
+      "lat": 35.659064439,
+      "lon": 139.699493659,
+      "name": "街区楼宇 136587722",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587728",
+      "lat": 35.659124374,
+      "lon": 139.698462609,
+      "name": "ファミリーマート",
+      "use": "便利店（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587729",
+      "lat": 35.658806424,
+      "lon": 139.697853212,
+      "name": "街区楼宇 136587729",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587731",
+      "lat": 35.658880582,
+      "lon": 139.698298496,
+      "name": "街区楼宇 136587731",
+      "use": "独立唱片行（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587734",
+      "lat": 35.65874735,
+      "lon": 139.699143273,
+      "name": "街区楼宇 136587734",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587737",
+      "lat": 35.658938095,
+      "lon": 139.698276646,
+      "name": "街区楼宇 136587737",
+      "use": "试听室（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587738",
+      "lat": 35.658600748,
+      "lon": 139.698542414,
+      "name": "清水ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587742",
+      "lat": 35.658976099,
+      "lon": 139.698307659,
+      "name": "ホマレヤビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587745",
+      "lat": 35.658767349,
+      "lon": 139.698446702,
+      "name": "街区楼宇 136587745",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587748",
+      "lat": 35.659207837,
+      "lon": 139.699432567,
+      "name": "街区楼宇 136587748",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587749",
+      "lat": 35.658681678,
+      "lon": 139.69825847,
+      "name": "ディエム渋谷ビル",
+      "use": "商业综合体（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587750",
+      "lat": 35.658646495,
+      "lon": 139.698138975,
+      "name": "加藤ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587761",
+      "lat": 35.658914453,
+      "lon": 139.699168602,
+      "name": "釜焼鳥本舗 おやひなや",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587775",
+      "lat": 35.659155264,
+      "lon": 139.699231603,
+      "name": "藤山恒産第一ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587785",
+      "lat": 35.659103274,
+      "lon": 139.698419144,
+      "name": "街区楼宇 136587785",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587786",
+      "lat": 35.658423139,
+      "lon": 139.698111855,
+      "name": "街区楼宇 136587786",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587790",
+      "lat": 35.65884239,
+      "lon": 139.697976522,
+      "name": "街区楼宇 136587790",
+      "use": "电脑店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587794",
+      "lat": 35.658567756,
+      "lon": 139.698494875,
+      "name": "街区楼宇 136587794",
+      "use": "街头服饰（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587803",
+      "lat": 35.65864185,
+      "lon": 139.697985347,
+      "name": "長岩医院",
+      "use": "医疗接待处（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587807",
+      "lat": 35.658838333,
+      "lon": 139.698010607,
+      "name": "街区楼宇 136587807",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587817",
+      "lat": 35.658492208,
+      "lon": 139.698628373,
+      "name": "浜之上ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587820",
+      "lat": 35.659102095,
+      "lon": 139.699317783,
+      "name": "街区楼宇 136587820",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587821",
+      "lat": 35.658593843,
+      "lon": 139.698873515,
+      "name": "街区楼宇 136587821",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587824",
+      "lat": 35.659223867,
+      "lon": 139.699230023,
+      "name": "街区楼宇 136587824",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587825",
+      "lat": 35.658755386,
+      "lon": 139.698879709,
+      "name": "街区楼宇 136587825",
+      "use": "试听室（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136587831",
+      "lat": 35.659099069,
+      "lon": 139.699611951,
+      "name": "街区楼宇 136587831",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587833",
+      "lat": 35.658799863,
+      "lon": 139.69931913,
+      "name": "街区楼宇 136587833",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587834",
+      "lat": 35.65928055,
+      "lon": 139.698979834,
+      "name": "渋東シネタワー",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "mapped",
+      "nodeId": "node_14026374243",
+      "rear": true
+    },
+    {
+      "id": "way_136587836",
+      "lat": 35.658838508,
+      "lon": 139.698394053,
+      "name": "街区楼宇 136587836",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587839",
+      "lat": 35.658964155,
+      "lon": 139.699280655,
+      "name": "街区楼宇 136587839",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136587840",
+      "lat": 35.658407818,
+      "lon": 139.69846896,
+      "name": "コスモ渋谷館",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136608985",
+      "lat": 35.659214072,
+      "lon": 139.698122121,
+      "name": "街区楼宇 136608985",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136609033",
+      "lat": 35.659177118,
+      "lon": 139.697950581,
+      "name": "道玄坂センタービル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136667873",
+      "lat": 35.659851433,
+      "lon": 139.697931784,
+      "name": "街区楼宇 136667873",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136667887",
+      "lat": 35.660058788,
+      "lon": 139.69798915,
+      "name": "街区楼宇 136667887",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136690943",
+      "lat": 35.660055796,
+      "lon": 139.699684092,
+      "name": "街区楼宇 136690943",
+      "use": "商业综合体（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136690944",
+      "lat": 35.660035377,
+      "lon": 139.698466885,
+      "name": "渋谷Tビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136690945",
+      "lat": 35.65968469,
+      "lon": 139.699401858,
+      "name": "マツモトキヨシ",
+      "use": "药妆店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136690946",
+      "lat": 35.659834408,
+      "lon": 139.69897779,
+      "name": "街区楼宇 136690946",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136690947",
+      "lat": 35.660079091,
+      "lon": 139.699562083,
+      "name": "街区楼宇 136690947",
+      "use": "独立唱片行（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136690949",
+      "lat": 35.659940487,
+      "lon": 139.698701449,
+      "name": "街区楼宇 136690949",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136690954",
+      "lat": 35.660089047,
+      "lon": 139.699502146,
+      "name": "街区楼宇 136690954",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136690959",
+      "lat": 35.660124343,
+      "lon": 139.698753043,
+      "name": "太田ビルディング",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136690961",
+      "lat": 35.65991585,
+      "lon": 139.698769532,
+      "name": "街区楼宇 136690961",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136690963",
+      "lat": 35.660074061,
+      "lon": 139.699598622,
+      "name": "街区楼宇 136690963",
+      "use": "商业综合体（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136690964",
+      "lat": 35.659958448,
+      "lon": 139.698657178,
+      "name": "街区楼宇 136690964",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136690966",
+      "lat": 35.659674988,
+      "lon": 139.699910137,
+      "name": "街区楼宇 136690966",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136690967",
+      "lat": 35.660175388,
+      "lon": 139.699145557,
+      "name": "街区楼宇 136690967",
+      "use": "商业综合体（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136690968",
+      "lat": 35.65989245,
+      "lon": 139.698844881,
+      "name": "街区楼宇 136690968",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136690969",
+      "lat": 35.660144388,
+      "lon": 139.699031297,
+      "name": "街区楼宇 136690969",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136690970",
+      "lat": 35.660106614,
+      "lon": 139.699419731,
+      "name": "ABCマート",
+      "use": "鞋店（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136691343",
+      "lat": 35.660742335,
+      "lon": 139.699122406,
+      "name": "街区楼宇 136691343",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691344",
+      "lat": 35.66031547,
+      "lon": 139.698910514,
+      "name": "センタービル",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691346",
+      "lat": 35.660432061,
+      "lon": 139.698338009,
+      "name": "Takayama Land 15 Bldg.",
+      "use": "餐厅（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136691347",
+      "lat": 35.660161989,
+      "lon": 139.699432623,
+      "name": "街区楼宇 136691347",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691354",
+      "lat": 35.660445847,
+      "lon": 139.698147112,
+      "name": "街区楼宇 136691354",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691356",
+      "lat": 35.660138234,
+      "lon": 139.698191973,
+      "name": "Shibuya Moris Building",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691358",
+      "lat": 35.660221227,
+      "lon": 139.697987794,
+      "name": "街区楼宇 136691358",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691359",
+      "lat": 35.660802692,
+      "lon": 139.698814434,
+      "name": "渋谷ZERO GATE",
+      "use": "零售店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691361",
+      "lat": 35.660288528,
+      "lon": 139.699381971,
+      "name": "街区楼宇 136691361",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691362",
+      "lat": 35.660117044,
+      "lon": 139.699629567,
+      "name": "好乃ビル",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691365",
+      "lat": 35.660129437,
+      "lon": 139.699587949,
+      "name": "街区楼宇 136691365",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691366",
+      "lat": 35.660642853,
+      "lon": 139.69911974,
+      "name": "街区楼宇 136691366",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136691368",
+      "lat": 35.660474555,
+      "lon": 139.698072062,
+      "name": "街区楼宇 136691368",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691369",
+      "lat": 35.660775394,
+      "lon": 139.698970294,
+      "name": "街区楼宇 136691369",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691371",
+      "lat": 35.660399099,
+      "lon": 139.698261339,
+      "name": "街区楼宇 136691371",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691372",
+      "lat": 35.660171137,
+      "lon": 139.698113039,
+      "name": "A2",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691373",
+      "lat": 35.660863472,
+      "lon": 139.698622409,
+      "name": "子安ビル",
+      "use": "药妆店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691374",
+      "lat": 35.660349565,
+      "lon": 139.698840857,
+      "name": "街区楼宇 136691374",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691375",
+      "lat": 35.660276097,
+      "lon": 139.699034109,
+      "name": "ダッキープラザ",
+      "use": "便利店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691377",
+      "lat": 35.660504611,
+      "lon": 139.698850145,
+      "name": "Nohara Building",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691378",
+      "lat": 35.660167648,
+      "lon": 139.699366145,
+      "name": "鉄人門渋ビルヂング",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691379",
+      "lat": 35.660109014,
+      "lon": 139.699691938,
+      "name": "センター244ビル",
+      "use": "服装店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691380",
+      "lat": 35.660364372,
+      "lon": 139.698765098,
+      "name": "三愛ビル",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691381",
+      "lat": 35.660728564,
+      "lon": 139.699257054,
+      "name": "街区楼宇 136691381",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691382",
+      "lat": 35.660112929,
+      "lon": 139.698257547,
+      "name": "いちご渋谷文化村通りビル",
+      "use": "零售店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691383",
+      "lat": 35.660709682,
+      "lon": 139.699470277,
+      "name": "渋谷ブラザービル",
+      "use": "咖啡店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691384",
+      "lat": 35.660242578,
+      "lon": 139.699133864,
+      "name": "街区楼宇 136691384",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691385",
+      "lat": 35.660465182,
+      "lon": 139.698437539,
+      "name": "街区楼宇 136691385",
+      "use": "餐厅（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136691386",
+      "lat": 35.659804721,
+      "lon": 139.700233323,
+      "name": "Q-FRONT",
+      "use": "咖啡店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136691387",
+      "lat": 35.660676007,
+      "lon": 139.697892508,
+      "name": "MEGAドン・キホーテ",
+      "use": "超市（布局推演）",
+      "side": "north",
+      "source": "mapped",
+      "nodeId": "node_13364035923",
+      "rear": true
+    },
+    {
+      "id": "way_136691388",
+      "lat": 35.660608175,
+      "lon": 139.699550791,
+      "name": "横田ビル",
+      "use": "餐厅（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136691389",
+      "lat": 35.660021118,
+      "lon": 139.69994841,
+      "name": "渋谷平和クワトロビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692134",
+      "lat": 35.66133461,
+      "lon": 139.700456244,
+      "name": "BINGO モディ",
+      "use": "服装店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692135",
+      "lat": 35.661720204,
+      "lon": 139.699056597,
+      "name": "街区楼宇 136692135",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136692138",
+      "lat": 35.660809726,
+      "lon": 139.699452357,
+      "name": "西武渋谷店ロフト館",
+      "use": "零售店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692139",
+      "lat": 35.660962553,
+      "lon": 139.699145156,
+      "name": "街区楼宇 136692139",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692140",
+      "lat": 35.661417845,
+      "lon": 139.698625356,
+      "name": "街区楼宇 136692140",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692142",
+      "lat": 35.661171795,
+      "lon": 139.698732108,
+      "name": "街区楼宇 136692142",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136692143",
+      "lat": 35.660809665,
+      "lon": 139.700594384,
+      "name": "街区楼宇 136692143",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692144",
+      "lat": 35.66169337,
+      "lon": 139.698944017,
+      "name": "街区楼宇 136692144",
+      "use": "街头服饰（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136692145",
+      "lat": 35.66120699,
+      "lon": 139.698782683,
+      "name": "街区楼宇 136692145",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136692147",
+      "lat": 35.661215754,
+      "lon": 139.698380002,
+      "name": "街区楼宇 136692147",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692149",
+      "lat": 35.661507883,
+      "lon": 139.698906814,
+      "name": "街区楼宇 136692149",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692151",
+      "lat": 35.661204698,
+      "lon": 139.698903274,
+      "name": "街区楼宇 136692151",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692153",
+      "lat": 35.661452148,
+      "lon": 139.698922685,
+      "name": "街区楼宇 136692153",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692154",
+      "lat": 35.661241742,
+      "lon": 139.698677523,
+      "name": "コクサイビルC館",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692155",
+      "lat": 35.661447866,
+      "lon": 139.699443464,
+      "name": "街区楼宇 136692155",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692156",
+      "lat": 35.661398581,
+      "lon": 139.698564783,
+      "name": "街区楼宇 136692156",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692157",
+      "lat": 35.661296176,
+      "lon": 139.698616608,
+      "name": "街区楼宇 136692157",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "west",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692158",
+      "lat": 35.661360047,
+      "lon": 139.699061662,
+      "name": "街区楼宇 136692158",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136692159",
+      "lat": 35.661222668,
+      "lon": 139.698777413,
+      "name": "街区楼宇 136692159",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692161",
+      "lat": 35.661104284,
+      "lon": 139.700162446,
+      "name": "ヒューマックスパビリオン",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692162",
+      "lat": 35.661221292,
+      "lon": 139.698990046,
+      "name": "街区楼宇 136692162",
+      "use": "独立唱片行（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136692164",
+      "lat": 35.66175915,
+      "lon": 139.699638051,
+      "name": "山手マンション",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136692165",
+      "lat": 35.661223321,
+      "lon": 139.698169237,
+      "name": "KN渋谷1ビル",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692168",
+      "lat": 35.661374697,
+      "lon": 139.698332345,
+      "name": "コクサイビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692169",
+      "lat": 35.661365247,
+      "lon": 139.698919262,
+      "name": "街区楼宇 136692169",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692171",
+      "lat": 35.661117917,
+      "lon": 139.698890263,
+      "name": "街区楼宇 136692171",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692172",
+      "lat": 35.661604958,
+      "lon": 139.699278865,
+      "name": "街区楼宇 136692172",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692173",
+      "lat": 35.660907512,
+      "lon": 139.700372236,
+      "name": "街区楼宇 136692173",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136692174",
+      "lat": 35.660991226,
+      "lon": 139.698443196,
+      "name": "ちとせ会館",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136713212",
+      "lat": 35.66172712,
+      "lon": 139.697906276,
+      "name": "街区楼宇 136713212",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136713214",
+      "lat": 35.661734841,
+      "lon": 139.697836197,
+      "name": "街区楼宇 136713214",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136713215",
+      "lat": 35.661644664,
+      "lon": 139.697858004,
+      "name": "街区楼宇 136713215",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136713217",
+      "lat": 35.661604206,
+      "lon": 139.697888486,
+      "name": "街区楼宇 136713217",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136713219",
+      "lat": 35.661463645,
+      "lon": 139.697995147,
+      "name": "街区楼宇 136713219",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136729999",
+      "lat": 35.660531061,
+      "lon": 139.698319225,
+      "name": "街区楼宇 136729999",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730001",
+      "lat": 35.661006446,
+      "lon": 139.698111903,
+      "name": "宇田川交番",
+      "use": "警务接待处（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730002",
+      "lat": 35.660612016,
+      "lon": 139.698123976,
+      "name": "街区楼宇 136730002",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730003",
+      "lat": 35.661315356,
+      "lon": 139.697956247,
+      "name": "街区楼宇 136730003",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136730005",
+      "lat": 35.660921946,
+      "lon": 139.698190389,
+      "name": "街区楼宇 136730005",
+      "use": "街头服饰（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136730006",
+      "lat": 35.660672407,
+      "lon": 139.698049646,
+      "name": "Atlas Shibuya Bldg",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730012",
+      "lat": 35.660666275,
+      "lon": 139.700930919,
+      "name": "Zara",
+      "use": "共用大堂（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730023",
+      "lat": 35.66097436,
+      "lon": 139.698011461,
+      "name": "街区楼宇 136730023",
+      "use": "商业综合体（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136730025",
+      "lat": 35.660956289,
+      "lon": 139.698103333,
+      "name": "Antenna 21",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136730026",
+      "lat": 35.660646223,
+      "lon": 139.698209688,
+      "name": "街区楼宇 136730026",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730030",
+      "lat": 35.66041007,
+      "lon": 139.7010423,
+      "name": "渋谷住友信託ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730032",
+      "lat": 35.66107756,
+      "lon": 139.701062468,
+      "name": "岩本ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730033",
+      "lat": 35.660479314,
+      "lon": 139.698440861,
+      "name": "街区楼宇 136730033",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730034",
+      "lat": 35.66088509,
+      "lon": 139.698290268,
+      "name": "蓬菜屋第三ビル",
+      "use": "酒吧（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136730038",
+      "lat": 35.660711916,
+      "lon": 139.698503583,
+      "name": "Y'MEZ",
+      "use": "美妆店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730039",
+      "lat": 35.660793806,
+      "lon": 139.698583335,
+      "name": "ナカムラビル",
+      "use": "独立唱片行（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136730040",
+      "lat": 35.66040373,
+      "lon": 139.701032019,
+      "name": "片倉コープアグリ渋谷ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136730042",
+      "lat": 35.6606954,
+      "lon": 139.697921705,
+      "name": "新岩崎ビル",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730043",
+      "lat": 35.66077871,
+      "lon": 139.698644045,
+      "name": "街区楼宇 136730043",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_136730045",
+      "lat": 35.66045843,
+      "lon": 139.698516058,
+      "name": "街区楼宇 136730045",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730046",
+      "lat": 35.661723733,
+      "lon": 139.701087241,
+      "name": "タワーレコード",
+      "use": "唱片店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730047",
+      "lat": 35.661074193,
+      "lon": 139.697840419,
+      "name": "ハナテイビル",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_136730050",
+      "lat": 35.661118361,
+      "lon": 139.698022033,
+      "name": "街区楼宇 136730050",
+      "use": "共用大堂（游戏推演）",
+      "side": "west",
+      "source": "mapped",
+      "nodeId": "node_14184922243",
+      "rear": false
+    },
+    {
+      "id": "way_1385351880",
+      "lat": 35.661042775,
+      "lon": 139.70324469,
+      "name": "ACN渋谷ビル",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138567308",
+      "lat": 35.661575004,
+      "lon": 139.700118739,
+      "name": "街区楼宇 138567308",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138567310",
+      "lat": 35.661766534,
+      "lon": 139.699875731,
+      "name": "街区楼宇 138567310",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138567313",
+      "lat": 35.66169706,
+      "lon": 139.699973555,
+      "name": "街区楼宇 138567313",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138567316",
+      "lat": 35.66165093,
+      "lon": 139.700019831,
+      "name": "街区楼宇 138567316",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138567323",
+      "lat": 35.661828549,
+      "lon": 139.700154936,
+      "name": "街区楼宇 138567323",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138589798",
+      "lat": 35.658296362,
+      "lon": 139.703386656,
+      "name": "渋谷二丁目ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138589807",
+      "lat": 35.658473865,
+      "lon": 139.703127186,
+      "name": "渋谷東口マイアミビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138589824",
+      "lat": 35.659444493,
+      "lon": 139.703343204,
+      "name": "街区楼宇 138589824",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138589827",
+      "lat": 35.658428533,
+      "lon": 139.703287762,
+      "name": "渋谷フランセ奥野ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138589841",
+      "lat": 35.659288445,
+      "lon": 139.703151635,
+      "name": "街区楼宇 138589841",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138589844",
+      "lat": 35.658316898,
+      "lon": 139.703247737,
+      "name": "タキザワビル",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138589857",
+      "lat": 35.659296745,
+      "lon": 139.703291059,
+      "name": "街区楼宇 138589857",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138589860",
+      "lat": 35.659253338,
+      "lon": 139.703000999,
+      "name": "りそな銀行",
+      "use": "银行（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594019",
+      "lat": 35.659794039,
+      "lon": 139.703386449,
+      "name": "サカエビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594023",
+      "lat": 35.66101711,
+      "lon": 139.702838827,
+      "name": "街区楼宇 138594023",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_138594024",
+      "lat": 35.66102797,
+      "lon": 139.702606385,
+      "name": "KIビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594053",
+      "lat": 35.659770342,
+      "lon": 139.703218437,
+      "name": "街区楼宇 138594053",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594074",
+      "lat": 35.660056961,
+      "lon": 139.703153206,
+      "name": "街区楼宇 138594074",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594076",
+      "lat": 35.661029337,
+      "lon": 139.702642075,
+      "name": "街区楼宇 138594076",
+      "use": "街头服饰（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_138594078",
+      "lat": 35.661255444,
+      "lon": 139.702434227,
+      "name": "メトロプラザ",
+      "use": "购物中心（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594079",
+      "lat": 35.660080393,
+      "lon": 139.703251697,
+      "name": "街区楼宇 138594079",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594085",
+      "lat": 35.660423345,
+      "lon": 139.702836319,
+      "name": "街区楼宇 138594085",
+      "use": "咖啡店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594088",
+      "lat": 35.66060205,
+      "lon": 139.702540772,
+      "name": "街区楼宇 138594088",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594092",
+      "lat": 35.660924639,
+      "lon": 139.702444789,
+      "name": "街区楼宇 138594092",
+      "use": "共用大堂（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594106",
+      "lat": 35.660416914,
+      "lon": 139.702603526,
+      "name": "街区楼宇 138594106",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594110",
+      "lat": 35.661028029,
+      "lon": 139.702738423,
+      "name": "街区楼宇 138594110",
+      "use": "独立唱片行（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_138594119",
+      "lat": 35.660422734,
+      "lon": 139.702762879,
+      "name": "東口二葉ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594132",
+      "lat": 35.660621764,
+      "lon": 139.702758858,
+      "name": "街区楼宇 138594132",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594134",
+      "lat": 35.660464498,
+      "lon": 139.702933279,
+      "name": "街区楼宇 138594134",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594140",
+      "lat": 35.66014224,
+      "lon": 139.703339531,
+      "name": "街区楼宇 138594140",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138594148",
+      "lat": 35.660762409,
+      "lon": 139.702979864,
+      "name": "レイドアウト渋谷",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138670870",
+      "lat": 35.659814391,
+      "lon": 139.701468639,
+      "name": "街区楼宇 138670870",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138670880",
+      "lat": 35.660937833,
+      "lon": 139.702136874,
+      "name": "街区楼宇 138670880",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138670889",
+      "lat": 35.65953364,
+      "lon": 139.701477347,
+      "name": "街区楼宇 138670889",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138670891",
+      "lat": 35.660152902,
+      "lon": 139.701527614,
+      "name": "街区楼宇 138670891",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_138670896",
+      "lat": 35.661132746,
+      "lon": 139.702141832,
+      "name": "街区楼宇 138670896",
+      "use": "共用大堂（游戏推演）",
+      "side": "west",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_138671597",
+      "lat": 35.661229911,
+      "lon": 139.703033625,
+      "name": "美竹教会",
+      "use": "礼拜堂（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138671601",
+      "lat": 35.661037176,
+      "lon": 139.703109739,
+      "name": "街区楼宇 138671601",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138671602",
+      "lat": 35.661334554,
+      "lon": 139.703004611,
+      "name": "街区楼宇 138671602",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_138910699",
+      "lat": 35.661819116,
+      "lon": 139.702579474,
+      "name": "cocoti",
+      "use": "百货商场（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_1391515604",
+      "lat": 35.661214255,
+      "lon": 139.700006786,
+      "name": "旧西武渋谷店パーキング館",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_1391515605",
+      "lat": 35.661388678,
+      "lon": 139.699708252,
+      "name": "西武渋谷店モヴィーダ館",
+      "use": "零售店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_148780864",
+      "lat": 35.658904969,
+      "lon": 139.698354744,
+      "name": "街区楼宇 148780864",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_154431360",
+      "lat": 35.660388057,
+      "lon": 139.698692127,
+      "name": "街区楼宇 154431360",
+      "use": "街头服饰（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_155538676",
+      "lat": 35.659002358,
+      "lon": 139.700891142,
+      "name": "街区楼宇 155538676",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_155749490",
+      "lat": 35.661238322,
+      "lon": 139.702018115,
+      "name": "街区楼宇 155749490",
+      "use": "试听室（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_155749491",
+      "lat": 35.66132838,
+      "lon": 139.702089262,
+      "name": "街区楼宇 155749491",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_155749492",
+      "lat": 35.659668584,
+      "lon": 139.702029613,
+      "name": "街区楼宇 155749492",
+      "use": "共用大堂（游戏推演）",
+      "side": "west",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_155749494",
+      "lat": 35.661252932,
+      "lon": 139.702447049,
+      "name": "街区楼宇 155749494",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_155749495",
+      "lat": 35.661208941,
+      "lon": 139.702018184,
+      "name": "街区楼宇 155749495",
+      "use": "街头服饰（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_155786802",
+      "lat": 35.660976504,
+      "lon": 139.702444062,
+      "name": "街区楼宇 155786802",
+      "use": "共用大堂（游戏推演）",
+      "side": "east",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_155786803",
+      "lat": 35.660845699,
+      "lon": 139.703185778,
+      "name": "街区楼宇 155786803",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_155797253",
+      "lat": 35.659805402,
+      "lon": 139.702560983,
+      "name": "街区楼宇 155797253",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_155807221",
+      "lat": 35.658893128,
+      "lon": 139.699671631,
+      "name": "街区楼宇 155807221",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_157077427",
+      "lat": 35.658076381,
+      "lon": 139.699580556,
+      "name": "渋谷SEDE",
+      "use": "共用大堂（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_198521346",
+      "lat": 35.661423056,
+      "lon": 139.698163937,
+      "name": "ジュール渋谷",
+      "use": "咖啡店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_451564412",
+      "lat": 35.661656964,
+      "lon": 139.698617841,
+      "name": "渋谷Parco",
+      "use": "购物中心（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_55588118",
+      "lat": 35.657473946,
+      "lon": 139.699989377,
+      "name": "渋谷フクラス",
+      "use": "餐厅（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_55895868",
+      "lat": 35.659768604,
+      "lon": 139.698755061,
+      "name": "Shibuya 109",
+      "use": "购物中心（布局推演）",
+      "side": "north",
+      "source": "mapped",
+      "nodeId": "node_13364057351",
+      "rear": true
+    },
+    {
+      "id": "way_605959622",
+      "lat": 35.660658885,
+      "lon": 139.699810664,
+      "name": "渋谷三葉ビル",
+      "use": "服装店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_60739620",
+      "lat": 35.658441969,
+      "lon": 139.699852538,
+      "name": "渋谷駅前会館(飯島ビル)",
+      "use": "便利店（布局推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_60739633",
+      "lat": 35.659730713,
+      "lon": 139.69924912,
+      "name": "街区楼宇 60739633",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_60739635",
+      "lat": 35.65905423,
+      "lon": 139.69983199,
+      "name": "渋谷駅前ビル",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_617560918",
+      "lat": 35.658005907,
+      "lon": 139.702200072,
+      "name": "渋谷スクランブルスクエア",
+      "use": "商业综合体（游戏推演）",
+      "side": "south",
+      "source": "mapped",
+      "nodeId": "node_14293542232",
+      "rear": false
+    },
+    {
+      "id": "way_623977152",
+      "lat": 35.657558557,
+      "lon": 139.702757561,
+      "name": "渋谷ストリームホール",
+      "use": "共用大堂（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_627697957",
+      "lat": 35.658223347,
+      "lon": 139.697997787,
+      "name": "渋谷警察署車輛保管場所",
+      "use": "停车设施（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_671085515",
+      "lat": 35.659714202,
+      "lon": 139.698906449,
+      "name": "玉久ビル",
+      "use": "街头服饰（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_749184350",
+      "lat": 35.659534665,
+      "lon": 139.701521788,
+      "name": "街区楼宇 749184350",
+      "use": "点心店（布局推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_750988135",
+      "lat": 35.66128622,
+      "lon": 139.703261715,
+      "name": "TOKYU REIT渋谷宮下公園ビル",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_751241770",
+      "lat": 35.660821635,
+      "lon": 139.699353053,
+      "name": "街区楼宇 751241770",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_844691964",
+      "lat": 35.659418567,
+      "lon": 139.699712556,
+      "name": "街区楼宇 844691964",
+      "use": "独立唱片行（游戏推演）",
+      "side": "north",
+      "source": "inferred",
+      "rear": true
+    },
+    {
+      "id": "way_858994286",
+      "lat": 35.657437477,
+      "lon": 139.699851958,
+      "name": "街区楼宇 858994286",
+      "use": "独立唱片行（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_858994297",
+      "lat": 35.65889582,
+      "lon": 139.700614927,
+      "name": "街区楼宇 858994297",
+      "use": "深夜喫茶（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    },
+    {
+      "id": "way_859008488",
+      "lat": 35.657965617,
+      "lon": 139.699837555,
+      "name": "街区楼宇 859008488",
+      "use": "试听室（游戏推演）",
+      "side": "south",
+      "source": "inferred",
+      "rear": false
+    }
+  ],
+  "rejected": [
+    {
+      "id": "way_120105790",
+      "reason": "noPublicLanding"
+    },
+    {
+      "id": "way_120105802",
+      "reason": "noPublicLanding"
+    },
+    {
+      "id": "way_120904111",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_1240452483",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_1240452484",
+      "reason": "noPublicLanding"
+    },
+    {
+      "id": "way_1240452485",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_1333090439",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_1333090440",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_1333409427",
+      "reason": "station_lift"
+    },
+    {
+      "id": "way_1333409442",
+      "reason": "station"
+    },
+    {
+      "id": "way_1335178869",
+      "reason": "station"
+    },
+    {
+      "id": "way_136396901",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136396941",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136397699",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136397700",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136587695",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136587726",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136587769",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136587804",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136587815",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136587829",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136608997",
+      "reason": "noPublicLanding"
+    },
+    {
+      "id": "way_136609000",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136667885",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136667896",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136667900",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136667904",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136690948",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136690950",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136690965",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136691349",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136691350",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136691352",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136691360",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136691364",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136692146",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136692150",
+      "reason": "obstructedApproach"
+    },
+    {
+      "id": "way_136692166",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136692167",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136692176",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136713209",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136713213",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136713216",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136730004",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136730007",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136730010",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136730020",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136730027",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136730028",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136730031",
+      "reason": "noPublicLanding"
+    },
+    {
+      "id": "way_136730035",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136730036",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136730037",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_136730049",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_136730051",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_138567286",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_138567309",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_138589830",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_138594017",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_138594072",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_138594103",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_138594130",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_138670865",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_138670868",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_138670882",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_138670888",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_138670898",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_138671612",
+      "reason": "streetFurniture"
+    },
+    {
+      "id": "way_142438894",
+      "reason": "station"
+    },
+    {
+      "id": "way_142438895",
+      "reason": "station"
+    },
+    {
+      "id": "way_148780539",
+      "reason": "noPublicLanding"
+    },
+    {
+      "id": "way_154429944",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_155749493",
+      "reason": "streetFurniture"
+    },
+    {
+      "id": "way_155807205",
+      "reason": "smoking_screen"
+    },
+    {
+      "id": "way_155807209",
+      "reason": "station"
+    },
+    {
+      "id": "way_155807210",
+      "reason": "station"
+    },
+    {
+      "id": "way_155807211",
+      "reason": "station"
+    },
+    {
+      "id": "way_155807215",
+      "reason": "station"
+    },
+    {
+      "id": "way_201081556",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_204091879",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_327328276",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_355252206",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_521438304",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_551944268",
+      "reason": "noEligibleFront"
+    },
+    {
+      "id": "way_750988134",
+      "reason": "outsidePack"
+    },
+    {
+      "id": "way_904652357",
+      "reason": "rail_station"
+    },
+    {
+      "id": "way_904734439",
+      "reason": "rail_station"
+    }
+  ]
+}

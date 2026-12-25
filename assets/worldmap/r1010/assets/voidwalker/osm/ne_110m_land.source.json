@@ -1,0 +1,12 @@
+{
+  "title": "Natural Earth 1:110m physical land",
+  "version": "4.1.0",
+  "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson",
+  "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+  "attribution": "Made with Natural Earth",
+  "license": "Public domain",
+  "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "crs": "WGS84",
+  "conversion": "Preserve all 127 polygons in file order, including holes and split date-line edges. For each ring drop the repeated final vertex and flatten longitude, latitude pairs quantized by Python round(value * 10000).",
+  "limits": "Coarse fallback for unsurveyed ocean only. Near-shore and small-island classification can be wrong. The 12 km ocean-side caution band is a rendering hint, not an accuracy guarantee. Never use for navigation or to replace mapped observations."
+}

@@ -14,7 +14,7 @@
     
     
     
-    <title>城市地图 · r1009a</title>
+    <title>城市地图 · r1010</title>
 <base href="/assets/worldmap/p7d6a9fe5dc99349f5b8a/">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="same-origin">
@@ -121,20 +121,20 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="/assets/worldmap/r1009a/assets/index-BfPZj6wA.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/vendor-react-BqH9RPIO.js">
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/PlayerProfileModal-BaGeXq0b.js">
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/jinganStreetProps-Bi2eZ5YE.js">
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/companySkillTrace-CSeDst9A.js">
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/vendor-three-D55pVmAh.js">
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/firearmVirtualHandsOverlay-nlz-AaN-.js">
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/realtimeHandDrawnGlb-BR1fyok3.js">
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/companyRenderer-DrjPmF17.js">
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/motionRehearsal-8_gdHRkq.js">
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/combatAudio-CP-P4L64.js">
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/worldMetricScale-CvV_secL.js">
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/groundedLocomotion-C1rUsFcf.js">
-    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1009a/assets/locomotionPersonas-DSWQjZLI.js">
+    <script type="module" crossorigin src="/assets/worldmap/r1010/assets/index-dl0UX6Oa.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/vendor-react-BqH9RPIO.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/PlayerProfileModal-BIWI2dcr.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/jinganStreetProps-Bi2eZ5YE.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/companySkillTrace-CSeDst9A.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/vendor-three-D55pVmAh.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/firearmVirtualHandsOverlay-BJkyHg6_.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/realtimeHandDrawnGlb-DdXdgzoI.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/companyRenderer-BTHQS6eZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/motionRehearsal-ejfKTcXv.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/combatAudio-CP-P4L64.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/worldMetricScale-CvV_secL.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/groundedLocomotion-C1rUsFcf.js">
+    <link rel="modulepreload" crossorigin href="/assets/worldmap/r1010/assets/locomotionPersonas-WqJ113M8.js">
   </head>
   <body>
     <div id="root">
@@ -170,27 +170,28 @@
 </style>
 <div id="walk-tools" aria-label="地图预览">
   <section id="routes" hidden aria-label="街区与版本">
-    <h2>地图测试 · 1009a</h2>
-    <p>地名旁显示当前纬度与经度。大型屋顶按原尺寸绘制，保留可拆天台。</p>
+    <h2>地图测试 · 1010</h2>
+    <p>涩谷 A6b 双楼梯 · 东京与上海跨城地铁</p>
     <nav></nav>
     <small>拖动步行，点「拆件」后可拆街具。切换地点会重置修改，正式存档不受影响。</small>
     <div class="tail"><a id="shops">地图与店铺</a><button type="button" id="refresh-walk">查看最新</button></div>
     <div class="tail"><button type="button" id="pin-walk">复制位置链接</button><a id="compare-walk" hidden>对照上版</a></div>
     <small role="status" id="pin-state"></small>
     <input readonly id="pin-address" hidden aria-label="长按复制位置链接">
-    <small id="version">467bfcb1 · 2026-12-25 02:57 UTC</small>
+    <small id="version">a9ce61b4 · 2026-12-25 03:17 UTC</small>
   </section>
-  <button type="button" id="open-tours" aria-expanded="false" aria-controls="routes"><span>地图</span> 1009a ▴</button>
+  <button type="button" id="open-tours" aria-expanded="false" aria-controls="routes"><span>地图</span> 1010 ▴</button>
 </div>
 <script>
 (()=>{
   const shell=document.querySelector('#walk-tools'),panel=shell.querySelector('#routes'),button=shell.querySelector('#open-tours');
   const path='/assets/worldmap/',landing=location.pathname,stable=location.pathname==='/map-test.html'?'/map-test.html':path+'index.html';
-  const args=new URLSearchParams(location.search);
   const points=[
     ['明治通り支路','路缘与斑马线','35.661019','139.702429'],
     ['明治通り西侧','拆开铸铁井盖','35.661497','139.702117'],
     ['双臂街灯','雨夜与灯影','35.66161488','139.70235548','rain'],
+    ['涩谷站 A6b','走入楼梯 · 跨城地铁','35.6596952','139.7005066','node_1681663861'],
+    ['静安寺 8 号口','上海 · 跨城地铁','31.2241317','121.4447225','node_2613113524'],
     ['涩谷站','八公口 · 交叉口','35.6594821','139.7005723'],
     ['美竹通り','临街橱窗','35.660905','139.704929'],
     ['表参道','青山通交叉口','35.665253','139.7125087'],
@@ -203,43 +204,50 @@
     if(tag!=='anfu'){
       q.set('worldDistrict','gps');q.set('lat',lat);q.set('lon',lon);q.set('streetParts','1');
     }
+    if(tag?.startsWith('node_')){q.set('arrival','metro');q.set('metroExit',tag)}
     if(tag==='rain'){q.set('timePreset','night_rain');q.set('env','night')}
     const a=document.createElement('a');
     a.href=landing+'?'+q;a.textContent=name;
     const small=document.createElement('small');small.textContent=detail;a.appendChild(small);
-    if(args.get('lat')===lat&&args.get('lon')===lon||tag==='anfu'&&!args.has('worldDistrict'))a.setAttribute('aria-current','page');
+    a.dataset.target=tag==='anfu'?'anfu':lat+','+lon;
     nav.appendChild(a);
   }
   for(const ev of ['touchstart','touchmove','touchend','pointerdown','pointermove','pointerup','wheel'])shell.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  const set=open=>{if(open)updateLinks();panel.hidden=!open;button.setAttribute('aria-expanded',String(open));button.lastChild.textContent=open?' 收起 ▾':' 1009a ▴'};
+  const set=open=>{if(open)updateLinks();panel.hidden=!open;button.setAttribute('aria-expanded',String(open));button.lastChild.textContent=open?' 收起 ▾':' 1010 ▴'};
   button.onclick=()=>set(panel.hidden);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
-  panel.querySelector('#shops').href='/assets/worldmap/r1009a/map-hub.html#tokyo-walk';
+  panel.querySelector('#shops').href='/assets/worldmap/r1010/map-hub.html#tokyo-walk';
   const latest=panel.querySelector('#refresh-walk');
   const compare=panel.querySelector('#compare-walk'),pin=panel.querySelector('#pin-walk'),hint=panel.querySelector('#pin-state'),address=panel.querySelector('#pin-address');
-  const previous='r1008b';
+  const previous='r1009a';
   let newest='';
   function here(){
     const debug=window.__VOIDWALKER_GAME_DEBUG__,pos=debug?.realWorldOsm?.reviewPin;
     const q=new URLSearchParams({autostart:'1',scene:'jingan',agentScene:'anfu_iso',hero:'597',mode:'poe3min',map:'6'});
     const current=new URLSearchParams(location.search);
-    for(const k of ['worldDistrict','lat','lon','place','arrival','shopWay','streetParts','streetView','season','timePreset','env']){
+    for(const k of ['worldDistrict','lat','lon','place','arrival','shopWay','metroExit','streetParts','streetView','season','timePreset','env']){
       if(current.has(k))q.set(k,current.get(k));
     }
     if(pos&&Number.isFinite(pos.lat)&&Number.isFinite(pos.lon)){
       q.set('worldDistrict','gps');q.set('lat',pos.lat.toFixed(8));q.set('lon',pos.lon.toFixed(8));
-      for(const key of ['arrival','place','shopWay'])q.delete(key);
+      for(const key of ['arrival','place','shopWay','metroExit'])q.delete(key);
     }
     if(debug?.activeDistrictTimePreset)q.set('timePreset',debug.activeDistrictTimePreset);
     return '?'+q;
   }
   function updateLinks(){
+    const args=new URLSearchParams(location.search);
+    const at=args.has('worldDistrict')?args.get('lat')+','+args.get('lon'):'anfu';
+    for(const link of nav.querySelectorAll('a[data-target]')){
+      if(link.dataset.target===at)link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
     compare.hidden=!previous;
     if(previous)compare.href=path+previous+'/index.html'+here();
     address.hidden=true;hint.textContent='';
   }
   pin.onclick=async()=>{
-    const text=location.origin+'/assets/worldmap/r1009a/index.html'+here();
+    const text=location.origin+'/assets/worldmap/r1010/index.html'+here();
     try{
       await navigator.clipboard.writeText(text);
       hint.textContent='已复制本版链接，重新打开会落在附近的安全位置。';
@@ -254,15 +262,15 @@
       const r=await fetch(path+'version.html?t='+Math.floor(Date.now()/30000),{cache:'no-store'});
       if(!r.ok)return;
       const next=await r.json();
-      if(next.rev!=='r1009a'&&/^r[0-9]+[a-z]*$/.test(next.rev)){
+      if(next.rev!=='r1010'&&/^r[0-9]+[a-z]*$/.test(next.rev)){
         newest=next.rev;
         button.querySelector('span').textContent='新地图';
         latest.textContent='打开 '+next.rev;
-        panel.querySelector('#version').textContent='当前 r1009a · 可更新至 '+next.rev;
+        panel.querySelector('#version').textContent='当前 r1010 · 可更新至 '+next.rev;
       }
     }catch{}
   };
-  if(location.pathname!==path+'r1009a/index.html'||location.search.includes('fresh='))check();
+  if(location.pathname!==path+'r1010/index.html'||location.search.includes('fresh='))check();
   document.addEventListener('visibilitychange',check);setInterval(check,45000);
 })();
 </script>
