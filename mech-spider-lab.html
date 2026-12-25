@@ -315,15 +315,16 @@
     <div class="shell">
       <header class="topbar">
         <div class="brand">
-          <h1>🕷 Voidwalker · 机械怪物模块化生产与手机 GPU 实例化压测台</h1>
+          <h1>🕷 Voidwalker · 机械怪物离线烘焙 (iOS Safari 上线态) × 制作切片对比台</h1>
           <div class="sub">
-            离线紧凑切片条（零首屏 CPU 烘焙）× WebGL2 单 Draw Call 高度深度（Susuki）× 自阴影（Sprite-Stack-Object）× 拆件/材质（Dotta）
+            制作端：参数化平滑法线精灵堆叠 · 上线端：离线去噪 16 向精修图集（1×过绘 / iOS Safari 零 WebGL2 发热）
           </div>
         </div>
         <div class="pill-row">
-          <span class="pill ok" id="pill-backend">后端 <strong>初始化…</strong></span>
-          <span class="pill accent" id="pill-fps">FPS <strong>60</strong> · CPU <strong>0.0ms</strong> · GPU <strong>0.0ms</strong></span>
-          <span class="pill warn" id="pill-gpu">DC <strong>0</strong> · 切片 <strong>0</strong> · 显存 <strong>0KB</strong></span>
+          <button class="btn ok active" id="btn-backend-prebaked" type="button">📱 上线态·离线烘焙 2D (iOS)</button>
+          <button class="btn" id="btn-backend-webgl2" type="button">🛠 制作态·WebGL2 切片</button>
+          <span class="pill accent" id="pill-fps">FPS <strong>60</strong> · CPU <strong>0.0ms</strong> · 绘制 <strong>0.0ms</strong></span>
+          <span class="pill warn" id="pill-gpu">绘制 <strong>0</strong>次 · 省切片 <strong>0</strong></span>
           <a class="btn" href="roster-review.html">← 分类验收台</a>
           <a class="btn ok" href="fallen-arena.html">⚔ 沦陷区割草台</a>
         </div>
@@ -333,7 +334,7 @@
         <!-- LEFT: Interactive 360° Turntable / Live 100-Mech Mobile Benchmark Stage -->
         <section class="card">
           <div class="card-hd">
-            <h2 id="stage-title">样板 C：MECH-SPIDER-01 织网裂穹·六足星蛛（19+ 刚性部件 / 0 骨骼）</h2>
+            <h2 id="stage-title">样板 C：MECH-SPIDER-01 织网裂穹·六足星蛛（25 刚性零件 / 离线去噪精修）</h2>
             <div class="pill-row">
               <button class="btn active" id="btn-mode-showcase" type="button">🔍 单体 360° & 部位破坏</button>
               <button class="btn" id="btn-mode-swarm" type="button">⚔ 手机分级压测 (12–100怪)</button>
@@ -342,13 +343,13 @@
 
           <!-- Showcase Controls -->
           <div class="toolbar" id="bar-showcase">
-            <button class="btn active" data-model="mech_spider_01" type="button">🕷 样板C·六足星蛛 (16.3KB)</button>
-            <button class="btn" data-model="mech_hover_02" type="button">🛸 复验样板2·浮游炮艇 (14.7KB)</button>
+            <button class="btn active" data-model="mech_spider_01" type="button">🕷 样板C·六足星蛛</button>
+            <button class="btn" data-model="mech_hover_02" type="button">🛸 复验样板2·浮游炮艇</button>
             <button class="btn active" id="btn-walk" type="button">🚶 实走零滑步步态</button>
             <button class="btn" id="btn-orbit" type="button">↻ 360° 自动转台</button>
             <button class="btn warn" id="btn-explode" type="button">💥 Dotta 拆件爆炸图</button>
             <button class="btn active" id="btn-ruler" type="button">📏 1.72m 标尺</button>
-            <button class="btn" id="btn-zoom" type="button">🔍 缩放 1.6×</button>
+            <button class="btn" id="btn-zoom" type="button">🔍 整数缩放 2×</button>
             <button class="btn ok" id="btn-reset-unit" type="button">↺ 完整重置</button>
           </div>
 
@@ -367,9 +368,9 @@
 
           <div class="stage-wrap" id="stage-wrap">
             <canvas id="bg-canvas"></canvas>
-            <canvas id="gl-canvas"></canvas>
+            <canvas id="gl-canvas" class="hidden"></canvas>
             <div class="stage-hud-tl">
-              <div class="hud-chip" id="hud-line-1">加载离线切片图集…</div>
+              <div class="hud-chip" id="hud-line-1">加载 iOS Safari 离线烘焙 16 向图集…</div>
               <div class="hud-chip" id="hud-line-2">拖拽画布可 360° 旋转 · 点击机械部位或右侧按钮实测破坏联动</div>
             </div>
             <div class="stage-hud-bl">
@@ -377,7 +378,7 @@
               <div class="hud-chip" id="hud-reuse">阶段3复用度: 共享底座 100% · 切片去重省显存 47%</div>
             </div>
             <div class="loading-overlay" id="loading-overlay">
-              <div>正在加载离线烘焙紧凑切片图集（零首屏 CPU 烘焙）…</div>
+              <div>正在加载离线烘焙 16 向精修图集（iOS Safari 零 CPU 烘焙 / 零毛糙噪点）…</div>
               <div id="loading-detail" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">准备中…</div>
             </div>
           </div>
@@ -405,8 +406,8 @@
                   <div class="v" id="stat-shield-cascade">护盾就绪 · 断件 0</div>
                 </div>
                 <div class="stat-box">
-                  <div class="k">离线包体 / 首屏解码</div>
-                  <div class="v" id="stat-atlas-bytes">16.3KB · 0ms</div>
+                  <div class="k">离线烘焙包体 / 首屏解码</div>
+                  <div class="v" id="stat-atlas-bytes">117KB · 0ms</div>
                 </div>
               </div>
 
@@ -424,21 +425,21 @@
 
           <div class="card">
             <div class="card-hd">
-              <h2>手机防发热架构 & 诚实口径</h2>
-              <span class="pill ok">0px黑边 · L≥50 · ≤15色</span>
+              <h2>iOS Safari 防发热架构 & 诚实口径</h2>
+              <span class="pill ok">0px黑边 · 0孤立点 · L≥62</span>
             </div>
             <div class="panel-body">
               <div class="honest-note">
-                <strong>诚实口径（总指令第十二/十五条）：</strong>本页统计为当前浏览器 WebGL2 实测数据（<code style="font-family:var(--mono);">低配 30fps/24碎片 · 主流 60fps/64碎片 · 桌面 60fps/160碎片</code>），<strong>不替代真实手机真机发热与帧率签收</strong>。所有机械怪均由离线 PNG 切片条驱动，手机零启动体素烘焙。
+                <strong>上线态 vs 制作态分流：</strong>默认开启<strong>「📱 上线态·离线烘焙 2D」</strong>——不启动 WebGL2，直接用 iOS Safari 原生 Metal 2D 合成器贴图（普通小怪 1 次 <code>drawImage</code>、Boss 蜘蛛 ~19 次操作，过绘比实时切片低 <strong>20–30 倍</strong>，且经离线 3 遍净面去噪消除平面毛糙）。顶部可一键切到「🛠 制作态·WebGL2 切片」对照。<strong>注：桌面数据仍不替代真机 iPhone 实测签收。</strong>
               </div>
-              <div class="log-box" id="event-log">[初始化] 等待离线切片图集就绪…</div>
+              <div class="log-box" id="event-log">[初始化] 等待离线烘焙精修图集就绪…</div>
             </div>
           </div>
         </aside>
       </main>
     </div>
 
-    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m2"></script>
+    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m3"></script>
     <script>
       (() => {
         'use strict';
@@ -448,7 +449,7 @@
           return;
         }
 
-        const ASSET_VER = '20261225-m2';
+        const ASSET_VER = '20261225-m3';
         const bgCanvas = document.getElementById('bg-canvas');
         const bgCtx = bgCanvas.getContext('2d');
         const glCanvas = document.getElementById('gl-canvas');
@@ -460,10 +461,14 @@
         document.getElementById('hud-reuse').textContent =
           `阶段3复用度: 共享底座 ${reuseReport.sharedSubsystemsPct}% · 生成器复用 ${reuseReport.generatorReusePct}% · 切片去重省显存 ${reuseReport.sharedSliceDedupSavingsPct}%`;
 
+        let renderBackend = 'prebaked_ios_2d'; // Default shipped mobile mode! ('prebaked_ios_2d' | 'webgl2_slices')
         let glRenderer = null;
-        let usingWebGL2 = false;
-        const loadedAtlases = new Map();
-        const loadedPngKB = new Map();
+        let webgl2Ready = false;
+        let webgl2Loading = false;
+        const prebakedAtlases = new Map();
+        const sliceAtlases = new Map();
+        const loadedBakedKB = new Map();
+        const loadedSliceKB = new Map();
         let atlasLoadMs = 0;
 
         let mode = 'showcase'; // 'showcase' | 'swarm'
@@ -474,13 +479,22 @@
         let explodedTarget = 0;
         let explodedCur = 0;
         let showRuler = true;
-        let zoomShowcase = 1.6;
+        let zoomShowcase = window.innerWidth < 560 ? 1 : 2; // Strictly integer 1x or 2x (Zero-Mixels!)
+        document.getElementById('btn-zoom').textContent = `🔍 整数缩放 ${zoomShowcase}×`;
         let cameraYawRad = 0;
         let hoveredPartId = null;
 
         let fpsSmooth = 60;
-        let lastGpuStats = { backend: 'webgl2', drawCalls: 0, sliceInstancesDrawn: 0, culledMonsters: 0, renderMs: 0, vramBytesEstimate: 0 };
-        let frameAccum = 0;
+        let lastRenderStats = {
+          backend: 'prebaked_ios_2d',
+          drawCalls: 0,
+          drawOps: 0,
+          sliceInstancesDrawn: 0,
+          equivalentSlicesSaved: 0,
+          culledMonsters: 0,
+          renderMs: 0,
+          vramBytesEstimate: 0,
+        };
         let lowPhoneSkip = false;
 
         function pushLog(msg) {
@@ -629,7 +643,10 @@
         function updateSideMetrics() {
           const m = sim.monsters[0];
           const tel = sim.getTelemetry();
-          const pngKB = loadedPngKB.get(currentModelId) ?? 0;
+          const pngKB =
+            renderBackend === 'prebaked_ios_2d'
+              ? (loadedBakedKB.get(currentModelId) ?? 0)
+              : (loadedSliceKB.get(currentModelId) ?? 0);
           document.getElementById('stat-atlas-bytes').textContent = `${pngKB.toFixed(1)}KB · ${atlasLoadMs.toFixed(0)}ms`;
 
           if (mode === 'swarm') {
@@ -637,11 +654,13 @@
               `活跃 ${tel.activeMonsters} (精 ${tel.articulatedCount} + 群 ${tel.swarmLodCount})`;
             document.getElementById('stat-mobility').textContent = `${tel.budget.labelCn}`;
             document.getElementById('stat-core-sensor').textContent = `物理碎片 ${tel.activeDebris}/${tel.budget.maxActivePhysicsDebris} (休眠 ${tel.sleepingDebris})`;
-            document.getElementById('stat-shield-cascade').textContent = `视口裁剪 ${lastGpuStats.culledMonsters} · 击毁 ${tel.totalMonstersDestroyed}`;
+            document.getElementById('stat-shield-cascade').textContent = `视口裁剪 ${lastRenderStats.culledMonsters} · 击毁 ${tel.totalMonstersDestroyed}`;
             document.getElementById('hud-line-1').textContent =
-              `手机分级压测: ${tel.activeMonsters} 怪 (Boss+精英 ${tel.articulatedCount} 实算关节 / 小怪 ${tel.swarmLodCount} 紧凑LOD) · 活动光束 ${tel.activeBeams}`;
+              `手机分级压测: ${tel.activeMonsters} 怪 (Boss+精英 ${tel.articulatedCount} 实算关节 / 小怪 ${tel.swarmLodCount} 1-Quad烘焙) · 活动光束 ${tel.activeBeams}`;
             document.getElementById('hud-foot-lock').textContent =
-              `空间哈希防叠: 活跃 · 远距AI降频: ${tel.budget.farAiTickHz}Hz · 单DrawCall实例化`;
+              renderBackend === 'prebaked_ios_2d'
+                ? `iOS Safari 离线烘焙 2D · 绘制 ${lastRenderStats.drawOps} 次 · 节省 ${lastRenderStats.equivalentSlicesSaved} 切片过绘`
+                : `制作态 WebGL2 切片 · DC ${lastRenderStats.drawCalls} · 切片 ${lastRenderStats.sliceInstancesDrawn}`;
             return;
           }
 
@@ -680,26 +699,30 @@
           bgCtx.fillStyle = '#0e1526';
           bgCtx.fillRect(0, 0, W, H);
 
-          const zoom = mode === 'showcase' ? zoomShowcase : 0.72;
+          const zoom = mode === 'showcase' ? zoomShowcase : 1;
           const camX = 0;
           const camY = 0;
 
-          // Pure 2:1 isometric fallen-urban test floor grid (`Y/X = 0.50`, `1.72m = 112px`)
+          // Pure 2:1 isometric fallen-urban test floor grid (`Y/X = 0.50`, `1.72m = 112px`) — single batched stroke!
           const stepPx = Math.round(LAB.PX_PER_METER * zoom);
           const halfW = W * 0.5;
           const halfH = H * 0.5;
           bgCtx.strokeStyle = 'rgba(62, 86, 134, 0.34)';
           bgCtx.lineWidth = 1;
+          bgCtx.beginPath();
           for (let gx = -12; gx <= 12; gx++) {
             const x = Math.round(halfW + gx * stepPx);
-            bgCtx.beginPath(); bgCtx.moveTo(x, 0); bgCtx.lineTo(x, H); bgCtx.stroke();
+            if (x < 0 || x > W) continue;
+            bgCtx.moveTo(x, 0); bgCtx.lineTo(x, H);
           }
           for (let gy = -14; gy <= 14; gy++) {
             const y = Math.round(halfH + gy * stepPx * LAB.ISO_Y_SQUASH);
-            bgCtx.beginPath(); bgCtx.moveTo(0, y); bgCtx.lineTo(W, y); bgCtx.stroke();
+            if (y < 0 || y > H) continue;
+            bgCtx.moveTo(0, y); bgCtx.lineTo(W, y);
           }
+          bgCtx.stroke();
 
-          // Contact shadows & spider grounded foot-lock rings!
+          // Pre-baked 64x32 crisp pixel-stepped contact shadow sprite (eliminates 100 vector ctx.ellipse() tessellations/frame on iOS Safari!)
           const cosCam = mode === 'showcase' ? Math.cos(cameraYawRad) : 1;
           const sinCam = mode === 'showcase' ? Math.sin(cameraYawRad) : 0;
 
@@ -708,11 +731,20 @@
             const rx = mode === 'showcase' ? m.x * cosCam - m.y * sinCam : m.x;
             const ry = mode === 'showcase' ? m.x * sinCam + m.y * cosCam : m.y;
             const gnd = sim.projectMetersToScreen(rx, ry, 0, camX, camY, W, H, zoom);
+            if (gnd.sx < -120 || gnd.sx > W + 120 || gnd.sy < -120 || gnd.sy > H + 120) continue;
+            const shW = Math.round(m.blueprint.dimensionsM.x * 0.88 * LAB.PX_PER_METER * zoom);
+            const shH = Math.round(shW * LAB.ISO_Y_SQUASH);
+            bgCtx.drawImage(contactShadowSprite, Math.round(gnd.sx - shW * 0.5), Math.round(gnd.sy - shH * 0.5), shW, shH);
+          }
+
+          for (const m of sim.monsters) {
+            if (!m.active || !m.alive) continue;
+            if (!m.shieldActive && !(mode === 'showcase' && m.legs.length > 0)) continue;
+            const rx = mode === 'showcase' ? m.x * cosCam - m.y * sinCam : m.x;
+            const ry = mode === 'showcase' ? m.x * sinCam + m.y * cosCam : m.y;
+            const gnd = sim.projectMetersToScreen(rx, ry, 0, camX, camY, W, H, zoom);
+            if (gnd.sx < -120 || gnd.sx > W + 120 || gnd.sy < -120 || gnd.sy > H + 120) continue;
             const shR = m.blueprint.dimensionsM.x * 0.44 * LAB.PX_PER_METER * zoom;
-            bgCtx.fillStyle = 'rgba(7, 11, 20, 0.54)';
-            bgCtx.beginPath();
-            bgCtx.ellipse(gnd.sx, gnd.sy, shR, shR * LAB.ISO_Y_SQUASH, 0, 0, Math.PI * 2);
-            bgCtx.fill();
 
             // Active directional energy shield arc (shatters instantly when shield_projector breaks!)
             if (m.shieldActive) {
@@ -777,8 +809,8 @@
           // Optional 1.72m = 112px Human Metric Reference Scale Bar (HC-01)
           if (showRuler && mode === 'showcase') {
             const barH = Math.round(LAB.HUMAN_REF_HEIGHT_PX * zoom);
-            const rx = Math.round(W < 520 ? 34 : W * 0.14);
-            const footY = Math.round(Math.max(H * 0.5 + 18 * zoom, barH + 92));
+            const rx = Math.round(W < 520 ? 24 : W * 0.14);
+            const footY = Math.round(Math.max(H * 0.5 + 22 * zoom, barH + (W < 520 ? 112 : 92)));
             const headY = footY - barH;
             bgCtx.strokeStyle = '#ebc477';
             bgCtx.lineWidth = 2;
@@ -796,24 +828,40 @@
             bgCtx.fillText('1.72m (112px) 真人标尺', rx - 10, headY - 8);
           }
 
-          // Software Canvas2D fallback rendering ONLY when WebGL2 is unavailable
-          if (!usingWebGL2 && mode === 'showcase' && sim.monsters[0]) {
+          // Pre-Baked iOS Safari 2D Hardware-Composited Render Path (DEFAULT: zero WebGL2 overdraw, silky-clean planes!)
+          if (renderBackend === 'prebaked_ios_2d') {
+            const pStats = LAB.renderSimPrebakedMobile2D(bgCtx, sim, prebakedAtlases, camX, camY, zoom, {
+              cameraYawOffsetRad: mode === 'showcase' ? cameraYawRad : 0,
+            });
+            lastRenderStats = {
+              backend: 'prebaked_ios_2d',
+              drawCalls: 1,
+              drawOps: pStats.drawOps,
+              sliceInstancesDrawn: pStats.drawOps,
+              equivalentSlicesSaved: pStats.equivalentSlicesSaved,
+              culledMonsters: pStats.culledMonsters,
+              renderMs: pStats.renderMs,
+              vramBytesEstimate: pStats.sheetBytesEstimate,
+            };
+          } else if (!webgl2Ready && mode === 'showcase' && sim.monsters[0]) {
             const m = sim.monsters[0];
-            const atlas = loadedAtlases.get(m.blueprint.modelId);
-            if (atlas) {
+            const atlas = sliceAtlases.get(m.blueprint.modelId);
+            if (atlas && atlas.rgba.byteLength > 0) {
               const t0 = performance.now();
               const sw = Math.min(360, W);
               const sh = Math.min(360, H);
-              const res = LAB.rasterizeMechInstanceSoftware(m, atlas, sw, sh, cameraYawRad, zoomShowcase);
+              const res = LAB.rasterizeMechInstanceSoftware(m, atlas, sw, sh, cameraYawRad, zoom);
               const img = new ImageData(new Uint8ClampedArray(res.rgba), sw, sh);
               const tmp = document.createElement('canvas');
               tmp.width = sw; tmp.height = sh;
               tmp.getContext('2d').putImageData(img, 0, 0);
               bgCtx.drawImage(tmp, Math.round((W - sw) * 0.5), Math.round((H - sh) * 0.5));
-              lastGpuStats = {
+              lastRenderStats = {
                 backend: 'canvas2d_fallback',
                 drawCalls: 1,
+                drawOps: 1,
                 sliceInstancesDrawn: m.parts.length * 14,
+                equivalentSlicesSaved: 0,
                 culledMonsters: 0,
                 renderMs: Number((performance.now() - t0).toFixed(2)),
                 vramBytesEstimate: atlas.rgba.byteLength,
@@ -833,17 +881,59 @@
             sim.spawnShowcaseUnit(currentModelId);
             const m = sim.monsters[0];
             document.getElementById('stage-title').textContent = `${m.blueprint.code} ${m.blueprint.nameCn}（${m.blueprint.roleTitleCn}）`;
+            document.getElementById('hud-line-2').textContent = '拖拽画布可 360° 旋转 · 点击机械部位或右侧按钮实测破坏联动';
             pushLog(`切换单体检视：${m.blueprint.code} ${m.blueprint.nameCn}`);
           } else {
             cameraYawRad = 0;
             sim.spawnSwarmPreset(swarmCount);
-            document.getElementById('stage-title').textContent = `手机分级压测：${swarmCount} 机械怪混编（WebGL2 GPU 实例化单 Draw Call）`;
-            pushLog(`启动 ${swarmCount} 怪混编压测 [${sim.deviceTier}]`);
+            document.getElementById('stage-title').textContent = `手机分级压测：${swarmCount} 机械怪混编（${renderBackend === 'prebaked_ios_2d' ? 'iOS 离线烘焙 2D 低发热' : '制作态 WebGL2 切片'}）`;
+            document.getElementById('hud-line-2').textContent = '小怪 1 次 drawImage 贴图 · Boss/精英独立 19 部件实算关节 · 顶部可一键切制作态对比';
+            pushLog(`启动 ${swarmCount} 怪混编压测 [${sim.deviceTier} · ${renderBackend}]`);
           }
           rebuildSideInspector();
         }
 
+        async function setRenderBackend(nextBackend) {
+          if (nextBackend === 'webgl2_slices') {
+            glCanvas.classList.remove('hidden');
+            resizeCanvases();
+            if (!webgl2Ready && !webgl2Loading) {
+              webgl2Loading = true;
+              pushLog('正在按需加载制作态 WebGL2 切片图集…');
+              try {
+                if (!glRenderer) glRenderer = new LAB.WebGL2MechSliceRenderer(glCanvas);
+                const results = await Promise.all([
+                  loadOfflineSliceAtlas('mech_spider_01'),
+                  loadOfflineSliceAtlas('mech_hover_02'),
+                ]);
+                for (const { atlasObj, img } of results) {
+                  sliceAtlases.set(atlasObj.modelId, atlasObj);
+                  glRenderer.registerModelAtlas(atlasObj, img);
+                }
+                webgl2Ready = true;
+              } catch (e) {
+                pushLog(`WebGL2 不可用：${e && e.message ? e.message : e}`);
+                glCanvas.classList.add('hidden');
+                webgl2Loading = false;
+                return;
+              }
+              webgl2Loading = false;
+            }
+            renderBackend = 'webgl2_slices';
+          } else {
+            renderBackend = 'prebaked_ios_2d';
+            glCanvas.classList.add('hidden');
+          }
+          document.getElementById('btn-backend-prebaked').classList.toggle('active', renderBackend === 'prebaked_ios_2d');
+          document.getElementById('btn-backend-webgl2').classList.toggle('active', renderBackend === 'webgl2_slices');
+          pushLog(renderBackend === 'prebaked_ios_2d'
+            ? '📱 已切回 iOS Safari 离线烘焙 2D 上线态（1×过绘 / 净面去噪）'
+            : '🛠 已切入制作态 WebGL2 实时切片堆叠（用于对比过绘与 360° 审视）');
+        }
+
         // Bind UI controls
+        document.getElementById('btn-backend-prebaked').addEventListener('click', () => void setRenderBackend('prebaked_ios_2d'));
+        document.getElementById('btn-backend-webgl2').addEventListener('click', () => void setRenderBackend('webgl2_slices'));
         document.getElementById('btn-mode-showcase').addEventListener('click', () => switchMode('showcase'));
         document.getElementById('btn-mode-swarm').addEventListener('click', () => switchMode('swarm'));
         document.querySelectorAll('[data-model]').forEach((btn) => {
@@ -876,8 +966,8 @@
           e.currentTarget.classList.toggle('active', showRuler);
         });
         document.getElementById('btn-zoom').addEventListener('click', (e) => {
-          zoomShowcase = zoomShowcase > 1.3 ? 1.0 : 1.6;
-          e.currentTarget.textContent = `🔍 缩放 ${zoomShowcase.toFixed(1)}×`;
+          zoomShowcase = zoomShowcase === 2 ? 1 : 2;
+          e.currentTarget.textContent = `🔍 整数缩放 ${zoomShowcase}×`;
         });
         document.getElementById('btn-reset-unit').addEventListener('click', () => {
           explodedTarget = 0;
@@ -939,12 +1029,22 @@
           }
 
           drawBgAndOverlays();
-          if (usingWebGL2 && glRenderer) {
-            const zoom = mode === 'showcase' ? zoomShowcase : 0.72;
-            lastGpuStats = glRenderer.renderSim(sim, 0, 0, zoom, {
+          if (renderBackend === 'webgl2_slices' && webgl2Ready && glRenderer) {
+            const zoom = mode === 'showcase' ? zoomShowcase : 1;
+            const gs = glRenderer.renderSim(sim, 0, 0, zoom, {
               hoveredPartId: mode === 'showcase' ? hoveredPartId : null,
               cameraYawOffsetRad: mode === 'showcase' ? cameraYawRad : 0,
             });
+            lastRenderStats = {
+              backend: 'webgl2_slices',
+              drawCalls: gs.drawCalls,
+              drawOps: gs.sliceInstancesDrawn,
+              sliceInstancesDrawn: gs.sliceInstancesDrawn,
+              equivalentSlicesSaved: 0,
+              culledMonsters: gs.culledMonsters,
+              renderMs: gs.renderMs,
+              vramBytesEstimate: gs.vramBytesEstimate,
+            };
           }
 
           hudAcc += dt;
@@ -952,15 +1052,69 @@
             hudAcc = 0;
             const tel = sim.getTelemetry();
             document.getElementById('pill-fps').innerHTML =
-              `FPS <strong>${Math.round(fpsSmooth)}</strong> · CPU <strong>${tel.lastStepMs.toFixed(2)}ms</strong> · GPU <strong>${lastGpuStats.renderMs.toFixed(2)}ms</strong>`;
-            document.getElementById('pill-gpu').innerHTML =
-              `DC <strong>${lastGpuStats.drawCalls}</strong> · 切片 <strong>${lastGpuStats.sliceInstancesDrawn}</strong> · 显存 <strong>${Math.round(lastGpuStats.vramBytesEstimate / 1024)}KB</strong>`;
+              `FPS <strong>${Math.round(fpsSmooth)}</strong> · CPU <strong>${tel.lastStepMs.toFixed(2)}ms</strong> · 绘制 <strong>${lastRenderStats.renderMs.toFixed(2)}ms</strong>`;
+            if (renderBackend === 'prebaked_ios_2d') {
+              document.getElementById('pill-gpu').innerHTML =
+                `绘制 <strong>${lastRenderStats.drawOps}</strong>次 · 省切片 <strong>${lastRenderStats.equivalentSlicesSaved}</strong>`;
+            } else {
+              document.getElementById('pill-gpu').innerHTML =
+                `DC <strong>${lastRenderStats.drawCalls}</strong> · 切片 <strong>${lastRenderStats.sliceInstancesDrawn}</strong> · 显存 <strong>${Math.round(lastRenderStats.vramBytesEstimate / 1024)}KB</strong>`;
+            }
             updateSideMetrics();
           }
           requestAnimationFrame(tick);
         }
 
-        async function loadOfflineAtlas(modelId) {
+        const contactShadowSprite = (() => {
+          const c = document.createElement('canvas');
+          c.width = 64;
+          c.height = 32;
+          const sctx = c.getContext('2d');
+          for (let y = 0; y < 32; y++) {
+            const ny = (y + 0.5 - 16) / 14.5;
+            for (let x = 0; x < 64; x++) {
+              const nx = (x + 0.5 - 32) / 30;
+              const r2 = nx * nx + ny * ny;
+              if (r2 <= 0.62) {
+                sctx.fillStyle = 'rgba(7, 11, 20, 0.56)';
+                sctx.fillRect(x, y, 1, 1);
+              } else if (r2 <= 1.0) {
+                sctx.fillStyle = 'rgba(7, 11, 20, 0.28)';
+                sctx.fillRect(x, y, 1, 1);
+              }
+            }
+          }
+          return c;
+        })();
+
+        async function loadOfflinePrebakedAtlas(modelId) {
+          const [manRes, img] = await Promise.all([
+            fetch(`assets/voidwalker/mechs/${modelId}.baked.json?v=${ASSET_VER}`),
+            new Promise((resolve, reject) => {
+              const im = new Image();
+              im.crossOrigin = 'anonymous';
+              im.onload = () => resolve(im);
+              im.onerror = () => reject(new Error(`Failed to load ${modelId}.baked.png`));
+              im.src = `assets/voidwalker/mechs/${modelId}.baked.png?v=${ASSET_VER}`;
+            }),
+          ]);
+          if (!manRes.ok) throw new Error(`HTTP ${manRes.status} loading ${modelId}.baked.json`);
+          const manifest = await manRes.json();
+          const partMap = {};
+          for (const p of manifest.parts) partMap[p.partId] = p;
+          loadedBakedKB.set(modelId, (manifest.bakedPngBytes || 0) / 1024);
+          let gpuImage = img;
+          if (typeof createImageBitmap === 'function') {
+            try {
+              gpuImage = await createImageBitmap(img);
+            } catch {
+              gpuImage = img;
+            }
+          }
+          return { manifest, partMap, image: gpuImage };
+        }
+
+        async function loadOfflineSliceAtlas(modelId) {
           const [manRes, img] = await Promise.all([
             fetch(`assets/voidwalker/mechs/${modelId}.mech.json?v=${ASSET_VER}`),
             new Promise((resolve, reject) => {
@@ -975,8 +1129,7 @@
           const manifest = await manRes.json();
           const partMap = {};
           for (const p of manifest.parts) partMap[p.partId] = p;
-          loadedPngKB.set(modelId, (manifest.slicePngBytes || 0) / 1024);
-
+          loadedSliceKB.set(modelId, (manifest.slicePngBytes || 0) / 1024);
           const atlasObj = {
             modelId: manifest.modelId,
             schemaVersion: manifest.schemaVersion,
@@ -992,17 +1145,19 @@
         }
 
         window.__VW_MECH_SPIDER_LAB__ = {
-          version: 'voidwalker-mech-spider-lab-v1',
+          version: 'voidwalker-mech-spider-lab-v2',
           ready: false,
           getTelemetry() {
             const m = sim.monsters[0];
             return {
               mode,
+              renderBackend,
               currentModelId,
+              zoomShowcase,
               atlasLoadMs: Number(atlasLoadMs.toFixed(1)),
-              usingWebGL2,
+              usingWebGL2: renderBackend === 'webgl2_slices' && webgl2Ready,
               fps: Math.round(fpsSmooth),
-              gpu: lastGpuStats,
+              gpu: lastRenderStats,
               sim: sim.getTelemetry(),
               reuse: reuseReport,
               overflowX: document.documentElement.scrollWidth - window.innerWidth,
@@ -1024,6 +1179,7 @@
             };
           },
           switchMode,
+          setBackend: setRenderBackend,
           setModel(id) {
             currentModelId = id;
             switchMode('showcase');
@@ -1051,42 +1207,19 @@
           const detailEl = document.getElementById('loading-detail');
           const t0 = performance.now();
           try {
-            try {
-              glRenderer = new LAB.WebGL2MechSliceRenderer(glCanvas);
-              usingWebGL2 = true;
-              document.getElementById('pill-backend').innerHTML = '后端 <strong>WebGL2 GPU实例化</strong>';
-            } catch (glErr) {
-              usingWebGL2 = false;
-              document.getElementById('pill-backend').innerHTML = '后端 <strong>Canvas2D回退</strong>';
-              pushLog('WebGL2 不可用，自动降级 Canvas2D 兼容路径');
-            }
-
-            detailEl.textContent = '并行加载离线切片 PNG (16.3KB + 14.7KB)…';
+            detailEl.textContent = '并行加载 iOS Safari 离线烘焙 16 向图集 (117KB + 76KB，不启 WebGL2)…';
             const results = await Promise.all([
-              loadOfflineAtlas('mech_spider_01'),
-              loadOfflineAtlas('mech_hover_02'),
+              loadOfflinePrebakedAtlas('mech_spider_01'),
+              loadOfflinePrebakedAtlas('mech_hover_02'),
             ]);
-
-            for (const { atlasObj, img } of results) {
-              if (!usingWebGL2) {
-                // Only extract raw rgba if Canvas2D software fallback needs it
-                const tmp = document.createElement('canvas');
-                tmp.width = atlasObj.atlasWidth;
-                tmp.height = atlasObj.atlasHeight;
-                const tc = tmp.getContext('2d');
-                tc.drawImage(img, 0, 0);
-                atlasObj.rgba = new Uint8Array(tc.getImageData(0, 0, tmp.width, tmp.height).data);
-              }
-              loadedAtlases.set(atlasObj.modelId, atlasObj);
-              if (usingWebGL2 && glRenderer) {
-                glRenderer.registerModelAtlas(atlasObj, img);
-              }
+            for (const runtime of results) {
+              prebakedAtlases.set(runtime.manifest.modelId, runtime);
             }
 
             atlasLoadMs = performance.now() - t0;
             document.getElementById('loading-overlay').classList.add('hidden');
             switchMode('showcase');
-            pushLog(`离线切片图集加载完成 (${atlasLoadMs.toFixed(1)}ms，零首屏 CPU 烘焙！)`);
+            pushLog(`📱 iOS Safari 离线烘焙 16 向图集加载完成 (${atlasLoadMs.toFixed(1)}ms，零 WebGL2 过绘，已净面去噪！)`);
             window.__VW_MECH_SPIDER_LAB__.ready = true;
             requestAnimationFrame(tick);
           } catch (err) {
