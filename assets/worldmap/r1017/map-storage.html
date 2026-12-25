@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10151b">
+<title>货位与容器 · Voidwalker 地图</title>
+<style>
+:root{color-scheme:dark;--ink:#edf0ee;--soft:#aab7bd;--sea:#8addc8;--gold:#edc088;--stroke:#34424d;--panel:#17212b;--num:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{background:#10151b;color:var(--ink);font:15px/1.6 -apple-system,system-ui,sans-serif;margin:0 auto;padding:20px clamp(14px,4vw,48px) 52px;max-width:1160px}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:4px}
+nav,.row,.title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:0 0 17px;border-bottom:1px solid var(--stroke);font:13px var(--num);letter-spacing:.04em}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.35;margin:23px 0 2px;letter-spacing:.025em}
+h2{font-size:19px;line-height:1.5;margin:2px 0 0}
+small,p,label,summary{color:var(--soft);font-size:13px}
+p{margin:4px 0 12px}
+b{color:var(--gold);font-weight:600}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:#121a22;border:1px solid #465661;border-radius:4px;padding:9px 10px;min-height:42px}
+select,input:not([type=checkbox]){width:100%;display:block;margin-top:4px}
+select,button,summary{cursor:pointer}
+button{font-size:14px;padding:6px 12px;background:#1d3036;color:var(--sea)}
+button:hover{border-color:var(--sea)}
+input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}
+input[type=checkbox]{min-height:0;width:18px;height:18px;vertical-align:-4px;accent-color:var(--sea);margin-left:0}
+.search{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;margin:19px 0}
+main{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid var(--stroke);background:var(--panel)}
+section{padding:20px}
+#study{border-right:1px solid var(--stroke)}
+#code,output,.metric{font-family:var(--num);font-size:13px;color:var(--sea);overflow-wrap:anywhere}
+#stage{position:relative;display:grid;place-items:center;margin:14px 0 5px;height:236px;overflow:hidden;border:1px solid #384856;background-color:#202e39;background-image:linear-gradient(26.565deg,transparent 49%,#34444f 49.5%,#34444f 50.5%,transparent 51%),linear-gradient(-26.565deg,transparent 49%,#34444f 49.5%,#34444f 50.5%,transparent 51%);background-size:64px 32px}
+#stage img{image-rendering:pixelated;object-fit:contain;max-width:97%;max-height:206px}
+#stage small{position:absolute;bottom:6px;left:8px;font:12px var(--num);color:#bbc7cb}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 15px}
+td,th{padding:7px 0;border-bottom:1px solid var(--stroke);text-align:left}
+th{font-weight:400;color:var(--soft)}
+td{text-align:right;font-variant-numeric:tabular-nums}
+#calc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 13px;margin:14px 0}
+#result{border-top:2px solid #5a998d;margin:15px 0;padding-top:12px}
+#total{font-size:30px;letter-spacing:.01em;line-height:1.3;font-weight:650}
+#diagram{width:100%;height:154px}
+#caption{line-height:1.5}
+#list{border-top:1px solid var(--stroke);margin-top:24px;padding-top:16px}
+summary{font-size:15px;color:var(--ink)}
+#raw{margin:16px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:290px;overflow:auto;color:#b3c6c8;font:12px/1.55 var(--num)}
+footer{margin:20px 0;display:flex;flex-wrap:wrap;gap:18px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:720px){
+ body{padding-top:16px}
+ .search{grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+ .search label:first-child{grid-column:1/-1}
+ main{grid-template-columns:1fr}
+ section{padding:15px}
+ #study{border-right:0;border-bottom:1px solid var(--stroke)}
+ #stage{height:173px}
+ #stage img{max-height:145px}
+ .title{gap:4px}
+ h1{margin-top:15px}
+}
+</style>
+<nav><a href="./map-hub.html">← 地图与店铺</a><span>VOIDWALKER　/　01</span></nav>
+<h1>货位与容器</h1>
+<p id="intro">正在读取地图资产规格…</p>
+<div class="search">
+  <label>查找型号<input id="query" type="search" autocomplete="off" placeholder="货架、伞桶、型号或编号"></label>
+  <label>家具型号<select id="models"></select></label>
+  <label>具体位置<select id="bays"></select></label>
+</div>
+<p id="notice" hidden></p>
+<main hidden>
+  <section id="study">
+    <div class="row"><div><h2 id="name"></h2><div id="code"></div></div><button id="flip" type="button">换面 ↔</button></div>
+    <div id="stage"><img id="art" alt=""><span id="fallback" hidden>仅有尺寸记录</span><small id="angle"></small></div>
+    <div class="row"><small id="material"></small><small>宽 × 深 × 高　mm</small></div>
+    <table><tbody id="stats"></tbody></table>
+    <p id="existing"></p><p id="note"></p>
+    <div class="row"><button type="button" id="copy">复制本格参数</button><a id="permalink">本格链接</a></div>
+    <output id="copied"></output>
+  </section>
+  <section>
+    <div class="row"><h2>空位试排</h2><b id="mode"></b></div>
+    <p>填入商品包装外尺寸，含把手和瓶盖。单位为毫米。</p>
+    <div id="calc">
+      <label>宽<input id="w" type="number" inputmode="decimal" min="1" value="180"></label>
+      <label>深<input id="d" type="number" inputmode="decimal" min="1" value="120"></label>
+      <label>高<input id="h" type="number" inputmode="decimal" min="1" value="96"></label>
+      <label>间距<input id="gap" type="number" inputmode="decimal" min="0" value="4"></label>
+      <label>最多叠几层<input id="layers" type="number" inputmode="numeric" min="1" value="3"></label>
+      <label>外形<select id="shape"><option value="box">方盒</option><option value="cylinder">圆柱</option></select></label>
+    </div>
+    <label><input type="checkbox" id="turn" checked>允许水平转 90°</label>
+    <div id="result" aria-live="polite"><div id="total"></div><output id="layout"></output><p id="caption"></p></div>
+    <svg id="diagram" viewBox="0 0 320 154" role="img" aria-label="单层货物摆放俯视图"></svg>
+    <p>按单一朝向整齐摆放。层间直接接触，四周和顶部预留间距。未校核承重，实际摆放前需先移除旧货并确认支撑完好。</p>
+  </section>
+</main>
+<details id="raw" hidden><summary>查看本格 JSON</summary><pre id="data"></pre></details>
+<details id="list"><summary>浏览全部型号</summary><table><tbody id="directory"></tbody></table></details>
+<footer><a href="/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/storage-v1.json">完整规格 JSON</a><a href="/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/storage-fit-v1.js">配货算法 JS</a></footer>
+<script type="module">
+import {fitStorage} from '/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/storage-fit-v1.js';
+const $=id=>document.getElementById(id);
+const asset=async name=>{
+ const response=await fetch('/assets/worldmap/pbb0cf9fa8fa4c3a73c7d/assets/voidwalker/osm/'+name+'.json');
+ if(!response.ok)throw Error('规格暂不可用');
+ return response.json();
+};
+const labels={shelf:'层板',drawer:'抽屉',hanger:'挂位',bin:'料格',vessel:'内腔',planter:'种植槽',mail:'邮袋',tray:'托盘',surface:'台面'};
+const entry={top:'上方',front:'正面','pull-out':'抽开后从上方',hook:'挂杆',service:'取出整盘'};
+const status={geometry:'已核对结构','design-only':'仅设计参考',reserved:'固定占位'};
+const material={metal:'金属',wood:'木材',ceramic:'陶瓷',stone:'石材',leather:'皮革',glass:'玻璃'};
+const names={pot:'花盆',umbrella:'雨伞桶',recycle:'垃圾桶 垃圾筐 回收箱',dryGoods:'货架 商品',careStand:'货架 药妆',deviceStand:'货架 电器',shoeStand:'货架 鞋柜',studyDesk:'抽屉',cashier:'抽屉 现金柜 收银台'};
+const initial=new URL(location.href).searchParams;
+let selected=initial.get('model')||'TYO-RACK-01/3125',cell=initial.get('bay'),models,all,images={},side=0;
+const mm=v=>v?.map(n=>+n.toFixed(1)).join(' × ')||'—';
+function link(id,bay){
+ const url=new URL(location.href);
+ url.search='';url.searchParams.set('model',id);
+ if(bay)url.searchParams.set('bay',bay);
+ return url.href;
+}
+function drawPlan(b,plan,cargo){
+ const svg=$('diagram');
+ svg.toggleAttribute('hidden',!plan?.count);
+ svg.replaceChildren();
+ if(!plan?.count)return;
+ const [w,d]=b.clearMm,[cols,rows]=plan.grid;
+ const scale=Math.min(292/w,131/d);
+ const tag=(kind,attrs)=>{
+   const el=document.createElementNS(svg.namespaceURI,kind);
+   for(const k in attrs)el.setAttribute(k,attrs[k]);
+   svg.append(el);return el;
+ };
+ const shape=(round,x,y,W,D,fill,stroke)=>{
+   const a=160+x*scale,l=70+y*scale;
+   if(round)tag('ellipse',{cx:a,cy:l,rx:W*scale/2,ry:D*scale/2,fill,stroke});
+   else tag('rect',{x:a-W*scale/2,y:l-D*scale/2,width:W*scale,height:D*scale,fill,stroke});
+ };
+ shape(b.shape==='round',0,0,w,d,'#111b25','#8396a3');
+ const [dx,dy]=plan.stepMm;
+ const n=Math.min(cols*rows,plan.count);
+ if(n<=1100)for(let i=0;i<n;i++){
+   const x=(i%cols-(cols-1)/2)*dx,y=(Math.floor(i/cols)-(rows-1)/2)*dy;
+   shape(cargo.shape==='cylinder',x,y,dx-cargo.gapMm,dy-cargo.gapMm,i?'#408676':'#edc088','#121f27');
+ }
+ tag('text',{x:160,y:152,fill:'#abbcc4','text-anchor':'middle','font-size':11}).textContent=n>1100?'数量过多，仅显示范围':'单层俯视　·　下方为正面　·　金色为首件';
+}
+function image(){
+ const m=models[selected],frames=images[m.id];
+ $('flip').hidden=$('art').hidden=!frames;$('fallback').hidden=!!frames;
+ $('angle').textContent=frames?(side?'d29':'d3')+'　/　游戏资产':'';
+ if(frames){
+   const img=$('art');
+   img.alt=m.title;img.onload=()=>{const k=Math.max(1,Math.floor(Math.min(345/img.naturalWidth,192/img.naturalHeight,4)));img.width=k*img.naturalWidth;};
+   img.src='data:image/png;base64,'+frames[side];
+ }
+}
+function update(){
+ const m=models[selected], b=m.bays.find(b=>b.id===cell);
+ const stats=$('stats');
+ stats.replaceChildren();
+ const row=(title,text)=>{
+   const r=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');
+   th.textContent=title;td.textContent=text;r.append(th,td);stats.append(r);
+ };
+ row('整体外尺寸',mm(m.outerMm));
+ if(b){
+   const guide=b.status!=='geometry';
+   row(guide?'参考范围':'分格净空',mm(b.clearMm));
+   row('放入方向',entry[b.entry]+' · '+(b.shape==='round'?'圆形':'矩形'));
+   row(guide?'参考截面':'开口宽 × '+(['front','hook'].includes(b.entry)?'高':'深'),mm(b.openingMm));
+   row('底面高度',b.baseCenterMm[2]+' mm');
+ }
+ if(m.vessel){
+   const v=m.vessel.emptySingleProductLimit;
+   row('原生物品单种上限',m.vessel.geometry.sealed?'土床上 '+v.flower+' 株':'雨伞 '+v.umbrella+' 把 · 易拉罐 '+v.can+' 个');
+ }
+ const ready=b?.status==='geometry';
+ $('mode').textContent=b?status[b.status]:'未定义内腔';
+ $('note').textContent=m.notes.join(' ');
+ $('existing').textContent=b?.stock.length?'原有内容　'+b.stock.join('、'):'';
+ $('permalink').href=link(selected,cell);
+ $('copied').textContent='';
+ const cargo={sizeMm:['w','d','h'].map(id=>$(id).valueAsNumber),allowTurn:$('turn').checked,
+   shape:$('shape').value,gapMm:$('gap').valueAsNumber,stackLimit:$('layers').valueAsNumber,
+   kind:b?.kind==='hanger'?'hanger':b?.kind==='planter'?'plant':'goods'};
+ let plan;
+ if(ready)try{
+   if(Math.min(...cargo.sizeMm)<1)throw Error();
+   plan=fitStorage(b,cargo);
+ }catch{}
+ $('total').textContent=!ready?'暂不可配货':!plan?'请检查输入':plan.count?plan.count.toLocaleString()+' 件':'放不下';
+ $('layout').textContent=plan?.count?plan.grid.join(' × ')+'　'+(plan.turn?'转 90°':'原方向'):'';
+ $('caption').textContent=!ready?'暂时只能参考外观和已记录的尺寸。':!plan?'尺寸须至少 1 毫米，圆柱宽深相等，层数为正整数。':plan.count?
+   (b.kind==='hanger'?'按含挂钩的包络尺寸计算。':b.kind==='planter'?'只计算根团，不含枝叶。':m.vessel?'仅算完全收纳的物件。露出筒外的伞按原生物品上限。':'按空格计算，每排件数 × 排数 × 层数。'):
+   ({opening:'无法通过开口。',clearance:'净空不足，请减小货物或间距。',load:'超过承重。',usage:'用途不匹配。'})[plan.reason];
+ $('data').textContent=JSON.stringify({schema:1,unit:'mm',modelId:m.id,outerMm:m.outerMm,
+  partOrder:m.partOrder,bay:b??null,vessel:m.vessel,notes:m.notes,emptyBayPlan:plan?{cargo,plan}:null},null,2);
+ drawPlan(b,plan,cargo);
+}
+function select(){
+ const m=models[selected];
+ $('code').textContent=m.id;$('name').textContent=m.title;
+ $('material').textContent=(material[m.material]||m.material)+' · '+m.bays.length+' 格';
+ const bays=$('bays');bays.replaceChildren();
+ for(const [i,b] of m.bays.entries())bays.add(new Option(labels[b.kind]+' '+(i+1)+' · '+b.id,b.id));
+ bays.disabled=!m.bays.length;
+ if(!m.bays.length)bays.add(new Option('仅外框',''));
+ if(m.bays.some(b=>b.id===cell))bays.value=cell;
+ cell=bays.value;side=0;image();update();
+ history.replaceState(null,'',link(selected,cell));
+}
+function filter(){
+ const q=$('query').value.trim().toLowerCase();
+ const found=all.filter(m=>[m.title,m.id,m.kind,names[m.kind],...m.bays.map(b=>labels[b.kind])].join(' ').toLowerCase().includes(q));
+ $('models').replaceChildren();$('bays').replaceChildren();
+ document.querySelector('main').hidden=$('raw').hidden=!found.length;
+ $('notice').hidden=!!found.length;
+ if(!found.length){$('notice').textContent='没有符合的型号，试试货架、抽屉或花盆。';return;}
+ for(const m of found)$('models').add(new Option(m.title+' · '+m.id,m.id));
+ if(!found.some(m=>m.id===selected))selected=found[0].id;
+ $('models').value=selected;select();
+}
+try{
+ const data=await asset('storage-v1');models=data.models;all=Object.values(models);
+ const s=data.summary;
+ $('intro').textContent=s.models+' 个型号　/　'+s.bays+' 个分格　/　'+s.geometry+' 格可试排';
+ for(const m of all){
+   const row=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td'),a=document.createElement('a');
+   a.textContent=m.title;a.href=link(m.id);th.append(a);td.textContent=m.id;row.append(th,td);$('directory').append(row);
+ }
+ $('models').onchange=()=>{selected=$('models').value;cell=null;select()};
+ $('bays').onchange=()=>{cell=$('bays').value;update();history.replaceState(null,'',link(selected,cell))};
+ $('query').oninput=filter;$('calc').oninput=$('turn').onchange=update;
+ $('flip').onclick=()=>{side=1-side;image()};
+ $('copy').onclick=async()=>{
+   try{await navigator.clipboard.writeText($('data').textContent);$('copied').textContent='已复制参数和本次试排。'}
+   catch{$('raw').open=true;$('data').scrollIntoView();$('copied').textContent='可长按下方参数复制。'}
+ };
+ filter();
+ try{images=await asset('storage-images-v1');image()}catch{$('fallback').textContent='预览图暂不可用，参数仍可查阅。'}
+}catch(e){$('intro').textContent='未能读取完整索引。请刷新重试。';console.error(e)}
+</script>
+</html>
