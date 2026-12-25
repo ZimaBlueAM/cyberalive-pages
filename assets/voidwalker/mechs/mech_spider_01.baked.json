@@ -3,7 +3,7 @@
   "modelId": "mech_spider_01",
   "code": "MECH-SPIDER-01",
   "bakedPngFile": "mech_spider_01.baked.png",
-  "bakedPngBytes": 256819,
+  "bakedPngBytes": 259838,
   "sheetWidth": 2208,
   "sheetHeight": 2004,
   "dirCount": 32,
@@ -220,6 +220,6 @@
     "minLuma": 63.3,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 75293
+    "strayPlanePixelsCleaned": 111217
   }
 }

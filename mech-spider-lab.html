@@ -368,8 +368,8 @@
     <div class="shell">
       <header class="topbar">
         <div class="brand">
-          <h1>⚔ Voidwalker · 异形机械女皇 Boss 系列 × 32向曲面柔和离线底座验收台</h1>
-          <div class="sub">最新交付 Boss #4「深渊灯笼鮟鱇·拟态诱饵巨口舰」(零蜘蛛腿浮空巨鱼 + 巨口前倒悬人形诱饵 + 7件飞鳍涡流连击) · 全 16 款 32 向曲面柔和</div>
+          <h1>⚔ Voidwalker · 异形机械女皇 Boss 系列 × 32向圆润像素离线底座验收台</h1>
+          <div class="sub">最新交付 Boss #5「巨肢圣偶·白瓷金骸四肢改造体」(仅留正姿躯干 + 巨型白瓷机械双臂巨爪与巨胫 + 6件脱体飞肢) · 全 17 款升级 3D 连续平滑圆润像素</div>
         </div>
         <div class="nav-links">
           <button class="btn ok active" id="btn-backend-prebaked" type="button">📱 上线态·32向烘焙 2D (iOS)</button>
@@ -380,7 +380,7 @@
         </div>
       </header>
 
-      <!-- POE Attack Category Tabs & 16-Enemy Roster Selector -->
+      <!-- POE Attack Category Tabs & 17-Enemy Roster Selector -->
       <section class="roster-card" id="roster-card">
         <div class="cat-tabs" id="cat-tabs"></div>
         <div class="enemy-strip" id="enemy-strip"></div>
@@ -390,10 +390,10 @@
         <!-- LEFT: Interactive Stage -->
         <section class="card">
           <div class="card-hd">
-            <h2 id="stage-title">MECH-ANGLER-16 深渊灯笼鮟鱇·拟态诱饵巨口舰</h2>
+            <h2 id="stage-title">MECH-SERAPH-17 巨肢圣偶·白瓷金骸四肢改造体</h2>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button class="btn active" id="btn-mode-showcase" type="button">🔍 单体 32向 & 部位破坏</button>
-              <button class="btn" id="btn-mode-swarm" type="button">⚔ 16型混编 100 怪压测</button>
+              <button class="btn" id="btn-mode-swarm" type="button">⚔ 17型混编 100 怪压测</button>
             </div>
           </div>
 
@@ -411,13 +411,13 @@
 
           <!-- Modular Real Female Beauty Upper-Body Swapper (Plug-in Expression Layer on Sprite-Stacked Mechanical Base) -->
           <div class="beauty-bar" id="bar-beauty-swap">
-            <span class="beauty-bar-label">💃 上半身装饰槽（支持正坐 / 倒悬诱饵 · 后续直接替换更好半身）：</span>
+            <span class="beauty-bar-label">💃 躯干/半身装饰槽（支持仅留躯干四肢改造 / 正坐 / 倒悬诱饵 · 后续可替换）：</span>
             <div style="display:flex;flex-wrap:wrap;gap:5px;" id="beauty-swap-buttons"></div>
           </div>
 
           <!-- Swarm Mobile Benchmark Controls -->
           <div class="toolbar hidden" id="bar-swarm">
-            <button class="btn" data-swarm="16" type="button">16 怪 (全16型各1)</button>
+            <button class="btn" data-swarm="17" type="button">17 怪 (全17型各1)</button>
             <button class="btn" data-swarm="32" type="button">32 怪</button>
             <button class="btn" data-swarm="64" type="button">64 怪</button>
             <button class="btn active" data-swarm="100" type="button">100 怪 (1Boss+9精英+90小怪)</button>
@@ -493,16 +493,16 @@
             </div>
             <div class="panel-body">
               <div class="honest-note">
-                <strong>32 角度曲面柔和烘焙 × 腰部前后双层包覆（零穿模）：</strong>全 16 款机械底座已升级为 <strong>3D 高斯连续曲面法线 + 2×2 子像素超采样 + Voidwalker Dot-E 像素曲面柔和（5-Pass 阶梯圆化与无黑边手绘 AA）</strong>，消除平面斑马纹与锯齿棱角；32 角度（11.25°/档）单图严格 ≤ 4096×4096。女皇腰部/倒悬诱饵槽拆分为「后半深槽」与「前半包覆唇甲」，360° 零穿模；当前默认关闭占位特效。<strong>桌面/无头数据不替代真机 iPhone 实测签收。</strong>
+                <strong>3D 连续平滑曲面 + 7-Pass 圆润像素烘焙 × 躯干/半身前后双层零穿模：</strong>全 17 款机械底座已全局升级为 <strong>3D 分离高斯连续等值面 + `dz=0.5` 子层三线性插值 + 7-Pass 圆润像素轮廓修角与柔和色阶 AA</strong>，大幅消除体素台阶棱角与斑马纹；32 角度（11.25°/档）单图严格 ≤ 4096×4096；默认关闭占位特效。<strong>桌面/无头数据不替代真机 iPhone 实测签收。</strong>
               </div>
-              <div class="log-box" id="event-log">[初始化] 准备按需加载 32 向曲面柔和机械底座离线图集…</div>
+              <div class="log-box" id="event-log">[初始化] 准备按需加载 32 向圆润像素机械底座离线图集…</div>
             </div>
           </div>
         </aside>
       </main>
     </div>
 
-    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m13"></script>
+    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m15"></script>
     <script>
       (() => {
         'use strict';
@@ -512,7 +512,7 @@
           return;
         }
 
-        const ASSET_VER = '20261225-m13';
+        const ASSET_VER = '20261225-m15';
         const ALL_BLUEPRINTS = LAB.MECH_MONSTER_BLUEPRINTS;
         const CATEGORY_LIST = LAB.MECH_ATTACK_CATEGORY_LIST;
         const CAT_MAP = new Map(CATEGORY_LIST.map((c) => [c.id, c]));
@@ -544,12 +544,12 @@
         let activeCategory = 'all';
         let mode = 'showcase';
         const urlParams = new URLSearchParams(window.location.search);
-        let currentModelId = 'abyssal_angler_boss';
+        let currentModelId = 'colossus_limb_seraph_boss';
         if (urlParams.get('model') && LAB.MECH_BLUEPRINT_BY_ID.has(urlParams.get('model'))) {
           currentModelId = urlParams.get('model');
         }
         const initialBp = LAB.MECH_BLUEPRINT_BY_ID.get(currentModelId);
-        let activeBustId = urlParams.get('bust') || (initialBp && initialBp.beautyGraft ? initialBp.beautyGraft.defaultBustId : 'bust_esper_271');
+        let activeBustId = urlParams.get('bust') || (initialBp && initialBp.beautyGraft ? initialBp.beautyGraft.defaultBustId : 'bust_velvet_278');
         let swarmCount = 100;
         let autoDemoSkills = true;
         let showcaseWalk = true;
@@ -570,6 +570,7 @@
           const m = sim.monsters[0];
           if (!m) return -0.25;
           if (m.blueprint.dimensionsM.z > 3.0) return -2.05;
+          if (m.blueprint.modelId === 'colossus_limb_seraph_boss') return -2.28;
           return m.blueprint.dimensionsM.z > 2.2 ? -1.68 : -0.25;
         }
 
@@ -1633,7 +1634,7 @@
           } else {
             cameraYawRad = 0;
             document.getElementById('loading-overlay').classList.remove('hidden');
-            document.getElementById('loading-detail').textContent = '并行加载全部 16 款 32向离线烘焙机械底座图集…';
+            document.getElementById('loading-detail').textContent = '并行加载全部 17 款 32向离线烘焙机械底座图集…';
             await Promise.all([ensureAllPrebakedLoaded(), loadBeautyBustCatalog().then(() => ensureBeautyBustLoaded(activeBustId === 'none' ? 'bust_oiran_220' : activeBustId))]);
             if (renderBackend === 'webgl2_slices') {
               await Promise.all(ALL_BLUEPRINTS.map((bp) => ensureSliceLoaded(bp.modelId)));

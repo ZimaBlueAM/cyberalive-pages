@@ -3,7 +3,7 @@
   "modelId": "mech_crusher_09",
   "code": "MECH-CRUSHER-09",
   "bakedPngFile": "mech_crusher_09.baked.png",
-  "bakedPngBytes": 162324,
+  "bakedPngBytes": 164634,
   "sheetWidth": 1952,
   "sheetHeight": 1746,
   "dirCount": 32,
@@ -166,6 +166,6 @@
     "minLuma": 68.1,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 31600
+    "strayPlanePixelsCleaned": 50095
   }
 }

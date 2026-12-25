@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "colossus_limb_seraph_boss",
+  "code": "MECH-SERAPH-17",
+  "bakedPngFile": "colossus_limb_seraph_boss.baked.png",
+  "bakedPngBytes": 444302,
+  "sheetWidth": 2688,
+  "sheetHeight": 3510,
+  "dirCount": 32,
+  "dirsPerRow": 16,
+  "palette15": [
+    [
+      54,
+      48,
+      72
+    ],
+    [
+      124,
+      134,
+      160
+    ],
+    [
+      198,
+      206,
+      224
+    ],
+    [
+      246,
+      248,
+      254
+    ],
+    [
+      150,
+      106,
+      84
+    ],
+    [
+      206,
+      158,
+      124
+    ],
+    [
+      248,
+      214,
+      178
+    ],
+    [
+      58,
+      52,
+      78
+    ],
+    [
+      90,
+      82,
+      118
+    ],
+    [
+      132,
+      122,
+      168
+    ],
+    [
+      66,
+      64,
+      78
+    ],
+    [
+      98,
+      96,
+      114
+    ],
+    [
+      222,
+      72,
+      124
+    ],
+    [
+      255,
+      118,
+      168
+    ],
+    [
+      255,
+      232,
+      244
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 67,
+      "cellH": 72,
+      "pivotX": 33,
+      "pivotY": 54,
+      "intactY": 0,
+      "scrapY": -1,
+      "frontOverlayY": 144
+    },
+    {
+      "partId": "pelvis_guard",
+      "cellW": 42,
+      "cellH": 49,
+      "pivotX": 21,
+      "pivotY": 37,
+      "intactY": 288,
+      "scrapY": 386
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 30,
+      "cellH": 35,
+      "pivotX": 15,
+      "pivotY": 26,
+      "intactY": 484,
+      "scrapY": 554
+    },
+    {
+      "partId": "spine_pack",
+      "cellW": 65,
+      "cellH": 79,
+      "pivotX": 32,
+      "pivotY": 61,
+      "intactY": 624,
+      "scrapY": -1
+    },
+    {
+      "partId": "pauldron_l",
+      "cellW": 53,
+      "cellH": 63,
+      "pivotX": 26,
+      "pivotY": 48,
+      "intactY": 782,
+      "scrapY": -1
+    },
+    {
+      "partId": "pauldron_r",
+      "cellW": 53,
+      "cellH": 63,
+      "pivotX": 26,
+      "pivotY": 48,
+      "intactY": 782,
+      "scrapY": -1
+    },
+    {
+      "partId": "gauntlet_l",
+      "cellW": 61,
+      "cellH": 83,
+      "pivotX": 30,
+      "pivotY": 66,
+      "intactY": 908,
+      "scrapY": 1074
+    },
+    {
+      "partId": "gauntlet_r",
+      "cellW": 61,
+      "cellH": 83,
+      "pivotX": 30,
+      "pivotY": 66,
+      "intactY": 908,
+      "scrapY": 1074
+    },
+    {
+      "partId": "giant_hand_l",
+      "cellW": 63,
+      "cellH": 74,
+      "pivotX": 31,
+      "pivotY": 57,
+      "intactY": 1240,
+      "scrapY": 1388
+    },
+    {
+      "partId": "giant_hand_r",
+      "cellW": 63,
+      "cellH": 74,
+      "pivotX": 31,
+      "pivotY": 57,
+      "intactY": 1536,
+      "scrapY": 1684
+    },
+    {
+      "partId": "thigh_l",
+      "cellW": 53,
+      "cellH": 71,
+      "pivotX": 26,
+      "pivotY": 56,
+      "intactY": 1832,
+      "scrapY": -1
+    },
+    {
+      "partId": "thigh_r",
+      "cellW": 53,
+      "cellH": 71,
+      "pivotX": 26,
+      "pivotY": 56,
+      "intactY": 1832,
+      "scrapY": -1
+    },
+    {
+      "partId": "greave_l",
+      "cellW": 64,
+      "cellH": 90,
+      "pivotX": 32,
+      "pivotY": 73,
+      "intactY": 1974,
+      "scrapY": 2154
+    },
+    {
+      "partId": "greave_r",
+      "cellW": 64,
+      "cellH": 90,
+      "pivotX": 32,
+      "pivotY": 73,
+      "intactY": 1974,
+      "scrapY": 2154
+    }
+  ],
+  "swarm": {
+    "cellW": 168,
+    "cellH": 196,
+    "pivotX": 84,
+    "pivotY": 162,
+    "stateY": [
+      2334,
+      2726,
+      3118
+    ]
+  },
+  "audit": {
+    "uniqueColors": 11,
+    "minLuma": 66.2,
+    "deadBlackPx": 0,
+    "orphanSpecklePx": 0,
+    "strayPlanePixelsCleaned": 156892
+  }
+}

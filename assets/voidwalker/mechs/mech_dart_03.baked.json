@@ -3,7 +3,7 @@
   "modelId": "mech_dart_03",
   "code": "MECH-DART-03",
   "bakedPngFile": "mech_dart_03.baked.png",
-  "bakedPngBytes": 83872,
+  "bakedPngBytes": 83905,
   "sheetWidth": 1664,
   "sheetHeight": 1484,
   "dirCount": 32,
@@ -157,6 +157,6 @@
     "minLuma": 63.8,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 16021
+    "strayPlanePixelsCleaned": 25383
   }
 }

@@ -3,7 +3,7 @@
   "modelId": "mech_prism_05",
   "code": "MECH-PRISM-05",
   "bakedPngFile": "mech_prism_05.baked.png",
-  "bakedPngBytes": 113141,
+  "bakedPngBytes": 112694,
   "sheetWidth": 1584,
   "sheetHeight": 1690,
   "dirCount": 32,
@@ -157,6 +157,6 @@
     "minLuma": 66,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 18263
+    "strayPlanePixelsCleaned": 26712
   }
 }

@@ -3,7 +3,7 @@
   "modelId": "mech_hover_02",
   "code": "MECH-HOVER-02",
   "bakedPngFile": "mech_hover_02.baked.png",
-  "bakedPngBytes": 167443,
+  "bakedPngBytes": 170009,
   "sheetWidth": 1952,
   "sheetHeight": 2102,
   "dirCount": 32,
@@ -184,6 +184,6 @@
     "minLuma": 62.9,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 40734
+    "strayPlanePixelsCleaned": 64776
   }
 }

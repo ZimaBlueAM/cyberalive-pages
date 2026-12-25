@@ -3,7 +3,7 @@
   "modelId": "mech_seismic_12",
   "code": "MECH-SEISMIC-12",
   "bakedPngFile": "mech_seismic_12.baked.png",
-  "bakedPngBytes": 129099,
+  "bakedPngBytes": 131498,
   "sheetWidth": 1840,
   "sheetHeight": 1814,
   "dirCount": 32,
@@ -148,6 +148,6 @@
     "minLuma": 67.7,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 26551
+    "strayPlanePixelsCleaned": 45404
   }
 }

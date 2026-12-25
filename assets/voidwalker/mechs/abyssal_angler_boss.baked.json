@@ -3,7 +3,7 @@
   "modelId": "abyssal_angler_boss",
   "code": "MECH-ANGLER-16",
   "bakedPngFile": "abyssal_angler_boss.baked.png",
-  "bakedPngBytes": 389360,
+  "bakedPngBytes": 388870,
   "sheetWidth": 2688,
   "sheetHeight": 3562,
   "dirCount": 32,
@@ -275,6 +275,6 @@
     "minLuma": 64.2,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 70119
+    "strayPlanePixelsCleaned": 105904
   }
 }

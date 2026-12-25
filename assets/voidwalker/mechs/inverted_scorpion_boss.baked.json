@@ -3,7 +3,7 @@
   "modelId": "inverted_scorpion_boss",
   "code": "MECH-SCORPION-15",
   "bakedPngFile": "inverted_scorpion_boss.baked.png",
-  "bakedPngBytes": 491533,
+  "bakedPngBytes": 497873,
   "sheetWidth": 2688,
   "sheetHeight": 2938,
   "dirCount": 32,
@@ -302,6 +302,6 @@
     "minLuma": 69,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 112873
+    "strayPlanePixelsCleaned": 170731
   }
 }

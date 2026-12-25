@@ -3,7 +3,7 @@
   "modelId": "obsidian_arachne_boss",
   "code": "MECH-ARACHNE-14",
   "bakedPngFile": "obsidian_arachne_boss.baked.png",
-  "bakedPngBytes": 479058,
+  "bakedPngBytes": 484625,
   "sheetWidth": 2688,
   "sheetHeight": 3330,
   "dirCount": 32,
@@ -230,6 +230,6 @@
     "minLuma": 60.6,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 127298
+    "strayPlanePixelsCleaned": 190272
   }
 }
