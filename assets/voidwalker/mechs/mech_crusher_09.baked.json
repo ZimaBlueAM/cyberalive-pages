@@ -3,10 +3,11 @@
   "modelId": "mech_crusher_09",
   "code": "MECH-CRUSHER-09",
   "bakedPngFile": "mech_crusher_09.baked.png",
-  "bakedPngBytes": 79942,
+  "bakedPngBytes": 158634,
   "sheetWidth": 1952,
-  "sheetHeight": 873,
-  "dirCount": 16,
+  "sheetHeight": 1746,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       50,
@@ -100,8 +101,8 @@
       "cellH": 35,
       "pivotX": 15,
       "pivotY": 26,
-      "intactY": 63,
-      "scrapY": 98
+      "intactY": 126,
+      "scrapY": 196
     },
     {
       "partId": "dorsal_armor",
@@ -109,8 +110,8 @@
       "cellH": 43,
       "pivotX": 22,
       "pivotY": 30,
-      "intactY": 133,
-      "scrapY": 176
+      "intactY": 266,
+      "scrapY": 352
     },
     {
       "partId": "attack_turret",
@@ -118,8 +119,8 @@
       "cellH": 48,
       "pivotX": 24,
       "pivotY": 35,
-      "intactY": 219,
-      "scrapY": 267
+      "intactY": 438,
+      "scrapY": 534
     },
     {
       "partId": "hammer_arm_left",
@@ -127,8 +128,8 @@
       "cellH": 48,
       "pivotX": 24,
       "pivotY": 35,
-      "intactY": 219,
-      "scrapY": 267
+      "intactY": 438,
+      "scrapY": 534
     },
     {
       "partId": "leg_l_foot",
@@ -136,8 +137,8 @@
       "cellH": 27,
       "pivotX": 14,
       "pivotY": 18,
-      "intactY": 315,
-      "scrapY": 342
+      "intactY": 630,
+      "scrapY": 684
     },
     {
       "partId": "leg_r_foot",
@@ -145,8 +146,8 @@
       "cellH": 27,
       "pivotX": 14,
       "pivotY": 18,
-      "intactY": 315,
-      "scrapY": 342
+      "intactY": 630,
+      "scrapY": 684
     }
   ],
   "swarm": {
@@ -155,9 +156,9 @@
     "pivotX": 61,
     "pivotY": 143,
     "stateY": [
-      369,
-      537,
-      705
+      738,
+      1074,
+      1410
     ]
   },
   "audit": {
@@ -165,6 +166,6 @@
     "minLuma": 68.1,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 4020
+    "strayPlanePixelsCleaned": 7968
   }
 }

@@ -3,10 +3,11 @@
   "modelId": "mech_claw_10",
   "code": "MECH-CLAW-10",
   "bakedPngFile": "mech_claw_10.baked.png",
-  "bakedPngBytes": 79349,
+  "bakedPngBytes": 155920,
   "sheetWidth": 1856,
-  "sheetHeight": 816,
-  "dirCount": 16,
+  "sheetHeight": 1632,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       44,
@@ -100,8 +101,8 @@
       "cellH": 30,
       "pivotX": 13,
       "pivotY": 22,
-      "intactY": 51,
-      "scrapY": 81
+      "intactY": 102,
+      "scrapY": 162
     },
     {
       "partId": "dorsal_armor",
@@ -109,8 +110,8 @@
       "cellH": 41,
       "pivotX": 26,
       "pivotY": 26,
-      "intactY": 111,
-      "scrapY": 152
+      "intactY": 222,
+      "scrapY": 304
     },
     {
       "partId": "attack_turret",
@@ -118,8 +119,8 @@
       "cellH": 41,
       "pivotX": 22,
       "pivotY": 28,
-      "intactY": 193,
-      "scrapY": 234
+      "intactY": 386,
+      "scrapY": 468
     },
     {
       "partId": "scythe_left",
@@ -127,8 +128,8 @@
       "cellH": 41,
       "pivotX": 22,
       "pivotY": 28,
-      "intactY": 275,
-      "scrapY": 316
+      "intactY": 550,
+      "scrapY": 632
     },
     {
       "partId": "leg_fl_foot",
@@ -136,8 +137,8 @@
       "cellH": 21,
       "pivotX": 10,
       "pivotY": 14,
-      "intactY": 357,
-      "scrapY": 378
+      "intactY": 714,
+      "scrapY": 756
     },
     {
       "partId": "leg_rl_foot",
@@ -145,8 +146,8 @@
       "cellH": 21,
       "pivotX": 10,
       "pivotY": 14,
-      "intactY": 357,
-      "scrapY": 378
+      "intactY": 714,
+      "scrapY": 756
     },
     {
       "partId": "leg_fr_foot",
@@ -154,8 +155,8 @@
       "cellH": 21,
       "pivotX": 10,
       "pivotY": 14,
-      "intactY": 357,
-      "scrapY": 378
+      "intactY": 714,
+      "scrapY": 756
     },
     {
       "partId": "leg_rr_foot",
@@ -163,8 +164,8 @@
       "cellH": 21,
       "pivotX": 10,
       "pivotY": 14,
-      "intactY": 357,
-      "scrapY": 378
+      "intactY": 714,
+      "scrapY": 756
     }
   ],
   "swarm": {
@@ -173,9 +174,9 @@
     "pivotX": 58,
     "pivotY": 110,
     "stateY": [
-      399,
-      538,
-      677
+      798,
+      1076,
+      1354
     ]
   },
   "audit": {
@@ -183,6 +184,6 @@
     "minLuma": 63.6,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 5783
+    "strayPlanePixelsCleaned": 11847
   }
 }

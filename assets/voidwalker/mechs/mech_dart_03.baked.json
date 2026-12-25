@@ -3,10 +3,11 @@
   "modelId": "mech_dart_03",
   "code": "MECH-DART-03",
   "bakedPngFile": "mech_dart_03.baked.png",
-  "bakedPngBytes": 43765,
+  "bakedPngBytes": 84210,
   "sheetWidth": 1664,
-  "sheetHeight": 742,
-  "dirCount": 16,
+  "sheetHeight": 1484,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       48,
@@ -100,8 +101,8 @@
       "cellH": 30,
       "pivotX": 13,
       "pivotY": 22,
-      "intactY": 49,
-      "scrapY": 79
+      "intactY": 98,
+      "scrapY": 158
     },
     {
       "partId": "dorsal_armor",
@@ -109,8 +110,8 @@
       "cellH": 40,
       "pivotX": 25,
       "pivotY": 26,
-      "intactY": 109,
-      "scrapY": 149
+      "intactY": 218,
+      "scrapY": 298
     },
     {
       "partId": "attack_turret",
@@ -118,8 +119,8 @@
       "cellH": 32,
       "pivotX": 17,
       "pivotY": 22,
-      "intactY": 189,
-      "scrapY": 221
+      "intactY": 378,
+      "scrapY": 442
     },
     {
       "partId": "thruster_left",
@@ -127,8 +128,8 @@
       "cellH": 36,
       "pivotX": 22,
       "pivotY": 24,
-      "intactY": 253,
-      "scrapY": 289
+      "intactY": 506,
+      "scrapY": 578
     },
     {
       "partId": "thruster_right",
@@ -136,8 +137,8 @@
       "cellH": 36,
       "pivotX": 22,
       "pivotY": 24,
-      "intactY": 325,
-      "scrapY": 361
+      "intactY": 650,
+      "scrapY": 722
     }
   ],
   "swarm": {
@@ -146,9 +147,9 @@
     "pivotX": 52,
     "pivotY": 93,
     "stateY": [
-      397,
-      512,
-      627
+      794,
+      1024,
+      1254
     ]
   },
   "audit": {
@@ -156,6 +157,6 @@
     "minLuma": 63.8,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 2007
+    "strayPlanePixelsCleaned": 4135
   }
 }

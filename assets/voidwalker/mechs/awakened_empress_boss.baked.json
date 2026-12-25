@@ -3,10 +3,11 @@
   "modelId": "awakened_empress_boss",
   "code": "MECH-AWAKENED-13",
   "bakedPngFile": "awakened_empress_boss.baked.png",
-  "bakedPngBytes": 256096,
+  "bakedPngBytes": 546519,
   "sheetWidth": 2688,
-  "sheetHeight": 1651,
-  "dirCount": 16,
+  "sheetHeight": 3456,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       46,
@@ -100,17 +101,18 @@
       "cellH": 47,
       "pivotX": 19,
       "pivotY": 36,
-      "intactY": 100,
-      "scrapY": 147
+      "intactY": 200,
+      "scrapY": 294
     },
     {
       "partId": "waist_collar",
-      "cellW": 70,
-      "cellH": 63,
-      "pivotX": 35,
-      "pivotY": 44,
-      "intactY": 194,
-      "scrapY": -1
+      "cellW": 75,
+      "cellH": 70,
+      "pivotX": 37,
+      "pivotY": 50,
+      "intactY": 388,
+      "scrapY": -1,
+      "frontOverlayY": 528
     },
     {
       "partId": "halo_ring",
@@ -118,8 +120,8 @@
       "cellH": 90,
       "pivotX": 32,
       "pivotY": 73,
-      "intactY": 257,
-      "scrapY": 347
+      "intactY": 668,
+      "scrapY": 848
     },
     {
       "partId": "hand_l",
@@ -127,8 +129,8 @@
       "cellH": 62,
       "pivotX": 29,
       "pivotY": 46,
-      "intactY": 437,
-      "scrapY": 499
+      "intactY": 1028,
+      "scrapY": 1152
     },
     {
       "partId": "hand_r",
@@ -136,8 +138,8 @@
       "cellH": 62,
       "pivotX": 29,
       "pivotY": 46,
-      "intactY": 561,
-      "scrapY": 623
+      "intactY": 1276,
+      "scrapY": 1400
     },
     {
       "partId": "petal_0",
@@ -145,8 +147,8 @@
       "cellH": 71,
       "pivotX": 20,
       "pivotY": 59,
-      "intactY": 685,
-      "scrapY": 756
+      "intactY": 1524,
+      "scrapY": 1666
     },
     {
       "partId": "petal_1",
@@ -154,8 +156,8 @@
       "cellH": 71,
       "pivotX": 20,
       "pivotY": 59,
-      "intactY": 685,
-      "scrapY": 756
+      "intactY": 1524,
+      "scrapY": 1666
     },
     {
       "partId": "petal_2",
@@ -163,8 +165,8 @@
       "cellH": 71,
       "pivotX": 20,
       "pivotY": 59,
-      "intactY": 685,
-      "scrapY": 756
+      "intactY": 1524,
+      "scrapY": 1666
     },
     {
       "partId": "petal_3",
@@ -172,8 +174,8 @@
       "cellH": 71,
       "pivotX": 20,
       "pivotY": 59,
-      "intactY": 685,
-      "scrapY": 756
+      "intactY": 1524,
+      "scrapY": 1666
     },
     {
       "partId": "petal_4",
@@ -181,8 +183,8 @@
       "cellH": 71,
       "pivotX": 20,
       "pivotY": 59,
-      "intactY": 685,
-      "scrapY": 756
+      "intactY": 1524,
+      "scrapY": 1666
     },
     {
       "partId": "petal_5",
@@ -190,8 +192,8 @@
       "cellH": 71,
       "pivotX": 20,
       "pivotY": 59,
-      "intactY": 685,
-      "scrapY": 756
+      "intactY": 1524,
+      "scrapY": 1666
     },
     {
       "partId": "spine_0",
@@ -199,7 +201,7 @@
       "cellH": 50,
       "pivotX": 23,
       "pivotY": 37,
-      "intactY": 827,
+      "intactY": 1808,
       "scrapY": -1
     },
     {
@@ -208,7 +210,7 @@
       "cellH": 50,
       "pivotX": 23,
       "pivotY": 37,
-      "intactY": 827,
+      "intactY": 1808,
       "scrapY": -1
     },
     {
@@ -217,8 +219,8 @@
       "cellH": 50,
       "pivotX": 23,
       "pivotY": 37,
-      "intactY": 877,
-      "scrapY": 927
+      "intactY": 1908,
+      "scrapY": 2008
     },
     {
       "partId": "spine_3",
@@ -226,8 +228,8 @@
       "cellH": 50,
       "pivotX": 23,
       "pivotY": 37,
-      "intactY": 877,
-      "scrapY": 927
+      "intactY": 1908,
+      "scrapY": 2008
     },
     {
       "partId": "spine_4",
@@ -235,8 +237,8 @@
       "cellH": 50,
       "pivotX": 23,
       "pivotY": 37,
-      "intactY": 877,
-      "scrapY": 927
+      "intactY": 1908,
+      "scrapY": 2008
     },
     {
       "partId": "wing_l0",
@@ -244,8 +246,8 @@
       "cellH": 43,
       "pivotX": 26,
       "pivotY": 28,
-      "intactY": 977,
-      "scrapY": 1020
+      "intactY": 2108,
+      "scrapY": 2194
     },
     {
       "partId": "wing_l1",
@@ -253,8 +255,8 @@
       "cellH": 43,
       "pivotX": 26,
       "pivotY": 28,
-      "intactY": 977,
-      "scrapY": 1020
+      "intactY": 2108,
+      "scrapY": 2194
     },
     {
       "partId": "wing_l2",
@@ -262,8 +264,8 @@
       "cellH": 43,
       "pivotX": 26,
       "pivotY": 28,
-      "intactY": 977,
-      "scrapY": 1020
+      "intactY": 2108,
+      "scrapY": 2194
     },
     {
       "partId": "wing_r0",
@@ -271,8 +273,8 @@
       "cellH": 43,
       "pivotX": 26,
       "pivotY": 28,
-      "intactY": 977,
-      "scrapY": 1020
+      "intactY": 2108,
+      "scrapY": 2194
     },
     {
       "partId": "wing_r1",
@@ -280,8 +282,8 @@
       "cellH": 43,
       "pivotX": 26,
       "pivotY": 28,
-      "intactY": 977,
-      "scrapY": 1020
+      "intactY": 2108,
+      "scrapY": 2194
     },
     {
       "partId": "wing_r2",
@@ -289,8 +291,8 @@
       "cellH": 43,
       "pivotX": 26,
       "pivotY": 28,
-      "intactY": 977,
-      "scrapY": 1020
+      "intactY": 2108,
+      "scrapY": 2194
     }
   ],
   "swarm": {
@@ -299,9 +301,9 @@
     "pivotX": 84,
     "pivotY": 154,
     "stateY": [
-      1063,
-      1259,
-      1455
+      2280,
+      2672,
+      3064
     ]
   },
   "audit": {
@@ -309,6 +311,6 @@
     "minLuma": 60,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 17764
+    "strayPlanePixelsCleaned": 37996
   }
 }

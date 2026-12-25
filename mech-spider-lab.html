@@ -368,17 +368,15 @@
     <div class="shell">
       <header class="topbar">
         <div class="brand">
-          <h1>⚔ Voidwalker · 苍白觉醒机械女皇 Boss × 13款机械怪物 iOS 离线烘焙验收台</h1>
-          <div class="sub">大型精灵堆叠机械底座为本体 × 5 套可插拔真人美女 16 向半身实时换搭 · 脱腕双巨爪夹杀 / 尼尔双色慢弹幕 / 甜甜圈安全区 · 零 WebGL2 发热</div>
+          <h1>⚔ Voidwalker · 苍白觉醒机械女皇 Boss × 32向离线烘焙底座验收台</h1>
+          <div class="sub">大型精灵堆叠机械底座 32 角度（11.25°/档）离线烘焙 · 腰槽前后双层零穿模包覆 · 默认关闭特效专注看本体结构与嵌合</div>
         </div>
         <div class="nav-links">
-          <button class="btn ok active" id="btn-backend-prebaked" type="button">📱 上线态·离线烘焙 2D (iOS)</button>
+          <button class="btn ok active" id="btn-backend-prebaked" type="button">📱 上线态·32向烘焙 2D (iOS)</button>
           <button class="btn" id="btn-backend-webgl2" type="button">🛠 制作态·WebGL2 切片</button>
           <span class="pill accent" id="pill-fps">FPS -- · CPU --ms</span>
           <span class="pill warn" id="pill-gpu">绘制 -- · 省切片 --</span>
           <a class="btn" href="design-hub.html#mech-bake-review">🎨 设计草案台</a>
-          <a class="btn" href="roster-review.html">← 分类验收台</a>
-          <a class="btn ok" href="fallen-arena.html">⚔ 沦陷区割草台</a>
         </div>
       </header>
 
@@ -394,25 +392,26 @@
           <div class="card-hd">
             <h2 id="stage-title">MECH-AWAKENED-13 苍白觉醒·银骸机械女皇</h2>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="btn active" id="btn-mode-showcase" type="button">🔍 单体动作 & 部位破坏</button>
+              <button class="btn active" id="btn-mode-showcase" type="button">🔍 单体 32向 & 部位破坏</button>
               <button class="btn" id="btn-mode-swarm" type="button">⚔ 13型混编 100 怪压测</button>
             </div>
           </div>
 
           <!-- Showcase Controls -->
           <div class="toolbar" id="bar-showcase">
-            <button class="btn ok active" id="btn-auto-demo" type="button">⚡ 自动演示 Boss/POE 攻击</button>
+            <button class="btn ok active" id="btn-auto-demo" type="button">⚡ 自动演示机械解体</button>
             <button class="btn active" id="btn-walk" type="button">🚶 实走步态/浮空巡游</button>
-            <button class="btn" id="btn-orbit" type="button">↻ 360° 自动转台</button>
+            <button class="btn" id="btn-orbit" type="button">↻ 360° 自动转台 (32向)</button>
             <button class="btn warn" id="btn-explode" type="button">💥 Dotta 拆件爆炸图</button>
             <button class="btn active" id="btn-ruler" type="button">📏 1.72m 标尺</button>
             <button class="btn" id="btn-zoom" type="button">🔍 整数缩放 2×</button>
+            <button class="btn" id="btn-fx" type="button">✨ 占位特效: 关</button>
             <button class="btn ok" id="btn-reset-unit" type="button">↺ 完整重置</button>
           </div>
 
           <!-- Modular Real Female Beauty Upper-Body Swapper (Plug-in Expression Layer on Sprite-Stacked Mechanical Base) -->
           <div class="beauty-bar" id="bar-beauty-swap">
-            <span class="beauty-bar-label">💃 上半身真人美女表达层（同一机械底座一键换搭）：</span>
+            <span class="beauty-bar-label">💃 上半身半身占位槽（已嵌进机械腰槽内 · 后续可直接热替换新半身）：</span>
             <div style="display:flex;flex-wrap:wrap;gap:5px;" id="beauty-swap-buttons"></div>
           </div>
 
@@ -434,15 +433,15 @@
             <canvas id="gl-canvas" class="hidden"></canvas>
             <canvas id="fx-canvas"></canvas>
             <div class="stage-hud-tl">
-              <div class="hud-chip" id="hud-line-1">按需加载大型机械女皇 Boss 离线 16 向图集…</div>
-              <div class="hud-chip" id="hud-line-2">上方可实时换搭 5 位不同真人美女上半身 · 拖拽可 360° 旋转 · 点击部件实测破坏</div>
+              <div class="hud-chip" id="hud-line-1">按需加载大型机械女皇 Boss 离线 32 向图集…</div>
+              <div class="hud-chip" id="hud-line-2">拖拽画布 360° 检验 32 向丝滑旋转与腰槽前后双层零穿模嵌合 · 默认已关闭全部占位特效</div>
             </div>
             <div class="stage-hud-bl">
               <div class="hud-chip" id="hud-foot-lock">状态初始化中…</div>
-              <div class="hud-chip" id="hud-reuse">精灵堆叠机械底座为本体 + 16向真人美女可插拔半身 · 0px 黑边 · 0 孤立噪点</div>
+              <div class="hud-chip" id="hud-reuse">32向离线烘焙机械底座(11.25°/档) + 前后双层腰槽零穿模 · 0px 黑边 · 0 孤立噪点</div>
             </div>
             <div class="loading-overlay" id="loading-overlay">
-              <div>正在按需加载离线烘焙 16 向精修图集（iOS Safari 零 WebGL2 发热）…</div>
+              <div>正在按需加载离线烘焙 32 向精修图集（iOS Safari 零 WebGL2 发热）…</div>
               <div id="loading-detail" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">准备中…</div>
             </div>
           </div>
@@ -452,7 +451,7 @@
         <aside class="side-col">
           <div class="card">
             <div class="card-hd">
-              <h2>POE 攻击演示 & 部位破坏联动</h2>
+              <h2>机械解体动作 & 部位破坏联动</h2>
               <span class="pill accent" id="pill-unit-hp">HP --</span>
             </div>
             <div class="panel-body">
@@ -470,13 +469,13 @@
                   <div class="v" id="stat-shield-cascade">断件 0</div>
                 </div>
                 <div class="stat-box">
-                  <div class="k">当前图集包体 / 解码</div>
+                  <div class="k">当前 32向图集包体 / 解码</div>
                   <div class="v" id="stat-atlas-bytes">-- KB · --ms</div>
                 </div>
               </div>
 
               <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px;">
-                手动立即触发该怪物的 POE 攻击（对应武器部件被毁后自动禁用）
+                手动触发机械部件解体与攻击运动（对应部件被毁后自动禁用）
               </div>
               <div class="skill-row" id="skill-buttons"></div>
 
@@ -490,20 +489,20 @@
           <div class="card">
             <div class="card-hd">
               <h2>当前版本说明 & 诚实口径</h2>
-              <span class="pill ok">13怪 · 6大类 · 0黑边 · L≥44</span>
+              <span class="pill ok">32向底座 · 双层腰槽零穿模 · L≥44</span>
             </div>
             <div class="panel-body">
               <div class="honest-note">
-                <strong>精灵堆叠机械底座为本体 × 真人美女可插拔半身表达层：</strong>默认展示的 <strong>MECH-AWAKENED-13 苍白觉醒·银骸机械女皇</strong> 由 23 个独立离线烘焙精灵堆叠机械部件（巨型浮空钟座、腰部融接环槽、背后日晷圣环、6 片开花裙甲、5 节蜿蜒龙骨尾、6 枚悬浮骨羽刃、2 只脱腕悬浮巨镰掌）组成完整机械本体，上方支持实时换搭 <strong>5 套已烘焙 16 向真人美女半身（每套仅 ~15–19KB）</strong> 或切换「纯机械底座」验真，并与其余 12 款 POE 攻击分类机械怪共享同一套 iOS 离线烘焙零发热 2D 管线。<strong>桌面/无头数据不替代真机 iPhone 实测签收。</strong>
+                <strong>32 角度离线烘焙底座 × 腰部前后双层包覆（零穿模）：</strong>全 13 款机械底座已升级为 <strong>32 角度（11.25°/档，16×2 网格排布，单图严格 ≤ 4096×4096）</strong>。女皇腰部融接舱槽在烘焙期按相机深度拆分为「后半深槽」与「前半包覆唇甲」，360° 任一角度角色下半身均真实嵌进机械底座内部、前唇甲严实包在腰部前方，杜绝浮空或穿模。当前<strong>默认关闭全部占位特效</strong>以纯看造型与嵌合，上半身半身图集暂沿用现成占位槽位待后续热替换。<strong>桌面/无头数据不替代真机 iPhone 实测签收。</strong>
               </div>
-              <div class="log-box" id="event-log">[初始化] 准备按需加载大型机械女皇 Boss 离线 16 向图集…</div>
+              <div class="log-box" id="event-log">[初始化] 准备按需加载 32 向大型机械女皇底座离线图集…</div>
             </div>
           </div>
         </aside>
       </main>
     </div>
 
-    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m7"></script>
+    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m8"></script>
     <script>
       (() => {
         'use strict';
@@ -513,7 +512,7 @@
           return;
         }
 
-        const ASSET_VER = '20261225-m7';
+        const ASSET_VER = '20261225-m8';
         const ALL_BLUEPRINTS = LAB.MECH_MONSTER_BLUEPRINTS;
         const CATEGORY_LIST = LAB.MECH_ATTACK_CATEGORY_LIST;
         const CAT_MAP = new Map(CATEGORY_LIST.map((c) => [c.id, c]));
@@ -554,11 +553,14 @@
         let autoDemoSkills = true;
         let showcaseWalk = true;
         let autoOrbit = false;
+        let showFx = urlParams.get('fx') === '1'; // Default OFF: forget placeholder FX, inspect pure silhouettes & socket fit!
         let explodedTarget = 0;
         let explodedCur = 0;
         let showRuler = true;
         let zoomShowcase = window.innerWidth < 560 ? 1 : 2;
         document.getElementById('btn-zoom').textContent = `🔍 整数缩放 ${zoomShowcase}×`;
+        document.getElementById('btn-fx').textContent = showFx ? '✨ 占位特效: 开' : '✨ 占位特效: 关';
+        document.getElementById('btn-fx').classList.toggle('active', showFx);
         let cameraYawRad = 0;
         let hoveredPartId = null;
 
@@ -1592,7 +1594,11 @@
             };
           }
 
-          drawPoeAttackPlaceholders(W, H, zoom, cosCam, sinCam);
+          if (showFx) {
+            drawPoeAttackPlaceholders(W, H, zoom, cosCam, sinCam);
+          } else {
+            fxCtx.clearRect(0, 0, W, H);
+          }
         }
 
         async function switchMode(nextMode) {
@@ -1615,22 +1621,22 @@
             const cat = CAT_MAP.get(m.blueprint.attackCategory);
             document.getElementById('stage-title').textContent = `${m.blueprint.code} ${m.blueprint.nameCn}（${cat ? cat.labelCn : ''}）`;
             document.getElementById('hud-line-2').textContent = m.blueprint.beautyGraft
-              ? '上方可一键换搭 5 套真人美女 16 向半身 / 纯机械底座 · 拖拽画布 360° 旋转 · 点击机械部位实测破坏'
-              : '自动演示该怪物的 POE 攻击机制 · 拖拽画布 360° 旋转 · 点击机械部位实测破坏';
+              ? '32向(11.25°/档)离线烘焙底座 + 前后双层腰槽零穿模嵌合 · 拖拽画布 360° 检验 · 已默认关闭占位特效'
+              : '32向(11.25°/档)离线烘焙底座 · 拖拽画布 360° 旋转 · 点击机械部位实测破坏';
             pushLog(`切换检视：${m.blueprint.code} ${m.blueprint.nameCn} [${m.blueprint.attackSummaryCn}]`);
           } else {
             cameraYawRad = 0;
             document.getElementById('loading-overlay').classList.remove('hidden');
-            document.getElementById('loading-detail').textContent = '并行加载全部 13 款机械怪离线烘焙图集 (~1.1MB)…';
+            document.getElementById('loading-detail').textContent = '并行加载全部 13 款 32向离线烘焙机械底座图集 (~2.1MB)…';
             await Promise.all([ensureAllPrebakedLoaded(), loadBeautyBustCatalog().then(() => ensureBeautyBustLoaded(activeBustId === 'none' ? 'bust_oiran_220' : activeBustId))]);
             if (renderBackend === 'webgl2_slices') {
               await Promise.all(ALL_BLUEPRINTS.map((bp) => ensureSliceLoaded(bp.modelId)));
             }
             document.getElementById('loading-overlay').classList.add('hidden');
             sim.spawnSwarmPreset(swarmCount);
-            document.getElementById('stage-title').textContent = `13型机械怪混编压测：${swarmCount} 怪（${renderBackend === 'prebaked_ios_2d' ? 'iOS 离线烘焙 2D 低发热' : '制作态 WebGL2 切片'}）`;
-            document.getElementById('hud-line-2').textContent = '全 13 款机械怪同屏混战：普通小怪 1 次 drawImage · Boss/精英独立实算关节与 POE 攻击';
-            pushLog(`启动 ${swarmCount} 怪全 13 型混编压测 [${sim.deviceTier} · ${renderBackend}]`);
+            document.getElementById('stage-title').textContent = `13型机械怪混编压测：${swarmCount} 怪（${renderBackend === 'prebaked_ios_2d' ? 'iOS 32向离线烘焙 2D 低发热' : '制作态 WebGL2 切片'}）`;
+            document.getElementById('hud-line-2').textContent = '全 13 款 32向机械怪同屏混战：普通小怪 1 次 drawImage · Boss/精英独立实算关节与解体';
+            pushLog(`启动 ${swarmCount} 怪全 13 型 32向混编压测 [${sim.deviceTier} · ${renderBackend}]`);
           }
           renderBeautySwapBar();
           rebuildSideInspector();
@@ -1658,7 +1664,7 @@
           document.getElementById('btn-backend-prebaked').classList.toggle('active', renderBackend === 'prebaked_ios_2d');
           document.getElementById('btn-backend-webgl2').classList.toggle('active', renderBackend === 'webgl2_slices');
           pushLog(renderBackend === 'prebaked_ios_2d'
-            ? '📱 已切回 iOS Safari 离线烘焙 2D 上线态（零 WebGL2 过绘）'
+            ? '📱 已切回 iOS Safari 32向离线烘焙 2D 上线态（零 WebGL2 过绘）'
             : '🛠 已切入制作态 WebGL2 实时切片堆叠');
         }
 
@@ -1694,6 +1700,12 @@
         document.getElementById('btn-zoom').addEventListener('click', (e) => {
           zoomShowcase = zoomShowcase === 2 ? 1 : 2;
           e.currentTarget.textContent = `🔍 整数缩放 ${zoomShowcase}×`;
+        });
+        document.getElementById('btn-fx').addEventListener('click', (e) => {
+          showFx = !showFx;
+          e.currentTarget.textContent = showFx ? '✨ 占位特效: 开' : '✨ 占位特效: 关';
+          e.currentTarget.classList.toggle('active', showFx);
+          if (!showFx) fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
         });
         document.getElementById('btn-reset-unit').addEventListener('click', () => {
           explodedTarget = 0;
@@ -1787,7 +1799,7 @@
         }
 
         window.__VW_MECH_SPIDER_LAB__ = {
-          version: 'voidwalker-mech-roster13-awakened-v4',
+          version: 'voidwalker-mech-roster13-32dir-socket-v5',
           ready: false,
           getRosterSummary() {
             return ALL_BLUEPRINTS.map((b) => ({
@@ -1807,11 +1819,15 @@
           },
           getTelemetry() {
             const m = sim.monsters[0];
+            const atlasRt = prebakedAtlases.get(currentModelId);
             return {
               mode,
               renderBackend,
               currentModelId,
               activeBustId,
+              showFx,
+              bakedDirCount: atlasRt ? atlasRt.manifest.dirCount : 0,
+              bakedSheetDim: atlasRt ? `${atlasRt.manifest.sheetWidth}x${atlasRt.manifest.sheetHeight}` : null,
               loadedBeautyBusts: [...beautyBusts.keys()],
               activeCategory,
               rosterCount: ALL_BLUEPRINTS.length,
@@ -1847,6 +1863,12 @@
           setModel: selectShowcaseModel,
           setBeautyBust,
           setCategory(cat) { activeCategory = cat; renderRosterUI(); },
+          setShowFx(v) {
+            showFx = Boolean(v);
+            document.getElementById('btn-fx').textContent = showFx ? '✨ 占位特效: 开' : '✨ 占位特效: 关';
+            document.getElementById('btn-fx').classList.toggle('active', showFx);
+            if (!showFx) fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+          },
           setCameraYawDeg(deg) {
             autoOrbit = false;
             document.getElementById('btn-orbit').classList.remove('active');
@@ -1900,14 +1922,14 @@
           const detailEl = document.getElementById('loading-detail');
           try {
             renderRosterUI();
-            detailEl.textContent = `按需加载 ${currentModelId} 机械本体与真人美女 16 向半身图集…`;
+            detailEl.textContent = `按需加载 ${currentModelId} 32向机械底座图集…`;
             await Promise.all([
               ensurePrebakedLoaded(currentModelId),
               loadBeautyBustCatalog().then(() => (activeBustId !== 'none' ? ensureBeautyBustLoaded(activeBustId) : null)),
             ]);
             document.getElementById('loading-overlay').classList.add('hidden');
             await switchMode('showcase');
-            pushLog(`📱 已就绪：机械女皇 Boss（23件精灵堆叠机械本体 + 5套可插拔真人美女16向半身）+ 全 13 款机械怪（首屏底座 ${(loadedBakedKB.get(currentModelId) ?? 0).toFixed(1)}KB）`);
+            pushLog(`📱 已就绪：32向离线烘焙机械底座（${(loadedBakedKB.get(currentModelId) ?? 0).toFixed(1)}KB）+ 腰槽前后双层零穿模包覆 · 已关闭占位特效`);
             window.__VW_MECH_SPIDER_LAB__.ready = true;
             requestAnimationFrame(tick);
           } catch (err) {

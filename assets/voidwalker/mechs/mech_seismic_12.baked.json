@@ -3,10 +3,11 @@
   "modelId": "mech_seismic_12",
   "code": "MECH-SEISMIC-12",
   "bakedPngFile": "mech_seismic_12.baked.png",
-  "bakedPngBytes": 63261,
+  "bakedPngBytes": 129445,
   "sheetWidth": 1840,
-  "sheetHeight": 907,
-  "dirCount": 16,
+  "sheetHeight": 1814,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       48,
@@ -100,8 +101,8 @@
       "cellH": 37,
       "pivotX": 16,
       "pivotY": 27,
-      "intactY": 71,
-      "scrapY": 108
+      "intactY": 142,
+      "scrapY": 216
     },
     {
       "partId": "dorsal_armor",
@@ -109,8 +110,8 @@
       "cellH": 45,
       "pivotX": 29,
       "pivotY": 29,
-      "intactY": 145,
-      "scrapY": 190
+      "intactY": 290,
+      "scrapY": 380
     },
     {
       "partId": "attack_turret",
@@ -118,8 +119,8 @@
       "cellH": 57,
       "pivotX": 19,
       "pivotY": 46,
-      "intactY": 235,
-      "scrapY": 292
+      "intactY": 470,
+      "scrapY": 584
     },
     {
       "partId": "sensor_pod",
@@ -127,8 +128,8 @@
       "cellH": 36,
       "pivotX": 23,
       "pivotY": 23,
-      "intactY": 349,
-      "scrapY": 385
+      "intactY": 698,
+      "scrapY": 770
     }
   ],
   "swarm": {
@@ -137,9 +138,9 @@
     "pivotX": 57,
     "pivotY": 135,
     "stateY": [
-      421,
-      583,
-      745
+      842,
+      1166,
+      1490
     ]
   },
   "audit": {
@@ -147,6 +148,6 @@
     "minLuma": 67.7,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 3335
+    "strayPlanePixelsCleaned": 6667
   }
 }

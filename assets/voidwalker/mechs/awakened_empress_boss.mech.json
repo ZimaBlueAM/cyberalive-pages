@@ -4,13 +4,13 @@
   "code": "MECH-AWAKENED-13",
   "nameCn": "苍白觉醒·银骸机械女皇",
   "chassisArchetype": "hover_gunship",
-  "generatorVersion": "voidwalker-mech-gen-2.1.0",
+  "generatorVersion": "voidwalker-mech-gen-2.2.0",
   "seed": 13013,
   "slicePngFile": "awakened_empress_boss.slices.png",
-  "slicePngBytes": 458153,
+  "slicePngBytes": 469704,
   "atlasWidth": 512,
-  "atlasHeight": 1132,
-  "totalSolidVoxels": 137884,
+  "atlasHeight": 1144,
+  "totalSolidVoxels": 141380,
   "palette15": [
     [
       46,
@@ -113,14 +113,14 @@
     },
     {
       "partId": "waist_collar",
-      "width": 46,
-      "depth": 46,
-      "sliceCount": 24,
+      "width": 50,
+      "depth": 50,
+      "sliceCount": 28,
       "atlasX": 0,
       "atlasY": 538,
-      "cols": 11,
-      "pivotX": 22.5,
-      "pivotY": 22.5
+      "cols": 10,
+      "pivotX": 24.5,
+      "pivotY": 24.5
     },
     {
       "partId": "halo_ring",
@@ -128,7 +128,7 @@
       "depth": 14,
       "sliceCount": 54,
       "atlasX": 0,
-      "atlasY": 676,
+      "atlasY": 688,
       "cols": 8,
       "pivotX": 28.5,
       "pivotY": 6.5
@@ -139,7 +139,7 @@
       "depth": 44,
       "sliceCount": 28,
       "atlasX": 0,
-      "atlasY": 774,
+      "atlasY": 786,
       "cols": 16,
       "pivotX": 15.5,
       "pivotY": 21.5
@@ -150,7 +150,7 @@
       "depth": 44,
       "sliceCount": 28,
       "atlasX": 0,
-      "atlasY": 862,
+      "atlasY": 874,
       "cols": 16,
       "pivotX": 15.5,
       "pivotY": 21.5
@@ -161,7 +161,7 @@
       "depth": 24,
       "sliceCount": 46,
       "atlasX": 0,
-      "atlasY": 950,
+      "atlasY": 962,
       "cols": 18,
       "pivotX": 13.5,
       "pivotY": 11.5
@@ -172,7 +172,7 @@
       "depth": 24,
       "sliceCount": 46,
       "atlasX": 0,
-      "atlasY": 950,
+      "atlasY": 962,
       "cols": 18,
       "pivotX": 13.5,
       "pivotY": 11.5
@@ -183,7 +183,7 @@
       "depth": 24,
       "sliceCount": 46,
       "atlasX": 0,
-      "atlasY": 950,
+      "atlasY": 962,
       "cols": 18,
       "pivotX": 13.5,
       "pivotY": 11.5
@@ -194,7 +194,7 @@
       "depth": 24,
       "sliceCount": 46,
       "atlasX": 0,
-      "atlasY": 950,
+      "atlasY": 962,
       "cols": 18,
       "pivotX": 13.5,
       "pivotY": 11.5
@@ -205,7 +205,7 @@
       "depth": 24,
       "sliceCount": 46,
       "atlasX": 0,
-      "atlasY": 950,
+      "atlasY": 962,
       "cols": 18,
       "pivotX": 13.5,
       "pivotY": 11.5
@@ -216,7 +216,7 @@
       "depth": 24,
       "sliceCount": 46,
       "atlasX": 0,
-      "atlasY": 950,
+      "atlasY": 962,
       "cols": 18,
       "pivotX": 13.5,
       "pivotY": 11.5
@@ -227,7 +227,7 @@
       "depth": 32,
       "sliceCount": 22,
       "atlasX": 0,
-      "atlasY": 1022,
+      "atlasY": 1034,
       "cols": 18,
       "pivotX": 13.5,
       "pivotY": 15.5
@@ -238,7 +238,7 @@
       "depth": 32,
       "sliceCount": 22,
       "atlasX": 0,
-      "atlasY": 1022,
+      "atlasY": 1034,
       "cols": 18,
       "pivotX": 13.5,
       "pivotY": 15.5
@@ -249,7 +249,7 @@
       "depth": 32,
       "sliceCount": 22,
       "atlasX": 0,
-      "atlasY": 1022,
+      "atlasY": 1034,
       "cols": 18,
       "pivotX": 13.5,
       "pivotY": 15.5
@@ -260,7 +260,7 @@
       "depth": 32,
       "sliceCount": 22,
       "atlasX": 0,
-      "atlasY": 1022,
+      "atlasY": 1034,
       "cols": 18,
       "pivotX": 13.5,
       "pivotY": 15.5
@@ -271,7 +271,7 @@
       "depth": 32,
       "sliceCount": 22,
       "atlasX": 0,
-      "atlasY": 1022,
+      "atlasY": 1034,
       "cols": 18,
       "pivotX": 13.5,
       "pivotY": 15.5
@@ -282,7 +282,7 @@
       "depth": 46,
       "sliceCount": 12,
       "atlasX": 0,
-      "atlasY": 1086,
+      "atlasY": 1098,
       "cols": 12,
       "pivotX": 6.5,
       "pivotY": 22.5
@@ -293,7 +293,7 @@
       "depth": 46,
       "sliceCount": 12,
       "atlasX": 0,
-      "atlasY": 1086,
+      "atlasY": 1098,
       "cols": 12,
       "pivotX": 6.5,
       "pivotY": 22.5
@@ -304,7 +304,7 @@
       "depth": 46,
       "sliceCount": 12,
       "atlasX": 0,
-      "atlasY": 1086,
+      "atlasY": 1098,
       "cols": 12,
       "pivotX": 6.5,
       "pivotY": 22.5
@@ -315,7 +315,7 @@
       "depth": 46,
       "sliceCount": 12,
       "atlasX": 0,
-      "atlasY": 1086,
+      "atlasY": 1098,
       "cols": 12,
       "pivotX": 6.5,
       "pivotY": 22.5
@@ -326,7 +326,7 @@
       "depth": 46,
       "sliceCount": 12,
       "atlasX": 0,
-      "atlasY": 1086,
+      "atlasY": 1098,
       "cols": 12,
       "pivotX": 6.5,
       "pivotY": 22.5
@@ -337,7 +337,7 @@
       "depth": 46,
       "sliceCount": 12,
       "atlasX": 0,
-      "atlasY": 1086,
+      "atlasY": 1098,
       "cols": 12,
       "pivotX": 6.5,
       "pivotY": 22.5
@@ -358,7 +358,7 @@
       "uniqueColors": 15,
       "minLuma": 48.8,
       "deadBlackPx": 0,
-      "atlasBytesRaw": 2318336
+      "atlasBytesRaw": 2342912
     }
   }
 }

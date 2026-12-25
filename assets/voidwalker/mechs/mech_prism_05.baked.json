@@ -3,10 +3,11 @@
   "modelId": "mech_prism_05",
   "code": "MECH-PRISM-05",
   "bakedPngFile": "mech_prism_05.baked.png",
-  "bakedPngBytes": 54101,
+  "bakedPngBytes": 113115,
   "sheetWidth": 1584,
-  "sheetHeight": 845,
-  "dirCount": 16,
+  "sheetHeight": 1690,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       44,
@@ -100,8 +101,8 @@
       "cellH": 37,
       "pivotX": 16,
       "pivotY": 27,
-      "intactY": 65,
-      "scrapY": 102
+      "intactY": 130,
+      "scrapY": 204
     },
     {
       "partId": "dorsal_armor",
@@ -109,8 +110,8 @@
       "cellH": 38,
       "pivotX": 22,
       "pivotY": 26,
-      "intactY": 139,
-      "scrapY": 177
+      "intactY": 278,
+      "scrapY": 354
     },
     {
       "partId": "sensor_pod",
@@ -118,8 +119,8 @@
       "cellH": 37,
       "pivotX": 25,
       "pivotY": 23,
-      "intactY": 215,
-      "scrapY": 252
+      "intactY": 430,
+      "scrapY": 504
     },
     {
       "partId": "attack_turret",
@@ -127,8 +128,8 @@
       "cellH": 44,
       "pivotX": 16,
       "pivotY": 35,
-      "intactY": 289,
-      "scrapY": 333
+      "intactY": 578,
+      "scrapY": 666
     },
     {
       "partId": "thruster_right",
@@ -136,8 +137,8 @@
       "cellH": 44,
       "pivotX": 16,
       "pivotY": 35,
-      "intactY": 289,
-      "scrapY": 333
+      "intactY": 578,
+      "scrapY": 666
     }
   ],
   "swarm": {
@@ -146,9 +147,9 @@
     "pivotX": 49,
     "pivotY": 132,
     "stateY": [
-      377,
-      533,
-      689
+      754,
+      1066,
+      1378
     ]
   },
   "audit": {
@@ -156,6 +157,6 @@
     "minLuma": 66,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 2426
+    "strayPlanePixelsCleaned": 5044
   }
 }

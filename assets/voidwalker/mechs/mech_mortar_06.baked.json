@@ -3,10 +3,11 @@
   "modelId": "mech_mortar_06",
   "code": "MECH-MORTAR-06",
   "bakedPngFile": "mech_mortar_06.baked.png",
-  "bakedPngBytes": 65380,
+  "bakedPngBytes": 136281,
   "sheetWidth": 1808,
-  "sheetHeight": 857,
-  "dirCount": 16,
+  "sheetHeight": 1714,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       54,
@@ -100,8 +101,8 @@
       "cellH": 35,
       "pivotX": 16,
       "pivotY": 25,
-      "intactY": 63,
-      "scrapY": 98
+      "intactY": 126,
+      "scrapY": 196
     },
     {
       "partId": "dorsal_armor",
@@ -109,8 +110,8 @@
       "cellH": 47,
       "pivotX": 31,
       "pivotY": 30,
-      "intactY": 133,
-      "scrapY": 180
+      "intactY": 266,
+      "scrapY": 360
     },
     {
       "partId": "attack_turret",
@@ -118,8 +119,8 @@
       "cellH": 51,
       "pivotX": 25,
       "pivotY": 37,
-      "intactY": 227,
-      "scrapY": 278
+      "intactY": 454,
+      "scrapY": 556
     },
     {
       "partId": "sensor_pod",
@@ -127,8 +128,8 @@
       "cellH": 30,
       "pivotX": 18,
       "pivotY": 20,
-      "intactY": 329,
-      "scrapY": 359
+      "intactY": 658,
+      "scrapY": 718
     },
     {
       "partId": "thermal_vents",
@@ -136,7 +137,7 @@
       "cellH": 33,
       "pivotX": 17,
       "pivotY": 23,
-      "intactY": 389,
+      "intactY": 778,
       "scrapY": -1
     }
   ],
@@ -146,9 +147,9 @@
     "pivotX": 56,
     "pivotY": 117,
     "stateY": [
-      422,
-      567,
-      712
+      844,
+      1134,
+      1424
     ]
   },
   "audit": {
@@ -156,6 +157,6 @@
     "minLuma": 65.7,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 3401
+    "strayPlanePixelsCleaned": 6777
   }
 }

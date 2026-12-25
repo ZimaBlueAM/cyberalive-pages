@@ -3,10 +3,11 @@
   "modelId": "mech_hover_02",
   "code": "MECH-HOVER-02",
   "bakedPngFile": "mech_hover_02.baked.png",
-  "bakedPngBytes": 83999,
+  "bakedPngBytes": 165590,
   "sheetWidth": 1952,
-  "sheetHeight": 1051,
-  "dirCount": 16,
+  "sheetHeight": 2102,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       46,
@@ -100,8 +101,8 @@
       "cellH": 37,
       "pivotX": 16,
       "pivotY": 27,
-      "intactY": 57,
-      "scrapY": 94
+      "intactY": 114,
+      "scrapY": 188
     },
     {
       "partId": "dorsal_armor",
@@ -109,8 +110,8 @@
       "cellH": 49,
       "pivotX": 32,
       "pivotY": 31,
-      "intactY": 131,
-      "scrapY": 180
+      "intactY": 262,
+      "scrapY": 360
     },
     {
       "partId": "sensor_pod",
@@ -118,8 +119,8 @@
       "cellH": 36,
       "pivotX": 23,
       "pivotY": 23,
-      "intactY": 229,
-      "scrapY": 265
+      "intactY": 458,
+      "scrapY": 530
     },
     {
       "partId": "attack_turret",
@@ -127,8 +128,8 @@
       "cellH": 38,
       "pivotX": 21,
       "pivotY": 26,
-      "intactY": 301,
-      "scrapY": 339
+      "intactY": 602,
+      "scrapY": 678
     },
     {
       "partId": "shield_projector",
@@ -136,8 +137,8 @@
       "cellH": 35,
       "pivotX": 19,
       "pivotY": 24,
-      "intactY": 377,
-      "scrapY": 412
+      "intactY": 754,
+      "scrapY": 824
     },
     {
       "partId": "thruster_left",
@@ -145,8 +146,8 @@
       "cellH": 40,
       "pivotX": 19,
       "pivotY": 29,
-      "intactY": 447,
-      "scrapY": 487
+      "intactY": 894,
+      "scrapY": 974
     },
     {
       "partId": "thruster_right",
@@ -154,8 +155,8 @@
       "cellH": 40,
       "pivotX": 19,
       "pivotY": 29,
-      "intactY": 447,
-      "scrapY": 487
+      "intactY": 894,
+      "scrapY": 974
     },
     {
       "partId": "thermal_vents",
@@ -163,7 +164,7 @@
       "cellH": 32,
       "pivotX": 16,
       "pivotY": 23,
-      "intactY": 527,
+      "intactY": 1054,
       "scrapY": -1
     }
   ],
@@ -173,9 +174,9 @@
     "pivotX": 61,
     "pivotY": 137,
     "stateY": [
-      559,
-      723,
-      887
+      1118,
+      1446,
+      1774
     ]
   },
   "audit": {
@@ -183,6 +184,6 @@
     "minLuma": 62.9,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 7459
+    "strayPlanePixelsCleaned": 14801
   }
 }

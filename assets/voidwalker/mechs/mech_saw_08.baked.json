@@ -3,10 +3,11 @@
   "modelId": "mech_saw_08",
   "code": "MECH-SAW-08",
   "bakedPngFile": "mech_saw_08.baked.png",
-  "bakedPngBytes": 47391,
+  "bakedPngBytes": 94193,
   "sheetWidth": 1712,
-  "sheetHeight": 668,
-  "dirCount": 16,
+  "sheetHeight": 1336,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       54,
@@ -100,8 +101,8 @@
       "cellH": 31,
       "pivotX": 15,
       "pivotY": 22,
-      "intactY": 56,
-      "scrapY": 87
+      "intactY": 112,
+      "scrapY": 174
     },
     {
       "partId": "dorsal_armor",
@@ -109,8 +110,8 @@
       "cellH": 41,
       "pivotX": 27,
       "pivotY": 26,
-      "intactY": 118,
-      "scrapY": 159
+      "intactY": 236,
+      "scrapY": 318
     },
     {
       "partId": "attack_turret",
@@ -118,8 +119,8 @@
       "cellH": 36,
       "pivotX": 22,
       "pivotY": 24,
-      "intactY": 200,
-      "scrapY": 236
+      "intactY": 400,
+      "scrapY": 472
     },
     {
       "partId": "saw_arm_left",
@@ -127,8 +128,8 @@
       "cellH": 36,
       "pivotX": 22,
       "pivotY": 24,
-      "intactY": 200,
-      "scrapY": 236
+      "intactY": 400,
+      "scrapY": 472
     },
     {
       "partId": "thermal_vents",
@@ -136,7 +137,7 @@
       "cellH": 30,
       "pivotX": 16,
       "pivotY": 21,
-      "intactY": 272,
+      "intactY": 544,
       "scrapY": -1
     }
   ],
@@ -146,9 +147,9 @@
     "pivotX": 53,
     "pivotY": 96,
     "stateY": [
-      302,
-      424,
-      546
+      604,
+      848,
+      1092
     ]
   },
   "audit": {
@@ -156,6 +157,6 @@
     "minLuma": 61.7,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 2434
+    "strayPlanePixelsCleaned": 4906
   }
 }

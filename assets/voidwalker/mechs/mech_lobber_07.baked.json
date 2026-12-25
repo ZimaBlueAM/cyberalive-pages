@@ -3,10 +3,11 @@
   "modelId": "mech_lobber_07",
   "code": "MECH-LOBBER-07",
   "bakedPngFile": "mech_lobber_07.baked.png",
-  "bakedPngBytes": 49422,
+  "bakedPngBytes": 100779,
   "sheetWidth": 1552,
-  "sheetHeight": 770,
-  "dirCount": 16,
+  "sheetHeight": 1540,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       46,
@@ -100,8 +101,8 @@
       "cellH": 33,
       "pivotX": 15,
       "pivotY": 24,
-      "intactY": 60,
-      "scrapY": 93
+      "intactY": 120,
+      "scrapY": 186
     },
     {
       "partId": "dorsal_armor",
@@ -109,8 +110,8 @@
       "cellH": 39,
       "pivotX": 25,
       "pivotY": 25,
-      "intactY": 126,
-      "scrapY": 165
+      "intactY": 252,
+      "scrapY": 330
     },
     {
       "partId": "attack_turret",
@@ -118,8 +119,8 @@
       "cellH": 39,
       "pivotX": 19,
       "pivotY": 28,
-      "intactY": 204,
-      "scrapY": 243
+      "intactY": 408,
+      "scrapY": 486
     },
     {
       "partId": "thruster_left",
@@ -127,8 +128,8 @@
       "cellH": 34,
       "pivotX": 15,
       "pivotY": 25,
-      "intactY": 282,
-      "scrapY": 316
+      "intactY": 564,
+      "scrapY": 632
     },
     {
       "partId": "thruster_right",
@@ -136,8 +137,8 @@
       "cellH": 34,
       "pivotX": 15,
       "pivotY": 25,
-      "intactY": 282,
-      "scrapY": 316
+      "intactY": 564,
+      "scrapY": 632
     }
   ],
   "swarm": {
@@ -146,9 +147,9 @@
     "pivotX": 48,
     "pivotY": 117,
     "stateY": [
-      350,
-      490,
-      630
+      700,
+      980,
+      1260
     ]
   },
   "audit": {
@@ -156,6 +157,6 @@
     "minLuma": 63.5,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 5817
+    "strayPlanePixelsCleaned": 11720
   }
 }

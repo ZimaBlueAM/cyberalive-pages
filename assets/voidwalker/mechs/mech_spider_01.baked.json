@@ -3,10 +3,11 @@
   "modelId": "mech_spider_01",
   "code": "MECH-SPIDER-01",
   "bakedPngFile": "mech_spider_01.baked.png",
-  "bakedPngBytes": 124403,
+  "bakedPngBytes": 255613,
   "sheetWidth": 2208,
-  "sheetHeight": 1002,
-  "dirCount": 16,
+  "sheetHeight": 2004,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       44,
@@ -100,8 +101,8 @@
       "cellH": 37,
       "pivotX": 16,
       "pivotY": 27,
-      "intactY": 59,
-      "scrapY": 96
+      "intactY": 118,
+      "scrapY": 192
     },
     {
       "partId": "dorsal_armor",
@@ -109,8 +110,8 @@
       "cellH": 51,
       "pivotX": 32,
       "pivotY": 33,
-      "intactY": 133,
-      "scrapY": 184
+      "intactY": 266,
+      "scrapY": 368
     },
     {
       "partId": "sensor_pod",
@@ -118,8 +119,8 @@
       "cellH": 33,
       "pivotX": 16,
       "pivotY": 23,
-      "intactY": 235,
-      "scrapY": 268
+      "intactY": 470,
+      "scrapY": 536
     },
     {
       "partId": "attack_turret",
@@ -127,8 +128,8 @@
       "cellH": 42,
       "pivotX": 24,
       "pivotY": 29,
-      "intactY": 301,
-      "scrapY": 343
+      "intactY": 602,
+      "scrapY": 686
     },
     {
       "partId": "shield_projector",
@@ -136,8 +137,8 @@
       "cellH": 35,
       "pivotX": 19,
       "pivotY": 24,
-      "intactY": 385,
-      "scrapY": 420
+      "intactY": 770,
+      "scrapY": 840
     },
     {
       "partId": "thermal_vents",
@@ -145,7 +146,7 @@
       "cellH": 32,
       "pivotX": 16,
       "pivotY": 23,
-      "intactY": 455,
+      "intactY": 910,
       "scrapY": -1
     },
     {
@@ -154,8 +155,8 @@
       "cellH": 22,
       "pivotX": 12,
       "pivotY": 15,
-      "intactY": 487,
-      "scrapY": 509
+      "intactY": 974,
+      "scrapY": 1018
     },
     {
       "partId": "leg_ml_foot",
@@ -163,8 +164,8 @@
       "cellH": 22,
       "pivotX": 12,
       "pivotY": 15,
-      "intactY": 487,
-      "scrapY": 509
+      "intactY": 974,
+      "scrapY": 1018
     },
     {
       "partId": "leg_rl_foot",
@@ -172,8 +173,8 @@
       "cellH": 22,
       "pivotX": 12,
       "pivotY": 15,
-      "intactY": 487,
-      "scrapY": 509
+      "intactY": 974,
+      "scrapY": 1018
     },
     {
       "partId": "leg_fr_foot",
@@ -181,8 +182,8 @@
       "cellH": 22,
       "pivotX": 12,
       "pivotY": 15,
-      "intactY": 487,
-      "scrapY": 509
+      "intactY": 974,
+      "scrapY": 1018
     },
     {
       "partId": "leg_mr_foot",
@@ -190,8 +191,8 @@
       "cellH": 22,
       "pivotX": 12,
       "pivotY": 15,
-      "intactY": 487,
-      "scrapY": 509
+      "intactY": 974,
+      "scrapY": 1018
     },
     {
       "partId": "leg_rr_foot",
@@ -199,8 +200,8 @@
       "cellH": 22,
       "pivotX": 12,
       "pivotY": 15,
-      "intactY": 487,
-      "scrapY": 509
+      "intactY": 974,
+      "scrapY": 1018
     }
   ],
   "swarm": {
@@ -209,9 +210,9 @@
     "pivotX": 69,
     "pivotY": 126,
     "stateY": [
-      531,
-      688,
-      845
+      1062,
+      1376,
+      1690
     ]
   },
   "audit": {
@@ -219,6 +220,6 @@
     "minLuma": 63.3,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 14321
+    "strayPlanePixelsCleaned": 28901
   }
 }

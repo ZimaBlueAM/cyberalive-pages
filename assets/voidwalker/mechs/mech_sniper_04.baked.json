@@ -3,10 +3,11 @@
   "modelId": "mech_sniper_04",
   "code": "MECH-SNIPER-04",
   "bakedPngFile": "mech_sniper_04.baked.png",
-  "bakedPngBytes": 81415,
+  "bakedPngBytes": 162679,
   "sheetWidth": 1904,
-  "sheetHeight": 868,
-  "dirCount": 16,
+  "sheetHeight": 1736,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       48,
@@ -100,8 +101,8 @@
       "cellH": 33,
       "pivotX": 15,
       "pivotY": 24,
-      "intactY": 51,
-      "scrapY": 84
+      "intactY": 102,
+      "scrapY": 168
     },
     {
       "partId": "dorsal_armor",
@@ -109,8 +110,8 @@
       "cellH": 44,
       "pivotX": 27,
       "pivotY": 29,
-      "intactY": 117,
-      "scrapY": 161
+      "intactY": 234,
+      "scrapY": 322
     },
     {
       "partId": "sensor_pod",
@@ -118,8 +119,8 @@
       "cellH": 29,
       "pivotX": 14,
       "pivotY": 20,
-      "intactY": 205,
-      "scrapY": 234
+      "intactY": 410,
+      "scrapY": 468
     },
     {
       "partId": "attack_turret",
@@ -127,8 +128,8 @@
       "cellH": 55,
       "pivotX": 28,
       "pivotY": 39,
-      "intactY": 263,
-      "scrapY": 318
+      "intactY": 526,
+      "scrapY": 636
     },
     {
       "partId": "leg_fl_foot",
@@ -136,8 +137,8 @@
       "cellH": 21,
       "pivotX": 10,
       "pivotY": 14,
-      "intactY": 373,
-      "scrapY": 394
+      "intactY": 746,
+      "scrapY": 788
     },
     {
       "partId": "leg_rl_foot",
@@ -145,8 +146,8 @@
       "cellH": 21,
       "pivotX": 10,
       "pivotY": 14,
-      "intactY": 373,
-      "scrapY": 394
+      "intactY": 746,
+      "scrapY": 788
     },
     {
       "partId": "leg_fr_foot",
@@ -154,8 +155,8 @@
       "cellH": 21,
       "pivotX": 10,
       "pivotY": 14,
-      "intactY": 373,
-      "scrapY": 394
+      "intactY": 746,
+      "scrapY": 788
     },
     {
       "partId": "leg_rr_foot",
@@ -163,8 +164,8 @@
       "cellH": 21,
       "pivotX": 10,
       "pivotY": 14,
-      "intactY": 373,
-      "scrapY": 394
+      "intactY": 746,
+      "scrapY": 788
     }
   ],
   "swarm": {
@@ -173,9 +174,9 @@
     "pivotX": 59,
     "pivotY": 121,
     "stateY": [
-      415,
-      566,
-      717
+      830,
+      1132,
+      1434
     ]
   },
   "audit": {
@@ -183,6 +184,6 @@
     "minLuma": 68.3,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 7346
+    "strayPlanePixelsCleaned": 14905
   }
 }

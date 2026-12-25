@@ -3,10 +3,11 @@
   "modelId": "mech_sonic_11",
   "code": "MECH-SONIC-11",
   "bakedPngFile": "mech_sonic_11.baked.png",
-  "bakedPngBytes": 53487,
+  "bakedPngBytes": 123866,
   "sheetWidth": 1664,
-  "sheetHeight": 911,
-  "dirCount": 16,
+  "sheetHeight": 1822,
+  "dirCount": 32,
+  "dirsPerRow": 16,
   "palette15": [
     [
       54,
@@ -100,8 +101,8 @@
       "cellH": 35,
       "pivotX": 15,
       "pivotY": 26,
-      "intactY": 49,
-      "scrapY": 84
+      "intactY": 98,
+      "scrapY": 168
     },
     {
       "partId": "dorsal_armor",
@@ -109,8 +110,8 @@
       "cellH": 43,
       "pivotX": 26,
       "pivotY": 28,
-      "intactY": 119,
-      "scrapY": 162
+      "intactY": 238,
+      "scrapY": 324
     },
     {
       "partId": "attack_turret",
@@ -118,8 +119,8 @@
       "cellH": 57,
       "pivotX": 25,
       "pivotY": 43,
-      "intactY": 205,
-      "scrapY": 262
+      "intactY": 410,
+      "scrapY": 524
     },
     {
       "partId": "sensor_pod",
@@ -127,8 +128,8 @@
       "cellH": 37,
       "pivotX": 25,
       "pivotY": 23,
-      "intactY": 319,
-      "scrapY": 356
+      "intactY": 638,
+      "scrapY": 712
     },
     {
       "partId": "thruster_left",
@@ -136,8 +137,8 @@
       "cellH": 37,
       "pivotX": 19,
       "pivotY": 26,
-      "intactY": 393,
-      "scrapY": 430
+      "intactY": 786,
+      "scrapY": 860
     }
   ],
   "swarm": {
@@ -146,9 +147,9 @@
     "pivotX": 52,
     "pivotY": 126,
     "stateY": [
-      467,
-      615,
-      763
+      934,
+      1230,
+      1526
     ]
   },
   "audit": {
@@ -156,6 +157,6 @@
     "minLuma": 66.6,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 4098
+    "strayPlanePixelsCleaned": 8479
   }
 }

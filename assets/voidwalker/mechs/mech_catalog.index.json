@@ -1,5 +1,5 @@
 {
-  "generatedAtIso": "2026-12-25T09:31:18.201Z",
+  "generatedAtIso": "2026-12-25T10:06:35.168Z",
   "reuse": {
     "baseModelId": "mech_spider_01",
     "secondModelId": "mech_hover_02",
@@ -26,13 +26,13 @@
       "parts": 25,
       "sliceAtlasDim": "504x306",
       "slicePngKB": 150.36,
-      "bakedSheetDim": "2208x1002",
-      "bakedPngKB": 121.49,
-      "strayPlanePixelsCleaned": 14321,
+      "bakedSheetDim": "2208x2004",
+      "bakedPngKB": 249.62,
+      "strayPlanePixelsCleaned": 28901,
       "orphanSpecklePx": 0,
       "minLuma": 63.3,
       "deadBlackPx": 0,
-      "bakeMs": 1456.4
+      "bakeMs": 2254.8
     },
     {
       "modelId": "mech_hover_02",
@@ -40,27 +40,27 @@
       "parts": 9,
       "sliceAtlasDim": "484x262",
       "slicePngKB": 120.6,
-      "bakedSheetDim": "1952x1051",
-      "bakedPngKB": 82.03,
-      "strayPlanePixelsCleaned": 7459,
+      "bakedSheetDim": "1952x2102",
+      "bakedPngKB": 161.71,
+      "strayPlanePixelsCleaned": 14801,
       "orphanSpecklePx": 0,
       "minLuma": 62.9,
       "deadBlackPx": 0,
-      "bakeMs": 779.3
+      "bakeMs": 1343
     },
     {
       "modelId": "awakened_empress_boss",
       "code": "MECH-AWAKENED-13",
       "parts": 23,
-      "sliceAtlasDim": "512x1132",
-      "slicePngKB": 447.42,
-      "bakedSheetDim": "2688x1651",
-      "bakedPngKB": 250.09,
-      "strayPlanePixelsCleaned": 17764,
+      "sliceAtlasDim": "512x1144",
+      "slicePngKB": 458.7,
+      "bakedSheetDim": "2688x3456",
+      "bakedPngKB": 533.71,
+      "strayPlanePixelsCleaned": 37996,
       "orphanSpecklePx": 0,
       "minLuma": 60,
       "deadBlackPx": 0,
-      "bakeMs": 2995.6
+      "bakeMs": 5203.6
     },
     {
       "modelId": "mech_dart_03",
@@ -68,13 +68,13 @@
       "parts": 6,
       "sliceAtlasDim": "492x138",
       "slicePngKB": 52.22,
-      "bakedSheetDim": "1664x742",
-      "bakedPngKB": 42.74,
-      "strayPlanePixelsCleaned": 2007,
+      "bakedSheetDim": "1664x1484",
+      "bakedPngKB": 82.24,
+      "strayPlanePixelsCleaned": 4135,
       "orphanSpecklePx": 0,
       "minLuma": 63.8,
       "deadBlackPx": 0,
-      "bakeMs": 386.8
+      "bakeMs": 685.3
     },
     {
       "modelId": "mech_sniper_04",
@@ -82,13 +82,13 @@
       "parts": 17,
       "sliceAtlasDim": "504x220",
       "slicePngKB": 92.7,
-      "bakedSheetDim": "1904x868",
-      "bakedPngKB": 79.51,
-      "strayPlanePixelsCleaned": 7346,
+      "bakedSheetDim": "1904x1736",
+      "bakedPngKB": 158.87,
+      "strayPlanePixelsCleaned": 14905,
       "orphanSpecklePx": 0,
       "minLuma": 68.3,
       "deadBlackPx": 0,
-      "bakeMs": 715.6
+      "bakeMs": 1233.7
     },
     {
       "modelId": "mech_prism_05",
@@ -96,13 +96,13 @@
       "parts": 6,
       "sliceAtlasDim": "512x200",
       "slicePngKB": 52.85,
-      "bakedSheetDim": "1584x845",
-      "bakedPngKB": 52.83,
-      "strayPlanePixelsCleaned": 2426,
+      "bakedSheetDim": "1584x1690",
+      "bakedPngKB": 110.46,
+      "strayPlanePixelsCleaned": 5044,
       "orphanSpecklePx": 0,
       "minLuma": 66,
       "deadBlackPx": 0,
-      "bakeMs": 446.1
+      "bakeMs": 820.3
     },
     {
       "modelId": "mech_mortar_06",
@@ -110,13 +110,13 @@
       "parts": 6,
       "sliceAtlasDim": "510x260",
       "slicePngKB": 111.44,
-      "bakedSheetDim": "1808x857",
-      "bakedPngKB": 63.85,
-      "strayPlanePixelsCleaned": 3401,
+      "bakedSheetDim": "1808x1714",
+      "bakedPngKB": 133.09,
+      "strayPlanePixelsCleaned": 6777,
       "orphanSpecklePx": 0,
       "minLuma": 65.7,
       "deadBlackPx": 0,
-      "bakeMs": 672
+      "bakeMs": 1192.4
     },
     {
       "modelId": "mech_lobber_07",
@@ -124,13 +124,13 @@
       "parts": 6,
       "sliceAtlasDim": "504x178",
       "slicePngKB": 88.73,
-      "bakedSheetDim": "1552x770",
-      "bakedPngKB": 48.26,
-      "strayPlanePixelsCleaned": 5817,
+      "bakedSheetDim": "1552x1540",
+      "bakedPngKB": 98.42,
+      "strayPlanePixelsCleaned": 11720,
       "orphanSpecklePx": 0,
       "minLuma": 63.5,
       "deadBlackPx": 0,
-      "bakeMs": 504.2
+      "bakeMs": 807.8
     },
     {
       "modelId": "mech_saw_08",
@@ -138,13 +138,13 @@
       "parts": 6,
       "sliceAtlasDim": "504x176",
       "slicePngKB": 67.16,
-      "bakedSheetDim": "1712x668",
-      "bakedPngKB": 46.28,
-      "strayPlanePixelsCleaned": 2434,
+      "bakedSheetDim": "1712x1336",
+      "bakedPngKB": 91.99,
+      "strayPlanePixelsCleaned": 4906,
       "orphanSpecklePx": 0,
       "minLuma": 61.7,
       "deadBlackPx": 0,
-      "bakeMs": 487.1
+      "bakeMs": 768.1
     },
     {
       "modelId": "mech_crusher_09",
@@ -152,13 +152,13 @@
       "parts": 11,
       "sliceAtlasDim": "510x240",
       "slicePngKB": 114.89,
-      "bakedSheetDim": "1952x873",
-      "bakedPngKB": 78.07,
-      "strayPlanePixelsCleaned": 4020,
+      "bakedSheetDim": "1952x1746",
+      "bakedPngKB": 154.92,
+      "strayPlanePixelsCleaned": 7968,
       "orphanSpecklePx": 0,
       "minLuma": 68.1,
       "deadBlackPx": 0,
-      "bakeMs": 742.9
+      "bakeMs": 1259
     },
     {
       "modelId": "mech_claw_10",
@@ -166,13 +166,13 @@
       "parts": 17,
       "sliceAtlasDim": "512x176",
       "slicePngKB": 59.21,
-      "bakedSheetDim": "1856x816",
-      "bakedPngKB": 77.49,
-      "strayPlanePixelsCleaned": 5783,
+      "bakedSheetDim": "1856x1632",
+      "bakedPngKB": 152.27,
+      "strayPlanePixelsCleaned": 11847,
       "orphanSpecklePx": 0,
       "minLuma": 63.6,
       "deadBlackPx": 0,
-      "bakeMs": 588.5
+      "bakeMs": 1047.2
     },
     {
       "modelId": "mech_sonic_11",
@@ -180,13 +180,13 @@
       "parts": 6,
       "sliceAtlasDim": "494x250",
       "slicePngKB": 100.65,
-      "bakedSheetDim": "1664x911",
-      "bakedPngKB": 52.23,
-      "strayPlanePixelsCleaned": 4098,
+      "bakedSheetDim": "1664x1822",
+      "bakedPngKB": 120.96,
+      "strayPlanePixelsCleaned": 8479,
       "orphanSpecklePx": 0,
       "minLuma": 66.6,
       "deadBlackPx": 0,
-      "bakeMs": 579.9
+      "bakeMs": 1033.5
     },
     {
       "modelId": "mech_seismic_12",
@@ -194,13 +194,13 @@
       "parts": 5,
       "sliceAtlasDim": "504x344",
       "slicePngKB": 102.09,
-      "bakedSheetDim": "1840x907",
-      "bakedPngKB": 61.78,
-      "strayPlanePixelsCleaned": 3335,
+      "bakedSheetDim": "1840x1814",
+      "bakedPngKB": 126.41,
+      "strayPlanePixelsCleaned": 6667,
       "orphanSpecklePx": 0,
       "minLuma": 67.7,
       "deadBlackPx": 0,
-      "bakeMs": 688.8
+      "bakeMs": 1485.9
     }
   ]
 }
