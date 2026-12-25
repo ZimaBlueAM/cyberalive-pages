@@ -1,0 +1,320 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "abyssal_angler_boss",
+  "code": "MECH-ANGLER-16",
+  "nameCn": "深渊灯笼鮟鱇·拟态诱饵巨口舰",
+  "chassisArchetype": "hover_gunship",
+  "generatorVersion": "voidwalker-mech-gen-2.5.1",
+  "seed": 16016,
+  "slicePngFile": "abyssal_angler_boss.slices.png",
+  "slicePngBytes": 474539,
+  "atlasWidth": 506,
+  "atlasHeight": 1530,
+  "totalSolidVoxels": 157858,
+  "palette15": [
+    [
+      46,
+      54,
+      68
+    ],
+    [
+      50,
+      66,
+      92
+    ],
+    [
+      74,
+      98,
+      134
+    ],
+    [
+      110,
+      140,
+      182
+    ],
+    [
+      162,
+      168,
+      174
+    ],
+    [
+      204,
+      210,
+      214
+    ],
+    [
+      242,
+      246,
+      250
+    ],
+    [
+      148,
+      114,
+      72
+    ],
+    [
+      198,
+      158,
+      98
+    ],
+    [
+      242,
+      206,
+      138
+    ],
+    [
+      62,
+      70,
+      84
+    ],
+    [
+      94,
+      106,
+      122
+    ],
+    [
+      64,
+      178,
+      216
+    ],
+    [
+      118,
+      224,
+      250
+    ],
+    [
+      228,
+      252,
+      255
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "width": 66,
+      "depth": 80,
+      "sliceCount": 38,
+      "atlasX": 0,
+      "atlasY": 0,
+      "cols": 7,
+      "pivotX": 32.5,
+      "pivotY": 39.5
+    },
+    {
+      "partId": "lower_jaw",
+      "width": 60,
+      "depth": 70,
+      "sliceCount": 28,
+      "atlasX": 0,
+      "atlasY": 480,
+      "cols": 8,
+      "pivotX": 29.5,
+      "pivotY": 34.5
+    },
+    {
+      "partId": "energy_core",
+      "width": 20,
+      "depth": 20,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 760,
+      "cols": 16,
+      "pivotX": 9.5,
+      "pivotY": 9.5
+    },
+    {
+      "partId": "lure_socket",
+      "width": 44,
+      "depth": 44,
+      "sliceCount": 28,
+      "atlasX": 0,
+      "atlasY": 780,
+      "cols": 11,
+      "pivotX": 21.5,
+      "pivotY": 21.5
+    },
+    {
+      "partId": "pec_fin_l",
+      "width": 44,
+      "depth": 50,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 912,
+      "cols": 11,
+      "pivotX": 21.5,
+      "pivotY": 24.5
+    },
+    {
+      "partId": "pec_fin_r",
+      "width": 44,
+      "depth": 50,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 1012,
+      "cols": 11,
+      "pivotX": 21.5,
+      "pivotY": 24.5
+    },
+    {
+      "partId": "tail_peduncle",
+      "width": 42,
+      "depth": 50,
+      "sliceCount": 32,
+      "atlasX": 0,
+      "atlasY": 1112,
+      "cols": 12,
+      "pivotX": 20.5,
+      "pivotY": 24.5
+    },
+    {
+      "partId": "caudal_fin",
+      "width": 22,
+      "depth": 54,
+      "sliceCount": 58,
+      "atlasX": 0,
+      "atlasY": 1262,
+      "cols": 23,
+      "pivotX": 10.5,
+      "pivotY": 26.5
+    },
+    {
+      "partId": "stalk_0",
+      "width": 14,
+      "depth": 22,
+      "sliceCount": 18,
+      "atlasX": 0,
+      "atlasY": 1424,
+      "cols": 18,
+      "pivotX": 6.5,
+      "pivotY": 10.5
+    },
+    {
+      "partId": "stalk_1",
+      "width": 14,
+      "depth": 22,
+      "sliceCount": 18,
+      "atlasX": 0,
+      "atlasY": 1424,
+      "cols": 18,
+      "pivotX": 6.5,
+      "pivotY": 10.5
+    },
+    {
+      "partId": "stalk_2",
+      "width": 14,
+      "depth": 22,
+      "sliceCount": 18,
+      "atlasX": 0,
+      "atlasY": 1424,
+      "cols": 18,
+      "pivotX": 6.5,
+      "pivotY": 10.5
+    },
+    {
+      "partId": "stalk_3",
+      "width": 14,
+      "depth": 22,
+      "sliceCount": 18,
+      "atlasX": 0,
+      "atlasY": 1424,
+      "cols": 18,
+      "pivotX": 6.5,
+      "pivotY": 10.5
+    },
+    {
+      "partId": "stalk_4",
+      "width": 14,
+      "depth": 22,
+      "sliceCount": 18,
+      "atlasX": 0,
+      "atlasY": 1424,
+      "cols": 18,
+      "pivotX": 6.5,
+      "pivotY": 10.5
+    },
+    {
+      "partId": "stalk_5",
+      "width": 14,
+      "depth": 22,
+      "sliceCount": 18,
+      "atlasX": 0,
+      "atlasY": 1424,
+      "cols": 18,
+      "pivotX": 6.5,
+      "pivotY": 10.5
+    },
+    {
+      "partId": "stalk_6",
+      "width": 14,
+      "depth": 22,
+      "sliceCount": 18,
+      "atlasX": 0,
+      "atlasY": 1424,
+      "cols": 18,
+      "pivotX": 6.5,
+      "pivotY": 10.5
+    },
+    {
+      "partId": "spine_l0",
+      "width": 12,
+      "depth": 42,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 1446,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 20.5
+    },
+    {
+      "partId": "spine_r0",
+      "width": 12,
+      "depth": 42,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 1488,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 20.5
+    },
+    {
+      "partId": "spine_l1",
+      "width": 12,
+      "depth": 42,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 1446,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 20.5
+    },
+    {
+      "partId": "spine_r1",
+      "width": 12,
+      "depth": 42,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 1488,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 20.5
+    }
+  ],
+  "audit": {
+    "blueprint": {
+      "partCount": 19,
+      "breakablePartCount": 9,
+      "uniquePaletteColors": 15,
+      "minLuma": 53.2,
+      "deadBlackCount": 0,
+      "totalMassKg": 1014,
+      "standingHeightPx": 166
+    },
+    "atlas": {
+      "pass": true,
+      "uniqueColors": 15,
+      "minLuma": 53.2,
+      "deadBlackPx": 0,
+      "atlasBytesRaw": 3096720
+    }
+  }
+}
