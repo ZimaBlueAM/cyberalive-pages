@@ -1,5 +1,5 @@
 {
-  "generatedAtIso": "2026-12-25T13:54:23.056Z",
+  "generatedAtIso": "2026-12-25T14:43:55.409Z",
   "reuse": {
     "baseModelId": "mech_spider_01",
     "secondModelId": "mech_hover_02",
@@ -32,7 +32,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 63.3,
       "deadBlackPx": 0,
-      "bakeMs": 5005
+      "bakeMs": 4990.2
     },
     {
       "modelId": "mech_hover_02",
@@ -40,27 +40,27 @@
       "parts": 9,
       "sliceAtlasDim": "484x262",
       "slicePngKB": 105.37,
-      "bakedSheetDim": "1952x2102",
-      "bakedPngKB": 166.02,
-      "strayPlanePixelsCleaned": 64776,
+      "bakedSheetDim": "1952x2174",
+      "bakedPngKB": 167.75,
+      "strayPlanePixelsCleaned": 65311,
       "orphanSpecklePx": 0,
       "minLuma": 62.9,
       "deadBlackPx": 0,
-      "bakeMs": 3793.7
+      "bakeMs": 3745.7
     },
     {
       "modelId": "colossus_hand_reliquary_boss",
       "code": "MECH-RELICHAND-18",
       "parts": 14,
       "sliceAtlasDim": "504x1230",
-      "slicePngKB": 339.86,
-      "bakedSheetDim": "2384x3218",
-      "bakedPngKB": 345.14,
-      "strayPlanePixelsCleaned": 124779,
+      "slicePngKB": 303.81,
+      "bakedSheetDim": "2384x3360",
+      "bakedPngKB": 345.72,
+      "strayPlanePixelsCleaned": 122873,
       "orphanSpecklePx": 0,
       "minLuma": 66.9,
       "deadBlackPx": 0,
-      "bakeMs": 15272.8
+      "bakeMs": 13615.5
     },
     {
       "modelId": "colossus_limb_seraph_boss",
@@ -69,12 +69,12 @@
       "sliceAtlasDim": "512x1192",
       "slicePngKB": 480.84,
       "bakedSheetDim": "2688x3510",
-      "bakedPngKB": 433.89,
-      "strayPlanePixelsCleaned": 156892,
+      "bakedPngKB": 434.4,
+      "strayPlanePixelsCleaned": 157771,
       "orphanSpecklePx": 0,
       "minLuma": 66.2,
       "deadBlackPx": 0,
-      "bakeMs": 17984.1
+      "bakeMs": 16806
     },
     {
       "modelId": "abyssal_angler_boss",
@@ -88,7 +88,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 64.2,
       "deadBlackPx": 0,
-      "bakeMs": 17490.4
+      "bakeMs": 17027.1
     },
     {
       "modelId": "inverted_scorpion_boss",
@@ -102,7 +102,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 69,
       "deadBlackPx": 0,
-      "bakeMs": 11779.6
+      "bakeMs": 11932.4
     },
     {
       "modelId": "obsidian_arachne_boss",
@@ -116,7 +116,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 60.6,
       "deadBlackPx": 0,
-      "bakeMs": 21178
+      "bakeMs": 18989.8
     },
     {
       "modelId": "awakened_empress_boss",
@@ -125,12 +125,12 @@
       "sliceAtlasDim": "512x1144",
       "slicePngKB": 431.18,
       "bakedSheetDim": "2688x3456",
-      "bakedPngKB": 493.31,
-      "strayPlanePixelsCleaned": 167579,
+      "bakedPngKB": 492.55,
+      "strayPlanePixelsCleaned": 167108,
       "orphanSpecklePx": 0,
       "minLuma": 72.4,
       "deadBlackPx": 0,
-      "bakeMs": 15518.5
+      "bakeMs": 15226.4
     },
     {
       "modelId": "mech_dart_03",
@@ -144,7 +144,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 63.8,
       "deadBlackPx": 0,
-      "bakeMs": 2037.5
+      "bakeMs": 1992.3
     },
     {
       "modelId": "mech_sniper_04",
@@ -158,7 +158,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 68.3,
       "deadBlackPx": 0,
-      "bakeMs": 3093.6
+      "bakeMs": 3095.7
     },
     {
       "modelId": "mech_prism_05",
@@ -166,13 +166,13 @@
       "parts": 6,
       "sliceAtlasDim": "512x200",
       "slicePngKB": 48.5,
-      "bakedSheetDim": "1584x1690",
-      "bakedPngKB": 110.05,
-      "strayPlanePixelsCleaned": 26712,
+      "bakedSheetDim": "1584x1764",
+      "bakedPngKB": 111.21,
+      "strayPlanePixelsCleaned": 27189,
       "orphanSpecklePx": 0,
       "minLuma": 66,
       "deadBlackPx": 0,
-      "bakeMs": 2300.2
+      "bakeMs": 2423.3
     },
     {
       "modelId": "mech_mortar_06",
@@ -180,13 +180,13 @@
       "parts": 6,
       "sliceAtlasDim": "510x260",
       "slicePngKB": 95.79,
-      "bakedSheetDim": "1808x1714",
-      "bakedPngKB": 134.37,
-      "strayPlanePixelsCleaned": 46083,
+      "bakedSheetDim": "1808x1774",
+      "bakedPngKB": 135.34,
+      "strayPlanePixelsCleaned": 46427,
       "orphanSpecklePx": 0,
       "minLuma": 65.7,
       "deadBlackPx": 0,
-      "bakeMs": 3637.7
+      "bakeMs": 3592.2
     },
     {
       "modelId": "mech_lobber_07",
@@ -200,7 +200,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 63.5,
       "deadBlackPx": 0,
-      "bakeMs": 2524.9
+      "bakeMs": 2363.2
     },
     {
       "modelId": "mech_saw_08",
@@ -214,7 +214,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 61.7,
       "deadBlackPx": 0,
-      "bakeMs": 2405.5
+      "bakeMs": 2040
     },
     {
       "modelId": "mech_crusher_09",
@@ -228,7 +228,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 68.1,
       "deadBlackPx": 0,
-      "bakeMs": 3342.8
+      "bakeMs": 3199.3
     },
     {
       "modelId": "mech_claw_10",
@@ -242,7 +242,7 @@
       "orphanSpecklePx": 0,
       "minLuma": 63.6,
       "deadBlackPx": 0,
-      "bakeMs": 2373.9
+      "bakeMs": 2339.2
     },
     {
       "modelId": "mech_sonic_11",
@@ -250,13 +250,13 @@
       "parts": 6,
       "sliceAtlasDim": "494x250",
       "slicePngKB": 90.99,
-      "bakedSheetDim": "1664x1822",
-      "bakedPngKB": 121.14,
-      "strayPlanePixelsCleaned": 39104,
+      "bakedSheetDim": "1664x1896",
+      "bakedPngKB": 122.39,
+      "strayPlanePixelsCleaned": 39581,
       "orphanSpecklePx": 0,
       "minLuma": 66.6,
       "deadBlackPx": 0,
-      "bakeMs": 3499.2
+      "bakeMs": 3168.1
     },
     {
       "modelId": "mech_seismic_12",
@@ -264,13 +264,13 @@
       "parts": 5,
       "sliceAtlasDim": "504x344",
       "slicePngKB": 92.2,
-      "bakedSheetDim": "1840x1814",
-      "bakedPngKB": 128.42,
-      "strayPlanePixelsCleaned": 45404,
+      "bakedSheetDim": "1840x1886",
+      "bakedPngKB": 129.64,
+      "strayPlanePixelsCleaned": 45939,
       "orphanSpecklePx": 0,
       "minLuma": 67.7,
       "deadBlackPx": 0,
-      "bakeMs": 3842.6
+      "bakeMs": 3689.6
     }
   ]
 }

@@ -3,9 +3,9 @@
   "modelId": "mech_mortar_06",
   "code": "MECH-MORTAR-06",
   "bakedPngFile": "mech_mortar_06.baked.png",
-  "bakedPngBytes": 137590,
+  "bakedPngBytes": 138590,
   "sheetWidth": 1808,
-  "sheetHeight": 1714,
+  "sheetHeight": 1774,
   "dirCount": 32,
   "dirsPerRow": 16,
   "palette15": [
@@ -129,7 +129,8 @@
       "pivotX": 18,
       "pivotY": 20,
       "intactY": 658,
-      "scrapY": 718
+      "scrapY": 718,
+      "frontOverlayY": 778
     },
     {
       "partId": "thermal_vents",
@@ -137,7 +138,7 @@
       "cellH": 33,
       "pivotX": 17,
       "pivotY": 23,
-      "intactY": 778,
+      "intactY": 838,
       "scrapY": -1
     }
   ],
@@ -147,9 +148,9 @@
     "pivotX": 56,
     "pivotY": 117,
     "stateY": [
-      844,
-      1134,
-      1424
+      904,
+      1194,
+      1484
     ]
   },
   "audit": {
@@ -157,6 +158,6 @@
     "minLuma": 65.7,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 46083
+    "strayPlanePixelsCleaned": 46427
   }
 }

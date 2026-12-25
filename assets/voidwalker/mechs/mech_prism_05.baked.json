@@ -3,9 +3,9 @@
   "modelId": "mech_prism_05",
   "code": "MECH-PRISM-05",
   "bakedPngFile": "mech_prism_05.baked.png",
-  "bakedPngBytes": 112694,
+  "bakedPngBytes": 113876,
   "sheetWidth": 1584,
-  "sheetHeight": 1690,
+  "sheetHeight": 1764,
   "dirCount": 32,
   "dirsPerRow": 16,
   "palette15": [
@@ -120,7 +120,8 @@
       "pivotX": 25,
       "pivotY": 23,
       "intactY": 430,
-      "scrapY": 504
+      "scrapY": 504,
+      "frontOverlayY": 578
     },
     {
       "partId": "attack_turret",
@@ -128,8 +129,8 @@
       "cellH": 44,
       "pivotX": 16,
       "pivotY": 35,
-      "intactY": 578,
-      "scrapY": 666
+      "intactY": 652,
+      "scrapY": 740
     },
     {
       "partId": "thruster_right",
@@ -137,8 +138,8 @@
       "cellH": 44,
       "pivotX": 16,
       "pivotY": 35,
-      "intactY": 578,
-      "scrapY": 666
+      "intactY": 652,
+      "scrapY": 740
     }
   ],
   "swarm": {
@@ -147,9 +148,9 @@
     "pivotX": 49,
     "pivotY": 132,
     "stateY": [
-      754,
-      1066,
-      1378
+      828,
+      1140,
+      1452
     ]
   },
   "audit": {
@@ -157,6 +158,6 @@
     "minLuma": 66,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 26712
+    "strayPlanePixelsCleaned": 27189
   }
 }

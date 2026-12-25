@@ -3,9 +3,9 @@
   "modelId": "colossus_hand_reliquary_boss",
   "code": "MECH-RELICHAND-18",
   "bakedPngFile": "colossus_hand_reliquary_boss.baked.png",
-  "bakedPngBytes": 353426,
+  "bakedPngBytes": 354017,
   "sheetWidth": 2384,
-  "sheetHeight": 3218,
+  "sheetHeight": 3360,
   "dirCount": 32,
   "dirsPerRow": 16,
   "palette15": [
@@ -112,7 +112,8 @@
       "pivotX": 50,
       "pivotY": 44,
       "intactY": 724,
-      "scrapY": -1
+      "scrapY": -1,
+      "frontOverlayY": 866
     },
     {
       "partId": "knuckle_shield",
@@ -120,8 +121,8 @@
       "cellH": 74,
       "pivotX": 30,
       "pivotY": 58,
-      "intactY": 866,
-      "scrapY": 1014
+      "intactY": 1008,
+      "scrapY": 1156
     },
     {
       "partId": "energy_core",
@@ -129,8 +130,8 @@
       "cellH": 37,
       "pivotX": 16,
       "pivotY": 27,
-      "intactY": 1162,
-      "scrapY": 1236
+      "intactY": 1304,
+      "scrapY": 1378
     },
     {
       "partId": "finger_thumb",
@@ -138,8 +139,8 @@
       "cellH": 70,
       "pivotX": 28,
       "pivotY": 55,
-      "intactY": 1310,
-      "scrapY": 1450
+      "intactY": 1452,
+      "scrapY": 1592
     },
     {
       "partId": "finger_index",
@@ -147,8 +148,8 @@
       "cellH": 78,
       "pivotX": 25,
       "pivotY": 64,
-      "intactY": 1590,
-      "scrapY": 1746
+      "intactY": 1732,
+      "scrapY": 1888
     },
     {
       "partId": "finger_middle",
@@ -156,8 +157,8 @@
       "cellH": 78,
       "pivotX": 25,
       "pivotY": 64,
-      "intactY": 1590,
-      "scrapY": 1746
+      "intactY": 1732,
+      "scrapY": 1888
     },
     {
       "partId": "finger_ring",
@@ -165,8 +166,8 @@
       "cellH": 78,
       "pivotX": 25,
       "pivotY": 64,
-      "intactY": 1590,
-      "scrapY": 1746
+      "intactY": 1732,
+      "scrapY": 1888
     },
     {
       "partId": "finger_pinky",
@@ -174,8 +175,8 @@
       "cellH": 78,
       "pivotX": 25,
       "pivotY": 64,
-      "intactY": 1590,
-      "scrapY": 1746
+      "intactY": 1732,
+      "scrapY": 1888
     },
     {
       "partId": "seal_0",
@@ -183,8 +184,8 @@
       "cellH": 35,
       "pivotX": 15,
       "pivotY": 26,
-      "intactY": 1902,
-      "scrapY": 1972
+      "intactY": 2044,
+      "scrapY": 2114
     },
     {
       "partId": "seal_1",
@@ -192,8 +193,8 @@
       "cellH": 35,
       "pivotX": 15,
       "pivotY": 26,
-      "intactY": 1902,
-      "scrapY": 1972
+      "intactY": 2044,
+      "scrapY": 2114
     },
     {
       "partId": "seal_2",
@@ -201,8 +202,8 @@
       "cellH": 35,
       "pivotX": 15,
       "pivotY": 26,
-      "intactY": 1902,
-      "scrapY": 1972
+      "intactY": 2044,
+      "scrapY": 2114
     },
     {
       "partId": "seal_3",
@@ -210,8 +211,8 @@
       "cellH": 35,
       "pivotX": 15,
       "pivotY": 26,
-      "intactY": 1902,
-      "scrapY": 1972
+      "intactY": 2044,
+      "scrapY": 2114
     }
   ],
   "swarm": {
@@ -220,9 +221,9 @@
     "pivotX": 74,
     "pivotY": 163,
     "stateY": [
-      2042,
-      2434,
-      2826
+      2184,
+      2576,
+      2968
     ]
   },
   "audit": {
@@ -230,6 +231,6 @@
     "minLuma": 66.9,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 124779
+    "strayPlanePixelsCleaned": 122873
   }
 }

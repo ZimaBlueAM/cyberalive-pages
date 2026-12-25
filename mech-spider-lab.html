@@ -520,11 +520,11 @@
           <div class="card">
             <div class="card-hd">
               <h2>当前版本说明 & 诚实口径</h2>
-              <span class="pill ok">全7 Boss 分体波纹 · 翻滚试炼 · L≥44</span>
+              <span class="pill ok">零穿模全环分层 · 血肉融接 · 快慢刀高伤</span>
             </div>
             <div class="panel-body">
               <div class="honest-note">
-                <strong>全 7 位 Boss 大量分体部件（5–15件）× 茶杯头/渎神式复杂规律地面波纹 × 翻滚躲避试炼：</strong>每位 Boss 均配备缺口旋转扩散地波环、顺序多米诺祷柱链、纵横交错地裂带与分体投影地轨（全部 1×1 等距像素、0% #000000、O(1) 零分配对象池）；切至<strong>「🤸 Boss 翻滚躲避试炼」</strong>可直接用 WASD+空格 / 触控拖拽+翻滚键（或看内置 AI 自动演示极限无敌翻滚）实测全 7 位 Boss！<strong>桌面/无头数据不替代真机 iPhone 实测签收。</strong>
+                <strong>全 18 款零穿模全环分层 × 32 向裸躯血肉机械浑然一体 × 全 7 位 Boss 快慢刀高伤试炼：</strong>所有圆环与人形槽均经相机平面前后分层与深度钳制（杜绝任何圆环穿胸）；全部 7 位 Boss 均配备<strong>快刀突袭（28伤）× 慢刀蓄力闪光斩（44–48伤）</strong>规律连招，完美翻滚立即回复翻滚体能！<strong>桌面/无头数据不替代真机 iPhone 实测签收。</strong>
               </div>
               <div class="log-box" id="event-log">[初始化] 准备按需加载 32 向圆润像素机械底座离线图集…</div>
             </div>
@@ -533,7 +533,7 @@
       </main>
     </div>
 
-    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m17"></script>
+    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m18"></script>
     <script>
       (() => {
         'use strict';
@@ -543,7 +543,7 @@
           return;
         }
 
-        const ASSET_VER = '20261225-m17';
+        const ASSET_VER = '20261225-m18';
         const ALL_BLUEPRINTS = LAB.MECH_MONSTER_BLUEPRINTS;
         const CATEGORY_LIST = LAB.MECH_ATTACK_CATEGORY_LIST;
         const CAT_MAP = new Map(CATEGORY_LIST.map((c) => [c.id, c]));
@@ -580,7 +580,7 @@
           currentModelId = urlParams.get('model');
         }
         const initialBp = LAB.MECH_BLUEPRINT_BY_ID.get(currentModelId);
-        let activeBustId = urlParams.get('bust') || (initialBp && initialBp.beautyGraft ? initialBp.beautyGraft.defaultBustId : 'bust_silver_237');
+        let activeBustId = urlParams.get('bust') || (initialBp && initialBp.beautyGraft ? initialBp.beautyGraft.defaultBustId : 'bust_flesh_jade');
         let swarmCount = 100;
         let autoDemoSkills = true;
         let showcaseWalk = true;
@@ -1084,7 +1084,7 @@
           if (mode === 'trial') {
             const trialEl = document.getElementById('pill-trial-stats');
             if (trialEl) {
-              trialEl.textContent = `翻滚 ${gp.totalRolls} · 极限无敌 ${gp.perfectDodges} (连击 ${gp.comboDodges}) · 受击 ${gp.hitsTaken}`;
+              trialEl.textContent = `HP ${gp.hp}/${gp.maxHp} · ${gp.currentCadenceLabel} · 翻滚 ${gp.totalRolls} · 破快 ${gp.fastDodges} / 破慢 ${gp.delayedDodges} · 阵亡 ${gp.deaths}`;
             }
             const aiBtn = document.getElementById('btn-trial-ai');
             if (aiBtn) {
@@ -1099,16 +1099,16 @@
           document.getElementById('stat-core-sensor').textContent =
             `${m.coreExposed ? '核心暴露(1.8×)' : '护甲护核'} · ${m.sensorDegraded ? '传感器毁(±32°飘)' : '±2°精准'}`;
           document.getElementById('stat-shield-cascade').textContent =
-            `${m.shieldActive ? '能量盾开启' : '护盾待机'} · 波环${gp.activeRings} 柱${gp.activePillars} 带${gp.activeLanes}`;
+            `${gp.currentCadenceLabel} · 环${gp.activeRings} 柱${gp.activePillars} 带${gp.activeLanes}`;
 
           let maxDrift = 0;
           for (const leg of m.legs) if (leg.plantedDriftPx > maxDrift) maxDrift = leg.plantedDriftPx;
           const bustMeta = beautyBustCatalog.find((b) => b.bustId === activeBustId);
           document.getElementById('hud-foot-lock').textContent =
             mode === 'trial'
-              ? `🤸 翻滚试炼 · 翻滚 ${gp.totalRolls}次 · 极限无敌 ${gp.perfectDodges}次 · 场上波环 ${gp.activeRings} / 祷柱 ${gp.activePillars} / 地裂带 ${gp.activeLanes} / 粒子 ${gp.activeParticles}`
+              ? `🤸 快慢刀试炼 · HP ${gp.hp}/${gp.maxHp} · 破快刀 ${gp.fastDodges} / 破慢刀 ${gp.delayedDodges} · 波环 ${gp.activeRings} / 祷柱 ${gp.activePillars} / 地裂带 ${gp.activeLanes} / 粒子 ${gp.activeParticles}`
               : m.blueprint.beautyGraft
-                ? `机械本体 ${m.parts.length}件${m.legs.length > 0 ? ` · ${m.legs.length}足零滑步 ${maxDrift.toFixed(2)}px` : ''} + 半身装饰: ${activeBustId === 'none' ? '纯机械底座' : (bustMeta ? bustMeta.labelCn : activeBustId)} · 攻态: ${m.skillPhase}`
+                ? `机械本体 ${m.parts.length}件${m.legs.length > 0 ? ` · ${m.legs.length}足零滑步 ${maxDrift.toFixed(2)}px` : ''} + 血肉融接: ${activeBustId === 'none' ? '纯机械底座' : (bustMeta ? bustMeta.labelCn : activeBustId)} · 攻态: ${m.skillPhase}`
                 : m.legs.length > 0
                   ? `${m.legs.length}足零滑步: ${maxDrift.toFixed(2)}px · 完好腿: ${m.intactLegCount}/${m.legs.length} · 攻态: ${m.skillPhase}`
                   : `底盘: ${m.blueprint.chassisArchetype} · 高度 ${(m.z * 100).toFixed(0)}cm · 攻态: ${m.skillPhase}`;
@@ -1116,7 +1116,7 @@
           const deg = Math.round((((cameraYawRad * 180) / Math.PI) % 360 + 360) % 360);
           document.getElementById('hud-line-1').textContent =
             mode === 'trial'
-              ? `🤸 Boss 翻滚躲避试炼 · ${m.blueprint.code} ${m.blueprint.nameCn} · ${gp.autoAiEnabled ? 'AI 自动演示翻滚中（按 WASD/空格/拖拽 立刻接管）' : '玩家手动操控中（WASD+空格 / 拖拽+右下角翻滚）'}`
+              ? `🤸 快慢刀高伤试炼 · ${m.blueprint.code} ${m.blueprint.nameCn} · ${gp.currentCadenceLabel}（快刀28伤 / 慢刀闪光斩46伤 · 完美翻滚回体）`
               : `${m.blueprint.code} ${m.blueprint.nameCn} [${cat ? cat.labelCn : ''}] · ${m.blueprint.attackSummaryCn} · 视角 ${deg}°`;
         }
 

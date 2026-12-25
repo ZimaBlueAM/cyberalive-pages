@@ -3,9 +3,9 @@
   "modelId": "mech_sonic_11",
   "code": "MECH-SONIC-11",
   "bakedPngFile": "mech_sonic_11.baked.png",
-  "bakedPngBytes": 124052,
+  "bakedPngBytes": 125328,
   "sheetWidth": 1664,
-  "sheetHeight": 1822,
+  "sheetHeight": 1896,
   "dirCount": 32,
   "dirsPerRow": 16,
   "palette15": [
@@ -129,7 +129,8 @@
       "pivotX": 25,
       "pivotY": 23,
       "intactY": 638,
-      "scrapY": 712
+      "scrapY": 712,
+      "frontOverlayY": 786
     },
     {
       "partId": "thruster_left",
@@ -137,8 +138,8 @@
       "cellH": 37,
       "pivotX": 19,
       "pivotY": 26,
-      "intactY": 786,
-      "scrapY": 860
+      "intactY": 860,
+      "scrapY": 934
     }
   ],
   "swarm": {
@@ -147,9 +148,9 @@
     "pivotX": 52,
     "pivotY": 126,
     "stateY": [
-      934,
-      1230,
-      1526
+      1008,
+      1304,
+      1600
     ]
   },
   "audit": {
@@ -157,6 +158,6 @@
     "minLuma": 66.6,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 39104
+    "strayPlanePixelsCleaned": 39581
   }
 }

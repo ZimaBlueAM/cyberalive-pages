@@ -3,9 +3,9 @@
   "modelId": "mech_seismic_12",
   "code": "MECH-SEISMIC-12",
   "bakedPngFile": "mech_seismic_12.baked.png",
-  "bakedPngBytes": 131498,
+  "bakedPngBytes": 132750,
   "sheetWidth": 1840,
-  "sheetHeight": 1814,
+  "sheetHeight": 1886,
   "dirCount": 32,
   "dirsPerRow": 16,
   "palette15": [
@@ -129,7 +129,8 @@
       "pivotX": 23,
       "pivotY": 23,
       "intactY": 698,
-      "scrapY": 770
+      "scrapY": 770,
+      "frontOverlayY": 842
     }
   ],
   "swarm": {
@@ -138,9 +139,9 @@
     "pivotX": 57,
     "pivotY": 135,
     "stateY": [
-      842,
-      1166,
-      1490
+      914,
+      1238,
+      1562
     ]
   },
   "audit": {
@@ -148,6 +149,6 @@
     "minLuma": 67.7,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 45404
+    "strayPlanePixelsCleaned": 45939
   }
 }

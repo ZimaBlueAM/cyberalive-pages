@@ -3,7 +3,7 @@
   "modelId": "colossus_limb_seraph_boss",
   "code": "MECH-SERAPH-17",
   "bakedPngFile": "colossus_limb_seraph_boss.baked.png",
-  "bakedPngBytes": 444302,
+  "bakedPngBytes": 444829,
   "sheetWidth": 2688,
   "sheetHeight": 3510,
   "dirCount": 32,
@@ -230,6 +230,6 @@
     "minLuma": 66.2,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 156892
+    "strayPlanePixelsCleaned": 157771
   }
 }

@@ -7,10 +7,10 @@
   "generatorVersion": "voidwalker-mech-gen-2.7.0",
   "seed": 18018,
   "slicePngFile": "colossus_hand_reliquary_boss.slices.png",
-  "slicePngBytes": 348012,
+  "slicePngBytes": 311098,
   "atlasWidth": 504,
   "atlasHeight": 1230,
-  "totalSolidVoxels": 106714,
+  "totalSolidVoxels": 93582,
   "palette15": [
     [
       46,

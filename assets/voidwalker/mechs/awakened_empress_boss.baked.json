@@ -3,7 +3,7 @@
   "modelId": "awakened_empress_boss",
   "code": "MECH-AWAKENED-13",
   "bakedPngFile": "awakened_empress_boss.baked.png",
-  "bakedPngBytes": 505154,
+  "bakedPngBytes": 504376,
   "sheetWidth": 2688,
   "sheetHeight": 3456,
   "dirCount": 32,
@@ -311,6 +311,6 @@
     "minLuma": 72.4,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 167579
+    "strayPlanePixelsCleaned": 167108
   }
 }

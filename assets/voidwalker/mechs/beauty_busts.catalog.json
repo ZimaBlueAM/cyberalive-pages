@@ -1,99 +1,156 @@
 {
-  "schemaVersion": "voidwalker-beauty-busts-v1",
+  "schemaVersion": "voidwalker-beauty-busts-v2",
   "busts": [
     {
-      "bustId": "bust_oiran_220",
-      "labelCn": "银发冷艳歌姬 (#220)",
-      "tagCn": "大剑银发",
-      "sourceSlug": "c100_cyber_oiran_220",
-      "pngFile": "bust_oiran_220.png",
-      "pngBytes": 19604,
-      "dirCount": 16,
+      "bustId": "bust_flesh_jade",
+      "labelCn": "青玉金骨·裸躯血肉圣女 (浑然一体)",
+      "tagCn": "血肉×青玉",
+      "sourceSlug": "zzz_wm_593_curvy_queen+c100_liquid_silver_237",
+      "pngFile": "bust_flesh_jade.png",
+      "pngBytes": 33324,
+      "dirCount": 32,
       "cellW": 96,
-      "cellH": 88,
+      "cellH": 92,
       "pivotX": 48,
-      "pivotY": 78,
+      "pivotY": 82,
       "audit": {
-        "uniqueColors": 12,
-        "minLuma": 44.6,
+        "uniqueColors": 14,
+        "minLuma": 96.8,
         "deadBlackPx": 0,
-        "orphansRemoved": 10
+        "orphansRemoved": 20
       }
     },
     {
-      "bustId": "bust_ballroom_215",
-      "labelCn": "绯红露肩御姐 (#215)",
-      "tagCn": "露肩礼服",
-      "sourceSlug": "c100_ballroom_queen_215",
-      "pngFile": "bust_ballroom_215.png",
-      "pngBytes": 15638,
-      "dirCount": 16,
+      "bustId": "bust_flesh_porcelain",
+      "labelCn": "白瓷金骸·裸躯觉醒体 (浑然一体)",
+      "tagCn": "血肉×白瓷",
+      "sourceSlug": "zzz_wm_595_lush_madame+c100_cyber_oiran_220",
+      "pngFile": "bust_flesh_porcelain.png",
+      "pngBytes": 34014,
+      "dirCount": 32,
       "cellW": 96,
-      "cellH": 88,
+      "cellH": 92,
       "pivotX": 48,
-      "pivotY": 78,
+      "pivotY": 82,
       "audit": {
-        "uniqueColors": 13,
-        "minLuma": 44.6,
-        "deadBlackPx": 0,
-        "orphansRemoved": 7
-      }
-    },
-    {
-      "bustId": "bust_esper_271",
-      "labelCn": "银短空灵少女 (#271)",
-      "tagCn": "空灵短发",
-      "sourceSlug": "c100_barefoot_esper_271",
-      "pngFile": "bust_esper_271.png",
-      "pngBytes": 14709,
-      "dirCount": 16,
-      "cellW": 96,
-      "cellH": 88,
-      "pivotX": 48,
-      "pivotY": 78,
-      "audit": {
-        "uniqueColors": 13,
-        "minLuma": 44.6,
+        "uniqueColors": 14,
+        "minLuma": 119.1,
         "deadBlackPx": 0,
         "orphansRemoved": 16
       }
     },
     {
-      "bustId": "bust_velvet_278",
-      "labelCn": "绯红长发御姐 (#278)",
-      "tagCn": "无袖长发",
-      "sourceSlug": "c100_graffiti_backless_278",
-      "pngFile": "bust_velvet_278.png",
-      "pngBytes": 15157,
-      "dirCount": 16,
+      "bustId": "bust_flesh_obsidian",
+      "labelCn": "黑曜紫脉·暗月裸躯 (浑然一体)",
+      "tagCn": "血肉×黑曜",
+      "sourceSlug": "zzz_wm_593_curvy_queen+c100_cyber_oiran_220",
+      "pngFile": "bust_flesh_obsidian.png",
+      "pngBytes": 33571,
+      "dirCount": 32,
       "cellW": 96,
-      "cellH": 88,
+      "cellH": 92,
       "pivotX": 48,
-      "pivotY": 78,
+      "pivotY": 82,
       "audit": {
-        "uniqueColors": 13,
-        "minLuma": 44.6,
+        "uniqueColors": 14,
+        "minLuma": 69.0,
         "deadBlackPx": 0,
-        "orphansRemoved": 7
+        "orphansRemoved": 22
+      }
+    },
+    {
+      "bustId": "bust_flesh_verdigris",
+      "labelCn": "青铜铜蚀·倒悬裸躯 (浑然一体)",
+      "tagCn": "血肉×青铜",
+      "sourceSlug": "zzz_wm_595_lush_madame+c100_liquid_silver_237",
+      "pngFile": "bust_flesh_verdigris.png",
+      "pngBytes": 34070,
+      "dirCount": 32,
+      "cellW": 96,
+      "cellH": 92,
+      "pivotX": 48,
+      "pivotY": 82,
+      "audit": {
+        "uniqueColors": 14,
+        "minLuma": 94.2,
+        "deadBlackPx": 0,
+        "orphansRemoved": 34
+      }
+    },
+    {
+      "bustId": "bust_flesh_abyss",
+      "labelCn": "深渊荧光·沧海裸躯 (浑然一体)",
+      "tagCn": "血肉×深渊",
+      "sourceSlug": "zzz_wm_596_petite_plush+c100_liquid_silver_237",
+      "pngFile": "bust_flesh_abyss.png",
+      "pngBytes": 31518,
+      "dirCount": 32,
+      "cellW": 96,
+      "cellH": 92,
+      "pivotX": 48,
+      "pivotY": 82,
+      "audit": {
+        "uniqueColors": 14,
+        "minLuma": 87.2,
+        "deadBlackPx": 0,
+        "orphansRemoved": 31
       }
     },
     {
       "bustId": "bust_silver_237",
-      "labelCn": "液态银发圣女 (#237)",
-      "tagCn": "银箔长发",
+      "labelCn": "液态银发圣女 (#237·经典服)",
+      "tagCn": "经典换装",
       "sourceSlug": "c100_liquid_silver_237",
       "pngFile": "bust_silver_237.png",
-      "pngBytes": 16094,
-      "dirCount": 16,
+      "pngBytes": 30655,
+      "dirCount": 32,
       "cellW": 96,
-      "cellH": 88,
+      "cellH": 92,
       "pivotX": 48,
-      "pivotY": 78,
+      "pivotY": 82,
       "audit": {
-        "uniqueColors": 11,
-        "minLuma": 44.6,
+        "uniqueColors": 12,
+        "minLuma": 45.6,
         "deadBlackPx": 0,
-        "orphansRemoved": 9
+        "orphansRemoved": 13
+      }
+    },
+    {
+      "bustId": "bust_oiran_220",
+      "labelCn": "银发冷艳歌姬 (#220·经典服)",
+      "tagCn": "经典换装",
+      "sourceSlug": "c100_cyber_oiran_220",
+      "pngFile": "bust_oiran_220.png",
+      "pngBytes": 37457,
+      "dirCount": 32,
+      "cellW": 96,
+      "cellH": 92,
+      "pivotX": 48,
+      "pivotY": 82,
+      "audit": {
+        "uniqueColors": 12,
+        "minLuma": 45.6,
+        "deadBlackPx": 0,
+        "orphansRemoved": 25
+      }
+    },
+    {
+      "bustId": "bust_velvet_278",
+      "labelCn": "绯红长发御姐 (#278·经典服)",
+      "tagCn": "经典换装",
+      "sourceSlug": "c100_graffiti_backless_278",
+      "pngFile": "bust_velvet_278.png",
+      "pngBytes": 28522,
+      "dirCount": 32,
+      "cellW": 96,
+      "cellH": 92,
+      "pivotX": 48,
+      "pivotY": 82,
+      "audit": {
+        "uniqueColors": 13,
+        "minLuma": 45.6,
+        "deadBlackPx": 0,
+        "orphansRemoved": 11
       }
     }
   ]

@@ -3,9 +3,9 @@
   "modelId": "mech_hover_02",
   "code": "MECH-HOVER-02",
   "bakedPngFile": "mech_hover_02.baked.png",
-  "bakedPngBytes": 170009,
+  "bakedPngBytes": 171772,
   "sheetWidth": 1952,
-  "sheetHeight": 2102,
+  "sheetHeight": 2174,
   "dirCount": 32,
   "dirsPerRow": 16,
   "palette15": [
@@ -120,7 +120,8 @@
       "pivotX": 23,
       "pivotY": 23,
       "intactY": 458,
-      "scrapY": 530
+      "scrapY": 530,
+      "frontOverlayY": 602
     },
     {
       "partId": "attack_turret",
@@ -128,8 +129,8 @@
       "cellH": 38,
       "pivotX": 21,
       "pivotY": 26,
-      "intactY": 602,
-      "scrapY": 678
+      "intactY": 674,
+      "scrapY": 750
     },
     {
       "partId": "shield_projector",
@@ -137,8 +138,8 @@
       "cellH": 35,
       "pivotX": 19,
       "pivotY": 24,
-      "intactY": 754,
-      "scrapY": 824
+      "intactY": 826,
+      "scrapY": 896
     },
     {
       "partId": "thruster_left",
@@ -146,8 +147,8 @@
       "cellH": 40,
       "pivotX": 19,
       "pivotY": 29,
-      "intactY": 894,
-      "scrapY": 974
+      "intactY": 966,
+      "scrapY": 1046
     },
     {
       "partId": "thruster_right",
@@ -155,8 +156,8 @@
       "cellH": 40,
       "pivotX": 19,
       "pivotY": 29,
-      "intactY": 894,
-      "scrapY": 974
+      "intactY": 966,
+      "scrapY": 1046
     },
     {
       "partId": "thermal_vents",
@@ -164,7 +165,7 @@
       "cellH": 32,
       "pivotX": 16,
       "pivotY": 23,
-      "intactY": 1054,
+      "intactY": 1126,
       "scrapY": -1
     }
   ],
@@ -174,9 +175,9 @@
     "pivotX": 61,
     "pivotY": 137,
     "stateY": [
-      1118,
-      1446,
-      1774
+      1190,
+      1518,
+      1846
     ]
   },
   "audit": {
@@ -184,6 +185,6 @@
     "minLuma": 62.9,
     "deadBlackPx": 0,
     "orphanSpecklePx": 0,
-    "strayPlanePixelsCleaned": 64776
+    "strayPlanePixelsCleaned": 65311
   }
 }
