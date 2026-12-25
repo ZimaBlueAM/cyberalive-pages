@@ -297,6 +297,8 @@
         color: var(--text);
         text-decoration: none;
         font-size: 12px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
       }
       .link-item strong {
         display: block;
@@ -330,28 +332,294 @@
         transition: opacity 0.2s ease;
       }
       .toast.show { opacity: 1; }
+      /* Mechanical Monster & Boss Bakeability Review Section */
+      .mech-concept-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+      @media (max-width: 860px) {
+        .mech-concept-grid { grid-template-columns: 1fr; }
+      }
+      .mech-style-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .mech-style-card.selected {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px rgba(108, 229, 194, 0.45), 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+      .mech-img-wrap {
+        position: relative;
+        background: #0d111a;
+        aspect-ratio: 16 / 9;
+        cursor: zoom-in;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border);
+      }
+      .mech-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .mech-zoom-tag {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        background: rgba(11, 13, 18, 0.86);
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        pointer-events: none;
+      }
+      .mech-style-body {
+        padding: 14px 16px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+      .mech-style-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .mech-style-head h3 {
+        margin: 0;
+        font-size: 15px;
+        color: var(--gold);
+      }
+      .mech-metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .mech-metric {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 11.5px;
+      }
+      .mech-metric b {
+        display: block;
+        color: var(--accent);
+        font-size: 12px;
+        margin-top: 2px;
+      }
+      .mech-tier-list {
+        margin: 0;
+        padding-left: 16px;
+        font-size: 12px;
+        color: #cfd6e4;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .mech-card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 6px;
+      }
+      .btn.accent {
+        background: rgba(108, 229, 194, 0.16);
+        color: var(--accent);
+        border-color: rgba(108, 229, 194, 0.5);
+      }
+      .btn.accent.active {
+        background: var(--accent);
+        color: #0b1114;
+        border-color: var(--accent);
+      }
+      .mech-decision-bar {
+        background: linear-gradient(135deg, rgba(108, 229, 194, 0.09), rgba(231, 194, 125, 0.08));
+        border: 1px solid rgba(108, 229, 194, 0.35);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 120;
+        background: rgba(7, 9, 14, 0.94);
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        gap: 12px;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox img {
+        max-width: min(96vw, 1344px);
+        max-height: 82vh;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      }
+      .lightbox-bar {
+        max-width: min(96vw, 1344px);
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--text);
+      }
     </style>
   </head>
   <body>
     <header>
       <div class="brand">
         VOIDWALKER · CHARACTER DESIGN &amp; BIOMECHANICS HUB（角色决策与动作规范总台）
-        <small>九大参考图谱工程解构 × 五维立项准入门禁 × Spine2 上下盘合流与生物力学交互标尺</small>
+        <small>机械怪/血肉科技四套定调与精灵堆叠可烘焙评审 × 九大参考图谱解构 × 五维立项准入门禁</small>
       </div>
       <nav class="nav-row">
         <a class="nav-pill" href="./index.html">总索引门户</a>
+        <a class="nav-pill active" href="#mech-bake-review" style="border-color:rgba(108,229,194,0.55);color:var(--accent);">机械怪定调与烘焙评审</a>
+        <a class="nav-pill" href="./mech-spider-lab.html">机械怪实烘压测台 ↗</a>
         <a class="nav-pill" href="https://cyberalive.com/concepts.html" target="_blank" rel="noopener">线上角色设定台 ↗</a>
         <a class="nav-pill" href="./map-hub.html">地图与店铺总台</a>
-        <a class="nav-pill active" href="./design-hub.html">角色决策与动作台</a>
         <button class="nav-pill cta" id="copyFullMdBtn" type="button">复制纯 Markdown 规范</button>
       </nav>
     </header>
 
     <main>
       <section class="hero-banner">
-        <h1>把感性好图翻译成可编译、可合流、零返工的工业角色决策体系</h1>
-        <p>深度整合 9 组核心参考图（绿底十人高时装帮派群像、Luciana/Jane Doe 四层拆件与 EDC 设定单、单素体九套换装矩阵、YOUNGIKE 竖窄卡新海派民俗系列、MakeHuman 370 角色白模矩阵），挂载 <code>window.__VOIDWALKER_DESIGN_HUB__</code> 全局探针与 <code>?json=1</code> 接口，供外部 AI 直接读取立项规范与认领动作修复任务。</p>
+        <h1>把感性好图翻译成可编译、可合流、零返工的工业角色与机械怪决策体系</h1>
+        <p>本总台现已同时承载两大烘焙准入体系：<strong>【新增置顶】机械怪物 / 血肉科技浮空嫁接 / 解体 Boss 四套 Nano Banana 定调方案与「精灵堆叠五维可烘焙评估器」</strong>（严格对标安福路 2:1 无黑边像素风、#597 1.72m 比例标尺与 iOS Safari 60fps 离线烘焙红线）；以及下方原有 9 组人形主角参考图谱、五维立项门禁与生物力学交互台（均挂载 <code>window.__VOIDWALKER_DESIGN_HUB__</code> 与 <code>?json=1</code>）。</p>
       </section>
+
+      <div class="section-title" id="mech-bake-review">
+        <span class="section-title-left">零、机械怪物 &amp; Boss 四套视觉定调方案与精灵堆叠可烘焙评审台（点击大图检视 &amp; 拍板选型）</span>
+        <span class="badge pass">1.72m=#597 标尺 · T0微型0.4m→T3 Boss 3.0m · 0px无黑边离线烘焙</span>
+      </div>
+
+      <section class="mech-decision-bar">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px;">当前已选定调组合：<span id="mechSelectionLabel" style="color:var(--gold);">未勾选（可点卡片多选，或直接试下方推荐混搭）</span></div>
+          <div style="font-size:11.5px;color:var(--muted);">提示：概念图用于定造型创意、比例梯队与解体气质；真机入炉烘焙时会自动剥离概念暗轮廓，严格执行 <code>&lt;=15色 / BT.601 L&gt;=44 / 0% #000000 / 0px外黑边</code>。</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn" data-mech-combo="C+A">推荐组合 1：C 街具小怪 + A 血肉 Boss</button>
+          <button type="button" class="btn" data-mech-combo="A+D">推荐组合 2：A 血肉圣像 + D 几何异象</button>
+          <button type="button" class="btn" data-mech-combo="A+B">推荐组合 3：A 涂装 + B 解体招式</button>
+          <button type="button" class="btn primary" id="copyMechChoiceBtn">复制我的定调拍板单</button>
+        </div>
+      </section>
+
+      <section class="mech-concept-grid" id="mechConceptGrid"></section>
+
+      <div class="section-title">
+        <span class="section-title-left">零·B、机械怪 / 血肉科技 / 解体 Boss「五维可烘焙准入评估器」（Sprite-Stack 5-Gate Bake Scorer）</span>
+        <span class="badge pass" id="mechVerdictBadge">五维可烘焙判定 PASS</span>
+      </div>
+      <section class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">一键载入定调样机检测可烘焙性：</span>
+          <button type="button" class="btn" data-mech-preset="styleA_diva">方案A · 血肉瓷偶歌姬 Boss (PASS)</button>
+          <button type="button" class="btn" data-mech-preset="styleA_hands">方案A · 脱腕双巨掌偶师 (PASS)</button>
+          <button type="button" class="btn" data-mech-preset="styleB_daruma">方案B · 达摩抽层偶 (PASS)</button>
+          <button type="button" class="btn" data-mech-preset="styleC_mannequin">方案C · 空调假人精英 (PASS)</button>
+          <button type="button" class="btn" data-mech-preset="styleC_tower">方案C · 讯号塔巨像 Boss (PASS)</button>
+          <button type="button" class="btn" data-mech-preset="styleD_shrine">方案D · 几何星盘 Boss (PASS)</button>
+          <button type="button" class="btn" data-mech-preset="micro_swarm">T0 · 0.42m 微型伺服无人机 (PASS)</button>
+          <button type="button" class="btn" data-mech-preset="bad_tentacle">反例 · 60骨骼软体黑边怪 (BLOCK)</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="form-grid">
+              <div class="field">
+                <label>机械怪代号与方案来源</label>
+                <input type="text" id="mInpName" value="STYLE-A · 倒吊钟裙·血肉瓷偶歌姬 (Boss)" />
+              </div>
+              <div class="field">
+                <label>体型金字塔阶级（锚定 #597 = 1.72m）</label>
+                <select id="mInpTier">
+                  <option value="T0_MICRO">T0 微型群聚 / 迷你无人机 (0.35m–0.60m · 膝盖高)</option>
+                  <option value="T1_STANDARD">T1 标准杂兵 (0.75m–1.10m · 腰腹高)</option>
+                  <option value="T2_ELITE">T2 强力精英 / 浮空血肉体 (1.35m–1.90m)</option>
+                  <option value="T3_BOSS" selected>T3 巨型解体 Boss (2.30m–3.50m)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>真实物理高度 / 尺幅 (m)</label>
+                <input type="number" id="mInpHeight" step="0.02" min="0.20" max="4.50" value="3.05" />
+              </div>
+              <div class="field">
+                <label>建模与精灵堆叠路线</label>
+                <select id="mInpRigMode">
+                  <option value="pure_sprite_stack">纯参数化精灵堆叠（0 骨骼，最锐利）</option>
+                  <option value="bio_half_graft" selected>现有人体/瓷偶半身像 + 下半身浮空精灵堆叠嫁接（血肉科技）</option>
+                  <option value="full_soft_60bone">全身 60 骨骼双足/软体蒙皮怪（产能与烘焙爆炸 ❌）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>动作与解体烘焙档位（控死图集体积）</label>
+                <select id="mInpMotionTier">
+                  <option value="L0_ZERO_FRAME">L0 零帧动态（复用16向自转/浮空/独立脱体部件挪位）</option>
+                  <option value="L1_TWO_STATE" selected>L1 二态开关变形（闭↔开露核 + 脱体公转部件）</option>
+                  <option value="L2_RIGID_PARTS">L2 主体静 + 局部刚体武器/巨掌独立运动</option>
+                  <option value="L3_IK_ELITE">L3 程序化多足 IK（仅限精英/Boss，小怪禁开）</option>
+                  <option value="FULL_16X16_SEQ">每招 16 帧 × 16 向全量序列帧重烘（显存溢出 ❌）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>攻击解体 &amp; 四拍地面预警机制</label>
+                <select id="mInpTelegraph">
+                  <option value="disassembly_4beat" selected>部件主动解体错位 + 四拍锁向进度填充线 + 橙可破/紫必躲弹幕</option>
+                  <option value="clean_fodder">T0 微型割草小怪：无复杂地线，保留清脆碎裂/击飞反馈</option>
+                  <option value="no_telegraph">无起手预警/无地面提示线瞬发偷袭（不可闪躲 ❌）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>POE 强弱演进与精英外挂词缀策略</label>
+                <select id="mInpAffix">
+                  <option value="overlay_and_palette" selected>共享实体外挂件(光轮/公转球/盾罩) + 15色索引换阶（0几何增量）</option>
+                  <option value="fodder_1quad">普通杂兵 1-Quad 单次 drawImage 合并烘焙（降噪满帧）</option>
+                  <option value="rebake_per_affix">每个词缀重烘一套独立大图（包体爆炸 ❌）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>离线预烘焙 PNG 预算 (KB · iOS红线 &lt;=140KB)</label>
+                <input type="number" id="mInpBudgetKb" step="5" min="10" max="600" value="118" />
+              </div>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label>机械怪 15 色无黑边编译色板（&lt;=15 色，BT.601 L &gt;= 44，严禁 #000000）</label>
+              <input type="text" id="mInpPalette" value="#444858, #c8c4bc, #e6e2da, #faf8f2, #9a7c4e, #c8a262, #ebd096, #7a3e48, #b6525e, #e87a78, #586074, #848ea6, #e88e42, #ffbe64, #fff4d6" />
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+              <button type="button" class="btn primary" id="exportMechJsonBtn">复制该机械怪可烘焙评审 JSON</button>
+              <a class="btn" href="./mech-spider-lab.html" style="text-decoration:none;display:inline-flex;align-items:center;">前往已烘焙 12 怪实机压测台 ↗</a>
+            </div>
+          </div>
+          <div class="gate-list" id="mechGateListBox"></div>
+        </div>
+      </section>
+
 
       <div class="section-title">
         <span class="section-title-left">一、九大视觉参考图谱底层设计定律解构台</span>
@@ -520,7 +788,260 @@
 
     <div class="toast" id="toast">已复制到剪贴板</div>
 
+    <div class="lightbox" id="mechLightbox" role="dialog" aria-modal="true">
+      <div class="lightbox-bar">
+        <strong id="mechLightboxTitle" style="color:var(--gold);"></strong>
+        <button type="button" class="btn primary" id="mechLightboxClose">关闭大图 (ESC)</button>
+      </div>
+      <img id="mechLightboxImg" src="" alt="机械怪定调概念图放大检视" />
+      <div id="mechLightboxDesc" style="max-width:min(96vw,1344px);font-size:12px;color:var(--muted);text-align:center;"></div>
+    </div>
+
     <script>
+      const MECH_CONCEPT_VER = "20261225-m5";
+      const MECH_STYLE_PROPOSALS = [
+        {
+          id: "A",
+          code: "方案 A",
+          title: "异星血肉圣像 · 瓷釉浮空神教",
+          badge: "PASS · 强推精英/Boss主力",
+          badgeClass: "pass",
+          img: `./assets/voidwalker/concepts/mech_style_a_fleshtech.jpg?v=${MECH_CONCEPT_VER}`,
+          presetKey: "styleA_diva",
+          bakeScore: "94 / 100 · 可直接合流烘焙",
+          atlasEst: "T0 34KB · T2 78KB · T3 Boss 118KB",
+          rigReuse: "直接复用现有人体半身建模 + 下半身0骨骼浮空钟罩",
+          disassembly: "脱腕双巨掌左右夹杀 + 6片花瓣裙甲脱离公转露核",
+          tiers: [
+            "T0 微型 (0.42m 膝盖高)：悬浮铜眼铃铛、玻璃罐伺服颅骨，成群割草爆碎",
+            "T1 标准 (0.95m)：无面瓷偶半身像 + 旋转黄铜涡轮钟罩底盘",
+            "T2 精英 (1.60m)：无臂瓷偶胸像 + 背后光环 + 两只脱腕独立悬浮巨掌",
+            "T3 Boss (3.05m)：倒吊钟裙血肉歌姬（6片花瓣裙甲脱离公转 + 橙/紫慢弹幕）"
+          ],
+          note: "最完美兼顾「血肉科技辨识度」与「省骨骼动画」：上半身微动、下半身浮空零滑步，跟 #597 现代时尚剪影零撞脸。"
+        },
+        {
+          id: "B",
+          code: "方案 B",
+          title: "超现实解体偶剧 · 茶杯头 × 铲子骑士派",
+          badge: "PASS · 解体玩法标杆",
+          badgeClass: "pass",
+          img: `./assets/voidwalker/concepts/mech_style_b_disassembly.jpg?v=${MECH_CONCEPT_VER}`,
+          presetKey: "styleB_daruma",
+          bakeScore: "97 / 100 · 精灵堆叠极友好",
+          atlasEst: "T0 28KB · T1 52KB · T3 Boss 104KB",
+          rigReuse: "100% 纯参数化圆柱/圆环/方块/雕塑拳（0骨骼）",
+          disassembly: "达摩抽层错拍横飞 + 摘头地上震波 + 劈胸露弹簧核双拳脱腕",
+          tiers: [
+            "T0 微型 (0.40m)：跳跳发条小铁罐、缩球装甲滚雷",
+            "T1 标准 (1.05m)：达摩抽层偶（5层圆环交错横飞 + 落头砸地）",
+            "T2 精英 (1.55m)：摘头铜钟船锚骑士（脑袋滚地上敲声浪，无头身体甩锚冲刺）",
+            "T3 Boss (3.00m)：百宝箱解体大偶王（胸口横劈露弹簧核 + 双巨拳脱腕远距拍击）"
+          ],
+          note: "解体创意最强、精灵堆叠最易锐利烘焙；若觉得复古童话涂装略跳脱，可直接把这套解体招式套上方案 A 或 C 的都市涂装！"
+        },
+        {
+          id: "C",
+          code: "方案 C",
+          title: "都市畸变寄生 · 安福路失控街具与橱窗假人",
+          badge: "PASS · 都市世界观独一份",
+          badgeClass: "pass",
+          img: `./assets/voidwalker/concepts/mech_style_c_urbanmimic.jpg?v=${MECH_CONCEPT_VER}`,
+          presetKey: "styleC_mannequin",
+          bakeScore: "98 / 100 · 直线块面锐度极高",
+          atlasEst: "T0 26KB · T2 68KB · T3 Boss 112KB",
+          rigReuse: "橱窗白模假人半身 + 空调外机/红绿灯/广告牌纯精灵堆叠",
+          disassembly: "脱体铬银假人臂 + 裂口吐弹贩卖机 + 浮游广告牌盾甲与工程吊爪",
+          tiers: [
+            "T0 微型 (0.42m)：飞窜监控摄像头小眼、履带荧光路障锥",
+            "T1 标准 (0.95m)：浮空红绿灯三眼激光柱、裂口吐球自动贩卖机",
+            "T2 精英 (1.60m)：买手店白模假人半身嫁接空调外机涡轮 + 霓虹光环 + 脱体臂",
+            "T3 Boss (3.10m)：十字路口讯号塔巨像（脱体广告牌甲片 + 红绿灯眼阵 + 磁浮吊爪）"
+          ],
+          note: "在安福路现代街景中违和感为 0、题材辨识度全网独一份；几乎全为硬表面几何块面，移动端离线烘焙极其干净。"
+        },
+        {
+          id: "D",
+          code: "方案 D",
+          title: "异星几何神明 · 光棱与魔方矩阵",
+          badge: "PASS · 手机60fps天花板",
+          badgeClass: "pass",
+          img: `./assets/voidwalker/concepts/mech_style_d_geometric.jpg?v=${MECH_CONCEPT_VER}`,
+          presetKey: "styleD_shrine",
+          bakeScore: "99 / 100 · 最省包体与显存",
+          atlasEst: "T0 22KB · T1 36KB(多节复用) · T3 Boss 88KB",
+          rigReuse: "纯几何棱晶/圆环/立方体，单节图集无限复用拼蛇与魔方",
+          disassembly: "6节链球空蛇断节分裂 + 双桩激光绊网 + 8块魔方散聚 + 三环星盘",
+          tiers: [
+            "T0 微型 (0.38m)：迷你棱晶八面体与珠球蜂群（28px 下依然如刀锋般清晰）",
+            "T1 标准 (0.95m)：6节磁浮链球空蛇（只烘1头1节）+ 双桩青光激光绊网",
+            "T2 精英 (1.55m)：8块裂解魔方阵（四散围阵拉井字激光 + 向心磁吸拍杀）",
+            "T3 Boss (3.10m)：星渊多环圣殿巨像（3层反向自转同心巨环 + 6根脱体晶柱盾）"
+          ],
+          note: "零帧自转(L0)发挥到极致，哪怕 iPhone 低配机百怪同屏也轻松满帧，极适合做高阶裂隙/深渊异象家族。"
+        }
+      ];
+
+      const MECH_PRESETS = {
+        styleA_diva: {
+          name: "STYLE-A · 倒吊钟裙·血肉瓷偶歌姬 (Boss)",
+          tier: "T3_BOSS",
+          height: 3.05,
+          rigMode: "bio_half_graft",
+          motionTier: "L1_TWO_STATE",
+          telegraph: "disassembly_4beat",
+          affix: "overlay_and_palette",
+          budgetKb: 118,
+          palette: "#444858, #c8c4bc, #e6e2da, #faf8f2, #9a7c4e, #c8a262, #ebd096, #7a3e48, #b6525e, #e87a78, #586074, #848ea6, #e88e42, #ffbe64, #fff4d6"
+        },
+        styleA_hands: {
+          name: "STYLE-A · 脱腕双巨掌·血肉偶师 (精英)",
+          tier: "T2_ELITE",
+          height: 1.62,
+          rigMode: "bio_half_graft",
+          motionTier: "L0_ZERO_FRAME",
+          telegraph: "disassembly_4beat",
+          affix: "overlay_and_palette",
+          budgetKb: 78,
+          palette: "#464a5a, #c9c4bc, #e8e4dc, #fcfaf4, #9f804e, #cfa864, #f0d69c, #72404c, #aa5464, #de7e8a, #5c6678, #8c96ac, #ea9a48, #ffca74, #fff6de"
+        },
+        styleB_daruma: {
+          name: "STYLE-B · 达摩抽层人偶 (标准解体怪)",
+          tier: "T1_STANDARD",
+          height: 1.04,
+          rigMode: "pure_sprite_stack",
+          motionTier: "L0_ZERO_FRAME",
+          telegraph: "disassembly_4beat",
+          affix: "overlay_and_palette",
+          budgetKb: 52,
+          palette: "#444a5c, #d4ccb8, #ece4d2, #fbf6ea, #4c78a8, #6ea0d4, #a4ccf4, #ba4e46, #e26c5e, #f8a290, #9a6842, #c88e58, #ec9c44, #ffc868, #fff4d8"
+        },
+        styleC_mannequin: {
+          name: "STYLE-C · 橱窗假人×空调外机嫁接体 (精英)",
+          tier: "T2_ELITE",
+          height: 1.60,
+          rigMode: "bio_half_graft",
+          motionTier: "L2_RIGID_PARTS",
+          telegraph: "disassembly_4beat",
+          affix: "overlay_and_palette",
+          budgetKb: 68,
+          palette: "#424a58, #cfd4dc, #e8ecf2, #fafcff, #687686, #94a4b4, #c2d0dc, #4c5a6c, #76889c, #a4b4c6, #8e6c54, #bc9272, #4cd4e8, #92f0ff, #e8fcff"
+        },
+        styleC_tower: {
+          name: "STYLE-C · 十字路口讯号塔巨像 (Boss)",
+          tier: "T3_BOSS",
+          height: 3.12,
+          rigMode: "pure_sprite_stack",
+          motionTier: "L2_RIGID_PARTS",
+          telegraph: "disassembly_4beat",
+          affix: "overlay_and_palette",
+          budgetKb: 112,
+          palette: "#444c56, #b8b6ae, #d8d6ce, #f2f0e8, #586674, #8092a4, #aebec8, #9c5a42, #c87a58, #e6a47e, #66707a, #949ea8, #4ad8e8, #f2b44c, #fff4d4"
+        },
+        styleD_shrine: {
+          name: "STYLE-D · 星渊多环几何圣殿 (Boss)",
+          tier: "T3_BOSS",
+          height: 3.10,
+          rigMode: "pure_sprite_stack",
+          motionTier: "L0_ZERO_FRAME",
+          telegraph: "disassembly_4beat",
+          affix: "overlay_and_palette",
+          budgetKb: 88,
+          palette: "#424864, #d0ccc4, #eae6de, #fbf9f4, #9c8652, #cca868, #f0d698, #6c72a4, #9ca6dc, #d4dcff, #5486a8, #7eb8dc, #52dce8, #e872d8, #fff8f0"
+        },
+        micro_swarm: {
+          name: "T0 · 0.42m 微型伺服监控/蜂针无人机群",
+          tier: "T0_MICRO",
+          height: 0.42,
+          rigMode: "pure_sprite_stack",
+          motionTier: "L0_ZERO_FRAME",
+          telegraph: "clean_fodder",
+          affix: "fodder_1quad",
+          budgetKb: 26,
+          palette: "#464c5a, #c8ced8, #e6eaf0, #f8fafc, #606e82, #8c9cb2, #bcc8da, #c26846, #e88a58, #f8ba88, #566272, #8492a4, #52d8e8, #96f0ff, #ecfcff"
+        },
+        bad_tentacle: {
+          name: "反例 · 60骨骼软体黑边大无人机 (BLOCK)",
+          tier: "T0_MICRO",
+          height: 1.48,
+          rigMode: "full_soft_60bone",
+          motionTier: "FULL_16X16_SEQ",
+          telegraph: "no_telegraph",
+          affix: "rebake_per_affix",
+          budgetKb: 420,
+          palette: "#000000, #121216, #24242c, #ff00aa"
+        }
+      };
+
+      const MECH_TIER_RANGES = {
+        T0_MICRO: { min: 0.32, max: 0.62, label: "T0 微型 (0.35–0.60m · 膝盖高)" },
+        T1_STANDARD: { min: 0.70, max: 1.15, label: "T1 标准 (0.75–1.10m · 腰腹高)" },
+        T2_ELITE: { min: 1.30, max: 1.95, label: "T2 精英 (1.35–1.90m)" },
+        T3_BOSS: { min: 2.25, max: 3.60, label: "T3 Boss (2.30–3.50m)" }
+      };
+
+      function evaluateMechProposal(input) {
+        const pal = parseAndAuditHexes(input.palette || "");
+        const palPass44 = pal.count >= 3 && pal.count <= 15 && pal.minL >= 44 && pal.pureBlack === 0;
+        const h = Number(input.height || 1.0);
+        const range = MECH_TIER_RANGES[input.tier] || MECH_TIER_RANGES.T1_STANDARD;
+        const tierHeightOk = h >= range.min && h <= range.max;
+        const rigOk = input.rigMode === "pure_sprite_stack" || input.rigMode === "bio_half_graft";
+        const ikValidForTier = input.motionTier !== "L3_IK_ELITE" || input.tier === "T2_ELITE" || input.tier === "T3_BOSS";
+        const motionOk = input.motionTier !== "FULL_16X16_SEQ" && ikValidForTier;
+        const telegraphOk = input.telegraph !== "no_telegraph" && !(input.tier === "T3_BOSS" && input.telegraph === "clean_fodder");
+        const budgetKb = Number(input.budgetKb || 80);
+        const kbLimit = input.tier === "T0_MICRO" ? 48 : input.tier === "T1_STANDARD" ? 85 : 140;
+        const mobileOk = input.affix !== "rebake_per_affix" && budgetKb <= kbLimit;
+
+        const gates = [
+          {
+            id: "Gate M1",
+            name: "体型金字塔与 1.72m=112px 标尺门",
+            pass: tierHeightOk,
+            detail: tierHeightOk
+              ? `${range.label} · 实测 ${h.toFixed(2)}m (${Math.round(h * 65.116)}px)，与 #597 (112px) 比例层次清晰`
+              : `当前 ${h.toFixed(2)}m 超出 ${range.label} 合理范围（小怪偏大会糊屏、Boss偏小缺压迫感）`
+          },
+          {
+            id: "Gate M2",
+            name: "15 色 0px 无黑边编译门 (BT.601 L>=44)",
+            pass: palPass44,
+            detail: `离散色数 ${pal.count}/15 · 最暗 L=${pal.minL} (机械红线 >=44) · 纯黑 #000000 = ${pal.pureBlack} · 烘焙自动剥离概念暗线`
+          },
+          {
+            id: "Gate M3",
+            name: "精灵堆叠 / 半身嫁接与低帧烘焙成本门",
+            pass: rigOk && motionOk,
+            detail: rigOk && motionOk
+              ? `路线 ${input.rigMode} × 动作档位 ${input.motionTier}（0 双足骨骼滑步，支持独立部件离线烘焙）`
+              : !rigOk
+              ? "禁止给机械/异象怪做全身 60 骨骼软体蒙皮（请改用纯精灵堆叠或现有人体半身浮空嫁接）"
+              : "动作档位违规：禁止全量序列帧重烘，且普通小怪禁止启用多足实时 IK"
+          },
+          {
+            id: "Gate M4",
+            name: "攻击解体可读性与四拍地面预警门",
+            pass: telegraphOk,
+            detail: telegraphOk
+              ? (input.telegraph === "disassembly_4beat"
+                  ? "支持零件脱体/挪位错拍 + 四拍锁向进度填充线 + 橙可破/紫必躲双色弹幕"
+                  : "T0 微型割草小怪采用低噪点纯碎裂反馈，把地面红线留给精英与 Boss")
+              : "缺少四拍地面提示线或 Boss 未配置解体/预警机制，玩家无法公平闪躲"
+          },
+          {
+            id: "Gate M5",
+            name: "iOS Safari 60fps 包体与 POE 词缀复用门",
+            pass: mobileOk,
+            detail: mobileOk
+              ? `单怪预烘焙 PNG ${budgetKb}KB (<= ${kbLimit}KB 红线) · 策略 ${input.affix}（零 WebGL2 满帧低发热）`
+              : `包体 ${budgetKb}KB 超出 ${kbLimit}KB 红线或为词缀重复烘焙大图（请改用共享外挂件 + 索引色板换阶）`
+          }
+        ];
+        const pass = gates.every((g) => g.pass);
+        return { verdict: pass ? "PASS" : "BLOCK", gates, paletteAudit: pal, kbLimit };
+      }
+
       const DESIGN_LAWS = [
         {
           id: "law1_volume_70_20_10",
@@ -665,6 +1186,7 @@
       ];
 
       const CHAR_LINKS = [
+        { title: "机械怪物 12 型离线实烘压测台 (mech-spider-lab.html)", desc: "6 大 POE 攻击分类 + 100 怪 iOS Safari 2D 低发热实测", url: "./mech-spider-lab.html" },
         { title: "线上角色概念画廊 (concepts.html)", desc: "Lookbook V8-V12 全角色设定与实烘图鉴", url: "https://cyberalive.com/concepts.html" },
         { title: "Antigravity V13 四角色三视图文档", desc: "docs/turnarounds/v13_4chars.md", url: "https://github.com/ZimaBlueAM/dice-source/blob/45f87a381628f5ae94a5272c646781e86166b8de/docs/turnarounds/v13_4chars.md" },
         { title: "MakeHuman 24 白模矩阵真值表", desc: "src/games/voidwalker/specs/makehuman_whitemodel_matrix.json", url: "https://github.com/ZimaBlueAM/dice-source/blob/e0eb48cc6d04c3ad340e9a158adae5362d1537c4/src/games/voidwalker/specs/makehuman_whitemodel_matrix.json" },
@@ -688,7 +1210,11 @@
   * 待机 Contrapposto 肩胯反向倾角 (±6°~10°) + 4 类日常微表演（0ms 移动瞬断）
   * 走射 Spine1(35%)+Spine2(65%) 分摊偏航 + 20% 骨盆反向扭矩；|Δθ| > 65° 自动切 Backpedal 倒退步
   * 攻击非线性帧轴：F-3..F-1 蓄力压缩 -> F0 峰值跳切并从真实 weaponSocket 发射 -> F+1..F+4 剪影顿挫驻留（严禁 F0 回落 walk 帧）
-  * 双手握杆 5 维 Body-DNA 解析 IK 脱把误差 0.00mm，软线 z >= 0.58m，GEM-01 三区二阶弹簧审计全绿。`;
+  * 双手握杆 5 维 Body-DNA 解析 IK 脱把误差 0.00mm，软线 z >= 0.58m，GEM-01 三区二阶弹簧审计全绿。
+- 机械怪物 / 血肉科技 / 解体 Boss 精灵堆叠五维可烘焙门禁（Gate M1..M5）：
+  * 体型金字塔：T0 微型 0.35–0.60m（膝盖高） / T1 标准 0.75–1.10m / T2 浮空精英 1.35–1.90m / T3 解体 Boss 2.30–3.50m
+  * 血肉科技浮空嫁接（现有人体/瓷偶半身像 + 下半身浮空精灵堆叠）或纯精灵堆叠；动作分级 L0 零帧解体/L1 二态闭开/L2 刚体分部件/L3 仅精英Boss多足IK
+  * 四套定调候选：方案 A 血肉瓷釉圣像 / 方案 B 茶杯头×铲子骑士解体偶剧 / 方案 C 安福路失控街具与空调假人 / 方案 D 异星几何星盘与魔方矩阵。`;
 
       function parseAndAuditHexes(str) {
         const parts = String(str).split(/[\s,;]+/).filter(Boolean);
@@ -804,13 +1330,16 @@
       }
 
       window.__VOIDWALKER_DESIGN_HUB__ = {
-        version: "1.0.0",
+        version: "1.1.0",
         getSpec: () => ({
+          mechStyleProposals: MECH_STYLE_PROPOSALS,
+          mechPresets: MECH_PRESETS,
           laws: DESIGN_LAWS,
           defaultPresets: PRESETS,
           workPackages: CHAR_WORK_PACKAGES,
           links: CHAR_LINKS
         }),
+        evaluateMechProposal,
         evaluateProposal,
         inspectBiomechanics,
         listWorkPackages: () => CHAR_WORK_PACKAGES,
@@ -1252,6 +1781,195 @@
         document.getElementById("copyFullMdBtn").addEventListener("click", () => copyText(RAW_CHAR_MD, "已复制角色决策纯 Markdown"));
         document.getElementById("copyMdBottomBtn").addEventListener("click", () => copyText(RAW_CHAR_MD, "已复制角色决策纯 Markdown"));
 
+        // Mechanical Monster & Boss 4-Style Concept Gallery + 5-Gate Bakeability Evaluator
+        const selectedMechStyles = new Set();
+
+        function updateMechSelectionUI() {
+          const ids = Array.from(selectedMechStyles).sort();
+          const label = document.getElementById("mechSelectionLabel");
+          if (ids.length === 0) {
+            label.textContent = "未勾选（可点卡片多选，或直接点右侧推荐混搭）";
+          } else {
+            const names = ids.map((id) => {
+              const p = MECH_STYLE_PROPOSALS.find((x) => x.id === id);
+              return p ? `${p.code}（${p.title.split(" · ")[0]}）` : id;
+            });
+            label.textContent = names.join(" + ");
+          }
+          document.querySelectorAll(".mech-style-card").forEach((card) => {
+            const id = card.getAttribute("data-style-id");
+            const on = selectedMechStyles.has(id);
+            card.classList.toggle("selected", on);
+            const btn = card.querySelector("[data-mech-select]");
+            if (btn) {
+              btn.classList.toggle("active", on);
+              btn.textContent = on ? "✓ 已勾选此方案" : "+ 勾选此方案（可混搭）";
+            }
+          });
+        }
+
+        function openMechLightbox(proposal) {
+          const lb = document.getElementById("mechLightbox");
+          document.getElementById("mechLightboxTitle").textContent = `${proposal.code} · ${proposal.title}（左→右：#597 1.72m 标尺 → T0 微型 0.4m → T1 标准 → T2 浮空精英 → T3 3.0m 解体 Boss）`;
+          document.getElementById("mechLightboxImg").src = proposal.img;
+          document.getElementById("mechLightboxDesc").textContent = `${proposal.bakeScore} ｜ ${proposal.atlasEst} ｜ ${proposal.disassembly}`;
+          lb.classList.add("open");
+        }
+
+        function closeMechLightbox() {
+          document.getElementById("mechLightbox").classList.remove("open");
+        }
+
+        function readMechInputs() {
+          return {
+            name: document.getElementById("mInpName").value,
+            tier: document.getElementById("mInpTier").value,
+            height: parseFloat(document.getElementById("mInpHeight").value),
+            rigMode: document.getElementById("mInpRigMode").value,
+            motionTier: document.getElementById("mInpMotionTier").value,
+            telegraph: document.getElementById("mInpTelegraph").value,
+            affix: document.getElementById("mInpAffix").value,
+            budgetKb: parseFloat(document.getElementById("mInpBudgetKb").value),
+            palette: document.getElementById("mInpPalette").value
+          };
+        }
+
+        function updateMechUI() {
+          const input = readMechInputs();
+          const res = evaluateMechProposal(input);
+          const badge = document.getElementById("mechVerdictBadge");
+          badge.className = res.verdict === "PASS" ? "badge pass" : "badge warn";
+          badge.textContent = res.verdict === "PASS"
+            ? "五维可烘焙判定 PASS · 准许进入精灵堆叠离线烘焙"
+            : "可烘焙判定 BLOCK · 存在超预算/高骨骼/黑边风险";
+          document.getElementById("mechGateListBox").innerHTML = res.gates.map((g) => `
+            <div class="gate-row">
+              <div>
+                <strong>${g.id} · ${g.name}</strong>
+                <span>${g.detail}</span>
+              </div>
+              <span class="badge ${g.pass ? "pass" : "warn"}">${g.pass ? "PASS" : "BLOCK"}</span>
+            </div>
+          `).join("");
+        }
+
+        function applyMechPreset(key) {
+          const p = MECH_PRESETS[key];
+          if (!p) return;
+          document.getElementById("mInpName").value = p.name;
+          document.getElementById("mInpTier").value = p.tier;
+          document.getElementById("mInpHeight").value = p.height;
+          document.getElementById("mInpRigMode").value = p.rigMode;
+          document.getElementById("mInpMotionTier").value = p.motionTier;
+          document.getElementById("mInpTelegraph").value = p.telegraph;
+          document.getElementById("mInpAffix").value = p.affix;
+          document.getElementById("mInpBudgetKb").value = p.budgetKb;
+          document.getElementById("mInpPalette").value = p.palette;
+          updateMechUI();
+        }
+
+        document.getElementById("mechConceptGrid").innerHTML = MECH_STYLE_PROPOSALS.map((p) => `
+          <article class="mech-style-card" data-style-id="${p.id}">
+            <div class="mech-img-wrap" data-mech-zoom="${p.id}" title="点击放大全屏检视">
+              <img src="${p.img}" alt="${p.code} ${p.title}" loading="eager" />
+              <span class="mech-zoom-tag">点击放大全屏检视 🔍</span>
+            </div>
+            <div class="mech-style-body">
+              <div class="mech-style-head">
+                <h3>${p.code} · ${p.title}</h3>
+                <span class="badge ${p.badgeClass}">${p.badge}</span>
+              </div>
+              <div class="mech-metrics-grid">
+                <div class="mech-metric">可烘焙评分<b>${p.bakeScore}</b></div>
+                <div class="mech-metric">预估离线图集<b>${p.atlasEst}</b></div>
+                <div class="mech-metric">建模与骨骼策略<b>${p.rigReuse}</b></div>
+                <div class="mech-metric">解体与闪躲特色<b>${p.disassembly}</b></div>
+              </div>
+              <ul class="mech-tier-list">
+                ${p.tiers.map((t) => `<li>${t}</li>`).join("")}
+              </ul>
+              <div style="font-size:11.5px;color:var(--muted);">${p.note}</div>
+              <div class="mech-card-actions">
+                <button type="button" class="btn accent" data-mech-select="${p.id}">+ 勾选此方案（可混搭）</button>
+                <button type="button" class="btn" data-mech-load="${p.presetKey}">载入五维可烘焙评分器 ↓</button>
+                <button type="button" class="btn" data-mech-zoom-btn="${p.id}">全屏看大图</button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        document.querySelectorAll("[data-mech-zoom], [data-mech-zoom-btn]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const id = el.getAttribute("data-mech-zoom") || el.getAttribute("data-mech-zoom-btn");
+            const prop = MECH_STYLE_PROPOSALS.find((x) => x.id === id);
+            if (prop) openMechLightbox(prop);
+          });
+        });
+        document.getElementById("mechLightboxClose").addEventListener("click", closeMechLightbox);
+        document.getElementById("mechLightbox").addEventListener("click", (e) => {
+          if (e.target === e.currentTarget) closeMechLightbox();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeMechLightbox();
+        });
+
+        document.querySelectorAll("[data-mech-select]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-mech-select");
+            if (selectedMechStyles.has(id)) selectedMechStyles.delete(id);
+            else selectedMechStyles.add(id);
+            updateMechSelectionUI();
+          });
+        });
+
+        document.querySelectorAll("[data-mech-load]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            applyMechPreset(btn.getAttribute("data-mech-load"));
+            document.getElementById("mechVerdictBadge").scrollIntoView({ behavior: "smooth", block: "center" });
+            showToast("已载入机械怪五维可烘焙评分器");
+          });
+        });
+
+        document.querySelectorAll("[data-mech-combo]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedMechStyles.clear();
+            btn.getAttribute("data-mech-combo").split("+").forEach((id) => selectedMechStyles.add(id));
+            updateMechSelectionUI();
+            showToast(`已选中推荐混搭：${btn.textContent}`);
+          });
+        });
+
+        document.getElementById("copyMechChoiceBtn").addEventListener("click", () => {
+          const ids = Array.from(selectedMechStyles).sort();
+          if (ids.length === 0) {
+            showToast("请先勾选至少 1 个方案或点推荐组合");
+            return;
+          }
+          const picked = ids.map((id) => MECH_STYLE_PROPOSALS.find((x) => x.id === id)).filter(Boolean);
+          const text = [
+            "【Voidwalker 机械怪物 & Boss 视觉定调拍板单】",
+            `已选方案：${picked.map((p) => `${p.code}（${p.title}）`).join(" + ")}`,
+            ...picked.map((p) => `- ${p.code}：${p.atlasEst} ｜ ${p.disassembly}`),
+            "执行约束：1.72m=#597 体型金字塔(T0 0.4m微型→T3 3.0m Boss) · 0px无黑边 L>=44 <=15色 · L0/L1低帧解体 + 四拍地面预警 · iOS Safari 60fps 离线预烘焙。"
+          ].join("\n");
+          copyText(text, "已复制定调拍板单，可直接贴回对话开工！");
+        });
+
+        document.querySelectorAll("[data-mech-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => applyMechPreset(btn.getAttribute("data-mech-preset")));
+        });
+        ["mInpName", "mInpTier", "mInpHeight", "mInpRigMode", "mInpMotionTier", "mInpTelegraph", "mInpAffix", "mInpBudgetKb", "mInpPalette"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", updateMechUI);
+          document.getElementById(id).addEventListener("change", updateMechUI);
+        });
+        document.getElementById("exportMechJsonBtn").addEventListener("click", () => {
+          const input = readMechInputs();
+          const evaluation = evaluateMechProposal(input);
+          copyText(JSON.stringify({ mechProposal: input, evaluation }, null, 2), "已复制机械怪可烘焙评审 JSON");
+        });
+
+        updateMechSelectionUI();
+        updateMechUI();
         renderLaws();
         updateProposalUI();
         renderBiomechLab();
