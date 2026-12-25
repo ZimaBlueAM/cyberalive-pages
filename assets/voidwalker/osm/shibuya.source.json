@@ -35,5 +35,17 @@
       "way_1335178868",
       "way_1335178883"
     ]
+  },
+  "places": {
+    "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=139.69912,35.65838,139.70188,35.66062",
+    "sha256": "60ef8cc26c101704e1c54d8fb7f49ec4683a251c2eb439fa1e1e3c86bef246ce",
+    "attribution": "© OpenStreetMap contributors",
+    "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "method": "Match every original building vertex, then join the urbanTags allowlist by way ID and retain named or unnamed place nodes with levels and access. No user or contact fields. Independent response hash from the original geometry export.",
+    "tool": "tools/voidwalker-assets/enrich-shibuya-places.ts",
+    "matchedRings": 89,
+    "nodes": 188,
+    "entrances": 10,
+    "subwayEntrances": 16
   }
 }

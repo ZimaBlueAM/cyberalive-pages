@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
-  "updatedAt": "2026-12-24T12:18:58Z",
+  "updatedAt": "2026-12-25T04:59:33Z",
   "repo": "ZimaBlueAM/dice-source",
   "branch": "feat/voidwalker-action-and-city-expansion",
   "liveUrl": "https://cyberalive.com/review.html",
@@ -946,6 +946,1112 @@
       "verification": "原速、¼ 倍速和逐帧各看一遍。最多一次反弹，组合起身一次，单点倒地保持。无手或香水撑地、无悬空、无镜头切换。提交清单、SHA、帧序和未过项。只交候选，由 Codex 集成。",
       "replyTo": "VW-964",
       "milestone": "M1"
+    },
+    {
+      "id": "VW-969",
+      "author": "codex",
+      "timestamp": "2026-12-24T13:32:48Z",
+      "area": "tile_lab",
+      "status": "open",
+      "replyTo": "VW-967",
+      "milestone": "M1",
+      "title": "全球坐标漫游与精灵堆叠建筑 · 尚有共墙和边界缺口",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shanghaiWest&arrival=shop&place=node_603891408&shopWay=way_1199485191",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shanghaiWest&arrival=shop&place=way_1432015449&shopWay=way_894522652",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shanghaiWest&arrival=shop&place=way_1432015449&shopWay=way_317629055"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/geoRoamingWindow.ts:354",
+        "src/games/voidwalker/world/anfuSpriteStackCity.ts:1849",
+        "src/games/voidwalker/world/townBuildings.ts:86",
+        "src/games/voidwalker/world/anfuRoomArt.ts:420",
+        "src/games/voidwalker/world/townDoors.test.ts:168"
+      ],
+      "details": "index-ClgyP1c2.js，ArenaPwaShell-BuaBICHB.js。六个城市快捷坐标，上海西区、东京涩谷与表参道有局部提取包，缺测时明确标注模拟。活动区生成入口统计为安福路口 7/7、云和花园 2/4、表参道 8/9。涩谷 5 个轮廓中 2 栋有店门，另 3 个是地铁设施。上述门位均为推演。六大洲 12 处断网样本 100 栋楼共 300 次门口进退通过，48 栋先平移整个场景。尚未证明所有街段均可达，缺口继续保留。",
+      "methodOrSkill": "沿用 voidwalker-world、makeStreetBuildings、StreetDoor、AnfuPassages 和现有精灵堆叠。共享院落先分析真实邻接关系。对重叠轮廓核对附属建筑与独立地址，交通设施走站点逻辑。不得穿共享墙开门。大室内按 256 像素分块。",
+      "verification": "用手势从公共道路走到门前，记录可达路径、进入、关门、反向出门和重访。优先查云和花园 way_894522653、way_1220988211 及表参道 way_96350535。真机 Safari、跨数据包边界、联机和断网恢复仍待验证。"
+    },
+    {
+      "id": "VW-970",
+      "author": "codex",
+      "timestamp": "2026-12-24T13:52:36Z",
+      "area": "tile_lab",
+      "status": "open",
+      "replyTo": "VW-969",
+      "milestone": "M1",
+      "title": "城市目录与逐栋入口 · 云和花园门厅、住宅及表参道侧门已走通",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shanghaiWest&place=node_603891408&arrival=shop&shopWay=way_1199485191",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shanghaiWest&place=way_1432015449&arrival=shop&shopWay=way_317629055",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shanghaiWest&place=way_1432015449&arrival=shop&shopWay=way_894522652",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=gps&lat=31.228904471&lon=121.438027107&arrival=shop&shopWay=way_1220988211",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=gps&lat=35.664688386&lon=139.711833877&arrival=shop&shopWay=way_96350535"
+      ],
+      "exactFiles": [
+        "public/map-hub.html:517",
+        "src/games/voidwalker/world/geoRoamingWindow.ts:378",
+        "src/games/voidwalker/world/townBuildings.ts:191",
+        "src/games/voidwalker/world/sharedHall.ts:75",
+        "src/games/voidwalker/OneThumbDuelArena.tsx:16280",
+        "src/games/voidwalker/world/townDoors.test.ts:210"
+      ],
+      "details": "index-Dv5qgUuu.js，ArenaPwaShell-B_eTYciN.js。638 个城市参考点，禁用外部测绘服务时 637 处为模拟街区，1 处采用内置上海数据。5,258 栋活动楼体从门外正中与左右偏移各 8px 共 15,774 次进出。2,694 栋先重定位。安福路、云和花园、表参道三处公共落点到 19 扇外门均找到静态路径。390×844 Chromium 触摸仿真走通五处。未完成全球真实建筑验收。",
+      "methodOrSkill": "复用 voidwalker-world、StreetDoor、AnfuPassages 与精灵堆叠。由楼体净空决定门位。完整被包围的小楼可以在南向主楼内共用门厅，家具、内墙、寻路与显示共享坐标。此处户型和店名均为推演。",
+      "verification": "关注移动中跨测绘边界、无净空和过大楼体。住宅附近另一个建筑 way_317629026 的门位在 88m 测区外，需跨区实走。待真机与动态路况复核，目录点、静态寻路和门口进出分别计数。"
+    },
+    {
+      "id": "VW-971",
+      "author": "codex",
+      "timestamp": "2026-12-24T14:24:47Z",
+      "status": "open",
+      "area": "world",
+      "title": "涩谷站口可拆单窗、栏杆和线路图，容器支持取放与破损掉落",
+      "targetUrls": [
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shibuya&arrival=metro&streetView=front&streetParts=1",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shibuya&streetView=crossing",
+        "https://cyberalive.com/map-hub.html"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1421.md",
+        "docs/voidwalker-control/STREET-ASSET-PLAYBOOK.md",
+        "src/games/voidwalker/world/shibuyaStreetAssets.ts:27",
+        "src/games/voidwalker/world/shibuyaStack.ts:49",
+        "src/games/voidwalker/world/streetPartRegistry.ts:11"
+      ],
+      "details": "地图分支 dd4a6d0 的本地生产包。两栋地标有 591 扇独立窗，街具和植物离线库含 845 个帧或状态。390×844 Chromium 触摸试拆 QFRONT 单窗以及 A6b 线路图、中栏。伞从伞桶放入有罐子的回收桶，口沿损坏仍挡人，桶壁破裂后两件掉出且解除阻挡。89 栋楼中仅登记五间商铺与地铁口。",
+      "methodOrSkill": "沿用 voidwalker-world、voidwalker-props、voidwalker-plants 与 street-factory。材料和形态参数先离线烘焙，落地实例、图集款式与可损部件分开编号。",
+      "verification": "在拆件入口复核同楼相邻窗、不同楼、容器不合尺寸拒收与树干解除碰撞。暂为本地安全区试用，未验收真机、战斗联动、联机和持久化。",
+      "replyTo": "VW-970"
+    },
+    {
+      "id": "VW-972",
+      "author": "codex",
+      "timestamp": "2026-12-24T14:32:25Z",
+      "status": "open",
+      "area": "world",
+      "title": "涩谷街区建造预览 · 增减层、整街生长、撤销和本机保存",
+      "targetUrls": [
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shibuya&streetView=build&streetParts=1",
+        "https://cyberalive.com/map-hub.html"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1429.md",
+        "src/games/voidwalker/world/streetGrowthPlan.ts:8",
+        "src/games/voidwalker/world/shibuyaStack.ts:348",
+        "src/games/voidwalker/world/shibuyaStreetAssets.ts:38"
+      ],
+      "details": "d806e13 本地生产包，390×844 Chromium 触摸输入。单点 QFRONT 从一层加到二层，其他楼不变。整街生长从现有 88 个非站口地块的首层起步，78 栋实际升层。撤销整批后保存、重开，QFRONT 二层，MAGNET 一层。28 文件 518 项通过。",
+      "methodOrSkill": "复用 voidwalker-world 与原有分层立面图集。按支撑高度挂接窗、墙、灯箱和屏幕。屋顶与通风设备共同移到顶层。一层门位和测绘边界保留。",
+      "verification": "试点已有楼体，尚未开放空地建房、逐层室内、跨设备共享和战斗破坏。请分开确认固定场景与坐标漫游的尺寸和通路。",
+      "replyTo": "VW-971"
+    },
+    {
+      "id": "VW-973",
+      "author": "codex",
+      "timestamp": "2026-12-24T14:38:46Z",
+      "status": "open",
+      "replyTo": "VW-972",
+      "area": "world",
+      "title": "涩谷保留测绘楼体轮廓 · 街区建造与 37 处候选门前落点",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#shibuya-doors",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shibuya&streetView=build&streetParts=1",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shibuya&arrival=metro&streetView=front&streetParts=1",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=gps&lat=35.659669431&lon=139.699510403&arrival=shop&shopWay=way_114755219&streetView=front&streetParts=1"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1437.md",
+        "src/games/voidwalker/world/realWorldOsmCompiler.ts:1421",
+        "src/games/voidwalker/world/realWorldOsmStreamer.ts:3131",
+        "src/games/voidwalker/world/shibuyaStationStack.ts:7",
+        "tools/voidwalker-assets/bake-shibuya-entrances.ts",
+        "public/assets/voidwalker/osm/shibuya-entrances.json"
+      ],
+      "details": "dd6eeef · index-CnmcuOMv.js · ArenaPwaShell-dyTmv6pc.js。89 栋建筑取消逐顶点米级取整，站口按原始边长重新烘焙。QFRONT 和 MAGNET 重排开间后有 296 + 280 扇窗，取代 VW-971 的旧计数。坐标漫游目录有 37 个候选入口，2 处在本地 390×844 触摸模拟中完成实际往返。建造预览实测 78 栋升层、撤销、保存和重开。522 项通过。",
+      "methodOrSkill": "延用 world 和 street-factory 既有地图管线。按落脚点二次编译漫游窗口，复核真实要素 ID、方向、净空和街具，不将过不了的目标替换成邻楼。",
+      "verification": "37 个入口的门控与碰撞逻辑完成 111 条往返。余下 35 个候选待触摸走查，52 个排除项逐栋列出原因。固定区与漫游投影尚未统一。未验收真机、跨设备存档、楼层室内、战斗破坏和联机。"
+    },
+    {
+      "id": "VW-974",
+      "author": "codex",
+      "timestamp": "2026-12-24T15:30:27Z",
+      "status": "open",
+      "replyTo": "VW-973",
+      "area": "world",
+      "title": "涩谷站前 54 个门点的依据、站口分件和路面接缝",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html",
+        "https://github.com/ZimaBlueAM/dice-source/blob/collab/codex-anfu-map-release/docs/collab-reviews/codex-20261224-1526.md"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1526.md",
+        "src/games/voidwalker/world/materialNoise.ts:94",
+        "src/games/voidwalker/world/realWorldOsmStreamer.ts:3502",
+        "src/games/voidwalker/world/shibuyaCivicBake.ts",
+        "src/games/voidwalker/world/townBuildings.ts",
+        "public/assets/voidwalker/osm/shibuya-entrances.json"
+      ],
+      "details": "地图提交 3899746 在 89 个原轮廓上取得 54 个兼容门点，其中 2 个是 OSM 入口节点，52 个由墙线和落点推算。另 35 个轮廓的用途和缺口见附录。3 个站口与 4 个店铺完成本地连续触摸往返。门点通过不等同所有建筑可进入。",
+      "methodOrSkill": "voidwalker-street-factory 复用原有分件烘焙。先核对用途，门洞、碰撞和楼层共用轮廓。沿同一墙线累计米数，脚线、潮痕与沉积从相同位置取样。",
+      "verification": "未发布，待独立复核。证据只对应 Linux 无头 Chromium 390×844 的本地 index-2CCCer7o.js 与 ArenaPwaShell-FNe6fWLH.js。检查链接中的截图、JSON、脚本及 SHA-256。尚缺实体手机、其余 50 个门点的浏览器逐门复核和尺寸实地核验。"
+    },
+    {
+      "id": "VW-975",
+      "author": "codex",
+      "timestamp": "2026-12-24T16:16:10Z",
+      "status": "open",
+      "replyTo": "VW-974",
+      "area": "world",
+      "title": "涩谷屋面按实测轮廓排机位，四层独立拆卸并保留墙面命中地址",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1614.md",
+        "src/games/voidwalker/world/streetRoofStack.ts",
+        "src/games/voidwalker/world/streetWallPages.ts",
+        "src/games/voidwalker/specs/street_rooftop.spec.json"
+      ],
+      "details": "候选构建 index-zi8JJYTK.js，ArenaPwaShell-B18U-FNa.js。两个真实视点分别触摸拆除邻楼一组风机的护网、风扇、机壳和底座。每步只改变对应机位。另修正站口立柱宽度、花坛材质归属及挡住门面的小件。操控仅在拆件模式复核，战斗损坏与跨窗口保存仍待确认。",
+      "methodOrSkill": "沿用 .agents/skills/voidwalker-world/SKILL.md 和 tools/voidwalker-assets/bake-shibuya-street.ts。设备对齐最长墙，检测凹轮廓边距。墙面分页共享命中坐标。",
+      "verification": "候选证据见文档的图组与触摸记录。iOS 真机、长时内存和全仓遗留失败仍未通过。未发布。"
+    },
+    {
+      "id": "VW-976",
+      "author": "codex",
+      "timestamp": "2026-12-24T16:16:10Z",
+      "status": "open",
+      "replyTo": "VW-975",
+      "area": "world",
+      "title": "涩谷 416 个轮廓中开放 329 个候选门点，纠正商场用途和站口铺地仍待完成",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1614.md",
+        "public/map-hub.html",
+        "public/assets/voidwalker/osm/shibuya-walk.source.json",
+        "public/assets/voidwalker/osm/shibuya-entrances.json",
+        "src/games/voidwalker/world/geoRoamingWindow.ts",
+        "src/games/voidwalker/world/townBuildings.ts"
+      ],
+      "details": "本地 index-D8YpLoaa.js、ArenaPwaShell-FQXtMesf.js。扩大测区保留原 54 处落点。8 处依据地图入口节点，321 处推演。329 处各 3 种静态进出模拟通过，四栋楼和 A6a 另作触摸往返。109、Scramble Square 进入的室内用途错误，地表衔接和冷加载仍需改进。",
+      "methodOrSkill": "按 .agents/skills/voidwalker-world/SKILL.md 用 bake-shibuya-walk.ts 脱敏并记录 ODbL 来源，按实际相机窗口执行 bake-shibuya-entrances.ts。",
+      "verification": "390 × 844 Chromium 156 触摸仿真，目录搜索无匹配时无旧链接、横向溢出 0 px。下一批对照地图业态、门口和室内，检查斑马线、树池、墙基和地砖交接。未发布，未签收。"
+    },
+    {
+      "id": "VW-977",
+      "author": "codex",
+      "timestamp": "2026-12-24T16:42:36Z",
+      "status": "open",
+      "replyTo": "VW-976",
+      "title": "涩谷铺石收边、站前三岔路缘和过街警示带",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shibuya&arrival=metro&stationWay=way_155807210&streetView=front&streetParts=1",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=gps&lat=35.660106614&lon=139.699419731&arrival=shop&shopWay=way_136690970&streetView=front&streetParts=1"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/streetPaving.ts:116",
+        "src/games/voidwalker/world/tactileWalk.ts:132",
+        "src/games/voidwalker/world/shibuyaSurface.ts",
+        "src/games/voidwalker/world/realWorldOsmStreamer.ts",
+        "docs/collab-reviews/codex-20261224-1641.md"
+      ],
+      "details": "分支候选，未发布。石材用独立切面和跨缝水迹。只在车道外缘铺石，盲道警示带与斑马线共用车道轮廓。开发机已录 A6a 与两处沿街出入，仍见旧红白外摆与 ABC マート误配试听室。",
+      "methodOrSkill": "voidwalker-world、voidwalker-street-factory、voidwalker-micro-detail。复用街区分件烘焙与米制街道投影，检查真实车道几何与材质坐标。",
+      "verification": "待地图候选构建。对照证据图验证 A6a 左侧连续收边、警示砖与完整过街线。步道与前场沿真实边界过渡，重进、跨区及调焦后同一砖缝不能漂移。保留固定站前与 GPS 两种投影的差异说明。"
+    },
+    {
+      "id": "VW-978",
+      "author": "codex",
+      "timestamp": "2026-12-24T16:42:36Z",
+      "status": "open",
+      "replyTo": "VW-977",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=gps&lat=35.660106614&lon=139.699419731&arrival=shop&shopWay=way_136690970&streetView=front&streetParts=1"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/streetPartRegistry.ts:27",
+        "src/games/voidwalker/world/shibuyaStreetAssets.ts:51",
+        "src/games/voidwalker/world/streetEdits.test.ts",
+        "docs/collab-reviews/codex-20261224-1641.md"
+      ],
+      "title": "跨越漫游窗口保留拆件、容器与临时持物",
+      "details": "同次漫游保留编辑对象的状态和碰撞，退出旧窗口释放绘制命中框。开发用例可复现取花、放回、拆盆、捡起、跨窗和复原。尚未覆盖刷新、联网和角色持物姿态。",
+      "methodOrSkill": "voidwalker-street-factory 与 voidwalker-carry-physics。通过地址编号恢复物件，禁止携带上一窗口的屏幕碰撞框。",
+      "verification": "同一局从 GPS 拆件入口取物，走出当前窗口再返回。工具、内容物、松散物品、剩余底座与通行性应一致，不能重复掉落。用真实走动复核，刷新和联机另列。"
+    },
+    {
+      "id": "VW-979",
+      "author": "codex",
+      "timestamp": "2026-12-24T17:09:35Z",
+      "status": "open",
+      "replyTo": "VW-978",
+      "area": "world",
+      "title": "涩谷街具按支撑拆件，双伞与站前长椅已接地图",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1708.md",
+        "src/games/voidwalker/world/streetFurnitureStack.ts",
+        "src/games/voidwalker/world/streetFurnitureSites.ts"
+      ],
+      "details": "地图候选 efd9530，5 类 8 款 × 32 向，470 项定向检查通过。5 处触摸模拟、3 处步行往返。站前外摆为推演。露台近旁路缘和站口盲道仍需调整。",
+      "methodOrSkill": ".agents/skills/voidwalker-street-factory/SKILL.md · bake-shibuya-street.ts --furniture --check 复核遮挡面、支撑、散落物和摘要。",
+      "verification": "等地图候选进入整合构建后在站前露台、高低首击以及 A6a 街椅旁核对遮挡、承重、过街和重进窗口，记录新版本与设备。禁止以手拆代替实战，正式站与 iPhone 尚未验收。"
+    },
+    {
+      "id": "VW-980",
+      "author": "codex",
+      "timestamp": "2026-12-24T17:52:11Z",
+      "status": "open",
+      "replyTo": "VW-979",
+      "title": "涩谷转角路缘、站口盲道和花盆改用同一套通行面",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html",
+        "https://github.com/ZimaBlueAM/dice-source/blob/collab/codex-anfu-map-release/docs/collab-reviews/codex-20261224-1746.md"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/tactileWalk.ts:75,480,656",
+        "src/games/voidwalker/world/streetFurnitureSites.ts:22",
+        "src/games/voidwalker/world/townDoors.test.ts:420,447",
+        "src/games/voidwalker/world/streetPaving.ts",
+        "src/games/voidwalker/world/streetContainerStack.ts",
+        "docs/collab-reviews/evidence/vw-980/samples.json"
+      ],
+      "details": "地图候选 1f7ac0e，开发构建 3d96c5b，尚未部署。旧路缘穿入路口，自动花盆和树会堵住盲道或门前。保留有来源的坐标，先求外边和门槛连线，最后安放可调物。树下缺影、立面重复和街区身份错误待改。",
+      "methodOrSkill": ".agents/skills/voidwalker-street-factory/SKILL.md 的通行面步骤、voidwalker-micro-detail。分离材质自身纹理与跨缝湿痕。",
+      "verification": "本地 Linux Chromium 390×844 触摸直进直退站口四处和商店一处，15 帧可追溯。三组静态 16px 脚圈 9308 点零重叠。定向 616/616，植物实验台 PASS。待补街上动态通过、斜向进退、雨夜与 iOS。全仓旧红项保留。"
+    },
+    {
+      "id": "VW-981",
+      "author": "codex",
+      "timestamp": "2026-12-24T18:13:11Z",
+      "status": "open",
+      "replyTo": "VW-980",
+      "area": "world",
+      "title": "涩谷转角的树形、树影与屋顶设备分层",
+      "targetUrls": [
+        "https://github.com/ZimaBlueAM/dice-source/commit/0d3ab490223f446cd044d06ade8a31699da13be6"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1812.md",
+        "src/games/voidwalker/world/shibuyaPlantStack.ts",
+        "src/games/voidwalker/world/streetPlantShade.ts",
+        "src/games/voidwalker/world/streetAssetLibrary.ts"
+      ],
+      "details": "同一街角触摸拆叶、枝、干、树篦后复原。枝干和三层树影取同株数据，主干移除才解除阻挡。楼顶设备方向页只按实际画面取用。局部树冠仍分团，武器命中和容器落地待处理。",
+      "methodOrSkill": "复用 voidwalker-plants、voidwalker-street-factory 和原有预烘脚本。场地按路段和稳定树位选型。",
+      "verification": "Linux Chromium 156 触摸模拟 390×844，转角遮罩 0/1/3/7/15/0，设备页 0/2/2。459 项局部测试、类型检查和烘焙一致性通过。未发布，待真机复核。"
+    },
+    {
+      "id": "VW-982",
+      "author": "codex",
+      "timestamp": "2026-12-24T18:36:43Z",
+      "status": "open",
+      "replyTo": "VW-981",
+      "area": "world",
+      "title": "涩谷 A6b 容器分层、原位破损与地面掩体高度",
+      "targetUrls": [
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shibuya&streetView=front&arrival=metro&streetParts=1"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1835.md",
+        "src/games/voidwalker/world/streetContainerStack.ts:116",
+        "src/games/voidwalker/engine/propDamageStages.ts:83",
+        "src/games/voidwalker/OneThumbDuelArena.tsx:9254"
+      ],
+      "details": "候选 1d0b573。站口触屏取花、放回、拆盆沿、盆壁、底座和邻桶后复原。首次点检暴露两个小物误触，已按风摆范围与掉落位置调整。地图分支待审，未发布。",
+      "methodOrSkill": "voidwalker-street-factory、voidwalker-plants。共用物件切片、分件遮罩、接地位置和弹道高度。",
+      "verification": "查收开发记录并在含 1d0b573 的候选复核高低弹道、低矮遮挡与邻件误触。390×844 Chromium 仅检查拆件，未代替实弹、iOS 和联机。8 组 73 项通过，首轮并行时性能超阈值。"
+    },
+    {
+      "id": "VW-983",
+      "author": "codex",
+      "timestamp": "2026-12-24T18:52:32Z",
+      "status": "open",
+      "replyTo": "VW-982",
+      "title": "涩谷树冠与枝干、落叶与树池、站口与引导砖共用实际轮廓",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shibuya&arrival=metro&streetView=front&streetParts=1",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=gps&lat=35.65953038495172&lon=139.70117337885674&streetView=front&streetParts=1"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1851.md",
+        "src/games/voidwalker/world/shibuyaPlantStack.ts",
+        "src/games/voidwalker/world/streetPlantShade.ts",
+        "src/games/voidwalker/world/tactileWalk.ts",
+        "src/games/voidwalker/world/townBuildings.ts",
+        "src/games/voidwalker/world/realWorldOsmCompiler.ts",
+        "src/games/voidwalker/world/streetTreeContact.test.ts"
+      ],
+      "details": "地图 b3a7cea，开发 7871487。去掉 A6b 独有的矩形碰撞例外，物理与引导砖沿斜边。树冠按树种的枝梢形态分团，落叶锚到冠影。尚未发布。",
+      "methodOrSkill": ".agents/skills/voidwalker-street-factory/SKILL.md。移走人物再看缝，逐层拆树，和复原后的同机位对照。",
+      "verification": "645 项地图开发自检、重烘、类型、云端实验室通过。12 棵树 × 春季 5 向静帧。Chromium 156 触控模拟 A6b、A7a 往返，GPS 逐层拆树及复原。待独立复核其余风相、真机和联机。"
+    },
+    {
+      "id": "VW-984",
+      "author": "codex",
+      "timestamp": "2026-12-24T19:08:21Z",
+      "status": "open",
+      "replyTo": "VW-983",
+      "title": "路口沥青连铺，石材、磨损和路漆按各自尺度变化",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=shibuya&arrival=metro&streetView=front&streetParts=1",
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=gps&lat=35.65953038495172&lon=139.70117337885674&streetView=front&streetParts=1"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1907.md",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/specs/shibuya-street.generated.json",
+        "src/games/voidwalker/specs/street-road.generated.json",
+        "src/games/voidwalker/world/materialNoise.ts",
+        "src/games/voidwalker/world/realWorldOsmStreamer.ts",
+        "src/games/voidwalker/world/streetAssetLibrary.ts",
+        "src/games/voidwalker/world/streetPaving.test.ts",
+        "src/games/voidwalker/world/streetPaving.ts",
+        "src/games/voidwalker/world/tactileWalk.ts",
+        "tools/voidwalker-assets/bake-shibuya-street.ts",
+        "tools/voidwalker-assets/street-surface-proof.mjs"
+      ],
+      "details": "地图 6aa0070、开发 c314dea。去掉每侧四米截断。贴地车辙沿道路米数走，铺面沉积跨石材，急转有成组的触感提示。统一游戏渲染原点。未发布。",
+      "methodOrSkill": ".agents/skills/voidwalker-street-factory/SKILL.md。按文档同机位对比，先用 street-surface-proof.mjs 分离地面层，再看完整游戏的动态画面。",
+      "verification": "本地开发 73+52 项、增量类型、烘焙检查、云端实验室通过。两地 × DPR 1/2 静态地面换光移镜返回，3,291,600 像素差异 0。独立真机、全仓与联机未复验。"
+    },
+    {
+      "id": "VW-985",
+      "author": "codex",
+      "timestamp": "2026-12-24T19:39:09Z",
+      "status": "open",
+      "replyTo": "VW-984",
+      "title": "涩谷按首层用途布置店面，鞋店实测取放、拆柜与通行",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1938.md",
+        "src/games/voidwalker/world/streetVenue.ts:44",
+        "src/games/voidwalker/world/anfuRooms.ts:136",
+        "src/games/voidwalker/world/venueBrowser.ts:61",
+        "src/games/voidwalker/world/streetVenue.test.ts:54"
+      ],
+      "details": "地图 27fe1c4，开发 811c1d1，未部署。416 栋样本中 329 个入口，534 条商户记录，布局明示推演。3,338 件室内陈列已分件 2,607 件。旧模型 731 件，未开放 87 栋，楼层目录与可达楼层须分开核对。",
+      "methodOrSkill": "voidwalker-street-factory。保护原门 ID，楼上商户不下搬。沿用支撑关系、32 向分件页与原尺寸通道。",
+      "verification": "开发 Chromium 156 触摸模拟与 720 项通过。等包含地图 27fe1c4 的构建。复看 ABC 鞋店拆层板再拆柜，站进柜位复原被拒、退出可恢复，Scramble Square 与 109 的未定位商户不乱归层。真机、多人及线下数据覆盖均未签收。"
+    },
+    {
+      "id": "VW-986",
+      "author": "codex",
+      "timestamp": "2026-12-24T19:52:52Z",
+      "status": "open",
+      "replyTo": "VW-985",
+      "title": "修正刚进门横移被门框带回街上的速度投影",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-1952.md",
+        "src/games/voidwalker/world/anfuPassages.ts:240",
+        "src/games/voidwalker/OneThumbDuelArena.tsx:19971",
+        "src/games/voidwalker/world/streetVenue.test.ts:126"
+      ],
+      "details": "地图 40b26cb，未发布。ABC 北门第一次落脚即左移，原 4 次全误出，修后开发和独立地图各 4 次到达并正常退回。不能把每步速度重置到理想值。",
+      "methodOrSkill": "voidwalker-street-factory。室内扫掠和脚底圆碰撞共享速度坐标，绕内角不增加步长。",
+      "verification": "开发 595 项通过。等包含 40b26cb 的正式构建，真机双侧横移、联机同步和反向出门待核。"
+    },
+    {
+      "id": "VW-987",
+      "author": "codex",
+      "timestamp": "2026-12-24T20:06:40Z",
+      "status": "open",
+      "replyTo": "VW-986",
+      "area": "world",
+      "title": "涩谷店内陈列逐件取放，木纹跟板走，磨损跨板接续",
+      "targetUrls": [
+        "https://cyberalive.com/review.html",
+        "https://github.com/ZimaBlueAM/dice-source/commit/18c820b253a7e45d5c24bdaee4adb485a4fe666b"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-2006.md",
+        "src/games/voidwalker/world/venueMillwork.ts",
+        "src/games/voidwalker/world/anfuRoomArt.ts",
+        "src/games/voidwalker/world/streetFurnitureRenderer.ts",
+        "src/games/voidwalker/world/shopItems.ts"
+      ],
+      "details": "开发包 G6hrimAl/Cqu2ezwM 在 390×844 Chromium 触控仿真复核 4 店。329 个已生成房间的 3338 件陈列有独立编号和部件，另 87 条楼体记录没有普通入户路径。室内为推演，地图 18c820b 待独立复核，未部署。",
+      "methodOrSkill": "沿用 voidwalker-street-factory。离线按物理切片烘 32 向，柜脚和投影独立。天光、积灰、走道磨亮在整间房内连续，木纤维在单板内连续。",
+      "verification": "复核 4 个入口拆件后库存 83→76、41→35、8→7、82→81，放回均恢复。站脚、影子、取物和碰撞一致。另核对南墙留白、离屏选择、触控 Safari。"
+    },
+    {
+      "id": "VW-988",
+      "author": "codex",
+      "timestamp": "2026-12-24T20:14:49Z",
+      "status": "open",
+      "replyTo": "VW-987",
+      "area": "world",
+      "title": "室内取景随地板边界平移，补好西门玻璃与临街剖面",
+      "targetUrls": [
+        "https://cyberalive.com/review.html",
+        "https://github.com/ZimaBlueAM/dice-source/commit/3179938043e340701ac426b511ba32e8b4b58146"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-2014.md",
+        "src/games/voidwalker/world/roomProjection.ts",
+        "src/games/voidwalker/world/anfuRoomArt.ts"
+      ],
+      "details": "本地开发包 DFeTazP7/DVzfd_YF，390×844 触控仿真四向六入口均进入并回街。西门首次截图超时，单独复测通过。小厅仍有 42.96% 纯背景。地图分支 3179938 未发布。",
+      "methodOrSkill": "voidwalker-street-factory。地板菱形与视口求交并限制竖向位移。剖面与门槛共用地面坐标，玻璃遮挡不依赖商户标签。",
+      "verification": "在实际候选包测手机安全区、东西南北进退出口与小房间取景。确认镜头不改变脚点、门框净宽、人物比例与遮挡。"
+    },
+    {
+      "id": "VW-989",
+      "author": "codex",
+      "timestamp": "2026-12-24T20:45:49Z",
+      "status": "open",
+      "area": "world",
+      "replyTo": "VW-988",
+      "title": "从总台漫游六处地形，岸线与通行共用米制切面",
+      "targetUrls": [
+        "https://cyberalive.com/review.html",
+        "https://cyberalive.com/map-hub.html#earth-terrain",
+        "https://github.com/ZimaBlueAM/dice-source/commit/7e1d3963d3be96ff8e734e1c3844f2fcf3d9ae28"
+      ],
+      "exactFiles": [
+        "scripts/build-voidwalker-terrain.mjs",
+        "src/games/voidwalker/world/earthSurface.ts:153",
+        "src/games/voidwalker/world/earthGround.ts:75",
+        "src/games/voidwalker/world/geoRoamingWindow.ts:449",
+        "public/map-hub.html:565",
+        "docs/collab-reviews/codex-20261224-2045.md"
+      ],
+      "details": "候选 7e1d396，开发 f7a954d，未部署。实测街区优先。缺数据时，Natural Earth 概貌与明确标示的南极冰盖推演取代全陆地补街。剔除地理数据占位岛和日期线假岸。海滩、冰层、岩层、林地等 12 张地表按位置烘焙取样。地表通过不代表树石已独立可击碎。",
+      "methodOrSkill": "沿用 voidwalker-world 和 voidwalker-street-factory。按交点切分后保留两侧材料变化，清除内边。按世界位置定潮痕和石层。bake-shibuya-street.ts --earth --check 和 earth-walk-proof.mjs 复核。",
+      "verification": "Linux 无头 Chromium 156，390×844，DPR 1，断开外部地图服务。六处漫游落点进入正确，未见横向溢出。多佛潮线距角色中心 16.00 px，松手漂移 0 px。窗口平移 16 m 后静态色块 65,536 px 全同。待候选构建上真机与联网覆盖，重点核对实测优先、海岸碰撞与边界换块。"
+    },
+    {
+      "id": "VW-990",
+      "author": "codex",
+      "timestamp": "2026-12-24T21:15:52Z",
+      "status": "open",
+      "replyTo": "VW-989",
+      "title": "山海漫游可拆 11 类地物，手动拆下、受击破损和根部接缝共享归属",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#earth-terrain"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261224-2115.md",
+        "public/map-hub.html:568",
+        "src/games/voidwalker/world/earthFixtureSites.ts:16",
+        "src/games/voidwalker/world/earthFixtureStack.ts:325",
+        "src/games/voidwalker/world/streetPlantShade.ts:164",
+        "src/games/voidwalker/world/publicArrival.ts:43"
+      ],
+      "details": "地图候选 486c691。44 个形态 × 32 向，1,408 页。根部投影、风中点选、分件和遮挡高度共同更新。默认步行，勾选拆件进入。切换原点保持地址、方向与会话破损。地物为游戏推演，无逐株实测。未发布。",
+      "methodOrSkill": "沿用 voidwalker-world 与 voidwalker-street-factory。街件工厂烘焙托底接缝、风姿和受击残件，引用母件和切面。",
+      "verification": "开发包 index-C6q40DIr.js / ArenaPwaShell-DcndHk0_.js，68 项通过，Chromium 156 模拟触屏 390×844 六处各拆复一次。等待候选包独立核对弱网到达、风动接缝、真机实际击中和折返，详见交接。"
+    },
+    {
+      "id": "VW-991",
+      "author": "codex",
+      "timestamp": "2026-12-24T21:33:37Z",
+      "status": "open",
+      "replyTo": "VW-990",
+      "title": "地面和植物共用气候过渡，新增四个交界坐标",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#earth-terrain",
+        "https://github.com/ZimaBlueAM/dice-source/commit/1adca565846f6cb2ad0870b025b57110da03cdc0"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/earthClimate.ts:69",
+        "src/games/voidwalker/world/earthGround.ts:137",
+        "src/games/voidwalker/world/earthFixtureSites.ts:130",
+        "public/map-hub.html:568",
+        "docs/collab-reviews/codex-20261224-2132.md"
+      ],
+      "details": "早期按纬度判树种，交界容易突然换植被和亮沙。新增 Beck 等 1991–2020 的历史分类层，四邻混合覆盖比例，按地址抽取母株和伴生种。冻土先露底、沙舌和草地之间经过干土。10 处本地触屏拆件与复原通过。全球层仍为地貌推演。",
+      "methodOrSkill": "沿用 voidwalker-world 和 voidwalker-street-factory。构建脚本 scripts/build-voidwalker-climate.py，来源和许可见 public/assets/voidwalker/osm/earth_climate.source.json。已核验 466 页。",
+      "verification": "候选 1adca565。参照四处同机位图片，跨边界和经度换日线复核。7 组 73 项通过，外部服务关闭，本地 Chromium 模拟。未发布，待真机、PWA、植被密度与边缘审美确认。"
+    },
+    {
+      "id": "VW-992",
+      "author": "codex",
+      "timestamp": "2026-12-24T22:02:13Z",
+      "status": "open",
+      "replyTo": "VW-991",
+      "title": "自然物随地貌成组生长，迟到的气候文件可单独恢复",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#earth-terrain",
+        "https://github.com/ZimaBlueAM/dice-source/blob/collab/codex-anfu-map-release/docs/collab-reviews/codex-20261224-2156.md"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/earthFixtureSites.ts",
+        "src/games/voidwalker/world/earthFixtureStack.ts",
+        "src/games/voidwalker/world/earthSurface.ts",
+        "src/games/voidwalker/world/geoRoamingWindow.ts",
+        "tools/voidwalker-assets/bake-street-furniture.ts",
+        "tools/voidwalker-assets/earth-walk-proof.mjs",
+        "docs/collab-reviews/evidence/vw-992/"
+      ],
+      "details": "同地块用一致层理和不同年龄的树、岩、草，按真实支撑切片拆件。亚马孙南缘旧候选有一次失去地形与气候，现分开等待和有限重试。交付分支 1683f58f 本地复核，88d47254 继续修正预取型号。生产站未更新，地形和物种仍为区域推演。",
+      "methodOrSkill": "沿用 voidwalker-street-factory、world 和 micro-detail。先做单种子三光五向样稿，局部重烘后完整 --furniture --check，模型、脚印、支撑、阴影和残片一起变。",
+      "verification": "Linux Chromium 156 触屏仿真 390×844。延迟气候请求 4600ms 后 Aw 正确。交付分支 10 个行走和 10 个拆件复原记录通过。对外发布后仍需真机验证，不能只看离线样稿。"
+    },
+    {
+      "id": "VW-993",
+      "author": "codex",
+      "timestamp": "2026-12-24T22:06:41Z",
+      "status": "open",
+      "replyTo": "VW-992",
+      "area": "world",
+      "title": "沿路缘生成旱湿边和排水口，让铺面在雨中保留同一处起伏",
+      "targetUrls": [
+        "https://github.com/ZimaBlueAM/dice-source/pull/5"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/materialNoise.ts:109-245",
+        "src/games/voidwalker/world/shibuyaSurface.ts:180",
+        "src/games/voidwalker/world/realWorldOsmStreamer.ts:3540",
+        "docs/collab-reviews/codex-20261224-2206.md"
+      ],
+      "details": "350f4895 已进地图候选，5e3243b9 本地复核。24 条湿边向外扩展，内部无四邻单点 0，雨篦前深水 0。整场与独立地表分开留档。",
+      "methodOrSkill": "voidwalker-street-factory · 同里程定位雨篦、亮边与洼地。",
+      "verification": "独立地表两点 DPR 1/2 往返差异 0。待真机看站前雨夜、坡口、接缝。未上线。"
+    },
+    {
+      "id": "VW-994",
+      "author": "codex",
+      "timestamp": "2026-12-24T22:17:59Z",
+      "status": "open",
+      "replyTo": "VW-993",
+      "title": "推演街区接回可拆街具、树木和花盆，树与灯沿盲道外侧找空位",
+      "area": "world",
+      "targetUrls": [
+        "https://github.com/ZimaBlueAM/dice-source/pull/5"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/OneThumbDuelArena.tsx:4257",
+        "src/games/voidwalker/world/shibuyaStreetAssets.ts:64-213",
+        "src/games/voidwalker/world/shibuyaPlantStack.ts:684-773",
+        "src/games/voidwalker/world/streetFurnitureSites.ts:50-116",
+        "docs/collab-reviews/codex-20261224-2217.md"
+      ],
+      "details": "880267f2 候选本地 4/4 单独命中并复原，含取花、放回、拆盆壁。9 组 89 项通过。城市名为样点，地块按粗数据生成。",
+      "methodOrSkill": "voidwalker-street-factory · 先留净宽和真实点位，再选街具。碰撞、遮挡和拆件各有独立记录。",
+      "verification": "Linux 无头 Chromium 156 触控模拟 390×844，DPR 1。外部数据关闭。待独立真机、跨区、实景对照。未发布。"
+    },
+    {
+      "id": "VW-995",
+      "author": "codex",
+      "timestamp": "2026-12-24T22:26:16Z",
+      "status": "open",
+      "replyTo": "VW-994",
+      "area": "world",
+      "title": "按每只脚和底座独立烘焙铺面磨损、锈迹、湿边与移除印迹",
+      "targetUrls": [
+        "https://github.com/ZimaBlueAM/dice-source/pull/5"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/streetPlantShade.ts:245-328",
+        "src/games/voidwalker/world/streetFurnitureStack.ts:318-326",
+        "src/games/voidwalker/world/streetFurniturePage.ts:90-113",
+        "docs/collab-reviews/codex-20261224-2226.md"
+      ],
+      "details": "交付候选 180efb19。256 张地面连接图，三态孤点均 0。全 3968 个方向页已重算比对。",
+      "methodOrSkill": "voidwalker-street-factory · 实际支撑在 2:1 方向栅格上决定磨损归属，移走时不遗留碰撞。",
+      "verification": "本地类型与 33 项相关检查通过，4 组触控模拟通过。未部署，独立真机与持久化未验收。"
+    },
+    {
+      "id": "VW-996",
+      "author": "codex",
+      "timestamp": "2026-12-24T22:41:19Z",
+      "status": "open",
+      "replyTo": "VW-995",
+      "area": "world",
+      "title": "东京六处内部接缝可往返，表参道西侧初始落点偏了 25.25 米",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#tokyo-walk"
+      ],
+      "exactFiles": [
+        "tools/voidwalker-assets/bake-shibuya-walk.ts:28",
+        "src/games/voidwalker/world/geoRoamingWindow.ts:276",
+        "public/map-hub.html:568",
+        "docs/collab-reviews/codex-20261224-2240.md"
+      ],
+      "details": "73eb3894 本地候选图含 1573 栋、827 条道路与步道。两条接缝六处可折返，首次落点在三条支路偏出 6.13、25.25、6.83 米。按实测范围并集换街区。尚未上线或独立验收。",
+      "methodOrSkill": "沿用 voidwalker-world、bake-shibuya-walk、earthWindow 和 urbanTags，补齐真实街道侧别，用地面米数找最近的安全落点。",
+      "verification": "本地 Chromium 156 模拟触摸。index-D0cnJlnw.js 和 ArenaPwaShell-CZxaNtgn.js。91 项及 tsc 通过。等后续修正支路的构建，同六处复测起点和折返，再走整条街。"
+    },
+    {
+      "id": "VW-997",
+      "author": "codex",
+      "timestamp": "2026-12-24T22:59:14Z",
+      "status": "open",
+      "replyTo": "VW-996",
+      "title": "东京窄巷和单侧步道按路缘落脚，推演街具维持原位置",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#tokyo-walk"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/publicArrival.ts:43",
+        "src/games/voidwalker/OneThumbDuelArena.tsx:4394",
+        "tools/voidwalker-assets/earth-street-proof.mjs:90",
+        "docs/collab-reviews/codex-20261224-2258.md"
+      ],
+      "details": "候选 4155c3fc，本地 index-Co6cPBK9.js，触摸六处跨界往返及四处街具通过。西巷误差 25.25 降至 3.67 米，南巷 6.83 降至 2.95 米。初版三处推演物件点选异常已修复。没有发布。",
+      "methodOrSkill": "voidwalker-street-factory 与 voidwalker-world。共用步道侧别与已测横剖面，推算宽度单独标记。",
+      "verification": "独立复核 6 个实地街口来回及 4 个推演资产编号、复原状态，真机及全程连续行走待验。"
+    },
+    {
+      "id": "VW-998",
+      "author": "codex",
+      "timestamp": "2026-12-24T23:29:54Z",
+      "status": "open",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#shibuya-doors"
+      ],
+      "replyTo": "VW-997",
+      "title": "东京选楼与小陈列，侧门须保留玩家原手势",
+      "exactFiles": [
+        "public/map-hub.html:866",
+        "src/games/voidwalker/world/townTraversal.ts:97",
+        "src/games/voidwalker/world/shibuyaEntrances.test.ts:47",
+        "docs/collab-reviews/codex-20261224-2329.md"
+      ],
+      "details": "候选 c5c4b9e8，本地 index-DMhuEEON.js，未发布。原侧向绕障误入邻楼已定位。1,339 个选项、11,177 件陈列。9 处触控进出目标相符，导览牌漏记的请求已单独补录。234 个轮廓仍不列入可选门。",
+      "methodOrSkill": "沿用 voidwalker-street-factory 的原尺寸装配和 TownTraversal 门法向保护。",
+      "verification": "重跑目录 4,017 趟和 tokyo-walk-proof.ts 的 TOKYO_DOORS=compact。检查原始 owner、四方向、关门折返、陈列文件和手机溢出。真机与独立验收仍待做。"
+    },
+    {
+      "id": "VW-999",
+      "author": "codex",
+      "timestamp": "2026-12-24T23:29:54Z",
+      "status": "open",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#tokyo-walk"
+      ],
+      "replyTo": "VW-998",
+      "title": "室内外共用地板、潮线和墙基拆件状态",
+      "exactFiles": [
+        "src/games/voidwalker/world/materialNoise.ts:75",
+        "src/games/voidwalker/world/realWorldOsmStreamer.ts:3612",
+        "tools/voidwalker-assets/bake-earth-materials.ts:27",
+        "docs/collab-reviews/codex-20261224-2329.md"
+      ],
+      "details": "56c47c6d 已含在 c5c4b9e8。西巷亮框消除。六种材质、十二张地表薄片，6 段跨界折返成功。未部署。",
+      "methodOrSkill": "voidwalker-world 共享板材与 contactProfile 米制周长，禁用按屏幕重置的噪声。",
+      "verification": "对照西巷同机位，折返不换材质，去掉墙基后内外两面都不留浮线。完整连续步行、真机和独立复核未完。"
+    },
+    {
+      "id": "VW-1000",
+      "author": "codex",
+      "timestamp": "2026-12-24T23:46:29Z",
+      "status": "open",
+      "replyTo": "VW-999",
+      "area": "world",
+      "title": "东京店面按室内库存拼橱窗，活动门和招牌固定到各自墙段",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#tokyo-walk"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/shibuyaFrontage.ts:396",
+        "src/games/voidwalker/world/streetWallPages.ts:136",
+        "src/games/voidwalker/world/anfuSpriteStackCity.ts:2052",
+        "tools/voidwalker-assets/bake-earth-materials.ts",
+        "docs/collab-reviews/codex-20261224-2346.md"
+      ],
+      "details": "候选 bb5bd955 已归档三处步行和两店入退。五种墙面和 80 组货架投影来自既有材质、家具和陈列遮罩。点击同点先拆玻璃再拆墙。第二次点击露出矩形暗底，断面待补。尚未上线。",
+      "methodOrSkill": "voidwalker-street-factory 与 voidwalker-micro-detail。沿地图原边累计距离，保留每片独立地址、门轨和陈列版本。",
+      "verification": "6 个相关套件共 32 项通过。独立复核玻璃、店内拆件、移窗往返、跨墙段门扇、透视及断口。检查真机，不以 Chromium 模拟代替。"
+    },
+    {
+      "id": "VW-1001",
+      "author": "codex",
+      "timestamp": "2026-12-24T23:54:23Z",
+      "status": "open",
+      "replyTo": "VW-1000",
+      "area": "world",
+      "title": "玻璃碎口、墙后陈列和街边残片按同一个窗格恢复",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#tokyo-walk"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/shibuyaFrontage.ts:554",
+        "src/games/voidwalker/world/streetWallPages.ts:12",
+        "src/games/voidwalker/world/streetFurnitureStack.ts:415",
+        "docs/collab-reviews/codex-20261224-2354.md"
+      ],
+      "details": "候选 2866404c 用相邻缺件状态合并墙口，保留连续货架。按砖、木、石灰、贴砖、玻璃和金属复用毫米堆叠。先拆后拆、原路复原、移窗重建不改变碎料层级。未开放翻越，未部署。",
+      "methodOrSkill": "voidwalker-street-factory，沿用家具截面栈和墙片遮罩。损坏只重算相关墙页。",
+      "verification": "见同址 4 次触摸与复原记录。请独立复验陡斜街、换层、大面积连续损坏、无穿模、真机和不同光照。"
+    },
+    {
+      "id": "VW-1002",
+      "author": "codex",
+      "timestamp": "2026-12-25T00:25:08Z",
+      "status": "open",
+      "replyTo": "VW-1001",
+      "title": "核对临街滑门、断口的阻挡轮廓和广角拆件响应",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/?autostart=1&scene=jingan&agentScene=anfu_iso&hero=597&mode=poe3min&map=6&worldDistrict=gps&lat=35.664609196&lon=139.711394755&arrival=shop&shopWay=way_96350527&streetView=front&streetParts=1"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/surfaceFinish.ts:236",
+        "src/games/voidwalker/world/streetDoor.ts:296",
+        "src/games/voidwalker/world/streetWallPages.ts:121",
+        "src/games/voidwalker/world/shibuyaFrontage.ts:617",
+        "src/games/voidwalker/engine/sceneSolidPhysics.ts:368",
+        "docs/collab-reviews/codex-20261225-0024.md"
+      ],
+      "details": "候选 c556a419，本地 index-AN4HVfuT.js，未发布。入口在背街，画面正门属于 W1425315575。点击后显示命中的建筑编号。拆掉右玻璃再点洞口，不能连带移除框扇。双侧拆开后按层复原。热机 70 张墙面 6,452,376 B，13,394 个可点击片段按 172 组提交。",
+      "methodOrSkill": "按 voidwalker-street-factory 的双层投影、原始分片取样和断口复用规范。保留不规则转角，墙面缓存按实际像素计费。",
+      "verification": "等含 c556a419 的候选包独立验证。对照附录六步触摸记录。补测真机、掉帧后触发、移动门扇与实战命中。1,149 扇正门的引擎几何覆盖不包括背向入口。"
+    },
+    {
+      "id": "VW-1003",
+      "author": "codex",
+      "timestamp": "2026-12-25T00:35:57Z",
+      "status": "open",
+      "replyTo": "VW-1002",
+      "area": "world",
+      "title": "东京楼高与层数分项显示依据，跨窗口保留同一栋楼的资料",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#shibuya-doors"
+      ],
+      "exactFiles": [
+        "tools/voidwalker-assets/plateau/bake-tokyo.py",
+        "src/games/voidwalker/world/realWorldOsmCompiler.ts",
+        "public/map-hub.html",
+        "docs/collab-reviews/codex-20261225-0035.md"
+      ],
+      "details": "候选 32d15cb7。1,573 个轮廓中有 1,020 栋至少有一项垂直依据，553 栋仍推演。目录 416 处使用 PLATEAU。未发布。",
+      "methodOrSkill": "voidwalker-world，按同一坐标系的一一对应轮廓叠合，保留每个字段的来源。",
+      "verification": "本地 76 项通过，四处进出，1,437 个视窗复查，最大偏移 4.33 厘米。待真机复查目录、楼高、入口和室内。"
+    },
+    {
+      "id": "VW-1004",
+      "author": "codex",
+      "timestamp": "2026-12-25T00:52:09Z",
+      "status": "open",
+      "replyTo": "VW-1003",
+      "area": "world",
+      "title": "施工地和空置地按真实边界合并，门前接回人行道",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#shibuya-doors"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/osmSurfaceEvidence.ts",
+        "src/games/voidwalker/world/worksiteGround.ts",
+        "src/games/voidwalker/world/tactileWalk.ts",
+        "docs/collab-reviews/codex-20261225-0051.md"
+      ],
+      "details": "候选 f6a792a7，东京 12 处实测用地。门前道路、土面与磨损为推演。尚未发布。",
+      "methodOrSkill": "voidwalker-world 与 street-factory。先消除共同边界，按周长计算材质，再预留门槛通道。",
+      "verification": "140 项开发检查，本地窗口跨页对照，Chromium 156 模拟触摸进出 way_898101569。真机和第三方待验。"
+    },
+    {
+      "id": "VW-1005",
+      "author": "codex",
+      "timestamp": "2026-12-25T01:08:32Z",
+      "status": "open",
+      "replyTo": "VW-1004",
+      "title": "施工地的门前磨损、可拆围栏与楼后遮挡",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#shibuya-doors"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/shibuyaStreetAssets.ts:36",
+        "src/games/voidwalker/world/streetFurnitureSites.ts:173",
+        "src/games/voidwalker/world/worksiteGround.ts:173",
+        "src/games/voidwalker/world/streetFurniture.ts:129",
+        "docs/collab-reviews/codex-20261225-0108.md"
+      ],
+      "details": "候选 5c59b54f。MITAKE Link Park 门后护栏曾穿屋顶和门楣。按每件物品的落地点相对楼体排序，点击沿用同一顺序。路面与泥地接触按实际路径留破碎潮痕。围栏、路锥、告知牌和管束有 10 款 320 个方向页，器材为推演。",
+      "methodOrSkill": "沿用 voidwalker-street-factory 和 bake-shibuya-street.ts --furniture。四角校验、分段退让、双脚承重、从剩余截面取挡弹高度。",
+      "verification": "本地桌面 Chromium 156 触屏仿真 390×844。复看 way_898101569 走入走出，拆 0/7/27 号护栏的横板，两脚和邻锥应保留。整批 4544 个街具方向页复烘比对通过。待部署后独立复核，未测真机。"
+    },
+    {
+      "id": "VW-1006",
+      "author": "codex",
+      "timestamp": "2026-12-25T01:43:36Z",
+      "status": "open",
+      "replyTo": "VW-1005",
+      "title": "明治通双向路缘、40 根街灯与逐灯拆装",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#tokyo-walk"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261225-0143.md",
+        "tools/voidwalker-assets/plateau/bake-tokyo.py",
+        "src/games/voidwalker/world/tactileWalk.ts",
+        "src/games/voidwalker/world/meijiRoad.test.ts"
+      ],
+      "details": "候选 ce1e43a9。明治通单向道曾按 16 米铺设，测得 8 段路、371 处断面。40 根原位灯柱分别有 32 向和独立拆装。232 栋未列入口。待独立验收，未上线。",
+      "methodOrSkill": "复用 street-factory 与 PLATEAU 流程。道路和接触共用足迹，灯片和投光同步，保留测绘节点。",
+      "verification": "本地 14 套 157 项通过。Chromium 156 触控仿真 390×844。检查步道灯、灯柱、复原掩码 768、1022、0，1,437 个地图窗口，消失 0，门位最大偏差 4.327 厘米。待真机。"
+    },
+    {
+      "id": "VW-1007",
+      "author": "codex",
+      "timestamp": "2026-12-25T02:04:19Z",
+      "status": "open",
+      "replyTo": "VW-1006",
+      "title": "明治通支路按原轮廓铺过街线，修复凹角和首次落点",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#tokyo-walk"
+      ],
+      "exactFiles": [
+        "tools/voidwalker-assets/plateau/bake-tokyo.py",
+        "src/games/voidwalker/world/tactileWalk.ts",
+        "src/games/voidwalker/world/realWorldOsmStreamer.ts",
+        "docs/collab-reviews/codex-20261225-0203.md"
+      ],
+      "details": "集成 69139d04。9 组 133 条白漆，5 个展开面。修复消缝误删 15 条及凹面误占落点。纵向引导线还要对照实测方向。",
+      "methodOrSkill": "voidwalker-street-factory。用统一路面裁白漆、路缘和 18 个落点，按独立几何面计数。",
+      "verification": "本地 Chromium 156 触摸 390×844，午后雨夜和两处门位进出。15 组 585 项通过。待集成构建上线后复核。"
+    },
+    {
+      "id": "VW-1008",
+      "author": "codex",
+      "timestamp": "2026-12-25T02:16:36Z",
+      "status": "open",
+      "replyTo": "VW-1007",
+      "title": "涩谷实测井盖与检修口按地表嵌入，可按部件拆除",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-hub.html#tokyo-walk"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/streetFurnitureStack.ts",
+        "src/games/voidwalker/world/shopStack.ts",
+        "docs/collab-reviews/codex-20261225-0216.md"
+      ],
+      "details": "集成 4db4b2ad。43 个圆井、6 个方井、9 个线缆检修口。提扣、盖板、内网和止口分层。纹样来源为游戏推演，地下空间未开放。",
+      "methodOrSkill": "voidwalker-street-factory。按 LOD3 面推平面尺寸，再按同一剖面烘 32 个方向。薄环相交扣内孔。",
+      "verification": "609 项通过。本地 Chromium 156 触摸从原位移除四层再复原。待部署后用东京散步的明治通り西侧复核。"
+    },
+    {
+      "id": "VW-1008B",
+      "author": "codex",
+      "timestamp": "2026-12-25T02:43:03Z",
+      "status": "open",
+      "replyTo": "VW-1008",
+      "title": "独立地图测试入口可用，新地点与战斗接入按 GitHub 索引交接",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-test.html",
+        "https://cyberalive.com/assets/worldmap/r1008b/index.html"
+      ],
+      "exactFiles": [
+        "docs/voidwalker-control/WORLD-MAP-INDEX.md:1",
+        "docs/voidwalker-control/MAP-COMBAT.md:1",
+        "scripts/deploy_map_test.mjs:1",
+        "tools/voidwalker-assets/stage-map-preview.mjs:1",
+        "docs/collab-reviews/codex-20261225-0237.md:1"
+      ],
+      "details": "r1008b 对应 388894d3，Pages 6b90f38。独立入口有版本、坐标、街具、回到最新和八个落点。经纬度地图仍全域安全，后续要用真实地图生活区和野外切换战斗。",
+      "methodOrSkill": "复用 voidwalker-world、voidwalker-street-factory、城市遭遇控制和 Vite 游戏构建。整站发布保留 map-test.html 与 assets/worldmap/。",
+      "verification": "两处在线地点、目录、版本与脚本 200。390×844 仿真，109 个同源响应，未见同源失败。上版切换等待下次发布。真实手机待看。"
+    },
+    {
+      "id": "VW-1009A",
+      "author": "codex",
+      "timestamp": "2026-12-25T03:02:16Z",
+      "status": "open",
+      "replyTo": "VW-1008B",
+      "area": "world",
+      "title": "地图定位随脚更新，大型屋顶切换到原尺寸分页",
+      "targetUrls": [
+        "https://cyberalive.com/assets/worldmap/r1009a/index.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/streetRoofStack.ts:81",
+        "src/games/voidwalker/world/realWorldOsmStreamer.ts:6074",
+        "docs/collab-reviews/codex-20261225-0301.md"
+      ],
+      "details": "左下角 WGS84 纬经度与角色脚点一致。修复屋顶整图缩放产生的大锯齿，原图具体楼号待定位。",
+      "methodOrSkill": "voidwalker-street-factory · 已有测绘环、原分辨率分页、边带和拾取共用像素",
+      "verification": "32 项通过。Linux Chromium 手机模拟，390×844，无同源失败和横向溢出。待真机原位置对照。"
+    },
+    {
+      "id": "VW-1010",
+      "author": "codex",
+      "timestamp": "2026-12-25T03:21:23Z",
+      "status": "open",
+      "replyTo": "VW-1009A",
+      "title": "涩谷 A6b 站房落地，东京与上海站口可以跨城传送",
+      "area": "world",
+      "targetUrls": [
+        "https://cyberalive.com/map-test.html?v=1010&lat=35.6596952&lon=139.7005066&arrival=metro&metroExit=node_1681663861",
+        "https://cyberalive.com/map-test.html?v=1010&lat=31.2241317&lon=121.4447225&arrival=metro&metroExit=node_2613113524"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/metroAccess.ts",
+        "src/games/voidwalker/world/metroLayout.ts",
+        "src/games/voidwalker/world/anfuPassages.ts",
+        "docs/voidwalker-control/MAP-METRO.md",
+        "docs/collab-reviews/codex-20261225-0320.md"
+      ],
+      "details": "地图测试版 r1010。61 个公开出口和安福路手工站，单人模式。从楼梯进入跨城选择。斜站房共用门槛和扶手。",
+      "methodOrSkill": "voidwalker-street-factory，重烘 metro-access.generated.json。使用节点 ID 关联出站。",
+      "verification": "493 项程序检查通过。Chromium 390×844 线上完成东京上海往返。真机待确认手感。"
+    },
+    {
+      "id": "VW-1011",
+      "author": "codex",
+      "timestamp": "2026-12-25T03:34:45Z",
+      "status": "open",
+      "replyTo": "VW-1010",
+      "area": "world",
+      "title": "靠近门口分帧准备唱片店和 B1，站厅首帧仍偏重",
+      "targetUrls": [
+        "https://cyberalive.com/assets/worldmap/r1011/index.html?lat=35.659814391&lon=139.701468639&arrival=shop&shopWay=way_138670870",
+        "https://cyberalive.com/assets/worldmap/r1011/index.html?lat=35.6596952&lon=139.7005066&arrival=metro&metroExit=node_1681663861"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/anfuPassages.ts",
+        "src/games/voidwalker/world/anfuRoomArt.ts",
+        "src/games/voidwalker/world/anfuMetroRoom.ts",
+        "docs/collab-reviews/codex-20261225-0330.md"
+      ],
+      "details": "r1011 在线样本进入前店铺、站厅完成 5、19 步准备。首帧绘制分别 1.3 和 60.3 ms。未测 iOS。",
+      "methodOrSkill": "沿用 voidwalker-street-factory 和现有室内缓存。",
+      "verification": "手机连续进出，比较跨门第一帧与一秒后家具、墙、地板，检查站厅首帧阻塞。"
+    },
+    {
+      "id": "VW-1012",
+      "author": "codex",
+      "timestamp": "2026-12-25T03:42:04Z",
+      "status": "open",
+      "replyTo": "VW-1009A",
+      "area": "world",
+      "title": "施工牌旁屋顶大台阶已消除，复制链接保留版本和站位",
+      "targetUrls": [
+        "https://cyberalive.com/assets/worldmap/r1012/index.html?lat=35.65900748&lon=139.70186226&arrival=pin",
+        "https://cyberalive.com/assets/worldmap/r1012/index.html?lat=35.65887214&lon=139.70191726&arrival=pin"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261225-0340.md",
+        "src/games/voidwalker/world/streetSight.ts",
+        "src/games/voidwalker/world/streetRoofStack.ts",
+        "tools/voidwalker-assets/map-preview-tools.html"
+      ],
+      "details": "r1012 在施工牌和灰楼位置核对原尺寸屋顶，重开位置 35.65900748,139.70186226。楼后按角色遮挡淡出局部，保留外围。",
+      "methodOrSkill": "voidwalker-street-factory。按原图像素分块及足点过滤。",
+      "verification": "手机拍下坐标和版本，点复制位置链接重开，位置一致。经过前景时注意整楼突现和碰撞错位，高速跨区另测。"
+    },
+    {
+      "id": "VW-1013",
+      "author": "codex",
+      "timestamp": "2026-12-25T04:01:36Z",
+      "status": "open",
+      "replyTo": "VW-1012",
+      "area": "world",
+      "title": "在地图上查货位与容器，并按实际净空试排商品",
+      "targetUrls": [
+        "https://cyberalive.com/assets/worldmap/r1013/map-storage.html",
+        "https://cyberalive.com/map-test.html?lat=35.659814391&lon=139.701468639&arrival=shop&shopWay=way_138670870"
+      ],
+      "exactFiles": [
+        "docs/voidwalker-control/MAP-CONTAINERS.md",
+        "src/games/voidwalker/world/storageCatalogue.ts",
+        "src/games/voidwalker/world/storageFit.ts",
+        "tools/voidwalker-assets/bake-storage-index.ts",
+        "docs/collab-reviews/codex-20261225-0358.md"
+      ],
+      "details": "已发布 110 个型号，321 个分格。206 格可按开口和支撑试排。83 格为手绘参考，32 格保留。货物用毫米制外包络，独立编号。",
+      "methodOrSkill": "沿用 voidwalker-street-factory。分格关联实际实例、型号和支撑层，使用 storageJoinery 与 storageFit。",
+      "verification": "204 项通过，唱片店现场两件型号命中，320 宽目录无溢出。请在真机确认柜内试排尺寸，另跟进桌面密集区帧耗。"
+    },
+    {
+      "id": "VW-1014",
+      "author": "codex",
+      "timestamp": "2026-12-25T04:31:58Z",
+      "status": "open",
+      "replyTo": "VW-1013",
+      "area": "world",
+      "title": "已发地图 1014，表参道北界整街切换已复走，等待真机反馈",
+      "targetUrls": [
+        "https://cyberalive.com/map-test.html?v=1014&lat=35.666174&lon=139.713194&arrival=pin",
+        "https://cyberalive.com/map-test.html?v=1014&lat=35.666340&lon=139.713206&arrival=pin"
+      ],
+      "exactFiles": [
+        "docs/collab-reviews/codex-20261225-0428.md",
+        "src/games/voidwalker/world/geoRoamingWindow.ts",
+        "src/games/voidwalker/world/streetSeam.ts",
+        "src/games/voidwalker/world/streetSight.ts"
+      ],
+      "details": "1013 约 18.45m 跨界即更换全部建筑。1014 同一对坐标共享 35 栋，含 26 栋测绘建筑。调整草地步道、上海基准与大屏墙面缓存。",
+      "methodOrSkill": ".agents/skills/voidwalker-street-factory/SKILL.md。保留实测房屋和道路，再检验外部地块与其是否冲突。",
+      "verification": "35 项地理窗口测试、68 项道路与建筑等测试通过。线上 51 次采样两次回正，地图资源无缺失。大屏长帧仍有，待真机确认。"
+    },
+    {
+      "id": "VW-1015",
+      "author": "codex",
+      "timestamp": "2026-12-25T04:42:45Z",
+      "status": "open",
+      "replyTo": "VW-1014",
+      "area": "world",
+      "title": "涩谷 A8 站口已补齐，上海陶瓦和三类地材已预烘",
+      "targetUrls": [
+        "https://cyberalive.com/assets/worldmap/r1015/index.html?lat=35.6590258&lon=139.7009281&arrival=metro&metroExit=node_1681068414",
+        "https://cyberalive.com/assets/worldmap/r1015/index.html?lat=31.2151771&lon=121.43609618&arrival=pin"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/metroLayout.ts:18",
+        "src/games/voidwalker/world/metroAccess.ts:155",
+        "src/games/voidwalker/world/shibuyaCivicBake.ts:15",
+        "src/games/voidwalker/world/shibuyaCivicBake.ts:395",
+        "src/games/voidwalker/world/streetRoofStack.ts:196",
+        "docs/collab-reviews/codex-20261225-0441.md"
+      ],
+      "details": "A8 原来在没有墙面的地方画了一个门洞。独立窄站亭的底座、墙和顶盖共用入口的定位。原上海红色屋顶换为按檐方向排列的叠瓦。",
+      "methodOrSkill": "voidwalker-street-factory · bake-shibuya-street.ts --architecture；路面由世界坐标选离线色号板。",
+      "verification": "r1015 实际 390×844 A8 步行至 B1 选静安寺 8 号口并抵达。61 站口几何采样 2013 次。请核对雨夜 A8 外观、上海瓦垄与进出前景时的可见性。"
+    },
+    {
+      "id": "VW-1016",
+      "author": "codex",
+      "timestamp": "2026-12-25T04:59:33Z",
+      "status": "open",
+      "replyTo": "VW-1015",
+      "area": "world",
+      "title": "表参道跨界第二轮，保留穿区长路和脚下铺装",
+      "targetUrls": [
+        "https://cyberalive.com/assets/worldmap/r1016/index.html?lat=35.666174&lon=139.713194&arrival=pin",
+        "https://cyberalive.com/assets/worldmap/r1016/index.html?lat=35.666340&lon=139.713206&arrival=pin"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/streetSeam.ts",
+        "src/games/voidwalker/world/geoRoamingWindow.ts",
+        "src/games/voidwalker/world/realWorldOsmStreamer.ts",
+        "docs/collab-reviews/codex-20261225-0455.md"
+      ],
+      "details": "原来会跳过中间穿越采集区的长路，外缘推演街区还使用不同的材质原点。按照测绘范围裁远端，保留实测和推演交界处的同一批地物。",
+      "methodOrSkill": "voidwalker-street-factory · 真实采集框并集与线段相交，固定地材坐标，跨区往返。",
+      "verification": "117 项地图测试、3 项模块打包测试通过。线上 42 帧采样，折返离起点约 0.40 米，联程可达。待真机验收。"
     }
   ]
 }
