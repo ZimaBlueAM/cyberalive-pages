@@ -160,8 +160,8 @@
       </footer>
     </div>
 
-    <script src="assets/voidwalker/alienSpriteStackMechs.js"></script>
-    <script src="assets/voidwalker/fallenCityMowingEngine.js"></script>
+    <script src="assets/voidwalker/alienSpriteStackMechs.js?v=20261225-mow2"></script>
+    <script src="assets/voidwalker/fallenCityMowingEngine.js?v=20261225-mow2"></script>
     <script>
       (() => {
         'use strict';
@@ -1038,27 +1038,36 @@
           const detailEl = document.getElementById('loading-detail');
           const t0 = performance.now();
           const makeCvs = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-          for (let i = 0; i < ALIEN.ALIEN_SPRITE_STACK_UNITS.length; i++) {
-            const u = ALIEN.ALIEN_SPRITE_STACK_UNITS[i];
-            detailEl.textContent = `预烘焙 ${u.code} ${u.nameCn} (${i + 1}/${ALIEN.ALIEN_SPRITE_STACK_UNITS.length})…`;
-            alienBanks.push(ALIEN.prebakeAlienUnitSpriteBank(u, makeCvs));
-          }
-          window.__VW_FALLEN_ARENA__.bakeMs = performance.now() - t0;
-
-          detailEl.textContent = '解码主角 #597 绯丝实装图集…';
           try {
-            const [tRes, aRes] = await Promise.all([
-              fetch('assets/voidwalker/v2/town_597_v2.vwa'),
-              fetch('assets/voidwalker/v2/action_597_v2.vwa'),
-            ]);
-            if (tRes.ok) heroTownAtlas = decodeVwa(new Uint8Array(await tRes.arrayBuffer()));
-            if (aRes.ok) heroActionAtlas = decodeVwa(new Uint8Array(await aRes.arrayBuffer()));
-          } catch {}
+            if (typeof ALIEN.prebakeAlienUnitSpriteBank !== 'function') {
+              throw new Error('alienSpriteStackMechs.js 缓存过期，请刷新页面 (missing prebakeAlienUnitSpriteBank)');
+            }
+            for (let i = 0; i < ALIEN.ALIEN_SPRITE_STACK_UNITS.length; i++) {
+              const u = ALIEN.ALIEN_SPRITE_STACK_UNITS[i];
+              detailEl.textContent = `预烘焙 ${u.code} ${u.nameCn} (${i + 1}/${ALIEN.ALIEN_SPRITE_STACK_UNITS.length})…`;
+              await new Promise((r) => setTimeout(r, 0));
+              alienBanks.push(ALIEN.prebakeAlienUnitSpriteBank(u, makeCvs));
+            }
+            window.__VW_FALLEN_ARENA__.bakeMs = performance.now() - t0;
 
-          document.getElementById('loading-banner').classList.add('hidden');
-          window.__VW_FALLEN_ARENA__.ready = true;
-          syncAiBtn();
-          requestAnimationFrame(tick);
+            detailEl.textContent = '解码主角 #597 绯丝实装图集…';
+            try {
+              const [tRes, aRes] = await Promise.all([
+                fetch('assets/voidwalker/v2/town_597_v2.vwa'),
+                fetch('assets/voidwalker/v2/action_597_v2.vwa'),
+              ]);
+              if (tRes.ok) heroTownAtlas = decodeVwa(new Uint8Array(await tRes.arrayBuffer()));
+              if (aRes.ok) heroActionAtlas = decodeVwa(new Uint8Array(await aRes.arrayBuffer()));
+            } catch {}
+
+            document.getElementById('loading-banner').classList.add('hidden');
+            window.__VW_FALLEN_ARENA__.ready = true;
+            syncAiBtn();
+            requestAnimationFrame(tick);
+          } catch (err) {
+            detailEl.textContent = `初始化失败：${err && err.message ? err.message : String(err)}`;
+            console.error('[fallen-arena boot]', err);
+          }
         }
 
         void boot();
