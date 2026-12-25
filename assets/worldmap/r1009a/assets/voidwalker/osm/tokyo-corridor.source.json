@@ -1,0 +1,146 @@
+{
+  "metadata": "/assets/voidwalker/osm/tokyo-corridor.source.json",
+  "data": "/assets/voidwalker/osm/tokyo-corridor.json",
+  "sources": [
+    {
+      "name": "aoyama",
+      "box": [
+        139.70178,
+        35.66083,
+        139.7116,
+        35.6652
+      ],
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=139.70178,35.66083,139.71160,35.66520",
+      "sha256": "402346bce9adedd09bc0f4bcf98816dec9e1f6df92c56928eda2a28266d47050",
+      "count": 8568
+    },
+    {
+      "name": "aoyamaSouth",
+      "box": [
+        139.70285,
+        35.65792,
+        139.70795,
+        35.66084
+      ],
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=139.70285,35.65792,139.70795,35.66084",
+      "sha256": "a595c5385317ed3bce508602f17d2ebb29ee3fb734b1fe77a96f816e78ba5e90",
+      "count": 3716
+    },
+    {
+      "name": "omotesando",
+      "box": [
+        139.711,
+        35.6641,
+        139.7134,
+        35.6662
+      ],
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=139.7110,35.6641,139.7134,35.6662",
+      "sha256": "ab2f2258bd9cc0bebaef7c9997191a4d90fad057c1bfea3756cd15749c41d347",
+      "count": 1622
+    },
+    {
+      "name": "aoyamaEast",
+      "box": [
+        139.71159,
+        35.66205,
+        139.7134,
+        35.66411
+      ],
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=139.71159,35.66205,139.71340,35.66411",
+      "sha256": "0eaa6b7a19f698c577c5e996bcecd76a014776d97ae6a6040d585c7b81768605",
+      "count": 791
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "copyright": "https://www.openstreetmap.org/copyright",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "licenseName": "Open Database License (ODbL) 1.0",
+  "anchors": [
+    {
+      "path": "/assets/voidwalker/osm/shibuya-walk.json",
+      "metadata": "/assets/voidwalker/osm/shibuya-walk.source.json",
+      "sha256": "779788a3dcb8f754faedf340c1f66b9162567b0abb02b3e20bea2bef900fc603"
+    },
+    {
+      "path": "/assets/voidwalker/osm/tokyo_omotesando.json",
+      "metadata": "/assets/voidwalker/osm/tokyo_omotesando.source.json",
+      "sha256": "7799fdd562b1157c4f0100c82b6c411513f20f4114576c03df8522919236c652",
+      "legacyReceiptUnverified": "6d5f734ca65677b8ff944ef957ab13ebd2edb5a13d0e60832c2b95e41299d28a"
+    }
+  ],
+  "buildingSurvey": {
+    "source": "Project PLATEAU 2025 · Shibuya & Minato · processed building dimensions",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "evidence": "/assets/voidwalker/osm/tokyo-heights.json",
+    "sha256": "8a3124ea50db9189eb78f809173326447e6545d622ed1f698e8b65635889b527",
+    "ids": 463,
+    "sourceData": [
+      "https://www.geospatial.jp/ckan/dataset/plateau-13113-shibuya-ku-2025",
+      "https://www.geospatial.jp/ckan/dataset/plateau-13103-minato-ku-2025"
+    ]
+  },
+  "measuredLights": {
+    "source": "MLIT Project PLATEAU 2025 · Shibuya & Minato · processed LOD1 street envelopes",
+    "evidence": "/assets/voidwalker/osm/tokyo-street.json",
+    "sha256": "fb321ef283ae32b00a7c0b30103f14d7e47ba6012765d7b1ffc65ef65f471272",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "raw": 3780,
+    "features": 1939,
+    "masts": 40,
+    "unpaired": 4
+  },
+  "measuredUtilities": {
+    "source": "MLIT Project PLATEAU 2025 · Shibuya · processed LOD3 castings",
+    "evidence": "/assets/voidwalker/osm/tokyo-utility.json",
+    "sha256": "5d897bd54f1223213f6f160894130e0c326fef7a15d39135e1b8f8391c48b901",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "round": 43,
+    "hatch": 6,
+    "cable": 9
+  },
+  "measuredSections": {
+    "source": "MLIT Project PLATEAU 2025 · Shibuya · processed LOD3 transport",
+    "evidence": "/assets/voidwalker/osm/tokyo-sections.json",
+    "sha256": "81591bf6f6fc8a3e85049b6f741ed5e33903092d3eb4c9d926d465c27809bfbe",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "ways": 8,
+    "observations": 371
+  },
+  "roadPaint": {
+    "source": "2025 · MLIT Project PLATEAU · Shibuya LOD3 crossings",
+    "evidence": "/assets/voidwalker/osm/tokyo-markings.json",
+    "sha256": "839cc209981bbfc9eb3a7affba9c1ad69c3b24a240f045ee013f3a02dbf22b9b",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "crossings": 9,
+    "mapped": 6,
+    "marks": 133,
+    "junctions": 5,
+    "excluded": 5
+  },
+  "sha256": "e6c8ebe10881b6d27655592d1480bd47e69727557727f94a891b8eac5338a403",
+  "sourceElements": 13721,
+  "tool": "tools/voidwalker-assets/bake-shibuya-walk.ts",
+  "description": "This derived database is available under ODbL 1.0 independently of the game. Retain WGS84 way geometry, surface-level buildings and roads, and original amenity-node levels and access. Amenity nodes are observations, not all entrances. Exclude indoor paths, bridges and raised structures. No personal account metadata. Core buildings and road profiles take precedence. For a road that leaves and re-enters, retain the intervening vertices. Newly inferred facades, heights, pavement and access are designs.",
+  "profiles": {
+    "rules": "tokyoRoadSection. Keep pinned dimensions and centre lines. Use tagged side, lanes, width, one-way and numeric speed. estimatedWidth is a design guess in metres. Pavement depths are inferred.",
+    "measured": 5,
+    "inferred": 212,
+    "oneWay": 236,
+    "speed": 70,
+    "oneSide": 3
+  },
+  "classification": {
+    "buildings": 1573,
+    "coreBuildings": 520,
+    "roads": 827,
+    "coreRoads": 495,
+    "extendedCoreRoads": 14,
+    "worksites": 12,
+    "parks": 20,
+    "water": 1,
+    "namedPois": 614,
+    "placeNodes": 1521,
+    "entranceNodes": 26,
+    "crossingWays": 123
+  }
+}
