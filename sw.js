@@ -1,5 +1,5 @@
-const CACHE_VERSION = '20261225090714';
-const SHELL_CACHE = 'voidwalker-shell-20261225090714';
+const CACHE_VERSION = '20261225094635';
+const SHELL_CACHE = 'voidwalker-shell-20261225094635';
 const MEDIA_CACHE = 'voidwalker-media-v4';
 const STALE_PRUNE_DEBOUNCE_MS = 12000;
 const latestVersionByPath = new Map();
