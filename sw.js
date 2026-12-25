@@ -1,6 +1,6 @@
-const CACHE_VERSION = '20261225021210';
-const SHELL_CACHE = 'voidwalker-shell-20261225021210';
-const MEDIA_CACHE = 'voidwalker-media-v3';
+const CACHE_VERSION = '20261225031932';
+const SHELL_CACHE = 'voidwalker-shell-20261225031932';
+const MEDIA_CACHE = 'voidwalker-media-v4';
 const STALE_PRUNE_DEBOUNCE_MS = 12000;
 const latestVersionByPath = new Map();
 let stalePruneTimer = null;
@@ -177,14 +177,18 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname === '/sw.js') {
-    event.respondWith(fetch(new Request(req, { cache: 'no-store' })));
+  if (url.pathname === '/sw.js' || url.pathname === '/combat-preview.html' || url.pathname === '/action-lab.html') {
+    event.respondWith(
+      fetch(new Request(req, { cache: 'no-store' })).catch(async () => {
+        const cached = await caches.match(req);
+        return cached || offlineResponse();
+      })
+    );
     return;
   }
 
-  // Content-hashed pixel atlases, portraits, manifests, rigs & V2 .vwa ('?v=<sha12>') + unversioned V2 .vwa:
-  // Lock-free Runtime Cache-First with zero initial precache bloat and instant offline playback.
-  // Stale '?v=' versions are swept asynchronously via debounced background batch pruning.
+  // Content-hashed pixel atlases, portraits, manifests, rigs & V2 .vwa ('?v=<sha12>'):
+  // Exact-version Cache-First when '?v=' is present; unversioned assets use Network-First so re-baked .vwa packs NEVER get stuck!
   if (url.pathname.startsWith('/assets/voidwalker/') || url.pathname.startsWith('/icons/')) {
     let bgWrite = null;
     const responsePromise = caches.open(MEDIA_CACHE).then(async (cache) => {
@@ -209,26 +213,7 @@ self.addEventListener('fetch', (event) => {
           return offlineResponse();
         }
       }
-      // On-demand V2 Overwatch '.vwa' binary atlases (unversioned requests):
-      // Runtime Cache-First (zero initial precache bloat, instant repeat & offline playback).
-      if (url.pathname.startsWith('/assets/voidwalker/v2/') && url.pathname.endsWith('.vwa')) {
-        const hit = (await cache.match(req)) || (await cache.match(req, { ignoreSearch: true }));
-        if (hit) return hit;
-        try {
-          const res = await fetch(req);
-          const ct = (res.headers.get('content-type') || '').toLowerCase();
-          if (res && res.ok && !ct.includes('text/html')) {
-            const copy = res.clone();
-            bgWrite = cache.put(req, copy).catch(() => {});
-          }
-          return res;
-        } catch {
-          const fallback = await cache.match(req, { ignoreSearch: true });
-          if (fallback) return fallback;
-          return offlineResponse();
-        }
-      }
-      // Unversioned fallback (icons / unversioned manifests): Network-First so updates never serve stale half-pairs
+      // Unversioned fallback (including any unversioned .vwa / icons / manifests): Network-First so updates never serve stale binaries
       try {
         const res = await fetch(req);
         const ct = (res.headers.get('content-type') || '').toLowerCase();
