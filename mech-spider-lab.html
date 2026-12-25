@@ -388,8 +388,8 @@
     <div class="shell">
       <header class="topbar">
         <div class="brand">
-          <h1>⚔ Voidwalker · 全 7 位机械女皇 Boss 分体解体 × 地面波纹弹幕 & 翻滚试炼台</h1>
-          <div class="sub">Boss #6「巨掌圣囚·青玉金骨浮空魔手」(12件分体) + 全 7 Boss 大量分体部件与茶杯头/渎神式地面波纹粒子 · 18 款 32 向圆润像素离线烘焙</div>
+          <h1>⚔ Voidwalker · 全 7 位机械女皇 Boss 2:1 等距快慢刀 × 飞刺炸弹回旋刃试炼台</h1>
+          <div class="sub">高空悬停假动作 → 死停白金十字闪光 → 三阶加速劈落 · 3D飞刺绊线/大小炸弹/回旋刃（砍80%套圈 · 0竖柱） · 18款32向离线烘焙</div>
         </div>
         <div class="nav-links">
           <button class="btn ok active" id="btn-backend-prebaked" type="button">📱 上线态·32向烘焙 2D (iOS)</button>
@@ -413,20 +413,20 @@
             <h2 id="stage-title">MECH-RELICHAND-18 巨掌圣囚·青玉金骨浮空魔手</h2>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button class="btn active" id="btn-mode-showcase" type="button">🔍 单体 32向 & 部位破坏</button>
-              <button class="btn warn" id="btn-mode-trial" type="button">🤸 Boss 翻滚躲避试炼</button>
+              <button class="btn warn" id="btn-mode-trial" type="button">🤸 Boss 快慢刀翻滚试炼</button>
               <button class="btn" id="btn-mode-swarm" type="button">⚔ 18型混编 100 怪压测</button>
             </div>
           </div>
 
           <!-- Showcase Controls -->
           <div class="toolbar" id="bar-showcase">
-            <button class="btn ok active" id="btn-auto-demo" type="button">⚡ 自动演示分体与波纹</button>
+            <button class="btn ok active" id="btn-auto-demo" type="button">⚡ 自动演示分体与快慢刀</button>
             <button class="btn active" id="btn-walk" type="button">🚶 实走步态/浮空巡游</button>
             <button class="btn" id="btn-orbit" type="button">↻ 360° 自动转台 (32向)</button>
             <button class="btn warn" id="btn-explode" type="button">💥 Dotta 拆件爆炸图</button>
             <button class="btn active" id="btn-ruler" type="button">📏 1.72m 标尺</button>
             <button class="btn" id="btn-zoom" type="button">🔍 整数缩放 2×</button>
-            <button class="btn active" id="btn-fx" type="button">✨ 地面波纹弹幕: 开</button>
+            <button class="btn active" id="btn-fx" type="button">✨ 等距攻势特效: 开</button>
             <button class="btn ok" id="btn-reset-unit" type="button">↺ 完整重置</button>
           </div>
 
@@ -434,9 +434,9 @@
           <div class="toolbar hidden" id="bar-trial">
             <button class="btn ok active" id="btn-trial-ai" type="button">🤖 AI 自动翻滚演示: 开</button>
             <button class="btn warn" id="btn-trial-roll" type="button">🤸 翻滚闪避 (Space / Shift)</button>
-            <button class="btn" id="btn-trial-next-skill" type="button">⚡ 立刻释放 Boss 分体波纹连招</button>
+            <button class="btn" id="btn-trial-next-skill" type="button">⚡ 切换 Boss 创意快慢连招</button>
             <button class="btn ok" id="btn-trial-reset" type="button">↺ 重置试炼统计</button>
-            <span class="pill accent" id="pill-trial-stats">翻滚 0 · 极限无敌 0 · 受击 0</span>
+            <span class="pill accent" id="pill-trial-stats">HP 100/100 · 待机 · 破快 0 / 破慢 0</span>
           </div>
 
           <!-- Modular Real Female Beauty Upper-Body Swapper (Plug-in Expression Layer on Sprite-Stacked Mechanical Base) -->
@@ -464,11 +464,11 @@
             <canvas id="fx-canvas"></canvas>
             <div class="stage-hud-tl">
               <div class="hud-chip" id="hud-line-1">按需加载大型机械女皇 Boss 离线 32 向图集…</div>
-              <div class="hud-chip" id="hud-line-2">拖拽画布 360° 检验 32 向丝滑旋转 · 自动演示分体部件与茶杯头/渎神式地面波纹（可一键切换纯净白模或进入翻滚试炼）</div>
+              <div class="hud-chip" id="hud-line-2">拖拽画布 360° 检验 32 向丝滑旋转 · 自动演示分体解体与 2:1 等距快慢刀（支持一键进入翻滚试炼）</div>
             </div>
             <div class="stage-hud-bl">
               <div class="hud-chip" id="hud-foot-lock">状态初始化中…</div>
-              <div class="hud-chip" id="hud-reuse">32向圆润像素离线烘焙 + 5–15件分体解体 + 缺口波环/多米诺祷柱/纵横地裂网 · 0px 黑边</div>
+              <div class="hud-chip" id="hud-reuse">纯 2:1 等距透视（0 竖柱/砍 80% 套圈）· 高空悬停假动作 → 白金十字闪光 → 三阶加速爆发 · 0px 黑边</div>
             </div>
             <button class="touch-roll-btn hidden" id="btn-touch-roll" type="button">🤸 翻滚 ROLL</button>
             <div class="loading-overlay" id="loading-overlay">
@@ -496,8 +496,8 @@
                   <div class="v" id="stat-core-sensor">背甲护核 · ±2° 精准</div>
                 </div>
                 <div class="stat-box">
-                  <div class="k">护盾状态 / 支撑图断件</div>
-                  <div class="v" id="stat-shield-cascade">断件 0</div>
+                  <div class="k">快慢刀节拍 / 在场弹药</div>
+                  <div class="v" id="stat-shield-cascade">待机</div>
                 </div>
                 <div class="stat-box">
                   <div class="k">当前 32向图集包体 / 解码</div>
@@ -506,7 +506,7 @@
               </div>
 
               <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px;">
-                手动触发分体部件飞出与地面波纹连招（对应部件被毁后自动禁用）
+                手动触发分体部件飞出与 2:1 等距快慢连招（对应部件被毁后自动禁用）
               </div>
               <div class="skill-row" id="skill-buttons"></div>
 
@@ -520,11 +520,11 @@
           <div class="card">
             <div class="card-hd">
               <h2>当前版本说明 & 诚实口径</h2>
-              <span class="pill ok">零穿模全环分层 · 血肉融接 · 快慢刀高伤</span>
+              <span class="pill ok">纯 2:1 等距 · 物理快慢刀 · 飞刺炸弹回旋刃</span>
             </div>
             <div class="panel-body">
               <div class="honest-note">
-                <strong>全 18 款零穿模全环分层 × 32 向裸躯血肉机械浑然一体 × 全 7 位 Boss 快慢刀高伤试炼：</strong>所有圆环与人形槽均经相机平面前后分层与深度钳制（杜绝任何圆环穿胸）；全部 7 位 Boss 均配备<strong>快刀突袭（28伤）× 慢刀蓄力闪光斩（44–48伤）</strong>规律连招，完美翻滚立即回复翻滚体能！<strong>桌面/无头数据不替代真机 iPhone 实测签收。</strong>
+                <strong>纯 2:1 等距透视 × 艾尔登法环物理快慢刀 × 飞刺/炸弹/回旋刃升级：</strong>全数清除垂直屏幕立柱与竖向条带，削减 ~80% 重复套圈；改为<strong>脱体小微爆（28伤）× 悬停假动作→白金十字闪光→三阶加速巨型陨爆（52–54伤）× 35° 斜插飞刺绊线网 × 脱体回旋刃</strong>，翻滚无敌帧收紧至 0.24s（看十字闪光再滚！）。<strong>桌面/无头数据不替代真机 iPhone 实测签收。</strong>
               </div>
               <div class="log-box" id="event-log">[初始化] 准备按需加载 32 向圆润像素机械底座离线图集…</div>
             </div>
@@ -533,7 +533,7 @@
       </main>
     </div>
 
-    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m18"></script>
+    <script src="assets/voidwalker/mechMonsterLab.js?v=20261225-m19"></script>
     <script>
       (() => {
         'use strict';
@@ -543,7 +543,7 @@
           return;
         }
 
-        const ASSET_VER = '20261225-m18';
+        const ASSET_VER = '20261225-m19';
         const ALL_BLUEPRINTS = LAB.MECH_MONSTER_BLUEPRINTS;
         const CATEGORY_LIST = LAB.MECH_ATTACK_CATEGORY_LIST;
         const CAT_MAP = new Map(CATEGORY_LIST.map((c) => [c.id, c]));
@@ -591,7 +591,7 @@
         let showRuler = true;
         let zoomShowcase = window.innerWidth < 560 ? 1 : 2;
         document.getElementById('btn-zoom').textContent = `🔍 整数缩放 ${zoomShowcase}×`;
-        document.getElementById('btn-fx').textContent = showFx ? '✨ 地面波纹弹幕: 开' : '🎨 纯净白模 (波纹关)';
+        document.getElementById('btn-fx').textContent = showFx ? '✨ 等距攻势特效: 开' : '🎨 纯净白模 (特效关)';
         document.getElementById('btn-fx').classList.toggle('active', showFx);
         let cameraYawRad = 0;
         let hoveredPartId = null;
@@ -616,6 +616,7 @@
         window.addEventListener('keyup', (e) => { keysDown.delete(e.code); });
 
         function getShowcaseCamY() {
+          if (mode === 'trial') return 0.45;
           if (mode !== 'showcase') return 0;
           const m = sim.monsters[0];
           if (!m) return -0.25;
@@ -1081,16 +1082,28 @@
 
           if (!m) return;
           const gp = tel.groundPatterns;
+          const hud2El = document.getElementById('hud-line-2');
           if (mode === 'trial') {
             const trialEl = document.getElementById('pill-trial-stats');
             if (trialEl) {
-              trialEl.textContent = `HP ${gp.hp}/${gp.maxHp} · ${gp.currentCadenceLabel} · 翻滚 ${gp.totalRolls} · 破快 ${gp.fastDodges} / 破慢 ${gp.delayedDodges} · 阵亡 ${gp.deaths}`;
+              trialEl.textContent = `HP ${gp.hp}/${gp.maxHp} · ${gp.currentCadenceLabel} · 破快 ${gp.fastDodges} / 破慢 ${gp.delayedDodges} · 阵亡 ${gp.deaths}`;
             }
             const aiBtn = document.getElementById('btn-trial-ai');
             if (aiBtn) {
               aiBtn.textContent = gp.autoAiEnabled ? '🤖 AI 自动翻滚演示: 开' : '🎮 玩家手动操控 (WASD+空格)';
               aiBtn.classList.toggle('active', gp.autoAiEnabled);
             }
+            if (hud2El) {
+              const beatText = gp.rhythmBeatStripCn
+                ? `节拍规律：${gp.rhythmBeatStripCn}  （WASD移动 + Space/Shift 翻滚 · 0.24s 无敌帧看闪光再滚！）`
+                : 'WASD/方向键移动 + Space/Shift 翻滚（手机拖拽 + 右下角翻滚键）· 看到白金十字闪光再滚！';
+              hud2El.textContent = beatText;
+              hud2El.style.borderColor = gp.glintActiveNow ? '#ffe892' : 'rgba(90, 122, 180, 0.45)';
+              hud2El.style.color = gp.glintActiveNow ? '#fff6d6' : '#dce7fc';
+            }
+          } else if (hud2El) {
+            hud2El.style.borderColor = 'rgba(90, 122, 180, 0.45)';
+            hud2El.style.color = '#dce7fc';
           }
           const cat = CAT_MAP.get(m.blueprint.attackCategory);
           document.getElementById('pill-unit-hp').textContent = m.alive ? `HP ${m.totalHp}/${m.maxTotalHp}` : '已解体 (点击重置)';
@@ -1099,14 +1112,14 @@
           document.getElementById('stat-core-sensor').textContent =
             `${m.coreExposed ? '核心暴露(1.8×)' : '护甲护核'} · ${m.sensorDegraded ? '传感器毁(±32°飘)' : '±2°精准'}`;
           document.getElementById('stat-shield-cascade').textContent =
-            `${gp.currentCadenceLabel} · 环${gp.activeRings} 柱${gp.activePillars} 带${gp.activeLanes}`;
+            `${gp.currentCadenceLabel} · 💣${gp.activeBombs} 🌵${gp.activeSpikes} ⚡${gp.activeTethers} 🪃${gp.activeBoomerangs}`;
 
           let maxDrift = 0;
           for (const leg of m.legs) if (leg.plantedDriftPx > maxDrift) maxDrift = leg.plantedDriftPx;
           const bustMeta = beautyBustCatalog.find((b) => b.bustId === activeBustId);
           document.getElementById('hud-foot-lock').textContent =
             mode === 'trial'
-              ? `🤸 快慢刀试炼 · HP ${gp.hp}/${gp.maxHp} · 破快刀 ${gp.fastDodges} / 破慢刀 ${gp.delayedDodges} · 波环 ${gp.activeRings} / 祷柱 ${gp.activePillars} / 地裂带 ${gp.activeLanes} / 粒子 ${gp.activeParticles}`
+              ? `🤸 快慢刀试炼 · HP ${gp.hp}/${gp.maxHp} · 破快 ${gp.fastDodges} / 破慢 ${gp.delayedDodges} · 💣炸弹 ${gp.activeBombs} / 🌵钉刺 ${gp.activeSpikes} / ⚡绊线 ${gp.activeTethers} / 🪃回旋刃 ${gp.activeBoomerangs} / 粒子 ${gp.activeParticles}`
               : m.blueprint.beautyGraft
                 ? `机械本体 ${m.parts.length}件${m.legs.length > 0 ? ` · ${m.legs.length}足零滑步 ${maxDrift.toFixed(2)}px` : ''} + 血肉融接: ${activeBustId === 'none' ? '纯机械底座' : (bustMeta ? bustMeta.labelCn : activeBustId)} · 攻态: ${m.skillPhase}`
                 : m.legs.length > 0
@@ -1116,8 +1129,8 @@
           const deg = Math.round((((cameraYawRad * 180) / Math.PI) % 360 + 360) % 360);
           document.getElementById('hud-line-1').textContent =
             mode === 'trial'
-              ? `🤸 快慢刀高伤试炼 · ${m.blueprint.code} ${m.blueprint.nameCn} · ${gp.currentCadenceLabel}（快刀28伤 / 慢刀闪光斩46伤 · 完美翻滚回体）`
-              : `${m.blueprint.code} ${m.blueprint.nameCn} [${cat ? cat.labelCn : ''}] · ${m.blueprint.attackSummaryCn} · 视角 ${deg}°`;
+              ? `🤸 ${m.blueprint.code} ${m.blueprint.nameCn} · ${gp.activePatternTitleCn || '等待出招'} · ${gp.currentCadenceLabel}`
+              : `${m.blueprint.code} ${m.blueprint.nameCn} [${cat ? cat.labelCn : ''}] · ${gp.activePatternTitleCn || m.blueprint.attackSummaryCn} · 视角 ${deg}°`;
         }
 
         // Helper: project world meters with optional Showcase camera orbit & tall-Boss vertical offset
@@ -1127,18 +1140,20 @@
           return sim.projectMetersToScreen(rx, ry, wz, 0, getShowcaseCamY(), W, H, zoom);
         }
 
-        // Clean, crisp, readable placeholder VFX renderer covering ALL 5 POE attack categories!
+        // Clean, crisp, readable placeholder VFX renderer covering non-Boss POE attack categories!
         function drawPoeAttackPlaceholders(W, H, zoom, cosCam, sinCam) {
           fxCtx.clearRect(0, 0, W, H);
           fxCtx.imageSmoothingEnabled = false;
           const pxPerM = LAB.PX_PER_METER * zoom;
           const iso = LAB.ISO_Y_SQUASH;
 
-          // 1. Beams / Telegraphs / Melee Arcs / Charge Lanes / Expanding Sonic & Seismic Rings
+          // 1. Beams / Telegraphs / Melee Arcs / Charge Lanes / Expanding Sonic & Seismic Rings (non-Boss units only!)
           for (const b of sim.beams) {
             if (!b.active) continue;
-            // Boss disassembly shapes (`detached_clap`, `dual_danmaku_spiral`, `donut_ring`) are rendered
-            // cleanly on the dedicated 2-layer Cuphead/Blasphemous isometric ground ripple engine!
+            // ALL 7 Boss units render 100% of their 2:1 isometric Fast-Slow bombs, spikes, tethers & boomerangs
+            // exclusively via `sim.groundPatterns` (ZERO legacy vertical beams or overlapping placeholder boxes!).
+            const ownerM = sim.monsters.find((mm) => mm.uid === b.ownerUid);
+            if (ownerM && ownerM.blueprint.tier === 'boss') continue;
             if (b.shape === 'detached_clap' || b.shape === 'dual_danmaku_spiral' || b.shape === 'donut_ring') continue;
             const sp = projWorld(b.srcX, b.srcY, b.srcZ, W, H, zoom, cosCam, sinCam);
             const gndSrc = projWorld(b.srcX, b.srcY, 0, W, H, zoom, cosCam, sinCam);
@@ -1615,26 +1630,30 @@
           bgCtx.save();
           if (shakeX !== 0 || shakeY !== 0) bgCtx.translate(shakeX, shakeY);
 
-          // Pure 2:1 isometric fallen-urban test floor grid (`Y/X = 0.50`, `1.72m = 112px`) — single batched stroke!
-          const stepPx = Math.round(LAB.PX_PER_METER * zoom);
-          bgCtx.strokeStyle = 'rgba(62, 86, 134, 0.34)';
-          bgCtx.lineWidth = 1;
-          bgCtx.beginPath();
-          for (let gx = -12; gx <= 12; gx++) {
-            const x = Math.round(halfW + gx * stepPx);
-            if (x < 0 || x > W) continue;
-            bgCtx.moveTo(x, 0); bgCtx.lineTo(x, H);
-          }
-          for (let gy = -16; gy <= 16; gy++) {
-            const y = Math.round(originGnd.sy + gy * stepPx * LAB.ISO_Y_SQUASH);
-            if (y < 0 || y > H) continue;
-            bgCtx.moveTo(0, y); bgCtx.lineTo(W, y);
-          }
-          bgCtx.stroke();
-
           const cosCam = mode === 'showcase' ? Math.cos(cameraYawRad) : 1;
           const sinCam = mode === 'showcase' ? Math.sin(cameraYawRad) : 0;
           const projFn = (wx, wy, wz) => projWorld(wx, wy, wz, W, H, zoom, cosCam, sinCam);
+
+          // Pure 2:1 isometric fallen-urban diamond tile grid (`±26.565°`, `Y/X = 0.50`, `1.72m = 112px`) — single batched stroke!
+          const gridHalf = mode === 'swarm' ? 14 : 9;
+          const tileStep = 1.25;
+          bgCtx.strokeStyle = 'rgba(66, 94, 146, 0.34)';
+          bgCtx.lineWidth = 1;
+          bgCtx.beginPath();
+          for (let k = -gridHalf; k <= gridHalf; k++) {
+            const d = k * tileStep;
+            // Family A: world diagonal (+1, +1) -> exact +26.565° (2:1 isometric axis!)
+            const a0 = projFn(-gridHalf * tileStep + d * 0.5, -gridHalf * tileStep - d * 0.5, 0);
+            const a1 = projFn(gridHalf * tileStep + d * 0.5, gridHalf * tileStep - d * 0.5, 0);
+            bgCtx.moveTo(Math.round(a0.sx), Math.round(a0.sy));
+            bgCtx.lineTo(Math.round(a1.sx), Math.round(a1.sy));
+            // Family B: world diagonal (+1, -1) -> exact -26.565° (2:1 isometric axis!)
+            const b0 = projFn(-gridHalf * tileStep + d * 0.5, gridHalf * tileStep + d * 0.5, 0);
+            const b1 = projFn(gridHalf * tileStep + d * 0.5, -gridHalf * tileStep + d * 0.5, 0);
+            bgCtx.moveTo(Math.round(b0.sx), Math.round(b0.sy));
+            bgCtx.lineTo(Math.round(b1.sx), Math.round(b1.sy));
+          }
+          bgCtx.stroke();
 
           // Circular 5.4m Boss Roll-Dodge Trial Arena Boundary Ring
           if (mode === 'trial') {
@@ -1761,7 +1780,7 @@
             const m = sim.monsters[0];
             const cat = CAT_MAP.get(m.blueprint.attackCategory);
             if (mode === 'trial') {
-              sim.groundPatterns.resetPlayer(0, 3.25, true);
+              sim.groundPatterns.resetPlayer(0, 2.65, true);
               // Immediately launch Boss's signature disassembly ground wave pattern so trial starts alive!
               const firstSk = m.blueprint.skills[0];
               if (firstSk) sim.triggerSkill(m, firstSk.skillId, sim.groundPatterns.player.x, sim.groundPatterns.player.y);
@@ -1848,7 +1867,7 @@
           }
         });
         document.getElementById('btn-trial-reset').addEventListener('click', () => {
-          sim.groundPatterns.resetPlayer(0, 3.25, sim.groundPatterns.player.autoAiEnabled);
+          sim.groundPatterns.resetPlayer(0, 2.65, sim.groundPatterns.player.autoAiEnabled);
           pushLog('↺ 已重置 Boss 翻滚试炼统计');
         });
         document.getElementById('btn-auto-demo').addEventListener('click', (e) => {
@@ -1881,7 +1900,7 @@
         });
         document.getElementById('btn-fx').addEventListener('click', (e) => {
           showFx = !showFx;
-          e.currentTarget.textContent = showFx ? '✨ 地面波纹弹幕: 开' : '🎨 纯净白模 (波纹关)';
+          e.currentTarget.textContent = showFx ? '✨ 等距攻势特效: 开' : '🎨 纯净白模 (特效关)';
           e.currentTarget.classList.toggle('active', showFx);
           if (!showFx && mode !== 'trial') fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
         });
@@ -2053,7 +2072,7 @@
           setCategory(cat) { activeCategory = cat; renderRosterUI(); },
           setShowFx(v) {
             showFx = Boolean(v);
-            document.getElementById('btn-fx').textContent = showFx ? '✨ 地面波纹弹幕: 开' : '🎨 纯净白模 (波纹关)';
+            document.getElementById('btn-fx').textContent = showFx ? '✨ 等距攻势特效: 开' : '🎨 纯净白模 (特效关)';
             document.getElementById('btn-fx').classList.toggle('active', showFx);
             if (!showFx && mode !== 'trial') fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
           },
