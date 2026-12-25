@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "mech_hover_02",
+  "code": "MECH-HOVER-02",
+  "nameCn": "棱镜浮游炮艇·星渊哨卫",
+  "chassisArchetype": "hover_gunship",
+  "generatorVersion": "1.0.0",
+  "seed": 59702,
+  "slicePngFile": "mech_hover_02.slices.png",
+  "slicePngBytes": 15039,
+  "atlasWidth": 484,
+  "atlasHeight": 262,
+  "totalSolidVoxels": 37340,
+  "palette15": [
+    [
+      46,
+      50,
+      66
+    ],
+    [
+      156,
+      124,
+      78
+    ],
+    [
+      208,
+      170,
+      108
+    ],
+    [
+      244,
+      216,
+      158
+    ],
+    [
+      56,
+      62,
+      86
+    ],
+    [
+      88,
+      98,
+      132
+    ],
+    [
+      136,
+      150,
+      188
+    ],
+    [
+      104,
+      84,
+      140
+    ],
+    [
+      148,
+      118,
+      198
+    ],
+    [
+      196,
+      168,
+      240
+    ],
+    [
+      62,
+      66,
+      78
+    ],
+    [
+      88,
+      92,
+      106
+    ],
+    [
+      214,
+      138,
+      76
+    ],
+    [
+      248,
+      188,
+      106
+    ],
+    [
+      255,
+      248,
+      224
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "width": 44,
+      "depth": 52,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 0,
+      "cols": 11,
+      "pivotX": 21.5,
+      "pivotY": 25.5
+    },
+    {
+      "partId": "energy_core",
+      "width": 20,
+      "depth": 20,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 104,
+      "cols": 16,
+      "pivotX": 9.5,
+      "pivotY": 9.5
+    },
+    {
+      "partId": "dorsal_armor",
+      "width": 40,
+      "depth": 46,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 124,
+      "cols": 12,
+      "pivotX": 19.5,
+      "pivotY": 22.5
+    },
+    {
+      "partId": "sensor_pod",
+      "width": 30,
+      "depth": 30,
+      "sliceCount": 8,
+      "atlasX": 0,
+      "atlasY": 170,
+      "cols": 8,
+      "pivotX": 14.5,
+      "pivotY": 14.5
+    },
+    {
+      "partId": "attack_turret",
+      "width": 18,
+      "depth": 34,
+      "sliceCount": 12,
+      "atlasX": 240,
+      "atlasY": 170,
+      "cols": 12,
+      "pivotX": 8.5,
+      "pivotY": 16.5
+    },
+    {
+      "partId": "shield_projector",
+      "width": 28,
+      "depth": 18,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 204,
+      "cols": 12,
+      "pivotX": 13.5,
+      "pivotY": 8.5
+    },
+    {
+      "partId": "thruster_left",
+      "width": 22,
+      "depth": 26,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 222,
+      "cols": 16,
+      "pivotX": 10.5,
+      "pivotY": 12.5
+    },
+    {
+      "partId": "thruster_right",
+      "width": 22,
+      "depth": 26,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 222,
+      "cols": 16,
+      "pivotX": 10.5,
+      "pivotY": 12.5
+    },
+    {
+      "partId": "thermal_vents",
+      "width": 24,
+      "depth": 14,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 248,
+      "cols": 12,
+      "pivotX": 11.5,
+      "pivotY": 6.5
+    }
+  ],
+  "audit": {
+    "blueprint": {
+      "partCount": 9,
+      "breakablePartCount": 7,
+      "uniquePaletteColors": 15,
+      "minLuma": 50.6,
+      "deadBlackCount": 0,
+      "totalMassKg": 244,
+      "standingHeightPx": 116
+    },
+    "atlas": {
+      "pass": true,
+      "uniqueColors": 15,
+      "minLuma": 50.6,
+      "deadBlackPx": 0,
+      "atlasBytesRaw": 507232
+    }
+  }
+}

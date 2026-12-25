@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "mech_spider_01",
+  "code": "MECH-SPIDER-01",
+  "nameCn": "织网裂穹·六足星蛛",
+  "chassisArchetype": "hexapod_spider",
+  "generatorVersion": "1.0.0",
+  "seed": 59701,
+  "slicePngFile": "mech_spider_01.slices.png",
+  "slicePngBytes": 16480,
+  "atlasWidth": 504,
+  "atlasHeight": 306,
+  "totalSolidVoxels": 46354,
+  "palette15": [
+    [
+      44,
+      52,
+      68
+    ],
+    [
+      116,
+      128,
+      150
+    ],
+    [
+      172,
+      186,
+      208
+    ],
+    [
+      226,
+      236,
+      248
+    ],
+    [
+      54,
+      64,
+      84
+    ],
+    [
+      84,
+      98,
+      124
+    ],
+    [
+      128,
+      146,
+      174
+    ],
+    [
+      124,
+      96,
+      62
+    ],
+    [
+      178,
+      138,
+      86
+    ],
+    [
+      234,
+      194,
+      126
+    ],
+    [
+      60,
+      68,
+      82
+    ],
+    [
+      86,
+      94,
+      110
+    ],
+    [
+      78,
+      168,
+      214
+    ],
+    [
+      122,
+      224,
+      248
+    ],
+    [
+      244,
+      250,
+      255
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "width": 44,
+      "depth": 48,
+      "sliceCount": 20,
+      "atlasX": 0,
+      "atlasY": 0,
+      "cols": 11,
+      "pivotX": 21.5,
+      "pivotY": 23.5
+    },
+    {
+      "partId": "energy_core",
+      "width": 20,
+      "depth": 20,
+      "sliceCount": 16,
+      "atlasX": 0,
+      "atlasY": 96,
+      "cols": 16,
+      "pivotX": 9.5,
+      "pivotY": 9.5
+    },
+    {
+      "partId": "dorsal_armor",
+      "width": 42,
+      "depth": 44,
+      "sliceCount": 14,
+      "atlasX": 0,
+      "atlasY": 116,
+      "cols": 12,
+      "pivotX": 20.5,
+      "pivotY": 21.5
+    },
+    {
+      "partId": "sensor_pod",
+      "width": 22,
+      "depth": 18,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 204,
+      "cols": 12,
+      "pivotX": 10.5,
+      "pivotY": 8.5
+    },
+    {
+      "partId": "attack_turret",
+      "width": 22,
+      "depth": 38,
+      "sliceCount": 14,
+      "atlasX": 0,
+      "atlasY": 222,
+      "cols": 14,
+      "pivotX": 10.5,
+      "pivotY": 18.5
+    },
+    {
+      "partId": "shield_projector",
+      "width": 28,
+      "depth": 18,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 260,
+      "cols": 12,
+      "pivotX": 13.5,
+      "pivotY": 8.5
+    },
+    {
+      "partId": "thermal_vents",
+      "width": 24,
+      "depth": 14,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 278,
+      "cols": 12,
+      "pivotX": 11.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_fl",
+      "width": 12,
+      "depth": 14,
+      "sliceCount": 18,
+      "atlasX": 288,
+      "atlasY": 278,
+      "cols": 18,
+      "pivotX": 5.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_fl_lower",
+      "width": 12,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 292,
+      "cols": 22,
+      "pivotX": 5.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_fl_foot",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 6,
+      "atlasX": 264,
+      "atlasY": 292,
+      "cols": 6,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_ml",
+      "width": 12,
+      "depth": 14,
+      "sliceCount": 18,
+      "atlasX": 288,
+      "atlasY": 278,
+      "cols": 18,
+      "pivotX": 5.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_ml_lower",
+      "width": 12,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 292,
+      "cols": 22,
+      "pivotX": 5.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_ml_foot",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 6,
+      "atlasX": 264,
+      "atlasY": 292,
+      "cols": 6,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_rl",
+      "width": 12,
+      "depth": 14,
+      "sliceCount": 18,
+      "atlasX": 288,
+      "atlasY": 278,
+      "cols": 18,
+      "pivotX": 5.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_rl_lower",
+      "width": 12,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 292,
+      "cols": 22,
+      "pivotX": 5.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_rl_foot",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 6,
+      "atlasX": 264,
+      "atlasY": 292,
+      "cols": 6,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_fr",
+      "width": 12,
+      "depth": 14,
+      "sliceCount": 18,
+      "atlasX": 288,
+      "atlasY": 278,
+      "cols": 18,
+      "pivotX": 5.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_fr_lower",
+      "width": 12,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 292,
+      "cols": 22,
+      "pivotX": 5.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_fr_foot",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 6,
+      "atlasX": 264,
+      "atlasY": 292,
+      "cols": 6,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_mr",
+      "width": 12,
+      "depth": 14,
+      "sliceCount": 18,
+      "atlasX": 288,
+      "atlasY": 278,
+      "cols": 18,
+      "pivotX": 5.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_mr_lower",
+      "width": 12,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 292,
+      "cols": 22,
+      "pivotX": 5.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_mr_foot",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 6,
+      "atlasX": 264,
+      "atlasY": 292,
+      "cols": 6,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_rr",
+      "width": 12,
+      "depth": 14,
+      "sliceCount": 18,
+      "atlasX": 288,
+      "atlasY": 278,
+      "cols": 18,
+      "pivotX": 5.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_rr_lower",
+      "width": 12,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 292,
+      "cols": 22,
+      "pivotX": 5.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_rr_foot",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 6,
+      "atlasX": 264,
+      "atlasY": 292,
+      "cols": 6,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    }
+  ],
+  "audit": {
+    "blueprint": {
+      "partCount": 25,
+      "breakablePartCount": 17,
+      "uniquePaletteColors": 15,
+      "minLuma": 51.4,
+      "deadBlackCount": 0,
+      "totalMassKg": 464,
+      "standingHeightPx": 96
+    },
+    "atlas": {
+      "pass": true,
+      "uniqueColors": 15,
+      "minLuma": 51.4,
+      "deadBlackPx": 0,
+      "atlasBytesRaw": 616896
+    }
+  }
+}

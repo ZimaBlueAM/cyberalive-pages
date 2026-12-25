@@ -1,0 +1,46 @@
+{
+  "generatedAtIso": "2026-12-25T05:58:00.521Z",
+  "reuse": {
+    "baseModelId": "mech_spider_01",
+    "secondModelId": "mech_hover_02",
+    "sharedSubsystemsPct": 100,
+    "reusedGeneratorIds": [
+      "reactor_energy_core",
+      "hex_shield_projector",
+      "thermal_radiator_fins"
+    ],
+    "newGeneratorIds": [
+      "hover_gunship_hull",
+      "hover_aegis_shroud",
+      "orbital_scan_ring",
+      "twin_lance_cannon",
+      "hover_thruster_nacelle"
+    ],
+    "generatorReusePct": 38,
+    "sharedSliceDedupSavingsPct": 47
+  },
+  "models": [
+    {
+      "modelId": "mech_spider_01",
+      "code": "MECH-SPIDER-01",
+      "parts": 25,
+      "atlasDim": "504x306",
+      "pngBytes": 16480,
+      "pngKB": 16.09,
+      "minLuma": 51.4,
+      "deadBlackPx": 0,
+      "bakeMs": 242.5
+    },
+    {
+      "modelId": "mech_hover_02",
+      "code": "MECH-HOVER-02",
+      "parts": 9,
+      "atlasDim": "484x262",
+      "pngBytes": 15039,
+      "pngKB": 14.69,
+      "minLuma": 50.6,
+      "deadBlackPx": 0,
+      "bakeMs": 138.1
+    }
+  ]
+}
