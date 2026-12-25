@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "awakened_empress_boss",
+  "code": "MECH-AWAKENED-13",
+  "bakedPngFile": "awakened_empress_boss.baked.png",
+  "bakedPngBytes": 256096,
+  "sheetWidth": 2688,
+  "sheetHeight": 1651,
+  "dirCount": 16,
+  "palette15": [
+    [
+      46,
+      48,
+      60
+    ],
+    [
+      148,
+      154,
+      168
+    ],
+    [
+      198,
+      204,
+      218
+    ],
+    [
+      242,
+      246,
+      254
+    ],
+    [
+      54,
+      60,
+      76
+    ],
+    [
+      86,
+      94,
+      116
+    ],
+    [
+      134,
+      144,
+      170
+    ],
+    [
+      136,
+      112,
+      74
+    ],
+    [
+      188,
+      156,
+      102
+    ],
+    [
+      236,
+      210,
+      152
+    ],
+    [
+      64,
+      66,
+      78
+    ],
+    [
+      94,
+      98,
+      112
+    ],
+    [
+      208,
+      68,
+      86
+    ],
+    [
+      248,
+      114,
+      126
+    ],
+    [
+      255,
+      242,
+      236
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 103,
+      "cellH": 100,
+      "pivotX": 51,
+      "pivotY": 73,
+      "intactY": 0,
+      "scrapY": -1
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 38,
+      "cellH": 47,
+      "pivotX": 19,
+      "pivotY": 36,
+      "intactY": 100,
+      "scrapY": 147
+    },
+    {
+      "partId": "waist_collar",
+      "cellW": 70,
+      "cellH": 63,
+      "pivotX": 35,
+      "pivotY": 44,
+      "intactY": 194,
+      "scrapY": -1
+    },
+    {
+      "partId": "halo_ring",
+      "cellW": 64,
+      "cellH": 90,
+      "pivotX": 32,
+      "pivotY": 73,
+      "intactY": 257,
+      "scrapY": 347
+    },
+    {
+      "partId": "hand_l",
+      "cellW": 59,
+      "cellH": 62,
+      "pivotX": 29,
+      "pivotY": 46,
+      "intactY": 437,
+      "scrapY": 499
+    },
+    {
+      "partId": "hand_r",
+      "cellW": 59,
+      "cellH": 62,
+      "pivotX": 29,
+      "pivotY": 46,
+      "intactY": 561,
+      "scrapY": 623
+    },
+    {
+      "partId": "petal_0",
+      "cellW": 41,
+      "cellH": 71,
+      "pivotX": 20,
+      "pivotY": 59,
+      "intactY": 685,
+      "scrapY": 756
+    },
+    {
+      "partId": "petal_1",
+      "cellW": 41,
+      "cellH": 71,
+      "pivotX": 20,
+      "pivotY": 59,
+      "intactY": 685,
+      "scrapY": 756
+    },
+    {
+      "partId": "petal_2",
+      "cellW": 41,
+      "cellH": 71,
+      "pivotX": 20,
+      "pivotY": 59,
+      "intactY": 685,
+      "scrapY": 756
+    },
+    {
+      "partId": "petal_3",
+      "cellW": 41,
+      "cellH": 71,
+      "pivotX": 20,
+      "pivotY": 59,
+      "intactY": 685,
+      "scrapY": 756
+    },
+    {
+      "partId": "petal_4",
+      "cellW": 41,
+      "cellH": 71,
+      "pivotX": 20,
+      "pivotY": 59,
+      "intactY": 685,
+      "scrapY": 756
+    },
+    {
+      "partId": "petal_5",
+      "cellW": 41,
+      "cellH": 71,
+      "pivotX": 20,
+      "pivotY": 59,
+      "intactY": 685,
+      "scrapY": 756
+    },
+    {
+      "partId": "spine_0",
+      "cellW": 47,
+      "cellH": 50,
+      "pivotX": 23,
+      "pivotY": 37,
+      "intactY": 827,
+      "scrapY": -1
+    },
+    {
+      "partId": "spine_1",
+      "cellW": 47,
+      "cellH": 50,
+      "pivotX": 23,
+      "pivotY": 37,
+      "intactY": 827,
+      "scrapY": -1
+    },
+    {
+      "partId": "spine_2",
+      "cellW": 47,
+      "cellH": 50,
+      "pivotX": 23,
+      "pivotY": 37,
+      "intactY": 877,
+      "scrapY": 927
+    },
+    {
+      "partId": "spine_3",
+      "cellW": 47,
+      "cellH": 50,
+      "pivotX": 23,
+      "pivotY": 37,
+      "intactY": 877,
+      "scrapY": 927
+    },
+    {
+      "partId": "spine_4",
+      "cellW": 47,
+      "cellH": 50,
+      "pivotX": 23,
+      "pivotY": 37,
+      "intactY": 877,
+      "scrapY": 927
+    },
+    {
+      "partId": "wing_l0",
+      "cellW": 53,
+      "cellH": 43,
+      "pivotX": 26,
+      "pivotY": 28,
+      "intactY": 977,
+      "scrapY": 1020
+    },
+    {
+      "partId": "wing_l1",
+      "cellW": 53,
+      "cellH": 43,
+      "pivotX": 26,
+      "pivotY": 28,
+      "intactY": 977,
+      "scrapY": 1020
+    },
+    {
+      "partId": "wing_l2",
+      "cellW": 53,
+      "cellH": 43,
+      "pivotX": 26,
+      "pivotY": 28,
+      "intactY": 977,
+      "scrapY": 1020
+    },
+    {
+      "partId": "wing_r0",
+      "cellW": 53,
+      "cellH": 43,
+      "pivotX": 26,
+      "pivotY": 28,
+      "intactY": 977,
+      "scrapY": 1020
+    },
+    {
+      "partId": "wing_r1",
+      "cellW": 53,
+      "cellH": 43,
+      "pivotX": 26,
+      "pivotY": 28,
+      "intactY": 977,
+      "scrapY": 1020
+    },
+    {
+      "partId": "wing_r2",
+      "cellW": 53,
+      "cellH": 43,
+      "pivotX": 26,
+      "pivotY": 28,
+      "intactY": 977,
+      "scrapY": 1020
+    }
+  ],
+  "swarm": {
+    "cellW": 168,
+    "cellH": 196,
+    "pivotX": 84,
+    "pivotY": 154,
+    "stateY": [
+      1063,
+      1259,
+      1455
+    ]
+  },
+  "audit": {
+    "uniqueColors": 13,
+    "minLuma": 60,
+    "deadBlackPx": 0,
+    "orphanSpecklePx": 0,
+    "strayPlanePixelsCleaned": 17764
+  }
+}

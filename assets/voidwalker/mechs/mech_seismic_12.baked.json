@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "mech_seismic_12",
+  "code": "MECH-SEISMIC-12",
+  "bakedPngFile": "mech_seismic_12.baked.png",
+  "bakedPngBytes": 63261,
+  "sheetWidth": 1840,
+  "sheetHeight": 907,
+  "dirCount": 16,
+  "palette15": [
+    [
+      48,
+      54,
+      64
+    ],
+    [
+      168,
+      138,
+      86
+    ],
+    [
+      212,
+      178,
+      116
+    ],
+    [
+      244,
+      218,
+      162
+    ],
+    [
+      58,
+      76,
+      102
+    ],
+    [
+      88,
+      114,
+      150
+    ],
+    [
+      132,
+      162,
+      204
+    ],
+    [
+      136,
+      86,
+      66
+    ],
+    [
+      184,
+      120,
+      92
+    ],
+    [
+      228,
+      166,
+      134
+    ],
+    [
+      64,
+      68,
+      76
+    ],
+    [
+      92,
+      98,
+      108
+    ],
+    [
+      238,
+      126,
+      62
+    ],
+    [
+      255,
+      178,
+      92
+    ],
+    [
+      255,
+      246,
+      216
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 78,
+      "cellH": 71,
+      "pivotX": 39,
+      "pivotY": 50,
+      "intactY": 0,
+      "scrapY": -1
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 33,
+      "cellH": 37,
+      "pivotX": 16,
+      "pivotY": 27,
+      "intactY": 71,
+      "scrapY": 108
+    },
+    {
+      "partId": "dorsal_armor",
+      "cellW": 58,
+      "cellH": 45,
+      "pivotX": 29,
+      "pivotY": 29,
+      "intactY": 145,
+      "scrapY": 190
+    },
+    {
+      "partId": "attack_turret",
+      "cellW": 38,
+      "cellH": 57,
+      "pivotX": 19,
+      "pivotY": 46,
+      "intactY": 235,
+      "scrapY": 292
+    },
+    {
+      "partId": "sensor_pod",
+      "cellW": 47,
+      "cellH": 36,
+      "pivotX": 23,
+      "pivotY": 23,
+      "intactY": 349,
+      "scrapY": 385
+    }
+  ],
+  "swarm": {
+    "cellW": 115,
+    "cellH": 162,
+    "pivotX": 57,
+    "pivotY": 135,
+    "stateY": [
+      421,
+      583,
+      745
+    ]
+  },
+  "audit": {
+    "uniqueColors": 14,
+    "minLuma": 67.7,
+    "deadBlackPx": 0,
+    "orphanSpecklePx": 0,
+    "strayPlanePixelsCleaned": 3335
+  }
+}

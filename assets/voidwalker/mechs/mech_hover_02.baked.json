@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "mech_hover_02",
+  "code": "MECH-HOVER-02",
+  "bakedPngFile": "mech_hover_02.baked.png",
+  "bakedPngBytes": 83999,
+  "sheetWidth": 1952,
+  "sheetHeight": 1051,
+  "dirCount": 16,
+  "palette15": [
+    [
+      46,
+      50,
+      66
+    ],
+    [
+      156,
+      124,
+      78
+    ],
+    [
+      208,
+      170,
+      108
+    ],
+    [
+      244,
+      216,
+      158
+    ],
+    [
+      56,
+      62,
+      86
+    ],
+    [
+      88,
+      98,
+      132
+    ],
+    [
+      136,
+      150,
+      188
+    ],
+    [
+      104,
+      84,
+      140
+    ],
+    [
+      148,
+      118,
+      198
+    ],
+    [
+      196,
+      168,
+      240
+    ],
+    [
+      62,
+      66,
+      78
+    ],
+    [
+      88,
+      92,
+      106
+    ],
+    [
+      214,
+      138,
+      76
+    ],
+    [
+      248,
+      188,
+      106
+    ],
+    [
+      255,
+      248,
+      224
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 73,
+      "cellH": 57,
+      "pivotX": 36,
+      "pivotY": 37,
+      "intactY": 0,
+      "scrapY": -1
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 33,
+      "cellH": 37,
+      "pivotX": 16,
+      "pivotY": 27,
+      "intactY": 57,
+      "scrapY": 94
+    },
+    {
+      "partId": "dorsal_armor",
+      "cellW": 65,
+      "cellH": 49,
+      "pivotX": 32,
+      "pivotY": 31,
+      "intactY": 131,
+      "scrapY": 180
+    },
+    {
+      "partId": "sensor_pod",
+      "cellW": 47,
+      "cellH": 36,
+      "pivotX": 23,
+      "pivotY": 23,
+      "intactY": 229,
+      "scrapY": 265
+    },
+    {
+      "partId": "attack_turret",
+      "cellW": 43,
+      "cellH": 38,
+      "pivotX": 21,
+      "pivotY": 26,
+      "intactY": 301,
+      "scrapY": 339
+    },
+    {
+      "partId": "shield_projector",
+      "cellW": 38,
+      "cellH": 35,
+      "pivotX": 19,
+      "pivotY": 24,
+      "intactY": 377,
+      "scrapY": 412
+    },
+    {
+      "partId": "thruster_left",
+      "cellW": 39,
+      "cellH": 40,
+      "pivotX": 19,
+      "pivotY": 29,
+      "intactY": 447,
+      "scrapY": 487
+    },
+    {
+      "partId": "thruster_right",
+      "cellW": 39,
+      "cellH": 40,
+      "pivotX": 19,
+      "pivotY": 29,
+      "intactY": 447,
+      "scrapY": 487
+    },
+    {
+      "partId": "thermal_vents",
+      "cellW": 32,
+      "cellH": 32,
+      "pivotX": 16,
+      "pivotY": 23,
+      "intactY": 527,
+      "scrapY": -1
+    }
+  ],
+  "swarm": {
+    "cellW": 122,
+    "cellH": 164,
+    "pivotX": 61,
+    "pivotY": 137,
+    "stateY": [
+      559,
+      723,
+      887
+    ]
+  },
+  "audit": {
+    "uniqueColors": 14,
+    "minLuma": 62.9,
+    "deadBlackPx": 0,
+    "orphanSpecklePx": 0,
+    "strayPlanePixelsCleaned": 7459
+  }
+}

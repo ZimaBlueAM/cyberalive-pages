@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "voidwalker-beauty-busts-v1",
+  "busts": [
+    {
+      "bustId": "bust_oiran_220",
+      "labelCn": "银发冷艳歌姬 (#220)",
+      "tagCn": "大剑银发",
+      "sourceSlug": "c100_cyber_oiran_220",
+      "pngFile": "bust_oiran_220.png",
+      "pngBytes": 19604,
+      "dirCount": 16,
+      "cellW": 96,
+      "cellH": 88,
+      "pivotX": 48,
+      "pivotY": 78,
+      "audit": {
+        "uniqueColors": 12,
+        "minLuma": 44.6,
+        "deadBlackPx": 0,
+        "orphansRemoved": 10
+      }
+    },
+    {
+      "bustId": "bust_ballroom_215",
+      "labelCn": "绯红露肩御姐 (#215)",
+      "tagCn": "露肩礼服",
+      "sourceSlug": "c100_ballroom_queen_215",
+      "pngFile": "bust_ballroom_215.png",
+      "pngBytes": 15638,
+      "dirCount": 16,
+      "cellW": 96,
+      "cellH": 88,
+      "pivotX": 48,
+      "pivotY": 78,
+      "audit": {
+        "uniqueColors": 13,
+        "minLuma": 44.6,
+        "deadBlackPx": 0,
+        "orphansRemoved": 7
+      }
+    },
+    {
+      "bustId": "bust_esper_271",
+      "labelCn": "银短空灵少女 (#271)",
+      "tagCn": "空灵短发",
+      "sourceSlug": "c100_barefoot_esper_271",
+      "pngFile": "bust_esper_271.png",
+      "pngBytes": 14709,
+      "dirCount": 16,
+      "cellW": 96,
+      "cellH": 88,
+      "pivotX": 48,
+      "pivotY": 78,
+      "audit": {
+        "uniqueColors": 13,
+        "minLuma": 44.6,
+        "deadBlackPx": 0,
+        "orphansRemoved": 16
+      }
+    },
+    {
+      "bustId": "bust_velvet_278",
+      "labelCn": "绯红长发御姐 (#278)",
+      "tagCn": "无袖长发",
+      "sourceSlug": "c100_graffiti_backless_278",
+      "pngFile": "bust_velvet_278.png",
+      "pngBytes": 15157,
+      "dirCount": 16,
+      "cellW": 96,
+      "cellH": 88,
+      "pivotX": 48,
+      "pivotY": 78,
+      "audit": {
+        "uniqueColors": 13,
+        "minLuma": 44.6,
+        "deadBlackPx": 0,
+        "orphansRemoved": 7
+      }
+    },
+    {
+      "bustId": "bust_silver_237",
+      "labelCn": "液态银发圣女 (#237)",
+      "tagCn": "银箔长发",
+      "sourceSlug": "c100_liquid_silver_237",
+      "pngFile": "bust_silver_237.png",
+      "pngBytes": 16094,
+      "dirCount": 16,
+      "cellW": 96,
+      "cellH": 88,
+      "pivotX": 48,
+      "pivotY": 78,
+      "audit": {
+        "uniqueColors": 11,
+        "minLuma": 44.6,
+        "deadBlackPx": 0,
+        "orphansRemoved": 9
+      }
+    }
+  ]
+}

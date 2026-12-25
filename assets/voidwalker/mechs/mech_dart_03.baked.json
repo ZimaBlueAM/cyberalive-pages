@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "mech_dart_03",
+  "code": "MECH-DART-03",
+  "bakedPngFile": "mech_dart_03.baked.png",
+  "bakedPngBytes": 43765,
+  "sheetWidth": 1664,
+  "sheetHeight": 742,
+  "dirCount": 16,
+  "palette15": [
+    [
+      48,
+      48,
+      60
+    ],
+    [
+      172,
+      74,
+      82
+    ],
+    [
+      214,
+      102,
+      108
+    ],
+    [
+      248,
+      152,
+      150
+    ],
+    [
+      58,
+      64,
+      78
+    ],
+    [
+      88,
+      96,
+      114
+    ],
+    [
+      134,
+      144,
+      166
+    ],
+    [
+      148,
+      142,
+      134
+    ],
+    [
+      196,
+      190,
+      182
+    ],
+    [
+      238,
+      234,
+      226
+    ],
+    [
+      64,
+      66,
+      76
+    ],
+    [
+      92,
+      94,
+      106
+    ],
+    [
+      234,
+      136,
+      68
+    ],
+    [
+      252,
+      184,
+      96
+    ],
+    [
+      255,
+      248,
+      224
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 62,
+      "cellH": 49,
+      "pivotX": 31,
+      "pivotY": 32,
+      "intactY": 0,
+      "scrapY": -1
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 27,
+      "cellH": 30,
+      "pivotX": 13,
+      "pivotY": 22,
+      "intactY": 49,
+      "scrapY": 79
+    },
+    {
+      "partId": "dorsal_armor",
+      "cellW": 51,
+      "cellH": 40,
+      "pivotX": 25,
+      "pivotY": 26,
+      "intactY": 109,
+      "scrapY": 149
+    },
+    {
+      "partId": "attack_turret",
+      "cellW": 35,
+      "cellH": 32,
+      "pivotX": 17,
+      "pivotY": 22,
+      "intactY": 189,
+      "scrapY": 221
+    },
+    {
+      "partId": "thruster_left",
+      "cellW": 44,
+      "cellH": 36,
+      "pivotX": 22,
+      "pivotY": 24,
+      "intactY": 253,
+      "scrapY": 289
+    },
+    {
+      "partId": "thruster_right",
+      "cellW": 44,
+      "cellH": 36,
+      "pivotX": 22,
+      "pivotY": 24,
+      "intactY": 325,
+      "scrapY": 361
+    }
+  ],
+  "swarm": {
+    "cellW": 104,
+    "cellH": 115,
+    "pivotX": 52,
+    "pivotY": 93,
+    "stateY": [
+      397,
+      512,
+      627
+    ]
+  },
+  "audit": {
+    "uniqueColors": 14,
+    "minLuma": 63.8,
+    "deadBlackPx": 0,
+    "orphanSpecklePx": 0,
+    "strayPlanePixelsCleaned": 2007
+  }
+}

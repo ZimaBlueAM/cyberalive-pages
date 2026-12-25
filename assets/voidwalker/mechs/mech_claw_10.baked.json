@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "mech_claw_10",
+  "code": "MECH-CLAW-10",
+  "bakedPngFile": "mech_claw_10.baked.png",
+  "bakedPngBytes": 79349,
+  "sheetWidth": 1856,
+  "sheetHeight": 816,
+  "dirCount": 16,
+  "palette15": [
+    [
+      44,
+      56,
+      54
+    ],
+    [
+      62,
+      118,
+      102
+    ],
+    [
+      92,
+      162,
+      142
+    ],
+    [
+      140,
+      210,
+      190
+    ],
+    [
+      54,
+      66,
+      76
+    ],
+    [
+      82,
+      98,
+      114
+    ],
+    [
+      124,
+      144,
+      164
+    ],
+    [
+      162,
+      156,
+      132
+    ],
+    [
+      208,
+      202,
+      176
+    ],
+    [
+      244,
+      238,
+      216
+    ],
+    [
+      60,
+      70,
+      68
+    ],
+    [
+      88,
+      100,
+      98
+    ],
+    [
+      152,
+      224,
+      68
+    ],
+    [
+      198,
+      252,
+      112
+    ],
+    [
+      244,
+      255,
+      220
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 62,
+      "cellH": 51,
+      "pivotX": 31,
+      "pivotY": 34,
+      "intactY": 0,
+      "scrapY": -1
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 27,
+      "cellH": 30,
+      "pivotX": 13,
+      "pivotY": 22,
+      "intactY": 51,
+      "scrapY": 81
+    },
+    {
+      "partId": "dorsal_armor",
+      "cellW": 53,
+      "cellH": 41,
+      "pivotX": 26,
+      "pivotY": 26,
+      "intactY": 111,
+      "scrapY": 152
+    },
+    {
+      "partId": "attack_turret",
+      "cellW": 45,
+      "cellH": 41,
+      "pivotX": 22,
+      "pivotY": 28,
+      "intactY": 193,
+      "scrapY": 234
+    },
+    {
+      "partId": "scythe_left",
+      "cellW": 45,
+      "cellH": 41,
+      "pivotX": 22,
+      "pivotY": 28,
+      "intactY": 275,
+      "scrapY": 316
+    },
+    {
+      "partId": "leg_fl_foot",
+      "cellW": 21,
+      "cellH": 21,
+      "pivotX": 10,
+      "pivotY": 14,
+      "intactY": 357,
+      "scrapY": 378
+    },
+    {
+      "partId": "leg_rl_foot",
+      "cellW": 21,
+      "cellH": 21,
+      "pivotX": 10,
+      "pivotY": 14,
+      "intactY": 357,
+      "scrapY": 378
+    },
+    {
+      "partId": "leg_fr_foot",
+      "cellW": 21,
+      "cellH": 21,
+      "pivotX": 10,
+      "pivotY": 14,
+      "intactY": 357,
+      "scrapY": 378
+    },
+    {
+      "partId": "leg_rr_foot",
+      "cellW": 21,
+      "cellH": 21,
+      "pivotX": 10,
+      "pivotY": 14,
+      "intactY": 357,
+      "scrapY": 378
+    }
+  ],
+  "swarm": {
+    "cellW": 116,
+    "cellH": 139,
+    "pivotX": 58,
+    "pivotY": 110,
+    "stateY": [
+      399,
+      538,
+      677
+    ]
+  },
+  "audit": {
+    "uniqueColors": 14,
+    "minLuma": 63.6,
+    "deadBlackPx": 0,
+    "orphanSpecklePx": 0,
+    "strayPlanePixelsCleaned": 5783
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "awakened_empress_boss",
+  "code": "MECH-AWAKENED-13",
+  "nameCn": "苍白觉醒·银骸机械女皇",
+  "chassisArchetype": "hover_gunship",
+  "generatorVersion": "voidwalker-mech-gen-2.1.0",
+  "seed": 13013,
+  "slicePngFile": "awakened_empress_boss.slices.png",
+  "slicePngBytes": 458153,
+  "atlasWidth": 512,
+  "atlasHeight": 1132,
+  "totalSolidVoxels": 137884,
+  "palette15": [
+    [
+      46,
+      48,
+      60
+    ],
+    [
+      148,
+      154,
+      168
+    ],
+    [
+      198,
+      204,
+      218
+    ],
+    [
+      242,
+      246,
+      254
+    ],
+    [
+      54,
+      60,
+      76
+    ],
+    [
+      86,
+      94,
+      116
+    ],
+    [
+      134,
+      144,
+      170
+    ],
+    [
+      136,
+      112,
+      74
+    ],
+    [
+      188,
+      156,
+      102
+    ],
+    [
+      236,
+      210,
+      152
+    ],
+    [
+      64,
+      66,
+      78
+    ],
+    [
+      94,
+      98,
+      112
+    ],
+    [
+      208,
+      68,
+      86
+    ],
+    [
+      248,
+      114,
+      126
+    ],
+    [
+      255,
+      242,
+      236
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "width": 70,
+      "depth": 70,
+      "sliceCount": 44,
+      "atlasX": 0,
+      "atlasY": 0,
+      "cols": 7,
+      "pivotX": 34.5,
+      "pivotY": 34.5
+    },
+    {
+      "partId": "energy_core",
+      "width": 24,
+      "depth": 24,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 490,
+      "cols": 21,
+      "pivotX": 11.5,
+      "pivotY": 11.5
+    },
+    {
+      "partId": "waist_collar",
+      "width": 46,
+      "depth": 46,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 538,
+      "cols": 11,
+      "pivotX": 22.5,
+      "pivotY": 22.5
+    },
+    {
+      "partId": "halo_ring",
+      "width": 58,
+      "depth": 14,
+      "sliceCount": 54,
+      "atlasX": 0,
+      "atlasY": 676,
+      "cols": 8,
+      "pivotX": 28.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "hand_l",
+      "width": 32,
+      "depth": 44,
+      "sliceCount": 28,
+      "atlasX": 0,
+      "atlasY": 774,
+      "cols": 16,
+      "pivotX": 15.5,
+      "pivotY": 21.5
+    },
+    {
+      "partId": "hand_r",
+      "width": 32,
+      "depth": 44,
+      "sliceCount": 28,
+      "atlasX": 0,
+      "atlasY": 862,
+      "cols": 16,
+      "pivotX": 15.5,
+      "pivotY": 21.5
+    },
+    {
+      "partId": "petal_0",
+      "width": 28,
+      "depth": 24,
+      "sliceCount": 46,
+      "atlasX": 0,
+      "atlasY": 950,
+      "cols": 18,
+      "pivotX": 13.5,
+      "pivotY": 11.5
+    },
+    {
+      "partId": "petal_1",
+      "width": 28,
+      "depth": 24,
+      "sliceCount": 46,
+      "atlasX": 0,
+      "atlasY": 950,
+      "cols": 18,
+      "pivotX": 13.5,
+      "pivotY": 11.5
+    },
+    {
+      "partId": "petal_2",
+      "width": 28,
+      "depth": 24,
+      "sliceCount": 46,
+      "atlasX": 0,
+      "atlasY": 950,
+      "cols": 18,
+      "pivotX": 13.5,
+      "pivotY": 11.5
+    },
+    {
+      "partId": "petal_3",
+      "width": 28,
+      "depth": 24,
+      "sliceCount": 46,
+      "atlasX": 0,
+      "atlasY": 950,
+      "cols": 18,
+      "pivotX": 13.5,
+      "pivotY": 11.5
+    },
+    {
+      "partId": "petal_4",
+      "width": 28,
+      "depth": 24,
+      "sliceCount": 46,
+      "atlasX": 0,
+      "atlasY": 950,
+      "cols": 18,
+      "pivotX": 13.5,
+      "pivotY": 11.5
+    },
+    {
+      "partId": "petal_5",
+      "width": 28,
+      "depth": 24,
+      "sliceCount": 46,
+      "atlasX": 0,
+      "atlasY": 950,
+      "cols": 18,
+      "pivotX": 13.5,
+      "pivotY": 11.5
+    },
+    {
+      "partId": "spine_0",
+      "width": 28,
+      "depth": 32,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1022,
+      "cols": 18,
+      "pivotX": 13.5,
+      "pivotY": 15.5
+    },
+    {
+      "partId": "spine_1",
+      "width": 28,
+      "depth": 32,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1022,
+      "cols": 18,
+      "pivotX": 13.5,
+      "pivotY": 15.5
+    },
+    {
+      "partId": "spine_2",
+      "width": 28,
+      "depth": 32,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1022,
+      "cols": 18,
+      "pivotX": 13.5,
+      "pivotY": 15.5
+    },
+    {
+      "partId": "spine_3",
+      "width": 28,
+      "depth": 32,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1022,
+      "cols": 18,
+      "pivotX": 13.5,
+      "pivotY": 15.5
+    },
+    {
+      "partId": "spine_4",
+      "width": 28,
+      "depth": 32,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1022,
+      "cols": 18,
+      "pivotX": 13.5,
+      "pivotY": 15.5
+    },
+    {
+      "partId": "wing_l0",
+      "width": 14,
+      "depth": 46,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 1086,
+      "cols": 12,
+      "pivotX": 6.5,
+      "pivotY": 22.5
+    },
+    {
+      "partId": "wing_l1",
+      "width": 14,
+      "depth": 46,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 1086,
+      "cols": 12,
+      "pivotX": 6.5,
+      "pivotY": 22.5
+    },
+    {
+      "partId": "wing_l2",
+      "width": 14,
+      "depth": 46,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 1086,
+      "cols": 12,
+      "pivotX": 6.5,
+      "pivotY": 22.5
+    },
+    {
+      "partId": "wing_r0",
+      "width": 14,
+      "depth": 46,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 1086,
+      "cols": 12,
+      "pivotX": 6.5,
+      "pivotY": 22.5
+    },
+    {
+      "partId": "wing_r1",
+      "width": 14,
+      "depth": 46,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 1086,
+      "cols": 12,
+      "pivotX": 6.5,
+      "pivotY": 22.5
+    },
+    {
+      "partId": "wing_r2",
+      "width": 14,
+      "depth": 46,
+      "sliceCount": 12,
+      "atlasX": 0,
+      "atlasY": 1086,
+      "cols": 12,
+      "pivotX": 6.5,
+      "pivotY": 22.5
+    }
+  ],
+  "audit": {
+    "blueprint": {
+      "partCount": 23,
+      "breakablePartCount": 19,
+      "uniquePaletteColors": 15,
+      "minLuma": 48.8,
+      "deadBlackCount": 0,
+      "totalMassKg": 1046,
+      "standingHeightPx": 199
+    },
+    "atlas": {
+      "pass": true,
+      "uniqueColors": 15,
+      "minLuma": 48.8,
+      "deadBlackPx": 0,
+      "atlasBytesRaw": 2318336
+    }
+  }
+}
