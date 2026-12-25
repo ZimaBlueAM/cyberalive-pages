@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "obsidian_arachne_boss",
+  "code": "MECH-ARACHNE-14",
+  "bakedPngFile": "obsidian_arachne_boss.baked.png",
+  "bakedPngBytes": 479058,
+  "sheetWidth": 2688,
+  "sheetHeight": 3330,
+  "dirCount": 32,
+  "dirsPerRow": 16,
+  "palette15": [
+    [
+      50,
+      50,
+      70
+    ],
+    [
+      166,
+      158,
+      156
+    ],
+    [
+      208,
+      200,
+      196
+    ],
+    [
+      244,
+      238,
+      234
+    ],
+    [
+      56,
+      58,
+      86
+    ],
+    [
+      84,
+      88,
+      126
+    ],
+    [
+      124,
+      130,
+      172
+    ],
+    [
+      158,
+      114,
+      92
+    ],
+    [
+      206,
+      158,
+      124
+    ],
+    [
+      244,
+      206,
+      168
+    ],
+    [
+      66,
+      66,
+      86
+    ],
+    [
+      98,
+      98,
+      122
+    ],
+    [
+      152,
+      90,
+      228
+    ],
+    [
+      206,
+      138,
+      255
+    ],
+    [
+      248,
+      234,
+      255
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 90,
+      "cellH": 77,
+      "pivotX": 45,
+      "pivotY": 53,
+      "intactY": 0,
+      "scrapY": -1
+    },
+    {
+      "partId": "waist_collar",
+      "cellW": 72,
+      "cellH": 66,
+      "pivotX": 36,
+      "pivotY": 47,
+      "intactY": 154,
+      "scrapY": -1,
+      "frontOverlayY": 286
+    },
+    {
+      "partId": "abdomen_lantern",
+      "cellW": 108,
+      "cellH": 106,
+      "pivotX": 54,
+      "pivotY": 78,
+      "intactY": 418,
+      "scrapY": -1
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 41,
+      "cellH": 49,
+      "pivotX": 20,
+      "pivotY": 37,
+      "intactY": 630,
+      "scrapY": 728
+    },
+    {
+      "partId": "dorsal_armor",
+      "cellW": 91,
+      "cellH": 80,
+      "pivotX": 45,
+      "pivotY": 56,
+      "intactY": 826,
+      "scrapY": 986
+    },
+    {
+      "partId": "crescent_crown",
+      "cellW": 74,
+      "cellH": 91,
+      "pivotX": 37,
+      "pivotY": 71,
+      "intactY": 1146,
+      "scrapY": 1328
+    },
+    {
+      "partId": "pendulum_l",
+      "cellW": 75,
+      "cellH": 64,
+      "pivotX": 37,
+      "pivotY": 44,
+      "intactY": 1510,
+      "scrapY": 1638
+    },
+    {
+      "partId": "pendulum_r",
+      "cellW": 75,
+      "cellH": 64,
+      "pivotX": 37,
+      "pivotY": 44,
+      "intactY": 1766,
+      "scrapY": 1894
+    },
+    {
+      "partId": "leg_fl_foot",
+      "cellW": 26,
+      "cellH": 33,
+      "pivotX": 13,
+      "pivotY": 25,
+      "intactY": 2022,
+      "scrapY": 2088
+    },
+    {
+      "partId": "leg_ml_foot",
+      "cellW": 26,
+      "cellH": 33,
+      "pivotX": 13,
+      "pivotY": 25,
+      "intactY": 2022,
+      "scrapY": 2088
+    },
+    {
+      "partId": "leg_rl_foot",
+      "cellW": 26,
+      "cellH": 33,
+      "pivotX": 13,
+      "pivotY": 25,
+      "intactY": 2022,
+      "scrapY": 2088
+    },
+    {
+      "partId": "leg_fr_foot",
+      "cellW": 26,
+      "cellH": 33,
+      "pivotX": 13,
+      "pivotY": 25,
+      "intactY": 2022,
+      "scrapY": 2088
+    },
+    {
+      "partId": "leg_mr_foot",
+      "cellW": 26,
+      "cellH": 33,
+      "pivotX": 13,
+      "pivotY": 25,
+      "intactY": 2022,
+      "scrapY": 2088
+    },
+    {
+      "partId": "leg_rr_foot",
+      "cellW": 26,
+      "cellH": 33,
+      "pivotX": 13,
+      "pivotY": 25,
+      "intactY": 2022,
+      "scrapY": 2088
+    }
+  ],
+  "swarm": {
+    "cellW": 168,
+    "cellH": 196,
+    "pivotX": 84,
+    "pivotY": 152,
+    "stateY": [
+      2154,
+      2546,
+      2938
+    ]
+  },
+  "audit": {
+    "uniqueColors": 13,
+    "minLuma": 60.6,
+    "deadBlackPx": 0,
+    "orphanSpecklePx": 0,
+    "strayPlanePixelsCleaned": 127298
+  }
+}

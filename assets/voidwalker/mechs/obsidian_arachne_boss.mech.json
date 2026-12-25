@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "obsidian_arachne_boss",
+  "code": "MECH-ARACHNE-14",
+  "nameCn": "暗月蛛后·黑曜弦琴机械蛛座",
+  "chassisArchetype": "hexapod_spider",
+  "generatorVersion": "voidwalker-mech-gen-2.3.0",
+  "seed": 14014,
+  "slicePngFile": "obsidian_arachne_boss.slices.png",
+  "slicePngBytes": 594942,
+  "atlasWidth": 512,
+  "atlasHeight": 1716,
+  "totalSolidVoxels": 185250,
+  "palette15": [
+    [
+      50,
+      50,
+      70
+    ],
+    [
+      166,
+      158,
+      156
+    ],
+    [
+      208,
+      200,
+      196
+    ],
+    [
+      244,
+      238,
+      234
+    ],
+    [
+      56,
+      58,
+      86
+    ],
+    [
+      84,
+      88,
+      126
+    ],
+    [
+      124,
+      130,
+      172
+    ],
+    [
+      158,
+      114,
+      92
+    ],
+    [
+      206,
+      158,
+      124
+    ],
+    [
+      244,
+      206,
+      168
+    ],
+    [
+      66,
+      66,
+      86
+    ],
+    [
+      98,
+      98,
+      122
+    ],
+    [
+      152,
+      90,
+      228
+    ],
+    [
+      206,
+      138,
+      255
+    ],
+    [
+      248,
+      234,
+      255
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "width": 56,
+      "depth": 64,
+      "sliceCount": 28,
+      "atlasX": 0,
+      "atlasY": 0,
+      "cols": 9,
+      "pivotX": 27.5,
+      "pivotY": 31.5
+    },
+    {
+      "partId": "waist_collar",
+      "width": 48,
+      "depth": 48,
+      "sliceCount": 26,
+      "atlasX": 0,
+      "atlasY": 256,
+      "cols": 10,
+      "pivotX": 23.5,
+      "pivotY": 23.5
+    },
+    {
+      "partId": "abdomen_lantern",
+      "width": 68,
+      "depth": 78,
+      "sliceCount": 48,
+      "atlasX": 0,
+      "atlasY": 400,
+      "cols": 7,
+      "pivotX": 33.5,
+      "pivotY": 38.5
+    },
+    {
+      "partId": "energy_core",
+      "width": 26,
+      "depth": 26,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 946,
+      "cols": 19,
+      "pivotX": 12.5,
+      "pivotY": 12.5
+    },
+    {
+      "partId": "dorsal_armor",
+      "width": 58,
+      "depth": 64,
+      "sliceCount": 30,
+      "atlasX": 0,
+      "atlasY": 998,
+      "cols": 8,
+      "pivotX": 28.5,
+      "pivotY": 31.5
+    },
+    {
+      "partId": "crescent_crown",
+      "width": 66,
+      "depth": 22,
+      "sliceCount": 50,
+      "atlasX": 0,
+      "atlasY": 1254,
+      "cols": 7,
+      "pivotX": 32.5,
+      "pivotY": 10.5
+    },
+    {
+      "partId": "pendulum_l",
+      "width": 30,
+      "depth": 64,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1430,
+      "cols": 17,
+      "pivotX": 14.5,
+      "pivotY": 31.5
+    },
+    {
+      "partId": "pendulum_r",
+      "width": 30,
+      "depth": 64,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1558,
+      "cols": 17,
+      "pivotX": 14.5,
+      "pivotY": 31.5
+    },
+    {
+      "partId": "leg_fl",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1686,
+      "cols": 22,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_fl_lower",
+      "width": 12,
+      "depth": 12,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 1700,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 5.5
+    },
+    {
+      "partId": "leg_fl_foot",
+      "width": 14,
+      "depth": 16,
+      "sliceCount": 16,
+      "atlasX": 288,
+      "atlasY": 1700,
+      "cols": 16,
+      "pivotX": 6.5,
+      "pivotY": 7.5
+    },
+    {
+      "partId": "leg_ml",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1686,
+      "cols": 22,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_ml_lower",
+      "width": 12,
+      "depth": 12,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 1700,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 5.5
+    },
+    {
+      "partId": "leg_ml_foot",
+      "width": 14,
+      "depth": 16,
+      "sliceCount": 16,
+      "atlasX": 288,
+      "atlasY": 1700,
+      "cols": 16,
+      "pivotX": 6.5,
+      "pivotY": 7.5
+    },
+    {
+      "partId": "leg_rl",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1686,
+      "cols": 22,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_rl_lower",
+      "width": 12,
+      "depth": 12,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 1700,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 5.5
+    },
+    {
+      "partId": "leg_rl_foot",
+      "width": 14,
+      "depth": 16,
+      "sliceCount": 16,
+      "atlasX": 288,
+      "atlasY": 1700,
+      "cols": 16,
+      "pivotX": 6.5,
+      "pivotY": 7.5
+    },
+    {
+      "partId": "leg_fr",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1686,
+      "cols": 22,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_fr_lower",
+      "width": 12,
+      "depth": 12,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 1700,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 5.5
+    },
+    {
+      "partId": "leg_fr_foot",
+      "width": 14,
+      "depth": 16,
+      "sliceCount": 16,
+      "atlasX": 288,
+      "atlasY": 1700,
+      "cols": 16,
+      "pivotX": 6.5,
+      "pivotY": 7.5
+    },
+    {
+      "partId": "leg_mr",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1686,
+      "cols": 22,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_mr_lower",
+      "width": 12,
+      "depth": 12,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 1700,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 5.5
+    },
+    {
+      "partId": "leg_mr_foot",
+      "width": 14,
+      "depth": 16,
+      "sliceCount": 16,
+      "atlasX": 288,
+      "atlasY": 1700,
+      "cols": 16,
+      "pivotX": 6.5,
+      "pivotY": 7.5
+    },
+    {
+      "partId": "leg_rr",
+      "width": 14,
+      "depth": 14,
+      "sliceCount": 22,
+      "atlasX": 0,
+      "atlasY": 1686,
+      "cols": 22,
+      "pivotX": 6.5,
+      "pivotY": 6.5
+    },
+    {
+      "partId": "leg_rr_lower",
+      "width": 12,
+      "depth": 12,
+      "sliceCount": 24,
+      "atlasX": 0,
+      "atlasY": 1700,
+      "cols": 24,
+      "pivotX": 5.5,
+      "pivotY": 5.5
+    },
+    {
+      "partId": "leg_rr_foot",
+      "width": 14,
+      "depth": 16,
+      "sliceCount": 16,
+      "atlasX": 288,
+      "atlasY": 1700,
+      "cols": 16,
+      "pivotX": 6.5,
+      "pivotY": 7.5
+    }
+  ],
+  "audit": {
+    "blueprint": {
+      "partCount": 26,
+      "breakablePartCount": 23,
+      "uniquePaletteColors": 15,
+      "minLuma": 52.3,
+      "deadBlackCount": 0,
+      "totalMassKg": 1078,
+      "standingHeightPx": 186
+    },
+    "atlas": {
+      "pass": true,
+      "uniqueColors": 15,
+      "minLuma": 52.3,
+      "deadBlackPx": 0,
+      "atlasBytesRaw": 3514368
+    }
+  }
+}
