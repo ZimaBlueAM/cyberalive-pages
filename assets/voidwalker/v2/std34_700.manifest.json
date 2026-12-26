@@ -1,6 +1,6 @@
 {
   "schema": "voidwalker-standard-34-manifest/1",
-  "updatedAt": "2026-12-26T02:46:19.749Z",
+  "updatedAt": "2026-12-26T03:11:06.023Z",
   "heroId": 700,
   "slug": "bob_597_mit",
   "nameZh": "bob",
@@ -154,6 +154,18 @@
       "bytes": 217361,
       "sha256": "5424dd381462a56a5febaaad5e9a47fc6df9fbb066cbd4098db018cf2957d395",
       "renderedDirectionIdx": 12,
+      "usedColors": 14,
+      "minLumaBt601": 45.66,
+      "deadBlackPixels": 0,
+      "clippedEdgePixels": 0
+    },
+    "full16": {
+      "file": "std34_700_full16.vwa",
+      "bytes": 2012863,
+      "sha256": "04149acb79bbaeabc2979cde239915a0becaee985aa102b2ae79c89a83848aa3",
+      "fullDirCount": 16,
+      "storedDirCount": 9,
+      "halfCircle": true,
       "usedColors": 14,
       "minLumaBt601": 45.66,
       "deadBlackPixels": 0,

@@ -1,0 +1,4398 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#2d3345" />
+    <title>bob · 16向可操作街区试玩 · 上海安福路</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232e3548'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23e87294'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23fceee8'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --ink: #2a3040;
+        --panel: rgba(38, 44, 60, 0.92);
+        --panel-hi: rgba(52, 60, 80, 0.95);
+        --panel-soft: rgba(44, 51, 69, 0.88);
+        --line: rgba(196, 186, 170, 0.28);
+        --line-hi: rgba(242, 166, 186, 0.72);
+        --text: #f7f3ec;
+        --text-soft: #d9d3c9;
+        --muted: #b0a99f;
+        --rose: #ee7596;
+        --rose-deep: #c44769;
+        --gold: #f0ca7d;
+        --teal: #6ce0cc;
+        --sky: #8ad2f6;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #3b4254;
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+        overscroll-behavior: none;
+      }
+
+      button,
+      a {
+        font-family: inherit;
+      }
+
+      #stageWrap {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        background: #5c6476;
+      }
+
+      #gameCanvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        cursor: crosshair;
+      }
+
+      /* Top HUD Bar */
+      #topHud {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        padding: max(8px, env(safe-area-inset-top)) 10px 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        background: linear-gradient(180deg, rgba(35, 41, 56, 0.94) 0%, rgba(35, 41, 56, 0.82) 100%);
+        border-bottom: 1px solid var(--line);
+        pointer-events: auto;
+      }
+
+      .hud-left,
+      .hud-right {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13.5px;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+        color: var(--text);
+        padding-right: 4px;
+        white-space: nowrap;
+      }
+
+      .brand-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--rose);
+        box-shadow: 0 0 0 2px rgba(238, 117, 150, 0.28);
+        flex-shrink: 0;
+      }
+
+      .seg-group {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(29, 34, 48, 0.9);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 2px;
+        gap: 2px;
+      }
+
+      .hud-btn {
+        appearance: none;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: var(--panel-hi);
+        color: var(--text-soft);
+        border-radius: 7px;
+        padding: 4px 9px;
+        font-size: 11.5px;
+        font-weight: 700;
+        line-height: 1.3;
+        white-space: nowrap;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: border-color 0.12s, background 0.12s, color 0.12s;
+      }
+
+      .seg-group .hud-btn {
+        border: 1px solid transparent;
+        background: transparent;
+        padding: 3px 8px;
+        border-radius: 6px;
+      }
+
+      .hud-btn:hover {
+        border-color: var(--line-hi);
+        color: var(--text);
+      }
+
+      .hud-btn.active {
+        border-color: var(--rose);
+        background: rgba(238, 117, 150, 0.22);
+        color: #ffd9e3;
+      }
+
+      .hud-btn.teal.active {
+        border-color: var(--teal);
+        background: rgba(108, 224, 204, 0.18);
+        color: #c8fff4;
+      }
+
+      .hud-btn.gold {
+        border-color: rgba(240, 202, 125, 0.5);
+        color: var(--gold);
+      }
+
+      .telemetry-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 9px;
+        border-radius: 8px;
+        background: rgba(28, 33, 47, 0.92);
+        border: 1px solid var(--line);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-soft);
+        white-space: nowrap;
+      }
+
+      .telemetry-badge .t-slot {
+        color: var(--teal);
+      }
+
+      .telemetry-badge .t-dir {
+        color: var(--gold);
+      }
+
+      .telemetry-badge .t-fps {
+        color: var(--sky);
+      }
+
+      /* Desktop quick action / reaction test dock (bottom center) */
+      #desktopDock {
+        position: fixed;
+        left: 50%;
+        bottom: 12px;
+        transform: translateX(-50%);
+        z-index: 16;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        pointer-events: none;
+        max-width: calc(100vw - 24px);
+      }
+
+      .dock-row {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: nowrap;
+        justify-content: center;
+        padding: 5px 8px;
+        border-radius: 10px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        pointer-events: auto;
+      }
+
+      .dock-btn {
+        appearance: none;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: var(--panel-hi);
+        color: var(--text);
+        border-radius: 7px;
+        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+
+      .dock-btn:hover {
+        border-color: var(--rose);
+        background: rgba(238, 117, 150, 0.2);
+      }
+
+      .dock-btn.active {
+        border-color: var(--teal);
+        background: rgba(108, 224, 204, 0.2);
+        color: #d6fff7;
+      }
+
+      .dock-btn.warn {
+        border-color: rgba(240, 202, 125, 0.55);
+        color: var(--gold);
+      }
+
+      .dock-kbd {
+        display: inline-block;
+        padding: 0 4px;
+        border-radius: 4px;
+        background: rgba(255, 248, 238, 0.14);
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      /* Collapsible Control Hints Panel */
+      #hintsDrawer {
+        position: fixed;
+        top: 52px;
+        right: 10px;
+        z-index: 19;
+        width: min(320px, calc(100vw - 20px));
+        padding: 10px 12px;
+        border-radius: 11px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        font-size: 11.5px;
+        line-height: 1.55;
+        color: var(--text-soft);
+        box-shadow: 0 10px 26px rgba(26, 30, 44, 0.36);
+      }
+
+      #hintsDrawer.collapsed {
+        display: none;
+      }
+
+      #hintsDrawer h3 {
+        margin: 0 0 6px;
+        font-size: 12.5px;
+        color: var(--gold);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .hint-grid {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 8px;
+        align-items: baseline;
+      }
+
+      .hint-key {
+        padding: 1px 6px;
+        border-radius: 5px;
+        background: rgba(255, 248, 238, 0.13);
+        color: var(--teal);
+        font-weight: 800;
+        font-size: 10.5px;
+        white-space: nowrap;
+      }
+
+      /* Context Toast / Interaction Prompt */
+      #toastPill {
+        position: fixed;
+        left: 50%;
+        top: 56px;
+        transform: translateX(-50%);
+        z-index: 18;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(41, 48, 66, 0.92);
+        border: 1px solid rgba(240, 202, 125, 0.65);
+        color: #fff6e6;
+        font-size: 11.5px;
+        font-weight: 700;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.16s ease;
+        white-space: nowrap;
+      }
+
+      #toastPill.show {
+        opacity: 1;
+      }
+
+      /* Loading Overlay */
+      #loadingOverlay {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: rgba(44, 51, 68, 0.92);
+        color: var(--text);
+        font-size: 13.5px;
+        font-weight: 700;
+        transition: opacity 0.2s ease;
+      }
+
+      #loadingOverlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .spinner {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 3px solid rgba(247, 243, 236, 0.22);
+        border-top-color: var(--rose);
+        animation: spin 0.75s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Mobile / Touch Controls (Virtual Joystick + Right Thumb Cluster) */
+      #mobileControls {
+        position: fixed;
+        inset: 0;
+        z-index: 17;
+        pointer-events: none;
+        display: none;
+      }
+
+      #mobileControls.visible {
+        display: block;
+      }
+
+      #joystickBase {
+        position: fixed;
+        left: max(16px, env(safe-area-inset-left));
+        bottom: max(20px, env(safe-area-inset-bottom));
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        background: rgba(41, 48, 66, 0.56);
+        border: 2px solid rgba(247, 243, 236, 0.34);
+        pointer-events: auto;
+        touch-action: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #joystickRingLabel {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 10px;
+        font-weight: 800;
+        color: #f7f3ec;
+        background: rgba(41, 48, 66, 0.78);
+        padding: 1px 7px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      #joystickKnob {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: rgba(238, 117, 150, 0.88);
+        border: 2px solid #fff4f7;
+        box-shadow: 0 4px 12px rgba(28, 32, 46, 0.45);
+        transform: translate(0px, 0px);
+        pointer-events: none;
+      }
+
+      #thumbCluster {
+        position: fixed;
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(18px, env(safe-area-inset-bottom));
+        display: grid;
+        grid-template-columns: repeat(3, 56px);
+        grid-template-rows: repeat(2, 50px);
+        gap: 8px;
+        pointer-events: auto;
+        touch-action: none;
+      }
+
+      .thumb-btn {
+        appearance: none;
+        border-radius: 14px;
+        border: 1.5px solid rgba(247, 243, 236, 0.38);
+        background: rgba(41, 48, 66, 0.82);
+        color: #faf6f0;
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1.15;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 3px;
+        cursor: pointer;
+        touch-action: none;
+      }
+
+      .thumb-btn:active,
+      .thumb-btn.active {
+        background: rgba(238, 117, 150, 0.88);
+        border-color: #fff3f6;
+        color: #fff;
+      }
+
+      .thumb-btn.primary {
+        border-color: rgba(238, 117, 150, 0.85);
+        background: rgba(196, 71, 105, 0.86);
+      }
+
+      .thumb-btn.teal {
+        border-color: rgba(108, 224, 204, 0.72);
+      }
+
+      .thumb-btn.gold {
+        border-color: rgba(240, 202, 125, 0.75);
+        color: #fde4a8;
+      }
+
+      /* Responsive Mobile Layout (< 640px) */
+      @media (max-width: 640px) {
+        #topHud {
+          padding: max(5px, env(safe-area-inset-top)) 7px 5px;
+          gap: 4px;
+        }
+        .hud-left,
+        .hud-right {
+          gap: 4px;
+        }
+        .brand-pill {
+          font-size: 11px;
+          padding-right: 0;
+        }
+        .brand-pill span:last-child {
+          max-width: 118px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .hud-btn {
+          padding: 2px 5px;
+          font-size: 10px;
+        }
+        .seg-group .hud-btn {
+          padding: 2px 5px;
+        }
+        .telemetry-badge {
+          font-size: 9.5px;
+          padding: 2px 6px;
+          gap: 4px;
+        }
+        .desktop-only {
+          display: none !important;
+        }
+        #desktopDock {
+          display: none !important;
+        }
+        #mobileControls {
+          display: block;
+        }
+        #toastPill {
+          top: 96px;
+          font-size: 10.5px;
+        }
+        #hintsDrawer {
+          top: 96px;
+          right: 8px;
+          left: 8px;
+          width: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stageWrap">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <header id="topHud">
+      <div class="hud-left">
+        <span class="brand-pill">
+          <span class="brand-dot"></span>
+          <span>bob · 16向可操作街区试玩</span>
+        </span>
+
+        <div class="seg-group" role="group" aria-label="角色切换">
+          <button class="hud-btn active" id="btnHero700" type="button">bob V2 (16向)</button>
+          <button class="hud-btn" id="btnHero597" type="button">#597 绯丝</button>
+        </div>
+
+        <div class="telemetry-badge" id="liveBadge">
+          <span class="t-slot" id="badgeClip">01 自然站立</span>
+          <span>·</span>
+          <span class="t-dir" id="badgeDir">d0 (0°)</span>
+          <span>·</span>
+          <span id="badgeTier">静止</span>
+          <span class="desktop-only">·</span>
+          <span class="t-fps desktop-only" id="badgeFps">60 FPS</span>
+          <span class="desktop-only">·</span>
+          <span class="desktop-only" id="badgeMode">加载中</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="seg-group" role="group" aria-label="缩放">
+          <button class="hud-btn" data-zoom="1.5" type="button">1.5×</button>
+          <button class="hud-btn active" data-zoom="2" type="button">2×</button>
+          <button class="hud-btn" data-zoom="2.5" type="button">2.5×</button>
+        </div>
+        <button class="hud-btn teal" id="btnTurret" type="button">炮台:关</button>
+        <button class="hud-btn" id="btnHintsToggle" type="button">? 键位</button>
+        <a class="hud-btn gold" id="linkMotionReview" href="./standard-34-motion-review.html?hero=700">34动作验收台</a>
+      </div>
+    </header>
+
+    <div id="toastPill"></div>
+
+    <aside id="hintsDrawer" class="collapsed">
+      <h3>
+        <span>安福路街区操作指南</span>
+        <button class="hud-btn" id="btnCloseHints" type="button" style="padding: 1px 6px; font-size: 10px">收起</button>
+      </h3>
+      <div class="hint-grid">
+        <span class="hint-key">左键地面</span><span>POE式点击寻路（自动绕障/低栏翻越/按距离切4档步速）</span>
+        <span class="hint-key">WASD/方向</span><span>16向直控（Alt慢走 · 默认常走 · C小跑 · Shift疾跑）</span>
+        <span class="hint-key">Space</span><span>贴近低栏杆→33翻越；空地→15定向闪避（残影）</span>
+        <span class="hint-key">E</span><span>交互：长椅坐下/起身 · 木箱推拉 · 咖啡杯拾取/放回</span>
+        <span class="hint-key">Q / Tab</span><span>08/09 持香戒备切换（战斗态支持11–14四向移动）</span>
+        <span class="hint-key">J / 右键</span><span>玫瑰香氛喷雾攻击（可击中东侧木人桩！）</span>
+        <span class="hint-key">1 / 2 / 3 / 4</span><span>实时受击物理：1轻击 · 2重击 · 3击飞撞墙弹地起身 · 4受身</span>
+        <span class="hint-key">静立 5s</span><span>自动触发 34 专属个性待机（闻手腕上的香水）</span>
+      </div>
+    </aside>
+
+    <!-- Desktop Quick Trigger Bar -->
+    <div id="desktopDock">
+      <div class="dock-row">
+        <button class="dock-btn" id="dockDodge" type="button"><span class="dock-kbd">Space</span> 闪避/翻越</button>
+        <button class="dock-btn" id="dockInteract" type="button"><span class="dock-kbd">E</span> 交互</button>
+        <button class="dock-btn" id="dockCombat" type="button"><span class="dock-kbd">Q</span> 持香戒备</button>
+        <button class="dock-btn" id="dockSpray" type="button"><span class="dock-kbd">J</span> 玫瑰喷雾</button>
+        <button class="dock-btn warn" id="dockHit1" type="button"><span class="dock-kbd">1</span> 轻受击</button>
+        <button class="dock-btn warn" id="dockHit2" type="button"><span class="dock-kbd">2</span> 重受击</button>
+        <button class="dock-btn warn" id="dockHit3" type="button"><span class="dock-kbd">3</span> 击飞连段</button>
+        <button class="dock-btn warn" id="dockHit4" type="button"><span class="dock-kbd">4</span> 空中受身</button>
+      </div>
+    </div>
+
+    <!-- Mobile / Touch Controls -->
+    <div id="mobileControls">
+      <div id="joystickBase">
+        <div id="joystickRingLabel">拖动摇杆</div>
+        <div id="joystickKnob"></div>
+      </div>
+      <div id="thumbCluster">
+        <button class="thumb-btn teal" id="mobInteract" type="button">交互<br /><small>E</small></button>
+        <button class="thumb-btn" id="mobCombat" type="button">持香<br /><small>Q</small></button>
+        <button class="thumb-btn gold" id="mobLaunch" type="button">击飞<br /><small>测试</small></button>
+        <button class="thumb-btn" id="mobDodge" type="button" style="grid-column: span 2">闪避 / 翻越</button>
+        <button class="thumb-btn primary" id="mobSpray" type="button">喷雾<br /><small>攻</small></button>
+      </div>
+    </div>
+
+    <div id="loadingOverlay">
+      <div class="spinner"></div>
+      <div id="loadingText">正在流式解码 bob V2 (16向 VWA1 图集)…</div>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        // =====================================================================
+        // 1. Constants & Standard-34 Metadata
+        // =====================================================================
+        const VWA_MAGIC = 0x31415756; // 'VWA1' LE
+        const VWA_HEADER_BYTES = 44;
+        const VWA_PALETTE_MAX = 15;
+        const SESSION_BUST = 'v=20261226_bob_play_v1';
+        const ASSET_BASE = './assets/voidwalker/v2';
+        const utf8Decoder = new TextDecoder();
+        const IS_LE = new Uint8Array(new Uint32Array([0x11223344]).buffer)[0] === 0x44;
+
+        const STD34_META = [
+          { slot: 1,  id: 'idle',                zh: '自然站立',     loop: true,  fps: 5 },
+          { slot: 2,  id: 'stroll',              zh: '慢走',         loop: true,  fps: 8 },
+          { slot: 3,  id: 'walk',                zh: '正常行走',     loop: true,  fps: 10 },
+          { slot: 4,  id: 'jog',                 zh: '小跑',         loop: true,  fps: 12 },
+          { slot: 5,  id: 'sprint',              zh: '疾跑',         loop: true,  fps: 14 },
+          { slot: 6,  id: 'brake',               zh: '急停',         loop: false, fps: 11 },
+          { slot: 7,  id: 'pivot',               zh: '原地转身',     loop: false, fps: 12 },
+          { slot: 8,  id: 'equip_prop',          zh: '举香戒备',     loop: false, fps: 11 },
+          { slot: 9,  id: 'holster_prop',        zh: '收香归位',     loop: false, fps: 11 },
+          { slot: 10, id: 'combat_idle',         zh: '战斗待机',     loop: true,  fps: 6 },
+          { slot: 11, id: 'combat_move_fwd',     zh: '持香前进',     loop: true,  fps: 11 },
+          { slot: 12, id: 'combat_move_bwd',     zh: '持香后退',     loop: true,  fps: 11 },
+          { slot: 13, id: 'combat_strafe_left',  zh: '持香左移',     loop: true,  fps: 11 },
+          { slot: 14, id: 'combat_strafe_right', zh: '持香右移',     loop: true,  fps: 11 },
+          { slot: 15, id: 'directional_dodge',   zh: '定向闪避',     loop: false, fps: 12 },
+          { slot: 16, id: 'hit_light',           zh: '轻受击',       loop: false, fps: 13 },
+          { slot: 17, id: 'stagger',             zh: '重受击',       loop: false, fps: 11 },
+          { slot: 18, id: 'launch',              zh: '被击飞',       loop: false, fps: 13 },
+          { slot: 19, id: 'airborne',            zh: '空中失控',     loop: true,  fps: 11 },
+          { slot: 20, id: 'wall_bounce',         zh: '撞墙反弹',     loop: false, fps: 12 },
+          { slot: 21, id: 'ground_bounce',       zh: '落地弹起',     loop: false, fps: 12 },
+          { slot: 22, id: 'knockdown',           zh: '倒地',         loop: false, fps: 10 },
+          { slot: 23, id: 'get_up',              zh: '起身',         loop: false, fps: 10 },
+          { slot: 24, id: 'air_recovery',        zh: '空中受身',     loop: false, fps: 12 },
+          { slot: 25, id: 'death',               zh: '战败',         loop: false, fps: 9 },
+          { slot: 26, id: 'interact_push',       zh: '推木箱',       loop: false, fps: 10 },
+          { slot: 27, id: 'interact_pull',       zh: '拉木箱',       loop: false, fps: 10 },
+          { slot: 28, id: 'interact_pickup',     zh: '拾取物品',     loop: false, fps: 10 },
+          { slot: 29, id: 'interact_place',      zh: '放置物品',     loop: false, fps: 10 },
+          { slot: 30, id: 'sit_enter',           zh: '长椅落座',     loop: false, fps: 10 },
+          { slot: 31, id: 'sit_idle',            zh: '坐姿待机',     loop: true,  fps: 5 },
+          { slot: 32, id: 'sit_exit',            zh: '离座起身',     loop: false, fps: 10 },
+          { slot: 33, id: 'vault',               zh: '栏杆翻越',     loop: false, fps: 12 },
+          { slot: 34, id: 'signature_idle',      zh: '闻腕间香水',   loop: false, fps: 7 },
+        ];
+        const STD34_BY_ID = new Map(STD34_META.map((m) => [m.id, m]));
+
+        const DIR16_NAMES = [
+          'S', 'SSE', 'SE', 'ESE', 'E', 'ENE', 'NE', 'NNE',
+          'N', 'NNW', 'NW', 'WNW', 'W', 'WSW', 'SW', 'SSW',
+        ];
+
+        const TIER_SPEED = {
+          stroll: 58,
+          walk: 96,
+          jog: 148,
+          sprint: 204,
+        };
+        const TIER_ZH = {
+          idle: '静止',
+          stroll: '慢走',
+          walk: '常走',
+          jog: '小跑',
+          sprint: '疾跑',
+          combat: '戒备',
+        };
+
+        // =====================================================================
+        // 2. Exact VWA1 Codec + Half-Circle 16-Dir Mirror NW 21° Relight
+        //    (Exact parity with src/games/voidwalker/engine/indexedAtlasVwaCodec.ts)
+        // =====================================================================
+        function rgbLuminance(r, g, b) {
+          return 0.299 * r + 0.587 * g + 0.114 * b;
+        }
+
+        function computeFnv1a32(data) {
+          let h = 0x811c9dc5;
+          for (let i = 0; i < data.length; i++) {
+            h ^= data[i];
+            h = Math.imul(h, 0x01000193);
+          }
+          return h >>> 0;
+        }
+
+        function packRgba32(r, g, b, a) {
+          if (IS_LE) {
+            return (((a & 0xff) << 24) | ((b & 0xff) << 16) | ((g & 0xff) << 8) | (r & 0xff)) >>> 0;
+          }
+          return (((r & 0xff) << 24) | ((g & 0xff) << 16) | ((b & 0xff) << 8) | (a & 0xff)) >>> 0;
+        }
+
+        function remapShadeTierForMirrorNW(shadeTier, mirrored) {
+          if (!mirrored || shadeTier === 3 || shadeTier === 1) return shadeTier;
+          return shadeTier === 0 ? 2 : 0;
+        }
+
+        function resolveHalfCircleDirection(fullDirIdx, fullDirCount, halfCircle = true) {
+          const n = Math.max(1, Math.floor(fullDirCount));
+          const normIdx = ((Math.floor(fullDirIdx) % n) + n) % n;
+          const yawDeg = (normIdx * 360) / n;
+          if (!halfCircle || n <= 2) {
+            return { fullDirIdx: normIdx, storedDirIdx: normIdx, mirrored: false, yawDeg, storedDirCount: n };
+          }
+          const half = n >> 1;
+          const storedDirCount = half + 1;
+          if (normIdx <= half) {
+            return { fullDirIdx: normIdx, storedDirIdx: normIdx, mirrored: false, yawDeg, storedDirCount };
+          }
+          return { fullDirIdx: normIdx, storedDirIdx: n - normIdx, mirrored: true, yawDeg, storedDirCount };
+        }
+
+        function inferMaterialGroupsFromPalette15(palette15) {
+          const n = Math.min(VWA_PALETTE_MAX, palette15.length);
+          const ramps = [];
+          let gid = 0;
+          for (let start = 0; start < n; start += 3) {
+            const end = Math.min(n, start + 3);
+            const idxs = [];
+            for (let j = start; j < end; j++) idxs.push(j + 1);
+            idxs.sort((a, b) => {
+              const ca = palette15[a - 1];
+              const cb = palette15[b - 1];
+              return rgbLuminance(ca[0], ca[1], ca[2]) - rgbLuminance(cb[0], cb[1], cb[2]);
+            });
+            if (idxs.length === 3) {
+              ramps.push({ groupId: gid++, shadowIdx: idxs[0], midIdx: idxs[1], litIdx: idxs[2], neutral: false });
+            } else if (idxs.length === 2) {
+              ramps.push({ groupId: gid++, shadowIdx: idxs[0], midIdx: idxs[0], litIdx: idxs[1], neutral: false });
+            } else if (idxs.length === 1) {
+              ramps.push({ groupId: gid++, shadowIdx: idxs[0], midIdx: idxs[0], litIdx: idxs[0], neutral: true });
+            }
+          }
+          return ramps;
+        }
+
+        function buildMirrorColorLut(materialGroups, palette15) {
+          const mirrorColorLut = new Uint8Array(64);
+          const materialGroupOfColor = new Uint8Array(16);
+          materialGroupOfColor.fill(255);
+          const rampByColor = new Array(16);
+          const effectiveGroups =
+            materialGroups && materialGroups.length > 0
+              ? materialGroups
+              : inferMaterialGroupsFromPalette15(palette15);
+
+          for (let g = 0; g < effectiveGroups.length; g++) {
+            const ramp = effectiveGroups[g];
+            const ids = [ramp.shadowIdx, ramp.midIdx, ramp.litIdx];
+            for (let k = 0; k < ids.length; k++) {
+              const c = ids[k] & 0x0f;
+              if (c >= 1 && c <= 15 && materialGroupOfColor[c] === 255) {
+                materialGroupOfColor[c] = ramp.groupId & 0xff;
+                rampByColor[c] = ramp;
+              }
+            }
+          }
+
+          for (let packed = 1; packed < 64; packed++) {
+            const colorIdx = packed & 0x0f;
+            if (colorIdx === 0) {
+              mirrorColorLut[packed] = 0;
+              continue;
+            }
+            const shadeTier = (packed >> 4) & 0x03;
+            const ramp = rampByColor[colorIdx];
+            if (!ramp || ramp.neutral || shadeTier === 3) {
+              mirrorColorLut[packed] = colorIdx;
+              continue;
+            }
+            const remappedTier = remapShadeTierForMirrorNW(shadeTier, true);
+            if (remappedTier === 0) {
+              mirrorColorLut[packed] = ramp.shadowIdx & 0x0f;
+            } else if (remappedTier === 2) {
+              mirrorColorLut[packed] = ramp.litIdx & 0x0f;
+            } else {
+              if (colorIdx === ramp.shadowIdx) {
+                mirrorColorLut[packed] = ramp.litIdx & 0x0f;
+              } else if (colorIdx === ramp.litIdx) {
+                mirrorColorLut[packed] = ramp.shadowIdx & 0x0f;
+              } else {
+                mirrorColorLut[packed] = ramp.midIdx & 0x0f;
+              }
+            }
+          }
+
+          return { mirrorColorLut, materialGroupOfColor };
+        }
+
+        function decompressLzBlock(src, rawLen) {
+          const dst = new Uint8Array(rawLen);
+          let rp = 0;
+          let wp = 0;
+          const srcLen = src.length;
+          while (rp < srcLen && wp < rawLen) {
+            const token = src[rp++];
+            let litLen = token >> 4;
+            if (litLen === 15) {
+              let b = 255;
+              while (b === 255 && rp < srcLen) {
+                b = src[rp++];
+                litLen += b;
+              }
+            }
+            if (litLen > 0) {
+              dst.set(src.subarray(rp, rp + litLen), wp);
+              rp += litLen;
+              wp += litLen;
+            }
+            if (rp >= srcLen || wp >= rawLen) break;
+            const dist = src[rp++] | (src[rp++] << 8);
+            if (dist <= 0 || dist > wp) {
+              throw new Error(`VWA corrupt LZ back-ref dist=${dist} wp=${wp}`);
+            }
+            let matchLen = (token & 0x0f) + 4;
+            if ((token & 0x0f) === 15) {
+              let b = 255;
+              while (b === 255 && rp < srcLen) {
+                b = src[rp++];
+                matchLen += b;
+              }
+            }
+            let ref = wp - dist;
+            for (let k = 0; k < matchLen && wp < rawLen; k++) {
+              dst[wp++] = dst[ref++];
+            }
+          }
+          if (wp !== rawLen) {
+            throw new Error(`VWA LZ len mismatch ${wp} !== ${rawLen}`);
+          }
+          return dst;
+        }
+
+        function decodeRle6RectInto(payload, offset, byteLen, dst, strideW, bx, by, bw, bh, xorMode) {
+          const total = bw * bh;
+          if (!total || !byteLen) return;
+          let rp = offset;
+          const end = offset + byteLen;
+          let outIdx = 0;
+          let curY = by;
+          let curX = bx;
+          const endX = bx + bw;
+
+          while (rp < end && outIdx < total) {
+            const b = payload[rp++];
+            const tag = b & 0xc0;
+            if (tag === 0x00) {
+              if (b !== 0) {
+                const pos = curY * strideW + curX;
+                dst[pos] = xorMode ? dst[pos] ^ b : b;
+              } else if (!xorMode) {
+                dst[curY * strideW + curX] = 0;
+              }
+              outIdx++;
+              curX++;
+              if (curX === endX) {
+                curX = bx;
+                curY++;
+              }
+            } else if (tag === 0x40) {
+              let rem = (b & 0x3f) + 2;
+              if (outIdx + rem > total) rem = total - outIdx;
+              outIdx += rem;
+              if (xorMode) {
+                const adv = (curX - bx) + rem;
+                curY += Math.floor(adv / bw);
+                curX = bx + (adv % bw);
+              } else {
+                while (rem > 0) {
+                  const n = Math.min(rem, endX - curX);
+                  const pos = curY * strideW + curX;
+                  dst.fill(0, pos, pos + n);
+                  rem -= n;
+                  curX += n;
+                  if (curX === endX) {
+                    curX = bx;
+                    curY++;
+                  }
+                }
+              }
+            } else if (tag === 0x80) {
+              let rem = (b & 0x3f) + 2;
+              const sym = payload[rp++];
+              if (outIdx + rem > total) rem = total - outIdx;
+              outIdx += rem;
+              while (rem > 0) {
+                const n = Math.min(rem, endX - curX);
+                const pos = curY * strideW + curX;
+                if (xorMode) {
+                  for (let k = 0; k < n; k++) dst[pos + k] ^= sym;
+                } else {
+                  dst.fill(sym, pos, pos + n);
+                }
+                rem -= n;
+                curX += n;
+                if (curX === endX) {
+                  curX = bx;
+                  curY++;
+                }
+              }
+            } else if (b !== 0xff) {
+              const lo = payload[rp++];
+              let rem = (((b & 0x3f) << 8) | lo) + 66;
+              if (outIdx + rem > total) rem = total - outIdx;
+              outIdx += rem;
+              if (xorMode) {
+                const adv = (curX - bx) + rem;
+                curY += Math.floor(adv / bw);
+                curX = bx + (adv % bw);
+              } else {
+                while (rem > 0) {
+                  const n = Math.min(rem, endX - curX);
+                  const pos = curY * strideW + curX;
+                  dst.fill(0, pos, pos + n);
+                  rem -= n;
+                  curX += n;
+                  if (curX === endX) {
+                    curX = bx;
+                    curY++;
+                  }
+                }
+              }
+            } else {
+              const sym = payload[rp++];
+              let rem = payload[rp++] | (payload[rp++] << 8);
+              if (outIdx + rem > total) rem = total - outIdx;
+              outIdx += rem;
+              while (rem > 0) {
+                const n = Math.min(rem, endX - curX);
+                const pos = curY * strideW + curX;
+                if (xorMode) {
+                  if (sym !== 0) {
+                    for (let k = 0; k < n; k++) dst[pos + k] ^= sym;
+                  }
+                } else {
+                  dst.fill(sym, pos, pos + n);
+                }
+                rem -= n;
+                curX += n;
+                if (curX === endX) {
+                  curX = bx;
+                  curY++;
+                }
+              }
+            }
+          }
+        }
+
+        function decodeVwaAtlas(bytes) {
+          if (bytes.byteLength < VWA_HEADER_BYTES) {
+            throw new Error(`VWA buffer too small: ${bytes.byteLength}`);
+          }
+          const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+          const magic = dv.getUint32(0, true);
+          if (magic !== VWA_MAGIC) {
+            throw new Error(`Bad VWA magic: 0x${magic.toString(16)}`);
+          }
+          const version = dv.getUint16(4, true);
+          const flags = dv.getUint16(6, true);
+          const halfCircle = (flags & 1) !== 0;
+          const lzCompressed = (flags & 2) !== 0;
+          const cellW = dv.getUint16(8, true);
+          const cellH = dv.getUint16(10, true);
+          const pivotX = dv.getUint16(12, true);
+          const pivotY = dv.getUint16(14, true);
+          const fullDirCount = bytes[16];
+          const storedDirCount = bytes[17];
+          const keyframeInterval = Math.max(1, bytes[18]);
+          const clipCount = bytes[19];
+          const totalStoredFrames = dv.getUint32(20, true);
+          const rawPayloadLen = dv.getUint32(24, true);
+          const compPayloadLen = dv.getUint32(28, true);
+          const expectedChecksum = dv.getUint32(32, true);
+          const heroId = dv.getUint32(36, true);
+          const metaBytesLen = dv.getUint32(40, true);
+
+          let rp = VWA_HEADER_BYTES;
+          const palette15 = [];
+          for (let i = 0; i < VWA_PALETTE_MAX; i++) {
+            palette15.push([bytes[rp++], bytes[rp++], bytes[rp++]]);
+          }
+
+          const groupCount = bytes[rp++];
+          const materialGroups = [];
+          for (let g = 0; g < groupCount; g++) {
+            const shadowIdx = bytes[rp++];
+            const midIdx = bytes[rp++];
+            const litIdx = bytes[rp++];
+            const packedMeta = bytes[rp++];
+            materialGroups.push({
+              groupId: packedMeta & 0x7f,
+              shadowIdx,
+              midIdx,
+              litIdx,
+              neutral: (packedMeta & 0x80) !== 0,
+            });
+          }
+
+          const clips = [];
+          const clipByName = new Map();
+          for (let c = 0; c < clipCount; c++) {
+            const nl = bytes[rp++];
+            const name = utf8Decoder.decode(bytes.subarray(rp, rp + nl));
+            rp += nl;
+            const frameCount = dv.getUint16(rp, true);
+            rp += 2;
+            const fps = bytes[rp++];
+            const cf = bytes[rp++];
+            const firstFrameIndex = dv.getUint32(rp, true);
+            rp += 4;
+            const cm = { name, frameCount, fps, loop: (cf & 1) !== 0, firstFrameIndex };
+            clips.push(cm);
+            clipByName.set(name, cm);
+          }
+
+          const frames = new Array(totalStoredFrames);
+          for (let i = 0; i < totalStoredFrames; i++) {
+            frames[i] = {
+              payloadOffset: dv.getUint32(rp, true),
+              payloadLen: dv.getUint16(rp + 4, true),
+              isXorDelta: (bytes[rp + 6] & 1) !== 0,
+              bboxX: dv.getUint16(rp + 8, true),
+              bboxY: dv.getUint16(rp + 10, true),
+              bboxW: dv.getUint16(rp + 12, true),
+              bboxH: dv.getUint16(rp + 14, true),
+            };
+            rp += 16;
+          }
+
+          const payloadSlice = bytes.subarray(VWA_HEADER_BYTES + metaBytesLen, VWA_HEADER_BYTES + metaBytesLen + compPayloadLen);
+          const payload = lzCompressed ? decompressLzBlock(payloadSlice, rawPayloadLen) : payloadSlice.slice();
+          const actualChecksum = computeFnv1a32(payload);
+          if (actualChecksum !== expectedChecksum) {
+            throw new Error(`VWA checksum mismatch: 0x${actualChecksum.toString(16)} !== 0x${expectedChecksum.toString(16)}`);
+          }
+
+          const { mirrorColorLut, materialGroupOfColor } = buildMirrorColorLut(materialGroups, palette15);
+          const pal32Normal = new Uint32Array(64);
+          const pal32Mirror = new Uint32Array(64);
+          for (let packed = 1; packed < 64; packed++) {
+            const c = packed & 0x0f;
+            if (c < 1 || c > VWA_PALETTE_MAX) continue;
+            const rgb = palette15[c - 1];
+            pal32Normal[packed] = packRgba32(rgb[0], rgb[1], rgb[2], 255);
+            const mc = mirrorColorLut[packed];
+            if (mc >= 1 && mc <= VWA_PALETTE_MAX) {
+              const mrgb = palette15[mc - 1];
+              pal32Mirror[packed] = packRgba32(mrgb[0], mrgb[1], mrgb[2], 255);
+            } else {
+              pal32Mirror[packed] = pal32Normal[packed];
+            }
+          }
+
+          return {
+            version,
+            heroId,
+            cellW,
+            cellH,
+            pivotX,
+            pivotY,
+            fullDirCount,
+            storedDirCount,
+            halfCircle,
+            lzCompressed,
+            keyframeInterval,
+            palette15,
+            materialGroups,
+            materialGroupOfColor,
+            mirrorColorLut,
+            pal32Normal,
+            pal32Mirror,
+            clips,
+            clipByName,
+            frames,
+            payload,
+            _scratchPacked: new Uint8Array(cellW * cellH),
+            _lastClipIdx: -1,
+            _lastStoredDir: -1,
+            _lastFrameIdx: -1,
+          };
+        }
+
+        function decodeVwaStoredFramePacked(atlas, clipName, storedDirIdx, frameIdx) {
+          const clip = atlas.clipByName.get(clipName);
+          if (!clip || clip.frameCount <= 0) return null;
+          const dir = ((Math.floor(storedDirIdx) % atlas.storedDirCount) + atlas.storedDirCount) % atlas.storedDirCount;
+          const fCount = clip.frameCount;
+          const targetF = ((Math.floor(frameIdx) % fCount) + fCount) % fCount;
+          const trackBase = clip.firstFrameIndex + dir * fCount;
+          const scratch = atlas._scratchPacked;
+          const clipIdx = clip.firstFrameIndex;
+          const isSameTrack = atlas._lastClipIdx === clipIdx && atlas._lastStoredDir === dir;
+
+          if (isSameTrack && atlas._lastFrameIdx === targetF) {
+            return scratch;
+          }
+
+          let startF;
+          const targetMeta = atlas.frames[trackBase + targetF];
+          if (!targetMeta.isXorDelta) {
+            startF = targetF;
+          } else if (isSameTrack && atlas._lastFrameIdx >= 0 && atlas._lastFrameIdx < targetF) {
+            let nearestKey = targetF;
+            while (nearestKey > atlas._lastFrameIdx && atlas.frames[trackBase + nearestKey].isXorDelta) {
+              nearestKey--;
+            }
+            startF = !atlas.frames[trackBase + nearestKey].isXorDelta && nearestKey > atlas._lastFrameIdx
+              ? nearestKey
+              : atlas._lastFrameIdx + 1;
+          } else {
+            let k = targetF;
+            while (k > 0 && atlas.frames[trackBase + k].isXorDelta) k--;
+            startF = k;
+          }
+
+          for (let f = startF; f <= targetF; f++) {
+            const fm = atlas.frames[trackBase + f];
+            if (!fm.isXorDelta) {
+              scratch.fill(0);
+              if (fm.bboxW > 0 && fm.bboxH > 0) {
+                decodeRle6RectInto(
+                  atlas.payload, fm.payloadOffset, fm.payloadLen,
+                  scratch, atlas.cellW, fm.bboxX, fm.bboxY, fm.bboxW, fm.bboxH, false
+                );
+              }
+            } else if (fm.bboxW > 0 && fm.bboxH > 0) {
+              decodeRle6RectInto(
+                atlas.payload, fm.payloadOffset, fm.payloadLen,
+                scratch, atlas.cellW, fm.bboxX, fm.bboxY, fm.bboxW, fm.bboxH, true
+              );
+            }
+          }
+
+          atlas._lastClipIdx = clipIdx;
+          atlas._lastStoredDir = dir;
+          atlas._lastFrameIdx = targetF;
+          return scratch;
+        }
+
+        // =====================================================================
+        // 3. Hero Pack Loader & Zero-GC 2048x2048 LRU Tile Cache
+        // =====================================================================
+        const CACHE_SIZE = 2048;
+        const heroPackCache = new Map();
+        const loadingHeroPromises = new Map();
+        let activeHeroId = 700;
+        let activePack = null;
+
+        function createTileCache(cellW, cellH) {
+          const cols = Math.max(1, Math.floor(CACHE_SIZE / cellW));
+          const rows = Math.max(1, Math.floor(CACHE_SIZE / cellH));
+          const capacity = cols * rows;
+          const canvas = document.createElement('canvas');
+          canvas.width = cols * cellW;
+          canvas.height = rows * cellH;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+          const cellImageData = ctx.createImageData(cellW, cellH);
+          const cellRgba32 = new Uint32Array(cellImageData.data.buffer);
+          return {
+            canvas,
+            ctx,
+            cellImageData,
+            cellRgba32,
+            cols,
+            rows,
+            capacity,
+            slotByKey: new Map(),
+            keyBySlot: new Array(capacity).fill(null),
+            stampBySlot: new Int32Array(capacity),
+            clock: 0,
+            hits: 0,
+            misses: 0,
+          };
+        }
+
+        async function fetchVwaBytes(fileName, sha) {
+          const v = (sha || SESSION_BUST).slice(0, 12);
+          const res = await fetch(`${ASSET_BASE}/${fileName}?v=${v}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${fileName}`);
+          return new Uint8Array(await res.arrayBuffer());
+        }
+
+        async function loadHeroPack(heroId) {
+          if (heroPackCache.has(heroId)) return heroPackCache.get(heroId);
+          if (loadingHeroPromises.has(heroId)) return loadingHeroPromises.get(heroId);
+
+          const p = (async () => {
+            const mfRes = await fetch(`${ASSET_BASE}/std34_${heroId}.manifest.json?${SESSION_BUST}`, { cache: 'no-cache' });
+            if (!mfRes.ok) throw new Error(`HTTP ${mfRes.status} loading std34_${heroId}.manifest.json`);
+            const manifest = await mfRes.json();
+
+            let pack = null;
+            if (manifest.packs?.full16?.file) {
+              try {
+                const raw16 = await fetchVwaBytes(manifest.packs.full16.file, manifest.packs.full16.sha256);
+                const atlas16 = decodeVwaAtlas(raw16);
+                pack = {
+                  heroId,
+                  manifest,
+                  mode: 'full16',
+                  full16: atlas16,
+                  d0: null,
+                  d4: null,
+                  d8: null,
+                  d12: null,
+                  cellW: atlas16.cellW,
+                  cellH: atlas16.cellH,
+                  pivotX: atlas16.pivotX,
+                  pivotY: atlas16.pivotY,
+                  fullDirCount: atlas16.fullDirCount,
+                  storedDirCount: atlas16.storedDirCount,
+                  halfCircle: atlas16.halfCircle,
+                  cache: createTileCache(atlas16.cellW, atlas16.cellH),
+                  bytesLoaded: raw16.byteLength,
+                };
+              } catch (err) {
+                console.warn('full16 fallback to 4-dir:', err);
+              }
+            }
+
+            if (!pack) {
+              const p0 = manifest.packs?.d0;
+              const p4 = manifest.packs?.d4;
+              const p8 = manifest.packs?.d8;
+              const p12 = manifest.packs?.d12;
+              const [b0, b4, b8, b12] = await Promise.all([
+                fetchVwaBytes(p0.file, p0.sha256),
+                fetchVwaBytes(p4.file, p4.sha256),
+                p8?.file ? fetchVwaBytes(p8.file, p8.sha256).catch(() => null) : Promise.resolve(null),
+                p12?.file ? fetchVwaBytes(p12.file, p12.sha256).catch(() => null) : Promise.resolve(null),
+              ]);
+              const d0 = decodeVwaAtlas(b0);
+              const d4 = decodeVwaAtlas(b4);
+              const d8 = b8 ? decodeVwaAtlas(b8) : null;
+              const d12 = b12 ? decodeVwaAtlas(b12) : null;
+              pack = {
+                heroId,
+                manifest,
+                mode: 'dir4',
+                full16: null,
+                d0,
+                d4,
+                d8,
+                d12,
+                cellW: d4.cellW,
+                cellH: d4.cellH,
+                pivotX: d4.pivotX,
+                pivotY: d4.pivotY,
+                fullDirCount: d8 && d12 ? 4 : 3,
+                storedDirCount: d8 && d12 ? 4 : 2,
+                halfCircle: false,
+                cache: createTileCache(d4.cellW, d4.cellH),
+                bytesLoaded: b0.byteLength + b4.byteLength + (b8 ? b8.byteLength : 0) + (b12 ? b12.byteLength : 0),
+              };
+            }
+
+            heroPackCache.set(heroId, pack);
+            return pack;
+          })().finally(() => loadingHeroPromises.delete(heroId));
+
+          loadingHeroPromises.set(heroId, p);
+          return p;
+        }
+
+        function resolveDirForPack(pack, dir16) {
+          const norm16 = ((Math.round(dir16) % 16) + 16) % 16;
+          if (pack.mode === 'full16' && pack.full16) {
+            const res = resolveHalfCircleDirection(norm16, pack.full16.fullDirCount, pack.full16.halfCircle);
+            return {
+              atlas: pack.full16,
+              storedDirIdx: res.storedDirIdx,
+              mirrored: res.mirrored,
+              dirKey: `f${res.fullDirIdx}`,
+              dir16: norm16,
+            };
+          }
+          // 4-dir graceful compass mapping (0..15 -> d0/d4/d8/d12)
+          if (norm16 <= 1 || norm16 === 15) {
+            return { atlas: pack.d0, storedDirIdx: 0, mirrored: false, dirKey: 'd0', dir16: norm16 };
+          }
+          if (norm16 >= 2 && norm16 <= 6) {
+            return { atlas: pack.d4, storedDirIdx: 0, mirrored: false, dirKey: 'd4', dir16: norm16 };
+          }
+          if (norm16 >= 7 && norm16 <= 9) {
+            const a = pack.d8 || pack.d0;
+            return { atlas: a, storedDirIdx: 0, mirrored: false, dirKey: pack.d8 ? 'd8' : 'd0', dir16: norm16 };
+          }
+          // West sector 10..14
+          if (pack.d12) {
+            return { atlas: pack.d12, storedDirIdx: 0, mirrored: false, dirKey: 'd12', dir16: norm16 };
+          }
+          return { atlas: pack.d4, storedDirIdx: 0, mirrored: true, dirKey: 'd4m', dir16: norm16 };
+        }
+
+        function resolveCachedSpriteTile(pack, clipName, dir16, frameIdx) {
+          const dInfo = resolveDirForPack(pack, dir16);
+          const atlas = dInfo.atlas;
+          const clipMeta = atlas.clipByName.get(clipName) || atlas.clipByName.get('idle');
+          if (!clipMeta || clipMeta.frameCount <= 0) return null;
+          const f = ((Math.floor(frameIdx) % clipMeta.frameCount) + clipMeta.frameCount) % clipMeta.frameCount;
+          const cache = pack.cache;
+          const key = `${clipMeta.name}:${dInfo.dirKey}:${f}`;
+          const clock = ++cache.clock;
+
+          const existing = cache.slotByKey.get(key);
+          if (existing) {
+            cache.hits++;
+            existing.stamp = clock;
+            cache.stampBySlot[existing.slotIdx] = clock;
+            const col = existing.slotIdx % cache.cols;
+            const row = (existing.slotIdx / cache.cols) | 0;
+            return {
+              sx: col * pack.cellW,
+              sy: row * pack.cellH,
+              frame: f,
+              mirrored: dInfo.mirrored,
+              storedDirIdx: dInfo.storedDirIdx,
+            };
+          }
+
+          cache.misses++;
+          let targetSlot = -1;
+          let oldestStamp = 0x7fffffff;
+          for (let i = 0; i < cache.capacity; i++) {
+            if (cache.keyBySlot[i] === null) {
+              targetSlot = i;
+              break;
+            }
+            if (cache.stampBySlot[i] < oldestStamp) {
+              oldestStamp = cache.stampBySlot[i];
+              targetSlot = i;
+            }
+          }
+          if (targetSlot < 0) targetSlot = 0;
+          const evicted = cache.keyBySlot[targetSlot];
+          if (evicted !== null) cache.slotByKey.delete(evicted);
+
+          const packed = decodeVwaStoredFramePacked(atlas, clipMeta.name, dInfo.storedDirIdx, f);
+          const out32 = cache.cellRgba32;
+          const w = atlas.cellW;
+          const h = atlas.cellH;
+          if (!dInfo.mirrored) {
+            const pal = atlas.pal32Normal;
+            const total = w * h;
+            for (let i = 0; i < total; i++) {
+              const p = packed[i];
+              out32[i] = p === 0 ? 0 : pal[p];
+            }
+          } else {
+            const palMir = atlas.pal32Mirror;
+            const maxX = w - 1;
+            for (let y = 0; y < h; y++) {
+              const rowOff = y * w;
+              for (let x = 0; x < w; x++) {
+                const p = packed[rowOff + (maxX - x)];
+                out32[rowOff + x] = p === 0 ? 0 : palMir[p];
+              }
+            }
+          }
+
+          const col = targetSlot % cache.cols;
+          const row = (targetSlot / cache.cols) | 0;
+          const sx = col * w;
+          const sy = row * h;
+          cache.ctx.putImageData(cache.cellImageData, sx, sy);
+          cache.keyBySlot[targetSlot] = key;
+          cache.stampBySlot[targetSlot] = clock;
+          cache.slotByKey.set(key, { key, slotIdx: targetSlot, stamp: clock });
+
+          return {
+            sx,
+            sy,
+            frame: f,
+            mirrored: dInfo.mirrored,
+            storedDirIdx: dInfo.storedDirIdx,
+          };
+        }
+
+        // =====================================================================
+        // 4. Compass Math (Exact Voidwalker 16-Direction Convention)
+        //    d=0 South (+Y), d=4 East (+X), d=8 North (-Y), d=12 West (-X)
+        // =====================================================================
+        function normYaw360(deg) {
+          return ((deg % 360) + 360) % 360;
+        }
+        function normDeltaDeg(deg) {
+          let x = ((((deg + 180) % 360) + 360) % 360) - 180;
+          return x === -180 ? 180 : x;
+        }
+        function groundVecToYawDeg(dx, dy) {
+          return normYaw360(Math.atan2(dx, dy) * (180 / Math.PI));
+        }
+        function yawDegToGroundVec(yawDeg) {
+          const rad = normYaw360(yawDeg) * (Math.PI / 180);
+          return { dx: Math.sin(rad), dy: Math.cos(rad) };
+        }
+        function yawDegToDir16(yawDeg) {
+          return Math.round(normYaw360(yawDeg) / 22.5) % 16;
+        }
+        function clamp(v, lo, hi) {
+          return v < lo ? lo : v > hi ? hi : v;
+        }
+
+        // =====================================================================
+        // 5. Shanghai Anfu Road Isometric Street World Definition (1400 x 900)
+        // =====================================================================
+        const WORLD_W = 1400;
+        const WORLD_H = 900;
+        const PLAY_BOUNDS = { minX: 118, maxX: 1316, minY: 274, maxY: 842 };
+
+        const world = {
+          benches: [
+            { id: 'bench_west', x: 470, y: 326, w: 94, h: 24, seatX: 470, seatY: 328, label: '长椅 [E 坐下]' },
+            { id: 'bench_east', x: 942, y: 326, w: 94, h: 24, seatX: 942, seatY: 328, label: '长椅 [E 坐下]' },
+          ],
+          hurdles: [
+            { id: 'hurdle_west', x: 418, y: 444, w: 96, h: 22, label: '低栏杆 [Space 翻越]' },
+            { id: 'hurdle_east', x: 856, y: 444, w: 96, h: 22, label: '低栏杆 [Space 翻越]' },
+          ],
+          crate: {
+            id: 'supply_crate',
+            x: 590,
+            y: 416,
+            w: 44,
+            h: 32,
+            targetX: 590,
+            targetY: 416,
+            slideT: 1,
+            startX: 590,
+            startY: 416,
+            lastMode: 'pull',
+            label: '木箱 [E 推拉]',
+          },
+          cafeTable: {
+            id: 'cafe_table',
+            x: 712,
+            y: 326,
+            r: 22,
+            hasItem: true,
+            labelPickup: '咖啡杯 [E 拾取]',
+            labelPlace: '咖啡桌 [E 放回]',
+          },
+          dummy: {
+            id: 'training_dummy',
+            x: 1068,
+            y: 576,
+            r: 18,
+            wobble: 0,
+            wobbleVel: 0,
+            flash: 0,
+            hits: 0,
+            label: '木人桩 [J 喷香]',
+          },
+          turret: {
+            id: 'orb_turret',
+            x: 1236,
+            y: 576,
+            r: 18,
+            enabled: false,
+            cooldown: 1.4,
+            charge: 0,
+            shotCount: 0,
+            label: '测试发射器 [点击开关]',
+          },
+          trees: [
+            { id: 'tree_nw', x: 168, y: 472, trunkR: 13, canopyR: 60, seed: 11 },
+            { id: 'tree_nc', x: 322, y: 472, trunkR: 13, canopyR: 56, seed: 23 },
+            { id: 'tree_ne', x: 1175, y: 472, trunkR: 13, canopyR: 60, seed: 37 },
+            { id: 'tree_sw', x: 336, y: 760, trunkR: 14, canopyR: 66, seed: 51 },
+            { id: 'tree_se', x: 902, y: 760, trunkR: 14, canopyR: 64, seed: 67 },
+          ],
+          lamps: [
+            { x: 514, y: 472 },
+            { x: 1018, y: 472 },
+          ],
+          postbox: { x: 196, y: 764, r: 14 },
+        };
+
+        // =====================================================================
+        // 6. Pre-Baked Sunlit Shanghai Anfu Road Static Backdrop (Zero #000000!)
+        // =====================================================================
+        const groundCanvas = document.createElement('canvas');
+        groundCanvas.width = WORLD_W;
+        groundCanvas.height = WORLD_H;
+
+        function hash2d(x, y) {
+          let h = Math.imul(x, 374761393) + Math.imul(y, 668265263);
+          h = Math.imul(h ^ (h >>> 13), 1274126177);
+          return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+        }
+
+        function bakeAnfuBackdrop() {
+          const ctx = groundCanvas.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+
+          // 1. South Sidewalk Base (y = 720..900)
+          ctx.fillStyle = '#c8beaa';
+          ctx.fillRect(0, 720, WORLD_W, 180);
+
+          // 2. North Sidewalk & Café Terrace Base (y = 250..490)
+          ctx.fillStyle = '#cbc1ab';
+          ctx.fillRect(0, 250, WORLD_W, 240);
+
+          // Granite Flagstones (2:1 isometric brick-staggered tiles)
+          const drawSidewalkTiles = (y0, y1) => {
+            const tileW = 48;
+            const tileH = 24;
+            for (let row = 0, y = y0; y < y1; row++, y += tileH) {
+              const offset = (row % 2) * 24;
+              for (let x = -tileW + offset; x < WORLD_W + tileW; x += tileW) {
+                const n = hash2d(x, y);
+                ctx.fillStyle = n > 0.66 ? '#d3c9b5' : n < 0.32 ? '#c2b7a0' : '#cabfa9';
+                ctx.fillRect(x + 1, y + 1, tileW - 2, tileH - 2);
+                // Sunlit NW bevel highlight
+                ctx.fillStyle = 'rgba(248, 242, 228, 0.36)';
+                ctx.fillRect(x + 1, y + 1, tileW - 2, 1);
+                ctx.fillRect(x + 1, y + 1, 1, tileH - 2);
+              }
+            }
+            // Subtle grout lines
+            ctx.fillStyle = 'rgba(130, 121, 106, 0.32)';
+            for (let y = y0; y <= y1; y += tileH) ctx.fillRect(0, y, WORLD_W, 1);
+          };
+          drawSidewalkTiles(252, 480);
+          drawSidewalkTiles(728, 898);
+
+          // Café terrace warm stone carpet zone under Maison Anfu (x = 370..910, y = 266..392)
+          ctx.fillStyle = 'rgba(222, 206, 178, 0.65)';
+          ctx.fillRect(370, 266, 540, 126);
+          ctx.strokeStyle = '#a8967c';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(371, 267, 538, 124);
+
+          // Tactile Shanghai yellow-ochre blind path strips along curbs
+          const drawBlindStrip = (y) => {
+            ctx.fillStyle = '#d9be76';
+            ctx.fillRect(108, y, WORLD_W - 140, 10);
+            ctx.fillStyle = '#c4a65c';
+            for (let x = 112; x < WORLD_W - 40; x += 12) {
+              ctx.fillRect(x, y + 2, 6, 2);
+              ctx.fillRect(x, y + 6, 6, 2);
+            }
+          };
+          drawBlindStrip(454);
+          drawBlindStrip(736);
+
+          // North Curbstone Bevel (y = 480..494)
+          ctx.fillStyle = '#b4aa96';
+          ctx.fillRect(0, 480, WORLD_W, 7);
+          ctx.fillStyle = '#868074';
+          ctx.fillRect(0, 487, WORLD_W, 6);
+          ctx.fillStyle = 'rgba(54, 60, 76, 0.38)';
+          ctx.fillRect(0, 493, WORLD_W, 5);
+
+          // 3. Sunlit Shanghai Anfu Road Asphalt Carriageway (y = 493..722)
+          ctx.fillStyle = '#5c6476';
+          ctx.fillRect(0, 493, WORLD_W, 229);
+
+          // Warm sunlit subtle asphalt grain
+          for (let y = 496; y < 720; y += 6) {
+            for (let x = 0; x < WORLD_W; x += 8) {
+              const r = hash2d(x * 3, y * 5);
+              if (r > 0.72) {
+                ctx.fillStyle = 'rgba(132, 141, 160, 0.25)';
+                ctx.fillRect(x, y, 2, 2);
+              } else if (r < 0.22) {
+                ctx.fillStyle = 'rgba(66, 73, 90, 0.30)';
+                ctx.fillRect(x, y, 2, 2);
+              }
+            }
+          }
+
+          // Road edge drainage gutter bands
+          ctx.fillStyle = 'rgba(165, 168, 176, 0.35)';
+          ctx.fillRect(0, 497, WORLD_W, 3);
+          ctx.fillRect(0, 714, WORLD_W, 3);
+
+          // Warm dashed lane center line (y = 605)
+          ctx.fillStyle = '#e2c57e';
+          for (let x = 28; x < WORLD_W - 20; x += 78) {
+            if (x > 610 && x < 790) continue; // clear around crosswalk
+            ctx.fillRect(x, 604, 42, 4);
+          }
+
+          // Zebra Crosswalk (x = 648..768, y = 504..710)
+          ctx.fillStyle = '#e5dfd1';
+          for (let y = 506; y <= 696; y += 26) {
+            ctx.fillRect(648, y, 120, 14);
+            ctx.fillStyle = 'rgba(182, 176, 164, 0.35)';
+            ctx.fillRect(648, y + 12, 120, 2);
+            ctx.fillStyle = '#e5dfd1';
+          }
+          // Crosswalk stop lines
+          ctx.fillStyle = 'rgba(232, 226, 212, 0.72)';
+          ctx.fillRect(622, 502, 5, 98);
+          ctx.fillRect(790, 612, 5, 100);
+
+          // Eastern Plaza Circle Chalk Marker around Training Dummy
+          ctx.save();
+          ctx.strokeStyle = 'rgba(232, 214, 186, 0.42)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([8, 6]);
+          ctx.beginPath();
+          ctx.ellipse(1068, 582, 84, 42, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // South Curbstone Bevel (y = 720..732)
+          ctx.fillStyle = '#dcd3c0';
+          ctx.fillRect(0, 720, WORLD_W, 6);
+          ctx.fillStyle = '#a99f8c';
+          ctx.fillRect(0, 726, WORLD_W, 5);
+
+          // South low railing along bottom edge (y = 858)
+          ctx.fillStyle = '#7c766c';
+          ctx.fillRect(0, 858, WORLD_W, 8);
+          ctx.fillStyle = '#585f70';
+          for (let x = 40; x < WORLD_W; x += 68) {
+            ctx.fillRect(x, 844, 6, 24);
+          }
+          ctx.fillStyle = '#9e9788';
+          ctx.fillRect(0, 846, WORLD_W, 4);
+
+          // 4. North Anfu Road Sunlit Architectural Row (y = 0..256)
+          // Cast SE shadow of north buildings onto sidewalk
+          ctx.fillStyle = 'rgba(62, 68, 86, 0.24)';
+          ctx.fillRect(96, 250, WORLD_W - 96, 18);
+
+          // --- Building A: West Shikumen Terracotta Brick House (x = 0..366) ---
+          ctx.fillStyle = '#ba7c62';
+          ctx.fillRect(0, 26, 366, 226);
+          // Horizontal brick courses
+          ctx.fillStyle = 'rgba(148, 92, 70, 0.36)';
+          for (let y = 38; y < 246; y += 12) ctx.fillRect(0, y, 366, 1);
+          // Limestone plinth & cornice
+          ctx.fillStyle = '#ded3be';
+          ctx.fillRect(0, 218, 366, 34);
+          ctx.fillStyle = '#ece2cf';
+          ctx.fillRect(0, 14, 366, 16);
+          ctx.fillStyle = '#a49884';
+          ctx.fillRect(0, 30, 366, 4);
+          // Arched Shikumen windows with sage shutters
+          for (const wx of [156, 262]) {
+            ctx.fillStyle = '#526f5e';
+            ctx.fillRect(wx - 14, 72, 14, 88);
+            ctx.fillRect(wx + 56, 72, 14, 88);
+            ctx.fillStyle = '#475066';
+            ctx.fillRect(wx, 68, 56, 94);
+            ctx.fillStyle = '#f2d9a4';
+            ctx.fillRect(wx + 5, 74, 46, 82);
+            ctx.fillStyle = '#5a6378';
+            ctx.fillRect(wx + 27, 74, 3, 82);
+            ctx.fillRect(wx + 5, 114, 46, 3);
+            ctx.fillStyle = '#e8dfd0';
+            ctx.fillRect(wx - 6, 162, 68, 7);
+          }
+
+          // West Courtyard Rebound Brick Wall (x = 0..108, y = 252..858)
+          ctx.fillStyle = '#b4785e';
+          ctx.fillRect(0, 252, 96, 606);
+          ctx.fillStyle = '#d8ccb6';
+          ctx.fillRect(92, 252, 16, 606); // extruded limestone edge face!
+          ctx.fillStyle = 'rgba(54, 60, 76, 0.3)';
+          ctx.fillRect(108, 256, 12, 600);
+          // Subtle brick pillar ribs
+          for (let py = 300; py < 830; py += 120) {
+            ctx.fillStyle = '#c88c71';
+            ctx.fillRect(72, py, 36, 26);
+            ctx.fillStyle = '#ece2cf';
+            ctx.fillRect(74, py, 34, 4);
+          }
+
+          // --- Building B: Center "MAISON ANFU · 安福路 322" Boutique Café (x = 366..918) ---
+          ctx.fillStyle = '#e7dbc6';
+          ctx.fillRect(366, 18, 552, 234);
+          // Subtle warm stucco vertical pilasters
+          ctx.fillStyle = '#f2e8d6';
+          ctx.fillRect(366, 18, 20, 234);
+          ctx.fillRect(634, 18, 18, 234);
+          ctx.fillRect(898, 18, 20, 234);
+          // Roof moulding
+          ctx.fillStyle = '#d3c4aa';
+          ctx.fillRect(366, 6, 552, 14);
+          ctx.fillStyle = '#b9a98e';
+          ctx.fillRect(366, 20, 552, 4);
+
+          // Storefront dark sage-green wooden panelling
+          ctx.fillStyle = '#476556';
+          ctx.fillRect(390, 96, 504, 156);
+          // Café windows & center French doors
+          const bays = [
+            { x: 404, w: 120, isDoor: false },
+            { x: 540, w: 84, isDoor: true },
+            { x: 660, w: 106, isDoor: false },
+            { x: 780, w: 102, isDoor: false },
+          ];
+          for (const b of bays) {
+            ctx.fillStyle = '#f5dcab';
+            ctx.fillRect(b.x, 112, b.w, b.isDoor ? 138 : 104);
+            // Warm interior depth
+            ctx.fillStyle = '#e4be7e';
+            ctx.fillRect(b.x + 6, 118, b.w - 12, b.isDoor ? 70 : 54);
+            // Mullions
+            ctx.fillStyle = '#476556';
+            ctx.fillRect(b.x + Math.floor(b.w / 2) - 2, 112, 4, b.isDoor ? 138 : 104);
+            ctx.fillRect(b.x, 158, b.w, 4);
+            if (!b.isDoor) {
+              ctx.fillStyle = '#5c7e6c';
+              ctx.fillRect(b.x - 2, 218, b.w + 4, 30);
+            }
+          }
+
+          // Striped Burgundy & Cream Angled Café Awning (y = 84..122, extruded 45° feel!)
+          const stripeW = 24;
+          for (let sx = 386, idx = 0; sx < 898; sx += stripeW, idx++) {
+            const w = Math.min(stripeW, 898 - sx);
+            ctx.fillStyle = idx % 2 === 0 ? '#a64458' : '#f4ebdb';
+            ctx.fillRect(sx, 86, w, 30);
+            ctx.fillStyle = idx % 2 === 0 ? '#863547' : '#dfd4c1';
+            ctx.fillRect(sx, 116, w, 9);
+          }
+          // Awning shadow
+          ctx.fillStyle = 'rgba(46, 52, 68, 0.25)';
+          ctx.fillRect(390, 125, 506, 10);
+
+          // Fascia Signboard: "MAISON ANFU · 安福路 322"
+          ctx.fillStyle = '#3c4a46';
+          ctx.fillRect(466, 42, 352, 34);
+          ctx.strokeStyle = '#e2c27d';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(468, 44, 348, 30);
+          ctx.fillStyle = '#f7ecd6';
+          ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('MAISON ANFU · 安福路 322 咖啡馆', 642, 65);
+
+          // --- Building C: East Rose Perfumerie & Florist (x = 918..1400) ---
+          ctx.fillStyle = '#e1cbb6';
+          ctx.fillRect(918, 22, 482, 230);
+          ctx.fillStyle = '#eddac7';
+          ctx.fillRect(918, 12, 482, 14);
+          ctx.fillStyle = '#c5a574';
+          ctx.fillRect(918, 26, 482, 4);
+          // Signboard
+          ctx.fillStyle = '#5c3c4c';
+          ctx.fillRect(980, 44, 290, 32);
+          ctx.strokeStyle = '#e8c47a';
+          ctx.strokeRect(982, 46, 286, 28);
+          ctx.fillStyle = '#fdeef2';
+          ctx.font = '800 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.fillText('ROSE ATELIER · 玫瑰香氛屋', 1125, 65);
+          // Boutique windows with flower boxes
+          for (const bx of [958, 1110, 1252]) {
+            ctx.fillStyle = '#624554';
+            ctx.fillRect(bx, 100, 110, 118);
+            ctx.fillStyle = '#f8e3ca';
+            ctx.fillRect(bx + 6, 106, 98, 92);
+            // Perfume bottle silhouettes inside display
+            ctx.fillStyle = '#d66884';
+            ctx.fillRect(bx + 26, 168, 14, 22);
+            ctx.fillRect(bx + 52, 162, 16, 28);
+            ctx.fillStyle = '#e4be73';
+            ctx.fillRect(bx + 30, 162, 6, 6);
+            ctx.fillRect(bx + 57, 155, 6, 7);
+            // Flower box
+            ctx.fillStyle = '#8f5d42';
+            ctx.fillRect(bx - 4, 200, 118, 18);
+            for (let fx = bx + 4; fx < bx + 106; fx += 14) {
+              ctx.fillStyle = '#5f8b5e';
+              ctx.fillRect(fx, 192, 12, 10);
+              ctx.fillStyle = (fx % 28 === 0) ? '#e67391' : '#f4b5c4';
+              ctx.fillRect(fx + 3, 190, 6, 6);
+            }
+          }
+
+          // East Masonry Pillar Boundary (x = 1332..1400, y = 252..858)
+          ctx.fillStyle = '#cfc2ad';
+          ctx.fillRect(1332, 252, 68, 606);
+          ctx.fillStyle = '#e5dac7';
+          ctx.fillRect(1332, 252, 12, 606);
+
+          // Tree Grates embedded in Sidewalk around Plane Trees
+          for (const t of world.trees) {
+            ctx.fillStyle = '#7e796d';
+            ctx.fillRect(t.x - 24, t.y - 12, 48, 24);
+            ctx.fillStyle = '#656058';
+            ctx.fillRect(t.x - 20, t.y - 9, 40, 18);
+            ctx.fillStyle = '#8b7e6b';
+            ctx.fillRect(t.x - 16, t.y - 6, 32, 12);
+          }
+
+          ctx.textAlign = 'left';
+        }
+        bakeAnfuBackdrop();
+
+        // =====================================================================
+        // 7. Player State, Combat, Physics Reaction Machine & FX Arrays
+        // =====================================================================
+        const player = {
+          x: 700,
+          y: 455,
+          z: 0,
+          vx: 0,
+          vy: 0,
+          vz: 0,
+          speedPxPerSec: 0,
+          facingYawDeg: 0, // 0° = South (facing viewer on load!)
+          moveYawDeg: 0,
+          dir16: 0,
+          mirrored: false,
+          storedDirIdx: 0,
+          gaitTier: 'walk',
+          jogToggle: false,
+          combatMode: false,
+          aiming: false,
+          aimYawDeg: 0,
+          carryingItem: false,
+          // Animation state
+          activeClip: 'idle',
+          activeFrame: 0,
+          runPhase: 0,
+          clipElapsedMs: 0,
+          idleStillSec: 0,
+          sigCooldownSec: 0,
+          // Transients
+          transient: null, // { clip, elapsedMs, durMs, onDone }
+          // Seated state
+          seated: 'none', // 'none' | 'entering' | 'idle' | 'exiting'
+          seatedTimerMs: 0,
+          seatedBench: null,
+          // Vault state
+          vault: null, // { startX, startY, endX, endY, elapsedMs, durMs, peakZ }
+          // Dodge state
+          dodge: null, // { dirX, dirY, elapsedMs, durMs, speed }
+          // Click-to-move
+          clickTarget: null, // { x, y, sprint, waypoints: [], autoVaultHurdle: null }
+          // Synthetic QA input
+          syntheticInput: null, // { dx, dy, tier }
+          // Reaction state machine (10-clip Standard-34 contract)
+          rx: {
+            node: 'stand', // 'stand' | 'hit_light' | 'stagger' | 'launch' | 'airborne' | 'wall_bounce' | 'ground_bounce' | 'knockdown' | 'lie_flat' | 'get_up' | 'air_recovery' | 'death' | 'death_hold'
+            elapsedMs: 0,
+            vx: 0,
+            vy: 0,
+            vz: 0,
+            airRecoverScheduled: false,
+            hitstopSec: 0,
+            knockdownCount: 0,
+            getUpCount: 0,
+            wallBounceCount: 0,
+            groundBounceCount: 0,
+            history: ['stand'],
+          },
+          // History for brake/pivot detection
+          prevSpeedPxPerSec: 0,
+          prevMoveYawDeg: NaN,
+          sprayCooldownSec: 0,
+          activePrompt: null,
+        };
+
+        const camera = {
+          x: player.x,
+          y: player.y - 54,
+          zoom: 2.0,
+          shake: 0,
+        };
+
+        const particles = [];
+        const afterimages = [];
+        const ripples = [];
+        const floatingTexts = [];
+        const orbs = [];
+        const leaves = Array.from({ length: 16 }, (_, i) => ({
+          x: (i * 97) % WORLD_W,
+          y: 260 + ((i * 53) % 580),
+          vx: 14 + (i % 4) * 5,
+          vy: 7 + (i % 3) * 3,
+          phase: i * 1.1,
+          size: 3 + (i % 3),
+          color: i % 3 === 0 ? '#d8b468' : i % 3 === 1 ? '#8fa868' : '#c9985a',
+        }));
+
+        // =====================================================================
+        // 8. Helper Functions: Clip Timing, Toast, Particles, Collisions
+        // =====================================================================
+        let toastTimer = 0;
+        const toastEl = document.getElementById('toastPill');
+        function showToast(msg, durSec = 2.0) {
+          if (!toastEl) return;
+          toastEl.textContent = msg;
+          toastEl.classList.add('show');
+          toastTimer = durSec;
+        }
+
+        function getClipMeta(clipId) {
+          const mfClip = activePack?.manifest?.clips?.[clipId];
+          const meta = STD34_BY_ID.get(clipId) || STD34_META[0];
+          const atlas = activePack?.full16 || activePack?.d4;
+          const vwaClip = atlas?.clipByName?.get(clipId);
+          const frameCount = mfClip?.frameCount || vwaClip?.frameCount || 6;
+          const durs = mfClip?.frameDurationsMs;
+          const totalMs = durs && durs.length
+            ? durs.reduce((a, b) => a + b, 0)
+            : Math.round((frameCount / (meta.fps || 10)) * 1000);
+          return { frameCount, durs, totalMs, loop: mfClip?.loop ?? meta.loop, fps: mfClip?.fps || meta.fps };
+        }
+
+        function sampleClipFrame(clipId, elapsedMs, forceClamp = false) {
+          const cm = getClipMeta(clipId);
+          const total = Math.max(1, cm.totalMs);
+          const t = cm.loop && !forceClamp ? ((elapsedMs % total) + total) % total : clamp(elapsedMs, 0, total - 0.01);
+          if (cm.durs && cm.durs.length === cm.frameCount) {
+            let acc = 0;
+            for (let i = 0; i < cm.frameCount; i++) {
+              acc += cm.durs[i];
+              if (t < acc) return i;
+            }
+            return cm.frameCount - 1;
+          }
+          return Math.min(cm.frameCount - 1, Math.floor((t / total) * cm.frameCount));
+        }
+
+        function spawnDust(x, y, count = 6, color = '#e4dac8') {
+          for (let i = 0; i < count; i++) {
+            const ang = (Math.PI * 2 * i) / count + Math.random() * 0.6;
+            const spd = 24 + Math.random() * 44;
+            particles.push({
+              x: x + (Math.random() - 0.5) * 14,
+              y: y + (Math.random() - 0.5) * 6,
+              z: 2 + Math.random() * 6,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd * 0.55,
+              vz: 18 + Math.random() * 28,
+              size: 3 + Math.random() * 3,
+              life: 0,
+              maxLife: 0.34 + Math.random() * 0.22,
+              color,
+              kind: 'dust',
+            });
+          }
+        }
+
+        function spawnFloatingText(x, y, z, text, color = '#ff98b4') {
+          floatingTexts.push({ x, y, z, text, color, life: 0, maxLife: 0.95 });
+        }
+
+        function getSolidObstacles(ignoreHurdles = false, ignoreBench = null, ignoreCrate = false) {
+          const list = [];
+          for (const b of world.benches) {
+            if (b === ignoreBench) continue;
+            list.push({ kind: 'box', cx: b.x, cy: b.y, hw: b.w * 0.5, hh: b.h * 0.5, ref: b });
+          }
+          if (!ignoreHurdles) {
+            for (const h of world.hurdles) {
+              list.push({ kind: 'box', cx: h.x, cy: h.y, hw: h.w * 0.5, hh: h.h * 0.5, ref: h, isHurdle: true });
+            }
+          }
+          if (!ignoreCrate) {
+            list.push({
+              kind: 'box',
+              cx: world.crate.x,
+              cy: world.crate.y,
+              hw: world.crate.w * 0.5,
+              hh: world.crate.h * 0.5,
+              ref: world.crate,
+            });
+          }
+          list.push({ kind: 'circle', cx: world.cafeTable.x, cy: world.cafeTable.y, r: world.cafeTable.r });
+          list.push({ kind: 'circle', cx: world.dummy.x, cy: world.dummy.y, r: world.dummy.r });
+          list.push({ kind: 'circle', cx: world.turret.x, cy: world.turret.y, r: world.turret.r });
+          list.push({ kind: 'circle', cx: world.postbox.x, cy: world.postbox.y, r: world.postbox.r });
+          for (const t of world.trees) {
+            list.push({ kind: 'circle', cx: t.x, cy: t.y, r: t.trunkR });
+          }
+          return list;
+        }
+
+        function resolvePositionAgainstWorld(x, y, radius = 14, ignoreHurdles = false, ignoreBench = null, ignoreCrate = false) {
+          let nx = clamp(x, PLAY_BOUNDS.minX, PLAY_BOUNDS.maxX);
+          let ny = clamp(y, PLAY_BOUNDS.minY, PLAY_BOUNDS.maxY);
+          const obs = getSolidObstacles(ignoreHurdles, ignoreBench, ignoreCrate);
+          for (let pass = 0; pass < 2; pass++) {
+            for (let i = 0; i < obs.length; i++) {
+              const o = obs[i];
+              if (o.kind === 'circle') {
+                const dx = nx - o.cx;
+                const dy = ny - o.cy;
+                const minD = o.r + radius;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < minD * minD) {
+                  const d = Math.sqrt(d2) || 0.001;
+                  nx = o.cx + (dx / d) * minD;
+                  ny = o.cy + (dy / d) * minD;
+                }
+              } else {
+                const closestX = clamp(nx, o.cx - o.hw, o.cx + o.hw);
+                const closestY = clamp(ny, o.cy - o.hh, o.cy + o.hh);
+                const dx = nx - closestX;
+                const dy = ny - closestY;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < radius * radius) {
+                  if (d2 > 1e-4) {
+                    const d = Math.sqrt(d2);
+                    nx = closestX + (dx / d) * radius;
+                    ny = closestY + (dy / d) * radius;
+                  } else {
+                    // Inside box: push out along shortest axis
+                    const penL = Math.abs(nx - (o.cx - o.hw));
+                    const penR = Math.abs(o.cx + o.hw - nx);
+                    const penT = Math.abs(ny - (o.cy - o.hh));
+                    const penB = Math.abs(o.cy + o.hh - ny);
+                    const m = Math.min(penL, penR, penT, penB);
+                    if (m === penT) ny = o.cy - o.hh - radius;
+                    else if (m === penB) ny = o.cy + o.hh + radius;
+                    else if (m === penL) nx = o.cx - o.hw - radius;
+                    else nx = o.cx + o.hw + radius;
+                  }
+                }
+              }
+            }
+            nx = clamp(nx, PLAY_BOUNDS.minX, PLAY_BOUNDS.maxX);
+            ny = clamp(ny, PLAY_BOUNDS.minY, PLAY_BOUNDS.maxY);
+          }
+          return { x: nx, y: ny };
+        }
+
+        function segmentIntersectsBox(x1, y1, x2, y2, cx, cy, hw, hh) {
+          let t0 = 0;
+          let t1 = 1;
+          const dx = x2 - x1;
+          const dy = y2 - y1;
+          const checks = [
+            [-dx, x1 - (cx - hw)],
+            [dx, cx + hw - x1],
+            [-dy, y1 - (cy - hh)],
+            [dy, cy + hh - y1],
+          ];
+          for (let i = 0; i < 4; i++) {
+            const p = checks[i][0];
+            const q = checks[i][1];
+            if (Math.abs(p) < 1e-6) {
+              if (q < 0) return false;
+            } else {
+              const t = q / p;
+              if (p < 0) {
+                if (t > t1) return false;
+                if (t > t0) t0 = t;
+              } else {
+                if (t < t0) return false;
+                if (t < t1) t1 = t;
+              }
+            }
+          }
+          return t0 <= t1;
+        }
+
+        function buildClickPath(sx, sy, tx, ty) {
+          const safeTarget = resolvePositionAgainstWorld(tx, ty, 15, false);
+          const gx = safeTarget.x;
+          const gy = safeTarget.y;
+
+          // Check if segment crosses one of the 2 low hurdles -> auto-vault!
+          let autoVaultHurdle = null;
+          for (const h of world.hurdles) {
+            if (segmentIntersectsBox(sx, sy, gx, gy, h.x, h.y, h.w * 0.5 + 8, h.h * 0.5 + 8)) {
+              const startSide = sy < h.y ? -1 : 1;
+              const goalSide = gy < h.y ? -1 : 1;
+              if (startSide !== goalSide) {
+                autoVaultHurdle = h;
+                break;
+              }
+            }
+          }
+
+          // Check non-hurdle solid obstacles for clean 1-corner detour
+          const obs = getSolidObstacles(true);
+          let blocker = null;
+          let bestDist = Infinity;
+          for (const o of obs) {
+            const hw = (o.kind === 'box' ? o.hw : o.r) + 18;
+            const hh = (o.kind === 'box' ? o.hh : o.r) + 18;
+            if (segmentIntersectsBox(sx, sy, gx, gy, o.cx, o.cy, hw, hh)) {
+              const d = Math.hypot(o.cx - sx, o.cy - sy);
+              if (d < bestDist) {
+                bestDist = d;
+                blocker = { cx: o.cx, cy: o.cy, hw: hw + 10, hh: hh + 10 };
+              }
+            }
+          }
+
+          const waypoints = [];
+          if (blocker) {
+            const corners = [
+              { x: blocker.cx - blocker.hw, y: blocker.cy - blocker.hh },
+              { x: blocker.cx + blocker.hw, y: blocker.cy - blocker.hh },
+              { x: blocker.cx - blocker.hw, y: blocker.cy + blocker.hh },
+              { x: blocker.cx + blocker.hw, y: blocker.cy + blocker.hh },
+            ];
+            let bestCorner = null;
+            let bestScore = Infinity;
+            for (const c of corners) {
+              if (c.x < PLAY_BOUNDS.minX || c.x > PLAY_BOUNDS.maxX || c.y < PLAY_BOUNDS.minY || c.y > PLAY_BOUNDS.maxY) continue;
+              const score = Math.hypot(c.x - sx, c.y - sy) + Math.hypot(gx - c.x, gy - c.y);
+              if (score < bestScore) {
+                bestScore = score;
+                bestCorner = c;
+              }
+            }
+            if (bestCorner) waypoints.push(bestCorner);
+          }
+          waypoints.push({ x: gx, y: gy });
+          return { x: gx, y: gy, waypoints, autoVaultHurdle };
+        }
+
+        // =====================================================================
+        // 9. Actions: Vault, Dodge, Urban Interact, Combat Guard, Perfume Spray,
+        //    and 10-Clip Hit-Physics State Machine
+        // =====================================================================
+        function findNearestHurdle(maxDist = 66) {
+          let best = null;
+          let bestD = maxDist;
+          for (const h of world.hurdles) {
+            const dx = clamp(player.x, h.x - h.w * 0.5, h.x + h.w * 0.5) - player.x;
+            const dy = clamp(player.y, h.y - h.h * 0.5, h.y + h.h * 0.5) - player.y;
+            const d = Math.hypot(dx, dy);
+            if (d < bestD) {
+              bestD = d;
+              best = h;
+            }
+          }
+          return best;
+        }
+
+        function tryStartVault(specificHurdle = null) {
+          if (player.rx.node !== 'stand' || player.vault || player.dodge) return false;
+          const h = specificHurdle || findNearestHurdle(68);
+          if (!h) return false;
+
+          // Clear seated or transient states
+          player.seated = 'none';
+          player.seatedBench = null;
+          player.transient = null;
+
+          // Leap cleanly across the hurdle along the cross-barrier axis (Y axis)
+          const fromNorth = player.y <= h.y;
+          const endY = fromNorth ? h.y + h.h * 0.5 + 24 : h.y - h.h * 0.5 - 24;
+          const endX = clamp(player.x, h.x - h.w * 0.44, h.x + h.w * 0.44);
+          const dx = endX - player.x;
+          const dy = endY - player.y;
+          player.facingYawDeg = groundVecToYawDeg(dx, dy);
+          player.moveYawDeg = player.facingYawDeg;
+          player.dir16 = yawDegToDir16(player.facingYawDeg);
+
+          const durMs = getClipMeta('vault').totalMs || 620;
+          player.vault = {
+            startX: player.x,
+            startY: player.y,
+            endX,
+            endY,
+            elapsedMs: 0,
+            durMs,
+            peakZ: 34,
+          };
+          spawnDust(player.x, player.y, 6);
+          showToast('33 翻越低栏杆！', 1.2);
+          return true;
+        }
+
+        function startDodge(dxOpt, dyOpt) {
+          if (player.rx.node !== 'stand' || player.vault || player.dodge) return false;
+          player.seated = 'none';
+          player.seatedBench = null;
+          player.transient = null;
+          player.clickTarget = null;
+
+          let dx = dxOpt;
+          let dy = dyOpt;
+          if (!dx && !dy) {
+            const v = yawDegToGroundVec(player.facingYawDeg);
+            dx = v.dx;
+            dy = v.dy;
+          }
+          const len = Math.hypot(dx, dy) || 1;
+          dx /= len;
+          dy /= len;
+          player.facingYawDeg = groundVecToYawDeg(dx, dy);
+          player.moveYawDeg = player.facingYawDeg;
+          player.dir16 = yawDegToDir16(player.facingYawDeg);
+
+          const durMs = getClipMeta('directional_dodge').totalMs || 520;
+          player.dodge = {
+            dirX: dx,
+            dirY: dy,
+            elapsedMs: 0,
+            durMs,
+            speed: 275,
+            ghostAccum: 0,
+          };
+          spawnDust(player.x, player.y, 7, '#f2c8d4');
+          return true;
+        }
+
+        function triggerSpaceAction(inputDx = 0, inputDy = 0) {
+          if (player.rx.node !== 'stand') return false;
+          if (findNearestHurdle(66)) {
+            return tryStartVault();
+          }
+          return startDodge(inputDx, inputDy);
+        }
+
+        function getNearbyInteractable() {
+          if (player.seated === 'entering' || player.seated === 'idle') {
+            return { kind: 'bench_exit', target: player.seatedBench, prompt: '长椅 [E 离座起身]' };
+          }
+          let best = null;
+          let bestDist = 76;
+
+          for (const b of world.benches) {
+            const d = Math.hypot(player.x - b.seatX, player.y - (b.seatY + 14));
+            if (d < bestDist) {
+              bestDist = d;
+              best = { kind: 'bench', target: b, prompt: b.label };
+            }
+          }
+          const dTable = Math.hypot(player.x - world.cafeTable.x, player.y - (world.cafeTable.y + 12));
+          if (dTable < bestDist) {
+            bestDist = dTable;
+            best = {
+              kind: 'table',
+              target: world.cafeTable,
+              prompt: world.cafeTable.hasItem ? world.cafeTable.labelPickup : world.cafeTable.labelPlace,
+            };
+          }
+          const dCrate = Math.hypot(player.x - world.crate.x, player.y - world.crate.y);
+          if (dCrate < bestDist) {
+            bestDist = dCrate;
+            best = { kind: 'crate', target: world.crate, prompt: world.crate.label };
+          }
+          return best;
+        }
+
+        function triggerInteract(forcePull = false) {
+          if (player.rx.node !== 'stand' || player.vault || player.dodge) return false;
+
+          if (player.seated === 'entering' || player.seated === 'idle') {
+            player.seated = 'exiting';
+            player.seatedTimerMs = 0;
+            showToast('32 离座起身', 1.2);
+            return true;
+          }
+
+          const near = getNearbyInteractable();
+          if (!near) {
+            showToast('靠近长椅、木箱或咖啡桌按 [E] 交互', 1.5);
+            return false;
+          }
+
+          player.clickTarget = null;
+          player.transient = null;
+          player.idleStillSec = 0;
+
+          if (near.kind === 'bench') {
+            const b = near.target;
+            player.x = b.seatX;
+            player.y = b.seatY + 6;
+            player.facingYawDeg = 0; // Face South cleanly on the bench!
+            player.dir16 = 0;
+            player.seated = 'entering';
+            player.seatedTimerMs = 0;
+            player.seatedBench = b;
+            showToast('30 长椅落座 → 31 坐姿待机', 1.6);
+            return true;
+          }
+
+          if (near.kind === 'table') {
+            const t = near.target;
+            player.facingYawDeg = groundVecToYawDeg(t.x - player.x, t.y - player.y);
+            player.dir16 = yawDegToDir16(player.facingYawDeg);
+            if (t.hasItem && !player.carryingItem) {
+              const dur = getClipMeta('interact_pickup').totalMs;
+              player.transient = {
+                clip: 'interact_pickup',
+                elapsedMs: 0,
+                durMs: dur,
+                onDone: () => {
+                  t.hasItem = false;
+                  player.carryingItem = true;
+                  showToast('已拾取冰美式 & 玫瑰香氛礼盒 (再按 E 放回)', 2.0);
+                },
+              };
+            } else {
+              const dur = getClipMeta('interact_place').totalMs;
+              player.transient = {
+                clip: 'interact_place',
+                elapsedMs: 0,
+                durMs: dur,
+                onDone: () => {
+                  t.hasItem = true;
+                  player.carryingItem = false;
+                  showToast('29 已放回咖啡桌台', 1.6);
+                },
+              };
+            }
+            return true;
+          }
+
+          if (near.kind === 'crate') {
+            const c = world.crate;
+            const dx = c.x - player.x;
+            const dy = c.y - player.y;
+            let axisX = 0;
+            let axisY = 0;
+            if (Math.abs(dx) >= Math.abs(dy)) axisX = dx >= 0 ? 1 : -1;
+            else axisY = dy >= 0 ? 1 : -1;
+
+            player.facingYawDeg = groundVecToYawDeg(axisX, axisY);
+            player.dir16 = yawDegToDir16(player.facingYawDeg);
+
+            // Decide push vs pull: alternate smoothly or honor Shift, and auto-pull if push is blocked!
+            let wantPull = forcePull || c.lastMode === 'push';
+            const stepDist = 48;
+            const testPushX = clamp(c.x + axisX * stepDist, 180, 1240);
+            const testPushY = clamp(c.y + axisY * stepDist, 298, 690);
+            const canPush = Math.hypot(testPushX - c.x, testPushY - c.y) > 16;
+            const testPullX = clamp(c.x - axisX * stepDist, 180, 1240);
+            const testPullY = clamp(c.y - axisY * stepDist, 298, 690);
+            const canPull = Math.hypot(testPullX - c.x, testPullY - c.y) > 16;
+
+            if (!canPush && canPull) wantPull = true;
+            if (wantPull && !canPull && canPush) wantPull = false;
+
+            const dirSign = wantPull ? -1 : 1;
+            const nextCX = clamp(c.x + axisX * stepDist * dirSign, 180, 1240);
+            const nextCY = clamp(c.y + axisY * stepDist * dirSign, 298, 690);
+            c.startX = c.x;
+            c.startY = c.y;
+            c.targetX = nextCX;
+            c.targetY = nextCY;
+            c.slideT = 0;
+            c.lastMode = wantPull ? 'pull' : 'push';
+
+            const clipId = wantPull ? 'interact_pull' : 'interact_push';
+            const dur = getClipMeta(clipId).totalMs;
+            const pStartX = player.x;
+            const pStartY = player.y;
+            const pShiftX = (nextCX - c.x) * 0.72;
+            const pShiftY = (nextCY - c.y) * 0.72;
+            player.transient = {
+              clip: clipId,
+              elapsedMs: 0,
+              durMs: dur,
+              onTick: (u) => {
+                const ease = u * u * (3 - 2 * u);
+                c.x = c.startX + (c.targetX - c.startX) * ease;
+                c.y = c.startY + (c.targetY - c.startY) * ease;
+                const nextP = resolvePositionAgainstWorld(pStartX + pShiftX * ease, pStartY + pShiftY * ease, 14, false, null, true);
+                player.x = nextP.x;
+                player.y = nextP.y;
+              },
+            };
+            spawnDust(c.x, c.y + 10, 6);
+            showToast(wantPull ? '27 拉动木箱！' : '26 推动木箱！', 1.4);
+            return true;
+          }
+          return false;
+        }
+
+        function toggleCombatMode() {
+          if (player.rx.node !== 'stand' || player.vault || player.dodge) return false;
+          if (player.seated !== 'none') {
+            player.seated = 'none';
+            player.seatedBench = null;
+          }
+          player.combatMode = !player.combatMode;
+          const clip = player.combatMode ? 'equip_prop' : 'holster_prop';
+          const dur = getClipMeta(clip).totalMs;
+          player.transient = { clip, elapsedMs: 0, durMs: dur };
+          player.idleStillSec = 0;
+          syncHudButtons();
+          showToast(player.combatMode ? '08 持香戒备（11–14 四向战术移动已启用）' : '09 收香归位（日常漫步模式）', 1.7);
+          return true;
+        }
+
+        function triggerPerfumeSpray(aimTargetX = null, aimTargetY = null) {
+          if (player.rx.node !== 'stand' || player.vault || player.dodge) return false;
+          if (player.sprayCooldownSec > 0) return false;
+          if (player.seated !== 'none') {
+            player.seated = 'none';
+            player.seatedBench = null;
+          }
+
+          if (aimTargetX !== null && aimTargetY !== null) {
+            const dx = aimTargetX - player.x;
+            const dy = aimTargetY - player.y;
+            if (Math.hypot(dx, dy) > 4) {
+              player.facingYawDeg = groundVecToYawDeg(dx, dy);
+              player.dir16 = yawDegToDir16(player.facingYawDeg);
+            }
+          } else {
+            // Auto-assist aim toward training dummy if within 260px and no directional override
+            const dDummy = Math.hypot(world.dummy.x - player.x, world.dummy.y - player.y);
+            if (dDummy < 260 && player.speedPxPerSec < 10) {
+              player.facingYawDeg = groundVecToYawDeg(world.dummy.x - player.x, world.dummy.y - player.y);
+              player.dir16 = yawDegToDir16(player.facingYawDeg);
+            }
+          }
+
+          if (!player.combatMode) {
+            player.combatMode = true;
+            syncHudButtons();
+          }
+          player.sprayCooldownSec = 0.28;
+          player.idleStillSec = 0;
+
+          const dirVec = yawDegToGroundVec(player.facingYawDeg);
+          const originX = player.x + dirVec.dx * 16;
+          const originY = player.y + dirVec.dy * 10;
+          const baseAng = Math.atan2(dirVec.dy, dirVec.dx);
+
+          // Lush crimson-pink rose-mist particles + drifting petals
+          for (let i = 0; i < 30; i++) {
+            const spread = (Math.random() - 0.5) * 0.78;
+            const ang = baseAng + spread;
+            const spd = 135 + Math.random() * 190;
+            const isPetal = i % 4 === 0;
+            particles.push({
+              x: originX + (Math.random() - 0.5) * 8,
+              y: originY + (Math.random() - 0.5) * 6,
+              z: 28 + Math.random() * 16,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd * 0.85,
+              vz: (Math.random() - 0.35) * 34,
+              size: isPetal ? 4.5 : 5 + Math.random() * 7,
+              life: 0,
+              maxLife: isPetal ? 0.65 + Math.random() * 0.3 : 0.34 + Math.random() * 0.24,
+              color: isPetal ? '#f49cb4' : i % 3 === 0 ? '#e85b82' : i % 3 === 1 ? '#f599b2' : '#fce0e8',
+              kind: isPetal ? 'petal' : 'mist',
+            });
+          }
+
+          // Check hit on Training Dummy within cone (range 225px, ±42°)
+          const toDx = world.dummy.x - player.x;
+          const toDy = world.dummy.y - player.y;
+          const distDummy = Math.hypot(toDx, toDy);
+          if (distDummy <= 225) {
+            const dummyYaw = groundVecToYawDeg(toDx, toDy);
+            const angErr = Math.abs(normDeltaDeg(dummyYaw - player.facingYawDeg));
+            if (angErr <= 46 || distDummy < 55) {
+              world.dummy.hits++;
+              const isCrit = world.dummy.hits % 3 === 0;
+              const dmg = isCrit ? 68 + Math.floor(Math.random() * 16) : 38 + Math.floor(Math.random() * 14);
+              const sign = toDx >= 0 ? 1 : -1;
+              world.dummy.wobbleVel += sign * (isCrit ? 12.5 : 8.2);
+              world.dummy.flash = 0.22;
+              camera.shake = Math.max(camera.shake, isCrit ? 4.5 : 2.5);
+              spawnFloatingText(
+                world.dummy.x + (Math.random() - 0.5) * 16,
+                world.dummy.y,
+                56,
+                isCrit ? `-${dmg} 玫瑰暴击!` : `-${dmg}`,
+                isCrit ? '#f8d580' : '#ff8fb0'
+              );
+              // Hit sparks on dummy
+              for (let k = 0; k < 12; k++) {
+                const a = Math.random() * Math.PI * 2;
+                const s = 60 + Math.random() * 110;
+                particles.push({
+                  x: world.dummy.x,
+                  y: world.dummy.y,
+                  z: 34 + Math.random() * 14,
+                  vx: Math.cos(a) * s,
+                  vy: Math.sin(a) * s * 0.6,
+                  vz: 45 + Math.random() * 60,
+                  size: 3 + Math.random() * 2,
+                  life: 0,
+                  maxLife: 0.28 + Math.random() * 0.16,
+                  color: k % 2 === 0 ? '#ffe194' : '#f26a90',
+                  kind: 'spark',
+                });
+              }
+            }
+          }
+          return true;
+        }
+
+        function triggerHitReaction(mode, customImpulse = null) {
+          player.seated = 'none';
+          player.seatedBench = null;
+          player.transient = null;
+          player.vault = null;
+          player.dodge = null;
+          player.clickTarget = null;
+          player.idleStillSec = 0;
+
+          const rx = player.rx;
+          rx.elapsedMs = 0;
+          rx.airRecoverScheduled = false;
+          rx.hitstopSec = 0;
+          rx.knockdownCount = 0;
+          rx.getUpCount = 0;
+          rx.wallBounceCount = 0;
+          rx.groundBounceCount = 0;
+          rx.history = ['stand'];
+
+          const backVec = yawDegToGroundVec(normYaw360(player.facingYawDeg + 180));
+          const ix = customImpulse ? customImpulse.vx : backVec.dx;
+          const iy = customImpulse ? customImpulse.vy : backVec.dy;
+          const ilen = Math.hypot(ix, iy) || 1;
+          const ux = ix / ilen;
+          const uy = iy / ilen;
+
+          if (mode === 'hit_light') {
+            rx.node = 'hit_light';
+            rx.vx = ux * 70;
+            rx.vy = uy * 70;
+            rx.vz = 0;
+            rx.hitstopSec = 0.03;
+            rx.history.push('hit_light');
+            camera.shake = 2.5;
+            spawnFloatingText(player.x, player.y, 68, '16 轻受击', '#f5d08a');
+            return;
+          }
+
+          if (mode === 'stagger') {
+            rx.node = 'stagger';
+            rx.vx = ux * 145;
+            rx.vy = uy * 145;
+            rx.vz = 0;
+            rx.hitstopSec = 0.05;
+            rx.history.push('stagger');
+            camera.shake = 4.0;
+            spawnFloatingText(player.x, player.y, 68, '17 重受击失衡', '#fb8a9e');
+            return;
+          }
+
+          if (mode === 'knockdown') {
+            rx.node = 'knockdown';
+            rx.vx = ux * 155;
+            rx.vy = uy * 155;
+            rx.vz = 0;
+            rx.knockdownCount = 1;
+            rx.hitstopSec = 0.04;
+            rx.history.push('knockdown');
+            camera.shake = 4.5;
+            spawnFloatingText(player.x, player.y, 68, '22 倒地', '#fb7185');
+            return;
+          }
+
+          if (mode === 'launch_chain') {
+            // Aim launch toward nearest architectural wall so real 20 wall_bounce fires cleanly!
+            let lx = customImpulse ? customImpulse.vx : 0;
+            let ly = customImpulse ? customImpulse.vy : 0;
+            if (!customImpulse) {
+              const distW = player.x - PLAY_BOUNDS.minX;
+              const distE = PLAY_BOUNDS.maxX - player.x;
+              const distN = player.y - PLAY_BOUNDS.minY;
+              const distS = PLAY_BOUNDS.maxY - player.y;
+              const minD = Math.min(distW, distE, distN, distS);
+              if (minD === distW) {
+                lx = -370; ly = -40;
+                player.facingYawDeg = 90; // Facing East while launched West into brick wall
+              } else if (minD === distE) {
+                lx = 370; ly = -40;
+                player.facingYawDeg = 270;
+              } else if (minD === distS) {
+                lx = -75; ly = 360;
+                player.facingYawDeg = 180;
+              } else {
+                lx = -85; ly = -355;
+                player.facingYawDeg = 0; // Facing South while knocked North into café masonry wall!
+              }
+              player.dir16 = yawDegToDir16(player.facingYawDeg);
+            }
+            rx.node = 'launch';
+            rx.vx = lx;
+            rx.vy = ly;
+            rx.vz = 425;
+            player.z = Math.max(player.z, 3);
+            rx.history.push('launch');
+            camera.shake = 5.5;
+            spawnDust(player.x, player.y, 8, '#f0b6c6');
+            spawnFloatingText(player.x, player.y, 70, '18 击飞 → 撞墙弹地连段!', '#fb7185');
+            return;
+          }
+
+          if (mode === 'air_recovery') {
+            rx.node = 'launch';
+            rx.vx = ux * 185;
+            rx.vy = uy * 185;
+            rx.vz = 420;
+            player.z = Math.max(player.z, 3);
+            rx.airRecoverScheduled = true;
+            rx.history.push('launch');
+            camera.shake = 4.0;
+            spawnDust(player.x, player.y, 7, '#a2ede0');
+            spawnFloatingText(player.x, player.y, 70, '18 击飞 → 24 空中受身!', '#6ce0cc');
+          }
+        }
+
+        function stepReactionMachine(dt) {
+          const rx = player.rx;
+          if (rx.node === 'stand') return;
+
+          if (rx.hitstopSec > 0) {
+            rx.hitstopSec = Math.max(0, rx.hitstopSec - dt);
+            return;
+          }
+
+          const dtMs = dt * 1000;
+          rx.elapsedMs += dtMs;
+          const GRAVITY = 1040;
+
+          const inAir =
+            rx.node === 'launch' ||
+            rx.node === 'airborne' ||
+            rx.node === 'wall_bounce' ||
+            rx.node === 'air_recovery' ||
+            (rx.node === 'ground_bounce' && (player.z > 0 || rx.vz > 0));
+
+          if (inAir) {
+            let nx = player.x + rx.vx * dt;
+            let ny = player.y + rx.vy * dt;
+            player.z += rx.vz * dt;
+            rx.vz -= GRAVITY * dt;
+
+            // Real architectural wall bounce (`20 wall_bounce`) against Anfu masonry boundaries!
+            if ((rx.node === 'launch' || rx.node === 'airborne') && rx.wallBounceCount < 1) {
+              let hitWall = false;
+              if (nx <= PLAY_BOUNDS.minX && rx.vx < -90) {
+                nx = PLAY_BOUNDS.minX;
+                rx.vx = -rx.vx * 0.56;
+                rx.vz = Math.max(rx.vz * 0.45, 130);
+                hitWall = true;
+              } else if (nx >= PLAY_BOUNDS.maxX && rx.vx > 90) {
+                nx = PLAY_BOUNDS.maxX;
+                rx.vx = -rx.vx * 0.56;
+                rx.vz = Math.max(rx.vz * 0.45, 130);
+                hitWall = true;
+              } else if (ny <= PLAY_BOUNDS.minY && rx.vy < -90) {
+                ny = PLAY_BOUNDS.minY;
+                rx.vy = -rx.vy * 0.56;
+                rx.vz = Math.max(rx.vz * 0.45, 130);
+                hitWall = true;
+              } else if (ny >= PLAY_BOUNDS.maxY && rx.vy > 90) {
+                ny = PLAY_BOUNDS.maxY;
+                rx.vy = -rx.vy * 0.56;
+                rx.vz = Math.max(rx.vz * 0.45, 130);
+                hitWall = true;
+              }
+              if (hitWall) {
+                rx.node = 'wall_bounce';
+                rx.elapsedMs = 0;
+                rx.wallBounceCount++;
+                rx.hitstopSec = 0.05;
+                rx.history.push('wall_bounce');
+                camera.shake = 5.5;
+                spawnDust(nx, ny, 10, '#f0d2b0');
+                spawnFloatingText(nx, ny, player.z + 44, '20 撞墙反弹!', '#f0ca7d');
+              }
+            }
+            player.x = clamp(nx, PLAY_BOUNDS.minX, PLAY_BOUNDS.maxX);
+            player.y = clamp(ny, PLAY_BOUNDS.minY, PLAY_BOUNDS.maxY);
+          } else {
+            const pRes = resolvePositionAgainstWorld(player.x + rx.vx * dt, player.y + rx.vy * dt, 14, false);
+            player.x = pRes.x;
+            player.y = pRes.y;
+            const decay = Math.exp(-7.2 * dt);
+            rx.vx *= decay;
+            rx.vy *= decay;
+            player.z = 0;
+            rx.vz = 0;
+          }
+
+          if (rx.node === 'hit_light') {
+            if (rx.elapsedMs >= getClipMeta('hit_light').totalMs) {
+              rx.node = 'stand'; rx.elapsedMs = 0; rx.history.push('stand');
+            }
+          } else if (rx.node === 'stagger') {
+            if (rx.elapsedMs >= getClipMeta('stagger').totalMs) {
+              rx.node = 'stand'; rx.elapsedMs = 0; rx.history.push('stand');
+            }
+          } else if (rx.node === 'launch') {
+            if (player.z <= 0 && rx.vz < 0) {
+              player.z = 0; rx.vz = 148; rx.vx *= 0.55; rx.vy *= 0.55;
+              rx.node = 'ground_bounce'; rx.elapsedMs = 0; rx.groundBounceCount++; rx.history.push('ground_bounce');
+              spawnDust(player.x, player.y, 8);
+            } else if (rx.elapsedMs >= getClipMeta('launch').totalMs) {
+              rx.node = 'airborne'; rx.elapsedMs = 0; rx.history.push('airborne');
+            }
+          } else if (rx.node === 'airborne') {
+            if (rx.airRecoverScheduled && rx.vz < -35 && player.z > 24) {
+              rx.airRecoverScheduled = false;
+              rx.node = 'air_recovery'; rx.elapsedMs = 0;
+              rx.vx *= 0.52; rx.vy *= 0.52;
+              rx.history.push('air_recovery');
+              spawnDust(player.x, player.y, 6, '#90f0df');
+              spawnFloatingText(player.x, player.y, player.z + 36, '24 空中受身!', '#6ce0cc');
+            } else if (player.z <= 0) {
+              player.z = 0; rx.vz = 148; rx.vx *= 0.55; rx.vy *= 0.55;
+              rx.node = 'ground_bounce'; rx.elapsedMs = 0; rx.groundBounceCount++; rx.history.push('ground_bounce');
+              camera.shake = 3.5;
+              spawnDust(player.x, player.y, 9);
+              spawnFloatingText(player.x, player.y, 38, '21 落地弹起', '#f0ca7d');
+            }
+          } else if (rx.node === 'wall_bounce') {
+            if (player.z <= 0) {
+              player.z = 0; rx.vz = 135; rx.vx *= 0.52; rx.vy *= 0.52;
+              rx.node = 'ground_bounce'; rx.elapsedMs = 0; rx.groundBounceCount++; rx.history.push('ground_bounce');
+              camera.shake = 3.5;
+              spawnDust(player.x, player.y, 9);
+              spawnFloatingText(player.x, player.y, 38, '21 落地弹起', '#f0ca7d');
+            } else if (rx.elapsedMs >= getClipMeta('wall_bounce').totalMs) {
+              rx.node = 'airborne'; rx.elapsedMs = 0; rx.history.push('airborne');
+            }
+          } else if (rx.node === 'ground_bounce') {
+            if (player.z <= 0 && rx.vz <= 0) {
+              player.z = 0; rx.vz = 0; rx.vx *= 0.86; rx.vy *= 0.86;
+            }
+            if (rx.elapsedMs >= getClipMeta('ground_bounce').totalMs && player.z <= 0.5) {
+              player.z = 0; rx.vz = 0;
+              // CRITICAL: transition to `lie_flat` holding `knockdown[last]`, NEVER replaying standing knockdown f0!
+              rx.node = 'lie_flat'; rx.elapsedMs = 0; rx.history.push('lie_flat');
+            }
+          } else if (rx.node === 'knockdown') {
+            if (rx.elapsedMs >= getClipMeta('knockdown').totalMs) {
+              rx.node = 'lie_flat'; rx.elapsedMs = 0; rx.history.push('lie_flat');
+            }
+          } else if (rx.node === 'lie_flat') {
+            if (rx.elapsedMs >= 420) {
+              rx.node = 'get_up'; rx.elapsedMs = 0; rx.getUpCount++; rx.history.push('get_up');
+              spawnFloatingText(player.x, player.y, 44, '23 单次起身', '#6ce0cc');
+            }
+          } else if (rx.node === 'get_up') {
+            if (rx.elapsedMs >= getClipMeta('get_up').totalMs) {
+              rx.node = 'stand'; rx.elapsedMs = 0; rx.history.push('stand');
+            }
+          } else if (rx.node === 'air_recovery') {
+            if (player.z <= 0) {
+              player.z = 0; rx.vz = 0; rx.vx *= 0.85; rx.vy *= 0.85;
+            }
+            if (rx.elapsedMs >= getClipMeta('air_recovery').totalMs && player.z <= 0.5) {
+              player.z = 0; rx.vz = 0;
+              rx.node = 'stand'; rx.elapsedMs = 0; rx.history.push('stand');
+            }
+          }
+        }
+
+        // =====================================================================
+        // 10. Input Systems (Keyboard WASD, POE Click-to-Move, Right-Click Aim,
+        //     and iPhone Virtual Joystick + Touch Controls)
+        // =====================================================================
+        const keysDown = new Set();
+        let lastClickTs = 0;
+        let lastClickWorld = { x: 0, y: 0 };
+        let rightMouseHeld = false;
+
+        const joystick = {
+          active: false,
+          pointerId: null,
+          dx: 0,
+          dy: 0,
+          mag: 0, // 0..1
+          maxRadius: 48,
+        };
+
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        let viewW = window.innerWidth;
+        let viewH = window.innerHeight;
+        let dpr = Math.min(2, window.devicePixelRatio || 1);
+
+        function resizeCanvas() {
+          viewW = window.innerWidth;
+          viewH = window.innerHeight;
+          dpr = Math.min(2, window.devicePixelRatio || 1);
+          canvas.width = Math.max(1, Math.round(viewW * dpr));
+          canvas.height = Math.max(1, Math.round(viewH * dpr));
+          canvas.style.width = `${viewW}px`;
+          canvas.style.height = `${viewH}px`;
+          // Default collapsed hints on mobile (< 640px)
+          if (viewW < 640 && !window.__hintsUserToggled) {
+            document.getElementById('hintsDrawer')?.classList.add('collapsed');
+          }
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function screenToWorld(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          const sx = clientX - rect.left;
+          const sy = clientY - rect.top;
+          const z = camera.zoom;
+          return {
+            x: camera.x + (sx - viewW * 0.5) / z,
+            y: camera.y + (sy - viewH * 0.5) / z,
+          };
+        }
+
+        function issueClickMove(wx, wy, forceSprint = false) {
+          if (player.rx.node !== 'stand') return;
+          // Clicking turret toggles it directly!
+          if (Math.hypot(wx - world.turret.x, wy - world.turret.y) < 34) {
+            toggleTurret();
+            return;
+          }
+          // Clicking training dummy while in range sprays it
+          if (Math.hypot(wx - world.dummy.x, wy - world.dummy.y) < 32 && Math.hypot(player.x - world.dummy.x, player.y - world.dummy.y) < 210) {
+            triggerPerfumeSpray(world.dummy.x, world.dummy.y);
+            return;
+          }
+          if (player.seated === 'entering' || player.seated === 'idle') {
+            player.seated = 'exiting';
+            player.seatedTimerMs = 0;
+          }
+          const path = buildClickPath(player.x, player.y, wx, wy);
+          player.clickTarget = {
+            x: path.x,
+            y: path.y,
+            waypoints: path.waypoints,
+            autoVaultHurdle: path.autoVaultHurdle,
+            sprint: forceSprint,
+            stuckSec: 0,
+          };
+          ripples.push({ x: path.x, y: path.y, life: 0, maxLife: 0.48, sprint: forceSprint });
+        }
+
+        // Keyboard Listeners
+        window.addEventListener('keydown', (e) => {
+          const code = e.code;
+          if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Tab'].includes(code)) {
+            e.preventDefault();
+          }
+          keysDown.add(code);
+          if (e.repeat) return;
+
+          if (code === 'Space') {
+            const kVec = readKeyboardVector();
+            triggerSpaceAction(kVec.dx, kVec.dy);
+          } else if (code === 'KeyE') {
+            triggerInteract(keysDown.has('ShiftLeft') || keysDown.has('ShiftRight'));
+          } else if (code === 'KeyQ' || code === 'Tab') {
+            toggleCombatMode();
+          } else if (code === 'KeyJ') {
+            triggerPerfumeSpray();
+          } else if (code === 'KeyC') {
+            player.jogToggle = !player.jogToggle;
+            showToast(player.jogToggle ? '默认步速：04 小跑 (Jog)' : '默认步速：03 常走 (Walk)', 1.3);
+          } else if (code === 'Digit1') {
+            triggerHitReaction('hit_light');
+          } else if (code === 'Digit2') {
+            triggerHitReaction('stagger');
+          } else if (code === 'Digit3') {
+            triggerHitReaction('launch_chain');
+          } else if (code === 'Digit4') {
+            triggerHitReaction('air_recovery');
+          }
+        });
+
+        window.addEventListener('keyup', (e) => {
+          keysDown.delete(e.code);
+        });
+        window.addEventListener('blur', () => {
+          keysDown.clear();
+          rightMouseHeld = false;
+        });
+
+        // Mouse & Touch Ground Click / Right-Click Aim & Spray
+        canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        canvas.addEventListener('pointerdown', (e) => {
+          if (e.button === 2) {
+            rightMouseHeld = true;
+            const wp = screenToWorld(e.clientX, e.clientY);
+            player.aiming = true;
+            player.aimYawDeg = groundVecToYawDeg(wp.x - player.x, wp.y - player.y);
+            triggerPerfumeSpray(wp.x, wp.y);
+            return;
+          }
+          if (e.button !== 0) return;
+          const wp = screenToWorld(e.clientX, e.clientY);
+          const now = performance.now();
+          const isDbl = now - lastClickTs < 320 && Math.hypot(wp.x - lastClickWorld.x, wp.y - lastClickWorld.y) < 60;
+          lastClickTs = now;
+          lastClickWorld = wp;
+          const forceSprint = isDbl || keysDown.has('ShiftLeft') || keysDown.has('ShiftRight');
+          issueClickMove(wp.x, wp.y, forceSprint);
+        });
+
+        // CRITICAL: Hovering mouse NEVER rotates character facing unless holding right-click aim!
+        canvas.addEventListener('pointermove', (e) => {
+          if (!rightMouseHeld) return;
+          const wp = screenToWorld(e.clientX, e.clientY);
+          if (Math.hypot(wp.x - player.x, wp.y - player.y) > 4) {
+            player.aiming = true;
+            player.aimYawDeg = groundVecToYawDeg(wp.x - player.x, wp.y - player.y);
+            player.facingYawDeg = player.aimYawDeg;
+            player.dir16 = yawDegToDir16(player.facingYawDeg);
+          }
+        });
+
+        window.addEventListener('pointerup', (e) => {
+          if (e.button === 2) {
+            rightMouseHeld = false;
+            player.aiming = false;
+          }
+        });
+
+        // Mobile Virtual Joystick
+        const joyBaseEl = document.getElementById('joystickBase');
+        const joyKnobEl = document.getElementById('joystickKnob');
+        const joyLabelEl = document.getElementById('joystickRingLabel');
+
+        function updateJoystickFromClient(clientX, clientY) {
+          const rect = joyBaseEl.getBoundingClientRect();
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * 0.5;
+          let dx = clientX - cx;
+          let dy = clientY - cy;
+          const dist = Math.hypot(dx, dy);
+          const maxR = joystick.maxRadius;
+          if (dist > maxR) {
+            dx = (dx / dist) * maxR;
+            dy = (dy / dist) * maxR;
+          }
+          joystick.dx = dx / maxR;
+          joystick.dy = dy / maxR;
+          joystick.mag = clamp(dist / maxR, 0, 1);
+          joyKnobEl.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+          const tierName = joystick.mag < 0.14 ? '拖动摇杆' : joystick.mag < 0.38 ? '02 慢走' : joystick.mag < 0.68 ? '03 常走' : joystick.mag < 0.88 ? '04 小跑' : '05 疾跑';
+          joyLabelEl.textContent = tierName;
+        }
+
+        function resetJoystick() {
+          joystick.active = false;
+          joystick.pointerId = null;
+          joystick.dx = 0;
+          joystick.dy = 0;
+          joystick.mag = 0;
+          joyKnobEl.style.transform = 'translate(0px, 0px)';
+          joyLabelEl.textContent = '拖动摇杆';
+        }
+
+        joyBaseEl.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          joystick.active = true;
+          joystick.pointerId = e.pointerId;
+          joyBaseEl.setPointerCapture(e.pointerId);
+          updateJoystickFromClient(e.clientX, e.clientY);
+        });
+        joyBaseEl.addEventListener('pointermove', (e) => {
+          if (!joystick.active || e.pointerId !== joystick.pointerId) return;
+          e.stopPropagation();
+          e.preventDefault();
+          updateJoystickFromClient(e.clientX, e.clientY);
+        });
+        joyBaseEl.addEventListener('pointerup', (e) => {
+          if (e.pointerId === joystick.pointerId) resetJoystick();
+        });
+        joyBaseEl.addEventListener('pointercancel', (e) => {
+          if (e.pointerId === joystick.pointerId) resetJoystick();
+        });
+
+        // Prevent tap-through on thumb cluster
+        document.getElementById('thumbCluster')?.addEventListener('pointerdown', (e) => e.stopPropagation());
+        document.getElementById('mobDodge')?.addEventListener('click', () => triggerSpaceAction(joystick.dx, joystick.dy));
+        document.getElementById('mobInteract')?.addEventListener('click', () => triggerInteract(false));
+        document.getElementById('mobCombat')?.addEventListener('click', () => toggleCombatMode());
+        document.getElementById('mobSpray')?.addEventListener('click', () => triggerPerfumeSpray());
+        document.getElementById('mobLaunch')?.addEventListener('click', () => triggerHitReaction('launch_chain'));
+
+        // Desktop Dock & Top HUD Wiring
+        function syncHudButtons() {
+          document.getElementById('btnHero700')?.classList.toggle('active', activeHeroId === 700);
+          document.getElementById('btnHero597')?.classList.toggle('active', activeHeroId === 597);
+          document.getElementById('dockCombat')?.classList.toggle('active', player.combatMode);
+          document.getElementById('mobCombat')?.classList.toggle('active', player.combatMode);
+          const turretBtn = document.getElementById('btnTurret');
+          if (turretBtn) {
+            turretBtn.classList.toggle('active', world.turret.enabled);
+            turretBtn.textContent = world.turret.enabled ? '炮台:开' : '炮台:关';
+          }
+          for (const b of document.querySelectorAll('[data-zoom]')) {
+            b.classList.toggle('active', Math.abs(Number(b.dataset.zoom) - camera.zoom) < 0.05);
+          }
+          const link = document.getElementById('linkMotionReview');
+          if (link) link.href = `./standard-34-motion-review.html?hero=${activeHeroId}`;
+        }
+
+        function toggleTurret() {
+          world.turret.enabled = !world.turret.enabled;
+          world.turret.cooldown = 1.0;
+          world.turret.charge = 0;
+          syncHudButtons();
+          showToast(world.turret.enabled ? '测试发射器已开启（可闪避或体验受击物理）' : '测试发射器已关闭', 1.8);
+        }
+
+        async function switchHero(heroId, silent = false) {
+          const targetId = Number(heroId) === 597 ? 597 : 700;
+          const overlay = document.getElementById('loadingOverlay');
+          const loadTxt = document.getElementById('loadingText');
+          if (!heroPackCache.has(targetId) && overlay) {
+            loadTxt.textContent = targetId === 700 ? '正在加载 bob V2 (16向 VWA1 图集)…' : '正在加载 #597 绯丝图集…';
+            overlay.classList.remove('hidden');
+          }
+          try {
+            const pack = await loadHeroPack(targetId);
+            activeHeroId = targetId;
+            activePack = pack;
+            syncHudButtons();
+            const modeText = pack.mode === 'full16' ? '16向半圆镜重光' : `${pack.fullDirCount}向基准`;
+            document.getElementById('badgeMode').textContent = modeText;
+            fpsFrames = 0;
+            fpsAccumMs = 0;
+            measuredFps = 60;
+            lastTs = performance.now();
+            if (!silent) {
+              showToast(`已切换至 ${targetId === 700 ? 'bob V2' : '#597 绯丝'} (${modeText})`, 1.7);
+            }
+          } catch (err) {
+            console.error(err);
+            showToast(`加载 #${targetId} 失败: ${err.message}`, 3.0);
+          } finally {
+            overlay?.classList.add('hidden');
+          }
+          return getForensicState();
+        }
+
+        document.getElementById('btnHero700')?.addEventListener('click', () => switchHero(700));
+        document.getElementById('btnHero597')?.addEventListener('click', () => switchHero(597));
+        document.getElementById('btnTurret')?.addEventListener('click', toggleTurret);
+        document.getElementById('btnHintsToggle')?.addEventListener('click', () => {
+          window.__hintsUserToggled = true;
+          document.getElementById('hintsDrawer')?.classList.toggle('collapsed');
+        });
+        document.getElementById('btnCloseHints')?.addEventListener('click', () => {
+          window.__hintsUserToggled = true;
+          document.getElementById('hintsDrawer')?.classList.add('collapsed');
+        });
+        for (const b of document.querySelectorAll('[data-zoom]')) {
+          b.addEventListener('click', () => {
+            camera.zoom = clamp(Number(b.dataset.zoom) || 2, 1.5, 3);
+            syncHudButtons();
+          });
+        }
+        document.getElementById('dockDodge')?.addEventListener('click', () => triggerSpaceAction());
+        document.getElementById('dockInteract')?.addEventListener('click', () => triggerInteract(false));
+        document.getElementById('dockCombat')?.addEventListener('click', () => toggleCombatMode());
+        document.getElementById('dockSpray')?.addEventListener('click', () => triggerPerfumeSpray());
+        document.getElementById('dockHit1')?.addEventListener('click', () => triggerHitReaction('hit_light'));
+        document.getElementById('dockHit2')?.addEventListener('click', () => triggerHitReaction('stagger'));
+        document.getElementById('dockHit3')?.addEventListener('click', () => triggerHitReaction('launch_chain'));
+        document.getElementById('dockHit4')?.addEventListener('click', () => triggerHitReaction('air_recovery'));
+
+        // =====================================================================
+        // 11. Movement, Steering, Animation Selection & World Simulation
+        // =====================================================================
+        function readKeyboardVector() {
+          let dx = 0;
+          let dy = 0;
+          if (keysDown.has('KeyA') || keysDown.has('ArrowLeft')) dx -= 1;
+          if (keysDown.has('KeyD') || keysDown.has('ArrowRight')) dx += 1;
+          if (keysDown.has('KeyW') || keysDown.has('ArrowUp')) dy -= 1;
+          if (keysDown.has('KeyS') || keysDown.has('ArrowDown')) dy += 1;
+          return { dx, dy };
+        }
+
+        function updatePlayer(dt) {
+          player.sprayCooldownSec = Math.max(0, player.sprayCooldownSec - dt);
+          player.sigCooldownSec = Math.max(0, player.sigCooldownSec - dt);
+
+          // 1. Reaction physics takes highest priority
+          if (player.rx.node !== 'stand') {
+            stepReactionMachine(dt);
+            player.speedPxPerSec = Math.hypot(player.rx.vx, player.rx.vy);
+            selectActiveClipAndFrame(dt);
+            return;
+          }
+
+          // 2. Active parabolic 33 vault over low barrier
+          if (player.vault) {
+            const v = player.vault;
+            v.elapsedMs += dt * 1000;
+            const u = clamp(v.elapsedMs / Math.max(1, v.durMs), 0, 1);
+            const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+            player.x = v.startX + (v.endX - v.startX) * ease;
+            player.y = v.startY + (v.endY - v.startY) * ease;
+            player.z = 4 * v.peakZ * u * (1 - u);
+            player.speedPxPerSec = Math.hypot(v.endX - v.startX, v.endY - v.startY) / (v.durMs / 1000);
+            if (u >= 1) {
+              player.x = v.endX;
+              player.y = v.endY;
+              player.z = 0;
+              player.vault = null;
+              spawnDust(player.x, player.y, 7);
+              if (player.clickTarget) player.clickTarget.autoVaultHurdle = null;
+            }
+            selectActiveClipAndFrame(dt);
+            return;
+          }
+
+          // 3. Active 15 directional_dodge with rose pixel afterimages
+          if (player.dodge) {
+            const d = player.dodge;
+            d.elapsedMs += dt * 1000;
+            d.ghostAccum += dt;
+            const u = clamp(d.elapsedMs / Math.max(1, d.durMs), 0, 1);
+            const speedCurve = Math.sin(u * Math.PI);
+            const spd = d.speed * (0.35 + 0.95 * speedCurve);
+            const nextP = resolvePositionAgainstWorld(player.x + d.dirX * spd * dt, player.y + d.dirY * spd * dt, 14, false);
+            player.x = nextP.x;
+            player.y = nextP.y;
+            player.z = 0;
+            player.speedPxPerSec = spd;
+            if (d.ghostAccum >= 0.055 && u < 0.85) {
+              d.ghostAccum = 0;
+              afterimages.push({
+                x: player.x,
+                y: player.y,
+                z: player.z,
+                clip: 'directional_dodge',
+                dir16: player.dir16,
+                frame: sampleClipFrame('directional_dodge', d.elapsedMs, true),
+                life: 0,
+                maxLife: 0.24,
+              });
+            }
+            if (u >= 1) {
+              player.dodge = null;
+            }
+            selectActiveClipAndFrame(dt);
+            return;
+          }
+
+          // 4. Read direct inputs (Synthetic QA -> Keyboard -> Mobile Joystick -> Click-to-Move)
+          let moveDx = 0;
+          let moveDy = 0;
+          let desiredTier = 'walk';
+          let desiredSpeed = 0;
+          let isDirectInput = false;
+
+          if (player.syntheticInput && (player.syntheticInput.dx !== 0 || player.syntheticInput.dy !== 0)) {
+            const s = player.syntheticInput;
+            const len = Math.hypot(s.dx, s.dy) || 1;
+            moveDx = s.dx / len;
+            moveDy = s.dy / len;
+            desiredTier = s.tier || 'walk';
+            desiredSpeed = TIER_SPEED[desiredTier] || TIER_SPEED.walk;
+            isDirectInput = true;
+            player.clickTarget = null;
+          } else {
+            const kVec = readKeyboardVector();
+            if (kVec.dx !== 0 || kVec.dy !== 0) {
+              const len = Math.hypot(kVec.dx, kVec.dy);
+              moveDx = kVec.dx / len;
+              moveDy = kVec.dy / len;
+              if (keysDown.has('AltLeft') || keysDown.has('AltRight')) desiredTier = 'stroll';
+              else if (keysDown.has('ShiftLeft') || keysDown.has('ShiftRight')) desiredTier = 'sprint';
+              else if (player.jogToggle) desiredTier = 'jog';
+              else desiredTier = 'walk';
+              desiredSpeed = TIER_SPEED[desiredTier];
+              isDirectInput = true;
+              player.clickTarget = null;
+            } else if (joystick.active && joystick.mag > 0.14) {
+              const len = Math.hypot(joystick.dx, joystick.dy) || 1;
+              moveDx = joystick.dx / len;
+              moveDy = joystick.dy / len;
+              if (joystick.mag < 0.38) desiredTier = 'stroll';
+              else if (joystick.mag < 0.68) desiredTier = 'walk';
+              else if (joystick.mag < 0.88) desiredTier = 'jog';
+              else desiredTier = 'sprint';
+              desiredSpeed = TIER_SPEED[desiredTier] * clamp(0.75 + 0.3 * joystick.mag, 0.72, 1.05);
+              isDirectInput = true;
+              player.clickTarget = null;
+            }
+          }
+
+          // 5. Seated lifecycle: movement smoothly triggers 32 sit_exit!
+          if (player.seated !== 'none') {
+            player.seatedTimerMs += dt * 1000;
+            const enterMs = getClipMeta('sit_enter').totalMs;
+            const exitMs = getClipMeta('sit_exit').totalMs;
+            if ((isDirectInput || player.clickTarget) && (player.seated === 'entering' || player.seated === 'idle')) {
+              player.seated = 'exiting';
+              player.seatedTimerMs = 0;
+            } else if (player.seated === 'entering' && player.seatedTimerMs >= enterMs) {
+              player.seated = 'idle';
+              player.seatedTimerMs = 0;
+            } else if (player.seated === 'exiting' && player.seatedTimerMs >= exitMs) {
+              player.seated = 'none';
+              if (player.seatedBench) {
+                player.y = player.seatedBench.seatY + 28;
+              }
+              player.seatedBench = null;
+              player.seatedTimerMs = 0;
+            }
+            player.speedPxPerSec = 0;
+            selectActiveClipAndFrame(dt);
+            return;
+          }
+
+          // 6. Active transient clip (push/pull/pickup/place/equip/holster/brake/pivot/signature_idle)
+          if (player.transient) {
+            const tr = player.transient;
+            tr.elapsedMs += dt * 1000;
+            const u = clamp(tr.elapsedMs / Math.max(1, tr.durMs), 0, 1);
+            if (typeof tr.onTick === 'function') tr.onTick(u);
+
+            // Allow immediate interrupt of signature_idle or brake on movement
+            const interruptible =
+              (tr.clip === 'signature_idle' && (isDirectInput || player.clickTarget)) ||
+              (tr.clip === 'brake' && desiredSpeed > 40);
+
+            if (interruptible) {
+              player.transient = null;
+            } else if (u >= 1) {
+              if (tr.clip === 'signature_idle') player.sigCooldownSec = 6.5;
+              const done = tr.onDone;
+              player.transient = null;
+              if (typeof done === 'function') done();
+            } else {
+              // Lock movement during interaction / equip / pivot
+              if (tr.clip !== 'equip_prop' && tr.clip !== 'holster_prop' && tr.clip !== 'pivot') {
+                player.speedPxPerSec = 0;
+                selectActiveClipAndFrame(dt);
+                return;
+              }
+            }
+          }
+
+          // 7. Click-to-Move Path Steering + Auto Low-Barrier Vault
+          if (!isDirectInput && player.clickTarget) {
+            const ct = player.clickTarget;
+            // Check auto-vault approach
+            if (ct.autoVaultHurdle) {
+              const h = ct.autoVaultHurdle;
+              const distToEdge = Math.hypot(
+                clamp(player.x, h.x - h.w * 0.5, h.x + h.w * 0.5) - player.x,
+                clamp(player.y, h.y - h.h * 0.5, h.y + h.h * 0.5) - player.y
+              );
+              if (distToEdge < 34) {
+                if (tryStartVault(h)) return;
+              }
+            }
+
+            while (ct.waypoints.length > 1) {
+              const wp0 = ct.waypoints[0];
+              if (Math.hypot(wp0.x - player.x, wp0.y - player.y) < 16) {
+                ct.waypoints.shift();
+              } else {
+                break;
+              }
+            }
+
+            const curWp = ct.waypoints[0];
+            const remFinal = Math.hypot(ct.x - player.x, ct.y - player.y);
+            const dx = curWp.x - player.x;
+            const dy = curWp.y - player.y;
+            const remWp = Math.hypot(dx, dy);
+
+            if (remFinal <= 10) {
+              player.clickTarget = null;
+              desiredSpeed = 0;
+            } else {
+              moveDx = dx / Math.max(0.001, remWp);
+              moveDy = dy / Math.max(0.001, remWp);
+              if (ct.sprint && remFinal > 72) {
+                desiredTier = 'sprint';
+              } else if (remFinal < 70) {
+                desiredTier = 'stroll';
+              } else if (remFinal < 220) {
+                desiredTier = 'walk';
+              } else if (remFinal < 410) {
+                desiredTier = 'jog';
+              } else {
+                desiredTier = 'sprint';
+              }
+              desiredSpeed = Math.min(TIER_SPEED[desiredTier], remFinal * 4.5 + 32);
+            }
+          }
+
+          // 8. Smooth Acceleration & Collision-Free Integration
+          const accel = desiredSpeed > player.speedPxPerSec ? 760 : 920;
+          if (Math.abs(desiredSpeed - player.speedPxPerSec) <= accel * dt) {
+            player.speedPxPerSec = desiredSpeed;
+          } else {
+            player.speedPxPerSec += Math.sign(desiredSpeed - player.speedPxPerSec) * accel * dt;
+          }
+
+          const moving = desiredSpeed > 2 && (moveDx !== 0 || moveDy !== 0);
+          if (moving) {
+            const newMoveYaw = groundVecToYawDeg(moveDx, moveDy);
+
+            // Detect > 110° reversal -> brief 07 pivot!
+            if (
+              !player.transient &&
+              player.speedPxPerSec > 48 &&
+              Number.isFinite(player.prevMoveYawDeg)
+            ) {
+              const delta = Math.abs(normDeltaDeg(newMoveYaw - player.prevMoveYawDeg));
+              if (delta > 110) {
+                player.transient = { clip: 'pivot', elapsedMs: 0, durMs: 320 };
+              }
+            }
+
+            player.moveYawDeg = newMoveYaw;
+            player.prevMoveYawDeg = newMoveYaw;
+
+            // Update facing yaw:
+            // In combat aiming (right-mouse held), facing stays decoupled toward aimYawDeg (enabling 11/12/13/14 strafes!)
+            if (player.combatMode && player.aiming) {
+              player.facingYawDeg = player.aimYawDeg;
+            } else {
+              player.facingYawDeg = newMoveYaw;
+            }
+            player.dir16 = yawDegToDir16(player.facingYawDeg);
+            player.gaitTier = desiredTier;
+
+            const prevX = player.x;
+            const prevY = player.y;
+            const stepX = moveDx * player.speedPxPerSec * dt;
+            const stepY = moveDy * player.speedPxPerSec * dt;
+            const resolved = resolvePositionAgainstWorld(player.x + stepX, player.y + stepY, 14, false);
+            player.x = resolved.x;
+            player.y = resolved.y;
+            player.vx = (player.x - prevX) / Math.max(0.001, dt);
+            player.vy = (player.y - prevY) / Math.max(0.001, dt);
+
+            // Click-to-move stuck guard
+            if (player.clickTarget) {
+              const actualMoved = Math.hypot(player.x - prevX, player.y - prevY);
+              if (actualMoved < 0.35) {
+                player.clickTarget.stuckSec += dt;
+                if (player.clickTarget.stuckSec > 0.35) player.clickTarget = null;
+              } else {
+                player.clickTarget.stuckSec = 0;
+              }
+            }
+
+            // Advance gait cycle phase proportional to stride speed
+            const strideHz = desiredTier === 'stroll' ? 0.85 : desiredTier === 'walk' ? 1.05 : desiredTier === 'jog' ? 1.25 : 1.48;
+            player.runPhase = (player.runPhase + dt * Math.PI * 2 * strideHz) % (Math.PI * 2);
+            player.idleStillSec = 0;
+          } else {
+            // Detect high-speed stop -> brief 06 brake!
+            if (!player.transient && player.prevSpeedPxPerSec >= 122 && desiredSpeed < 16) {
+              player.transient = { clip: 'brake', elapsedMs: 0, durMs: 360 };
+              spawnDust(player.x, player.y, 4);
+            }
+            player.vx = 0;
+            player.vy = 0;
+            player.speedPxPerSec = 0;
+
+            // Standing still > 5.0s triggers 34 signature_idle (smelling perfume on wrist!)
+            if (!player.combatMode && !player.transient) {
+              player.idleStillSec += dt;
+              if (player.idleStillSec >= 5.0 && player.sigCooldownSec <= 0) {
+                player.idleStillSec = 0;
+                player.transient = { clip: 'signature_idle', elapsedMs: 0, durMs: getClipMeta('signature_idle').totalMs };
+                showToast('34 专属个性待机 · 闻手腕上的香水', 1.8);
+              }
+            } else {
+              player.idleStillSec = 0;
+            }
+          }
+
+          player.prevSpeedPxPerSec = player.speedPxPerSec;
+
+          // Update context prompt badge
+          const nearH = findNearestHurdle(66);
+          const nearI = getNearbyInteractable();
+          player.activePrompt = nearI ? nearI.prompt : nearH ? nearH.label : null;
+
+          selectActiveClipAndFrame(dt);
+        }
+
+        function selectActiveClipAndFrame(dt) {
+          player.clipElapsedMs += dt * 1000;
+          const rx = player.rx;
+
+          if (rx.node !== 'stand') {
+            if (rx.node === 'lie_flat') {
+              player.activeClip = 'knockdown';
+              player.activeFrame = getClipMeta('knockdown').frameCount - 1;
+              return;
+            }
+            if (rx.node === 'death_hold') {
+              player.activeClip = 'death';
+              player.activeFrame = getClipMeta('death').frameCount - 1;
+              return;
+            }
+            player.activeClip = rx.node;
+            player.activeFrame = sampleClipFrame(rx.node, rx.elapsedMs, !getClipMeta(rx.node).loop);
+            return;
+          }
+
+          if (player.vault) {
+            player.activeClip = 'vault';
+            player.activeFrame = sampleClipFrame('vault', player.vault.elapsedMs, true);
+            return;
+          }
+
+          if (player.dodge) {
+            player.activeClip = 'directional_dodge';
+            player.activeFrame = sampleClipFrame('directional_dodge', player.dodge.elapsedMs, true);
+            return;
+          }
+
+          if (player.seated !== 'none') {
+            if (player.seated === 'entering') {
+              player.activeClip = 'sit_enter';
+              player.activeFrame = sampleClipFrame('sit_enter', player.seatedTimerMs, true);
+            } else if (player.seated === 'exiting') {
+              player.activeClip = 'sit_exit';
+              player.activeFrame = sampleClipFrame('sit_exit', player.seatedTimerMs, true);
+            } else {
+              player.activeClip = 'sit_idle';
+              player.activeFrame = sampleClipFrame('sit_idle', player.clipElapsedMs, false);
+            }
+            return;
+          }
+
+          if (player.transient) {
+            player.activeClip = player.transient.clip;
+            player.activeFrame = sampleClipFrame(player.transient.clip, player.transient.elapsedMs, true);
+            return;
+          }
+
+          if (player.speedPxPerSec >= 6) {
+            let clip = player.gaitTier;
+            if (player.combatMode) {
+              // 8-way facing-decoupled combat footwork (11 fwd / 12 bwd / 13 strafe_left / 14 strafe_right)
+              const deltaMove = normDeltaDeg(player.moveYawDeg - player.facingYawDeg);
+              const absD = Math.abs(deltaMove);
+              if (player.gaitTier !== 'sprint' || absD > 38) {
+                if (absD <= 50) clip = 'combat_move_fwd';
+                else if (absD >= 130) clip = 'combat_move_bwd';
+                else if (deltaMove > 0) clip = 'combat_strafe_left';
+                else clip = 'combat_strafe_right';
+              }
+            }
+            player.activeClip = clip;
+            const fc = getClipMeta(clip).frameCount;
+            const phase01 = ((player.runPhase / (Math.PI * 2)) % 1 + 1) % 1;
+            player.activeFrame = Math.floor(phase01 * fc) % fc;
+            return;
+          }
+
+          player.activeClip = player.combatMode ? 'combat_idle' : 'idle';
+          player.activeFrame = sampleClipFrame(player.activeClip, player.clipElapsedMs, false);
+        }
+
+        function updateWorldEntities(dt) {
+          // Training dummy damped wobble spring
+          const dm = world.dummy;
+          dm.wobbleVel += (-62 * dm.wobble - 8.5 * dm.wobbleVel) * dt;
+          dm.wobble += dm.wobbleVel * dt;
+          if (Math.abs(dm.wobble) < 0.002 && Math.abs(dm.wobbleVel) < 0.002) {
+            dm.wobble = 0; dm.wobbleVel = 0;
+          }
+          dm.flash = Math.max(0, dm.flash - dt);
+
+          // Optional Hostile Orb Turret
+          const tu = world.turret;
+          if (tu.enabled) {
+            tu.cooldown -= dt;
+            if (tu.cooldown <= 0.7) {
+              tu.charge = clamp((0.7 - tu.cooldown) / 0.7, 0, 1);
+            } else {
+              tu.charge = 0;
+            }
+            if (tu.cooldown <= 0) {
+              tu.cooldown = 2.6;
+              tu.charge = 0;
+              tu.shotCount++;
+              const dx = player.x - tu.x;
+              const dy = player.y - tu.y;
+              const d = Math.hypot(dx, dy) || 1;
+              const spd = 250;
+              orbs.push({
+                x: tu.x,
+                y: tu.y,
+                z: 32,
+                vx: (dx / d) * spd,
+                vy: (dy / d) * spd,
+                heavy: tu.shotCount % 3 === 0,
+                life: 0,
+                maxLife: 4.5,
+              });
+            }
+          }
+
+          // Update Hostile Orbs
+          for (let i = orbs.length - 1; i >= 0; i--) {
+            const o = orbs[i];
+            o.life += dt;
+            o.x += o.vx * dt;
+            o.y += o.vy * dt;
+            if (o.life > o.maxLife || o.x < PLAY_BOUNDS.minX || o.x > PLAY_BOUNDS.maxX || o.y < PLAY_BOUNDS.minY || o.y > PLAY_BOUNDS.maxY) {
+              orbs.splice(i, 1);
+              continue;
+            }
+            const distP = Math.hypot(o.x - player.x, o.y - player.y);
+            if (distP < 24 && player.z < 26) {
+              if (player.dodge) {
+                spawnFloatingText(player.x, player.y, 64, '完美闪避!', '#6ce0cc');
+                orbs.splice(i, 1);
+                continue;
+              }
+              if (player.rx.node === 'stand') {
+                const len = Math.hypot(o.vx, o.vy) || 1;
+                const nx = o.vx / len;
+                const ny = o.vy / len;
+                if (o.heavy) {
+                  triggerHitReaction('launch_chain', { vx: nx * 350, vy: ny * 350 });
+                } else {
+                  triggerHitReaction(Math.random() < 0.5 ? 'hit_light' : 'stagger', { vx: nx, vy: ny });
+                }
+                orbs.splice(i, 1);
+              }
+            }
+          }
+
+          // Particles
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.life += dt;
+            if (p.life >= p.maxLife) {
+              particles.splice(i, 1);
+              continue;
+            }
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.z = Math.max(0, p.z + p.vz * dt);
+            if (p.kind === 'mist') {
+              p.vx *= Math.exp(-3.4 * dt);
+              p.vy *= Math.exp(-3.4 * dt);
+              p.size += dt * 16;
+            } else if (p.kind === 'petal') {
+              p.vx *= Math.exp(-2.1 * dt);
+              p.vy *= Math.exp(-2.1 * dt);
+              p.vz -= 22 * dt;
+            } else {
+              p.vz -= 160 * dt;
+            }
+          }
+
+          // Dodge Afterimages
+          for (let i = afterimages.length - 1; i >= 0; i--) {
+            afterimages[i].life += dt;
+            if (afterimages[i].life >= afterimages[i].maxLife) afterimages.splice(i, 1);
+          }
+
+          // Click Ripples
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            ripples[i].life += dt;
+            if (ripples[i].life >= ripples[i].maxLife) ripples.splice(i, 1);
+          }
+
+          // Floating Texts
+          for (let i = floatingTexts.length - 1; i >= 0; i--) {
+            const ft = floatingTexts[i];
+            ft.life += dt;
+            ft.z += 28 * dt;
+            if (ft.life >= ft.maxLife) floatingTexts.splice(i, 1);
+          }
+
+          // Drifting Autumn-Sunlit Wutong Leaves
+          for (const lf of leaves) {
+            lf.phase += dt * 1.9;
+            lf.x += (lf.vx + Math.sin(lf.phase) * 9) * dt;
+            lf.y += (lf.vy + Math.cos(lf.phase * 1.3) * 5) * dt;
+            if (lf.x > WORLD_W + 20) lf.x = -16;
+            if (lf.y > WORLD_H - 20) lf.y = 260;
+          }
+
+          // Toast auto-hide
+          if (toastTimer > 0) {
+            toastTimer -= dt;
+            if (toastTimer <= 0) toastEl?.classList.remove('show');
+          }
+        }
+
+        function updateCamera(dt) {
+          const halfViewWorldW = (viewW * 0.5) / camera.zoom;
+          const halfViewWorldH = (viewH * 0.5) / camera.zoom;
+          const topBias = viewW < 640 ? 28 : 54;
+          let targetX = player.x;
+          let targetY = player.y - player.z * 0.65 - topBias;
+
+          if (halfViewWorldW * 2 < WORLD_W) {
+            targetX = clamp(targetX, halfViewWorldW, WORLD_W - halfViewWorldW);
+          } else {
+            targetX = WORLD_W * 0.5;
+          }
+          if (halfViewWorldH * 2 < WORLD_H) {
+            targetY = clamp(targetY, halfViewWorldH - 22, WORLD_H - halfViewWorldH);
+          } else {
+            targetY = WORLD_H * 0.5;
+          }
+
+          const smooth = 1 - Math.exp(-8.5 * dt);
+          camera.x += (targetX - camera.x) * smooth;
+          camera.y += (targetY - camera.y) * smooth;
+          camera.shake = Math.max(0, camera.shake - dt * 22);
+        }
+
+        // =====================================================================
+        // 12. Y-Sorted 2.5D Isometric World Rendering (Crisp Pixel-Art, 0 #000)
+        // =====================================================================
+        function drawWorldLabel(ctx, x, y, text, highlighted) {
+          ctx.save();
+          const invZ = 1 / Math.max(1, camera.zoom);
+          ctx.translate(x, y);
+          ctx.scale(invZ, invZ);
+          ctx.font = '700 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          const tw = ctx.measureText(text).width;
+          const pw = tw + 14;
+          const ph = 20;
+          const rx = Math.round(-pw * 0.5);
+          const ry = Math.round(-ph);
+
+          ctx.fillStyle = highlighted ? 'rgba(44, 52, 72, 0.94)' : 'rgba(44, 52, 72, 0.72)';
+          ctx.beginPath();
+          ctx.roundRect(rx, ry, pw, ph, 7);
+          ctx.fill();
+          ctx.strokeStyle = highlighted ? 'rgba(240, 202, 125, 0.92)' : 'rgba(232, 224, 210, 0.34)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.fillStyle = highlighted ? '#fff4d6' : '#efeae0';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, 0, Math.round(ry + ph * 0.5 + 0.5));
+          ctx.restore();
+        }
+
+        function drawBench(ctx, b, near) {
+          const x0 = Math.round(b.x - b.w * 0.5);
+          const y0 = Math.round(b.y - b.h * 0.5);
+          // SE ground shadow
+          ctx.fillStyle = 'rgba(20, 26, 44, 0.28)';
+          ctx.fillRect(x0 + 4, y0 + 18, b.w + 4, 12);
+          // Cast-iron legs
+          ctx.fillStyle = '#424b5e';
+          ctx.fillRect(x0 + 6, y0 + 8, 6, 16);
+          ctx.fillRect(x0 + b.w - 12, y0 + 8, 6, 16);
+          // Backrest planks (warm cedar)
+          ctx.fillStyle = '#a36b43';
+          ctx.fillRect(x0 + 2, y0 - 16, b.w - 4, 14);
+          ctx.fillStyle = '#c4895b';
+          ctx.fillRect(x0 + 3, y0 - 15, b.w - 6, 5);
+          ctx.fillRect(x0 + 3, y0 - 8, b.w - 6, 5);
+          // Seat planks
+          ctx.fillStyle = '#cf9668';
+          ctx.fillRect(x0, y0, b.w, 11);
+          ctx.fillStyle = '#9c6640';
+          ctx.fillRect(x0, y0 + 11, b.w, 4);
+          // Armrests
+          ctx.fillStyle = '#4c566b';
+          ctx.fillRect(x0, y0 - 6, 5, 18);
+          ctx.fillRect(x0 + b.w - 5, y0 - 6, 5, 18);
+          const isOccupied = player.seated !== 'none' && player.seatedBench === b;
+          if (!isOccupied) {
+            drawWorldLabel(ctx, b.x, y0 - 20, b.label, near);
+          } else {
+            drawWorldLabel(ctx, b.x, y0 - 54, '长椅 [E 离座起身]', true);
+          }
+        }
+
+        function drawHurdle(ctx, h, near) {
+          const x0 = Math.round(h.x - h.w * 0.5);
+          const y0 = Math.round(h.y - h.h * 0.5);
+          // SE shadow
+          ctx.fillStyle = 'rgba(20, 26, 44, 0.28)';
+          ctx.fillRect(x0 + 4, y0 + 14, h.w + 4, 12);
+          // Cedar planter box front & top
+          ctx.fillStyle = '#8b5b3a';
+          ctx.fillRect(x0, y0 + 2, h.w, 16);
+          ctx.fillStyle = '#b47a4e';
+          ctx.fillRect(x0, y0 - 8, h.w, 12);
+          ctx.fillStyle = '#cf9566';
+          ctx.fillRect(x0 + 2, y0 - 7, h.w - 4, 3);
+          // Soil & trimmed boxwood greenery + lavender
+          ctx.fillStyle = '#56473d';
+          ctx.fillRect(x0 + 4, y0 - 6, h.w - 8, 6);
+          for (let gx = x0 + 6; gx < x0 + h.w - 10; gx += 12) {
+            ctx.fillStyle = '#537e52';
+            ctx.fillRect(gx, y0 - 16, 12, 12);
+            ctx.fillStyle = '#73a16a';
+            ctx.fillRect(gx + 1, y0 - 18, 8, 6);
+            if ((gx & 8) === 0) {
+              ctx.fillStyle = '#a48ac8';
+              ctx.fillRect(gx + 3, y0 - 21, 4, 4);
+            }
+          }
+          drawWorldLabel(ctx, h.x, y0 - 26, h.label, near);
+        }
+
+        function drawCrate(ctx, c, near) {
+          const x = Math.round(c.x);
+          const y = Math.round(c.y);
+          const hw = Math.round(c.w * 0.5);
+          const hh = Math.round(c.h * 0.5);
+          // Shadow
+          ctx.fillStyle = 'rgba(20, 26, 44, 0.30)';
+          ctx.fillRect(x - hw + 4, y - hh + 12, c.w + 5, c.h - 4);
+          // Extruded box body (front face)
+          ctx.fillStyle = '#a37145';
+          ctx.fillRect(x - hw, y - hh - 8, c.w, c.h + 4);
+          // Top sunlit lid
+          ctx.fillStyle = '#cb9764';
+          ctx.fillRect(x - hw, y - hh - 22, c.w, 16);
+          ctx.fillStyle = '#deb07e';
+          ctx.fillRect(x - hw + 2, y - hh - 20, c.w - 4, 3);
+          // Slats & diagonal brace
+          ctx.strokeStyle = '#795031';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x - hw + 1, y - hh - 21, c.w - 2, c.h + 16);
+          ctx.beginPath();
+          ctx.moveTo(x - hw + 4, y - hh - 4);
+          ctx.lineTo(x + hw - 4, y + hh - 6);
+          ctx.stroke();
+          drawWorldLabel(ctx, x, y - hh - 28, c.label, near);
+        }
+
+        function drawCafeTable(ctx, t, near, timeSec) {
+          const x = Math.round(t.x);
+          const y = Math.round(t.y);
+          // Shadow
+          ctx.fillStyle = 'rgba(20, 26, 44, 0.30)';
+          ctx.beginPath();
+          ctx.ellipse(x + 4, y + 8, 22, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Iron pedestal
+          ctx.fillStyle = '#475064';
+          ctx.fillRect(x - 3, y - 20, 6, 26);
+          ctx.fillRect(x - 10, y + 3, 20, 4);
+          // Marble round tabletop
+          ctx.fillStyle = '#c4a46a';
+          ctx.beginPath();
+          ctx.ellipse(x, y - 20, 24, 13, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#efe8da';
+          ctx.beginPath();
+          ctx.ellipse(x, y - 22, 22, 11, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Pickup Iced Coffee & Rose Perfume Box
+          if (t.hasItem) {
+            // Iced latte cup
+            ctx.fillStyle = '#e7d3b6';
+            ctx.fillRect(x - 11, y - 32, 8, 10);
+            ctx.fillStyle = '#a46f48';
+            ctx.fillRect(x - 10, y - 28, 6, 5);
+            ctx.fillStyle = '#5e8f75';
+            ctx.fillRect(x - 8, y - 37, 2, 6);
+            // Rose perfume gift box
+            ctx.fillStyle = '#cb4c6b';
+            ctx.fillRect(x + 2, y - 32, 11, 10);
+            ctx.fillStyle = '#f2cc7c';
+            ctx.fillRect(x + 6, y - 32, 3, 10);
+            ctx.fillRect(x + 2, y - 28, 11, 2);
+            // Subtle shimmer sparkle
+            const sp = 0.45 + 0.55 * Math.sin(timeSec * 4.5);
+            ctx.fillStyle = `rgba(255, 236, 178, ${sp.toFixed(2)})`;
+            ctx.fillRect(x + 6, y - 37, 3, 3);
+          }
+
+          drawWorldLabel(ctx, x, y - 42, t.hasItem ? t.labelPickup : t.labelPlace, near);
+        }
+
+        function drawDummy(ctx, dm) {
+          const x = Math.round(dm.x);
+          const y = Math.round(dm.y);
+          // Shadow
+          ctx.fillStyle = 'rgba(20, 26, 44, 0.34)';
+          ctx.beginPath();
+          ctx.ellipse(x + 4, y + 4, 20, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Brass weighted base
+          ctx.fillStyle = '#8b6f47';
+          ctx.beginPath();
+          ctx.ellipse(x, y + 2, 16, 7, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#b4925e';
+          ctx.beginPath();
+          ctx.ellipse(x, y, 13, 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(dm.wobble * 0.22);
+          // Wooden post
+          ctx.fillStyle = '#8e6140';
+          ctx.fillRect(-4, -56, 8, 56);
+          // Cross arms
+          ctx.fillStyle = '#a8744d';
+          ctx.fillRect(-20, -40, 40, 6);
+          // Torso target cylinder
+          ctx.fillStyle = dm.flash > 0 ? '#ffd8e4' : '#e0d6c2';
+          ctx.fillRect(-11, -50, 22, 26);
+          // Crimson bullseye rings
+          ctx.fillStyle = dm.flash > 0 ? '#ff648e' : '#c74c67';
+          ctx.fillRect(-6, -44, 12, 12);
+          ctx.fillStyle = '#f8efe2';
+          ctx.fillRect(-3, -41, 6, 6);
+          // Head
+          ctx.fillStyle = dm.flash > 0 ? '#ffd8e4' : '#d8ccb6';
+          ctx.beginPath();
+          ctx.arc(0, -60, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          const lbl = dm.hits > 0 ? `${dm.label} · 命中 ${dm.hits}` : dm.label;
+          drawWorldLabel(ctx, x, y - 74, lbl, Math.hypot(player.x - x, player.y - y) < 210);
+        }
+
+        function drawTurret(ctx, tu) {
+          const x = Math.round(tu.x);
+          const y = Math.round(tu.y);
+          ctx.fillStyle = 'rgba(20, 26, 44, 0.34)';
+          ctx.beginPath();
+          ctx.ellipse(x + 3, y + 4, 18, 7, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Tripod legs
+          ctx.strokeStyle = '#4c566c';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(x, y - 24);
+          ctx.lineTo(x - 13, y + 3);
+          ctx.moveTo(x, y - 24);
+          ctx.lineTo(x + 13, y + 3);
+          ctx.moveTo(x, y - 24);
+          ctx.lineTo(x, y + 5);
+          ctx.stroke();
+          // Turret head
+          ctx.fillStyle = '#535f78';
+          ctx.beginPath();
+          ctx.arc(x, y - 30, 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = tu.enabled ? '#f5b55e' : '#7a8499';
+          ctx.beginPath();
+          ctx.arc(x - 4, y - 30, 5, 0, Math.PI * 2);
+          ctx.fill();
+          if (tu.enabled && tu.charge > 0) {
+            ctx.strokeStyle = `rgba(248, 165, 92, ${(0.4 + 0.6 * tu.charge).toFixed(2)})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(x - 4, y - 30, 6 + tu.charge * 14, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          drawWorldLabel(ctx, x, y - 50, tu.enabled ? '发射器: 运行中 [点击关]' : tu.label, tu.enabled);
+        }
+
+        function drawPlaneTree(ctx, t, timeSec) {
+          const x = Math.round(t.x);
+          const y = Math.round(t.y);
+          const sway = Math.sin(timeSec * 1.4 + t.seed) * 3.2;
+
+          // Check if player is directly behind the canopy -> gently fade upper leaves so silhouette is always readable!
+          const playerBehind = player.y < y && Math.hypot(player.x - x, (player.y - 44) - (y - 96)) < t.canopyR + 28;
+          const canopyAlpha = playerBehind ? 0.56 : 0.96;
+
+          // Cast dappled SE shadow on sidewalk/road
+          ctx.fillStyle = 'rgba(28, 36, 52, 0.20)';
+          ctx.beginPath();
+          ctx.ellipse(x + 26 + sway * 0.6, y + 10, t.canopyR * 0.92, t.canopyR * 0.42, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Mottled Plane Tree Trunk (Sycamore bark)
+          ctx.fillStyle = '#8b7e6b';
+          ctx.fillRect(x - 8, y - 76, 16, 78);
+          ctx.fillStyle = '#a89c88';
+          ctx.fillRect(x - 6, y - 72, 6, 70);
+          ctx.fillStyle = '#6f6456';
+          ctx.fillRect(x + 2, y - 62, 5, 18);
+          ctx.fillRect(x - 5, y - 34, 6, 14);
+          // Main Y-branches
+          ctx.strokeStyle = '#867966';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(x, y - 66);
+          ctx.lineTo(x - 20 + sway * 0.4, y - 92);
+          ctx.moveTo(x, y - 66);
+          ctx.lineTo(x + 18 + sway * 0.4, y - 90);
+          ctx.stroke();
+
+          // Layered Sunlit Wutong Canopy (NW top-left highlights, SE cool-green shade!)
+          ctx.save();
+          ctx.globalAlpha = canopyAlpha;
+          const R = t.canopyR;
+          const cy = y - 102;
+          const cx = x + sway;
+          // Shadow base puffs (SE)
+          ctx.fillStyle = '#4e724d';
+          ctx.beginPath();
+          ctx.arc(cx + 12, cy + 8, R * 0.68, 0, Math.PI * 2);
+          ctx.arc(cx - 10, cy + 10, R * 0.60, 0, Math.PI * 2);
+          ctx.fill();
+          // Midtone lush green crown
+          ctx.fillStyle = '#68915c';
+          ctx.beginPath();
+          ctx.arc(cx, cy, R * 0.72, 0, Math.PI * 2);
+          ctx.arc(cx - 24, cy + 4, R * 0.54, 0, Math.PI * 2);
+          ctx.arc(cx + 24, cy + 2, R * 0.52, 0, Math.PI * 2);
+          ctx.fill();
+          // Sunlit NW warm-green & golden-dappled top highlights
+          ctx.fillStyle = '#8ab372';
+          ctx.beginPath();
+          ctx.arc(cx - 14, cy - 14, R * 0.46, 0, Math.PI * 2);
+          ctx.arc(cx + 6, cy - 16, R * 0.36, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#c8bd72';
+          ctx.beginPath();
+          ctx.arc(cx - 22, cy - 20, R * 0.24, 0, Math.PI * 2);
+          ctx.arc(cx - 2, cy - 24, R * 0.18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawStreetLamp(ctx, l) {
+          const x = Math.round(l.x);
+          const y = Math.round(l.y);
+          ctx.fillStyle = 'rgba(20, 26, 44, 0.28)';
+          ctx.beginPath();
+          ctx.ellipse(x + 8, y + 3, 12, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#434c5e';
+          ctx.fillRect(x - 4, y - 10, 8, 12);
+          ctx.fillRect(x - 2, y - 92, 4, 84);
+          ctx.fillRect(x - 8, y - 94, 16, 4);
+          // Warm glass globe
+          ctx.fillStyle = '#f6dfaa';
+          ctx.beginPath();
+          ctx.arc(x, y - 100, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#434c5e';
+          ctx.fillRect(x - 7, y - 108, 14, 3);
+        }
+
+        function drawPostbox(ctx, pb) {
+          const x = Math.round(pb.x);
+          const y = Math.round(pb.y);
+          ctx.fillStyle = 'rgba(20, 26, 44, 0.30)';
+          ctx.beginPath();
+          ctx.ellipse(x + 4, y + 4, 15, 6, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Vintage Shanghai green pillar box
+          ctx.fillStyle = '#3f6e59';
+          ctx.fillRect(x - 10, y - 34, 20, 36);
+          ctx.fillStyle = '#538970';
+          ctx.fillRect(x - 8, y - 32, 6, 32);
+          ctx.fillStyle = '#2e5142';
+          ctx.fillRect(x - 12, y - 38, 24, 6);
+          ctx.fillStyle = '#e5cf8e';
+          ctx.fillRect(x - 6, y - 26, 12, 3);
+        }
+
+        function drawPlayerSprite(ctx) {
+          if (!activePack) return;
+          const z = player.z;
+          const x = Math.round(player.x);
+          const y = Math.round(player.y);
+
+          // Grounded soft contact shadow oval (ZERO #000000!)
+          const shadowScale = clamp(1 - z / 170, 0.38, 1);
+          ctx.fillStyle = `rgba(20, 26, 44, ${(0.35 * shadowScale).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.ellipse(x, y + 2, Math.round(18 * shadowScale), Math.round(7 * shadowScale), 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Dodge rose afterimages
+          for (const g of afterimages) {
+            const tile = resolveCachedSpriteTile(activePack, g.clip, g.dir16, g.frame);
+            if (!tile) continue;
+            const alpha = (1 - g.life / g.maxLife) * 0.42;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            const gx = Math.round(g.x - activePack.pivotX);
+            const gy = Math.round(g.y - g.z - activePack.pivotY);
+            ctx.drawImage(
+              activePack.cache.canvas,
+              tile.sx, tile.sy, activePack.cellW, activePack.cellH,
+              gx, gy, activePack.cellW, activePack.cellH
+            );
+            ctx.restore();
+          }
+
+          // Main 16-dir VWA1 pixel sprite
+          const tile = resolveCachedSpriteTile(activePack, player.activeClip, player.dir16, player.activeFrame);
+          if (!tile) return;
+          player.mirrored = tile.mirrored;
+          player.storedDirIdx = tile.storedDirIdx;
+
+          const drawX = Math.round(x - activePack.pivotX);
+          const drawY = Math.round(y - z - activePack.pivotY);
+          ctx.drawImage(
+            activePack.cache.canvas,
+            tile.sx, tile.sy, activePack.cellW, activePack.cellH,
+            drawX, drawY, activePack.cellW, activePack.cellH
+          );
+
+          // Subtle carried item badge above shoulder if carrying café gift box
+          if (player.carryingItem) {
+            ctx.fillStyle = '#cf4c6b';
+            ctx.fillRect(x + 12, Math.round(y - z - 56), 9, 8);
+            ctx.fillStyle = '#f2cc7c';
+            ctx.fillRect(x + 15, Math.round(y - z - 56), 3, 8);
+          }
+
+          // Combat aim arc indicator on ground when aiming/combat
+          if (player.combatMode) {
+            const rad = normYaw360(player.facingYawDeg) * (Math.PI / 180);
+            const ax = x + Math.sin(rad) * 26;
+            const ay = y + Math.cos(rad) * 18;
+            ctx.fillStyle = 'rgba(238, 117, 150, 0.85)';
+            ctx.beginPath();
+            ctx.arc(ax, ay, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        function renderFrame(timeSec) {
+          ctx.save();
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.imageSmoothingEnabled = false;
+
+          // Clear subtle slate outside world bounds
+          ctx.fillStyle = '#4a5264';
+          ctx.fillRect(0, 0, viewW, viewH);
+
+          const shakeX = camera.shake > 0 ? (Math.random() - 0.5) * camera.shake * 2 : 0;
+          const shakeY = camera.shake > 0 ? (Math.random() - 0.5) * camera.shake * 2 : 0;
+          const z = camera.zoom;
+
+          ctx.translate(Math.round(viewW * 0.5 + shakeX), Math.round(viewH * 0.5 + shakeY));
+          ctx.scale(z, z);
+          ctx.translate(-Math.round(camera.x), -Math.round(camera.y));
+          ctx.imageSmoothingEnabled = false;
+
+          // 1. Blit Pre-Baked Sunlit Shanghai Anfu Road Block
+          ctx.drawImage(groundCanvas, 0, 0);
+
+          // 2. Click-to-Move Ground Ripples & Active Target Dot
+          for (const rp of ripples) {
+            const u = rp.life / rp.maxLife;
+            ctx.strokeStyle = rp.sprint
+              ? `rgba(240, 202, 125, ${(1 - u) * 0.85})`
+              : `rgba(238, 117, 150, ${(1 - u) * 0.85})`;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.ellipse(rp.x, rp.y, 6 + u * 22, 3 + u * 10, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          if (player.clickTarget) {
+            const ct = player.clickTarget;
+            ctx.strokeStyle = 'rgba(240, 202, 125, 0.72)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.ellipse(ct.x, ct.y, 7, 3.5, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // 3. Build Y-Sorted Render Queue (All props, trees, benches, hurdles, crate, dummy, turret & bob!)
+          const nearI = getNearbyInteractable();
+          const nearH = findNearestHurdle(66);
+          const drawList = [];
+
+          for (const b of world.benches) {
+            drawList.push({ sortY: b.y, fn: () => drawBench(ctx, b, nearI?.target === b) });
+          }
+          for (const h of world.hurdles) {
+            drawList.push({ sortY: h.y, fn: () => drawHurdle(ctx, h, nearH === h) });
+          }
+          drawList.push({ sortY: world.crate.y, fn: () => drawCrate(ctx, world.crate, nearI?.target === world.crate) });
+          drawList.push({ sortY: world.cafeTable.y, fn: () => drawCafeTable(ctx, world.cafeTable, nearI?.target === world.cafeTable, timeSec) });
+          drawList.push({ sortY: world.dummy.y, fn: () => drawDummy(ctx, world.dummy) });
+          drawList.push({ sortY: world.turret.y, fn: () => drawTurret(ctx, world.turret) });
+          drawList.push({ sortY: world.postbox.y, fn: () => drawPostbox(ctx, world.postbox) });
+          for (const l of world.lamps) {
+            drawList.push({ sortY: l.y, fn: () => drawStreetLamp(ctx, l) });
+          }
+          for (const t of world.trees) {
+            drawList.push({ sortY: t.y, fn: () => drawPlaneTree(ctx, t, timeSec) });
+          }
+          drawList.push({ sortY: player.y + 0.5, fn: () => drawPlayerSprite(ctx) });
+
+          drawList.sort((a, b) => a.sortY - b.sortY);
+          for (let i = 0; i < drawList.length; i++) {
+            drawList[i].fn();
+          }
+
+          // 4. Hostile Energy Orbs
+          for (const o of orbs) {
+            ctx.fillStyle = 'rgba(20, 26, 44, 0.30)';
+            ctx.beginPath();
+            ctx.ellipse(o.x, o.y + 2, 8, 3.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = o.heavy ? '#fb7185' : '#f5b864';
+            ctx.beginPath();
+            ctx.arc(o.x, o.y - o.z, o.heavy ? 9 : 6.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fff5dc';
+            ctx.beginPath();
+            ctx.arc(o.x - 1.5, o.y - o.z - 1.5, o.heavy ? 4 : 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 5. Perfume Rose-Mist Particles, Sparks & Dust
+          for (const p of particles) {
+            const u = p.life / p.maxLife;
+            const alpha = (1 - u) * (p.kind === 'mist' ? 0.62 : 0.92);
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = p.color;
+            if (p.kind === 'mist') {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y - p.z, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (p.kind === 'petal') {
+              ctx.translate(p.x, p.y - p.z);
+              ctx.rotate(p.life * 6);
+              ctx.fillRect(-p.size * 0.5, -p.size * 0.3, p.size, p.size * 0.65);
+            } else {
+              ctx.fillRect(Math.round(p.x - p.size * 0.5), Math.round(p.y - p.z - p.size * 0.5), Math.ceil(p.size), Math.ceil(p.size));
+            }
+            ctx.restore();
+          }
+
+          // 6. Drifting Sunlit Wutong Leaves
+          for (const lf of leaves) {
+            ctx.fillStyle = lf.color;
+            ctx.fillRect(Math.round(lf.x), Math.round(lf.y), lf.size, Math.max(2, lf.size - 1));
+          }
+
+          // 7. Floating Combat / Physics Callouts
+          ctx.font = '800 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.textAlign = 'center';
+          for (const ft of floatingTexts) {
+            const u = ft.life / ft.maxLife;
+            ctx.save();
+            ctx.globalAlpha = clamp(1.25 - u * 1.25, 0, 1);
+            ctx.fillStyle = 'rgba(34, 40, 56, 0.85)';
+            ctx.fillText(ft.text, Math.round(ft.x) + 1, Math.round(ft.y - ft.z) + 1);
+            ctx.fillStyle = ft.color;
+            ctx.fillText(ft.text, Math.round(ft.x), Math.round(ft.y - ft.z));
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+
+        // =====================================================================
+        // 13. HUD Telemetry Loop & Forensic API (`window.__BOB_PLAY__`)
+        // =====================================================================
+        let fpsFrames = 0;
+        let fpsAccumMs = 0;
+        let measuredFps = 60;
+        let hudAccumMs = 0;
+        const badgeClipEl = document.getElementById('badgeClip');
+        const badgeDirEl = document.getElementById('badgeDir');
+        const badgeTierEl = document.getElementById('badgeTier');
+        const badgeFpsEl = document.getElementById('badgeFps');
+
+        function updateHudBadges() {
+          const meta = STD34_BY_ID.get(player.activeClip);
+          const slotStr = meta ? String(meta.slot).padStart(2, '0') : '01';
+          const zhStr = meta ? meta.zh : player.activeClip;
+          if (badgeClipEl) badgeClipEl.textContent = `${slotStr} ${zhStr}`;
+          const deg = Math.round(player.dir16 * 22.5);
+          if (badgeDirEl) badgeDirEl.textContent = `d${player.dir16} ${DIR16_NAMES[player.dir16]} (${deg}°)`;
+          if (badgeTierEl) {
+            const tierKey = player.speedPxPerSec < 6 ? (player.combatMode ? 'combat' : 'idle') : player.gaitTier;
+            badgeTierEl.textContent = TIER_ZH[tierKey] || tierKey;
+          }
+          if (badgeFpsEl) badgeFpsEl.textContent = `${Math.round(measuredFps)} FPS`;
+        }
+
+        function getForensicState() {
+          const meta = STD34_BY_ID.get(player.activeClip);
+          return {
+            ready: Boolean(activePack),
+            heroId: activeHeroId,
+            atlasMode: activePack ? activePack.mode : 'loading',
+            fullDirCount: activePack ? activePack.fullDirCount : 0,
+            storedDirCount: activePack ? activePack.storedDirCount : 0,
+            halfCircle: activePack ? activePack.halfCircle : false,
+            x: +player.x.toFixed(1),
+            y: +player.y.toFixed(1),
+            z: +player.z.toFixed(1),
+            vx: +player.vx.toFixed(1),
+            vy: +player.vy.toFixed(1),
+            vz: +player.rx.vz.toFixed(1),
+            speedPxPerSec: +player.speedPxPerSec.toFixed(1),
+            facingYawDeg: +player.facingYawDeg.toFixed(1),
+            dir16: player.dir16,
+            dirName: DIR16_NAMES[player.dir16],
+            mirrored: player.mirrored,
+            storedDirIdx: player.storedDirIdx,
+            clip: player.activeClip,
+            slot: meta ? meta.slot : 1,
+            frame: player.activeFrame,
+            gaitTier: player.speedPxPerSec < 6 ? 'idle' : player.gaitTier,
+            combatMode: player.combatMode,
+            seatedState: player.seated,
+            carryingItem: player.carryingItem,
+            reactionNode: player.rx.node,
+            reactionCounts: {
+              knockdown: player.rx.knockdownCount,
+              getUp: player.rx.getUpCount,
+              wallBounce: player.rx.wallBounceCount,
+              groundBounce: player.rx.groundBounceCount,
+            },
+            reactionHistory: [...player.rx.history],
+            cratePos: { x: +world.crate.x.toFixed(1), y: +world.crate.y.toFixed(1) },
+            dummyHits: world.dummy.hits,
+            zoom: camera.zoom,
+            fps: +measuredFps.toFixed(1),
+            cacheHits: activePack ? activePack.cache.hits : 0,
+            cacheMisses: activePack ? activePack.cache.misses : 0,
+            activePrompt: player.activePrompt,
+            turretEnabled: world.turret.enabled,
+          };
+        }
+
+        window.__BOB_PLAY__ = {
+          getState: getForensicState,
+          setHero: (id) => switchHero(id),
+          teleport: (x, y) => {
+            const p = resolvePositionAgainstWorld(Number(x), Number(y), 14, true);
+            player.x = p.x;
+            player.y = p.y;
+            player.z = 0;
+            player.vx = 0;
+            player.vy = 0;
+            player.speedPxPerSec = 0;
+            player.clickTarget = null;
+            player.syntheticInput = null;
+            player.vault = null;
+            player.dodge = null;
+            player.transient = null;
+            player.seated = 'none';
+            player.seatedBench = null;
+            player.rx.node = 'stand';
+            camera.x = player.x;
+            camera.y = player.y - 16;
+            return getForensicState();
+          },
+          moveTo: (x, y, opts = {}) => {
+            player.syntheticInput = null;
+            issueClickMove(Number(x), Number(y), Boolean(opts && opts.sprint));
+            return getForensicState();
+          },
+          setInput: (dx, dy, tier = 'walk') => {
+            const ndx = Number(dx) || 0;
+            const ndy = Number(dy) || 0;
+            if (ndx === 0 && ndy === 0) {
+              player.syntheticInput = null;
+            } else {
+              player.syntheticInput = { dx: ndx, dy: ndy, tier: tier || 'walk' };
+            }
+            return getForensicState();
+          },
+          setAim: (yawDeg) => {
+            if (yawDeg === null || yawDeg === undefined) {
+              player.aiming = false;
+            } else {
+              player.aiming = true;
+              player.aimYawDeg = normYaw360(Number(yawDeg));
+              player.facingYawDeg = player.aimYawDeg;
+              player.dir16 = yawDegToDir16(player.facingYawDeg);
+            }
+            return getForensicState();
+          },
+          setZoom: (z) => {
+            camera.zoom = clamp(Number(z) || 2, 1.5, 3);
+            syncHudButtons();
+            return getForensicState();
+          },
+          triggerAction: (name) => {
+            switch (name) {
+              case 'vault': return tryStartVault() || tryStartVault(world.hurdles[0]);
+              case 'dodge': return startDodge();
+              case 'interact': return triggerInteract(false);
+              case 'pull': return triggerInteract(true);
+              case 'toggleCombat': return toggleCombatMode();
+              case 'spray': return triggerPerfumeSpray();
+              case 'hit_light': triggerHitReaction('hit_light'); return true;
+              case 'stagger': triggerHitReaction('stagger'); return true;
+              case 'launch_chain': triggerHitReaction('launch_chain'); return true;
+              case 'air_recovery': triggerHitReaction('air_recovery'); return true;
+              case 'knockdown': triggerHitReaction('knockdown'); return true;
+              case 'signature_idle':
+                player.seated = 'none';
+                player.combatMode = false;
+                player.transient = { clip: 'signature_idle', elapsedMs: 0, durMs: getClipMeta('signature_idle').totalMs };
+                return true;
+              case 'toggleTurret': toggleTurret(); return true;
+              case 'reset':
+                window.__BOB_PLAY__.teleport(700, 455);
+                player.combatMode = false;
+                player.facingYawDeg = 0;
+                player.dir16 = 0;
+                syncHudButtons();
+                return true;
+              default:
+                return false;
+            }
+          },
+        };
+
+        // Main 60 FPS Loop
+        let lastTs = performance.now();
+        function mainLoop(now) {
+          const rawDtMs = Math.max(0, now - lastTs);
+          lastTs = now;
+          const dt = Math.min(0.05, rawDtMs / 1000);
+
+          fpsFrames++;
+          fpsAccumMs += rawDtMs;
+          if (fpsAccumMs >= 400) {
+            measuredFps = (fpsFrames * 1000) / fpsAccumMs;
+            fpsFrames = 0;
+            fpsAccumMs = 0;
+          }
+
+          if (activePack) {
+            updatePlayer(dt);
+            updateWorldEntities(dt);
+            updateCamera(dt);
+          }
+
+          renderFrame(now * 0.001);
+
+          hudAccumMs += rawDtMs;
+          if (hudAccumMs >= 90) {
+            hudAccumMs = 0;
+            updateHudBadges();
+          }
+
+          requestAnimationFrame(mainLoop);
+        }
+
+        // Boot
+        const qs = new URLSearchParams(window.location.search);
+        const initHero = Number(qs.get('hero')) === 597 ? 597 : 700;
+        if (window.innerWidth < 640) {
+          document.getElementById('hintsDrawer')?.classList.add('collapsed');
+        }
+        syncHudButtons();
+        switchHero(initHero, true);
+        requestAnimationFrame(mainLoop);
+      })();
+    </script>
+  </body>
+</html>
