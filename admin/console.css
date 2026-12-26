@@ -479,6 +479,7 @@ button:focus-visible,a:focus-visible{outline-offset:-3px}
  .paired .between .row h2{font-size:13px}
  .paired .actions button.small{padding:4px 6px}
 }
+.multiline{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
 
 
 
