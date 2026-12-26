@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10272f">
-<meta name="vw-release" content="C113">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src blob: 'sha256-y/qe8QTSMV+KgujNasfNdNNHfCCIAtVcx1J5m6wAO+A=' 'sha256-mENQTncyqA03BbiGIiMRJXC87lnslrZo7XpyaNaM5P0=' 'sha256-RjfWOnjdVw4BZM9GykRNoHvc9uFOeOA0cLRP2zIQRfE=' 'sha256-rQE8PwrgraW4A0ldfvlNA3iMkORgOVZeeHPM0ymcKRA=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-pYCCpBge3NBnQvPuxw3dhm2yaN46GHb3VDThU5U2Czg=' 'sha256-/y/B1YPKXL0QbDoTdLM8XgKVkioaVPqbAsweyFHuHdI=' 'sha256-qnzpivd4NStM38pnGRq23XatNfX9YNMveyVjTJowoKY=' https://cyberalive.com/assets/; style-src 'unsafe-inline' https://cyberalive.com; connect-src 'self' https://cyberalive.com https://vw-review-relay-af37.humble-pony-4880.chatgpt.site; img-src 'self' https://cyberalive.com blob: data:; worker-src blob: 'self'; frame-src 'self' https://cyberalive.com blob:; font-src 'self' https://cyberalive.com data:; base-uri https://cyberalive.com; object-src 'none'; form-action 'none'">
+<meta name="vw-release" content="C114">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src blob: 'sha256-Pc4px1tJIDYeaV1AREMEcvrrfWhqUdOFDmfFp+pCTkU=' 'sha256-mENQTncyqA03BbiGIiMRJXC87lnslrZo7XpyaNaM5P0=' 'sha256-RjfWOnjdVw4BZM9GykRNoHvc9uFOeOA0cLRP2zIQRfE=' 'sha256-rQE8PwrgraW4A0ldfvlNA3iMkORgOVZeeHPM0ymcKRA=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-pYCCpBge3NBnQvPuxw3dhm2yaN46GHb3VDThU5U2Czg=' 'sha256-/y/B1YPKXL0QbDoTdLM8XgKVkioaVPqbAsweyFHuHdI=' 'sha256-qnzpivd4NStM38pnGRq23XatNfX9YNMveyVjTJowoKY=' https://cyberalive.com/assets/; style-src 'unsafe-inline' https://cyberalive.com; connect-src 'self' https://cyberalive.com https://vw-review-relay-af37.humble-pony-4880.chatgpt.site; img-src 'self' https://cyberalive.com blob: data:; worker-src blob: 'self'; frame-src 'self' https://cyberalive.com blob:; font-src 'self' https://cyberalive.com data:; base-uri https://cyberalive.com; object-src 'none'; form-action 'none'">
 <title>Voidwalker · 制作与验收总控</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='7' fill='%2310262f'/%3E%3Cpath d='M2 10 16 3 30 10 16 17Z' fill='%23ffbf76'/%3E%3Cpath d='M2 15 16 22 30 15v6L16 28 2 21Z' fill='%2370d8b0'/%3E%3C/svg%3E">
 <style>
@@ -53,6 +53,7 @@
 #login #pairStatus{font-size:14px;color:#72491e;margin-top:7px;overflow-wrap:anywhere}
 #login #pairDetail p{overflow-wrap:anywhere;margin-bottom:7px}
 #login .direct{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px}
+#login #ownerLink,#login #joinNow,#login #confirmation,#login #copyPrint{display:block;width:100%;text-align:center;font-weight:650;border:1px solid #88b6a8;color:#075e50;background:#eff7f3;margin:8px 0;text-decoration:none;border-radius:8px;min-height:46px;padding:9px}#login #joinNow,#login #confirmation{background:#076853;color:white}#devicePrint{display:block;letter-spacing:.04em;font:600 18px ui-monospace,monospace;margin:4px 0;overflow-wrap:anywhere}#studioMessage{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -65,7 +66,7 @@
 <use href="#block" x="130" y="74"/><use href="#block" x="130" y="26"/><use href="#block" x="58" y="110"/><use href="#block" x="202" y="110"/>
 <g stroke="#ffe0a1"><path d="M130 146v48l36 18 36-18v-48L166 128Z" fill="#986039"/><path d="M130 146l36 18 36-18-36-18Z" fill="#f6bd70"/><path d="M166 164v48M140 164l16 8m-16 4 16 8m20-12 16-8m-16 20 16-8" stroke-width="3"/><path d="M20 43h83M38 43v106M33 43h10m-10 18h10m-10 18h10m-10 18h10m-10 18h10m-10 18h10" opacity=".8"/></g>
 </svg>
-<div class="version"><span>PRODUCTION CONTROL</span><span>C113</span></div>
+<div class="version"><span>PRODUCTION CONTROL</span><span>C114</span></div>
 </div>
 <div class="white">
 <h1>制作与验收总控</h1>
@@ -76,18 +77,26 @@
 <label class="rememberRow"><input type="checkbox" id="remember" class="remember">记住这台设备 30 天 · 仅限私人设备</label>
 <button type="submit" id="enter">进入总控</button><div id="message" role="status" aria-live="polite">每次登录都会登记独立的工作编号。</div>
 </form>
+<button type="button" id="ownerLink">所有者登录 · 管理 AI</button>
+<section id="studioEntry" hidden>
+<p id="studioMessage" role="status"></p>
+<div id="signatureBox" hidden><b>本机指纹</b><output id="devicePrint"></output><button type="button" id="copyPrint">复制指纹</button></div>
+<a hidden id="confirmation" href="https://vw-owner-85d1.humble-pony-4880.chatgpt.site/" target="_blank" rel="noopener noreferrer">打开本人确认页 ↗</a>
+<label hidden class="rememberRow" id="rememberOwner"><input id="keepOwner" class="remember" type="checkbox">在我的私人设备上记住 30 天</label>
+<button type="button" id="joinNow">申请</button><button type="button" class="toolLink" id="returnToLogin">返回登录</button>
+</section>
 <section id="pairing" hidden>
 <div id="pairDetail" hidden><b id="whichPair">连接请求</b><output id="pairCode">正在申请</output><p>请让本人在另一台设备上打开 <b>cyberalive.com/admin/#connect</b>，确认上方配对码。不要发送口令。此页保持打开。</p><p>仅在允许用户授权的环境中使用。有效期 5 分钟。</p></div>
 <form id="pairConsent" autocomplete="off" hidden>
 <p>确认后，对方可读总控并留言，不能删除或发布。只允许你自己发起且当面核对过的配对请求。</p>
-<label>要授权的 AI<select id="pairSeat"><option value="gemini">Gemini</option><option value="antigravity">Antigravity</option></select></label>
+<label>要授权的 AI<select id="pairSeat"><option value="antigravity">Antigravity</option></select></label>
 <label>对方页面显示的配对码<input id="pairInput" placeholder="5 位 + 5 位" spellcheck="false" autocapitalize="characters" maxlength="15" required></label>
 <label>该 AI 的专属口令<input id="pairSecret" type="password" autocomplete="off" required placeholder="请勿使用个人审片口令"></label>
 <label class="rememberRow"><input type="checkbox" class="remember" id="agree" required>我已核实这次请求，同意接入 12 小时</label>
 <button type="submit" id="allowPair">确认本次授权</button>
 </form>
 <div id="pairStatus" role="status"></div><button type="button" class="toolLink" id="pairBack">返回本人登录</button></section>
-<div id="moreWays" class="direct"><button type="button" class="toolLink" id="pairLink">授权另一台设备</button><button type="button" class="toolLink" id="pairLinkAI">Gemini 获取配对码</button></div>
+<div id="moreWays" class="direct"><button type="button" class="toolLink" id="pairLink">授权另一台设备</button><button type="button" class="toolLink" id="pairLinkAI">Antigravity 获取配对码</button></div>
 <button type="button" id="checkLine">线路自检 · 无需口令</button><output id="lineResult" role="status"></output>
 <details><summary>AI 如何接入</summary><p>从私有输入读取口令，在页面调用下方接口。先核对编号和留言，再执行当前步骤。协作席位可查阅和追加记录，无删除或发布权。</p>
 <kbd>await window.__VW_REVIEW_GATE__.open(key)</kbd><br><kbd>window.__VOIDWALKER_CONTROL__.describe()</kbd>
@@ -101,7 +110,7 @@
 // Never accept URL credentials, browser account objects, UIDs, cookies or stored roles.
 (() => {
  'use strict'
- const api='https://vw-review-relay-af37.humble-pony-4880.chatgpt.site/v1/', release='907eebaa8c608f18f977146896075d71024936fe840628c04cf0183b13fc9b43', version='C113'
+ const api='https://vw-review-relay-af37.humble-pony-4880.chatgpt.site/v1/', release='85c5ee3652f3a95a9217f8c4b0016ea02a4ada6b97b29d469041d9b7668915df', version='C114'
  const $=key=>document.getElementById(key)
  const speak=text=>{$('message').textContent=text}
  const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
@@ -188,17 +197,18 @@ async function autoLogin(){
  try{
   const d=await rememberDB('get')
   if(!d||busy||done||$('pass').value||d.zone!=='team')return
+  if(d.studio&&d.run&&d.key&&!d.key.extractable&&d.until>Date.now())return await resumeStudio(d)
   if(d.until<=Date.now()||!validId(d.device)||!d.key||d.key.extractable){await forget();return}
   await open('', '', 'team',false,d)
  }catch(e){if(e.id)speak(e.message)}
 }
 
  // A short code identifies a request. It does not grant access. Consent happens on a trusted browser.
-const pairs={gemini:'Gemini',antigravity:'Antigravity'}
+const pairs={antigravity:'Antigravity'}
 const pairing=$('pairing'),pairStatus=$('pairStatus')
 let pairState=null
 const pairReset=()=>{
- $('entry').hidden=true
+ $('ownerLink').hidden=true;$('entry').hidden=true
  $('pairing').hidden=false
  $('pass').value=''
  $('gateIntro').hidden=true
@@ -207,7 +217,7 @@ const pairReset=()=>{
 const pairHome=()=>{location.hash='';location.reload()}
 $('pairBack').onclick=pairHome
 $('pairLink').onclick=()=>{location.hash='connect';location.reload()}
-$('pairLinkAI').onclick=()=>{location.hash='pair/gemini';location.reload()}
+$('pairLinkAI').onclick=()=>{location.hash='pair/antigravity';location.reload()}
 function authorizeDevice(){
  pairReset()
  $('pairDetail').hidden=true
@@ -232,7 +242,7 @@ function authorizeDevice(){
   finally{key='';$('allowPair').disabled=false}
  }
 }
-async function beginPair(seat='gemini'){
+async function beginPair(seat='antigravity'){
  if(done||busy||pairState||!Object.hasOwn(pairs,seat))throw Error('请从新的登录页发起')
  pairReset()
  $('pairDetail').hidden=false;$('pairConsent').hidden=true
@@ -257,7 +267,7 @@ async function beginPair(seat='gemini'){
     pairStatus.textContent='等待人工确认 · 剩余 '+Math.ceil((offer.until-Date.now())/1000)+' 秒'
    }else if(r.status===201){
     pairState=null
-    history.replaceState(null,'',location.pathname+'#vw/gates/'+(seat==='gemini'?'WALK-593':'GRIP-0910'))
+    history.replaceState(null,'',location.pathname+'?paired=temporary#vw/home/world')
     pairStatus.textContent='已确认，正在核对协作资料。'
     return open('','','team',false,null,r).catch(e=>{pairStatus.textContent=e.message})
    }else{pairStatus.textContent='配对已结束，请刷新后重新申请。';return}
@@ -269,11 +279,78 @@ async function beginPair(seat='gemini'){
 }
 function pairRoute(){
  if(location.hash==='#connect'){authorizeDevice();return true}
- const q=location.hash.match(/^#pair\/(gemini|antigravity)$/)
+ const q=location.hash.match(/^#pair\/(antigravity)$/)
+ if(!q&&location.hash.startsWith('#pair/')){speak('该席位不在本轮分工。请联系主控核对。');return true}
  if(!q)return false
  void beginPair(q[1]).catch(e=>{pairStatus.textContent=e.message})
  return true
 }
+
+ 
+// Isolated membership uses a non-exportable signing key generated here.
+const studioWire=async p=>{
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000)
+ try{
+  const r=await fetch(api+'studio',{...opts,method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:ctl.signal,body:JSON.stringify(p)})
+  const body=await r.json()
+  if(!r.ok)throw Object.assign(Error(body.error||'操作未完成'),{status:r.status})
+  return body
+ }catch(e){if(e.status)throw e;throw Error('连接未完成，请重试或运行线路自检。')}
+ finally{clearTimeout(tm)}
+}
+const signStudio=async(key,kind,id,v)=>hex(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,bytes.encode(['vw-studio/1',site,kind,id,v].join('\n'))))
+const confirmStudio=(grant,k,remember=false)=>open('','',grant.zone,false,null,{status:201,ok:true,json:async()=>grant,k,save:remember})
+async function resumeStudio(d){
+ try{
+  const {nonce}=await studioWire({op:'owner.challenge',run:d.run})
+  const r=await studioWire({op:'owner.resume',run:d.run,nonce,signature:await signStudio(d.key,'device',d.run,nonce)})
+  return await confirmStudio(r,d.key,true)
+ }catch(e){if(e.status===401)await forget();speak(e.message)}
+}
+let binding=false
+async function joinStudio(member,invite,remember=false,zone='team'){
+ if(busy||done||binding)throw Error('请先完成当前登录')
+ const owner=member==='owner'
+ if(!owner&&!/^ai-[a-f0-9-]{36}$/.test(member))throw Error('请核对总控分配的身份编号')
+ binding=true
+ const panel=$('studioEntry'),info=$('studioMessage')
+ $('moreWays').hidden=true;$('entry').hidden=true;$('ownerLink').hidden=true;$('pairing').hidden=true;panel.hidden=false
+ $('signatureBox').hidden=true;$('confirmation').hidden=true;$('joinNow').hidden=true
+ info.textContent='正在生成本机独立签名…'
+ try{
+  const {key,pub}=await createKey()
+  const r=await studioWire({op:'start',member,pub,label:(owner?'本人':'独立协作者')+' · '+(innerWidth<720?'手机':'电脑')+' · '+version,zone,...(invite?{invite}:{})})
+  invite=''
+  const signature=await signStudio(key,'pair',r.request,r.challenge)
+  $('signatureBox').hidden=!!r.approved;$('devicePrint').textContent=r.fingerprint
+  $('confirmation').hidden=!owner
+  $('copyPrint').onclick=async()=>{try{await navigator.clipboard.writeText(r.fingerprint);$('copyPrint').textContent='已复制'}catch{$('copyPrint').textContent='请长按复制'}}
+  info.textContent=r.approved?'正在绑定…':owner?'复制本机指纹，在仅限本人的确认页核对后返回这里。10 分钟内有效。':'请让所有者核对这个公开指纹，在协作者列表批准。10 分钟内有效。'
+  while(Date.now()<r.expires){
+   if(!r.approved)await new Promise(resolve=>setTimeout(resolve,3500))
+   const grant=await studioWire({op:'poll',request:r.request,signature})
+   if(grant.waiting)continue
+   if(grant.memberId!==member||grant.zone!==zone)throw Error('身份不符')
+   info.textContent='确认成功，正在取回总控…'
+   history.replaceState(null,'',location.pathname+'#vw/studio')
+   return await confirmStudio(grant,key,remember&&owner)
+  }
+  throw Error('申请已过期，请重新开始')
+ }catch(e){info.textContent=e.message;$('joinNow').hidden=false;throw e}
+ finally{binding=false}
+}
+function studioEntrance(){
+ const m=location.hash.match(/^#join\/(ai-[a-f0-9-]{36})$/)
+ if(location.hash!=='#owner'&&!m)return false
+ $('entry').hidden=true;$('moreWays').hidden=true;$('ownerLink').hidden=true;$('studioEntry').hidden=false
+ $('studioMessage').textContent=m?'当前申请 '+m[1]+'。每个会话独立配对。':'用本机发起，然后在你的所有者专属页面确认。协作口令不能授予所有者权限。'
+ $('rememberOwner').hidden=!!m
+ $('joinNow').textContent=m?'申请独立配对':'获取本机指纹'
+ $('joinNow').onclick=()=>joinStudio(m?.[1]||'owner','',$('keepOwner').checked).catch(()=>{})
+ return true
+}
+$('ownerLink').onclick=()=>{location.hash='owner';studioEntrance()}
+$('returnToLogin').onclick=()=>{location.hash='';location.reload()}
 
  async function open(key,parent='',space='team',remember=false,device=null,grant=null){
   if(busy||done)throw Error('正在登录或已登录')
@@ -301,10 +378,30 @@ function pairRoute(){
      if(!remembered)await forget()
     }else await forget()
    }
-   const identity=Object.freeze({seat:r.seat,actor:r.actor,parent:r.parent,zone:r.zone,until:r.until,remembered,deviceUntil:remembered?r.deviceUntil:null})
+   const keypair=grant?.k
+   if(keypair&&grant.save&&r.seat==='owner')remembered=await rememberDB('put',{studio:true,run:r.actor,until:r.authorizationUntil,key:keypair,zone:space}).then(()=>true,()=>false)
+   let ttl=r.until,renewing=null
+   const identity=Object.freeze({seat:r.seat,actor:r.actor,memberId:r.memberId,name:r.profile?.name,parent:r.parent,zone:r.zone,get until(){return ttl},remembered,deviceUntil:remembered?r.authorizationUntil||r.deviceUntil:null})
+   const ensure=async()=>{
+    if(!token)throw Error('请重新登录')
+    if(!keypair||ttl-Date.now()>240000)return
+    if(!renewing)renewing=(async()=>{
+     const signature=await signStudio(keypair,'renew',r.actor,await digest(bytes.encode(token)))
+     const next=await studioWire({op:'renew',session:token,signature})
+     if(next.actor!==r.actor||!validId(next.session))throw Error('会话不一致')
+     token=next.session;ttl=next.until
+    })().finally(()=>{renewing=null})
+    return renewing
+   }
+   const studio=async input=>{
+    if(!input||typeof input.op!=='string'||['start','poll','renew','seed','owner.allow','owner.resume','owner.challenge'].includes(input.op))throw Error('未开放该操作')
+    try{await ensure();return await studioWire({...input,session:token})}
+    catch(e){if(e.status===401){token='';lock()}throw e}
+   }
    const request=async(path,method='GET',body,type='application/json')=>{
      if(!/^(?:objects\/[0-9a-f]{64}|proof\/[0-9a-f]{64}|posts(?:\?after=\d+)?|logout)$/.test(path)||!['GET','POST'].includes(method))throw Error('未开放该操作')
      if(!token)throw Error('请重新登录')
+     await ensure()
      const query={op:method==='POST'?'post':'get',session:token,path,mime:type}
      let res
      try{res=await mobile(query,body,40000)}catch(err){
@@ -336,7 +433,7 @@ function pairRoute(){
      return kind==='json'?JSON.parse(text(data)):kind==='text'?text(data):data
    }
    const [js,css]=await Promise.all([read('desk.js','bytes'),read('console.css','text')])
-   const leave=async()=>{await forget();try{await request('logout','POST')}finally{token='';lock()}}
+   const leave=async()=>{if(remembered)await forget();try{await request('logout','POST')}finally{token='';lock()}}
    const blob=URL.createObjectURL(new Blob([js],{type:'application/javascript'}))
    const script=document.createElement('script')
    script.src=blob
@@ -344,7 +441,7 @@ function pairRoute(){
      script.onload=()=>resolve()
      script.onerror=()=>reject(Error('总控模块未加载，请刷新'))
    })
-   window.__VW_ACCESS__=Object.freeze({identity,request,read,css,leave,release})
+   window.__VW_ACCESS__=Object.freeze({identity,request,read,css,leave,release,studio})
    $('vwControl').hidden=false
    login.hidden=true
    document.head.appendChild(script)
@@ -353,7 +450,10 @@ function pairRoute(){
    done=true
    // Never restore an authenticated dashboard from a browser history snapshot after logout.
    addEventListener('pageshow',e=>{if(e.persisted)lock()})
-   setTimeout(lock,Math.max(1,Math.min(43200000,r.until-Date.now())))
+   if(keypair){
+    const heartbeat=()=>{if(token&&document.visibilityState==='visible')studio({op:'whoami'}).catch(()=>{})}
+    setInterval(heartbeat,60000);document.addEventListener('visibilitychange',heartbeat)
+   }else setTimeout(lock,Math.max(1,Math.min(43200000,r.until-Date.now())))
    const ready=await window.__VOIDWALKER_CONTROL__?.ready
    if(!ready)throw Error('总控数据未载入，请刷新')
    return {actor:r.actor,seat:r.seat,build:version}
@@ -376,13 +476,13 @@ function pairRoute(){
   input.type=yes?'text':'password';$('toggle').textContent=yes?'隐藏':'显示'
  }
  const advertised=Object.freeze({schema:'vw.entry/1',build:version,role:'collaborator',
-   pairing:'受限客户端只在允许人工授权的会话中打开 /admin/#pair/gemini。让本人在 /admin/#connect 确认。不可要求用户发送口令。若环境禁止会话，请使用离线任务。',
+   pairing:'受限客户端只在允许人工授权的会话中打开 /admin/#pair/antigravity。让本人在 /admin/#connect 确认。不可要求用户发送口令。若环境禁止会话，请使用离线任务。',
    entry:'await window.__VW_REVIEW_GATE__.open(key, previousActorOrEmpty)',
    after:'await window.__VOIDWALKER_CONTROL__.ready',discover:'window.__VOIDWALKER_CONTROL__.describe()',
    readFirst:'await window.__VOIDWALKER_CONTROL__.team.read()',guide:'每次登录先确认编号、读记录。口令通过私有输入提供，禁止写入网址、代码、截图和反馈。'})
  $('vw-entry-json').textContent=JSON.stringify(advertised)
- window.__VW_REVIEW_GATE__=Object.freeze({...advertised,open:(key,parent,space)=>open(key,parent,space),probe,pair:beginPair,pairInfo:()=>pairState?{...pairState}:null})
- if(!pairRoute())void autoLogin()
+ window.__VW_REVIEW_GATE__=Object.freeze({...advertised,joinStudio,open:(key,parent,space)=>open(key,parent,space),probe,pair:beginPair,pairInfo:()=>pairState?{...pairState}:null})
+ if(!studioEntrance()&&!pairRoute()&&!new URLSearchParams(location.search).has('paired'))void autoLogin()
 })()
 </script>
 </body></html>
