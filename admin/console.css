@@ -518,6 +518,21 @@ dialog[open].keyboard{margin-block:0;inset-block-start:var(--visible-top);inset-
 .gapGroup .mono{display:block;font-weight:400;font-size:11px;color:var(--muted)}
 .gapGroup .btn{overflow-wrap:anywhere;min-height:44px}
 @media(max-width:760px){.gapTabs{gap:4px}.split>.panel .btn.small{min-height:44px}.gapGroup .row{gap:5px}}
+/* iPhone in landscape can be wider than the usual mobile breakpoint.
+   Keep form text at Safari's normal input size and reserve the two screen edges. */
+@media (pointer:coarse) and (max-width:1080px), (orientation:landscape) and (max-height:490px){
+ :is(input:not([type=range]),textarea,select),label.field>input,label.field>textarea,label.field>select,
+ .watch .stagebar select,dialog[open] :is(input,select,textarea),#observation{font-size:16px}
+ dialog[open]{max-width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px) - 20px)}
+ dialog[open] button,dialog[open] .btn{min-height:44px}
+}
+@media (orientation:landscape) and (max-height:490px){
+ dialog[open]{padding:10px 14px}
+ dialog[open] .dialogwrap{gap:7px;margin-top:8px}
+ dialog[open] #observation{min-height:60px;height:clamp(60px,calc(var(--visible-height,188px) - 84px),104px)}
+ dialog[open]:not(.keyboard) #observation{height:92px}
+}
+
 
 
 
