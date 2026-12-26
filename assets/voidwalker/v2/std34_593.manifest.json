@@ -1,6 +1,6 @@
 {
   "schema": "voidwalker-standard-34-manifest/1",
-  "updatedAt": "2026-12-25T15:43:07.857Z",
+  "updatedAt": "2026-12-26T03:24:20.795Z",
   "heroId": 593,
   "slug": "zzz_wm_593_curvy_whitemodel",
   "nameZh": "基底白模(ZZZ)",
@@ -439,8 +439,8 @@
   "packs": {
     "d0": {
       "file": "std34_593_d0.vwa",
-      "bytes": 131725,
-      "sha256": "29ac38352613578a3aa31a8c834132798950df3fa742f30c5d1f4c33253bd1e7",
+      "bytes": 134728,
+      "sha256": "79414f749d8484465dc83892581618928a610b1b9842bee455deae62c9cd04a1",
       "renderedDirectionIdx": 0,
       "usedColors": 4,
       "minLumaBt601": 113.52,
@@ -450,8 +450,8 @@
     },
     "d4": {
       "file": "std34_593_d4.vwa",
-      "bytes": 124871,
-      "sha256": "d45826052ca381d662205c4e867c2d54a92dd1e3da63a6f5809c1d42385d7b68",
+      "bytes": 127302,
+      "sha256": "7f53a8d90d1f4691efe90892d14eb0432288f791ed2ce30239afb57bb1d23cea",
       "renderedDirectionIdx": 4,
       "usedColors": 4,
       "minLumaBt601": 113.52,
@@ -461,8 +461,8 @@
     },
     "d8": {
       "file": "std34_593_d8.vwa",
-      "bytes": 116226,
-      "sha256": "91e3ef91223238729ae7aa0c3db051f6290699bd5b28390bb13fe2103bb5b234",
+      "bytes": 119852,
+      "sha256": "46b6916d169bd53685bc84eae4726db5c9295ec8bdbbe324e9123aa2052cf90c",
       "renderedDirectionIdx": 8,
       "usedColors": 4,
       "minLumaBt601": 113.52,
@@ -472,8 +472,8 @@
     },
     "d12": {
       "file": "std34_593_d12.vwa",
-      "bytes": 128031,
-      "sha256": "2f7278512bf58adad6efe9831eb47702a1366ff27c988e622d9af8d047211168",
+      "bytes": 130381,
+      "sha256": "0d6659fd0da14ba76b3178c50ba627397ea80885e2328c715c3aac97c1ddab3d",
       "renderedDirectionIdx": 12,
       "usedColors": 4,
       "minLumaBt601": 113.52,

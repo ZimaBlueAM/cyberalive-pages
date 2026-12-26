@@ -1,6 +1,6 @@
 {
   "schema": "voidwalker-standard-34-manifest/1",
-  "updatedAt": "2026-12-25T15:38:08.448Z",
+  "updatedAt": "2026-12-26T03:18:44.850Z",
   "heroId": 597,
   "slug": "lookbook_597_perfume",
   "nameZh": "绯丝",
@@ -439,8 +439,8 @@
   "packs": {
     "d0": {
       "file": "std34_597_d0.vwa",
-      "bytes": 200599,
-      "sha256": "a35bc975312372b105ab7782b5a127c968eb47e362a35e8bf675fed519749501",
+      "bytes": 206000,
+      "sha256": "0a81e6bf5b87f55740d85d4b5560e08da3aa7c9fda512963a641728a6d2bdc40",
       "renderedDirectionIdx": 0,
       "usedColors": 14,
       "minLumaBt601": 45.66,
@@ -450,8 +450,8 @@
     },
     "d4": {
       "file": "std34_597_d4.vwa",
-      "bytes": 186811,
-      "sha256": "14c2eab2e3b77a554ae63cb0bb35baf36ef60d74453561861115ec347daf8cb7",
+      "bytes": 191359,
+      "sha256": "ee29a7d7937711be7628c576745f575f664dbdc0a0ce276a2fb97ca29757a298",
       "renderedDirectionIdx": 4,
       "usedColors": 14,
       "minLumaBt601": 45.66,
@@ -461,8 +461,8 @@
     },
     "d8": {
       "file": "std34_597_d8.vwa",
-      "bytes": 163035,
-      "sha256": "8b28cb8ad64b030be44e50888897f9a11fe844964d05640fa145d3624cd89c18",
+      "bytes": 164116,
+      "sha256": "087fe6affdb233e592f5d457052aa6b9996e98368c8989fa4aa2cf8c6a1eb2b2",
       "renderedDirectionIdx": 8,
       "usedColors": 14,
       "minLumaBt601": 45.66,
@@ -472,8 +472,8 @@
     },
     "d12": {
       "file": "std34_597_d12.vwa",
-      "bytes": 191551,
-      "sha256": "8931fe448e2859e69a3637ca86a400a5bb5336597f4b425cd97f8a912f4b373d",
+      "bytes": 194273,
+      "sha256": "503c8fcf1b66669e3af845eada0bb3b817536abd6c7f64267cc76272ea918faa",
       "renderedDirectionIdx": 12,
       "usedColors": 14,
       "minLumaBt601": 45.66,

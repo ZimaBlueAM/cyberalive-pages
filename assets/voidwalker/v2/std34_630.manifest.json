@@ -1,6 +1,6 @@
 {
   "schema": "voidwalker-standard-34-manifest/1",
-  "updatedAt": "2026-12-25T15:40:47.268Z",
+  "updatedAt": "2026-12-26T03:21:34.947Z",
   "heroId": 630,
   "slug": "lookbook_630_boba",
   "nameZh": "琥珀",
@@ -8,9 +8,9 @@
   "dodgeArchetypeId": "cartwheel",
   "signatureIdleLabelZh": "喝一口奶茶",
   "cellW": 134,
-  "cellH": 137,
+  "cellH": 139,
   "pivotX": 67,
-  "pivotY": 114,
+  "pivotY": 116,
   "downsampleDiv": 2,
   "palette15": [
     [
@@ -410,8 +410,8 @@
         "foreAftZDeltaCm": 0,
         "maxAnkleDeltaCm": 0,
         "soleSpanPxD4": [
-          91,
-          91
+          89,
+          89
         ],
         "soleSpanDeltaPxD4": 0,
         "diffPixelsD4": 0
@@ -428,8 +428,8 @@
         "foreAftZDeltaCm": 0,
         "maxAnkleDeltaCm": 0,
         "soleSpanPxD4": [
-          91,
-          91
+          89,
+          89
         ],
         "soleSpanDeltaPxD4": 0,
         "diffPixelsD4": 0
@@ -439,47 +439,47 @@
   "packs": {
     "d0": {
       "file": "std34_630_d0.vwa",
-      "bytes": 188840,
-      "sha256": "741e2023097201dd5e86cf3416991cf007c8b566c57bcd18ff332cf9377de4e3",
+      "bytes": 193565,
+      "sha256": "6d51e3a0c1511af63bef3c6f7c021cd8b50dc92bfbb9ac28ff939a465be8ce43",
       "renderedDirectionIdx": 0,
       "usedColors": 14,
       "minLumaBt601": 56.11,
       "deadBlackPixels": 0,
       "clippedEdgePixels": 0,
-      "idle0SoleRow": 113
+      "idle0SoleRow": 115
     },
     "d4": {
       "file": "std34_630_d4.vwa",
-      "bytes": 180584,
-      "sha256": "d73114a2a6bb14057e4ef224b0b43762c1cab2e83478973cf8f219cca2afad0f",
+      "bytes": 182853,
+      "sha256": "5935da0709475b41615e9a24d55a22dda1c81d0580bdcdcac8431d44d5388b2d",
       "renderedDirectionIdx": 4,
       "usedColors": 14,
       "minLumaBt601": 56.11,
       "deadBlackPixels": 0,
       "clippedEdgePixels": 0,
-      "idle0SoleRow": 113
+      "idle0SoleRow": 115
     },
     "d8": {
       "file": "std34_630_d8.vwa",
-      "bytes": 155387,
-      "sha256": "fb5683759f14325ec313a3b17c4bb78453c77a18a71fd787a5024ca98c53dcb7",
+      "bytes": 159755,
+      "sha256": "552f3960babf72f298d39b5578e1212f993e5c0518558508ae971023f41be813",
       "renderedDirectionIdx": 8,
       "usedColors": 14,
       "minLumaBt601": 56.11,
       "deadBlackPixels": 0,
       "clippedEdgePixels": 0,
-      "idle0SoleRow": 113
+      "idle0SoleRow": 115
     },
     "d12": {
       "file": "std34_630_d12.vwa",
-      "bytes": 191318,
-      "sha256": "33fe104f3901a91a944fd92c38738580e1775bd55353e85f51a7998e4618a1ff",
+      "bytes": 192672,
+      "sha256": "f900f11211d885106327ed8fa0059402374945b8e09ba8a8b23985e7a7d867fe",
       "renderedDirectionIdx": 12,
       "usedColors": 14,
       "minLumaBt601": 56.11,
       "deadBlackPixels": 0,
       "clippedEdgePixels": 0,
-      "idle0SoleRow": 113
+      "idle0SoleRow": 115
     }
   },
   "clips": {
