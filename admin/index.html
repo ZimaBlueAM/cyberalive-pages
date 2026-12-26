@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10272f">
-<meta name="vw-release" content="C111">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src blob: 'sha256-ScJ/0HlGLOY3SPLbL5YyhMyfEhZF1DXJ5NNVoCg3xME=' 'sha256-mENQTncyqA03BbiGIiMRJXC87lnslrZo7XpyaNaM5P0=' 'sha256-RjfWOnjdVw4BZM9GykRNoHvc9uFOeOA0cLRP2zIQRfE=' 'sha256-rQE8PwrgraW4A0ldfvlNA3iMkORgOVZeeHPM0ymcKRA=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-pYCCpBge3NBnQvPuxw3dhm2yaN46GHb3VDThU5U2Czg=' 'sha256-/y/B1YPKXL0QbDoTdLM8XgKVkioaVPqbAsweyFHuHdI=' 'sha256-qnzpivd4NStM38pnGRq23XatNfX9YNMveyVjTJowoKY=' https://cyberalive.com/assets/; style-src 'unsafe-inline' https://cyberalive.com; connect-src 'self' https://cyberalive.com https://vw-review-relay-af37.humble-pony-4880.chatgpt.site; img-src 'self' https://cyberalive.com blob: data:; worker-src blob: 'self'; frame-src 'self' https://cyberalive.com blob:; font-src 'self' https://cyberalive.com data:; base-uri https://cyberalive.com; object-src 'none'; form-action 'none'">
+<meta name="vw-release" content="C112">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src blob: 'sha256-W3WO3SV8yeta/FiKTRp5Z8UrltVm3/1tu5wdQ0sw75w=' 'sha256-mENQTncyqA03BbiGIiMRJXC87lnslrZo7XpyaNaM5P0=' 'sha256-RjfWOnjdVw4BZM9GykRNoHvc9uFOeOA0cLRP2zIQRfE=' 'sha256-rQE8PwrgraW4A0ldfvlNA3iMkORgOVZeeHPM0ymcKRA=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-pYCCpBge3NBnQvPuxw3dhm2yaN46GHb3VDThU5U2Czg=' 'sha256-/y/B1YPKXL0QbDoTdLM8XgKVkioaVPqbAsweyFHuHdI=' 'sha256-qnzpivd4NStM38pnGRq23XatNfX9YNMveyVjTJowoKY=' https://cyberalive.com/assets/; style-src 'unsafe-inline' https://cyberalive.com; connect-src 'self' https://cyberalive.com https://vw-review-relay-af37.humble-pony-4880.chatgpt.site; img-src 'self' https://cyberalive.com blob: data:; worker-src blob: 'self'; frame-src 'self' https://cyberalive.com blob:; font-src 'self' https://cyberalive.com data:; base-uri https://cyberalive.com; object-src 'none'; form-action 'none'">
 <title>Voidwalker · 制作与验收总控</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='7' fill='%2310262f'/%3E%3Cpath d='M2 10 16 3 30 10 16 17Z' fill='%23ffbf76'/%3E%3Cpath d='M2 15 16 22 30 15v6L16 28 2 21Z' fill='%2370d8b0'/%3E%3C/svg%3E">
 <style>
@@ -38,6 +38,12 @@
 #login details p{margin:12px 0 6px}#login kbd{font:13px/1.6 ui-monospace,monospace}
 @media(max-width:700px){#login article{grid-template-columns:1fr;max-width:425px}#login .brand{padding:22px 24px;display:flex;flex-direction:row;justify-content:space-between;align-items:center}#login .drawing,#login .version span:first-child{display:none}#login .white{padding:28px 24px}#login h1{font-size:25px}#login .word{font-size:14px}}
 @media(max-height:460px) and (min-width:701px){#login{padding-block:10px}#login .white{padding:15px 24px}#login .brand{padding:16px 24px}#login .drawing{max-height:190px}#login p{margin-bottom:8px}#login #message{margin:4px 0}}
+#login .remember{width:auto;min-height:0;accent-color:#067260;margin:0;width:18px;height:18px}
+#login .rememberRow{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px;font-weight:500;margin:8px 0 0}
+#login #checkLine{background:none;border:none;padding:0;font-size:14px;min-height:39px;font-weight:650;color:#006652}
+#login #lineResult{display:block;color:#395c64;font-size:14px;overflow-wrap:anywhere}#login #lineResult:not(:empty){margin:2px 0 13px}
+#login #enter{margin-top:5px}
+#login #message{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -50,7 +56,7 @@
 <use href="#block" x="130" y="74"/><use href="#block" x="130" y="26"/><use href="#block" x="58" y="110"/><use href="#block" x="202" y="110"/>
 <g stroke="#ffe0a1"><path d="M130 146v48l36 18 36-18v-48L166 128Z" fill="#986039"/><path d="M130 146l36 18 36-18-36-18Z" fill="#f6bd70"/><path d="M166 164v48M140 164l16 8m-16 4 16 8m20-12 16-8m-16 20 16-8" stroke-width="3"/><path d="M20 43h83M38 43v106M33 43h10m-10 18h10m-10 18h10m-10 18h10m-10 18h10m-10 18h10" opacity=".8"/></g>
 </svg>
-<div class="version"><span>PRODUCTION CONTROL</span><span>C111</span></div>
+<div class="version"><span>PRODUCTION CONTROL</span><span>C112</span></div>
 </div>
 <div class="white">
 <h1>制作与验收总控</h1>
@@ -58,8 +64,10 @@
 <form id="entry" autocomplete="off">
 <label for="pass">协作口令</label>
 <div class="control"><input type="password" id="pass" autocomplete="off" placeholder="粘贴分配给你的口令" autocapitalize="none" spellcheck="false" maxlength="84" required><button type="button" id="toggle">显示</button></div>
+<label class="rememberRow"><input type="checkbox" id="remember" class="remember">记住这台设备 30 天 · 仅限私人设备</label>
 <button type="submit" id="enter">进入总控</button><div id="message" role="status" aria-live="polite">每次登录都会登记独立的工作编号。</div>
 </form>
+<button type="button" id="checkLine">线路自检 · 无需口令</button><output id="lineResult" role="status"></output>
 <details><summary>AI 如何接入</summary><p>从私有输入读取口令，在页面调用下方接口。先核对编号和留言，再执行当前步骤。协作席位可查阅和追加记录，无删除或发布权。</p>
 <kbd>await window.__VW_REVIEW_GATE__.open(key)</kbd><br><kbd>window.__VOIDWALKER_CONTROL__.describe()</kbd>
 </details>
@@ -72,7 +80,7 @@
 // Never accept URL credentials, browser account objects, UIDs, cookies or stored roles.
 (() => {
  'use strict'
- const api='https://vw-review-relay-af37.humble-pony-4880.chatgpt.site/v1/', release='761e327ca97f898f2981e902b8636ba89f685c6e3af9976623292317bbe74155', version='C111'
+ const api='https://vw-review-relay-af37.humble-pony-4880.chatgpt.site/v1/', release='a9ed413935e57ab3112add5aeaaa46a76a8ca83321b10b5be159c0802a207eb1', version='C112'
  const $=key=>document.getElementById(key)
  const speak=text=>{$('message').textContent=text}
  const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
@@ -80,28 +88,126 @@
  const login=$('login')
  let busy=false,done=false
  const lock=()=>{document.body.replaceChildren();location.reload()}
- async function open(key,parent='',space='team'){
+ // Only authenticated HTTPS sessions unlock the live console. No machine fingerprint or password storage.
+const bytes=new TextEncoder(),hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')
+const validId=s=>typeof s==='string'&&/^[0-9a-f]{64}$/.test(s)
+const site='https://cyberalive.com'
+const stageError=(id,msg)=>Object.assign(new Error('['+id+'] '+msg),{id})
+async function mobile(h,data=null,ms=25000){
+ const controller=new AbortController()
+ const clock=setTimeout(()=>controller.abort(),ms)
+ const name=h.op==='login'?'L':h.op==='challenge'||h.op==='resume'?'D':h.op==='get'?'R':h.op==='post'?'W':'N'
+ try{
+  const body=new Blob([JSON.stringify(h)+'\n',...(data==null?[]:[data])],{type:'text/plain;charset=UTF-8'})
+  const r=await fetch(api+'mobile',{...opts,method:'POST',body,signal:controller.signal})
+  const buffer=await r.arrayBuffer()
+  return {ok:r.ok,status:r.status,arrayBuffer:async()=>buffer,json:async()=>{
+    try{return JSON.parse(new TextDecoder().decode(buffer))}catch{throw stageError(name+'3','响应格式异常。请检查网络登录页或内容拦截。')}
+  }}
+ }catch(e){
+  if(e.id)throw e
+  if(!navigator.onLine)throw stageError('N0','当前处于离线状态。')
+  if(controller.signal.aborted)throw stageError(name+'2','连接超过 '+Math.round(ms/1000)+' 秒，请运行线路自检。')
+  throw stageError(name+'1','页面已打开，但协作服务连接中断。请点「线路自检」。')
+ }finally{clearTimeout(clock)}
+}
+const probe=async()=>{
+ const el=$('lineResult')
+ $('checkLine').disabled=true
+ el.textContent='正在检查连接，不会发送口令…'
+ const show=s=>{el.textContent=version+' · '+s;return el.textContent}
+ try{
+   if(!window.isSecureContext||!globalThis.crypto?.subtle||!globalThis.AbortController||!globalThis.structuredClone)return show('[B1] 浏览器缺少必要能力，请用新版 Safari 打开。')
+   if(!navigator.onLine)return show('[N0] 没有网络连接。')
+   const start=performance.now()
+   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000)
+   const health=fetch(api+'health',{...opts,signal:ac.signal}).then(async r=>r.ok&&(await r.json()).schema==='vw.relay/1').catch(()=>false)
+   const check=await mobile({op:'ping'},null,8500).then(async r=>r.ok&&(await r.json()).transport==='simple/1').catch(()=>false)
+   const elapsed=Math.round(performance.now()-start),alive=await health
+   clearTimeout(tm)
+   if(check)return show('[OK] 协作接口可达，往返 '+elapsed+' ms。现在可以登录。')
+   if(alive)return show('[N2] 能访问协作域名，但提交连接受阻。请换网络重试。')
+   return show('[N1] 总控可达，协作域名未响应。请切换 Wi-Fi 复试，无需更换 Key。')
+ }catch{return show('[B2] 浏览器无法完成连接检查。')}
+ finally{$('checkLine').disabled=false}
+}
+$('checkLine').onclick=probe
+function rememberDB(op,value){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('vw-review-device',1)
+  req.onerror=req.onblocked=()=>reject(Error('device storage'))
+  req.onupgradeneeded=()=>req.result.createObjectStore('proof')
+  req.onsuccess=()=>{
+   const db=req.result
+   try{
+    const tx=db.transaction('proof',op==='get'?'readonly':'readwrite'),s=tx.objectStore('proof')
+    const r=op==='put'?s.put(value,'active'):op==='forget'?s.delete('active'):s.get('active')
+    tx.oncomplete=()=>{db.close();resolve(r.result)}
+    tx.onerror=tx.onabort=()=>{db.close();reject(Error('device storage'))}
+   }catch(e){db.close();reject(e)}
+  }
+ })
+}
+async function createKey(){
+ const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify'])
+ return {key:pair.privateKey,pub:hex(await crypto.subtle.exportKey('raw',pair.publicKey))}
+}
+async function unlock(d){
+ const challenge=await mobile({op:'challenge',device:d.device})
+ if(!challenge.ok)return challenge
+ const {nonce}=await challenge.json()
+ if(!validId(nonce))throw stageError('D3','设备验证暂时失败。')
+ const payload=bytes.encode(['vw-device/1',site,d.device,nonce].join('\n'))
+ const signature=hex(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},d.key,payload))
+ return mobile({op:'resume',device:d.device,nonce,signature})
+}
+const forget=()=>rememberDB('forget').catch(()=>{})
+async function autoLogin(){
+ if(location.hash==='#network'){history.replaceState(null,'',location.pathname+location.search);await probe();return}
+ try{
+  const d=await rememberDB('get')
+  if(!d||busy||done||$('pass').value||d.zone!=='team')return
+  if(d.until<=Date.now()||!validId(d.device)||!d.key||d.key.extractable){await forget();return}
+  await open('', '', 'team',false,d)
+ }catch(e){if(e.id)speak(e.message)}
+}
+
+ async function open(key,parent='',space='team',remember=false,device=null){
   if(busy||done)throw Error('正在登录或已登录')
-  if(typeof key!=='string'||!/^vwk_[A-Za-z0-9_-]{43}$/.test(key.trim()))throw Error('请粘贴完整的协作口令')
+  if(!device&&(typeof key!=='string'||!/^vwk_[A-Za-z0-9_-]{43}$/.test(key.trim())))throw Error('请粘贴完整的协作口令')
   if(typeof parent!=='string'||parent&&!/^[a-z]{2,15}-[0-9a-f-]{36}$/.test(parent))throw Error('上一会话编号无效')
   if(!/^(team|test-[0-9a-f]{12})$/.test(space))throw Error('无效工作区')
   if(!window.isSecureContext||!crypto.subtle)throw Error('请在安全连接中使用')
   busy=true;$('enter').disabled=true
-  speak('正在验证协作权限…')
+  speak(device?'正在验证此设备…':'正在验证协作权限…')
   let token=''
   try{
-   const response=await fetch(api+'session',{...opts,method:'POST',headers:{'X-VW-Key':key.trim(),'X-VW-Space':space,...(parent?{'X-VW-Parent':parent}:{})},signal:AbortSignal.timeout(20000)})
+   const pair=remember&&space==='team'?await createKey().catch(()=>null):null
+   const response=device?await unlock(device):await mobile({op:'login',key:key.trim(),space,parent,...(pair?{pub:pair.pub}:{})})
    key='';$('pass').value=''
-   if(response.status===401)throw Error('口令无效或已被撤销')
+   if(response.status===401&&device){await forget();throw stageError('D4','此设备已过期或被撤销，请重新输入口令。')}
+   if(response.status===401)throw stageError('L4','口令无效或已被撤销')
    if(!response.ok)throw Error(parent?'请核对上一会话的编号和所属席位':'协作接口暂不可用，请稍后重试')
    const r=await response.json()
    if(r.schema!=='vw.relay/1'||!/^[a-f0-9]{64}$/.test(r.session)||r.zone!==space||!Number.isFinite(r.until))throw Error('会话内容不完整')
    token=r.session
-   const identity=Object.freeze({seat:r.seat,actor:r.actor,parent:r.parent,zone:r.zone,until:r.until})
+   let remembered=!!device
+   if(!device&&space==='team'){
+    if(pair&&validId(r.device)){
+     remembered=await rememberDB('put',{device:r.device,until:r.deviceUntil,key:pair.key,zone:space}).then(()=>true,()=>false)
+     if(!remembered)await forget()
+    }else await forget()
+   }
+   const identity=Object.freeze({seat:r.seat,actor:r.actor,parent:r.parent,zone:r.zone,until:r.until,remembered,deviceUntil:remembered?r.deviceUntil:null})
    const request=async(path,method='GET',body,type='application/json')=>{
      if(!/^(?:objects\/[0-9a-f]{64}|proof\/[0-9a-f]{64}|posts(?:\?after=\d+)?|logout)$/.test(path)||!['GET','POST'].includes(method))throw Error('未开放该操作')
      if(!token)throw Error('请重新登录')
-     const res=await fetch(api+path,{...opts,method,body,headers:{'X-VW-Session':token,...(body?{'Content-Type':type}:{})},signal:AbortSignal.timeout(40000)})
+     const query={op:method==='POST'?'post':'get',session:token,path,mime:type}
+     let res
+     try{res=await mobile(query,body,40000)}catch(err){
+       if(method!=='GET'||!navigator.onLine)throw err
+       res=await mobile(query,body,40000)
+     }
      if(res.status===401){token='';lock();throw Error('会话已过期')}
      if(!res.ok){
        const err=await res.json().catch(()=>({}))
@@ -123,11 +229,11 @@
      if(name==='status.json')return {mode:'team',tasks:[],eventCount:0}
      if(name==='build.json')return structuredClone(manifest)
      if(!Object.hasOwn(manifest.files,name))throw Error('缺少登记文件')
-     const data=await request('objects/'+manifest.files[name])
+     const data=await request('objects/'+manifest.files[name],'GET',null,/\.(?:css|html|js|json)$/.test(name)?'text/plain':'application/octet-stream')
      return kind==='json'?JSON.parse(text(data)):kind==='text'?text(data):data
    }
    const [js,css]=await Promise.all([read('desk.js','bytes'),read('console.css','text')])
-   const leave=async()=>{try{await request('logout','POST')}finally{token='';lock()}}
+   const leave=async()=>{await forget();try{await request('logout','POST')}finally{token='';lock()}}
    const blob=URL.createObjectURL(new Blob([js],{type:'application/javascript'}))
    const script=document.createElement('script')
    script.src=blob
@@ -150,7 +256,7 @@
    return {actor:r.actor,seat:r.seat,build:version}
   }catch(e){
    if(!done){login.hidden=false;$('vwControl').hidden=true}
-   const message=e instanceof TypeError||e.name==='TimeoutError'?'暂时连不上协作服务，请重试':e.message
+   const message=e instanceof TypeError?'[B3] 浏览器没能完成初始化，请运行线路自检。':e.message
    speak(message)
    throw Error(message)
   }finally{busy=false;$('enter').disabled=false}
@@ -159,7 +265,7 @@
   e.preventDefault()
   const code=$('pass').value
   $('pass').value=''
-  try{await open(code)}catch(e){speak(e.message);$('pass').focus()}
+  try{await open(code,'','team',$('remember').checked)}catch(e){speak(e.message);$('pass').focus()}
  })
  $('toggle').onclick=()=>{
   const input=$('pass'),yes=input.type==='password'
@@ -170,7 +276,8 @@
    after:'await window.__VOIDWALKER_CONTROL__.ready',discover:'window.__VOIDWALKER_CONTROL__.describe()',
    readFirst:'await window.__VOIDWALKER_CONTROL__.team.read()',guide:'每次登录先确认编号、读记录。口令通过私有输入提供，禁止写入网址、代码、截图和反馈。'})
  $('vw-entry-json').textContent=JSON.stringify(advertised)
- window.__VW_REVIEW_GATE__=Object.freeze({...advertised,open})
+ window.__VW_REVIEW_GATE__=Object.freeze({...advertised,open:(key,parent,space)=>open(key,parent,space),probe})
+ void autoLogin()
 })()
 </script>
 </body></html>
