@@ -1,15 +1,15 @@
 {
   "schema": "voidwalker-hybrid-split-body-manifest/2",
-  "updatedAt": "2026-12-26T03:43:22.605Z",
+  "updatedAt": "2026-12-26T07:56:35.540Z",
   "heroId": 597,
   "nameZh": "绯丝",
   "subtitleZh": "绝区零黑丝标杆 · 1.74m 曲线女 (-Z)",
   "hasStockings": true,
   "softBodyPreset": "lush",
   "file": "split_597_pilot.vwa2",
-  "sha256": "a5b85b06ae4bfee6a81c0582567cf822a42c7a9c4f3878134161842b867aa18c",
-  "bytes": 15492752,
-  "gzipBytes": 6149832,
+  "sha256": "46a2de1a998b1cb399474ce41f3df6ac02add8f7f198876e5714f07d72d91b55",
+  "bytes": 41194276,
+  "gzipBytes": 15346817,
   "directionCount": 32,
   "palette15": [
     [
@@ -131,22 +131,92 @@
           "gripArchetype": "2h_shotgun_pump",
           "configuredHandSpanCm": 29.5,
           "measured3DHandSpanCm": 32.2
+        },
+        {
+          "weaponId": "dynamic:one_hand",
+          "poseFamily": "one_hand",
+          "gripArchetype": "1h_aim_free_offhand",
+          "configuredHandSpanCm": 39,
+          "measured3DHandSpanCm": 53.4
+        },
+        {
+          "weaponId": "dynamic:dual_akimbo",
+          "poseFamily": "dual_akimbo",
+          "gripArchetype": "2h_dual_akimbo",
+          "configuredHandSpanCm": 29.6,
+          "measured3DHandSpanCm": 33.3
+        },
+        {
+          "weaponId": "dynamic:top_tote",
+          "poseFamily": "top_tote",
+          "gripArchetype": "2h_top_tote_guide",
+          "configuredHandSpanCm": 29.2,
+          "measured3DHandSpanCm": 28
+        },
+        {
+          "weaponId": "dynamic:low_hip_heavy",
+          "poseFamily": "low_hip_heavy",
+          "gripArchetype": "2h_underarm_hip_heavy",
+          "configuredHandSpanCm": 24.8,
+          "measured3DHandSpanCm": 25
+        },
+        {
+          "weaponId": "dynamic:shoulder_mount",
+          "poseFamily": "shoulder_mount",
+          "gripArchetype": "2h_shoulder_mount",
+          "configuredHandSpanCm": 15,
+          "measured3DHandSpanCm": 11.7
+        },
+        {
+          "weaponId": "dynamic:sky_mortar",
+          "poseFamily": "sky_mortar",
+          "gripArchetype": "2h_sky_mortar",
+          "configuredHandSpanCm": 33.4,
+          "measured3DHandSpanCm": 28.9
+        },
+        {
+          "weaponId": "dynamic:barista_lever",
+          "poseFamily": "barista_lever",
+          "gripArchetype": "barista_portafilter_lever",
+          "configuredHandSpanCm": 38.6,
+          "measured3DHandSpanCm": 38.3
+        },
+        {
+          "weaponId": "dynamic:side_crank",
+          "poseFamily": "side_crank",
+          "gripArchetype": "canopy_flywheel_crank",
+          "configuredHandSpanCm": 21.8,
+          "measured3DHandSpanCm": 22.3
+        },
+        {
+          "weaponId": "dynamic:bilateral_console",
+          "poseFamily": "bilateral_console",
+          "gripArchetype": "bilateral_pinball_mahjong",
+          "configuredHandSpanCm": 26.6,
+          "measured3DHandSpanCm": 27.2
+        },
+        {
+          "weaponId": "dynamic:bow_slingshot",
+          "poseFamily": "bow_slingshot",
+          "gripArchetype": "archery_slingshot_draw",
+          "configuredHandSpanCm": 28.2,
+          "measured3DHandSpanCm": 28
         }
       ],
       "pairwiseUpperPixelDiff": {
         "pistol_vs_smg": {
           "minDiffPx": 184,
-          "meanDiffPx": 384.1,
+          "meanDiffPx": 381.2,
           "framesChecked": 768
         },
         "pistol_vs_rifle": {
-          "minDiffPx": 338,
-          "meanDiffPx": 480.9,
+          "minDiffPx": 332,
+          "meanDiffPx": 480.2,
           "framesChecked": 768
         },
         "smg_vs_rifle": {
           "minDiffPx": 197,
-          "meanDiffPx": 383,
+          "meanDiffPx": 381.3,
           "framesChecked": 768
         }
       }
@@ -186,40 +256,40 @@
     ],
     "backwardKneeSnapFrames": 0,
     "elbowAngleRangeDeg": [
-      30.1,
-      142.2
+      30,
+      158
     ]
   },
   "combinatorialBenchmark": {
     "locomotionModes": 6,
     "upperFirearmActions": 8,
-    "upperWeaponArchetypes": 4,
+    "upperWeaponArchetypes": 14,
     "modularWeaponsCount": 4,
     "directions": 32,
     "fullCombinedClipDirections": 6144,
     "splitIndependentClipDirections": 1216,
     "clipDirectionReductionPct": 80.21,
     "measuredLowerPackRawKB": 2600.9,
-    "measuredUpperPackRawKB": 2435.8,
-    "measuredSingleWeaponRawKB": 403.4,
-    "measuredSplitCharacterRawKB": 5036.6,
-    "measuredSplitCharacterGzipKB": 2260.7,
-    "measuredFullBundleRawKB": 15129.6,
-    "measuredFullBundleGzipKB": 6005.7,
-    "measuredFullBundle3WeaponsRawKB": 15129.6,
-    "measuredFullBundle3WeaponsGzipKB": 6005.7,
-    "extrapolated1536CombinedSingleWeaponRawKB": 19340.5,
-    "extrapolated1536CombinedSingleWeaponGzipKB": 8526.1,
-    "extrapolated4608Combined3WeaponsGzipKB": 34104.4,
-    "extrapolatedCombinedAllWeaponsGzipKB": 34104.4,
-    "measured3WeaponsStorageSavingsPct": 82.4,
-    "measuredAllWeaponsStorageSavingsPct": 82.4
+    "measuredUpperPackRawKB": 2437.6,
+    "measuredSingleWeaponRawKB": 402.4,
+    "measuredSplitCharacterRawKB": 5038.5,
+    "measuredSplitCharacterGzipKB": 2264.2,
+    "measuredFullBundleRawKB": 40228.8,
+    "measuredFullBundleGzipKB": 14987.1,
+    "measuredFullBundle3WeaponsRawKB": 40228.8,
+    "measuredFullBundle3WeaponsGzipKB": 14987.1,
+    "extrapolated1536CombinedSingleWeaponRawKB": 19347.8,
+    "extrapolated1536CombinedSingleWeaponGzipKB": 8539.3,
+    "extrapolated4608Combined3WeaponsGzipKB": 34157.2,
+    "extrapolatedCombinedAllWeaponsGzipKB": 34157.2,
+    "measured3WeaponsStorageSavingsPct": 56.1,
+    "measuredAllWeaponsStorageSavingsPct": 56.1
   },
   "forensicAudits": [
     {
       "label": "Fwd_East+Pistol_Fire",
       "upperClipId": "upper_gun_fire_single",
-      "totalOpaquePx": 1625,
+      "totalOpaquePx": 1624,
       "primaryConnectedRatio": 1,
       "seamTearPx": 0,
       "waistShiftPx": [
@@ -230,7 +300,7 @@
     {
       "label": "Backpedal+Pistol_Auto",
       "upperClipId": "upper_gun_fire_auto",
-      "totalOpaquePx": 1481,
+      "totalOpaquePx": 1483,
       "primaryConnectedRatio": 1,
       "seamTearPx": 0,
       "waistShiftPx": [
@@ -241,7 +311,7 @@
     {
       "label": "StrafeL+SMG_Foregrip",
       "upperClipId": "smg__upper_gun_fire_auto",
-      "totalOpaquePx": 1709,
+      "totalOpaquePx": 1708,
       "primaryConnectedRatio": 1,
       "seamTearPx": 0,
       "waistShiftPx": [
@@ -252,7 +322,7 @@
     {
       "label": "RunFwd+SMG_Reload",
       "upperClipId": "smg__upper_gun_reload",
-      "totalOpaquePx": 1697,
+      "totalOpaquePx": 1682,
       "primaryConnectedRatio": 1,
       "seamTearPx": 0,
       "waistShiftPx": [
@@ -274,7 +344,7 @@
     {
       "label": "Backpedal+Rifle_Fire",
       "upperClipId": "rifle__upper_gun_fire_single",
-      "totalOpaquePx": 1411,
+      "totalOpaquePx": 1434,
       "primaryConnectedRatio": 1,
       "seamTearPx": 0,
       "waistShiftPx": [
@@ -285,7 +355,7 @@
     {
       "label": "RunFwd+Shotgun_Pump",
       "upperClipId": "shotgun__upper_gun_fire_single",
-      "totalOpaquePx": 1690,
+      "totalOpaquePx": 1696,
       "primaryConnectedRatio": 1,
       "seamTearPx": 0,
       "waistShiftPx": [
@@ -296,7 +366,7 @@
     {
       "label": "StrafeR+LightHit_SW",
       "upperClipId": "rifle__upper_hit_light_overlay",
-      "totalOpaquePx": 1468,
+      "totalOpaquePx": 1488,
       "primaryConnectedRatio": 1,
       "seamTearPx": 0,
       "waistShiftPx": [
