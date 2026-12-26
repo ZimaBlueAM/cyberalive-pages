@@ -1,15 +1,15 @@
 {
   "schema": "voidwalker-standard-34-manifest/1",
-  "updatedAt": "2026-12-25T13:41:03.538Z",
+  "updatedAt": "2026-12-25T15:38:08.448Z",
   "heroId": 597,
   "slug": "lookbook_597_perfume",
   "nameZh": "绯丝",
   "bodyLabel": "1.74m · 8.19H 曲线女 (-Z)",
   "dodgeArchetypeId": "graceful_evade",
   "signatureIdleLabelZh": "闻手腕上的香水",
-  "cellW": 144,
-  "cellH": 143,
-  "pivotX": 72,
+  "cellW": 140,
+  "cellH": 144,
+  "pivotX": 70,
   "pivotY": 121,
   "downsampleDiv": 2,
   "palette15": [
@@ -124,38 +124,38 @@
     "getUpFrameProgressionCm": [
       {
         "f": 0,
-        "spread3dCm": 22.25,
-        "foreAftZCm": 0
+        "spread3dCm": 30.39,
+        "foreAftZCm": 1.48
       },
       {
         "f": 1,
-        "spread3dCm": 45.09,
-        "foreAftZCm": 5.3
+        "spread3dCm": 25.93,
+        "foreAftZCm": 10.12
       },
       {
         "f": 2,
-        "spread3dCm": 53.08,
-        "foreAftZCm": 1.54
+        "spread3dCm": 26.36,
+        "foreAftZCm": 5.46
       },
       {
         "f": 3,
-        "spread3dCm": 44.38,
-        "foreAftZCm": 4.75
+        "spread3dCm": 33.36,
+        "foreAftZCm": 25.29
       },
       {
         "f": 4,
-        "spread3dCm": 21.28,
-        "foreAftZCm": 7.41
+        "spread3dCm": 32.53,
+        "foreAftZCm": 24.19
       },
       {
         "f": 5,
-        "spread3dCm": 23.69,
-        "foreAftZCm": 11.61
+        "spread3dCm": 30.76,
+        "foreAftZCm": 21.75
       },
       {
         "f": 6,
-        "spread3dCm": 26.79,
-        "foreAftZCm": 16.11
+        "spread3dCm": 29.09,
+        "foreAftZCm": 19.32
       },
       {
         "f": 7,
@@ -402,16 +402,16 @@
         "id": "knockdown_to_get_up",
         "from": "knockdown[7]",
         "to": "get_up[0]",
-        "fromSpread3dCm": 22.25,
-        "toSpread3dCm": 22.25,
+        "fromSpread3dCm": 30.39,
+        "toSpread3dCm": 30.39,
         "spread3dDeltaCm": 0,
-        "fromForeAftZCm": 0,
-        "toForeAftZCm": 0,
+        "fromForeAftZCm": 1.48,
+        "toForeAftZCm": 1.48,
         "foreAftZDeltaCm": 0,
         "maxAnkleDeltaCm": 0,
         "soleSpanPxD4": [
-          0,
-          0
+          95,
+          95
         ],
         "soleSpanDeltaPxD4": 0,
         "diffPixelsD4": 0
@@ -420,16 +420,16 @@
         "id": "ground_bounce_to_get_up",
         "from": "ground_bounce[5]",
         "to": "get_up[0]",
-        "fromSpread3dCm": 22.25,
-        "toSpread3dCm": 22.25,
+        "fromSpread3dCm": 30.39,
+        "toSpread3dCm": 30.39,
         "spread3dDeltaCm": 0,
-        "fromForeAftZCm": 0,
-        "toForeAftZCm": 0,
+        "fromForeAftZCm": 1.48,
+        "toForeAftZCm": 1.48,
         "foreAftZDeltaCm": 0,
         "maxAnkleDeltaCm": 0,
         "soleSpanPxD4": [
-          0,
-          0
+          95,
+          95
         ],
         "soleSpanDeltaPxD4": 0,
         "diffPixelsD4": 0
@@ -439,8 +439,8 @@
   "packs": {
     "d0": {
       "file": "std34_597_d0.vwa",
-      "bytes": 204376,
-      "sha256": "4d750cf1464ffba002152f38415beaa20faa61f7e7d4714c8ed3d521c2be13f5",
+      "bytes": 200599,
+      "sha256": "a35bc975312372b105ab7782b5a127c968eb47e362a35e8bf675fed519749501",
       "renderedDirectionIdx": 0,
       "usedColors": 14,
       "minLumaBt601": 45.66,
@@ -450,8 +450,8 @@
     },
     "d4": {
       "file": "std34_597_d4.vwa",
-      "bytes": 190158,
-      "sha256": "b83f43833c46859b06a20999b01b44fd195f9fe2cd9883b05fd3e4ab640545c2",
+      "bytes": 186811,
+      "sha256": "14c2eab2e3b77a554ae63cb0bb35baf36ef60d74453561861115ec347daf8cb7",
       "renderedDirectionIdx": 4,
       "usedColors": 14,
       "minLumaBt601": 45.66,
@@ -461,8 +461,8 @@
     },
     "d8": {
       "file": "std34_597_d8.vwa",
-      "bytes": 166821,
-      "sha256": "d6cbd0ed268f2110bddee25b3f5e4abb2009f0f472b22458292c7cdda6e7cec1",
+      "bytes": 163035,
+      "sha256": "8b28cb8ad64b030be44e50888897f9a11fe844964d05640fa145d3624cd89c18",
       "renderedDirectionIdx": 8,
       "usedColors": 14,
       "minLumaBt601": 45.66,
@@ -472,8 +472,8 @@
     },
     "d12": {
       "file": "std34_597_d12.vwa",
-      "bytes": 194800,
-      "sha256": "e901ffb227db8938bed709f48534e1994615b29295977a8c729f531665c34790",
+      "bytes": 191551,
+      "sha256": "8931fe448e2859e69a3637ca86a400a5bb5336597f4b425cd97f8a912f4b373d",
       "renderedDirectionIdx": 12,
       "usedColors": 14,
       "minLumaBt601": 45.66,
@@ -517,6 +517,8 @@
           "hipY": 1.0127,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.36,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0769,
           "maxKneeY": 0.5309,
           "footSpanZ": 0.0405,
           "elbowL": 154.183,
@@ -670,6 +672,8 @@
           "hipY": 1.0106,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 5.05,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0842,
           "maxKneeY": 0.5298,
           "footSpanZ": 0.0405,
           "elbowL": 154.035,
@@ -823,6 +827,8 @@
           "hipY": 1.0066,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.9,
+          "lateralSideDot": -0.0542,
+          "verticalUpDownDot": -0.0815,
           "maxKneeY": 0.528,
           "footSpanZ": 0.0405,
           "elbowL": 154.024,
@@ -976,6 +982,8 @@
           "hipY": 1.0047,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.3,
+          "lateralSideDot": -0.0533,
+          "verticalUpDownDot": -0.0766,
           "maxKneeY": 0.5272,
           "footSpanZ": 0.0405,
           "elbowL": 154.155,
@@ -1129,6 +1137,8 @@
           "hipY": 1.0067,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.55,
+          "lateralSideDot": -0.0491,
+          "verticalUpDownDot": -0.0684,
           "maxKneeY": 0.5283,
           "footSpanZ": 0.0405,
           "elbowL": 153.578,
@@ -1282,6 +1292,8 @@
           "hipY": 1.0107,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.5,
+          "lateralSideDot": -0.0502,
+          "verticalUpDownDot": -0.0665,
           "maxKneeY": 0.5301,
           "footSpanZ": 0.0405,
           "elbowL": 153.575,
@@ -1469,6 +1481,8 @@
           "hipY": 1.0222,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 2.46,
+          "lateralSideDot": 0.0704,
+          "verticalUpDownDot": -0.0321,
           "maxKneeY": 0.538,
           "footSpanZ": 0.1147,
           "elbowL": 155.792,
@@ -1622,6 +1636,8 @@
           "hipY": 1.016,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.72,
+          "lateralSideDot": 0.0408,
+          "verticalUpDownDot": -0.0525,
           "maxKneeY": 0.5446,
           "footSpanZ": 0.1833,
           "elbowL": 155.607,
@@ -1775,6 +1791,8 @@
           "hipY": 1.0087,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.69,
+          "lateralSideDot": -0.0285,
+          "verticalUpDownDot": -0.0581,
           "maxKneeY": 0.5453,
           "footSpanZ": 0.4251,
           "elbowL": 155.396,
@@ -1928,6 +1946,8 @@
           "hipY": 1.0254,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.12,
+          "lateralSideDot": -0.0413,
+          "verticalUpDownDot": -0.0457,
           "maxKneeY": 0.5571,
           "footSpanZ": 0.4602,
           "elbowL": 155.457,
@@ -2081,6 +2101,8 @@
           "hipY": 1.0322,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 2.73,
+          "lateralSideDot": 0.0546,
+          "verticalUpDownDot": -0.0346,
           "maxKneeY": 0.557,
           "footSpanZ": 0.3528,
           "elbowL": 155.992,
@@ -2234,6 +2256,8 @@
           "hipY": 1.0341,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.15,
+          "lateralSideDot": 0.0612,
+          "verticalUpDownDot": -0.0417,
           "maxKneeY": 0.5511,
           "footSpanZ": 0.1087,
           "elbowL": 155.726,
@@ -2387,6 +2411,8 @@
           "hipY": 1.0182,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.59,
+          "lateralSideDot": -0.03,
+          "verticalUpDownDot": -0.0518,
           "maxKneeY": 0.5492,
           "footSpanZ": 0.2162,
           "elbowL": 153.95,
@@ -2540,6 +2566,8 @@
           "hipY": 1.011,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.08,
+          "lateralSideDot": 0.0224,
+          "verticalUpDownDot": -0.0495,
           "maxKneeY": 0.5519,
           "footSpanZ": 0.4318,
           "elbowL": 152.936,
@@ -2693,6 +2721,8 @@
           "hipY": 1.0283,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 2.36,
+          "lateralSideDot": 0.0377,
+          "verticalUpDownDot": -0.0323,
           "maxKneeY": 0.5616,
           "footSpanZ": 0.4292,
           "elbowL": 152.984,
@@ -2846,6 +2876,8 @@
           "hipY": 1.0209,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 2.29,
+          "lateralSideDot": 0.0409,
+          "verticalUpDownDot": -0.0281,
           "maxKneeY": 0.546,
           "footSpanZ": 0.3309,
           "elbowL": 154.606,
@@ -3033,6 +3065,8 @@
           "hipY": 1.015,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 2.3,
+          "lateralSideDot": 0.1274,
+          "verticalUpDownDot": -0.0058,
           "maxKneeY": 0.5488,
           "footSpanZ": 0.1659,
           "elbowL": 155.373,
@@ -3186,6 +3220,8 @@
           "hipY": 1.0128,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.86,
+          "lateralSideDot": 0.0987,
+          "verticalUpDownDot": -0.0286,
           "maxKneeY": 0.5805,
           "footSpanZ": 0.2975,
           "elbowL": 154.645,
@@ -3339,6 +3375,8 @@
           "hipY": 1.0003,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.53,
+          "lateralSideDot": 0.0669,
+          "verticalUpDownDot": -0.0409,
           "maxKneeY": 0.5883,
           "footSpanZ": 0.6829,
           "elbowL": 154.317,
@@ -3492,6 +3530,8 @@
           "hipY": 0.9959,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 2.73,
+          "lateralSideDot": 0.0503,
+          "verticalUpDownDot": -0.0191,
           "maxKneeY": 0.5684,
           "footSpanZ": 0.7361,
           "elbowL": 154.36,
@@ -3645,6 +3685,8 @@
           "hipY": 1.0044,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 2.79,
+          "lateralSideDot": 0.0965,
+          "verticalUpDownDot": -0.0056,
           "maxKneeY": 0.5548,
           "footSpanZ": 0.54,
           "elbowL": 155.373,
@@ -3798,6 +3840,8 @@
           "hipY": 1.0145,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.82,
+          "lateralSideDot": 0.1079,
+          "verticalUpDownDot": -0.0215,
           "maxKneeY": 0.5418,
           "footSpanZ": 0.1635,
           "elbowL": 154.505,
@@ -3951,6 +3995,8 @@
           "hipY": 1.0154,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.15,
+          "lateralSideDot": -0.0863,
+          "verticalUpDownDot": -0.0365,
           "maxKneeY": 0.5888,
           "footSpanZ": 0.3476,
           "elbowL": 149.528,
@@ -4104,6 +4150,8 @@
           "hipY": 0.9992,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.12,
+          "lateralSideDot": -0.079,
+          "verticalUpDownDot": -0.0395,
           "maxKneeY": 0.5986,
           "footSpanZ": 0.6903,
           "elbowL": 147.227,
@@ -4257,6 +4305,8 @@
           "hipY": 0.996,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 1.97,
+          "lateralSideDot": -0.0592,
+          "verticalUpDownDot": -0.0073,
           "maxKneeY": 0.5736,
           "footSpanZ": 0.6813,
           "elbowL": 147.143,
@@ -4410,6 +4460,8 @@
           "hipY": 1.0024,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 1.91,
+          "lateralSideDot": -0.0634,
+          "verticalUpDownDot": 0.0016,
           "maxKneeY": 0.5546,
           "footSpanZ": 0.4965,
           "elbowL": 151.89,
@@ -4597,6 +4649,8 @@
           "hipY": 0.972,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 19.01,
+          "lateralSideDot": -0.1691,
+          "verticalUpDownDot": -0.3379,
           "maxKneeY": 0.6236,
           "footSpanZ": 0.0436,
           "elbowL": 95.231,
@@ -4691,6 +4745,8 @@
           "hipY": 1.019,
           "bakedAirLiftMm": 13,
           "forwardLeanDeg": 20.3,
+          "lateralSideDot": 0.1194,
+          "verticalUpDownDot": -0.3439,
           "maxKneeY": 0.7384,
           "footSpanZ": 0.4294,
           "elbowL": 97.599,
@@ -4785,6 +4841,8 @@
           "hipY": 1.0239,
           "bakedAirLiftMm": 8,
           "forwardLeanDeg": 21.61,
+          "lateralSideDot": 0.3338,
+          "verticalUpDownDot": -0.3571,
           "maxKneeY": 0.7034,
           "footSpanZ": 0.7687,
           "elbowL": 97.457,
@@ -4879,6 +4937,8 @@
           "hipY": 1.0025,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 20.21,
+          "lateralSideDot": 0.361,
+          "verticalUpDownDot": -0.3382,
           "maxKneeY": 0.5778,
           "footSpanZ": 0.8721,
           "elbowL": 96.471,
@@ -4973,6 +5033,8 @@
           "hipY": 0.9747,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 18.31,
+          "lateralSideDot": 0.285,
+          "verticalUpDownDot": -0.3193,
           "maxKneeY": 0.5632,
           "footSpanZ": 0.5592,
           "elbowL": 95.129,
@@ -5067,6 +5129,8 @@
           "hipY": 0.9657,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 18.17,
+          "lateralSideDot": 0.2331,
+          "verticalUpDownDot": -0.3149,
           "maxKneeY": 0.51,
           "footSpanZ": 0.15,
           "elbowL": 90.288,
@@ -5161,6 +5225,8 @@
           "hipY": 1.0207,
           "bakedAirLiftMm": 13,
           "forwardLeanDeg": 18.97,
+          "lateralSideDot": 0.0925,
+          "verticalUpDownDot": -0.3366,
           "maxKneeY": 0.6274,
           "footSpanZ": 0.2624,
           "elbowL": 84.108,
@@ -5255,6 +5321,8 @@
           "hipY": 1.0284,
           "bakedAirLiftMm": 8,
           "forwardLeanDeg": 20.81,
+          "lateralSideDot": -0.1941,
+          "verticalUpDownDot": -0.3678,
           "maxKneeY": 0.6316,
           "footSpanZ": 0.6278,
           "elbowL": 83.936,
@@ -5349,6 +5417,8 @@
           "hipY": 0.9952,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 19.72,
+          "lateralSideDot": -0.1998,
+          "verticalUpDownDot": -0.3564,
           "maxKneeY": 0.5853,
           "footSpanZ": 0.7509,
           "elbowL": 85.041,
@@ -5443,6 +5513,8 @@
           "hipY": 0.9719,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 18.79,
+          "lateralSideDot": -0.1535,
+          "verticalUpDownDot": -0.3433,
           "maxKneeY": 0.5687,
           "footSpanZ": 0.4231,
           "elbowL": 87.999,
@@ -5571,6 +5643,8 @@
           "hipY": 0.972,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 26.6,
+          "lateralSideDot": -0.1723,
+          "verticalUpDownDot": -0.4585,
           "maxKneeY": 0.6623,
           "footSpanZ": 0.2458,
           "elbowL": 91.335,
@@ -5665,6 +5739,8 @@
           "hipY": 1.046,
           "bakedAirLiftMm": 27,
           "forwardLeanDeg": 27.89,
+          "lateralSideDot": 0.1194,
+          "verticalUpDownDot": -0.4646,
           "maxKneeY": 0.8352,
           "footSpanZ": 0.6729,
           "elbowL": 93.568,
@@ -5759,6 +5835,8 @@
           "hipY": 1.0406,
           "bakedAirLiftMm": 17,
           "forwardLeanDeg": 29.2,
+          "lateralSideDot": 0.3338,
+          "verticalUpDownDot": -0.4744,
           "maxKneeY": 0.7852,
           "footSpanZ": 0.9965,
           "elbowL": 93.568,
@@ -5853,6 +5931,8 @@
           "hipY": 1.0025,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 27.8,
+          "lateralSideDot": 0.361,
+          "verticalUpDownDot": -0.4545,
           "maxKneeY": 0.6207,
           "footSpanZ": 1.0547,
           "elbowL": 93.076,
@@ -5947,6 +6027,8 @@
           "hipY": 0.9747,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 25.89,
+          "lateralSideDot": 0.285,
+          "verticalUpDownDot": -0.437,
           "maxKneeY": 0.5927,
           "footSpanZ": 0.6647,
           "elbowL": 91.213,
@@ -6041,6 +6123,8 @@
           "hipY": 0.9657,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 25.77,
+          "lateralSideDot": 0.2331,
+          "verticalUpDownDot": -0.4337,
           "maxKneeY": 0.5006,
           "footSpanZ": 0.1053,
           "elbowL": 84.242,
@@ -6135,6 +6219,8 @@
           "hipY": 1.0476,
           "bakedAirLiftMm": 27,
           "forwardLeanDeg": 26.56,
+          "lateralSideDot": 0.0865,
+          "verticalUpDownDot": -0.4575,
           "maxKneeY": 0.6945,
           "footSpanZ": 0.4914,
           "elbowL": 75.546,
@@ -6229,6 +6315,8 @@
           "hipY": 1.045,
           "bakedAirLiftMm": 17,
           "forwardLeanDeg": 28.4,
+          "lateralSideDot": -0.1941,
+          "verticalUpDownDot": -0.4856,
           "maxKneeY": 0.6882,
           "footSpanZ": 0.8325,
           "elbowL": 75.356,
@@ -6323,6 +6411,8 @@
           "hipY": 0.9952,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 27.31,
+          "lateralSideDot": -0.1998,
+          "verticalUpDownDot": -0.4744,
           "maxKneeY": 0.6135,
           "footSpanZ": 0.872,
           "elbowL": 76.879,
@@ -6417,6 +6507,8 @@
           "hipY": 0.9719,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 26.38,
+          "lateralSideDot": -0.158,
+          "verticalUpDownDot": -0.4633,
           "maxKneeY": 0.575,
           "footSpanZ": 0.4563,
           "elbowL": 80.707,
@@ -6541,6 +6633,8 @@
           "hipY": 0.9873,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 15.01,
+          "lateralSideDot": -0.0522,
+          "verticalUpDownDot": -0.2232,
           "maxKneeY": 0.5337,
           "footSpanZ": 0.2226,
           "elbowL": 78.5,
@@ -6635,6 +6729,8 @@
           "hipY": 0.9444,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.63,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0676,
           "maxKneeY": 0.5534,
           "footSpanZ": 0.4674,
           "elbowL": 72.029,
@@ -6729,6 +6825,8 @@
           "hipY": 0.9432,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -4.12,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": 0.0398,
           "maxKneeY": 0.557,
           "footSpanZ": 0.4436,
           "elbowL": 74.182,
@@ -6823,6 +6921,8 @@
           "hipY": 0.9808,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 0.46,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0232,
           "maxKneeY": 0.5479,
           "footSpanZ": 0.1884,
           "elbowL": 80.167,
@@ -6917,6 +7017,8 @@
           "hipY": 1.0126,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.36,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0769,
           "maxKneeY": 0.5338,
           "footSpanZ": 0.0347,
           "elbowL": 125.438,
@@ -7011,6 +7113,8 @@
           "hipY": 1.0127,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.36,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0769,
           "maxKneeY": 0.5309,
           "footSpanZ": 0.0405,
           "elbowL": 154.183,
@@ -7135,6 +7239,8 @@
           "hipY": 1.0127,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.36,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0769,
           "maxKneeY": 0.5309,
           "footSpanZ": 0.0405,
           "elbowL": 154.183,
@@ -7288,6 +7394,8 @@
           "hipY": 1.0008,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 6.18,
+          "lateralSideDot": -0.219,
+          "verticalUpDownDot": -0.1031,
           "maxKneeY": 0.5296,
           "footSpanZ": 0.0806,
           "elbowL": 153.486,
@@ -7441,6 +7549,8 @@
           "hipY": 0.9933,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.28,
+          "lateralSideDot": -0.368,
+          "verticalUpDownDot": -0.1188,
           "maxKneeY": 0.5244,
           "footSpanZ": 0.0969,
           "elbowL": 153.638,
@@ -7594,6 +7704,8 @@
           "hipY": 0.9939,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.18,
+          "lateralSideDot": -0.4012,
+          "verticalUpDownDot": -0.1172,
           "maxKneeY": 0.5384,
           "footSpanZ": 0.1127,
           "elbowL": 153.328,
@@ -7747,6 +7859,8 @@
           "hipY": 1.0007,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 6.12,
+          "lateralSideDot": -0.2213,
+          "verticalUpDownDot": -0.1024,
           "maxKneeY": 0.5418,
           "footSpanZ": 0.0917,
           "elbowL": 153.165,
@@ -7900,6 +8014,8 @@
           "hipY": 1.0127,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.36,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0769,
           "maxKneeY": 0.5309,
           "footSpanZ": 0.0405,
           "elbowL": 154.183,
@@ -8083,6 +8199,8 @@
           "hipY": 1.0127,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.36,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0769,
           "maxKneeY": 0.5309,
           "footSpanZ": 0.0405,
           "elbowL": 154.183,
@@ -8177,6 +8295,8 @@
           "hipY": 1.0105,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.73,
+          "lateralSideDot": -0.0721,
+          "verticalUpDownDot": -0.0825,
           "maxKneeY": 0.5344,
           "footSpanZ": 0.0552,
           "elbowL": 87.333,
@@ -8271,6 +8391,8 @@
           "hipY": 1.0055,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 5.62,
+          "lateralSideDot": -0.1196,
+          "verticalUpDownDot": -0.0961,
           "maxKneeY": 0.5408,
           "footSpanZ": 0.0903,
           "elbowL": 88.265,
@@ -8365,6 +8487,8 @@
           "hipY": 0.9995,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 6.67,
+          "lateralSideDot": -0.1758,
+          "verticalUpDownDot": -0.1124,
           "maxKneeY": 0.5395,
           "footSpanZ": 0.1323,
           "elbowL": 103.044,
@@ -8459,6 +8583,8 @@
           "hipY": 0.9945,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.53,
+          "lateralSideDot": -0.2224,
+          "verticalUpDownDot": -0.1261,
           "maxKneeY": 0.5303,
           "footSpanZ": 0.1674,
           "elbowL": 136,
@@ -8553,6 +8679,8 @@
           "hipY": 0.994,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.89,
+          "lateralSideDot": -0.2417,
+          "verticalUpDownDot": -0.1319,
           "maxKneeY": 0.5282,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -8677,6 +8805,8 @@
           "hipY": 0.994,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.89,
+          "lateralSideDot": -0.2417,
+          "verticalUpDownDot": -0.1319,
           "maxKneeY": 0.5282,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -8771,6 +8901,8 @@
           "hipY": 0.996,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.53,
+          "lateralSideDot": -0.2224,
+          "verticalUpDownDot": -0.1261,
           "maxKneeY": 0.5284,
           "footSpanZ": 0.1674,
           "elbowL": 136,
@@ -8865,6 +8997,8 @@
           "hipY": 0.9995,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 6.67,
+          "lateralSideDot": -0.1758,
+          "verticalUpDownDot": -0.1124,
           "maxKneeY": 0.5371,
           "footSpanZ": 0.1323,
           "elbowL": 95.763,
@@ -8959,6 +9093,8 @@
           "hipY": 1.0055,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 5.62,
+          "lateralSideDot": -0.1196,
+          "verticalUpDownDot": -0.0961,
           "maxKneeY": 0.5403,
           "footSpanZ": 0.0903,
           "elbowL": 87.292,
@@ -9053,6 +9189,8 @@
           "hipY": 1.0105,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.73,
+          "lateralSideDot": -0.0721,
+          "verticalUpDownDot": -0.0825,
           "maxKneeY": 0.5351,
           "footSpanZ": 0.0552,
           "elbowL": 93.927,
@@ -9147,6 +9285,8 @@
           "hipY": 1.0127,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.36,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0769,
           "maxKneeY": 0.5309,
           "footSpanZ": 0.0405,
           "elbowL": 154.183,
@@ -9271,6 +9411,8 @@
           "hipY": 0.994,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.89,
+          "lateralSideDot": -0.2417,
+          "verticalUpDownDot": -0.1319,
           "maxKneeY": 0.5282,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -9365,6 +9507,8 @@
           "hipY": 0.9869,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 8.3,
+          "lateralSideDot": -0.2418,
+          "verticalUpDownDot": -0.1361,
           "maxKneeY": 0.5254,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -9459,6 +9603,8 @@
           "hipY": 0.987,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 8.17,
+          "lateralSideDot": -0.2439,
+          "verticalUpDownDot": -0.1334,
           "maxKneeY": 0.5254,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -9553,6 +9699,8 @@
           "hipY": 0.9941,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.86,
+          "lateralSideDot": -0.243,
+          "verticalUpDownDot": -0.1316,
           "maxKneeY": 0.5281,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -9647,6 +9795,8 @@
           "hipY": 1.0011,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.35,
+          "lateralSideDot": -0.2388,
+          "verticalUpDownDot": -0.1266,
           "maxKneeY": 0.5309,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -9741,6 +9891,8 @@
           "hipY": 1.001,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.3,
+          "lateralSideDot": -0.2398,
+          "verticalUpDownDot": -0.1247,
           "maxKneeY": 0.5308,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -9867,6 +10019,8 @@
           "hipY": 0.9879,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 13.23,
+          "lateralSideDot": 0.1742,
+          "verticalUpDownDot": -0.216,
           "maxKneeY": 0.5367,
           "footSpanZ": 0.1037,
           "elbowL": 136,
@@ -9961,6 +10115,8 @@
           "hipY": 1.0249,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 14.78,
+          "lateralSideDot": 0.1447,
+          "verticalUpDownDot": -0.2407,
           "maxKneeY": 0.5948,
           "footSpanZ": 0.391,
           "elbowL": 136,
@@ -10055,6 +10211,8 @@
           "hipY": 1.0442,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 15.86,
+          "lateralSideDot": 0.1859,
+          "verticalUpDownDot": -0.2615,
           "maxKneeY": 0.5888,
           "footSpanZ": 0.7302,
           "elbowL": 136,
@@ -10149,6 +10307,8 @@
           "hipY": 0.9951,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 16.33,
+          "lateralSideDot": 0.2275,
+          "verticalUpDownDot": -0.2662,
           "maxKneeY": 0.5362,
           "footSpanZ": 0.4854,
           "elbowL": 136,
@@ -10243,6 +10403,8 @@
           "hipY": 1.0009,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 17.77,
+          "lateralSideDot": 0.2561,
+          "verticalUpDownDot": -0.2961,
           "maxKneeY": 0.5606,
           "footSpanZ": 0.0416,
           "elbowL": 136,
@@ -10337,6 +10499,8 @@
           "hipY": 1.0471,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 19.26,
+          "lateralSideDot": 0.2568,
+          "verticalUpDownDot": -0.3297,
           "maxKneeY": 0.6308,
           "footSpanZ": 0.5518,
           "elbowL": 136,
@@ -10431,6 +10595,8 @@
           "hipY": 1.0313,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 16.19,
+          "lateralSideDot": 0.2369,
+          "verticalUpDownDot": -0.2773,
           "maxKneeY": 0.5826,
           "footSpanZ": 0.8039,
           "elbowL": 136,
@@ -10525,6 +10691,8 @@
           "hipY": 0.976,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 12.56,
+          "lateralSideDot": 0.2394,
+          "verticalUpDownDot": -0.2128,
           "maxKneeY": 0.51,
           "footSpanZ": 0.4247,
           "elbowL": 136,
@@ -10651,6 +10819,8 @@
           "hipY": 0.9715,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 5.72,
+          "lateralSideDot": 0.0862,
+          "verticalUpDownDot": -0.0894,
           "maxKneeY": 0.5985,
           "footSpanZ": 0.0132,
           "elbowL": 136,
@@ -10745,6 +10915,8 @@
           "hipY": 0.9354,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.35,
+          "lateralSideDot": 0.069,
+          "verticalUpDownDot": -0.0375,
           "maxKneeY": 0.5275,
           "footSpanZ": 0.2709,
           "elbowL": 136,
@@ -10839,6 +11011,8 @@
           "hipY": 1.0079,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 2.17,
+          "lateralSideDot": -0.1043,
+          "verticalUpDownDot": -0.0246,
           "maxKneeY": 0.5621,
           "footSpanZ": 0.613,
           "elbowL": 136,
@@ -10933,6 +11107,8 @@
           "hipY": 1.0542,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.35,
+          "lateralSideDot": -0.1788,
+          "verticalUpDownDot": -0.07,
           "maxKneeY": 0.6321,
           "footSpanZ": 0.637,
           "elbowL": 136,
@@ -11027,6 +11203,8 @@
           "hipY": 0.9987,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.82,
+          "lateralSideDot": -0.1044,
+          "verticalUpDownDot": -0.053,
           "maxKneeY": 0.6153,
           "footSpanZ": 0.2518,
           "elbowL": 136,
@@ -11121,6 +11299,8 @@
           "hipY": 0.9661,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -0.32,
+          "lateralSideDot": 0.0488,
+          "verticalUpDownDot": 0.008,
           "maxKneeY": 0.5175,
           "footSpanZ": 0.2742,
           "elbowL": 136,
@@ -11215,6 +11395,8 @@
           "hipY": 1.0196,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 2.44,
+          "lateralSideDot": 0.0616,
+          "verticalUpDownDot": -0.0426,
           "maxKneeY": 0.5668,
           "footSpanZ": 0.6605,
           "elbowL": 136,
@@ -11309,6 +11491,8 @@
           "hipY": 1.0191,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 6.06,
+          "lateralSideDot": 0.0625,
+          "verticalUpDownDot": -0.1034,
           "maxKneeY": 0.6436,
           "footSpanZ": 0.5238,
           "elbowL": 136,
@@ -11435,6 +11619,8 @@
           "hipY": 0.9597,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 6.35,
+          "lateralSideDot": 0.213,
+          "verticalUpDownDot": -0.0897,
           "maxKneeY": 0.616,
           "footSpanZ": 0.2472,
           "elbowL": 136,
@@ -11529,6 +11715,8 @@
           "hipY": 0.9856,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.01,
+          "lateralSideDot": 0.2298,
+          "verticalUpDownDot": -0.0999,
           "maxKneeY": 0.6031,
           "footSpanZ": 0.1835,
           "elbowL": 136,
@@ -11623,6 +11811,8 @@
           "hipY": 1.0009,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.95,
+          "lateralSideDot": 0.1987,
+          "verticalUpDownDot": -0.1201,
           "maxKneeY": 0.5829,
           "footSpanZ": 0.0489,
           "elbowL": 136,
@@ -11717,6 +11907,8 @@
           "hipY": 0.986,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 10.8,
+          "lateralSideDot": 0.0964,
+          "verticalUpDownDot": -0.1776,
           "maxKneeY": 0.5965,
           "footSpanZ": 0.071,
           "elbowL": 136,
@@ -11811,6 +12003,8 @@
           "hipY": 0.9521,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 6.39,
+          "lateralSideDot": 0.0814,
+          "verticalUpDownDot": -0.1024,
           "maxKneeY": 0.5727,
           "footSpanZ": 0.1311,
           "elbowL": 136,
@@ -11905,6 +12099,8 @@
           "hipY": 0.9656,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.06,
+          "lateralSideDot": -0.1135,
+          "verticalUpDownDot": -0.0645,
           "maxKneeY": 0.5457,
           "footSpanZ": 0.3409,
           "elbowL": 136,
@@ -11999,6 +12195,8 @@
           "hipY": 0.9902,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.14,
+          "lateralSideDot": -0.093,
+          "verticalUpDownDot": -0.071,
           "maxKneeY": 0.5782,
           "footSpanZ": 0.4128,
           "elbowL": 136,
@@ -12093,6 +12291,8 @@
           "hipY": 0.9813,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 5.1,
+          "lateralSideDot": 0.1483,
+          "verticalUpDownDot": -0.0815,
           "maxKneeY": 0.6105,
           "footSpanZ": 0.3292,
           "elbowL": 136,
@@ -12219,6 +12419,8 @@
           "hipY": 1.0242,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 6.59,
+          "lateralSideDot": -0.1264,
+          "verticalUpDownDot": -0.107,
           "maxKneeY": 0.6264,
           "footSpanZ": 0.3486,
           "elbowL": 136,
@@ -12313,6 +12515,8 @@
           "hipY": 1.0021,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 6.24,
+          "lateralSideDot": -0.1706,
+          "verticalUpDownDot": -0.1042,
           "maxKneeY": 0.6087,
           "footSpanZ": 0.2773,
           "elbowL": 136,
@@ -12407,6 +12611,8 @@
           "hipY": 1.0145,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.68,
+          "lateralSideDot": -0.1478,
+          "verticalUpDownDot": -0.1339,
           "maxKneeY": 0.6031,
           "footSpanZ": 0.1171,
           "elbowL": 136,
@@ -12501,6 +12707,8 @@
           "hipY": 1.0289,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 9.36,
+          "lateralSideDot": 0.1402,
+          "verticalUpDownDot": -0.1555,
           "maxKneeY": 0.5955,
           "footSpanZ": 0.1483,
           "elbowL": 136,
@@ -12595,6 +12803,8 @@
           "hipY": 0.995,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 8.55,
+          "lateralSideDot": 0.2288,
+          "verticalUpDownDot": -0.1281,
           "maxKneeY": 0.5622,
           "footSpanZ": 0.2726,
           "elbowL": 136,
@@ -12689,6 +12899,8 @@
           "hipY": 0.9799,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 8.32,
+          "lateralSideDot": 0.2022,
+          "verticalUpDownDot": -0.1143,
           "maxKneeY": 0.5403,
           "footSpanZ": 0.3535,
           "elbowL": 136,
@@ -12783,6 +12995,8 @@
           "hipY": 1.0071,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 8.19,
+          "lateralSideDot": 0.1243,
+          "verticalUpDownDot": -0.136,
           "maxKneeY": 0.5998,
           "footSpanZ": 0.4293,
           "elbowL": 136,
@@ -12877,6 +13091,8 @@
           "hipY": 1.0352,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.58,
+          "lateralSideDot": -0.0626,
+          "verticalUpDownDot": -0.1289,
           "maxKneeY": 0.639,
           "footSpanZ": 0.4205,
           "elbowL": 136,
@@ -13003,6 +13219,8 @@
           "hipY": 0.994,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.89,
+          "lateralSideDot": -0.2417,
+          "verticalUpDownDot": -0.1319,
           "maxKneeY": 0.5282,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -13097,6 +13315,8 @@
           "hipY": 0.9071,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 10.8,
+          "lateralSideDot": -0.717,
+          "verticalUpDownDot": -0.3172,
           "maxKneeY": 0.5016,
           "footSpanZ": 0.5778,
           "elbowL": 137.133,
@@ -13191,6 +13411,8 @@
           "hipY": 0.994,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.89,
+          "lateralSideDot": -0.2417,
+          "verticalUpDownDot": -0.1319,
           "maxKneeY": 0.5282,
           "footSpanZ": 0.1821,
           "elbowL": 138.161,
@@ -13285,6 +13507,8 @@
           "hipY": 0.994,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.89,
+          "lateralSideDot": -0.2417,
+          "verticalUpDownDot": -0.1319,
           "maxKneeY": 0.5282,
           "footSpanZ": 0.1821,
           "elbowL": 138.16,
@@ -13379,6 +13603,8 @@
           "hipY": 0.994,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.89,
+          "lateralSideDot": -0.2417,
+          "verticalUpDownDot": -0.1319,
           "maxKneeY": 0.5282,
           "footSpanZ": 0.1821,
           "elbowL": 138.16,
@@ -13473,6 +13699,8 @@
           "hipY": 0.9309,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 9.82,
+          "lateralSideDot": -0.8367,
+          "verticalUpDownDot": -0.2174,
           "maxKneeY": 0.5428,
           "footSpanZ": 0.6154,
           "elbowL": 136.067,
@@ -13567,6 +13795,8 @@
           "hipY": 0.9623,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 9.76,
+          "lateralSideDot": -0.4594,
+          "verticalUpDownDot": -0.1805,
           "maxKneeY": 0.5303,
           "footSpanZ": 0.2327,
           "elbowL": 136.187,
@@ -13661,6 +13891,8 @@
           "hipY": 0.994,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.89,
+          "lateralSideDot": -0.2417,
+          "verticalUpDownDot": -0.1319,
           "maxKneeY": 0.5282,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -13784,6 +14016,8 @@
           "hipY": 0.9874,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.25,
+          "lateralSideDot": -0.2667,
+          "verticalUpDownDot": -0.0795,
           "maxKneeY": 0.5261,
           "footSpanZ": 0.194,
           "elbowL": 136,
@@ -13878,6 +14112,8 @@
           "hipY": 0.9752,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -4.25,
+          "lateralSideDot": -0.3257,
+          "verticalUpDownDot": 0.0421,
           "maxKneeY": 0.5244,
           "footSpanZ": 0.2216,
           "elbowL": 136,
@@ -13972,6 +14208,8 @@
           "hipY": 0.979,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -1.1,
+          "lateralSideDot": -0.3037,
+          "verticalUpDownDot": -0.0027,
           "maxKneeY": 0.5243,
           "footSpanZ": 0.2113,
           "elbowL": 136,
@@ -14066,6 +14304,8 @@
           "hipY": 0.9883,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.74,
+          "lateralSideDot": -0.2633,
+          "verticalUpDownDot": -0.0866,
           "maxKneeY": 0.5264,
           "footSpanZ": 0.1924,
           "elbowL": 136,
@@ -14160,6 +14400,8 @@
           "hipY": 0.994,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.89,
+          "lateralSideDot": -0.2417,
+          "verticalUpDownDot": -0.1319,
           "maxKneeY": 0.5282,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -14284,6 +14526,8 @@
           "hipY": 0.9777,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 12.99,
+          "lateralSideDot": -0.2789,
+          "verticalUpDownDot": -0.2059,
           "maxKneeY": 0.5242,
           "footSpanZ": 0.22,
           "elbowL": 136,
@@ -14378,6 +14622,8 @@
           "hipY": 0.9526,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 23.46,
+          "lateralSideDot": -0.3543,
+          "verticalUpDownDot": -0.3518,
           "maxKneeY": 0.5258,
           "footSpanZ": 0.2982,
           "elbowL": 136,
@@ -14472,6 +14718,8 @@
           "hipY": 0.935,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 30.62,
+          "lateralSideDot": -0.405,
+          "verticalUpDownDot": -0.4443,
           "maxKneeY": 0.5281,
           "footSpanZ": 0.3522,
           "elbowL": 136,
@@ -14566,6 +14814,8 @@
           "hipY": 0.9417,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 23.66,
+          "lateralSideDot": -0.3558,
+          "verticalUpDownDot": -0.3545,
           "maxKneeY": 0.5156,
           "footSpanZ": 0.2997,
           "elbowL": 136,
@@ -14660,6 +14910,8 @@
           "hipY": 0.9758,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 13.26,
+          "lateralSideDot": -0.2809,
+          "verticalUpDownDot": -0.2099,
           "maxKneeY": 0.5229,
           "footSpanZ": 0.222,
           "elbowL": 136,
@@ -14754,6 +15006,8 @@
           "hipY": 0.994,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.89,
+          "lateralSideDot": -0.2417,
+          "verticalUpDownDot": -0.1319,
           "maxKneeY": 0.5282,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -14877,6 +15131,8 @@
           "hipY": 0.926,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 1.63,
+          "lateralSideDot": -0.6678,
+          "verticalUpDownDot": -0.063,
           "maxKneeY": 0.5179,
           "footSpanZ": 0.1012,
           "elbowL": 84.621,
@@ -14971,6 +15227,8 @@
           "hipY": 1.0846,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -10.88,
+          "lateralSideDot": 0.2475,
+          "verticalUpDownDot": 0.1921,
           "maxKneeY": 0.6217,
           "footSpanZ": 0.1017,
           "elbowL": 79.058,
@@ -15065,6 +15323,8 @@
           "hipY": 1.234,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -23.39,
+          "lateralSideDot": 0.3091,
+          "verticalUpDownDot": 0.3977,
           "maxKneeY": 0.7686,
           "footSpanZ": 0.0949,
           "elbowL": 92.883,
@@ -15159,6 +15419,8 @@
           "hipY": 1.1053,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -33.62,
+          "lateralSideDot": 0.2523,
+          "verticalUpDownDot": 0.5186,
           "maxKneeY": 0.6946,
           "footSpanZ": 0.1207,
           "elbowL": 82.666,
@@ -15253,6 +15515,8 @@
           "hipY": 0.8276,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -38.84,
+          "lateralSideDot": 0.1504,
+          "verticalUpDownDot": 0.6021,
           "maxKneeY": 0.7144,
           "footSpanZ": 0.1214,
           "elbowL": 76.034,
@@ -15377,6 +15641,8 @@
           "hipY": 0.9829,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -21.13,
+          "lateralSideDot": -0.8882,
+          "verticalUpDownDot": 0.0024,
           "maxKneeY": 0.698,
           "footSpanZ": 0.1214,
           "elbowL": 76.009,
@@ -15471,6 +15737,8 @@
           "hipY": 0.9826,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -16.06,
+          "lateralSideDot": -0.8714,
+          "verticalUpDownDot": -0.029,
           "maxKneeY": 0.7139,
           "footSpanZ": 0.0338,
           "elbowL": 73.608,
@@ -15565,6 +15833,8 @@
           "hipY": 0.982,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -15.41,
+          "lateralSideDot": -0.8667,
+          "verticalUpDownDot": -0.0372,
           "maxKneeY": 0.7136,
           "footSpanZ": 0.0338,
           "elbowL": 73.608,
@@ -15659,6 +15929,8 @@
           "hipY": 0.9816,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -19.53,
+          "lateralSideDot": -0.8769,
+          "verticalUpDownDot": -0.0127,
           "maxKneeY": 0.6976,
           "footSpanZ": 0.1214,
           "elbowL": 76.009,
@@ -15753,6 +16025,8 @@
           "hipY": 0.9815,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -24.27,
+          "lateralSideDot": -0.8824,
+          "verticalUpDownDot": 0.03,
           "maxKneeY": 0.6733,
           "footSpanZ": 0.209,
           "elbowL": 80.134,
@@ -15847,6 +16121,8 @@
           "hipY": 0.982,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -25.28,
+          "lateralSideDot": -0.8866,
+          "verticalUpDownDot": 0.041,
           "maxKneeY": 0.6733,
           "footSpanZ": 0.209,
           "elbowL": 80.134,
@@ -15971,6 +16247,8 @@
           "hipY": 0.8756,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.78,
+          "lateralSideDot": -0.5293,
+          "verticalUpDownDot": -0.1696,
           "maxKneeY": 0.5488,
           "footSpanZ": 0.0607,
           "elbowL": 109.064,
@@ -16065,6 +16343,8 @@
           "hipY": 0.7443,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 26.22,
+          "lateralSideDot": -0.3701,
+          "verticalUpDownDot": -0.4298,
           "maxKneeY": 0.7108,
           "footSpanZ": 0.0769,
           "elbowL": 122.675,
@@ -16159,6 +16439,8 @@
           "hipY": 0.889,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 26.52,
+          "lateralSideDot": -0.3439,
+          "verticalUpDownDot": -0.3153,
           "maxKneeY": 0.7399,
           "footSpanZ": 0.0817,
           "elbowL": 88.579,
@@ -16253,6 +16535,8 @@
           "hipY": 1.158,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 23.77,
+          "lateralSideDot": -0.0982,
+          "verticalUpDownDot": -0.2529,
           "maxKneeY": 0.7174,
           "footSpanZ": 0.0834,
           "elbowL": 124.466,
@@ -16347,6 +16631,8 @@
           "hipY": 1.0352,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 25.21,
+          "lateralSideDot": -0.1198,
+          "verticalUpDownDot": -0.3123,
           "maxKneeY": 0.6152,
           "footSpanZ": 0.0813,
           "elbowL": 71.107,
@@ -16441,6 +16727,8 @@
           "hipY": 0.5064,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 27.82,
+          "lateralSideDot": -0.1773,
+          "verticalUpDownDot": -0.4115,
           "maxKneeY": 0.3446,
           "footSpanZ": 0.0809,
           "elbowL": 53.331,
@@ -16538,7 +16826,7 @@
       "category": "hit_physics_feedback",
       "sharedMotherClip": true,
       "holdsProp": true,
-      "mocapSource": "mixamo:Falling_Flat_Impact",
+      "mocapSource": "sagittal_physics:supine_ground_bounce",
       "frameCount": 6,
       "fps": 12,
       "loop": false,
@@ -16551,575 +16839,587 @@
         95
       ],
       "elbowLRangeDeg": [
-        81.23,
-        111.43
+        104.01,
+        133.35
       ],
       "elbowRRangeDeg": [
-        90.86,
-        120.25
+        103.87,
+        133.92
       ],
       "perFrame": [
         {
           "f": 0,
           "durationMs": 70,
-          "hipY": 0.1804,
+          "hipY": 0.2108,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -64.85,
-          "maxKneeY": 0.4362,
-          "footSpanZ": 0.0293,
-          "elbowL": 81.23,
-          "elbowR": 90.863,
+          "forwardLeanDeg": -74.99,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.9724,
+          "maxKneeY": 0.3875,
+          "footSpanZ": 0.0156,
+          "elbowL": 104.006,
+          "elbowR": 103.872,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.18038,
-              0.00391
+              0.21076,
+              -0.04162
             ],
             "head": [
               0,
-              0.41868,
-              -0.4575
+              0.33411,
+              -0.54563
             ],
             "shoulderL": [
               0.11148,
-              0.3447,
-              -0.36583
+              0.29031,
+              -0.43707
             ],
             "elbowL": [
-              0.35555,
-              0.32473,
-              -0.41509
+              0.35202,
+              0.26551,
+              -0.37444
             ],
             "wristL": [
               0.34846,
-              0.19462,
-              -0.20888
+              0.25123,
+              -0.13096
             ],
             "hipL": [
               0.08429,
-              0.17508,
-              0.05349
+              0.19989,
+              0.00704
             ],
             "kneeL": [
-              0.11639,
-              0.43616,
-              0.40752
+              0.17014,
+              0.38746,
+              0.39688
             ],
             "ankleL": [
-              0.12141,
-              0.27447,
-              0.82344
+              0.14367,
+              0.27146,
+              0.827
             ],
             "toeL": [
-              0.14487,
-              0.30229,
-              0.9565
+              0.17554,
+              0.31234,
+              0.95483
             ],
             "shoulderR": [
               -0.11148,
-              0.3447,
-              -0.36583
+              0.29031,
+              -0.43707
             ],
             "elbowR": [
-              -0.35774,
-              0.32021,
-              -0.33183
+              -0.35386,
+              0.26179,
+              -0.38384
             ],
             "wristR": [
-              -0.32872,
-              0.32696,
-              -0.08974
+              -0.35834,
+              0.24111,
+              -0.14084
             ],
             "hipR": [
               -0.08429,
-              0.17508,
-              0.05349
+              0.19989,
+              0.00704
             ],
             "kneeR": [
-              -0.11524,
-              0.39571,
-              0.43414
+              -0.19324,
+              0.3866,
+              0.39148
             ],
             "ankleR": [
-              -0.12141,
-              0.24108,
-              0.85272
+              -0.1376,
+              0.24617,
+              0.81141
             ],
             "toeR": [
-              -0.14455,
-              0.27664,
-              0.98398
+              -0.17461,
+              0.27775,
+              0.94049
             ]
           }
         },
         {
           "f": 1,
           "durationMs": 65,
-          "hipY": 0.3264,
+          "hipY": 0.2086,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -88.75,
-          "maxKneeY": 0.6206,
-          "footSpanZ": 0.0372,
-          "elbowL": 86.79,
-          "elbowR": 106.809,
+          "forwardLeanDeg": -88.7,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.9998,
+          "maxKneeY": 0.3494,
+          "footSpanZ": 0.0128,
+          "elbowL": 126.958,
+          "elbowR": 125.706,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.32639,
-              0.00391
+              0.20862,
+              -0.03859
             ],
             "head": [
               0,
-              0.30565,
-              -0.51282
+              0.1905,
+              -0.55551
             ],
             "shoulderL": [
               0.11148,
-              0.30229,
-              -0.39507
+              0.18527,
+              -0.438
             ],
             "elbowL": [
-              0.35577,
-              0.26504,
-              -0.43158
+              0.32736,
+              0.16162,
+              -0.31457
             ],
             "wristL": [
-              0.38955,
-              0.36075,
-              -0.20978
+              0.35834,
+              0.15803,
+              -0.07265
             ],
             "hipL": [
               0.08429,
-              0.32109,
-              0.05349
+              0.20419,
+              0.01108
             ],
             "kneeL": [
-              0.11706,
-              0.62055,
-              0.37563
+              0.17964,
+              0.34942,
+              0.41647
             ],
             "ankleL": [
-              0.12141,
-              0.45953,
-              0.79182
+              0.14974,
+              0.24909,
+              0.85029
             ],
             "toeL": [
-              0.14519,
-              0.47607,
-              0.9267
+              0.18203,
+              0.30791,
+              0.97082
             ],
             "shoulderR": [
               -0.11148,
-              0.30229,
-              -0.39507
+              0.18527,
+              -0.438
             ],
             "elbowR": [
-              -0.35455,
-              0.34089,
-              -0.35237
+              -0.33236,
+              0.16156,
+              -0.32377
             ],
             "wristR": [
-              -0.3698,
-              0.52446,
-              -0.19247
+              -0.36821,
+              0.15803,
+              -0.08252
             ],
             "hipR": [
               -0.08429,
-              0.32109,
-              0.05349
+              0.20419,
+              0.01108
             ],
             "kneeR": [
-              -0.11615,
-              0.576,
-              0.41201
+              -0.20959,
+              0.34269,
+              0.41063
             ],
             "ankleR": [
-              -0.12141,
-              0.41713,
-              0.82901
+              -0.13962,
+              0.2329,
+              0.83749
             ],
             "toeR": [
-              -0.14492,
-              0.44363,
-              0.96233
+              -0.17935,
+              0.28287,
+              0.95978
             ]
           }
         },
         {
           "f": 2,
           "durationMs": 95,
-          "hipY": 0.3479,
+          "hipY": 0.2275,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -83.03,
-          "maxKneeY": 0.6754,
-          "footSpanZ": 0.0452,
-          "elbowL": 89.262,
-          "elbowR": 113.513,
+          "forwardLeanDeg": -89.07,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 1,
+          "maxKneeY": 0.2285,
+          "footSpanZ": 0.0157,
+          "elbowL": 132.417,
+          "elbowR": 133.922,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.34791,
-              0.00391
+              0.22746,
+              -0.03656
             ],
             "head": [
               0,
-              0.23746,
-              -0.49514
+              0.17667,
+              -0.54935
             ],
             "shoulderL": [
               0.11148,
-              0.26009,
-              -0.37954
+              0.18466,
+              -0.43151
             ],
             "elbowL": [
-              0.35447,
-              0.21435,
-              -0.41501
+              0.30853,
+              0.11731,
+              -0.29355
             ],
             "wristL": [
-              0.40767,
-              0.38687,
-              -0.25099
+              0.33365,
+              0.0666,
+              -0.05628
             ],
             "hipL": [
               0.08429,
-              0.34261,
-              0.05349
+              0.22131,
+              0.01292
             ],
             "kneeL": [
-              0.11731,
-              0.67537,
-              0.34107
+              0.17302,
+              0.22687,
+              0.44492
             ],
             "ankleL": [
-              0.12141,
-              0.52075,
-              0.75968
+              0.15379,
+              0.07267,
+              0.86326
             ],
             "toeL": [
-              0.14535,
-              0.5257,
-              0.89545
+              0.18149,
+              0.16716,
+              0.95987
             ],
             "shoulderR": [
               -0.11148,
-              0.26009,
-              -0.37954
+              0.18466,
+              -0.43151
             ],
             "elbowR": [
-              -0.35255,
-              0.32165,
-              -0.35732
+              -0.3136,
+              0.11774,
+              -0.30087
             ],
             "wristR": [
-              -0.38792,
-              0.54505,
-              -0.266
+              -0.3534,
+              0.06457,
+              -0.06616
             ],
             "hipR": [
               -0.08429,
-              0.34261,
-              0.05349
+              0.22131,
+              0.01292
             ],
             "kneeR": [
-              -0.11673,
-              0.62826,
-              0.38797
+              -0.20966,
+              0.22853,
+              0.43572
             ],
             "ankleR": [
-              -0.12141,
-              0.46919,
-              0.8049
+              -0.14164,
+              0.07064,
+              0.84755
             ],
             "toeR": [
-              -0.14518,
-              0.48636,
-              0.9397
+              -0.17819,
+              0.1579,
+              0.94795
             ]
           }
         },
         {
           "f": 3,
           "durationMs": 70,
-          "hipY": 0.3133,
+          "hipY": 0.2049,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -88.25,
-          "maxKneeY": 0.5793,
-          "footSpanZ": 0.0313,
-          "elbowL": 91.184,
-          "elbowR": 111.276,
+          "forwardLeanDeg": -87.16,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.9991,
+          "maxKneeY": 0.2438,
+          "footSpanZ": 0.0151,
+          "elbowL": 129.392,
+          "elbowR": 127.852,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.31327,
-              0.00391
+              0.20488,
+              -0.03656
             ],
             "head": [
               0,
-              0.25912,
-              -0.50844
+              0.20336,
+              -0.55418
             ],
             "shoulderL": [
               0.11148,
-              0.26543,
-              -0.39081
+              0.19331,
+              -0.43705
             ],
             "elbowL": [
-              0.3589,
-              0.23386,
-              -0.40432
+              0.31101,
+              0.16111,
+              -0.29026
             ],
             "wristL": [
-              0.38942,
-              0.34008,
-              -0.18687
+              0.32378,
+              0.14822,
+              -0.04702
             ],
             "hipL": [
               0.08429,
-              0.30797,
-              0.05349
+              0.19985,
+              0.01304
             ],
             "kneeL": [
-              0.11661,
-              0.57934,
-              0.39967
+              0.16529,
+              0.24194,
+              0.44455
             ],
             "ankleL": [
-              0.12141,
-              0.41724,
-              0.81544
+              0.15682,
+              0.1806,
+              0.8865
             ],
             "toeL": [
-              0.14497,
-              0.44222,
-              0.94904
+              0.18976,
+              0.26019,
+              0.99425
             ],
             "shoulderR": [
               -0.11148,
-              0.26543,
-              -0.39081
+              0.19331,
+              -0.43705
             ],
             "elbowR": [
-              -0.35044,
-              0.31506,
-              -0.33759
+              -0.32067,
+              0.16138,
+              -0.30432
             ],
             "wristR": [
-              -0.36967,
-              0.50456,
-              -0.18523
+              -0.34353,
+              0.14822,
+              -0.06183
             ],
             "hipR": [
               -0.08429,
-              0.30797,
-              0.05349
+              0.19985,
+              0.01304
             ],
             "kneeR": [
-              -0.11551,
-              0.5377,
-              0.42869
+              -0.20535,
+              0.24378,
+              0.43488
             ],
             "ankleR": [
-              -0.12141,
-              0.38157,
-              0.84672
+              -0.14266,
+              0.17554,
+              0.87142
             ],
             "toeR": [
-              -0.14466,
-              0.41485,
-              0.97856
+              -0.18493,
+              0.24708,
+              0.98154
             ]
           }
         },
         {
           "f": 4,
           "durationMs": 65,
-          "hipY": 0.2317,
+          "hipY": 0.2073,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -80.57,
-          "maxKneeY": 0.2481,
-          "footSpanZ": 0.0013,
-          "elbowL": 111.426,
-          "elbowR": 120.254,
+          "forwardLeanDeg": -86.5,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.9986,
+          "maxKneeY": 0.2271,
+          "footSpanZ": 0.0149,
+          "elbowL": 132.48,
+          "elbowR": 130.648,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.23174,
-              0.00391
+              0.20734,
+              -0.03656
             ],
             "head": [
               0,
-              0.30192,
-              -0.5118
+              0.21285,
+              -0.55432
             ],
             "shoulderL": [
               0.11148,
-              0.27311,
-              -0.39758
+              0.20083,
+              -0.4374
             ],
             "elbowL": [
-              0.34284,
-              0.21812,
-              -0.32113
+              0.3046,
+              0.16611,
+              -0.28282
             ],
             "wristL": [
-              0.35017,
-              0.1787,
-              -0.08052
+              0.32032,
+              0.14967,
+              -0.03996
             ],
             "hipL": [
               0.08429,
-              0.22644,
-              0.05349
+              0.20205,
+              0.01302
             ],
             "kneeL": [
-              0.10574,
-              0.24813,
-              0.49348
+              0.15788,
+              0.22009,
+              0.44751
             ],
             "ankleL": [
-              0.12141,
-              0.18759,
-              0.93535
+              0.15884,
+              0.16282,
+              0.89009
             ],
             "toeL": [
-              0.14247,
-              0.25331,
-              1.0548
+              0.19186,
+              0.25008,
+              0.99171
             ],
             "shoulderR": [
               -0.11148,
-              0.27311,
-              -0.39758
+              0.20083,
+              -0.4374
             ],
             "elbowR": [
-              -0.32665,
-              0.27812,
-              -0.27079
+              -0.31507,
+              0.16637,
+              -0.29683
             ],
             "wristR": [
-              -0.33042,
-              0.35067,
-              -0.03794
+              -0.34007,
+              0.14967,
+              -0.05477
             ],
             "hipR": [
               -0.08429,
-              0.22644,
-              0.05349
+              0.20205,
+              0.01302
             ],
             "kneeR": [
-              -0.10515,
-              0.23926,
-              0.49386
+              -0.20138,
+              0.22714,
+              0.4375
             ],
             "ankleR": [
-              -0.12141,
-              0.1861,
-              0.93666
+              -0.14367,
+              0.16181,
+              0.87518
             ],
             "toeR": [
-              -0.14244,
-              0.25214,
-              1.05593
+              -0.18588,
+              0.2414,
+              0.97965
             ]
           }
         },
         {
           "f": 5,
           "durationMs": 95,
-          "hipY": 0.2281,
+          "hipY": 0.2073,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -80.08,
-          "maxKneeY": 0.2197,
-          "footSpanZ": 0,
-          "elbowL": 111.144,
-          "elbowR": 117.227,
+          "forwardLeanDeg": -86.5,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.9986,
+          "maxKneeY": 0.2224,
+          "footSpanZ": 0.0148,
+          "elbowL": 133.348,
+          "elbowR": 131.409,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.22808,
-              0.00391
+              0.20734,
+              -0.03656
             ],
             "head": [
               0,
-              0.30365,
-              -0.51116
+              0.21285,
+              -0.55432
             ],
             "shoulderL": [
               0.11148,
-              0.27335,
-              -0.39732
+              0.20083,
+              -0.4374
             ],
             "elbowL": [
-              0.33977,
-              0.20875,
-              -0.31918
+              0.30258,
+              0.1662,
+              -0.28031
             ],
             "wristL": [
-              0.33859,
-              0.15105,
-              -0.08218
+              0.31884,
+              0.14967,
+              -0.03749
             ],
             "hipL": [
               0.08429,
-              0.22279,
-              0.05349
+              0.20205,
+              0.01302
             ],
             "kneeL": [
-              0.09762,
-              0.21965,
-              0.49433
+              0.15362,
+              0.2119,
+              0.44848
             ],
             "ankleL": [
-              0.11123,
-              0.1776,
-              0.93841
+              0.15986,
+              0.15979,
+              0.89165
             ],
             "toeL": [
-              0.13213,
-              0.24498,
-              1.05695
+              0.19287,
+              0.24704,
+              0.99327
             ],
             "shoulderR": [
               -0.11148,
-              0.27335,
-              -0.39732
+              0.20083,
+              -0.4374
             ],
             "elbowR": [
-              -0.32596,
-              0.26532,
-              -0.26953
+              -0.31333,
+              0.16643,
+              -0.29433
             ],
             "wristR": [
-              -0.31884,
-              0.33269,
-              -0.03521
+              -0.33859,
+              0.14967,
+              -0.0523
             ],
             "hipR": [
               -0.08429,
-              0.22279,
-              0.05349
+              0.20205,
+              0.01302
             ],
             "kneeR": [
-              -0.09762,
-              0.21965,
-              0.49433
+              -0.19878,
+              0.22243,
+              0.43846
             ],
             "ankleR": [
-              -0.11123,
-              0.1776,
-              0.93841
+              -0.14367,
+              0.15979,
+              0.87686
             ],
             "toeR": [
-              -0.13213,
-              0.24498,
-              1.05695
+              -0.18588,
+              0.23938,
+              0.98133
             ]
           }
         }
@@ -17132,7 +17432,7 @@
       "category": "hit_physics_feedback",
       "sharedMotherClip": true,
       "holdsProp": true,
-      "mocapSource": "mixamo:Knocked_Down",
+      "mocapSource": "sagittal_physics:supine_knockdown_5stage",
       "frameCount": 8,
       "fps": 10,
       "loop": false,
@@ -17147,763 +17447,779 @@
         240
       ],
       "elbowLRangeDeg": [
-        93.56,
-        159.5
+        90.83,
+        156.99
       ],
       "elbowRRangeDeg": [
-        101.74,
-        159.5
+        91.92,
+        156.99
       ],
       "perFrame": [
         {
           "f": 0,
           "durationMs": 75,
-          "hipY": 0.9938,
+          "hipY": 0.9308,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -4.11,
-          "maxKneeY": 0.5729,
-          "footSpanZ": 0.1781,
-          "elbowL": 159.5,
-          "elbowR": 159.5,
+          "forwardLeanDeg": -23.46,
+          "lateralSideDot": -0.0701,
+          "verticalUpDownDot": 0.3737,
+          "maxKneeY": 0.5203,
+          "footSpanZ": 0.1821,
+          "elbowL": 90.829,
+          "elbowR": 91.921,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.99383,
-              0.00391
+              0.93079,
+              -0.02139
             ],
             "head": [
-              0.00043,
-              1.50829,
-              -0.07559
+              0.00216,
+              1.38064,
+              -0.26149
             ],
             "shoulderL": [
-              0.10378,
-              1.37674,
-              -0.02171
+              0.11342,
+              1.2775,
+              -0.20766
             ],
             "elbowL": [
-              0.16034,
-              1.13593,
-              0.0131
+              0.25995,
+              1.07966,
+              -0.24989
             ],
             "wristL": [
-              0.16204,
-              0.91394,
-              0.11415
+              0.29116,
+              1.04714,
+              -0.01017
             ],
             "hipL": [
-              0.08149,
-              0.94865,
-              0.03405
+              0.08437,
+              0.88354,
+              -0.00587
             ],
             "kneeL": [
-              0.10338,
-              0.57289,
-              0.26395
+              0.11248,
+              0.52026,
+              0.24266
             ],
             "ankleL": [
-              0.10623,
-              0.12663,
-              0.26182
+              0.10927,
+              0.09079,
+              0.12141
             ],
             "toeL": [
-              0.11887,
-              0.08671,
-              0.39326
+              0.12519,
+              0.04641,
+              0.25105
             ],
             "shoulderR": [
-              -0.10565,
-              1.37482,
-              -0.04764
+              -0.10899,
+              1.2702,
+              -0.22139
             ],
             "elbowR": [
-              -0.1583,
-              1.13246,
-              -0.01785
+              -0.25343,
+              1.07469,
+              -0.27892
             ],
             "wristR": [
-              -0.19306,
-              0.91821,
-              0.09343
+              -0.29661,
+              1.02691,
+              -0.04365
             ],
             "hipR": [
-              -0.07724,
-              0.93948,
-              -0.02198
+              -0.08381,
+              0.8803,
+              -0.01717
             ],
             "kneeR": [
-              -0.10488,
-              0.53112,
-              0.14236
+              -0.1187,
+              0.47822,
+              0.16072
             ],
             "ankleR": [
-              -0.11129,
-              0.08877,
-              0.08368
+              -0.11332,
+              0.09079,
+              -0.0607
             ],
             "toeR": [
-              -0.13229,
-              0.0486,
-              0.21397
+              -0.13223,
+              0.0244,
+              0.05873
             ]
           }
         },
         {
           "f": 1,
           "durationMs": 70,
-          "hipY": 0.8852,
+          "hipY": 0.4452,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -5.06,
-          "maxKneeY": 0.5423,
-          "footSpanZ": 0.3546,
-          "elbowL": 106.954,
-          "elbowR": 101.736,
+          "forwardLeanDeg": -37.8,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.6225,
+          "maxKneeY": 0.5368,
+          "footSpanZ": 0.1012,
+          "elbowL": 156.988,
+          "elbowR": 156.994,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.88515,
-              0.00391
+              0.44517,
+              -0.05174
             ],
             "head": [
-              -0.00278,
-              1.40569,
-              -0.02949
+              0,
+              0.84561,
+              -0.37933
             ],
             "shoulderL": [
-              0.09533,
-              1.28137,
-              0.00363
+              0.11148,
+              0.74534,
+              -0.3197
             ],
             "elbowL": [
-              0.15246,
-              1.05085,
-              0.08103
+              0.21815,
+              0.51961,
+              -0.31165
             ],
             "wristL": [
-              0.1106,
-              1.04405,
-              0.32124
+              0.25226,
+              0.28995,
+              -0.23689
             ],
             "hipL": [
-              0.07838,
-              0.84471,
-              0.04647
+              0.08429,
+              0.40556,
+              -0.02145
             ],
             "kneeL": [
-              0.1358,
-              0.54235,
-              0.3624
+              0.127,
+              0.53681,
+              0.39745
             ],
             "ankleL": [
-              0.13174,
-              0.10008,
-              0.30289
+              0.11939,
+              0.1006,
+              0.30352
             ],
             "toeL": [
-              0.15037,
-              0.03948,
-              0.42541
+              0.14326,
+              0.08914,
+              0.43891
             ],
             "shoulderR": [
-              -0.11609,
-              1.29262,
-              -0.05936
+              -0.11148,
+              0.74534,
+              -0.3197
             ],
             "elbowR": [
-              -0.2647,
-              1.12848,
-              0.05627
+              -0.2206,
+              0.52066,
+              -0.31673
             ],
             "wristR": [
-              -0.16263,
-              1.1164,
-              0.27748
+              -0.25779,
+              0.29003,
+              -0.24655
             ],
             "hipR": [
-              -0.07275,
-              0.82684,
-              -0.02606
+              -0.08429,
+              0.40556,
+              -0.02145
             ],
             "kneeR": [
-              -0.31143,
-              0.52305,
-              0.18672
+              -0.13354,
+              0.48551,
+              0.40949
             ],
             "ankleR": [
-              -0.24713,
-              0.15135,
-              -0.05175
+              -0.11939,
+              0.09048,
+              0.20235
             ],
             "toeR": [
-              -0.31383,
-              0.0504,
-              0.01451
+              -0.14292,
+              0.06472,
+              0.33581
             ]
           }
         },
         {
           "f": 2,
           "durationMs": 75,
-          "hipY": 0.7664,
+          "hipY": 0.1744,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -44.86,
-          "maxKneeY": 0.6199,
-          "footSpanZ": 0.1522,
-          "elbowL": 129.984,
-          "elbowR": 113.186,
+          "forwardLeanDeg": -52.2,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.7986,
+          "maxKneeY": 0.4068,
+          "footSpanZ": 0.0455,
+          "elbowL": 104.314,
+          "elbowR": 104.409,
           "palms": null,
           "jointsM": {
             "hips": [
-              -0.08794,
-              0.76643,
-              0.00391
+              0,
+              0.17443,
+              -0.0568
             ],
             "head": [
-              -0.00033,
-              1.13605,
-              -0.34814
+              0,
+              0.4796,
+              -0.47372
             ],
             "shoulderL": [
-              0.03435,
-              0.98079,
-              -0.34142
+              0.11148,
+              0.3974,
+              -0.39125
             ],
             "elbowL": [
-              0.25569,
-              0.86846,
-              -0.36952
+              0.33123,
+              0.27939,
+              -0.37784
             ],
             "wristL": [
-              0.45862,
-              0.8862,
-              -0.23535
+              0.29909,
+              0.1117,
+              -0.20364
             ],
             "hipL": [
-              -0.0465,
-              0.67776,
-              0.00076
+              0.08429,
+              0.14332,
+              -0.01783
             ],
             "kneeL": [
-              0.28062,
-              0.48227,
-              0.22281
+              0.16372,
+              0.38387,
+              0.34322
             ],
             "ankleL": [
-              -0.07643,
-              0.27736,
-              0.39509
+              0.13355,
+              0.12384,
+              0.70466
             ],
             "toeL": [
-              -0.06194,
-              0.19587,
-              0.50545
+              0.16094,
+              0.16471,
+              0.83353
             ],
             "shoulderR": [
-              -0.11083,
-              1.11044,
-              -0.23205
+              -0.11148,
+              0.3974,
+              -0.39125
             ],
             "elbowR": [
-              -0.21369,
-              1.1705,
-              -0.01249
+              -0.33352,
+              0.28312,
+              -0.38529
             ],
             "wristR": [
-              -0.04896,
-              1.22229,
-              0.15978
+              -0.30897,
+              0.1117,
+              -0.21351
             ],
             "hipR": [
-              -0.148,
-              0.78781,
-              0.07825
+              -0.08429,
+              0.14332,
+              -0.01783
             ],
             "kneeR": [
-              -0.18345,
-              0.61991,
-              0.48455
+              -0.18712,
+              0.40683,
+              0.32058
             ],
             "ankleR": [
-              -0.38862,
-              0.22859,
-              0.54728
+              -0.1295,
+              0.12182,
+              0.65911
             ],
             "toeR": [
-              -0.37039,
-              0.13121,
-              0.64327
+              -0.16199,
+              0.1534,
+              0.78941
             ]
           }
         },
         {
           "f": 3,
           "durationMs": 105,
-          "hipY": 0.2408,
+          "hipY": 0.2425,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -87.07,
-          "maxKneeY": 0.5251,
-          "footSpanZ": 0.0724,
-          "elbowL": 111.329,
-          "elbowR": 132.847,
+          "forwardLeanDeg": -85.1,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.9973,
+          "maxKneeY": 0.4107,
+          "footSpanZ": 0.0114,
+          "elbowL": 120.577,
+          "elbowR": 122.309,
           "palms": null,
           "jointsM": {
             "hips": [
-              -0.14,
-              0.24079,
-              0.00391
+              0,
+              0.24252,
+              -0.04466
             ],
             "head": [
-              0.10099,
-              0.22419,
-              -0.44508
+              0,
+              0.26364,
+              -0.5615
             ],
             "shoulderL": [
-              0.10443,
-              0.1411,
-              -0.35502
+              0.11148,
+              0.24601,
+              -0.44567
             ],
             "elbowL": [
-              0.01501,
-              0.12888,
-              -0.1221
+              0.33333,
+              0.2227,
+              -0.33327
             ],
             "wristL": [
-              0.12021,
-              0.29508,
-              0.02215
+              0.34846,
+              0.20913,
+              -0.09019
             ],
             "hipL": [
-              -0.10087,
-              0.18373,
-              0.07322
+              0.08429,
+              0.23636,
+              0.00482
             ],
             "kneeL": [
-              0.0618,
-              0.31765,
-              0.46068
+              0.16788,
+              0.41067,
+              0.40125
             ],
             "ankleL": [
-              -0.22443,
-              0.18753,
-              0.77739
+              0.14367,
+              0.3184,
+              0.83721
             ],
             "toeL": [
-              -0.19318,
-              0.21955,
-              0.90788
+              0.17433,
+              0.37282,
+              0.9602
             ],
             "shoulderR": [
-              -0.05148,
-              0.29187,
-              -0.40998
+              -0.11148,
+              0.24601,
+              -0.44567
             ],
             "elbowR": [
-              -0.18191,
-              0.49918,
-              -0.36092
+              -0.33716,
+              0.22147,
+              -0.34145
             ],
             "wristR": [
-              -0.12368,
-              0.73605,
-              -0.36246
+              -0.36821,
+              0.20508,
+              -0.10007
             ],
             "hipR": [
-              -0.21036,
-              0.30409,
-              0.02909
+              -0.08429,
+              0.23636,
+              0.00482
             ],
             "kneeR": [
-              -0.2767,
-              0.52508,
-              0.40498
+              -0.19502,
+              0.40672,
+              0.39629
             ],
             "ankleR": [
-              -0.30629,
-              0.54493,
-              0.84982
+              -0.1376,
+              0.30019,
+              0.82583
             ],
             "toeR": [
-              -0.22634,
-              0.64423,
-              0.90252
+              -0.1735,
+              0.34564,
+              0.95103
             ]
           }
         },
         {
           "f": 4,
           "durationMs": 95,
-          "hipY": 0.2404,
+          "hipY": 0.2044,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -88.32,
-          "maxKneeY": 0.4574,
-          "footSpanZ": 0.1875,
-          "elbowL": 93.563,
-          "elbowR": 118.742,
+          "forwardLeanDeg": -88.01,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.9995,
+          "maxKneeY": 0.2619,
+          "footSpanZ": 0.0137,
+          "elbowL": 128.457,
+          "elbowR": 127.137,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.24044,
-              0.00391
+              0.20439,
+              -0.0396
             ],
             "head": [
-              0.26779,
-              0.2575,
-              -0.44134
+              0,
+              0.19372,
+              -0.55695
             ],
             "shoulderL": [
-              0.24582,
-              0.34359,
-              -0.30513
+              0.11148,
+              0.18644,
+              -0.43955
             ],
             "elbowL": [
-              0.08496,
-              0.534,
-              -0.32142
+              0.31457,
+              0.1555,
+              -0.29744
             ],
             "wristL": [
-              -0.08241,
-              0.40232,
-              -0.44037
+              0.32872,
+              0.13963,
+              -0.05445
             ],
             "hipL": [
-              0.01095,
-              0.31349,
-              0.06821
+              0.08429,
+              0.19952,
+              0.01003
             ],
             "kneeL": [
-              -0.33091,
-              0.45737,
-              0.30687
+              0.16881,
+              0.26191,
+              0.43839
             ],
             "ankleL": [
-              -0.19178,
-              0.27324,
-              0.68884
+              0.15176,
+              0.1801,
+              0.87677
             ],
             "toeL": [
-              -0.27102,
-              0.25993,
-              0.80097
+              0.18357,
+              0.25571,
+              0.98768
             ],
             "shoulderR": [
-              0.16005,
-              0.16027,
-              -0.3901
+              -0.11148,
+              0.18644,
+              -0.43955
             ],
             "elbowR": [
-              -0.06014,
-              0.16156,
-              -0.50805
+              -0.3237,
+              0.15591,
+              -0.31138
             ],
             "wristR": [
-              -0.08563,
-              0.29985,
-              -0.70736
+              -0.34846,
+              0.13963,
+              -0.06926
             ],
             "hipR": [
-              -0.05886,
-              0.16566,
-              0.02705
+              -0.08429,
+              0.19952,
+              0.01003
             ],
             "kneeR": [
-              -0.18449,
-              0.23752,
-              0.44368
+              -0.20453,
+              0.26091,
+              0.42991
             ],
             "ankleR": [
-              -0.17366,
-              0.12853,
-              0.8763
+              -0.14164,
+              0.17403,
+              0.8631
             ],
             "toeR": [
-              -0.25771,
-              0.13792,
-              0.98528
+              -0.18281,
+              0.24141,
+              0.97622
             ]
           }
         },
         {
           "f": 5,
           "durationMs": 90,
-          "hipY": 0.3037,
+          "hipY": 0.2065,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -85.85,
-          "maxKneeY": 0.4541,
-          "footSpanZ": 0.0178,
-          "elbowL": 100.885,
-          "elbowR": 112.369,
+          "forwardLeanDeg": -86.72,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.9988,
+          "maxKneeY": 0.2319,
+          "footSpanZ": 0.0142,
+          "elbowL": 131.336,
+          "elbowR": 129.603,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.30375,
-              0.00391
+              0.20649,
+              -0.03757
             ],
             "head": [
-              0.06797,
-              0.3534,
-              -0.50471
+              0,
+              0.2097,
+              -0.55529
             ],
             "shoulderL": [
-              0.05425,
-              0.44596,
-              -0.37224
+              0.11148,
+              0.1983,
+              -0.4383
             ],
             "elbowL": [
-              -0.05721,
-              0.61221,
-              -0.22278
+              0.30689,
+              0.16472,
+              -0.28637
             ],
             "wristL": [
-              -0.28181,
-              0.51814,
-              -0.20865
+              0.32131,
+              0.14984,
+              -0.04333
             ],
             "hipL": [
-              -0.00673,
-              0.38507,
-              0.05806
+              0.08429,
+              0.20129,
+              0.01201
             ],
             "kneeL": [
-              -0.02937,
-              0.45415,
-              0.49309
+              0.16054,
+              0.22745,
+              0.44564
             ],
             "ankleL": [
-              -0.03211,
-              0.52409,
-              0.93383
+              0.15682,
+              0.16602,
+              0.88765
             ],
             "toeL": [
-              -0.13135,
-              0.54959,
-              1.0262
+              0.18893,
+              0.2495,
+              0.99268
             ],
             "shoulderR": [
-              0.07161,
-              0.22719,
-              -0.40378
+              -0.11148,
+              0.1983,
+              -0.4383
             ],
             "elbowR": [
-              -0.08375,
-              0.03911,
-              -0.35004
+              -0.31708,
+              0.16497,
+              -0.30041
             ],
             "wristR": [
-              -0.31528,
-              0.09089,
-              -0.4067
+              -0.34106,
+              0.14984,
+              -0.05814
             ],
             "hipR": [
-              -0.00053,
-              0.21684,
-              0.04905
+              -0.08429,
+              0.20129,
+              0.01201
             ],
             "kneeR": [
-              -0.05611,
-              0.18852,
-              0.48567
+              -0.20089,
+              0.23189,
+              0.43627
             ],
             "ankleR": [
-              0.06081,
-              0.17161,
-              0.91602
+              -0.14266,
+              0.164,
+              0.87349
             ],
             "toeR": [
-              -0.02318,
-              0.15379,
-              1.02399
+              -0.18401,
+              0.23961,
+              0.98121
             ]
           }
         },
         {
           "f": 6,
           "durationMs": 130,
-          "hipY": 0.2841,
+          "hipY": 0.2073,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -78.89,
-          "maxKneeY": 0.3325,
-          "footSpanZ": 0.0242,
-          "elbowL": 115.541,
-          "elbowR": 115.468,
+          "forwardLeanDeg": -86.5,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.9986,
+          "maxKneeY": 0.225,
+          "footSpanZ": 0.0149,
+          "elbowL": 132.972,
+          "elbowR": 131.074,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.28413,
-              0.00391
+              0.20734,
+              -0.03656
             ],
             "head": [
-              0.00459,
-              0.36622,
-              -0.51049
+              0,
+              0.21285,
+              -0.55432
             ],
             "shoulderL": [
-              0.10316,
-              0.3965,
-              -0.38198
+              0.11148,
+              0.20083,
+              -0.4374
             ],
             "elbowL": [
-              0.30207,
-              0.47483,
-              -0.25277
+              0.3034,
+              0.16616,
+              -0.28132
             ],
             "wristL": [
-              0.266,
-              0.50755,
-              -0.01376
+              0.31933,
+              0.14967,
+              -0.03848
             ],
             "hipL": [
-              0.0741,
-              0.31501,
-              0.06001
+              0.08429,
+              0.20205,
+              0.01302
             ],
             "kneeL": [
-              0.08986,
-              0.33248,
-              0.50043
+              0.15566,
+              0.21583,
+              0.44804
             ],
             "ankleL": [
-              0.1387,
-              0.26452,
-              0.93879
+              0.15884,
+              0.1608,
+              0.89089
             ],
             "toeL": [
-              0.12445,
-              0.33264,
-              1.0579
+              0.1921,
+              0.24712,
+              0.99323
             ],
             "shoulderR": [
-              -0.08882,
-              0.28675,
-              -0.40366
+              -0.11148,
+              0.20083,
+              -0.4374
             ],
             "elbowR": [
-              -0.27634,
-              0.20063,
-              -0.26289
+              -0.31404,
+              0.1664,
+              -0.29535
             ],
             "wristR": [
-              -0.33573,
-              0.33917,
-              -0.07112
+              -0.33908,
+              0.14967,
+              -0.05329
             ],
             "hipR": [
-              -0.07512,
-              0.23777,
-              0.04631
+              -0.08429,
+              0.20205,
+              0.01302
             ],
             "kneeR": [
-              -0.11594,
-              0.18231,
-              0.48195
+              -0.20002,
+              0.22497,
+              0.438
             ],
             "ankleR": [
-              -0.12771,
-              0.07327,
-              0.91454
+              -0.14367,
+              0.1608,
+              0.87602
             ],
             "toeR": [
-              -0.18999,
-              0.1145,
-              1.03052
+              -0.18613,
+              0.2394,
+              0.98113
             ]
           }
         },
         {
           "f": 7,
           "durationMs": 240,
-          "hipY": 0.2281,
+          "hipY": 0.2073,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -80.08,
-          "maxKneeY": 0.2197,
-          "footSpanZ": 0,
-          "elbowL": 111.144,
-          "elbowR": 117.227,
+          "forwardLeanDeg": -86.5,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.9986,
+          "maxKneeY": 0.2224,
+          "footSpanZ": 0.0148,
+          "elbowL": 133.348,
+          "elbowR": 131.409,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.22808,
-              0.00391
+              0.20734,
+              -0.03656
             ],
             "head": [
               0,
-              0.30365,
-              -0.51116
+              0.21285,
+              -0.55432
             ],
             "shoulderL": [
               0.11148,
-              0.27335,
-              -0.39732
+              0.20083,
+              -0.4374
             ],
             "elbowL": [
-              0.33977,
-              0.20875,
-              -0.31918
+              0.30258,
+              0.1662,
+              -0.28031
             ],
             "wristL": [
-              0.33859,
-              0.15105,
-              -0.08218
+              0.31884,
+              0.14967,
+              -0.03749
             ],
             "hipL": [
               0.08429,
-              0.22279,
-              0.05349
+              0.20205,
+              0.01302
             ],
             "kneeL": [
-              0.09762,
-              0.21965,
-              0.49433
+              0.15362,
+              0.2119,
+              0.44848
             ],
             "ankleL": [
-              0.11123,
-              0.1776,
-              0.93841
+              0.15986,
+              0.15979,
+              0.89165
             ],
             "toeL": [
-              0.13213,
-              0.24498,
-              1.05695
+              0.19287,
+              0.24704,
+              0.99327
             ],
             "shoulderR": [
               -0.11148,
-              0.27335,
-              -0.39732
+              0.20083,
+              -0.4374
             ],
             "elbowR": [
-              -0.32596,
-              0.26532,
-              -0.26953
+              -0.31333,
+              0.16643,
+              -0.29433
             ],
             "wristR": [
-              -0.31884,
-              0.33269,
-              -0.03521
+              -0.33859,
+              0.14967,
+              -0.0523
             ],
             "hipR": [
               -0.08429,
-              0.22279,
-              0.05349
+              0.20205,
+              0.01302
             ],
             "kneeR": [
-              -0.09762,
-              0.21965,
-              0.49433
+              -0.19878,
+              0.22243,
+              0.43846
             ],
             "ankleR": [
-              -0.11123,
-              0.1776,
-              0.93841
+              -0.14367,
+              0.15979,
+              0.87686
             ],
             "toeR": [
-              -0.13213,
-              0.24498,
-              1.05695
+              -0.18588,
+              0.23938,
+              0.98133
             ]
           }
         }
@@ -17916,7 +18232,7 @@
       "category": "hit_physics_feedback",
       "sharedMotherClip": true,
       "holdsProp": true,
-      "mocapSource": "mixamo:Getting_Up",
+      "mocapSource": "sagittal_physics:tactical_sagittal_get_up",
       "frameCount": 8,
       "fps": 10,
       "loop": false,
@@ -17931,669 +18247,683 @@
         130
       ],
       "elbowLRangeDeg": [
-        111.14,
-        139.34
+        79.92,
+        156.82
       ],
       "elbowRRangeDeg": [
-        96.12,
-        129.92
+        87.35,
+        156.82
       ],
       "perFrame": [
         {
           "f": 0,
           "durationMs": 125,
-          "hipY": 0.2281,
+          "hipY": 0.2073,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -80.08,
-          "maxKneeY": 0.2197,
-          "footSpanZ": 0,
-          "elbowL": 111.144,
-          "elbowR": 117.227,
+          "forwardLeanDeg": -86.5,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.9986,
+          "maxKneeY": 0.2224,
+          "footSpanZ": 0.0148,
+          "elbowL": 133.348,
+          "elbowR": 131.409,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.22808,
-              0.00391
+              0.20734,
+              -0.03656
             ],
             "head": [
               0,
-              0.30365,
-              -0.51116
+              0.21285,
+              -0.55432
             ],
             "shoulderL": [
               0.11148,
-              0.27335,
-              -0.39732
+              0.20083,
+              -0.4374
             ],
             "elbowL": [
-              0.33977,
-              0.20875,
-              -0.31918
+              0.30258,
+              0.1662,
+              -0.28031
             ],
             "wristL": [
-              0.33859,
-              0.15105,
-              -0.08218
+              0.31884,
+              0.14967,
+              -0.03749
             ],
             "hipL": [
               0.08429,
-              0.22279,
-              0.05349
+              0.20205,
+              0.01302
             ],
             "kneeL": [
-              0.09762,
-              0.21965,
-              0.49433
+              0.15362,
+              0.2119,
+              0.44848
             ],
             "ankleL": [
-              0.11123,
-              0.1776,
-              0.93841
+              0.15986,
+              0.15979,
+              0.89165
             ],
             "toeL": [
-              0.13213,
-              0.24498,
-              1.05695
+              0.19287,
+              0.24704,
+              0.99327
             ],
             "shoulderR": [
               -0.11148,
-              0.27335,
-              -0.39732
+              0.20083,
+              -0.4374
             ],
             "elbowR": [
-              -0.32596,
-              0.26532,
-              -0.26953
+              -0.31333,
+              0.16643,
+              -0.29433
             ],
             "wristR": [
-              -0.31884,
-              0.33269,
-              -0.03521
+              -0.33859,
+              0.14967,
+              -0.0523
             ],
             "hipR": [
               -0.08429,
-              0.22279,
-              0.05349
+              0.20205,
+              0.01302
             ],
             "kneeR": [
-              -0.09762,
-              0.21965,
-              0.49433
+              -0.19878,
+              0.22243,
+              0.43846
             ],
             "ankleR": [
-              -0.11123,
-              0.1776,
-              0.93841
+              -0.14367,
+              0.15979,
+              0.87686
             ],
             "toeR": [
-              -0.13213,
-              0.24498,
-              1.05695
+              -0.18588,
+              0.23938,
+              0.98133
             ]
           }
         },
         {
           "f": 1,
           "durationMs": 95,
-          "hipY": 0.2269,
+          "hipY": 0.1638,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -73.27,
-          "maxKneeY": 0.3125,
-          "footSpanZ": 0.053,
-          "elbowL": 125.229,
-          "elbowR": 125.357,
+          "forwardLeanDeg": -57.78,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.866,
+          "maxKneeY": 0.5303,
+          "footSpanZ": 0.1012,
+          "elbowL": 101.875,
+          "elbowR": 101.875,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.22686,
-              0.00391
+              0.16383,
+              -0.05174
             ],
             "head": [
-              0.00047,
-              0.40949,
-              -0.47965
+              0,
+              0.44183,
+              -0.48731
             ],
             "shoulderL": [
-              0.11041,
-              0.33922,
-              -0.39426
+              0.11148,
+              0.36021,
+              -0.40525
             ],
             "elbowL": [
-              0.31054,
-              0.21369,
-              -0.3131
+              0.32836,
+              0.238,
+              -0.38465
             ],
             "wristL": [
-              0.31643,
-              0.07087,
-              -0.11545
+              0.28922,
+              0.09908,
+              -0.18801
             ],
             "hipL": [
-              0.08311,
-              0.2114,
-              0.05336
+              0.08429,
+              0.14151,
+              -0.00715
             ],
             "kneeL": [
-              0.12773,
-              0.28345,
-              0.48619
+              0.15939,
+              0.50489,
+              0.23127
             ],
             "ankleL": [
-              0.17778,
-              0.198,
-              0.92134
+              0.11939,
+              0.11527,
+              0.44517
             ],
             "toeL": [
-              0.21839,
-              0.2695,
-              1.0321
+              0.14089,
+              0.10381,
+              0.58095
             ],
             "shoulderR": [
-              -0.11272,
-              0.34011,
-              -0.38259
+              -0.11148,
+              0.36021,
+              -0.40525
             ],
             "elbowR": [
-              -0.31492,
-              0.26696,
-              -0.25546
+              -0.32836,
+              0.238,
+              -0.38465
             ],
             "wristR": [
-              -0.32696,
-              0.23884,
-              -0.01346
+              -0.28922,
+              0.09908,
+              -0.18801
             ],
             "hipR": [
-              -0.08481,
-              0.22639,
-              0.05288
+              -0.08429,
+              0.14151,
+              -0.00715
             ],
             "kneeR": [
-              -0.15307,
-              0.31252,
-              0.48003
+              -0.16257,
+              0.53032,
+              0.18579
             ],
             "ankleR": [
-              -0.27001,
-              0.1262,
-              0.86831
+              -0.11939,
+              0.11527,
+              0.34399
             ],
             "toeR": [
-              -0.29821,
-              0.15468,
-              1.00031
+              -0.14059,
+              0.08951,
+              0.47785
             ]
           }
         },
         {
           "f": 2,
           "durationMs": 100,
-          "hipY": 0.3999,
+          "hipY": 0.2598,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -54.06,
-          "maxKneeY": 0.5967,
-          "footSpanZ": 0.0154,
-          "elbowL": 117.96,
-          "elbowR": 124.289,
+          "forwardLeanDeg": -17.39,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.3173,
+          "maxKneeY": 0.608,
+          "footSpanZ": 0.0546,
+          "elbowL": 156.821,
+          "elbowR": 156.821,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.39995,
-              0.00391
+              0.25979,
+              -0.03859
             ],
             "head": [
-              0.23271,
-              0.7104,
-              -0.29347
+              0,
+              0.74864,
+              -0.21006
             ],
             "shoulderL": [
-              0.21619,
-              0.55019,
-              -0.29032
+              0.11148,
+              0.63414,
+              -0.18567
             ],
             "elbowL": [
-              0.2379,
-              0.33069,
-              -0.40754
+              0.2162,
+              0.40921,
+              -0.21459
             ],
             "wristL": [
-              0.22963,
-              0.12766,
-              -0.2726
+              0.26282,
+              0.17532,
+              -0.16341
             ],
             "hipL": [
-              0.07431,
-              0.35089,
-              0.04467
+              0.08429,
+              0.21222,
+              -0.02367
             ],
             "kneeL": [
-              0.18606,
-              0.59672,
-              0.3934
+              0.09866,
+              0.60805,
+              0.17034
             ],
             "ankleL": [
-              0.19903,
-              0.17203,
-              0.5299
+              0.11129,
+              0.1631,
+              0.20235
             ],
             "toeL": [
-              0.22658,
-              0.12471,
-              0.65651
+              0.12393,
+              0.09672,
+              0.32261
             ],
             "shoulderR": [
-              0.08377,
-              0.72407,
-              -0.25334
+              -0.11148,
+              0.63414,
+              -0.18567
             ],
             "elbowR": [
-              -0.08921,
-              0.78986,
-              -0.08557
+              -0.2162,
+              0.40921,
+              -0.21459
             ],
             "wristR": [
-              -0.05407,
-              0.78849,
-              0.1558
+              -0.26282,
+              0.17532,
+              -0.16341
             ],
             "hipR": [
-              -0.08375,
-              0.40878,
-              0.0539
+              -0.08429,
+              0.21222,
+              -0.02367
             ],
             "kneeR": [
-              -0.19846,
-              0.51155,
-              0.46719
+              -0.10313,
+              0.51855,
+              0.29309
             ],
             "ankleR": [
-              -0.33151,
-              0.08821,
-              0.51449
+              -0.14661,
+              0.09886,
+              0.14772
             ],
             "toeR": [
-              -0.38922,
-              0.05087,
-              0.63409
+              -0.16275,
+              0.02421,
+              0.26259
             ]
           }
         },
         {
           "f": 3,
           "durationMs": 110,
-          "hipY": 0.5954,
+          "hipY": 0.7245,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": 13.38,
-          "maxKneeY": 0.5784,
-          "footSpanZ": 0.0475,
-          "elbowL": 133.102,
-          "elbowR": 102.033,
+          "forwardLeanDeg": 23.43,
+          "lateralSideDot": -0.0703,
+          "verticalUpDownDot": -0.3575,
+          "maxKneeY": 0.4806,
+          "footSpanZ": 0.2529,
+          "elbowL": 79.923,
+          "elbowR": 87.353,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.59538,
-              0.00391
+              0.72449,
+              -0.01127
             ],
             "head": [
-              0.26755,
-              0.9909,
-              0.17027
+              0.00216,
+              1.21323,
+              0.17354
             ],
             "shoulderL": [
-              0.25375,
-              0.84628,
-              0.07515
+              0.11342,
+              1.1004,
+              0.13343
             ],
             "elbowL": [
-              0.32425,
-              0.64446,
-              -0.05407
+              0.23724,
+              0.88501,
+              0.10748
             ],
             "wristL": [
-              0.4072,
-              0.42481,
-              0.01205
+              0.22204,
+              0.89648,
+              0.35066
             ],
             "hipL": [
-              0.06189,
-              0.52969,
-              -0.03411
+              0.08437,
+              0.6758,
+              -0.02145
             ],
             "kneeL": [
-              0.25202,
-              0.57844,
-              0.36087
+              0.12141,
+              0.48063,
+              0.37233
             ],
             "ankleL": [
-              0.22015,
-              0.1591,
-              0.21153
+              0.10623,
+              0.10201,
+              0.13659
             ],
             "toeL": [
-              0.24347,
-              0.08836,
-              0.32764
+              0.11887,
+              0.03563,
+              0.25685
             ],
             "shoulderR": [
-              0.10118,
-              0.95714,
-              0.1785
+              -0.10899,
+              1.10771,
+              0.1197
             ],
             "elbowR": [
-              -0.11136,
-              0.84442,
-              0.24574
+              -0.23871,
+              0.92444,
+              0.01022
             ],
             "wristR": [
-              -0.04797,
-              0.73734,
-              0.45553
+              -0.24724,
+              0.81554,
+              0.22831
             ],
             "hipR": [
-              -0.08374,
-              0.56379,
-              0.04367
+              -0.08381,
+              0.67865,
+              -0.03286
             ],
             "kneeR": [
-              -0.11791,
-              0.52298,
-              0.4815
+              -0.13657,
+              0.35147,
+              0.25816
             ],
             "ankleR": [
-              -0.22109,
-              0.15011,
-              0.25906
+              -0.11129,
+              0.1101,
+              -0.11635
             ],
             "toeR": [
-              -0.29761,
-              0.08389,
-              0.35281
+              -0.12858,
+              0.02754,
+              -0.0072
             ]
           }
         },
         {
           "f": 4,
           "durationMs": 90,
-          "hipY": 0.8748,
+          "hipY": 0.7513,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": 25.02,
-          "maxKneeY": 0.4803,
-          "footSpanZ": 0.0741,
-          "elbowL": 136.722,
-          "elbowR": 123.719,
+          "forwardLeanDeg": 27.95,
+          "lateralSideDot": -0.0969,
+          "verticalUpDownDot": -0.4184,
+          "maxKneeY": 0.482,
+          "footSpanZ": 0.2419,
+          "elbowL": 93.629,
+          "elbowR": 100.471,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.87484,
+              0.75132,
               0.00391
             ],
             "head": [
-              0.00571,
-              1.33994,
-              0.24239
+              -0.00156,
+              1.22435,
+              0.22649
             ],
             "shoulderL": [
-              0.09331,
-              1.21981,
-              0.16915
+              0.10998,
+              1.11119,
+              0.18045
             ],
             "elbowL": [
-              0.21864,
-              1.06751,
-              0.01587
+              0.22386,
+              0.89545,
+              0.12672
             ],
             "wristL": [
-              0.31695,
-              0.84463,
-              0.02831
+              0.22788,
+              0.82179,
+              0.35922
             ],
             "hipL": [
-              0.08728,
-              0.83056,
-              0.00027
+              0.08447,
+              0.70259,
+              -0.00515
             ],
             "kneeL": [
-              0.11153,
-              0.48033,
-              0.26725
+              0.11862,
+              0.48199,
+              0.37525
             ],
             "ankleL": [
-              0.09723,
-              0.10964,
-              0.01916
+              0.10623,
+              0.11128,
+              0.1271
             ],
             "toeL": [
-              0.10409,
-              0.03828,
-              0.13702
+              0.11857,
+              0.03994,
+              0.24453
             ],
             "shoulderR": [
-              -0.12306,
-              1.24016,
-              0.18215
+              -0.1114,
+              1.11895,
+              0.16529
             ],
             "elbowR": [
-              -0.24337,
-              1.04987,
-              0.07395
+              -0.22928,
+              0.93625,
+              0.04232
             ],
             "wristR": [
-              -0.32788,
-              0.85623,
-              0.19586
+              -0.25465,
+              0.7719,
+              0.22076
             ],
             "hipR": [
-              -0.0801,
-              0.82308,
-              -0.01838
+              -0.08305,
+              0.70723,
+              -0.02348
             ],
             "kneeR": [
-              -0.11323,
-              0.45142,
-              0.21677
+              -0.13037,
+              0.36085,
+              0.24542
             ],
             "ankleR": [
-              -0.10229,
-              0.09755,
-              -0.05492
+              -0.11129,
+              0.09806,
+              -0.11477
             ],
             "toeR": [
-              -0.11549,
-              0.02561,
-              0.06204
+              -0.12988,
+              0.02468,
+              0.00055
             ]
           }
         },
         {
           "f": 5,
           "durationMs": 90,
-          "hipY": 0.9577,
+          "hipY": 0.8664,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": 15.94,
-          "maxKneeY": 0.5263,
-          "footSpanZ": 0.1161,
-          "elbowL": 135.578,
-          "elbowR": 129.924,
+          "forwardLeanDeg": 19.77,
+          "lateralSideDot": -0.1556,
+          "verticalUpDownDot": -0.3044,
+          "maxKneeY": 0.5077,
+          "footSpanZ": 0.2175,
+          "elbowL": 114.02,
+          "elbowR": 109.533,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.95768,
+              0.86641,
               0.00391
             ],
             "head": [
-              -0.00669,
-              1.46569,
-              0.13245
+              -0.00527,
+              1.36782,
+              0.14978
             ],
             "shoulderL": [
-              0.09762,
-              1.3314,
-              0.10477
+              0.10499,
+              1.24016,
+              0.131
             ],
             "elbowL": [
-              0.21561,
-              1.12748,
-              0.02174
+              0.1977,
+              1.0108,
+              0.09646
             ],
             "wristL": [
-              0.25867,
-              0.90364,
-              0.10856
+              0.17398,
+              0.86396,
+              0.28978
             ],
             "hipL": [
-              0.08561,
-              0.91015,
-              0.00549
+              0.08397,
+              0.81608,
+              0.00673
             ],
             "kneeL": [
-              0.10825,
-              0.52635,
-              0.22162
+              0.11517,
+              0.50773,
+              0.32053
             ],
             "ankleL": [
-              0.10073,
-              0.11823,
-              0.04123
+              0.10623,
+              0.11637,
+              0.10623
             ],
             "toeL": [
-              0.10947,
-              0.04159,
-              0.1556
+              0.11836,
+              0.04172,
+              0.2216
             ],
             "shoulderR": [
-              -0.11888,
-              1.34235,
-              0.09809
+              -0.11278,
+              1.24523,
+              0.11084
             ],
             "elbowR": [
-              -0.20988,
-              1.12903,
-              0.00531
+              -0.21823,
+              1.03474,
+              0.02736
             ],
             "wristR": [
-              -0.27147,
-              0.9224,
-              0.11936
+              -0.23667,
+              0.87459,
+              0.21041
             ],
             "hipR": [
-              -0.08104,
-              0.90811,
-              -0.01989
+              -0.08103,
+              0.82123,
+              -0.02746
             ],
             "kneeR": [
-              -0.10855,
-              0.49226,
-              0.12448
+              -0.12065,
+              0.43329,
+              0.17859
             ],
             "ankleR": [
-              -0.10579,
-              0.09301,
-              -0.07488
+              -0.11129,
+              0.09411,
+              -0.11129
             ],
             "toeR": [
-              -0.12199,
-              0.02321,
-              0.043
+              -0.13086,
+              0.02355,
+              0.00562
             ]
           }
         },
         {
           "f": 6,
           "durationMs": 95,
-          "hipY": 0.9795,
+          "hipY": 0.9569,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": 10.05,
-          "maxKneeY": 0.5301,
-          "footSpanZ": 0.1611,
-          "elbowL": 139.337,
-          "elbowR": 96.124,
+          "forwardLeanDeg": 11.59,
+          "lateralSideDot": -0.2149,
+          "verticalUpDownDot": -0.1863,
+          "maxKneeY": 0.5242,
+          "footSpanZ": 0.1932,
+          "elbowL": 137.806,
+          "elbowR": 95.731,
           "palms": null,
           "jointsM": {
             "hips": [
               0,
-              0.97952,
+              0.95691,
               0.00391
             ],
             "head": [
-              -0.00268,
-              1.49818,
-              0.06445
+              -0.00276,
+              1.4739,
+              0.06979
             ],
             "shoulderL": [
-              0.10182,
-              1.35778,
-              0.07074
+              0.10342,
+              1.33662,
+              0.08096
             ],
             "elbowL": [
-              0.1143,
-              1.18078,
-              0.24656
+              0.11171,
+              1.17429,
+              0.27063
             ],
             "wristL": [
-              0.04393,
-              1.14376,
-              0.47716
+              0.03804,
+              1.16386,
+              0.50293
             ],
             "hipL": [
-              0.08325,
-              0.92995,
-              0.01817
+              0.08249,
+              0.90621,
+              0.01863
             ],
             "kneeL": [
-              0.10645,
-              0.53013,
-              0.20292
+              0.10884,
+              0.52425,
+              0.23759
             ],
             "ankleL": [
-              0.10448,
-              0.10575,
-              0.06486
+              0.10623,
+              0.10475,
+              0.08537
             ],
             "toeL": [
-              0.11568,
-              0.0331,
-              0.18158
+              0.11857,
+              0.03342,
+              0.20279
             ],
             "shoulderR": [
-              -0.11001,
-              1.36431,
-              0.05314
+              -0.109,
+              1.34031,
+              0.05682
             ],
             "elbowR": [
-              -0.19513,
-              1.14305,
-              0.13183
+              -0.18968,
+              1.12446,
+              0.15323
             ],
             "wristR": [
-              -0.11474,
-              1.16431,
-              0.36115
+              -0.10195,
+              1.16362,
+              0.37744
             ],
             "hipR": [
-              -0.07898,
-              0.93099,
-              -0.02769
+              -0.07853,
+              0.91006,
+              -0.03116
             ],
             "kneeR": [
-              -0.10683,
-              0.50282,
-              0.07441
+              -0.11065,
+              0.4888,
+              0.0955
             ],
             "ankleR": [
-              -0.10954,
-              0.09048,
-              -0.09626
+              -0.11129,
+              0.09153,
+              -0.10781
             ],
             "toeR": [
-              -0.129,
-              0.02301,
-              0.02248
+              -0.13184,
+              0.02384,
+              0.01061
             ]
           }
         },
@@ -18603,6 +18933,8 @@
           "hipY": 0.994,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.89,
+          "lateralSideDot": -0.2417,
+          "verticalUpDownDot": -0.1319,
           "maxKneeY": 0.5282,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -18728,6 +19060,8 @@
           "hipY": 1.0266,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -7.35,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.1736,
           "maxKneeY": 0.6761,
           "footSpanZ": 0.1012,
           "elbowL": 73.92,
@@ -18822,6 +19156,8 @@
           "hipY": 1.0266,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -3.99,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.0968,
           "maxKneeY": 0.6062,
           "footSpanZ": 0.0562,
           "elbowL": 75.928,
@@ -18916,6 +19252,8 @@
           "hipY": 0.9266,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 15.06,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.2166,
           "maxKneeY": 0.5195,
           "footSpanZ": 0.1681,
           "elbowL": 88.296,
@@ -19010,6 +19348,8 @@
           "hipY": 0.8731,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 23.91,
+          "lateralSideDot": -0.0031,
+          "verticalUpDownDot": -0.3429,
           "maxKneeY": 0.5226,
           "footSpanZ": 0.2659,
           "elbowL": 94.469,
@@ -19104,6 +19444,8 @@
           "hipY": 0.8982,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 19.77,
+          "lateralSideDot": -0.0645,
+          "verticalUpDownDot": -0.285,
           "maxKneeY": 0.5323,
           "footSpanZ": 0.264,
           "elbowL": 91.549,
@@ -19198,6 +19540,8 @@
           "hipY": 0.9609,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 9.56,
+          "lateralSideDot": -0.1487,
+          "verticalUpDownDot": -0.1385,
           "maxKneeY": 0.5315,
           "footSpanZ": 0.2139,
           "elbowL": 129.896,
@@ -19292,6 +19636,8 @@
           "hipY": 0.994,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.89,
+          "lateralSideDot": -0.2417,
+          "verticalUpDownDot": -0.1319,
           "maxKneeY": 0.5282,
           "footSpanZ": 0.1821,
           "elbowL": 136,
@@ -19389,7 +19735,7 @@
       "category": "hit_physics_feedback",
       "sharedMotherClip": true,
       "holdsProp": true,
-      "mocapSource": "mixamo:Falling_Back_Death",
+      "mocapSource": "sagittal_physics:prone_exhaustion_collapse",
       "frameCount": 8,
       "fps": 9,
       "loop": false,
@@ -19404,763 +19750,779 @@
         300
       ],
       "elbowLRangeDeg": [
-        82.87,
-        159.5
+        81.46,
+        157
       ],
       "elbowRRangeDeg": [
-        71.45,
-        158.17
+        98.1,
+        157
       ],
       "perFrame": [
         {
           "f": 0,
           "durationMs": 85,
-          "hipY": 0.8744,
+          "hipY": 0.9496,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": 10.93,
-          "maxKneeY": 0.5496,
-          "footSpanZ": 0.8654,
-          "elbowL": 111.362,
-          "elbowR": 116.203,
+          "forwardLeanDeg": 21.22,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.3256,
+          "maxKneeY": 0.5232,
+          "footSpanZ": 0.1315,
+          "elbowL": 156.424,
+          "elbowR": 156.805,
           "palms": null,
           "jointsM": {
             "hips": [
-              0.01332,
-              0.8744,
-              0.00391
+              0,
+              0.94962,
+              -0.01633
             ],
             "head": [
-              -0.08434,
-              1.37599,
-              0.09868
+              0,
+              1.43383,
+              0.16953
             ],
             "shoulderL": [
-              0.00706,
-              1.24893,
-              0.15354
+              0.11148,
+              1.33411,
+              0.10899
             ],
             "elbowL": [
-              0.06404,
-              1.03429,
-              0.26791
+              0.1925,
+              1.0991,
+              0.13353
             ],
             "wristL": [
-              -0.13353,
-              0.9314,
-              0.3673
+              0.23101,
+              0.88659,
+              0.24691
             ],
             "hipL": [
-              0.06961,
-              0.82398,
-              0.0662
+              0.08429,
+              0.9016,
+              -0.02973
             ],
             "kneeL": [
-              0.0408,
-              0.54964,
-              0.41034
+              0.10737,
+              0.52321,
+              0.19569
             ],
             "ankleL": [
-              0.12123,
-              0.11135,
-              0.43477
+              0.1032,
+              0.0995,
+              0.05565
             ],
             "toeL": [
-              0.07963,
-              0.04496,
-              0.54832
+              0.11374,
+              0.03312,
+              0.17611
             ],
             "shoulderR": [
-              -0.09751,
-              1.26992,
-              -0.03505
+              -0.11148,
+              1.33411,
+              0.10899
             ],
             "elbowR": [
-              -0.10226,
-              1.08699,
-              -0.20508
+              -0.19474,
+              1.099,
+              0.12271
             ],
             "wristR": [
-              -0.29782,
-              0.94126,
-              -0.20106
+              -0.23641,
+              0.88151,
+              0.22499
             ],
             "hipR": [
-              -0.02556,
-              0.82771,
-              -0.0729
+              -0.08429,
+              0.9016,
+              -0.02973
             ],
             "kneeR": [
-              -0.26545,
-              0.48546,
-              -0.21377
+              -0.11113,
+              0.4931,
+              0.13439
             ],
             "ankleR": [
-              -0.13243,
-              0.11882,
-              -0.43065
+              -0.10623,
+              0.0995,
+              -0.07588
             ],
             "toeR": [
-              -0.2504,
-              0.04782,
-              -0.43903
+              -0.11836,
+              0.02485,
+              0.03949
             ]
           }
         },
         {
           "f": 1,
           "durationMs": 80,
-          "hipY": 0.8379,
+          "hipY": 0.6132,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -32.54,
-          "maxKneeY": 0.5876,
-          "footSpanZ": 0.5976,
-          "elbowL": 95.776,
-          "elbowR": 158.174,
+          "forwardLeanDeg": 28.62,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.4384,
+          "maxKneeY": 0.3847,
+          "footSpanZ": 0.1012,
+          "elbowL": 157,
+          "elbowR": 157,
           "palms": null,
           "jointsM": {
             "hips": [
-              -0.01364,
-              0.83787,
-              0.00391
+              0,
+              0.61324,
+              -0.05174
             ],
             "head": [
-              -0.11664,
-              1.19156,
-              -0.34086
+              0,
+              1.06665,
+              0.20038
             ],
             "shoulderL": [
-              0.01136,
-              1.12998,
-              -0.29295
+              0.11148,
+              0.97763,
+              0.12498
             ],
             "elbowL": [
-              0.18415,
-              1.22837,
-              -0.14176
+              0.1936,
+              0.74276,
+              0.14708
             ],
             "wristL": [
-              0.02587,
-              1.3284,
-              0.01458
+              0.22221,
+              0.52369,
+              0.25047
             ],
             "hipL": [
-              0.07118,
-              0.78909,
-              -0.00025
+              0.08429,
+              0.56656,
+              -0.06928
             ],
             "kneeL": [
-              0.15178,
-              0.5876,
-              0.38372
+              0.12685,
+              0.38474,
+              0.3303
             ],
             "ankleL": [
-              0.14197,
-              0.14238,
-              0.41278
+              0.10724,
+              0.13714,
+              -0.04047
             ],
             "toeL": [
-              0.14929,
-              0.11196,
-              0.54714
+              0.11635,
+              0.04707,
+              0.06362
             ],
             "shoulderR": [
-              -0.1818,
-              1.13626,
-              -0.18505
+              -0.11148,
+              0.97763,
+              0.12498
             ],
             "elbowR": [
-              -0.30241,
-              0.97933,
-              -0.03267
+              -0.19552,
+              0.74298,
+              0.14145
             ],
             "wristR": [
-              -0.37893,
-              0.88163,
-              0.17732
+              -0.22624,
+              0.52186,
+              0.23974
             ],
             "hipR": [
-              -0.0899,
-              0.79611,
-              0.04899
+              -0.08429,
+              0.56656,
+              -0.06928
             ],
             "kneeR": [
-              -0.08391,
-              0.38266,
-              0.20246
+              -0.13241,
+              0.29519,
+              0.27506
             ],
             "ankleR": [
-              -0.14403,
-              0.16927,
-              -0.18485
+              -0.10927,
+              0.13714,
+              -0.14164
             ],
             "toeR": [
-              -0.16921,
-              0.06036,
-              -0.10402
+              -0.11877,
+              0.0334,
+              -0.05121
             ]
           }
         },
         {
           "f": 2,
           "durationMs": 85,
-          "hipY": 0.4655,
+          "hipY": 0.3541,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -31.39,
-          "maxKneeY": 0.5627,
-          "footSpanZ": 0.4371,
-          "elbowL": 82.868,
-          "elbowR": 156.45,
+          "forwardLeanDeg": 32.22,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.5,
+          "maxKneeY": 0.0714,
+          "footSpanZ": 0.0202,
+          "elbowL": 157,
+          "elbowR": 157,
           "palms": null,
           "jointsM": {
             "hips": [
-              -0.14,
-              0.46551,
-              0.00391
+              0,
+              0.35411,
+              -0.09221
             ],
             "head": [
-              -0.18491,
-              0.92018,
-              -0.23199
+              0,
+              0.79601,
+              0.18094
             ],
             "shoulderL": [
-              -0.12959,
-              0.78042,
-              -0.29456
+              0.11148,
+              0.70762,
+              0.10417
             ],
             "elbowL": [
-              0.03188,
-              0.68597,
-              -0.4601
+              0.20812,
+              0.47943,
+              0.13556
             ],
             "wristL": [
-              0.17589,
-              0.86365,
-              -0.37532
+              0.24125,
+              0.26226,
+              0.24157
             ],
             "hipL": [
-              -0.0891,
-              0.38607,
-              -0.02235
+              0.08429,
+              0.30953,
+              -0.11453
             ],
             "kneeL": [
-              0.15526,
-              0.27413,
-              0.32735
+              0.13526,
+              0.07142,
+              0.25321
             ],
             "ankleL": [
-              0.24983,
-              0.12214,
-              0.73614
+              0.11129,
+              0.05868,
+              -0.19223
             ],
             "toeL": [
-              0.37197,
-              0.15003,
-              0.79388
+              0.09693,
+              0.04609,
+              -0.32885
             ],
             "shoulderR": [
-              -0.22237,
-              0.84052,
-              -0.10269
+              -0.11148,
+              0.70762,
+              0.10417
             ],
             "elbowR": [
-              -0.27131,
-              0.95875,
-              0.11184
+              -0.2107,
+              0.47989,
+              0.13046
             ],
             "wristR": [
-              -0.21958,
-              1.07542,
-              0.31971
+              -0.24687,
+              0.26109,
+              0.23204
             ],
             "hipR": [
-              -0.19241,
-              0.46275,
-              0.08659
+              -0.08429,
+              0.30953,
+              -0.11453
             ],
             "kneeR": [
-              0.05004,
-              0.56266,
-              0.44121
+              -0.13963,
+              0.04335,
+              0.23277
             ],
             "ankleR": [
-              -0.10513,
-              0.16914,
-              0.29902
+              -0.11332,
+              0.05868,
+              -0.21247
             ],
             "toeR": [
-              -0.09783,
-              0.10362,
-              0.42019
+              -0.09892,
+              0.05089,
+              -0.34944
             ]
           }
         },
         {
           "f": 3,
           "durationMs": 115,
-          "hipY": 0.2468,
+          "hipY": 0.3515,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -87.17,
-          "maxKneeY": 0.7234,
-          "footSpanZ": 0.4103,
-          "elbowL": 128.618,
-          "elbowR": 72.282,
+          "forwardLeanDeg": 61.62,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.866,
+          "maxKneeY": 0.0387,
+          "footSpanZ": 0.0192,
+          "elbowL": 137.738,
+          "elbowR": 128.672,
           "palms": null,
           "jointsM": {
             "hips": [
-              -0.14,
-              0.24685,
-              0.00391
+              0,
+              0.35151,
+              -0.04162
             ],
             "head": [
-              -0.24868,
-              0.29637,
-              -0.48794
+              0,
+              0.62018,
+              0.40482
             ],
             "shoulderL": [
-              -0.13804,
-              0.19847,
-              -0.42612
+              0.11148,
+              0.56614,
+              0.29948
             ],
             "elbowL": [
-              0.11035,
-              0.17203,
-              -0.42442
+              0.29202,
+              0.39716,
+              0.33482
             ],
             "wristL": [
-              0.27998,
-              0.33192,
-              -0.35262
+              0.31884,
+              0.18254,
+              0.4476
             ],
             "hipL": [
-              -0.05594,
-              0.21698,
-              0.04431
+              0.08429,
+              0.32627,
+              -0.08463
             ],
             "kneeL": [
-              0.15226,
-              0.47109,
-              0.33861
+              0.31354,
+              0.03061,
+              -0.3182
             ],
             "ankleL": [
-              0.2383,
-              0.71543,
-              0.702
+              0.12748,
+              0.19266,
+              -0.69006
             ],
             "toeL": [
-              0.32031,
-              0.82384,
-              0.72548
+              0.10416,
+              0.16108,
+              -0.8223
             ],
             "shoulderR": [
-              -0.30521,
-              0.30434,
-              -0.33767
+              -0.11148,
+              0.56614,
+              0.29948
             ],
             "elbowR": [
-              -0.2938,
-              0.31662,
-              -0.08844
+              -0.30481,
+              0.40799,
+              0.29629
             ],
             "wristR": [
-              -0.08722,
-              0.4114,
-              -0.17697
+              -0.31884,
+              0.18254,
+              0.38835
             ],
             "hipR": [
-              -0.20562,
-              0.2929,
-              0.06016
+              -0.08429,
+              0.32627,
+              -0.08463
             ],
             "kneeR": [
-              -0.12277,
-              0.72337,
-              0.10871
+              -0.33637,
+              0.0387,
+              -0.30438
             ],
             "ankleR": [
-              -0.08739,
-              1.12888,
-              0.29167
+              -0.13355,
+              0.19266,
+              -0.67088
             ],
             "toeR": [
-              -0.05666,
-              1.24325,
-              0.22093
+              -0.10588,
+              0.15641,
+              -0.80107
             ]
           }
         },
         {
           "f": 4,
           "durationMs": 105,
-          "hipY": 0.221,
+          "hipY": 0.1593,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -85.02,
-          "maxKneeY": 0.5869,
-          "footSpanZ": 0.3551,
-          "elbowL": 159.5,
-          "elbowR": 74.906,
+          "forwardLeanDeg": 85.8,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.9969,
+          "maxKneeY": 0.0874,
+          "footSpanZ": 0.0114,
+          "elbowL": 81.461,
+          "elbowR": 98.103,
           "palms": null,
           "jointsM": {
             "hips": [
-              -0.14,
-              0.22104,
-              0.00391
+              0,
+              0.15933,
+              0.02414
             ],
             "head": [
-              -0.30711,
-              0.19158,
-              -0.4862
+              0,
+              0.23223,
+              0.53718
             ],
             "shoulderL": [
-              -0.16696,
-              0.19463,
-              -0.40142
+              0.11148,
+              0.22086,
+              0.41947
             ],
             "elbowL": [
-              0.07594,
-              0.13838,
-              -0.38628
+              0.35595,
+              0.1798,
+              0.38875
             ],
             "wristL": [
-              0.31775,
-              0.16976,
-              -0.3797
+              0.33365,
+              0.0966,
+              0.61696
             ],
             "hipL": [
-              -0.04375,
-              0.22312,
-              0.02188
+              0.08429,
+              0.15898,
+              -0.02572
             ],
             "kneeL": [
-              0.26674,
-              0.4279,
-              0.25892
+              0.19134,
+              0.08737,
+              -0.44755
             ],
             "ankleL": [
-              0.59573,
-              0.58001,
-              0.51928
+              0.13962,
+              0.10874,
+              -0.8903
             ],
             "toeL": [
-              0.68823,
-              0.67962,
-              0.49581
+              0.10877,
+              0.09376,
+              -1.02392
             ],
             "shoulderR": [
-              -0.38049,
-              0.16697,
-              -0.34699
+              -0.11148,
+              0.22086,
+              0.41947
             ],
             "elbowR": [
-              -0.39595,
-              0.20148,
-              -0.10008
+              -0.3512,
+              0.16589,
+              0.37579
             ],
             "wristR": [
-              -0.25254,
-              0.38164,
-              -0.18054
+              -0.32872,
+              0.0966,
+              0.14299
             ],
             "hipR": [
-              -0.20221,
-              0.22807,
-              0.07922
+              -0.08429,
+              0.15898,
+              -0.02572
             ],
             "kneeR": [
-              -0.27204,
-              0.58693,
-              -0.16751
+              -0.21976,
+              0.08573,
+              -0.43901
             ],
             "ankleR": [
-              -0.48858,
-              0.79256,
-              0.16413
+              -0.14771,
+              0.10672,
+              -0.87893
             ],
             "toeR": [
-              -0.56906,
-              0.90424,
-              0.17313
+              -0.10999,
+              0.08934,
+              -1.01047
             ]
           }
         },
         {
           "f": 5,
           "durationMs": 105,
-          "hipY": 0.2206,
+          "hipY": 0.1678,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -88.05,
-          "maxKneeY": 0.5068,
-          "footSpanZ": 0.1489,
-          "elbowL": 159.5,
-          "elbowR": 75.941,
+          "forwardLeanDeg": 87.43,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.999,
+          "maxKneeY": 0.1201,
+          "footSpanZ": 0.0123,
+          "elbowL": 83.564,
+          "elbowR": 127.388,
           "palms": null,
           "jointsM": {
             "hips": [
-              -0.14,
-              0.22055,
-              0.00391
+              0,
+              0.16778,
+              0.04033
             ],
             "head": [
-              -0.29736,
-              0.16761,
-              -0.48314
+              0,
+              0.22925,
+              0.55369
             ],
             "shoulderL": [
-              -0.15831,
-              0.2002,
-              -0.39678
+              0.11148,
+              0.21978,
+              0.43589
             ],
             "elbowL": [
-              0.08434,
-              0.14118,
-              -0.39117
+              0.35671,
+              0.17761,
+              0.41391
             ],
             "wristL": [
-              0.32656,
-              0.16993,
-              -0.39243
+              0.33859,
+              0.11214,
+              0.64819
             ],
             "hipL": [
-              -0.04529,
-              0.21432,
-              0.02804
+              0.08429,
+              0.17021,
+              -0.00947
             ],
             "kneeL": [
-              0.31377,
-              0.25525,
-              0.28088
+              0.16757,
+              0.12012,
+              -0.43968
             ],
             "ankleL": [
-              0.67442,
-              0.18943,
-              0.53536
+              0.14468,
+              0.12124,
+              -0.88537
             ],
             "toeL": [
-              0.79352,
-              0.25899,
-              0.53751
+              0.11136,
+              0.11346,
+              -1.019
             ],
             "shoulderR": [
-              -0.37565,
-              0.19709,
-              -0.34905
+              -0.11148,
+              0.21978,
+              0.43589
             ],
             "elbowR": [
-              -0.39968,
-              0.19999,
-              -0.10044
+              -0.31543,
+              0.16088,
+              0.30423
             ],
             "wristR": [
-              -0.26995,
-              0.40057,
-              -0.14977
+              -0.32872,
+              0.11214,
+              0.0656
             ],
             "hipR": [
-              -0.20731,
-              0.21255,
-              0.0746
+              -0.08429,
+              0.17021,
+              -0.00947
             ],
             "kneeR": [
-              -0.22946,
-              0.50683,
-              0.40237
+              -0.20586,
+              0.11428,
+              -0.42973
             ],
             "ankleR": [
-              -0.36834,
-              0.18999,
-              0.68429
+              -0.1548,
+              0.12124,
+              -0.87302
             ],
             "toeR": [
-              -0.40135,
-              0.12237,
-              0.79991
+              -0.11235,
+              0.10865,
+              -1.00367
             ]
           }
         },
         {
           "f": 6,
           "durationMs": 145,
-          "hipY": 0.209,
+          "hipY": 0.1681,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -86.01,
-          "maxKneeY": 0.4966,
-          "footSpanZ": 0.144,
-          "elbowL": 159.5,
-          "elbowR": 71.447,
+          "forwardLeanDeg": 87.49,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.999,
+          "maxKneeY": 0.1242,
+          "footSpanZ": 0.0124,
+          "elbowL": 84.45,
+          "elbowR": 134.187,
           "palms": null,
           "jointsM": {
             "hips": [
-              -0.14,
-              0.20898,
-              0.00391
+              0,
+              0.1681,
+              0.04336
             ],
             "head": [
-              -0.30565,
-              0.18728,
-              -0.48689
+              0,
+              0.22964,
+              0.55654
             ],
             "shoulderL": [
-              -0.16452,
-              0.20514,
-              -0.39966
+              0.11148,
+              0.21996,
+              0.43876
             ],
             "elbowL": [
-              0.07677,
-              0.14108,
-              -0.39096
+              0.35692,
+              0.17699,
+              0.4212
             ],
             "wristL": [
-              0.31956,
-              0.16429,
-              -0.39375
+              0.33859,
+              0.11347,
+              0.65599
             ],
             "hipL": [
-              -0.04545,
-              0.19377,
-              0.0244
+              0.08429,
+              0.17079,
+              -0.00642
             ],
             "kneeL": [
-              0.313,
-              0.23133,
-              0.27862
+              0.16261,
+              0.12424,
+              -0.43796
             ],
             "ankleL": [
-              0.66859,
-              0.17618,
-              0.54258
+              0.1467,
+              0.12156,
+              -0.88394
             ],
             "toeL": [
-              0.78642,
-              0.24752,
-              0.55007
+              0.11338,
+              0.11377,
+              -1.01758
             ],
             "shoulderR": [
-              -0.37759,
-              0.20781,
-              -0.33971
+              -0.11148,
+              0.21996,
+              0.43876
             ],
             "elbowR": [
-              -0.42518,
-              0.1938,
-              -0.0949
+              -0.30469,
+              0.16161,
+              0.29157
             ],
             "wristR": [
-              -0.26626,
-              0.37491,
-              -0.13283
+              -0.32872,
+              0.11347,
+              0.05366
             ],
             "hipR": [
-              -0.2046,
-              0.21026,
-              0.07751
+              -0.08429,
+              0.17079,
+              -0.00642
             ],
             "kneeR": [
-              -0.23509,
-              0.49664,
-              0.41155
+              -0.20325,
+              0.11726,
+              -0.42774
             ],
             "ankleR": [
-              -0.38163,
-              0.17721,
-              0.68659
+              -0.15682,
+              0.12156,
+              -0.87157
             ],
             "toeR": [
-              -0.41238,
-              0.1107,
-              0.80347
+              -0.11437,
+              0.10897,
+              -1.00222
             ]
           }
         },
         {
           "f": 7,
           "durationMs": 300,
-          "hipY": 0.2098,
+          "hipY": 0.1681,
           "bakedAirLiftMm": 0,
-          "forwardLeanDeg": -86.15,
-          "maxKneeY": 0.4998,
-          "footSpanZ": 0.1499,
-          "elbowL": 159.5,
-          "elbowR": 74.711,
+          "forwardLeanDeg": 87.49,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.999,
+          "maxKneeY": 0.1242,
+          "footSpanZ": 0.0124,
+          "elbowL": 84.45,
+          "elbowR": 134.187,
           "palms": null,
           "jointsM": {
             "hips": [
-              -0.14,
-              0.20979,
-              0.00391
+              0,
+              0.1681,
+              0.04438
             ],
             "head": [
-              -0.30505,
-              0.18319,
-              -0.48638
+              0,
+              0.22964,
+              0.55755
             ],
             "shoulderL": [
-              -0.16428,
-              0.20316,
-              -0.40237
+              0.11148,
+              0.21996,
+              0.43977
             ],
             "elbowL": [
-              0.07868,
-              0.14621,
-              -0.39125
+              0.35692,
+              0.17699,
+              0.42221
             ],
             "wristL": [
-              0.32071,
-              0.17446,
-              -0.40225
+              0.33859,
+              0.11347,
+              0.657
             ],
             "hipL": [
-              -0.04514,
-              0.19522,
-              0.02342
+              0.08429,
+              0.17079,
+              -0.00541
             ],
             "kneeL": [
-              0.31469,
-              0.21184,
-              0.27792
+              0.16261,
+              0.12424,
+              -0.43695
             ],
             "ankleL": [
-              0.67903,
-              0.15922,
-              0.53021
+              0.1467,
+              0.12156,
+              -0.88293
             ],
             "toeL": [
-              0.79741,
-              0.22997,
-              0.52694
+              0.11338,
+              0.11377,
+              -1.01657
             ],
             "shoulderR": [
-              -0.37758,
-              0.20911,
-              -0.34071
+              -0.11148,
+              0.21996,
+              0.43977
             ],
             "elbowR": [
-              -0.41638,
-              0.19502,
-              -0.09436
+              -0.30469,
+              0.16161,
+              0.29258
             ],
             "wristR": [
-              -0.25195,
-              0.37281,
-              -0.1235
+              -0.32872,
+              0.11347,
+              0.05467
             ],
             "hipR": [
-              -0.20388,
-              0.21035,
-              0.07814
+              -0.08429,
+              0.17079,
+              -0.00541
             ],
             "kneeR": [
-              -0.22499,
-              0.49975,
-              0.4103
+              -0.20325,
+              0.11726,
+              -0.42673
             ],
             "ankleR": [
-              -0.37412,
-              0.17707,
-              0.68011
+              -0.15682,
+              0.12156,
+              -0.87056
             ],
             "toeR": [
-              -0.40554,
-              0.11069,
-              0.79688
+              -0.11437,
+              0.10897,
+              -1.00121
             ]
           }
         }
@@ -20201,6 +20563,8 @@
           "hipY": 1.0272,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 0.19,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0,
           "maxKneeY": 0.537,
           "footSpanZ": 0,
           "elbowL": 77.703,
@@ -20295,6 +20659,8 @@
           "hipY": 1.0076,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 9.42,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.1392,
           "maxKneeY": 0.5425,
           "footSpanZ": 0.2024,
           "elbowL": 77.563,
@@ -20389,6 +20755,8 @@
           "hipY": 0.9948,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 16.16,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.2395,
           "maxKneeY": 0.5519,
           "footSpanZ": 0.3505,
           "elbowL": 99.046,
@@ -20483,6 +20851,8 @@
           "hipY": 0.9901,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 18.63,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.2756,
           "maxKneeY": 0.5553,
           "footSpanZ": 0.4047,
           "elbowL": 111.883,
@@ -20577,6 +20947,8 @@
           "hipY": 0.9948,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 16.16,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.2395,
           "maxKneeY": 0.5519,
           "footSpanZ": 0.3505,
           "elbowL": 99.046,
@@ -20671,6 +21043,8 @@
           "hipY": 1.0076,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 9.42,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.1392,
           "maxKneeY": 0.5425,
           "footSpanZ": 0.2024,
           "elbowL": 77.563,
@@ -20765,6 +21139,8 @@
           "hipY": 1.0272,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 0.19,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0,
           "maxKneeY": 0.537,
           "footSpanZ": 0,
           "elbowL": 77.703,
@@ -20890,6 +21266,8 @@
           "hipY": 1.0006,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 6.04,
+          "lateralSideDot": -0.3265,
+          "verticalUpDownDot": -0.0717,
           "maxKneeY": 0.5373,
           "footSpanZ": 0.2133,
           "elbowL": 82.174,
@@ -20984,6 +21362,8 @@
           "hipY": 1.0089,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 10.67,
+          "lateralSideDot": 0.1132,
+          "verticalUpDownDot": -0.1357,
           "maxKneeY": 0.546,
           "footSpanZ": 0.0185,
           "elbowL": 82.174,
@@ -21078,6 +21458,8 @@
           "hipY": 1.0146,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 10.76,
+          "lateralSideDot": 0.2104,
+          "verticalUpDownDot": -0.1479,
           "maxKneeY": 0.5396,
           "footSpanZ": 0.0051,
           "elbowL": 82.174,
@@ -21172,6 +21554,8 @@
           "hipY": 1.0006,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 23.91,
+          "lateralSideDot": 0.6554,
+          "verticalUpDownDot": -0.3184,
           "maxKneeY": 0.5606,
           "footSpanZ": 0.1947,
           "elbowL": 82.174,
@@ -21266,6 +21650,8 @@
           "hipY": 0.9352,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 17.13,
+          "lateralSideDot": -0.1945,
+          "verticalUpDownDot": -0.2837,
           "maxKneeY": 0.5493,
           "footSpanZ": 0.7135,
           "elbowL": 82.174,
@@ -21360,6 +21746,8 @@
           "hipY": 0.9739,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -7.04,
+          "lateralSideDot": 0.9436,
+          "verticalUpDownDot": -0.2955,
           "maxKneeY": 0.5491,
           "footSpanZ": 0.4267,
           "elbowL": 82.174,
@@ -21454,6 +21842,8 @@
           "hipY": 0.9786,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 1.94,
+          "lateralSideDot": 0.8566,
+          "verticalUpDownDot": -0.2317,
           "maxKneeY": 0.5562,
           "footSpanZ": 0.4681,
           "elbowL": 82.174,
@@ -21580,6 +21970,8 @@
           "hipY": 1.0273,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 0.19,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0,
           "maxKneeY": 0.5371,
           "footSpanZ": 0,
           "elbowL": 91.597,
@@ -21674,6 +22066,8 @@
           "hipY": 0.9067,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 15.32,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.2326,
           "maxKneeY": 0.5042,
           "footSpanZ": 0.1317,
           "elbowL": 82.167,
@@ -21768,6 +22162,8 @@
           "hipY": 0.8116,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 27.44,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.4105,
           "maxKneeY": 0.497,
           "footSpanZ": 0.2373,
           "elbowL": 76.572,
@@ -21862,6 +22258,8 @@
           "hipY": 0.7585,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 34.17,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.5034,
           "maxKneeY": 0.4993,
           "footSpanZ": 0.2959,
           "elbowL": 74.231,
@@ -21956,6 +22354,8 @@
           "hipY": 0.7585,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 34.17,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.5034,
           "maxKneeY": 0.4993,
           "footSpanZ": 0.2959,
           "elbowL": 74.231,
@@ -22050,6 +22450,8 @@
           "hipY": 0.8116,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 27.44,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.4105,
           "maxKneeY": 0.497,
           "footSpanZ": 0.2373,
           "elbowL": 76.572,
@@ -22144,6 +22546,8 @@
           "hipY": 0.9067,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 15.32,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.2326,
           "maxKneeY": 0.5042,
           "footSpanZ": 0.1317,
           "elbowL": 82.167,
@@ -22238,6 +22642,8 @@
           "hipY": 1.0273,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 0.19,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0,
           "maxKneeY": 0.5371,
           "footSpanZ": 0,
           "elbowL": 91.597,
@@ -22363,6 +22769,8 @@
           "hipY": 1.0272,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 0.19,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0,
           "maxKneeY": 0.537,
           "footSpanZ": 0,
           "elbowL": 82.406,
@@ -22457,6 +22865,8 @@
           "hipY": 0.9897,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 9.82,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.1435,
           "maxKneeY": 0.5322,
           "footSpanZ": 0.1315,
           "elbowL": 83.722,
@@ -22551,6 +22961,8 @@
           "hipY": 0.9639,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 16.86,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.2468,
           "maxKneeY": 0.5361,
           "footSpanZ": 0.2278,
           "elbowL": 96.651,
@@ -22645,6 +23057,8 @@
           "hipY": 0.9545,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 19.44,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.284,
           "maxKneeY": 0.5382,
           "footSpanZ": 0.2631,
           "elbowL": 104.022,
@@ -22739,6 +23153,8 @@
           "hipY": 0.9639,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 16.86,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.2468,
           "maxKneeY": 0.5361,
           "footSpanZ": 0.2278,
           "elbowL": 96.651,
@@ -22833,6 +23249,8 @@
           "hipY": 0.9897,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 9.82,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": -0.1435,
           "maxKneeY": 0.5322,
           "footSpanZ": 0.1315,
           "elbowL": 83.722,
@@ -22927,6 +23345,8 @@
           "hipY": 1.0272,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 0.19,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0,
           "maxKneeY": 0.537,
           "footSpanZ": 0,
           "elbowL": 82.406,
@@ -23052,6 +23472,8 @@
           "hipY": 1.0127,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.36,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0769,
           "maxKneeY": 0.5309,
           "footSpanZ": 0.0405,
           "elbowL": 154.183,
@@ -23146,6 +23568,8 @@
           "hipY": 1.0004,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.97,
+          "lateralSideDot": -0.0483,
+          "verticalUpDownDot": -0.1114,
           "maxKneeY": 0.5324,
           "footSpanZ": 0.0374,
           "elbowL": 149.608,
@@ -23240,6 +23664,8 @@
           "hipY": 0.9429,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 9.85,
+          "lateralSideDot": -0.0388,
+          "verticalUpDownDot": -0.121,
           "maxKneeY": 0.5354,
           "footSpanZ": 0.029,
           "elbowL": 137.771,
@@ -23334,6 +23760,8 @@
           "hipY": 0.8178,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 9.55,
+          "lateralSideDot": -0.0262,
+          "verticalUpDownDot": -0.1037,
           "maxKneeY": 0.5357,
           "footSpanZ": 0.0174,
           "elbowL": 122.003,
@@ -23428,6 +23856,8 @@
           "hipY": 0.6545,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 7.08,
+          "lateralSideDot": -0.0136,
+          "verticalUpDownDot": -0.0632,
           "maxKneeY": 0.5329,
           "footSpanZ": 0.0074,
           "elbowL": 106.059,
@@ -23522,6 +23952,8 @@
           "hipY": 0.5192,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.07,
+          "lateralSideDot": -0.0039,
+          "verticalUpDownDot": -0.0089,
           "maxKneeY": 0.5298,
           "footSpanZ": 0.0017,
           "elbowL": 93.737,
@@ -23616,6 +24048,8 @@
           "hipY": 0.4659,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -1.39,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.0436,
           "maxKneeY": 0.5286,
           "footSpanZ": 0,
           "elbowL": 88.8,
@@ -23740,6 +24174,8 @@
           "hipY": 0.4659,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -1.39,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.0436,
           "maxKneeY": 0.5286,
           "footSpanZ": 0,
           "elbowL": 88.8,
@@ -23834,6 +24270,8 @@
           "hipY": 0.4659,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 0.17,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.021,
           "maxKneeY": 0.5286,
           "footSpanZ": 0,
           "elbowL": 87.169,
@@ -23928,6 +24366,8 @@
           "hipY": 0.4659,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 0.17,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.021,
           "maxKneeY": 0.5286,
           "footSpanZ": 0,
           "elbowL": 87.169,
@@ -24022,6 +24462,8 @@
           "hipY": 0.4659,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -1.39,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.0436,
           "maxKneeY": 0.5286,
           "footSpanZ": 0,
           "elbowL": 88.8,
@@ -24116,6 +24558,8 @@
           "hipY": 0.4659,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -2.95,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.0663,
           "maxKneeY": 0.5286,
           "footSpanZ": 0,
           "elbowL": 90.474,
@@ -24210,6 +24654,8 @@
           "hipY": 0.4659,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -2.95,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.0663,
           "maxKneeY": 0.5286,
           "footSpanZ": 0,
           "elbowL": 90.474,
@@ -24335,6 +24781,8 @@
           "hipY": 0.4659,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -1.39,
+          "lateralSideDot": 0,
+          "verticalUpDownDot": 0.0436,
           "maxKneeY": 0.5286,
           "footSpanZ": 0,
           "elbowL": 88.8,
@@ -24429,6 +24877,8 @@
           "hipY": 0.5192,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.87,
+          "lateralSideDot": -0.0039,
+          "verticalUpDownDot": -0.0177,
           "maxKneeY": 0.5298,
           "footSpanZ": 0.0017,
           "elbowL": 93.737,
@@ -24523,6 +24973,8 @@
           "hipY": 0.6545,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 8.48,
+          "lateralSideDot": -0.0136,
+          "verticalUpDownDot": -0.0782,
           "maxKneeY": 0.5329,
           "footSpanZ": 0.0074,
           "elbowL": 106.059,
@@ -24617,6 +25069,8 @@
           "hipY": 0.8178,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 11.16,
+          "lateralSideDot": -0.0263,
+          "verticalUpDownDot": -0.1211,
           "maxKneeY": 0.5357,
           "footSpanZ": 0.0174,
           "elbowL": 122.003,
@@ -24711,6 +25165,8 @@
           "hipY": 0.9429,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 11.25,
+          "lateralSideDot": -0.0388,
+          "verticalUpDownDot": -0.1359,
           "maxKneeY": 0.5354,
           "footSpanZ": 0.029,
           "elbowL": 137.771,
@@ -24805,6 +25261,8 @@
           "hipY": 1.0004,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 8.78,
+          "lateralSideDot": -0.0483,
+          "verticalUpDownDot": -0.1201,
           "maxKneeY": 0.5324,
           "footSpanZ": 0.0374,
           "elbowL": 149.608,
@@ -24899,6 +25357,8 @@
           "hipY": 1.0127,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.36,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0769,
           "maxKneeY": 0.5309,
           "footSpanZ": 0.0405,
           "elbowL": 154.183,
@@ -25025,6 +25485,8 @@
           "hipY": 0.8818,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 27.83,
+          "lateralSideDot": -0.4273,
+          "verticalUpDownDot": -0.445,
           "maxKneeY": 0.5753,
           "footSpanZ": 1.0522,
           "elbowL": 104.614,
@@ -25119,6 +25581,8 @@
           "hipY": 1.4578,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 34.39,
+          "lateralSideDot": -0.6214,
+          "verticalUpDownDot": -0.6296,
           "maxKneeY": 1.3743,
           "footSpanZ": 0.6816,
           "elbowL": 131.575,
@@ -25213,6 +25677,8 @@
           "hipY": 1.2878,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -45.42,
+          "lateralSideDot": 0.9136,
+          "verticalUpDownDot": -0.7281,
           "maxKneeY": 1.2652,
           "footSpanZ": 0.433,
           "elbowL": 101.527,
@@ -25307,6 +25773,8 @@
           "hipY": 0.9714,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": -54.23,
+          "lateralSideDot": -0.1675,
+          "verticalUpDownDot": -0.8834,
           "maxKneeY": 0.5432,
           "footSpanZ": 0.0341,
           "elbowL": 56.397,
@@ -25401,6 +25869,8 @@
           "hipY": 0.9066,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 20.17,
+          "lateralSideDot": -0.8184,
+          "verticalUpDownDot": -0.8796,
           "maxKneeY": 0.5452,
           "footSpanZ": 0.3657,
           "elbowL": 103.21,
@@ -25495,6 +25965,8 @@
           "hipY": 0.774,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 32.39,
+          "lateralSideDot": -0.3331,
+          "verticalUpDownDot": -0.6949,
           "maxKneeY": 0.5365,
           "footSpanZ": 0.2866,
           "elbowL": 127.709,
@@ -25589,6 +26061,8 @@
           "hipY": 0.9391,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 6.26,
+          "lateralSideDot": -0.1304,
+          "verticalUpDownDot": -0.1674,
           "maxKneeY": 0.5198,
           "footSpanZ": 0.0963,
           "elbowL": 144.789,
@@ -25683,6 +26157,8 @@
           "hipY": 1.0127,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.36,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0769,
           "maxKneeY": 0.5309,
           "footSpanZ": 0.0405,
           "elbowL": 154.183,
@@ -25811,6 +26287,8 @@
           "hipY": 1.0127,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.36,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0769,
           "maxKneeY": 0.5309,
           "footSpanZ": 0.0405,
           "elbowL": 81.619,
@@ -25905,6 +26383,8 @@
           "hipY": 1.0117,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.86,
+          "lateralSideDot": -0.0521,
+          "verticalUpDownDot": -0.0825,
           "maxKneeY": 0.5303,
           "footSpanZ": 0.0405,
           "elbowL": 72.961,
@@ -25999,6 +26479,8 @@
           "hipY": 1.0093,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 5.12,
+          "lateralSideDot": -0.0519,
+          "verticalUpDownDot": -0.0846,
           "maxKneeY": 0.5292,
           "footSpanZ": 0.0405,
           "elbowL": 71.566,
@@ -26093,6 +26575,8 @@
           "hipY": 1.0066,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.9,
+          "lateralSideDot": -0.0542,
+          "verticalUpDownDot": -0.0815,
           "maxKneeY": 0.528,
           "footSpanZ": 0.0405,
           "elbowL": 52.721,
@@ -26187,6 +26671,8 @@
           "hipY": 1.0049,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.5,
+          "lateralSideDot": -0.0546,
+          "verticalUpDownDot": -0.0778,
           "maxKneeY": 0.5272,
           "footSpanZ": 0.0405,
           "elbowL": 62.134,
@@ -26281,6 +26767,8 @@
           "hipY": 1.005,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.02,
+          "lateralSideDot": -0.0516,
+          "verticalUpDownDot": -0.074,
           "maxKneeY": 0.5274,
           "footSpanZ": 0.0405,
           "elbowL": 62.134,
@@ -26375,6 +26863,8 @@
           "hipY": 1.0067,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.55,
+          "lateralSideDot": -0.0491,
+          "verticalUpDownDot": -0.0684,
           "maxKneeY": 0.5283,
           "footSpanZ": 0.0405,
           "elbowL": 62.134,
@@ -26469,6 +26959,8 @@
           "hipY": 1.0094,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.43,
+          "lateralSideDot": -0.0502,
+          "verticalUpDownDot": -0.0663,
           "maxKneeY": 0.5295,
           "footSpanZ": 0.0405,
           "elbowL": 52.162,
@@ -26563,6 +27055,8 @@
           "hipY": 1.0118,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 3.66,
+          "lateralSideDot": -0.0506,
+          "verticalUpDownDot": -0.0678,
           "maxKneeY": 0.5305,
           "footSpanZ": 0.0405,
           "elbowL": 69.057,
@@ -26657,6 +27151,8 @@
           "hipY": 1.0127,
           "bakedAirLiftMm": 0,
           "forwardLeanDeg": 4.36,
+          "lateralSideDot": -0.052,
+          "verticalUpDownDot": -0.0768,
           "maxKneeY": 0.5309,
           "footSpanZ": 0.0405,
           "elbowL": 81.619,

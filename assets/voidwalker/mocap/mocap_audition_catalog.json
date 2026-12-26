@@ -1,6 +1,6 @@
 {
   "schemaVersion": "voidwalker-mocap-audition-catalog/2",
-  "generatedAt": "2026-12-25T13:03:30.374Z",
+  "generatedAt": "2026-12-25T15:32:21.609Z",
   "totalClips": 103,
   "packs": [
     {
@@ -114,7 +114,7 @@
         3,
         11
       ],
-      "durationSec": 1.683,
+      "durationSec": 1.708,
       "frameCount": 52,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
@@ -130,8 +130,8 @@
       "slots": [
         3
       ],
-      "durationSec": 1.258,
-      "frameCount": 39,
+      "durationSec": 1.233,
+      "frameCount": 38,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -197,8 +197,8 @@
         4,
         11
       ],
-      "durationSec": 0.875,
-      "frameCount": 27,
+      "durationSec": 0.758,
+      "frameCount": 24,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -280,7 +280,7 @@
         5,
         4
       ],
-      "durationSec": 0.8,
+      "durationSec": 0.808,
       "frameCount": 25,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
@@ -392,8 +392,8 @@
       "slots": [
         12
       ],
-      "durationSec": 1.367,
-      "frameCount": 42,
+      "durationSec": 1.5,
+      "frameCount": 46,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -425,8 +425,8 @@
         13,
         14
       ],
-      "durationSec": 1.392,
-      "frameCount": 43,
+      "durationSec": 1.258,
+      "frameCount": 39,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -441,8 +441,8 @@
       "slots": [
         13
       ],
-      "durationSec": 0.567,
-      "frameCount": 18,
+      "durationSec": 1.767,
+      "frameCount": 54,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -473,8 +473,8 @@
       "slots": [
         14
       ],
-      "durationSec": 0.567,
-      "frameCount": 18,
+      "durationSec": 1.458,
+      "frameCount": 45,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -555,8 +555,8 @@
       "slots": [
         2
       ],
-      "durationSec": 1.375,
-      "frameCount": 42,
+      "durationSec": 1.433,
+      "frameCount": 44,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -571,8 +571,8 @@
       "slots": [
         2
       ],
-      "durationSec": 1.6,
-      "frameCount": 49,
+      "durationSec": 1.567,
+      "frameCount": 48,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -587,7 +587,7 @@
       "slots": [
         2
       ],
-      "durationSec": 1.725,
+      "durationSec": 1.742,
       "frameCount": 53,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
@@ -603,8 +603,8 @@
       "slots": [
         2
       ],
-      "durationSec": 2.058,
-      "frameCount": 63,
+      "durationSec": 2.008,
+      "frameCount": 61,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -653,7 +653,7 @@
         3,
         2
       ],
-      "durationSec": 1.2,
+      "durationSec": 1.217,
       "frameCount": 37,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
@@ -669,8 +669,8 @@
       "slots": [
         3
       ],
-      "durationSec": 1.383,
-      "frameCount": 42,
+      "durationSec": 1.408,
+      "frameCount": 43,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -685,8 +685,8 @@
       "slots": [
         3
       ],
-      "durationSec": 1.125,
-      "frameCount": 35,
+      "durationSec": 1.15,
+      "frameCount": 36,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -734,7 +734,7 @@
       "slots": [
         4
       ],
-      "durationSec": 0.75,
+      "durationSec": 0.767,
       "frameCount": 24,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
@@ -750,8 +750,8 @@
       "slots": [
         4
       ],
-      "durationSec": 0.542,
-      "frameCount": 17,
+      "durationSec": 0.758,
+      "frameCount": 24,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -782,8 +782,8 @@
       "slots": [
         5
       ],
-      "durationSec": 0.542,
-      "frameCount": 17,
+      "durationSec": 0.717,
+      "frameCount": 23,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -798,8 +798,8 @@
       "slots": [
         5
       ],
-      "durationSec": 2.758,
-      "frameCount": 84,
+      "durationSec": 0.592,
+      "frameCount": 19,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
@@ -1102,8 +1102,8 @@
       "slots": [
         12
       ],
-      "durationSec": 1.1,
-      "frameCount": 34,
+      "durationSec": 0.9,
+      "frameCount": 28,
       "loopable": true,
       "spdxLicense": "CC0-1.0"
     },
