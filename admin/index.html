@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10272f">
-<meta name="vw-release" content="C110">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src blob: 'sha256-YmZbXo4EKsRITJKroaSqgtopn1PhIpe2F4pFPhHeQNI=' 'sha256-fO+KDcUijRfY3KDOVrMosG62TVoQxslJhq+XoFjNBXw=' 'sha256-RjfWOnjdVw4BZM9GykRNoHvc9uFOeOA0cLRP2zIQRfE=' 'sha256-rQE8PwrgraW4A0ldfvlNA3iMkORgOVZeeHPM0ymcKRA=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-pYCCpBge3NBnQvPuxw3dhm2yaN46GHb3VDThU5U2Czg=' 'sha256-/y/B1YPKXL0QbDoTdLM8XgKVkioaVPqbAsweyFHuHdI=' 'sha256-qnzpivd4NStM38pnGRq23XatNfX9YNMveyVjTJowoKY=' https://cyberalive.com/assets/; style-src 'unsafe-inline' https://cyberalive.com; connect-src 'self' https://cyberalive.com https://vw-review-relay-af37.humble-pony-4880.chatgpt.site; img-src 'self' https://cyberalive.com blob: data:; worker-src blob: 'self'; frame-src 'self' https://cyberalive.com blob:; font-src 'self' https://cyberalive.com data:; base-uri https://cyberalive.com; object-src 'none'; form-action 'none'">
+<meta name="vw-release" content="C111">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src blob: 'sha256-ScJ/0HlGLOY3SPLbL5YyhMyfEhZF1DXJ5NNVoCg3xME=' 'sha256-mENQTncyqA03BbiGIiMRJXC87lnslrZo7XpyaNaM5P0=' 'sha256-RjfWOnjdVw4BZM9GykRNoHvc9uFOeOA0cLRP2zIQRfE=' 'sha256-rQE8PwrgraW4A0ldfvlNA3iMkORgOVZeeHPM0ymcKRA=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-pYCCpBge3NBnQvPuxw3dhm2yaN46GHb3VDThU5U2Czg=' 'sha256-/y/B1YPKXL0QbDoTdLM8XgKVkioaVPqbAsweyFHuHdI=' 'sha256-qnzpivd4NStM38pnGRq23XatNfX9YNMveyVjTJowoKY=' https://cyberalive.com/assets/; style-src 'unsafe-inline' https://cyberalive.com; connect-src 'self' https://cyberalive.com https://vw-review-relay-af37.humble-pony-4880.chatgpt.site; img-src 'self' https://cyberalive.com blob: data:; worker-src blob: 'self'; frame-src 'self' https://cyberalive.com blob:; font-src 'self' https://cyberalive.com data:; base-uri https://cyberalive.com; object-src 'none'; form-action 'none'">
 <title>Voidwalker · 制作与验收总控</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='7' fill='%2310262f'/%3E%3Cpath d='M2 10 16 3 30 10 16 17Z' fill='%23ffbf76'/%3E%3Cpath d='M2 15 16 22 30 15v6L16 28 2 21Z' fill='%2370d8b0'/%3E%3C/svg%3E">
 <style>
@@ -50,7 +50,7 @@
 <use href="#block" x="130" y="74"/><use href="#block" x="130" y="26"/><use href="#block" x="58" y="110"/><use href="#block" x="202" y="110"/>
 <g stroke="#ffe0a1"><path d="M130 146v48l36 18 36-18v-48L166 128Z" fill="#986039"/><path d="M130 146l36 18 36-18-36-18Z" fill="#f6bd70"/><path d="M166 164v48M140 164l16 8m-16 4 16 8m20-12 16-8m-16 20 16-8" stroke-width="3"/><path d="M20 43h83M38 43v106M33 43h10m-10 18h10m-10 18h10m-10 18h10m-10 18h10m-10 18h10" opacity=".8"/></g>
 </svg>
-<div class="version"><span>PRODUCTION CONTROL</span><span>C110</span></div>
+<div class="version"><span>PRODUCTION CONTROL</span><span>C111</span></div>
 </div>
 <div class="white">
 <h1>制作与验收总控</h1>
@@ -72,7 +72,7 @@
 // Never accept URL credentials, browser account objects, UIDs, cookies or stored roles.
 (() => {
  'use strict'
- const api='https://vw-review-relay-af37.humble-pony-4880.chatgpt.site/v1/', release='4cd9e2de2f0230161f6c3508337f33bbb6f29124cef4aaf08fa385d436ce8a55', version='C110'
+ const api='https://vw-review-relay-af37.humble-pony-4880.chatgpt.site/v1/', release='761e327ca97f898f2981e902b8636ba89f685c6e3af9976623292317bbe74155', version='C111'
  const $=key=>document.getElementById(key)
  const speak=text=>{$('message').textContent=text}
  const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
