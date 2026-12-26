@@ -5,11 +5,172 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Voidwalker · 总控已锁定</title>
+<meta name="theme-color" content="#10272f">
+<meta name="vw-release" content="C110">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src blob: 'sha256-YmZbXo4EKsRITJKroaSqgtopn1PhIpe2F4pFPhHeQNI=' 'sha256-fO+KDcUijRfY3KDOVrMosG62TVoQxslJhq+XoFjNBXw=' 'sha256-RjfWOnjdVw4BZM9GykRNoHvc9uFOeOA0cLRP2zIQRfE=' 'sha256-rQE8PwrgraW4A0ldfvlNA3iMkORgOVZeeHPM0ymcKRA=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-pYCCpBge3NBnQvPuxw3dhm2yaN46GHb3VDThU5U2Czg=' 'sha256-/y/B1YPKXL0QbDoTdLM8XgKVkioaVPqbAsweyFHuHdI=' 'sha256-qnzpivd4NStM38pnGRq23XatNfX9YNMveyVjTJowoKY=' https://cyberalive.com/assets/; style-src 'unsafe-inline' https://cyberalive.com; connect-src 'self' https://cyberalive.com https://vw-review-relay-af37.humble-pony-4880.chatgpt.site; img-src 'self' https://cyberalive.com blob: data:; worker-src blob: 'self'; frame-src 'self' https://cyberalive.com blob:; font-src 'self' https://cyberalive.com data:; base-uri https://cyberalive.com; object-src 'none'; form-action 'none'">
+<title>Voidwalker · 制作与验收总控</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='7' fill='%2310262f'/%3E%3Cpath d='M2 10 16 3 30 10 16 17Z' fill='%23ffbf76'/%3E%3Cpath d='M2 15 16 22 30 15v6L16 28 2 21Z' fill='%2370d8b0'/%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}body{margin:0;display:grid;min-height:100svh;place-items:center;padding:24px;color:#e7f0ef;background:#0b171f;font:16px/1.7 system-ui,-apple-system,sans-serif}main{max-width:26rem;width:100%;border:1px solid #29444a;background:#11242d;border-radius:18px;padding:clamp(24px,6vw,40px)}small{color:#79dcbc;font:600 12px ui-monospace,monospace;letter-spacing:.16em}h1{font-size:1.5rem;margin:16px 0 8px}p{margin:0;color:#b3c6cb}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#f3f5f3;font:16px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif}
+[hidden]{display:none!important}
+#login{min-height:100vh;min-height:100svh;display:grid;place-content:center;color:#eaf3f5;background:radial-gradient(circle at 24% 40%,#173e49,transparent 56%),#0a1c25;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+#login article{width:min(870px,calc(100vw - 40px));display:grid;grid-template-columns:1fr 1.12fr;align-items:stretch;overflow:hidden;background:#15313d;border-radius:18px;box-shadow:0 20px 80px #04111866}
+#login .brand{display:flex;flex-direction:column;padding:38px 34px 26px;background:linear-gradient(125deg,#1a404c,#102a36)}
+#login .word{display:flex;align-items:center;gap:11px;font-weight:750;font-size:15px;letter-spacing:.17em}
+#login .word svg{width:31px}
+#login .drawing{width:98%;margin:auto}
+#login .version{display:flex;justify-content:space-between;color:#aac6cd;letter-spacing:.09em;font:13px ui-monospace,monospace}
+#login .white{background:#fbfcfa;color:#112e37;padding:46px 40px}
+#login h1{font-size:28px;letter-spacing:.03em;margin:0 0 5px}
+#login p{margin:0 0 24px;color:#53696c;font-size:15px}
+#login label{display:block;font-size:14px;font-weight:660;margin-bottom:7px}
+#login button,#login input{min-height:48px;border-radius:8px;font:inherit;cursor:pointer}
+#login button:focus-visible,#login input:focus-visible,#login summary:focus-visible{outline:3px solid #dc9743;outline-offset:1px}
+#login input{font-size:16px;cursor:text;width:100%;border:1px solid #bdcdca;padding:0 64px 0 12px;color:#142932}
+#login .control{position:relative}
+#login #toggle{position:absolute;right:3px;background:none;border:0;top:0;width:58px;color:#006556;font-size:14px}
+#login #enter{background:#076853;border:0;color:white;width:100%;font-weight:650;margin-top:12px}
+#login #enter:hover{background:#085746}
+#login #enter:disabled{opacity:.6;cursor:progress}
+#login #message{font-size:14px;margin:10px 0;color:#7e4d1d;min-height:1.6em}
+#login details{border-top:1px solid #d7e3e0;padding-top:15px;color:#385960;font-size:14px;overflow-wrap:anywhere}
+#login summary{cursor:pointer;font-weight:600}
+#login details p{margin:12px 0 6px}#login kbd{font:13px/1.6 ui-monospace,monospace}
+@media(max-width:700px){#login article{grid-template-columns:1fr;max-width:425px}#login .brand{padding:22px 24px;display:flex;flex-direction:row;justify-content:space-between;align-items:center}#login .drawing,#login .version span:first-child{display:none}#login .white{padding:28px 24px}#login h1{font-size:25px}#login .word{font-size:14px}}
+@media(max-height:460px) and (min-width:701px){#login{padding-block:10px}#login .white{padding:15px 24px}#login .brand{padding:16px 24px}#login .drawing{max-height:190px}#login p{margin-bottom:8px}#login #message{margin:4px 0}}
 </style>
 </head>
-<body><main><small>VOIDWALKER</small><h1>总控已锁定</h1><p>仅限所有者访问。身份验证服务尚未启用，此页不接收任何登录信息。</p></main></body>
-</html>
+<body>
+<main id="login"><article>
+<div class="brand">
+<div class="word"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10 16 3 30 10 16 17Z" fill="#ffd493"/><path d="M2 15 16 22 30 15v6L16 28 2 21Z" fill="#71dcb4"/></svg>VOIDWALKER</div>
+<svg class="drawing" viewBox="0 0 330 265" fill="none" stroke-linejoin="round" aria-hidden="true">
+<defs><pattern id="mesh" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 9 18 0 36 9 18 18Z" stroke="#33616a" stroke-width=".8"/></pattern><g id="block" stroke="#9ee2d4"><path d="M0 0v48l36 18V18Z" fill="#216466"/><path d="M36 18v48l36-18V0Z" fill="#15444f"/><path d="M0 0 36-18 72 0 36 18Z" fill="#599c96"/><path d="M9 16l18 9m-18 4 18 9m18-13 18-9M45 38l18-9" stroke="#9de2d3" stroke-width="3"/></g></defs>
+<path d="M4 164 166 83l162 81-162 81Z" fill="url(#mesh)"/><path d="M22 164 166 92l144 72-144 72Z" stroke="#69c1ac" stroke-dasharray="4 5"/>
+<use href="#block" x="130" y="74"/><use href="#block" x="130" y="26"/><use href="#block" x="58" y="110"/><use href="#block" x="202" y="110"/>
+<g stroke="#ffe0a1"><path d="M130 146v48l36 18 36-18v-48L166 128Z" fill="#986039"/><path d="M130 146l36 18 36-18-36-18Z" fill="#f6bd70"/><path d="M166 164v48M140 164l16 8m-16 4 16 8m20-12 16-8m-16 20 16-8" stroke-width="3"/><path d="M20 43h83M38 43v106M33 43h10m-10 18h10m-10 18h10m-10 18h10m-10 18h10m-10 18h10" opacity=".8"/></g>
+</svg>
+<div class="version"><span>PRODUCTION CONTROL</span><span>C110</span></div>
+</div>
+<div class="white">
+<h1>制作与验收总控</h1>
+<p>查看样件，定位问题，接续团队的工作。</p>
+<form id="entry" autocomplete="off">
+<label for="pass">协作口令</label>
+<div class="control"><input type="password" id="pass" autocomplete="off" placeholder="粘贴分配给你的口令" autocapitalize="none" spellcheck="false" maxlength="84" required><button type="button" id="toggle">显示</button></div>
+<button type="submit" id="enter">进入总控</button><div id="message" role="status" aria-live="polite">每次登录都会登记独立的工作编号。</div>
+</form>
+<details><summary>AI 如何接入</summary><p>从私有输入读取口令，在页面调用下方接口。先核对编号和留言，再执行当前步骤。协作席位可查阅和追加记录，无删除或发布权。</p>
+<kbd>await window.__VW_REVIEW_GATE__.open(key)</kbd><br><kbd>window.__VOIDWALKER_CONTROL__.describe()</kbd>
+</details>
+<noscript>请启用 JavaScript 后进入总控。</noscript>
+</div>
+</article></main>
+<div id="vwControl" hidden></div>
+<script type="application/json" id="vw-entry-json"></script>
+<script>// The only public program. Keys stay in this closure for the duration of the handshake.
+// Never accept URL credentials, browser account objects, UIDs, cookies or stored roles.
+(() => {
+ 'use strict'
+ const api='https://vw-review-relay-af37.humble-pony-4880.chatgpt.site/v1/', release='4cd9e2de2f0230161f6c3508337f33bbb6f29124cef4aaf08fa385d436ce8a55', version='C110'
+ const $=key=>document.getElementById(key)
+ const speak=text=>{$('message').textContent=text}
+ const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
+ const opts={credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'}
+ const login=$('login')
+ let busy=false,done=false
+ const lock=()=>{document.body.replaceChildren();location.reload()}
+ async function open(key,parent='',space='team'){
+  if(busy||done)throw Error('正在登录或已登录')
+  if(typeof key!=='string'||!/^vwk_[A-Za-z0-9_-]{43}$/.test(key.trim()))throw Error('请粘贴完整的协作口令')
+  if(typeof parent!=='string'||parent&&!/^[a-z]{2,15}-[0-9a-f-]{36}$/.test(parent))throw Error('上一会话编号无效')
+  if(!/^(team|test-[0-9a-f]{12})$/.test(space))throw Error('无效工作区')
+  if(!window.isSecureContext||!crypto.subtle)throw Error('请在安全连接中使用')
+  busy=true;$('enter').disabled=true
+  speak('正在验证协作权限…')
+  let token=''
+  try{
+   const response=await fetch(api+'session',{...opts,method:'POST',headers:{'X-VW-Key':key.trim(),'X-VW-Space':space,...(parent?{'X-VW-Parent':parent}:{})},signal:AbortSignal.timeout(20000)})
+   key='';$('pass').value=''
+   if(response.status===401)throw Error('口令无效或已被撤销')
+   if(!response.ok)throw Error(parent?'请核对上一会话的编号和所属席位':'协作接口暂不可用，请稍后重试')
+   const r=await response.json()
+   if(r.schema!=='vw.relay/1'||!/^[a-f0-9]{64}$/.test(r.session)||r.zone!==space||!Number.isFinite(r.until))throw Error('会话内容不完整')
+   token=r.session
+   const identity=Object.freeze({seat:r.seat,actor:r.actor,parent:r.parent,zone:r.zone,until:r.until})
+   const request=async(path,method='GET',body,type='application/json')=>{
+     if(!/^(?:objects\/[0-9a-f]{64}|proof\/[0-9a-f]{64}|posts(?:\?after=\d+)?|logout)$/.test(path)||!['GET','POST'].includes(method))throw Error('未开放该操作')
+     if(!token)throw Error('请重新登录')
+     const res=await fetch(api+path,{...opts,method,body,headers:{'X-VW-Session':token,...(body?{'Content-Type':type}:{})},signal:AbortSignal.timeout(40000)})
+     if(res.status===401){token='';lock();throw Error('会话已过期')}
+     if(!res.ok){
+       const err=await res.json().catch(()=>({}))
+       const e=new Error(err.error||'请求未完成，保留当前输入')
+       e.status=res.status;throw e
+     }
+     if(method==='GET'&&path.includes('/')){
+       const b=await res.arrayBuffer()
+       if(await digest(b)!==path.split('/')[1])throw Error('文件版本或校验不一致')
+       return b
+     }
+     return res.json()
+   }
+   const text=b=>new TextDecoder().decode(b)
+   speak('核对版本和样件…')
+   const manifest=JSON.parse(text(await request('objects/'+release)))
+   if(manifest.schema!=='vw.admin/1'||manifest.build!==version)throw Error('版本不匹配，请刷新')
+   const read=async (name,kind='json')=>{
+     if(name==='status.json')return {mode:'team',tasks:[],eventCount:0}
+     if(name==='build.json')return structuredClone(manifest)
+     if(!Object.hasOwn(manifest.files,name))throw Error('缺少登记文件')
+     const data=await request('objects/'+manifest.files[name])
+     return kind==='json'?JSON.parse(text(data)):kind==='text'?text(data):data
+   }
+   const [js,css]=await Promise.all([read('desk.js','bytes'),read('console.css','text')])
+   const leave=async()=>{try{await request('logout','POST')}finally{token='';lock()}}
+   const blob=URL.createObjectURL(new Blob([js],{type:'application/javascript'}))
+   const script=document.createElement('script')
+   script.src=blob
+   const started=new Promise((resolve,reject)=>{
+     script.onload=()=>resolve()
+     script.onerror=()=>reject(Error('总控模块未加载，请刷新'))
+   })
+   window.__VW_ACCESS__=Object.freeze({identity,request,read,css,leave,release})
+   $('vwControl').hidden=false
+   login.hidden=true
+   document.head.appendChild(script)
+   await started
+   URL.revokeObjectURL(blob)
+   done=true
+   // Never restore an authenticated dashboard from a browser history snapshot after logout.
+   addEventListener('pageshow',e=>{if(e.persisted)lock()})
+   setTimeout(lock,Math.max(1,Math.min(43200000,r.until-Date.now())))
+   const ready=await window.__VOIDWALKER_CONTROL__?.ready
+   if(!ready)throw Error('总控数据未载入，请刷新')
+   return {actor:r.actor,seat:r.seat,build:version}
+  }catch(e){
+   if(!done){login.hidden=false;$('vwControl').hidden=true}
+   const message=e instanceof TypeError||e.name==='TimeoutError'?'暂时连不上协作服务，请重试':e.message
+   speak(message)
+   throw Error(message)
+  }finally{busy=false;$('enter').disabled=false}
+ }
+ $('entry').addEventListener('submit',async e=>{
+  e.preventDefault()
+  const code=$('pass').value
+  $('pass').value=''
+  try{await open(code)}catch(e){speak(e.message);$('pass').focus()}
+ })
+ $('toggle').onclick=()=>{
+  const input=$('pass'),yes=input.type==='password'
+  input.type=yes?'text':'password';$('toggle').textContent=yes?'隐藏':'显示'
+ }
+ const advertised=Object.freeze({schema:'vw.entry/1',build:version,role:'collaborator',
+   entry:'await window.__VW_REVIEW_GATE__.open(key, previousActorOrEmpty)',
+   after:'await window.__VOIDWALKER_CONTROL__.ready',discover:'window.__VOIDWALKER_CONTROL__.describe()',
+   readFirst:'await window.__VOIDWALKER_CONTROL__.team.read()',guide:'每次登录先确认编号、读记录。口令通过私有输入提供，禁止写入网址、代码、截图和反馈。'})
+ $('vw-entry-json').textContent=JSON.stringify(advertised)
+ window.__VW_REVIEW_GATE__=Object.freeze({...advertised,open})
+})()
+</script>
+</body></html>
