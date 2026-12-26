@@ -346,7 +346,7 @@ button:focus-visible,a:focus-visible{outline-offset:-3px}
  .watch .cell{min-height:0;grid-template-rows:minmax(0,1fr) 24px}
  .watch .cell .stageimg{min-height:0;height:100%;display:flex;align-items:center;justify-content:center}
  .watch:not(.fullstage):not(.onlyOne) .stageimg canvas{max-height:100%!important;max-width:100%}
- .watch:not(.fullstage):not(.onlyOne) .views{grid-auto-rows:clamp(133px,calc((100svh - 368px - env(safe-area-inset-bottom)) / 2),202px)}
+ .watch:not(.fullstage):not(.onlyOne) .views{grid-auto-rows:clamp(105px,calc((100svh - 434px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 2),202px)}
  .timing{gap:6px}
  .timing #beat{font-size:16px;min-height:44px;flex:1;padding:4px}
  .timing button{font-size:13px;padding:6px 8px}
@@ -480,6 +480,39 @@ button:focus-visible,a:focus-visible{outline-offset:-3px}
  .paired .actions button.small{padding:4px 6px}
 }
 .multiline{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+.header a.status{border-bottom:1px dotted #849f97;min-height:34px;padding:4px 0;line-height:1.15}
+.header a.status:hover{color:var(--green);text-decoration:none;background:var(--pale)}
+.header a.status .mono{font-size:13px;letter-spacing:0}
+.releaseItem{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.releaseItem p{font-size:14px;line-height:1.7}
+.releaseItem a{flex-shrink:0}
+@media(max-width:760px) {
+ .header a.status{padding:5px 2px;min-height:44px;border:0;gap:4px}
+ .header a.status .mono{font-size:12px}
+ .header a.status .dot{height:6px;width:6px}
+ .releaseItem{display:grid;justify-content:stretch;gap:9px}
+ .releaseItem a{justify-self:start;min-height:44px}
+ dialog button,dialog .btn,dialog select,.feedbackList button,.feedbackList a.btn{min-height:44px}
+ #observation{resize:vertical;font-size:16px;min-height:84px;margin-bottom:1px}
+}
+@media(max-width:370px){
+ .header a.status span:not(.dot){display:none}
+ .header .crumb{max-width:96px}
+}
+/* Reserve both system insets in the docked player. Let the focused view take the available safe rectangle. */
+@media(max-width:760px) and (orientation:portrait){
+ .watch.onlyOne:not(.fullstage) .stageimg canvas{height:clamp(128px,calc(100svh - 473px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),435px);width:auto!important;object-fit:contain}
+ .watch.onlyOne:not(.fullstage) .views{grid-auto-rows:auto}
+ .watch.onlyOne:not(.fullstage) .cell{grid-template-rows:auto 23px}
+ dialog[open]{max-width:calc(100vw - 20px);width:calc(100vw - 20px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px)}
+ dialog[open] button.small{min-height:44px;min-width:44px}
+}
+@media(max-width:760px) and (max-height:650px) and (orientation:portrait){
+ .watch.onlyOne:not(.fullstage) .stageimg canvas{height:clamp(125px,calc(100svh - 384px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),290px)}
+}
+dialog[open].keyboard{margin-block:0;inset-block-start:var(--visible-top);inset-block-end:auto;max-height:var(--visible-height);overscroll-behavior:contain}
+
+
 
 
 
