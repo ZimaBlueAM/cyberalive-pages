@@ -511,6 +511,14 @@ button:focus-visible,a:focus-visible{outline-offset:-3px}
  .watch.onlyOne:not(.fullstage) .stageimg canvas{height:clamp(125px,calc(100svh - 384px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),290px)}
 }
 dialog[open].keyboard{margin-block:0;inset-block-start:var(--visible-top);inset-block-end:auto;max-height:var(--visible-height);overscroll-behavior:contain}
+.gapTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.gapTabs .btn{padding:7px 2px;min-height:44px}
+.gapGroup{margin-top:8px;border:0;border-bottom:1px solid var(--line);padding:6px 0 9px}
+.gapGroup summary{min-height:44px;font-weight:600;line-height:1.8;overflow-wrap:anywhere}
+.gapGroup .mono{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.gapGroup .btn{overflow-wrap:anywhere;min-height:44px}
+@media(max-width:760px){.gapTabs{gap:4px}.split>.panel .btn.small{min-height:44px}.gapGroup .row{gap:5px}}
+
 
 
 
