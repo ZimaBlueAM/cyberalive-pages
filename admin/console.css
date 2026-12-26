@@ -411,6 +411,75 @@ button:focus-visible,a:focus-visible{outline-offset:-3px}
 }
 #toast{pointer-events:none}
 :host(:has(.fullstage)) #toast{top:calc(56px + env(safe-area-inset-top));bottom:auto}
+.sourceSelect,.pairAngles,.turnRow,.pairedGrid,.poseCell,.poseBox{display:flex;align-items:center;justify-content:center}
+.sourceSelect{gap:12px;justify-content:space-between}
+.sourceSelect select{max-width:420px;min-width:0;flex:1}
+.sourceSelect button{flex:none}
+.pairedGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px;gap:1px;background:#314f55}
+.poseCell{position:relative;flex-direction:column;background:#15333a;background-image:linear-gradient(#a5cfbf14 1px,transparent 1px),linear-gradient(90deg,#a5cfbf14 1px,transparent 1px);background-size:24px 24px}
+.poseBox{position:relative;width:100%;max-width:min(490px,52vh);aspect-ratio:224 / 208}
+.poseBox canvas{width:100%;height:100%}
+.poseCell:nth-child(2) canvas{image-rendering:pixelated}
+.poseCell figcaption{font-size:13px;padding:0 6px 8px;color:#b8d8d1}
+.poseBox .locator{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;pointer-events:none;border:2px solid #ff744b;box-shadow:0 0 0 1px #432d23,inset 0 0 0 1px #432d23;border-radius:50%}
+#pairedStatus{line-height:24px;text-align:center;font-size:13px;color:#b5d4ca;padding:4px}
+#pairedStatus.problem{color:#ffbe91}
+.pairAngles,.turnRow{gap:10px;padding:6px 12px 10px}
+.pairAngles button,.turnRow button{min-width:62px;min-height:44px}
+.turnRow{padding:0 18px 12px;font-size:13px}
+.turnRow label,.turnRow button{flex:none}
+.turnRow input{accent-color:#8ef1c4;min-width:20px;flex:1;min-height:44px}
+.pairAngles .mono{min-width:42px}
+.paired.fullstage .pairedGrid{flex:1;min-height:95px;grid-template-rows:minmax(0,1fr);background:#15333a;overflow:hidden}
+.paired.fullstage .poseBox{max-width:calc((100dvh - 293px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1.0769)}
+@media(max-width:760px){
+ .sourceSelect{gap:8px}.sourceSelect select,.sourceSelect button{min-height:44px}
+ .pairAngles{gap:6px;padding:4px 7px 6px}
+ .paired .pairAngles button.small{min-width:46px;flex:1;max-width:90px;padding:4px}
+ .turnRow{padding:0 9px 6px}
+ .turnRow button{padding:4px 6px}
+ .paired .poseCell figcaption{font-size:12px;padding-bottom:4px}
+ #pairedStatus{font-size:12px;line-height:19px}
+ .paired .poseBox{max-width:100%}
+ .paired .locator{width:17px;height:17px}
+ .paired.fullstage .poseBox{max-width:calc((100dvh - 322px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 1.0769)}
+}
+@media(max-width:560px) and (min-height:730px){
+ .paired.fullstage .pairedGrid{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr));margin:0;gap:2px}
+ .paired.fullstage .poseCell{height:100%;width:100%}
+ .paired.fullstage .poseBox{height:100%;width:auto;max-width:none;max-height:100%;aspect-ratio:224 / 208}
+ .paired.fullstage .poseCell figcaption{position:absolute;left:5px;top:4px}
+}
+@media(orientation:landscape) and (max-height:490px){
+ .paired.fullstage{display:grid;grid-template-columns:minmax(0,1fr) 126px;grid-template-rows:44px minmax(0,1fr) auto auto}
+ .paired.fullstage>.between,.paired.fullstage .stagebar,.paired.fullstage .turnRow{grid-column:1/-1}
+ .paired.fullstage .pairedGrid{margin-top:0;width:100%;height:100%}
+ .paired.fullstage .poseBox{height:calc(100dvh - 169px - env(safe-area-inset-bottom) - env(safe-area-inset-top));max-width:100%;width:auto}
+ .paired.fullstage .pairAngles{align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px}
+ .paired.fullstage .pairAngles button.small{min-width:44px;padding:3px}
+ .paired.fullstage #pairedStatus{display:none}
+ .paired.fullstage .turnRow{padding-bottom:0}
+}
+.poseBox{overflow:hidden;isolation:isolate}
+.poseBox canvas,.poseBox .locator{transform-origin:50% 50%}
+.poseBox canvas{transform:scale(var(--zoom,1)) translate(var(--zx,0),var(--zy,0))}
+.poseBox .locator{transform:translate(-50%,-50%)}
+.poseBox.closeup .locator{left:50%!important;top:50%!important}
+@media(max-width:760px){
+ #content>.title:has(+.poseStack){display:none}
+ .poseStack{gap:10px}
+ .paired .titleline,.paired .pill{display:none}
+ .paired .actions button.small{font-size:13px;padding:4px 7px}
+ .paired .actions{gap:4px}
+ .paired .pairAngles,.paired .directionPick{gap:4px}
+ .paired .sourceSelect select{font-size:16px}
+}
+@media(max-width:389px){
+ .paired button[data-do=expand] span{display:none}
+ .paired .between .row h2{font-size:13px}
+ .paired .actions button.small{padding:4px 6px}
+}
+
 
 
 
