@@ -1,0 +1,3929 @@
+{
+  "schemaVersion": "voidwalker-isometric-skill-vfx-atlas-v1",
+  "generatedAt": "2026-12-25T15:55:54.440Z",
+  "generatedBy": "tools/voidwalker-assets/bake-isometric-skill-vfx.mjs",
+  "sourceSpec": "src/games/voidwalker/specs/isometric_skill_vfx_library.spec.json",
+  "metricAnchor": {
+    "humanHeightMeters": 1.72,
+    "humanHeightPx": 112,
+    "pxPerMeter": 65.1163,
+    "isoGroundYScale": 0.5
+  },
+  "atlas": {
+    "publicPath": "assets/voidwalker/vfx_library/isometric_skill_vfx.atlas.png",
+    "indexedPublicPath": "assets/voidwalker/vfx_library/isometric_skill_vfx_indexed.atlas.png",
+    "auditPublicPath": "assets/voidwalker/vfx_library/isometric_skill_vfx_audit.png",
+    "width": 1024,
+    "height": 2304,
+    "cellWidth": 128,
+    "cellHeight": 96,
+    "cols": 8,
+    "rows": 24,
+    "pivotX": 64,
+    "pivotY": 62,
+    "bytes": 78517,
+    "indexedBytes": 78117
+  },
+  "indexedRampSlots": [
+    "transparent",
+    "decalResidueHex",
+    "shadowFloorHex",
+    "lowBodyHex",
+    "midEnergyHex",
+    "highEdgeHex",
+    "sparkTripletHex[1]",
+    "contactCoreHex"
+  ],
+  "elementPalettes": {
+    "physical_steel": {
+      "id": "physical_steel",
+      "labelCn": "物理裂钢",
+      "ailmentCn": "流血 / 穿刺 / 破甲",
+      "allegianceTintPolicy": "universal_neutral",
+      "shadowFloorHex": "#363d52",
+      "lowBodyHex": "#5e6a88",
+      "midEnergyHex": "#9aa8c7",
+      "highEdgeHex": "#dce6f7",
+      "contactCoreHex": "#fff8dc",
+      "decalResidueHex": "#3c4459",
+      "sparkTripletHex": [
+        "#fff8dc",
+        "#dce6f7",
+        "#7d8ba8"
+      ]
+    },
+    "fire_molten": {
+      "id": "fire_molten",
+      "labelCn": "烈焰熔岩",
+      "ailmentCn": "点燃 / 灰烬覆体",
+      "allegianceTintPolicy": "warm_amber_player_safe",
+      "shadowFloorHex": "#5c2830",
+      "lowBodyHex": "#b5382a",
+      "midEnergyHex": "#f27d2e",
+      "highEdgeHex": "#ffc84a",
+      "contactCoreHex": "#fff4cb",
+      "decalResidueHex": "#4d2c38",
+      "sparkTripletHex": [
+        "#fff4cb",
+        "#ffb844",
+        "#d94e28"
+      ]
+    },
+    "cold_glacial": {
+      "id": "cold_glacial",
+      "labelCn": "凛冬冰霜",
+      "ailmentCn": "冰缓 / 冻结碎冰",
+      "allegianceTintPolicy": "universal_neutral",
+      "shadowFloorHex": "#263a66",
+      "lowBodyHex": "#3b6ea8",
+      "midEnergyHex": "#6bc2f2",
+      "highEdgeHex": "#c8f0ff",
+      "contactCoreHex": "#f2fcff",
+      "decalResidueHex": "#2c4470",
+      "sparkTripletHex": [
+        "#f2fcff",
+        "#9ee0ff",
+        "#4882bd"
+      ]
+    },
+    "lightning_voltaic": {
+      "id": "lightning_voltaic",
+      "labelCn": "雷暴电弧",
+      "ailmentCn": "感电增伤 / 麻痹过载",
+      "allegianceTintPolicy": "universal_neutral",
+      "shadowFloorHex": "#34326e",
+      "lowBodyHex": "#5658c2",
+      "midEnergyHex": "#54c8ff",
+      "highEdgeHex": "#c4f2ff",
+      "contactCoreHex": "#f5fdff",
+      "decalResidueHex": "#3a3868",
+      "sparkTripletHex": [
+        "#f5fdff",
+        "#7ee0ff",
+        "#6e68e0"
+      ]
+    },
+    "chaos_void": {
+      "id": "chaos_void",
+      "labelCn": "混沌虚空",
+      "ailmentCn": "凋零易伤 / 时空坍缩",
+      "allegianceTintPolicy": "universal_neutral",
+      "shadowFloorHex": "#442868",
+      "lowBodyHex": "#7c38b8",
+      "midEnergyHex": "#c856f0",
+      "highEdgeHex": "#f2a8ff",
+      "contactCoreHex": "#fdf0ff",
+      "decalResidueHex": "#3e2c5c",
+      "sparkTripletHex": [
+        "#fdf0ff",
+        "#e288ff",
+        "#8e44cc"
+      ]
+    },
+    "poison_verdant": {
+      "id": "poison_verdant",
+      "labelCn": "翠毒瘟疫",
+      "ailmentCn": "叠层中毒 / 腐蚀护甲",
+      "allegianceTintPolicy": "universal_neutral",
+      "shadowFloorHex": "#1e4234",
+      "lowBodyHex": "#2f7d4e",
+      "midEnergyHex": "#68c958",
+      "highEdgeHex": "#c4f57a",
+      "contactCoreHex": "#f4ffd6",
+      "decalResidueHex": "#264a38",
+      "sparkTripletHex": [
+        "#f4ffd6",
+        "#9ce868",
+        "#3a9458"
+      ]
+    },
+    "holy_radiant": {
+      "id": "holy_radiant",
+      "labelCn": "神圣耀光",
+      "ailmentCn": "奉献净化 / 致盲破邪",
+      "allegianceTintPolicy": "universal_neutral",
+      "shadowFloorHex": "#59402a",
+      "lowBodyHex": "#a67838",
+      "midEnergyHex": "#ebb84b",
+      "highEdgeHex": "#ffe89e",
+      "contactCoreHex": "#fffbe6",
+      "decalResidueHex": "#523e32",
+      "sparkTripletHex": [
+        "#fffbe6",
+        "#ffd878",
+        "#bd8c42"
+      ]
+    },
+    "blood_crimson": {
+      "id": "blood_crimson",
+      "labelCn": "绯血玫瑰",
+      "ailmentCn": "生命偷取 / 鲜血沸腾",
+      "allegianceTintPolicy": "rose_gold_player_vs_crimson_enemy",
+      "shadowFloorHex": "#5c2642",
+      "lowBodyHex": "#a33662",
+      "midEnergyHex": "#e46890",
+      "highEdgeHex": "#ffb8cc",
+      "contactCoreHex": "#fff0f4",
+      "decalResidueHex": "#4f283e",
+      "sparkTripletHex": [
+        "#fff0f4",
+        "#f28eb0",
+        "#b83e6d"
+      ]
+    },
+    "arcane_astral": {
+      "id": "arcane_astral",
+      "labelCn": "奥术星界",
+      "ailmentCn": "奥术涌动 / 魔力震荡",
+      "allegianceTintPolicy": "universal_neutral",
+      "shadowFloorHex": "#2e386b",
+      "lowBodyHex": "#5468bd",
+      "midEnergyHex": "#7ca6ff",
+      "highEdgeHex": "#d4e4ff",
+      "contactCoreHex": "#f5f8ff",
+      "decalResidueHex": "#323c66",
+      "sparkTripletHex": [
+        "#f5f8ff",
+        "#a8c6ff",
+        "#627ad4"
+      ]
+    },
+    "wind_sonic": {
+      "id": "wind_sonic",
+      "labelCn": "风压音爆",
+      "ailmentCn": "强力击退 / 撞墙眩晕暴击",
+      "allegianceTintPolicy": "universal_neutral",
+      "shadowFloorHex": "#2a484c",
+      "lowBodyHex": "#468a88",
+      "midEnergyHex": "#7adbc8",
+      "highEdgeHex": "#cef7ec",
+      "contactCoreHex": "#f4fffb",
+      "decalResidueHex": "#2f4d52",
+      "sparkTripletHex": [
+        "#f4fffb",
+        "#a4ede0",
+        "#54a39e"
+      ]
+    }
+  },
+  "auditSummary": {
+    "effectCount": 24,
+    "totalFrames": 192,
+    "maxUniqueColorsPerEffect": 6,
+    "minLumaBt601": 55.23,
+    "deadBlackPixels": 0,
+    "semiTransparentPixels": 0,
+    "isolated1pxSpeckles": 0,
+    "specklesCleanedDuringBake": 3164,
+    "totalOpaquePixels": 152052,
+    "passed": true
+  },
+  "entries": [
+    {
+      "id": "vfx_meteor_cinder_drop",
+      "row": 0,
+      "nameCn": "天降熔岩陨石",
+      "poeReferenceSkill": "Firestorm / Meteor",
+      "element": "fire_molten",
+      "carrierForm": "vertical_drop",
+      "scopeTier": "screen_large",
+      "judgmentMode": "telegraph_delayed_burst",
+      "spatialEnvelopeMeters": {
+        "radiusM": 3.4,
+        "dropStartAltitudeM": 6.8,
+        "verticalHeightM": 2.6
+      },
+      "timingProfile": {
+        "telegraphSec": 0.75,
+        "activeWindowSec": 0.12,
+        "lingerSec": 0.65,
+        "totalDurationSec": 1.52
+      },
+      "attackSuitability": {
+        "summaryCn": "适合长前摇高倍率爆发法术、Boss 点名红圈砸地、重火器曲射榴弹轰炸，给足走位博弈空间。",
+        "weaponClasses": [
+          "staff",
+          "scepter",
+          "heavy_mortar",
+          "boss_ability"
+        ],
+        "attackTags": [
+          "heavy_aoe",
+          "delayed_nuke",
+          "siege",
+          "boss_slam",
+          "drop_attack"
+        ],
+        "hitstopTier": "heavy_48ms",
+        "impulseProfile": "radial_knockback",
+        "poeSupports": [
+          "aoe_scale",
+          "damage_conversion",
+          "cluster_cascade"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "majidmanzarpour/threejs-vfx (MIT, Cinder Fall) + iamtechartist/spell-vfx-pack (MIT, Meteor)",
+        "directions": 1,
+        "frameCount": 18,
+        "fps": 24,
+        "layerSlices": [
+          "ground_decal",
+          "canopy_front"
+        ],
+        "decayErosion": "worley_threshold"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 0,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 286
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 0,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 877
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 0,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 2582
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 0,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1213
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 0,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1175
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 0,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1148
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 0,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 667
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 0,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 149
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 6,
+        "minLumaBt601": 55.23,
+        "peakLumaBt601": 242.61,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 8097,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_glacial_hail_rain",
+      "row": 1,
+      "nameCn": "凛冬冰雹箭雨",
+      "poeReferenceSkill": "Icestorm / Rain of Arrows",
+      "element": "cold_glacial",
+      "carrierForm": "vertical_drop",
+      "scopeTier": "pack_medium",
+      "judgmentMode": "persistent_dot_tick",
+      "spatialEnvelopeMeters": {
+        "radiusM": 3.2,
+        "dropStartAltitudeM": 5.5,
+        "verticalHeightM": 2.2
+      },
+      "timingProfile": {
+        "telegraphSec": 0.25,
+        "activeWindowSec": 1.8,
+        "tickIntervalSec": 0.3,
+        "lingerSec": 0.3,
+        "totalDurationSec": 2.35
+      },
+      "attackSuitability": {
+        "summaryCn": "适合弓弩曲射箭雨、法系脱手暴风雪封路、路口群体减速控场技能。",
+        "weaponClasses": [
+          "bow",
+          "crossbow",
+          "wand",
+          "staff"
+        ],
+        "attackTags": [
+          "rain_aoe",
+          "zone_control",
+          "chill_field",
+          "drop_attack",
+          "multi_hit"
+        ],
+        "hitstopTier": "none",
+        "impulseProfile": "flinch_chill",
+        "poeSupports": [
+          "aoe_scale",
+          "duration",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "IanCadle/ultra-elements (MIT, Blizzard) + HoangLong256/spritefx (MIT, blizzard)",
+        "directions": 1,
+        "frameCount": 16,
+        "fps": 20,
+        "layerSlices": [
+          "ground_decal",
+          "canopy_front"
+        ],
+        "decayErosion": "shard_breakup"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 96,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 286
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 96,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 657
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 96,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 941
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 96,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 853
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 96,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 898
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 96,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 925
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 96,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 889
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 96,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 896
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 4,
+        "minLumaBt601": 101.36,
+        "peakLumaBt601": 249.35,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 6345,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_astral_sword_fall",
+      "row": 2,
+      "nameCn": "星界天降灵剑落",
+      "poeReferenceSkill": "Bladefall / Ethereal Knives Drop",
+      "element": "arcane_astral",
+      "carrierForm": "vertical_drop",
+      "scopeTier": "tactical_small",
+      "judgmentMode": "telegraph_delayed_burst",
+      "spatialEnvelopeMeters": {
+        "radiusM": 1.6,
+        "dropStartAltitudeM": 4.8,
+        "verticalHeightM": 2.4
+      },
+      "timingProfile": {
+        "telegraphSec": 0.32,
+        "activeWindowSec": 0.08,
+        "lingerSec": 0.45,
+        "totalDurationSec": 0.85
+      },
+      "attackSuitability": {
+        "summaryCn": "适合刺客/剑修标记引爆、挑空连招后的追击落剑、快速点杀后排法师怪。",
+        "weaponClasses": [
+          "dagger",
+          "rapier",
+          "wand",
+          "talisman"
+        ],
+        "attackTags": [
+          "precision_drop",
+          "finisher",
+          "crit_burst",
+          "drop_attack"
+        ],
+        "hitstopTier": "crit_22ms",
+        "impulseProfile": "pin_down",
+        "poeSupports": [
+          "aoe_scale",
+          "cluster_cascade",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "iamtechartist/spell-vfx-pack (MIT, Spirit Blades)",
+        "directions": 1,
+        "frameCount": 12,
+        "fps": 24,
+        "layerSlices": [
+          "ground_decal",
+          "body_mid",
+          "canopy_front"
+        ],
+        "decayErosion": "bayer_4x4"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 192,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 286
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 192,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 533
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 192,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 949
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 192,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 663
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 192,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 663
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 192,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 597
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 192,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 366
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 192,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 140
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 4,
+        "minLumaBt601": 107.71,
+        "peakLumaBt601": 247.9,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 4197,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_frost_nova_ring",
+      "row": 3,
+      "nameCn": "冰霜新星急冻圈",
+      "poeReferenceSkill": "Frost Nova / Vaal Cold Snap",
+      "element": "cold_glacial",
+      "carrierForm": "ground_circle_aoe",
+      "scopeTier": "pack_medium",
+      "judgmentMode": "instant_frame",
+      "spatialEnvelopeMeters": {
+        "radiusM": 2.8,
+        "verticalHeightM": 0.75
+      },
+      "timingProfile": {
+        "telegraphSec": 0.08,
+        "activeWindowSec": 0.1,
+        "lingerSec": 0.32,
+        "totalDurationSec": 0.5
+      },
+      "attackSuitability": {
+        "summaryCn": "适合被群怪包围时的瞬发自保解围技、精英怪【冰霜新星】词缀反击、冰系闪现落地爆发。",
+        "weaponClasses": [
+          "wand",
+          "staff",
+          "shield",
+          "elite_affix"
+        ],
+        "attackTags": [
+          "self_nova",
+          "defensive_burst",
+          "freeze_ring",
+          "circle_aoe"
+        ],
+        "hitstopTier": "crit_22ms",
+        "impulseProfile": "radial_knockback",
+        "poeSupports": [
+          "aoe_scale",
+          "damage_conversion",
+          "echo_repeat"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "HoangLong256/spritefx (MIT, frost_nova) + patch-gg/pixelfx (MIT, ice/frost-nova)",
+        "directions": 1,
+        "frameCount": 10,
+        "fps": 24,
+        "layerSlices": [
+          "ground_decal",
+          "body_mid"
+        ],
+        "decayErosion": "shard_breakup"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 288,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 286
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 288,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 306
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 288,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 872
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 288,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 935
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 288,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 985
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 288,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 939
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 288,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 697
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 288,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 278
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 5,
+        "minLumaBt601": 57.04,
+        "peakLumaBt601": 249.35,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 5298,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_righteous_burn_zone",
+      "row": 4,
+      "nameCn": "正义圣焰驻留圈",
+      "poeReferenceSkill": "Righteous Fire / Consecrated Ground",
+      "element": "fire_molten",
+      "carrierForm": "ground_circle_aoe",
+      "scopeTier": "pack_medium",
+      "judgmentMode": "persistent_dot_tick",
+      "spatialEnvelopeMeters": {
+        "radiusM": 2.6,
+        "verticalHeightM": 0.55
+      },
+      "timingProfile": {
+        "telegraphSec": 0,
+        "activeWindowSec": 4,
+        "tickIntervalSec": 0.25,
+        "lingerSec": 0.2,
+        "totalDurationSec": 4.2
+      },
+      "attackSuitability": {
+        "summaryCn": "适合单手走位流【正义之火】贴身烫怪、燃烧瓶驻留火海、重装坦克持续灼烧光环。",
+        "weaponClasses": [
+          "scepter",
+          "shield",
+          "unarmed",
+          "flask"
+        ],
+        "attackTags": [
+          "walking_burn",
+          "dot_zone",
+          "circle_aoe",
+          "aura_burn"
+        ],
+        "hitstopTier": "none",
+        "impulseProfile": "none",
+        "poeSupports": [
+          "aoe_scale",
+          "duration",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "GameDev-Toolkit/pixel-ability-fx-generator (Apache-2.0) + HoangLong256/spritefx (MIT, doom)",
+        "directions": 1,
+        "frameCount": 16,
+        "fps": 16,
+        "layerSlices": [
+          "ground_decal",
+          "canopy_front"
+        ],
+        "decayErosion": "worley_threshold"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 384,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 286
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 384,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 921
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 384,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 953
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 384,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 897
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 384,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 938
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 384,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 888
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 384,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 547
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 384,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 312
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 4,
+        "minLumaBt601": 91.78,
+        "peakLumaBt601": 242.61,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 5742,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_plague_blight_pool",
+      "row": 5,
+      "nameCn": "瘟疫腐蚀毒沼圈",
+      "poeReferenceSkill": "Caustic Arrow Pool / Contagion",
+      "element": "poison_verdant",
+      "carrierForm": "ground_circle_aoe",
+      "scopeTier": "pack_medium",
+      "judgmentMode": "persistent_dot_tick",
+      "spatialEnvelopeMeters": {
+        "radiusM": 3,
+        "verticalHeightM": 0.45
+      },
+      "timingProfile": {
+        "telegraphSec": 0.12,
+        "activeWindowSec": 3.5,
+        "tickIntervalSec": 0.35,
+        "lingerSec": 0.35,
+        "totalDurationSec": 3.97
+      },
+      "attackSuitability": {
+        "summaryCn": "适合毒药瓶投掷落地沼泽、毒弓腐蚀地面、瘟疫使徒传染扩散圈及怪物死亡遗留毒潭。",
+        "weaponClasses": [
+          "flask",
+          "bow",
+          "claw",
+          "monster_hazard"
+        ],
+        "attackTags": [
+          "poison_pool",
+          "dot_zone",
+          "circle_aoe",
+          "corrosive"
+        ],
+        "hitstopTier": "none",
+        "impulseProfile": "none",
+        "poeSupports": [
+          "aoe_scale",
+          "duration",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "HoangLong256/spritefx (MIT, slime_splat + water) + patch-gg/pixelfx (MIT, nature/poison-cloud)",
+        "directions": 1,
+        "frameCount": 14,
+        "fps": 16,
+        "layerSlices": [
+          "ground_decal"
+        ],
+        "decayErosion": "worley_threshold"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 480,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 286
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 480,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 783
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 480,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 766
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 480,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 782
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 480,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 757
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 480,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 729
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 480,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 464
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 480,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 233
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 5,
+        "minLumaBt601": 96.32,
+        "peakLumaBt601": 247.04,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 4800,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_chaos_hex_cursecircle",
+      "row": 6,
+      "nameCn": "虚空六芒诅咒阵",
+      "poeReferenceSkill": "Despair / Hexblast",
+      "element": "chaos_void",
+      "carrierForm": "ground_circle_aoe",
+      "scopeTier": "screen_large",
+      "judgmentMode": "telegraph_delayed_burst",
+      "spatialEnvelopeMeters": {
+        "radiusM": 3.8,
+        "verticalHeightM": 0.9
+      },
+      "timingProfile": {
+        "telegraphSec": 0.6,
+        "activeWindowSec": 0.1,
+        "lingerSec": 0.4,
+        "totalDurationSec": 1.1
+      },
+      "attackSuitability": {
+        "summaryCn": "适合先挂诅咒减抗再高额引爆的【咒爆】双段玩法、秘术师大范围控场、精英祭司吟唱圈。",
+        "weaponClasses": [
+          "wand",
+          "staff",
+          "grimoire",
+          "elite_affix"
+        ],
+        "attackTags": [
+          "curse_zone",
+          "delayed_nuke",
+          "circle_aoe",
+          "debuff_field"
+        ],
+        "hitstopTier": "heavy_48ms",
+        "impulseProfile": "inward_pull",
+        "poeSupports": [
+          "aoe_scale",
+          "damage_conversion",
+          "cluster_cascade"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "GameDev-Toolkit/pixel-ability-fx-generator (Apache-2.0, 48 formations) + seloc0des/godot-magic-cast-vfx-lite",
+        "directions": 1,
+        "frameCount": 16,
+        "fps": 24,
+        "layerSlices": [
+          "ground_decal",
+          "body_mid"
+        ],
+        "decayErosion": "bayer_4x4"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 576,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 286
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 576,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 306
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 576,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 813
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 576,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 916
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 576,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 555
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 576,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 558
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 576,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 387
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 576,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 204
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 5,
+        "minLumaBt601": 55.67,
+        "peakLumaBt601": 245.6,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 4025,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_radiant_judgment_pillar",
+      "row": 7,
+      "nameCn": "圣光裁决天罚光柱",
+      "poeReferenceSkill": "Divine Pillar / Storm Call",
+      "element": "holy_radiant",
+      "carrierForm": "sky_pillar",
+      "scopeTier": "tactical_small",
+      "judgmentMode": "telegraph_delayed_burst",
+      "spatialEnvelopeMeters": {
+        "radiusM": 1.8,
+        "verticalHeightM": 5.2
+      },
+      "timingProfile": {
+        "telegraphSec": 0.45,
+        "activeWindowSec": 0.14,
+        "lingerSec": 0.36,
+        "totalDurationSec": 0.95
+      },
+      "attackSuitability": {
+        "summaryCn": "适合圣骑/神官定点高削韧轰击、暴击触发天罚落雷/落光柱、Boss 连续走位躲避的多点光柱阵。",
+        "weaponClasses": [
+          "mace",
+          "scepter",
+          "staff",
+          "trigger_proc"
+        ],
+        "attackTags": [
+          "pillar_strike",
+          "poise_breaker",
+          "holy_smite",
+          "single_or_elite"
+        ],
+        "hitstopTier": "heavy_48ms",
+        "impulseProfile": "launch_up",
+        "poeSupports": [
+          "aoe_scale",
+          "echo_repeat",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "iamtechartist/spell-vfx-pack (MIT, Flame Pillar) + patch-gg/pixelfx (MIT, moves/holy-smite)",
+        "directions": 1,
+        "frameCount": 14,
+        "fps": 24,
+        "layerSlices": [
+          "ground_decal",
+          "body_mid",
+          "canopy_front"
+        ],
+        "decayErosion": "bayer_4x4"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 672,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 286
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 672,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1263
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 672,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 3026
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 672,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 2399
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 672,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 2135
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 672,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1764
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 672,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1010
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 672,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 344
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 5,
+        "minLumaBt601": 126.46,
+        "peakLumaBt601": 249.8,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 12227,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_flame_seal_pillar",
+      "row": 8,
+      "nameCn": "业火符印冲天火柱",
+      "poeReferenceSkill": "Flameblast / Cremation",
+      "element": "fire_molten",
+      "carrierForm": "sky_pillar",
+      "scopeTier": "pack_medium",
+      "judgmentMode": "telegraph_delayed_burst",
+      "spatialEnvelopeMeters": {
+        "radiusM": 2.2,
+        "verticalHeightM": 4.8
+      },
+      "timingProfile": {
+        "telegraphSec": 0.55,
+        "activeWindowSec": 0.16,
+        "lingerSec": 0.44,
+        "totalDurationSec": 1.15
+      },
+      "attackSuitability": {
+        "summaryCn": "适合蓄力松手瞬爆的【烈焰爆破】、破韧倒地后的高伤处决火柱、地脉喷泉陷阱。",
+        "weaponClasses": [
+          "staff",
+          "wand",
+          "gauntlet"
+        ],
+        "attackTags": [
+          "pillar_strike",
+          "charge_release",
+          "heavy_aoe",
+          "ignite_burst"
+        ],
+        "hitstopTier": "heavy_48ms",
+        "impulseProfile": "launch_up",
+        "poeSupports": [
+          "aoe_scale",
+          "damage_conversion",
+          "ignite_prolif"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "iamtechartist/spell-vfx-pack (MIT, Flame Pillar) + HoangLong256/spritefx (MIT, fire_tornado)",
+        "directions": 1,
+        "frameCount": 16,
+        "fps": 24,
+        "layerSlices": [
+          "ground_decal",
+          "body_mid",
+          "canopy_front"
+        ],
+        "decayErosion": "worley_threshold"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 768,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 286
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 768,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1280
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 768,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 3048
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 768,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 2405
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 768,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 2136
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 768,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1773
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 768,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1044
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 768,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 385
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 5,
+        "minLumaBt601": 91.78,
+        "peakLumaBt601": 242.61,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 12357,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_void_singularity_pillar",
+      "row": 9,
+      "nameCn": "虚空奇点引力柱",
+      "poeReferenceSkill": "Void Sphere / Voltaic Snare Pillar",
+      "element": "chaos_void",
+      "carrierForm": "sky_pillar",
+      "scopeTier": "pack_medium",
+      "judgmentMode": "persistent_dot_tick",
+      "spatialEnvelopeMeters": {
+        "radiusM": 2.9,
+        "verticalHeightM": 4.5
+      },
+      "timingProfile": {
+        "telegraphSec": 0.2,
+        "activeWindowSec": 2.4,
+        "tickIntervalSec": 0.3,
+        "lingerSec": 0.25,
+        "totalDurationSec": 2.85
+      },
+      "attackSuitability": {
+        "summaryCn": "适合开怪起手把分散怪群吸到一起的战术聚怪柱，配合陨石掉落或重斩一锅端。",
+        "weaponClasses": [
+          "wand",
+          "staff",
+          "orb",
+          "tech_gadget"
+        ],
+        "attackTags": [
+          "gravity_pull",
+          "pillar_strike",
+          "crowd_control",
+          "dot_zone"
+        ],
+        "hitstopTier": "light_16ms",
+        "impulseProfile": "inward_pull",
+        "poeSupports": [
+          "aoe_scale",
+          "duration",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "majidmanzarpour/threejs-vfx (MIT, Voltaic Snare) + IanCadle/ultra-elements (MIT, Singularity)",
+        "directions": 1,
+        "frameCount": 16,
+        "fps": 20,
+        "layerSlices": [
+          "ground_decal",
+          "body_mid",
+          "canopy_front"
+        ],
+        "decayErosion": "worley_threshold"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 864,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 286
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 864,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1275
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 864,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 3041
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 864,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 2435
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 864,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 2154
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 864,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1774
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 864,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1053
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 864,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 330
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 5,
+        "minLumaBt601": 90.92,
+        "peakLumaBt601": 245.6,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 12348,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_titan_heavy_cleave",
+      "row": 10,
+      "nameCn": "重装裂钢大扇斩",
+      "poeReferenceSkill": "Cleave / Heavy Sweep",
+      "element": "physical_steel",
+      "carrierForm": "cone_cleave",
+      "scopeTier": "tactical_small",
+      "judgmentMode": "instant_frame",
+      "spatialEnvelopeMeters": {
+        "radiusM": 2.4,
+        "arcAngleDeg": 130,
+        "verticalHeightM": 1.2
+      },
+      "timingProfile": {
+        "telegraphSec": 0.06,
+        "activeWindowSec": 0.09,
+        "lingerSec": 0.18,
+        "totalDurationSec": 0.33
+      },
+      "attackSuitability": {
+        "summaryCn": "适合双手大剑/球杆/重斧正面顺劈、普攻终结段重击，刀感厚重利落，零拖泥带水。",
+        "weaponClasses": [
+          "greatsword",
+          "greataxe",
+          "heavy_club",
+          "halberd"
+        ],
+        "attackTags": [
+          "melee_cleave",
+          "frontal_cone",
+          "heavy_finisher",
+          "bleed_slash"
+        ],
+        "hitstopTier": "heavy_48ms",
+        "impulseProfile": "directional_knockback",
+        "poeSupports": [
+          "aoe_scale",
+          "damage_conversion",
+          "multistrike"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "HoangLong256/spritefx (MIT, slash) + effekseer/EffectMaterials (CC0-1.0, Sword Slash Ribbon)",
+        "directions": 8,
+        "frameCount": 8,
+        "fps": 30,
+        "layerSlices": [
+          "body_mid",
+          "canopy_front"
+        ],
+        "decayErosion": "bayer_4x4"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 960,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 149
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 960,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 661
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 960,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 833
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 960,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 805
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 960,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 883
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 960,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 847
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 960,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 638
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 960,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 220
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 4,
+        "minLumaBt601": 61.3,
+        "peakLumaBt601": 246.9,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 5036,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_crimson_reaper_arc",
+      "row": 11,
+      "nameCn": "绯月死神宽弧斩",
+      "poeReferenceSkill": "Reave / Lacerate",
+      "element": "blood_crimson",
+      "carrierForm": "cone_cleave",
+      "scopeTier": "pack_medium",
+      "judgmentMode": "instant_frame",
+      "spatialEnvelopeMeters": {
+        "radiusM": 3.1,
+        "arcAngleDeg": 165,
+        "verticalHeightM": 1.3
+      },
+      "timingProfile": {
+        "telegraphSec": 0.05,
+        "activeWindowSec": 0.08,
+        "lingerSec": 0.22,
+        "totalDurationSec": 0.35
+      },
+      "attackSuitability": {
+        "summaryCn": "适合太刀拔刀斩、长镰横扫、香水/丝带系中近距广域扇面清群，攻速快且视觉辨识度极高。",
+        "weaponClasses": [
+          "katana",
+          "scythe",
+          "whip_ribbon",
+          "dual_saber"
+        ],
+        "attackTags": [
+          "wide_slash",
+          "frontal_cone",
+          "life_leech",
+          "fast_clear"
+        ],
+        "hitstopTier": "crit_22ms",
+        "impulseProfile": "directional_knockback",
+        "poeSupports": [
+          "aoe_scale",
+          "multistrike",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "patch-gg/pixelfx (MIT, melee/scythe-reap) + HoangLong256/spritefx (MIT, crescent SDF)",
+        "directions": 8,
+        "frameCount": 8,
+        "fps": 30,
+        "layerSlices": [
+          "body_mid",
+          "canopy_front"
+        ],
+        "decayErosion": "worley_threshold"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 1056,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 238
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 1056,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 825
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 1056,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1020
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 1056,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1017
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 1056,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1119
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 1056,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1063
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 1056,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 675
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 1056,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 229
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 5,
+        "minLumaBt601": 57.34,
+        "peakLumaBt601": 244.94,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 6186,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_sonic_shock_fan",
+      "row": 12,
+      "nameCn": "音爆气浪震退扇",
+      "poeReferenceSkill": "Shockwave / Gale Force Cone",
+      "element": "wind_sonic",
+      "carrierForm": "cone_cleave",
+      "scopeTier": "pack_medium",
+      "judgmentMode": "sweeping_wavefront",
+      "spatialEnvelopeMeters": {
+        "radiusM": 3.4,
+        "arcAngleDeg": 95,
+        "verticalHeightM": 1.4
+      },
+      "timingProfile": {
+        "telegraphSec": 0.04,
+        "activeWindowSec": 0.22,
+        "waveSpeedMps": 15.5,
+        "lingerSec": 0.16,
+        "totalDurationSec": 0.42
+      },
+      "attackSuitability": {
+        "summaryCn": "最适合重低音音箱、吹风机、网球重扣等【推怪撞墙眩晕 +180% 撞墙暴击】战术核心技能。",
+        "weaponClasses": [
+          "sonic_boombox",
+          "ion_dryer",
+          "racket_xl",
+          "shotgun"
+        ],
+        "attackTags": [
+          "wall_slam_enabler",
+          "knockback_cone",
+          "frontal_cone",
+          "crowd_push"
+        ],
+        "hitstopTier": "heavy_48ms",
+        "impulseProfile": "heavy_wall_slam_push",
+        "poeSupports": [
+          "aoe_scale",
+          "knockback_amplify",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "IanCadle/ultra-elements (MIT, Wind Shock) + patch-gg/pixelfx (MIT, sci-fi/emp-blast)",
+        "directions": 8,
+        "frameCount": 9,
+        "fps": 24,
+        "layerSlices": [
+          "ground_decal",
+          "body_mid"
+        ],
+        "decayErosion": "bayer_4x4"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 1152,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 181
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 1152,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 189
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 1152,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 306
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 1152,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 414
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 1152,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 516
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 1152,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 572
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 1152,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 424
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 1152,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 139
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 4,
+        "minLumaBt601": 117.44,
+        "peakLumaBt601": 251.26,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 2741,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_sunder_earth_fissure",
+      "row": 13,
+      "nameCn": "裂地玄武岩突刺波",
+      "poeReferenceSkill": "Sunder / Earthshatter",
+      "element": "physical_steel",
+      "carrierForm": "line_fissure",
+      "scopeTier": "corridor_long",
+      "judgmentMode": "sweeping_wavefront",
+      "spatialEnvelopeMeters": {
+        "lengthM": 7.5,
+        "widthM": 1.3,
+        "verticalHeightM": 1.65
+      },
+      "timingProfile": {
+        "telegraphSec": 0.12,
+        "activeWindowSec": 0.45,
+        "waveSpeedMps": 16.8,
+        "lingerSec": 0.55,
+        "totalDurationSec": 1.12
+      },
+      "attackSuitability": {
+        "summaryCn": "适合重锤/战斧猛砸地面向前推进的中远距直线破阵技，以及铁巨像 Boss 的招牌直线裂地。",
+        "weaponClasses": [
+          "warhammer",
+          "maul",
+          "greataxe",
+          "boss_ability"
+        ],
+        "attackTags": [
+          "ground_slam_line",
+          "fissure_wave",
+          "armor_break",
+          "corridor_clear"
+        ],
+        "hitstopTier": "heavy_48ms",
+        "impulseProfile": "launch_up",
+        "poeSupports": [
+          "aoe_scale",
+          "fist_of_war",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "iamtechartist/spell-vfx-pack (MIT, Rock Spike Wave)",
+        "directions": 8,
+        "frameCount": 14,
+        "fps": 24,
+        "layerSlices": [
+          "ground_decal",
+          "body_mid"
+        ],
+        "decayErosion": "shard_breakup"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 1248,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 216
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 1248,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 380
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 1248,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 681
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 1248,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 818
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 1248,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1111
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 1248,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1322
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 1248,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 891
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 1248,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 385
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 6,
+        "minLumaBt601": 61.3,
+        "peakLumaBt601": 246.9,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 5804,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_glacial_cascade_wave",
+      "row": 14,
+      "nameCn": "冰川之刺破土连波",
+      "poeReferenceSkill": "Glacial Cascade",
+      "element": "cold_glacial",
+      "carrierForm": "line_fissure",
+      "scopeTier": "corridor_long",
+      "judgmentMode": "sweeping_wavefront",
+      "spatialEnvelopeMeters": {
+        "lengthM": 8.2,
+        "widthM": 1.5,
+        "verticalHeightM": 2.1
+      },
+      "timingProfile": {
+        "telegraphSec": 0.1,
+        "activeWindowSec": 0.48,
+        "waveSpeedMps": 17.2,
+        "lingerSec": 0.5,
+        "totalDurationSec": 1.08
+      },
+      "attackSuitability": {
+        "summaryCn": "适合狭窄街巷地形的冰法主力直线推进技，对大型体型 Boss 可造成多波重叠命中。",
+        "weaponClasses": [
+          "staff",
+          "wand",
+          "scepter"
+        ],
+        "attackTags": [
+          "ice_spike_line",
+          "fissure_wave",
+          "freeze_push",
+          "corridor_clear"
+        ],
+        "hitstopTier": "crit_22ms",
+        "impulseProfile": "directional_knockback",
+        "poeSupports": [
+          "aoe_scale",
+          "damage_conversion",
+          "echo_repeat"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "majidmanzarpour/threejs-vfx (MIT, Frost Lance) + IanCadle/ultra-elements (MIT, Glacial Spike)",
+        "directions": 8,
+        "frameCount": 14,
+        "fps": 24,
+        "layerSlices": [
+          "ground_decal",
+          "body_mid",
+          "canopy_front"
+        ],
+        "decayErosion": "shard_breakup"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 1344,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 216
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 1344,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 380
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 1344,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 681
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 1344,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 818
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 1344,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1111
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 1344,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1326
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 1344,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 911
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 1344,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 279
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 6,
+        "minLumaBt601": 57.04,
+        "peakLumaBt601": 249.35,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 5722,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_divine_nova_beam",
+      "row": 15,
+      "nameCn": "耀光贯通审判射线",
+      "poeReferenceSkill": "Divine Ire / Scorching Ray",
+      "element": "holy_radiant",
+      "carrierForm": "channeled_beam",
+      "scopeTier": "corridor_long",
+      "judgmentMode": "persistent_dot_tick",
+      "spatialEnvelopeMeters": {
+        "lengthM": 11,
+        "widthM": 0.9,
+        "verticalHeightM": 1.1
+      },
+      "timingProfile": {
+        "telegraphSec": 0.28,
+        "activeWindowSec": 1.2,
+        "tickIntervalSec": 0.15,
+        "lingerSec": 0.18,
+        "totalDurationSec": 1.66
+      },
+      "attackSuitability": {
+        "summaryCn": "适合长焦相机闪光炮、神圣哀恸蓄力贯通炮、站桩引导激光扫射整条街道怪群。",
+        "weaponClasses": [
+          "telephoto_camera",
+          "staff",
+          "heavy_laser",
+          "scepter"
+        ],
+        "attackTags": [
+          "laser_beam",
+          "channeled_burn",
+          "line_pierce",
+          "corridor_clear"
+        ],
+        "hitstopTier": "light_16ms",
+        "impulseProfile": "flinch_chill",
+        "poeSupports": [
+          "duration",
+          "damage_conversion",
+          "aoe_scale"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "majidmanzarpour/threejs-vfx (MIT, Nova Beam) + HoangLong256/spritefx (MIT, laser_beam)",
+        "directions": 16,
+        "frameCount": 10,
+        "fps": 24,
+        "layerSlices": [
+          "ground_decal",
+          "body_mid",
+          "canopy_front"
+        ],
+        "decayErosion": "bayer_4x4"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 1440,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 216
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 1440,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 917
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 1440,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1959
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 1440,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1892
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 1440,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1892
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 1440,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1744
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 1440,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1170
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 1440,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 518
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 4,
+        "minLumaBt601": 126.46,
+        "peakLumaBt601": 249.8,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 10308,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_voltaic_rail_lance",
+      "row": 16,
+      "nameCn": "雷霆电磁瞬穿束",
+      "poeReferenceSkill": "Crackling Lance / Railgun Shot",
+      "element": "lightning_voltaic",
+      "carrierForm": "channeled_beam",
+      "scopeTier": "corridor_long",
+      "judgmentMode": "instant_frame",
+      "spatialEnvelopeMeters": {
+        "lengthM": 12.5,
+        "widthM": 0.7,
+        "verticalHeightM": 1
+      },
+      "timingProfile": {
+        "telegraphSec": 0.18,
+        "activeWindowSec": 0.06,
+        "lingerSec": 0.26,
+        "totalDurationSec": 0.5
+      },
+      "attackSuitability": {
+        "summaryCn": "适合狙击步枪/电磁炮蓄力瞬狙、高暴击感电穿透射击，指哪打哪零弹道延迟。",
+        "weaponClasses": [
+          "sniper_rifle",
+          "railgun",
+          "wand",
+          "spear"
+        ],
+        "attackTags": [
+          "hitscan_beam",
+          "sniper_pierce",
+          "crit_burst",
+          "shock_line"
+        ],
+        "hitstopTier": "heavy_48ms",
+        "impulseProfile": "directional_knockback",
+        "poeSupports": [
+          "damage_conversion",
+          "crit_amplify"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "majidmanzarpour/threejs-vfx (MIT, Storm Lance)",
+        "directions": 16,
+        "frameCount": 8,
+        "fps": 30,
+        "layerSlices": [
+          "ground_decal",
+          "body_mid"
+        ],
+        "decayErosion": "bayer_4x4"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 1536,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 216
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 1536,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 917
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 1536,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1766
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 1536,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1147
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 1536,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1148
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 1536,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1068
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 1536,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 730
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 1536,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 309
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 4,
+        "minLumaBt601": 99.49,
+        "peakLumaBt601": 250.84,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 7301,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_molten_fireball_proj",
+      "row": 17,
+      "nameCn": "熔核爆裂火球弹",
+      "poeReferenceSkill": "Fireball / Rolling Magma",
+      "element": "fire_molten",
+      "carrierForm": "ballistic_projectile",
+      "scopeTier": "corridor_long",
+      "judgmentMode": "projectile_collision",
+      "spatialEnvelopeMeters": {
+        "lengthM": 10.5,
+        "widthM": 0.45,
+        "radiusM": 1.4,
+        "verticalHeightM": 0.9
+      },
+      "timingProfile": {
+        "telegraphSec": 0.04,
+        "activeWindowSec": 0.85,
+        "projectileSpeedMps": 12.5,
+        "lingerSec": 0.24,
+        "totalDurationSec": 1.13
+      },
+      "attackSuitability": {
+        "summaryCn": "最适合连携【高阶多重投射 GMP】扇形齐射 3-5 发的经典法系/高压珍珠炮平 A 与主力清图弹。",
+        "weaponClasses": [
+          "wand",
+          "staff",
+          "boba_cannon",
+          "pistol"
+        ],
+        "attackTags": [
+          "ranged_projectile",
+          "gmp_volley",
+          "explode_on_hit",
+          "auto_attack"
+        ],
+        "hitstopTier": "light_16ms",
+        "impulseProfile": "radial_knockback",
+        "poeSupports": [
+          "gmp_volley",
+          "pierce",
+          "chain",
+          "aoe_scale",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "iamtechartist/spell-vfx-pack (MIT, Fireball) + HoangLong256/spritefx (MIT, explosion)",
+        "directions": 16,
+        "frameCount": 12,
+        "fps": 24,
+        "layerSlices": [
+          "body_mid",
+          "canopy_front"
+        ],
+        "decayErosion": "worley_threshold"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 1632,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 154
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 1632,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 671
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 1632,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 701
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 1632,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 701
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 1632,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 701
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 1632,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 983
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 1632,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 918
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 1632,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 573
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 5,
+        "minLumaBt601": 56.46,
+        "peakLumaBt601": 242.61,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 5402,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_spectral_throw_blades",
+      "row": 18,
+      "nameCn": "灵体回旋飞刃弹",
+      "poeReferenceSkill": "Spectral Throw / Chakram",
+      "element": "arcane_astral",
+      "carrierForm": "ballistic_projectile",
+      "scopeTier": "corridor_long",
+      "judgmentMode": "projectile_collision",
+      "spatialEnvelopeMeters": {
+        "lengthM": 9,
+        "widthM": 0.65,
+        "verticalHeightM": 1
+      },
+      "timingProfile": {
+        "telegraphSec": 0.04,
+        "activeWindowSec": 1.1,
+        "projectileSpeedMps": 14,
+        "pierceCount": 99,
+        "lingerSec": 0.15,
+        "totalDurationSec": 1.29
+      },
+      "attackSuitability": {
+        "summaryCn": "极度契合黑胶唱片飞碟、回旋飞刀、灵体武器投掷，去程+返程双段穿透收割整排敌人。",
+        "weaponClasses": [
+          "vinyl_disc",
+          "claw",
+          "dagger",
+          "sword"
+        ],
+        "attackTags": [
+          "boomerang_proj",
+          "infinite_pierce",
+          "gmp_volley",
+          "ranged_projectile"
+        ],
+        "hitstopTier": "light_16ms",
+        "impulseProfile": "flinch_chill",
+        "poeSupports": [
+          "gmp_volley",
+          "damage_conversion",
+          "proj_speed"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "Binbun Magic Projectiles VFX (CC0-1.0) + patch-gg/pixelfx (MIT, projectiles/energy-disc)",
+        "directions": 16,
+        "frameCount": 8,
+        "fps": 24,
+        "layerSlices": [
+          "body_mid"
+        ],
+        "decayErosion": "bayer_4x4"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 1728,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 154
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 1728,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 791
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 1728,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 799
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 1728,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 799
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 1728,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 799
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 1728,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 799
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 1728,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 699
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 1728,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 415
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 5,
+        "minLumaBt601": 58.82,
+        "peakLumaBt601": 247.9,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 5255,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_venom_barrage_darts",
+      "row": 19,
+      "nameCn": "翠毒速射针刺弹",
+      "poeReferenceSkill": "Venom Gyre / Barrage",
+      "element": "poison_verdant",
+      "carrierForm": "ballistic_projectile",
+      "scopeTier": "corridor_long",
+      "judgmentMode": "projectile_collision",
+      "spatialEnvelopeMeters": {
+        "lengthM": 9.5,
+        "widthM": 0.32,
+        "verticalHeightM": 0.85
+      },
+      "timingProfile": {
+        "telegraphSec": 0,
+        "activeWindowSec": 0.55,
+        "projectileSpeedMps": 18,
+        "pierceCount": 1,
+        "lingerSec": 0.1,
+        "totalDurationSec": 0.65
+      },
+      "attackSuitability": {
+        "summaryCn": "适合冲锋枪/吹箭/双枪走 A 高攻速流派，每秒发射 8-12 枚画面依然干净锐利零光污染。",
+        "weaponClasses": [
+          "smg",
+          "dual_pistol",
+          "bow",
+          "blowgun"
+        ],
+        "attackTags": [
+          "rapid_fire",
+          "poison_stack",
+          "ranged_projectile",
+          "auto_attack"
+        ],
+        "hitstopTier": "none",
+        "impulseProfile": "none",
+        "poeSupports": [
+          "gmp_volley",
+          "pierce",
+          "chain",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "Binbun Magic Projectiles VFX (CC0-1.0, Sharp Javelin) + HoangLong256/spritefx (MIT, stream)",
+        "directions": 16,
+        "frameCount": 6,
+        "fps": 30,
+        "layerSlices": [
+          "body_mid"
+        ],
+        "decayErosion": "bayer_4x4"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 1824,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 154
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 1824,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 453
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 1824,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 459
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 1824,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 459
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 1824,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 459
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 1824,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 459
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 1824,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 416
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 1824,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 273
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 4,
+        "minLumaBt601": 96.32,
+        "peakLumaBt601": 247.04,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 3132,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_storm_chain_arc",
+      "row": 20,
+      "nameCn": "雷暴天劫连锁电弧",
+      "poeReferenceSkill": "Arc",
+      "element": "lightning_voltaic",
+      "carrierForm": "chain_arc",
+      "scopeTier": "corridor_long",
+      "judgmentMode": "chain_topology_bounce",
+      "spatialEnvelopeMeters": {
+        "lengthM": 8.5,
+        "chainBounceRadiusM": 4.2,
+        "verticalHeightM": 1.05
+      },
+      "timingProfile": {
+        "telegraphSec": 0.04,
+        "activeWindowSec": 0.14,
+        "maxChainBounces": 5,
+        "lingerSec": 0.16,
+        "totalDurationSec": 0.34
+      },
+      "attackSuitability": {
+        "summaryCn": "单手操作 ARPG 神技：无需精细瞄准，命中首怪自动按拓扑最近邻弹射清光全群，视觉爽感极强。",
+        "weaponClasses": [
+          "wand",
+          "staff",
+          "ion_dryer",
+          "tesla_gun"
+        ],
+        "attackTags": [
+          "chain_lightning",
+          "auto_target_pack",
+          "shock_arc",
+          "fast_clear"
+        ],
+        "hitstopTier": "crit_22ms",
+        "impulseProfile": "flinch_chill",
+        "poeSupports": [
+          "chain",
+          "damage_conversion",
+          "crit_amplify"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "iamtechartist/spell-vfx-pack (MIT, Chain Lightning) + HoangLong256/spritefx (MIT, bolt)",
+        "directions": 1,
+        "frameCount": 6,
+        "fps": 24,
+        "layerSlices": [
+          "body_mid",
+          "canopy_front"
+        ],
+        "decayErosion": "bayer_4x4"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 1920,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 90
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 1920,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 836
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 1920,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 1008
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 1920,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 740
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 1920,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 750
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 1920,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 685
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 1920,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 492
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 1920,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 204
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 4,
+        "minLumaBt601": 99.49,
+        "peakLumaBt601": 250.84,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 4805,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_cyclone_blade_vortex",
+      "row": 21,
+      "nameCn": "旋风剑刃环绕场",
+      "poeReferenceSkill": "Cyclone / Blade Vortex",
+      "element": "wind_sonic",
+      "carrierForm": "orbit_aura_vortex",
+      "scopeTier": "tactical_small",
+      "judgmentMode": "persistent_dot_tick",
+      "spatialEnvelopeMeters": {
+        "radiusM": 2.1,
+        "verticalHeightM": 1.15
+      },
+      "timingProfile": {
+        "telegraphSec": 0,
+        "activeWindowSec": 3,
+        "tickIntervalSec": 0.16,
+        "lingerSec": 0.15,
+        "totalDurationSec": 3.15
+      },
+      "attackSuitability": {
+        "summaryCn": "适合移动施法免硬直的【旋风斩】与贴身【飞刃风暴】，单手摇杆推图割草最丝滑的核心形态。",
+        "weaponClasses": [
+          "dual_saber",
+          "greatsword",
+          "vinyl_disc",
+          "halberd"
+        ],
+        "attackTags": [
+          "moving_channel",
+          "spin_to_win",
+          "orbit_blades",
+          "melee_aoe"
+        ],
+        "hitstopTier": "none",
+        "impulseProfile": "inward_pull",
+        "poeSupports": [
+          "aoe_scale",
+          "duration",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "IanCadle/ultra-elements (MIT, Cyclone) + effekseer/EffectMaterials (CC0-1.0, Vortex Ring)",
+        "directions": 1,
+        "frameCount": 12,
+        "fps": 24,
+        "layerSlices": [
+          "ground_decal",
+          "canopy_front"
+        ],
+        "decayErosion": "bayer_4x4"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 2016,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 286
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 2016,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 816
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 2016,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 756
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 2016,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 816
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 2016,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 748
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 2016,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 816
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 2016,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 748
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 2016,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 816
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 4,
+        "minLumaBt601": 117.44,
+        "peakLumaBt601": 251.26,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 5802,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_aegis_ward_aura",
+      "row": 22,
+      "nameCn": "圣盾棱镜保留光环",
+      "poeReferenceSkill": "Determination / Tempest Shield",
+      "element": "holy_radiant",
+      "carrierForm": "orbit_aura_vortex",
+      "scopeTier": "tactical_small",
+      "judgmentMode": "persistent_dot_tick",
+      "spatialEnvelopeMeters": {
+        "radiusM": 1.9,
+        "verticalHeightM": 1.35
+      },
+      "timingProfile": {
+        "telegraphSec": 0,
+        "activeWindowSec": 6,
+        "tickIntervalSec": 0.5,
+        "lingerSec": 0.2,
+        "totalDurationSec": 6.2
+      },
+      "attackSuitability": {
+        "summaryCn": "适合玩家常驻防御/增益光环、受击格挡反伤盾、以及精英怪【护盾/无敌】词缀的清晰视觉提示。",
+        "weaponClasses": [
+          "shield",
+          "scepter",
+          "camera_lens",
+          "elite_affix"
+        ],
+        "attackTags": [
+          "reserved_aura",
+          "orbit_shield",
+          "defensive_buff",
+          "counter_pulse"
+        ],
+        "hitstopTier": "none",
+        "impulseProfile": "none",
+        "poeSupports": [
+          "aoe_scale",
+          "duration",
+          "damage_conversion"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "GameDev-Toolkit/pixel-ability-fx-generator (Apache-2.0, barrier/aura)",
+        "directions": 1,
+        "frameCount": 16,
+        "fps": 16,
+        "layerSlices": [
+          "ground_decal",
+          "canopy_front"
+        ],
+        "decayErosion": "bayer_4x4"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 2112,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 286
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 2112,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 780
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 2112,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 837
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 2112,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 780
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 2112,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 801
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 2112,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 821
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 2112,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 805
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 2112,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 821
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 4,
+        "minLumaBt601": 126.46,
+        "peakLumaBt601": 249.8,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 5931,
+        "passed": true
+      }
+    },
+    {
+      "id": "vfx_herald_ice_shatter",
+      "row": 23,
+      "nameCn": "冰捷群怪连环碎冰爆",
+      "poeReferenceSkill": "Herald of Ice / Herald of Ash",
+      "element": "cold_glacial",
+      "carrierForm": "herald_shatter_burst",
+      "scopeTier": "tactical_small",
+      "judgmentMode": "instant_frame",
+      "spatialEnvelopeMeters": {
+        "radiusM": 1.7,
+        "verticalHeightM": 1.3
+      },
+      "timingProfile": {
+        "telegraphSec": 0,
+        "activeWindowSec": 0.06,
+        "lingerSec": 0.2,
+        "totalDurationSec": 0.26
+      },
+      "attackSuitability": {
+        "summaryCn": "PoE 刷图灵魂爽点【捷光环连环爆】：击败冻结/异常敌人瞬间触发连锁小范围爆炸，一键转火色板即为灰烬之捷。",
+        "weaponClasses": [
+          "trigger_proc",
+          "any_weapon"
+        ],
+        "attackTags": [
+          "on_kill_explode",
+          "herald_chain_pop",
+          "pack_shatter",
+          "hit_feedback"
+        ],
+        "hitstopTier": "crit_22ms",
+        "impulseProfile": "radial_knockback",
+        "poeSupports": [
+          "aoe_scale",
+          "damage_conversion",
+          "crit_amplify"
+        ]
+      },
+      "pixelBakingRecipe": {
+        "openSourceUpstream": "HoangLong256/spritefx (MIT, hit_spark + frost_nova) + patch-gg/pixelfx (MIT, impacts/critical-hit)",
+        "directions": 1,
+        "frameCount": 8,
+        "fps": 30,
+        "layerSlices": [
+          "body_mid",
+          "canopy_front"
+        ],
+        "decayErosion": "shard_breakup"
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "phase": "telegraph",
+          "sx": 0,
+          "sy": 2208,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 202
+        },
+        {
+          "frameIndex": 1,
+          "phase": "anticipation",
+          "sx": 128,
+          "sy": 2208,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 307
+        },
+        {
+          "frameIndex": 2,
+          "phase": "active_flash",
+          "sx": 256,
+          "sy": 2208,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 688
+        },
+        {
+          "frameIndex": 3,
+          "phase": "sustain",
+          "sx": 384,
+          "sy": 2208,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 622
+        },
+        {
+          "frameIndex": 4,
+          "phase": "sustain",
+          "sx": 512,
+          "sy": 2208,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 671
+        },
+        {
+          "frameIndex": 5,
+          "phase": "erosion_decay",
+          "sx": 640,
+          "sy": 2208,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 476
+        },
+        {
+          "frameIndex": 6,
+          "phase": "erosion_decay",
+          "sx": 768,
+          "sy": 2208,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 225
+        },
+        {
+          "frameIndex": 7,
+          "phase": "erosion_decay",
+          "sx": 896,
+          "sy": 2208,
+          "sw": 128,
+          "sh": 96,
+          "pivotX": 64,
+          "pivotY": 62,
+          "opaquePixels": 0
+        }
+      ],
+      "audit": {
+        "uniqueOpaqueColors": 5,
+        "minLumaBt601": 57.04,
+        "peakLumaBt601": 249.35,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "isolated1pxSpeckles": 0,
+        "totalOpaquePixels": 3191,
+        "passed": true
+      }
+    }
+  ]
+}
