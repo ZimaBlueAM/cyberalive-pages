@@ -93,7 +93,7 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-DiUS3-IR.js"></script>
+    <script type="module" crossorigin src="/assets/index-CxyA_46E.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-three-mkYrdwNs.js">
     <link rel="modulepreload" crossorigin href="/assets/firearmBallisticsVfx-DF6xWIcV.js">
     <link rel="modulepreload" crossorigin href="/assets/townHero-D38WkhJv.js">
@@ -127,8 +127,6 @@
     </div>
     <script>
       if ("serviceWorker" in navigator) {
-        const hadController = Boolean(navigator.serviceWorker.controller);
-        let refreshed = false;
         const canSafeReload = () => {
           try {
             const last = Number(sessionStorage.getItem("vw_sw_reload_ts") || "0");
@@ -138,21 +136,21 @@
           } catch {}
           return true;
         };
-        navigator.serviceWorker.addEventListener("controllerchange", () => {
-          // NEVER reload on initial first-visit claim (`null -> SW`), and enforce 15s circuit breaker!
-          if (!hadController || refreshed) return;
-          if (!canSafeReload()) return;
-          refreshed = true;
-          window.location.reload();
-        });
+        // A running game keeps its current hashed modules. A new worker may
+        // claim several tabs. It must never reload a fight, login or save.
         window.addEventListener("vite:preloadError", (ev) => {
           if (!canSafeReload()) return;
           if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
           window.location.reload();
         });
         window.addEventListener("load", () => {
+          // The edge caches the unversioned worker for four hours. Use the
+          // boot module's immutable Vite hash, with one scope across releases.
+          const entry = document.querySelector('script[type="module"][src]')?.getAttribute("src") || "";
+          const version = /-([A-Za-z0-9_-]{8})\.js$/.exec(entry)?.[1];
+          const worker = version ? "./sw.js?v=" + version : "./sw.js";
           navigator.serviceWorker
-            .register("./sw.js", { scope: "./", updateViaCache: "none" })
+            .register(worker, { scope: "./", updateViaCache: "none" })
             .then((reg) => {
               let lastCheck = Date.now();
               document.addEventListener("visibilitychange", () => {
