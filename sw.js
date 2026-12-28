@@ -1,5 +1,5 @@
-const CACHE_VERSION = '20261228145020';
-const SHELL_CACHE = 'voidwalker-shell-20261228145020';
+const CACHE_VERSION = '20261228150645';
+const SHELL_CACHE = 'voidwalker-shell-20261228150645';
 const CHUNKS_CACHE = 'voidwalker-chunks-v1';
 const MEDIA_CACHE = 'voidwalker-media-v4';
 const MAX_CHUNKS_ENTRIES = 160;
@@ -24,7 +24,8 @@ function isImmutableMediaUrl(url) {
   if (
     p.startsWith('/assets/voidwalker/daybar/') ||
     p.startsWith('/assets/voidwalker/v2/cast/') ||
-    p.startsWith('/assets/voidwalker/v2/fit/')
+    p.startsWith('/assets/voidwalker/v2/fit/') ||
+    p.startsWith('/assets/voidwalker/baked/')
   ) {
     return true;
   }
@@ -236,11 +237,9 @@ self.addEventListener('install', (event) => {
       } catch {}
       await cache.addAll([
         '/manifest.webmanifest',
-        '/icons/cyber-alive-48-0d2fd7ad.png',
-        '/icons/cyber-alive-180-11f41006.png',
-        '/icons/cyber-alive-192-e0bba617.png',
-        '/icons/cyber-alive-512-9fd8aeb0.png',
-        '/icons/cyber-alive-mask-fb9497fd.png',
+        '/icons/icon-192.png',
+        '/icons/icon-512.png',
+        '/icons/apple-touch-icon.png',
       ]).catch(() => {});
     }).catch(() => {})
   );
@@ -354,7 +353,27 @@ self.addEventListener('fetch', (event) => {
           return offlineResponse();
         }
       }
-      // Unversioned mutable files (e.g. manifests/boards without hash): Stale-While-Revalidate or Network-First
+      // OSM city geometry (/assets/voidwalker/osm/*.json, e.g. 2MB shanghai_west_v1.json):
+      // Stale-While-Revalidate -> 0ms instant open from disk while silently refreshing updates in background!
+      if (url.pathname.startsWith('/assets/voidwalker/osm/')) {
+        const cached = await cache.match(req);
+        const netRefresh = fetch(req)
+          .then((res) => {
+            const ct = (res.headers.get('content-type') || '').toLowerCase();
+            if (res && res.ok && !ct.includes('text/html')) {
+              cache.put(req, res.clone()).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => null);
+        if (cached) {
+          bgWrite = netRefresh;
+          return cached;
+        }
+        const net = await netRefresh;
+        return net || offlineResponse();
+      }
+      // Other unversioned mutable files (e.g. live review boards): Network-First with offline cache fallback
       try {
         const res = await fetch(req);
         const ct = (res.headers.get('content-type') || '').toLowerCase();
