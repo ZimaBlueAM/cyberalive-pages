@@ -1,9 +1,9 @@
-const CACHE_VERSION = '20261228152833';
-const SHELL_CACHE = 'voidwalker-shell-20261228152833';
+const CACHE_VERSION = '20261228153455';
+const SHELL_CACHE = 'voidwalker-shell-20261228153455';
 const CHUNKS_CACHE = 'voidwalker-chunks-v1';
 const MEDIA_CACHE = 'voidwalker-media-v4';
 const MAX_CHUNKS_ENTRIES = 160;
-const NAV_NETWORK_FAST_RACE_MS = 450;
+const NAV_NETWORK_FAST_RACE_MS = 180;
 const STALE_PRUNE_DEBOUNCE_MS = 12000;
 const latestVersionByPath = new Map();
 let stalePruneTimer = null;
@@ -237,11 +237,9 @@ self.addEventListener('install', (event) => {
       } catch {}
       await cache.addAll([
         '/manifest.webmanifest',
-        '/icons/cyber-alive-48-0d2fd7ad.png',
-        '/icons/cyber-alive-180-11f41006.png',
-        '/icons/cyber-alive-192-e0bba617.png',
-        '/icons/cyber-alive-512-9fd8aeb0.png',
-        '/icons/cyber-alive-mask-fb9497fd.png',
+        '/icons/icon-192.png',
+        '/icons/icon-512.png',
+        '/icons/apple-touch-icon.png',
       ]).catch(() => {});
     }).catch(() => {})
   );
