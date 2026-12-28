@@ -1,5 +1,5 @@
-const CACHE_VERSION = '20261228223302';
-const SHELL_CACHE = 'voidwalker-shell-20261228223302';
+const CACHE_VERSION = '20261228230029';
+const SHELL_CACHE = 'voidwalker-shell-20261228230029';
 const CHUNKS_CACHE = 'voidwalker-chunks-v1';
 const MEDIA_CACHE = 'voidwalker-media-v4';
 const MAX_CHUNKS_ENTRIES = 160;
