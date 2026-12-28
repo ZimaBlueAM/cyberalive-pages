@@ -1,10 +1,14 @@
-const CACHE_VERSION = '20261228135337';
-const SHELL_CACHE = 'voidwalker-shell-20261228135337';
+const CACHE_VERSION = '20261228135603';
+const SHELL_CACHE = 'voidwalker-shell-20261228135603';
+const CHUNKS_CACHE = 'voidwalker-chunks-v1';
 const MEDIA_CACHE = 'voidwalker-media-v4';
+const MAX_CHUNKS_ENTRIES = 160;
+const NAV_NETWORK_FAST_RACE_MS = 450;
 const STALE_PRUNE_DEBOUNCE_MS = 12000;
 const latestVersionByPath = new Map();
 let stalePruneTimer = null;
 let stalePruneRunning = false;
+let activePrewarmId = 0;
 
 function offlineResponse() {
   return new Response('Offline', {
@@ -12,6 +16,19 @@ function offlineResponse() {
     statusText: 'Offline',
     headers: { 'content-type': 'text/plain; charset=utf-8' },
   });
+}
+
+function isImmutableMediaUrl(url) {
+  if (url.searchParams.has('v')) return true;
+  const p = url.pathname;
+  if (
+    p.startsWith('/assets/voidwalker/daybar/') ||
+    p.startsWith('/assets/voidwalker/v2/cast/') ||
+    p.startsWith('/assets/voidwalker/v2/fit/')
+  ) {
+    return true;
+  }
+  return /[._-][0-9a-f]{8,}\.(?:vwc|vwa|vwa2|gz|bin|png|jpg|webp|json)$/i.test(p);
 }
 
 async function pruneStaleMediaCache() {
@@ -51,6 +68,16 @@ async function pruneStaleMediaCache() {
   }
 }
 
+async function pruneOldChunksCache() {
+  try {
+    const cache = await caches.open(CHUNKS_CACHE);
+    const keys = await cache.keys();
+    if (keys.length <= MAX_CHUNKS_ENTRIES) return;
+    const excess = keys.length - MAX_CHUNKS_ENTRIES;
+    await Promise.all(keys.slice(0, excess).map((k) => cache.delete(k)));
+  } catch {}
+}
+
 function scheduleStaleMediaPrune() {
   if (stalePruneTimer !== null) clearTimeout(stalePruneTimer);
   stalePruneTimer = setTimeout(() => {
@@ -61,10 +88,15 @@ function scheduleStaleMediaPrune() {
 
 async function collectSwStatus() {
   let shellCount = 0;
+  let chunksCount = 0;
   let mediaCount = 0;
   try {
     const shell = await caches.open(SHELL_CACHE);
     shellCount = (await shell.keys()).length;
+  } catch {}
+  try {
+    const chunks = await caches.open(CHUNKS_CACHE);
+    chunksCount = (await chunks.keys()).length;
   } catch {}
   try {
     const media = await caches.open(MEDIA_CACHE);
@@ -74,11 +106,13 @@ async function collectSwStatus() {
     type: 'SW_STATUS',
     version: CACHE_VERSION,
     shellCache: SHELL_CACHE,
+    chunksCache: CHUNKS_CACHE,
     mediaCache: MEDIA_CACHE,
     shellCount,
+    chunksCount,
     mediaCount,
-    cachedCount: shellCount + mediaCount,
-    offlineReady: shellCount > 0,
+    cachedCount: shellCount + chunksCount + mediaCount,
+    offlineReady: shellCount > 0 || chunksCount > 0,
   };
 }
 
@@ -94,6 +128,100 @@ async function notifyClients(payload) {
   } catch {}
 }
 
+async function cacheBundlesFromHtml(html) {
+  try {
+    const chunksCache = await caches.open(CHUNKS_CACHE);
+    const matches = [...html.matchAll(/(?:src|href)=["']([^"']*assets\/[^"']+\.(?:js|css))["']/g)];
+    const bundleUrls = [...new Set(
+      matches
+        .map((m) => new URL(m[1], self.location.origin).href)
+        .filter((u) => new URL(u).origin === self.location.origin && !u.includes('.vwa'))
+    )];
+    for (const u of bundleUrls) {
+      const hit = await chunksCache.match(u);
+      if (hit) continue;
+      try {
+        const res = await fetch(u);
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (res && res.ok && !ct.includes('text/html')) {
+          await chunksCache.put(u, res.clone());
+        }
+      } catch {}
+    }
+  } catch {}
+}
+
+async function runPrewarmQueue(urls, concurrency, tag, runId) {
+  const clean = [...new Set(
+    (Array.isArray(urls) ? urls : [])
+      .map((u) => {
+        try {
+          const parsed = new URL(String(u), self.location.origin);
+          return parsed.origin === self.location.origin ? parsed.href : null;
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean)
+  )];
+  const total = clean.length;
+  let downloaded = 0;
+  let skipped = 0;
+  let failed = 0;
+  let cursor = 0;
+  const workers = Math.max(1, Math.min(3, Number(concurrency) || 2));
+  const mediaCache = await caches.open(MEDIA_CACHE);
+  const chunksCache = await caches.open(CHUNKS_CACHE);
+
+  const report = (done) => {
+    notifyClients({
+      type: 'PREWARM_PROGRESS',
+      tag: tag || 'core',
+      total,
+      downloaded,
+      skipped,
+      failed,
+      cached: downloaded + skipped,
+      done,
+    });
+  };
+
+  async function worker() {
+    while (cursor < total && runId === activePrewarmId) {
+      const target = clean[cursor++];
+      const parsed = new URL(target);
+      const isMedia = parsed.pathname.startsWith('/assets/voidwalker/') || parsed.pathname.startsWith('/icons/');
+      const targetCache = isMedia ? mediaCache : chunksCache;
+      try {
+        const hit = await targetCache.match(target);
+        if (hit) {
+          skipped++;
+        } else {
+          const res = await fetch(target);
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (res && res.ok && !ct.includes('text/html')) {
+            await targetCache.put(target, res.clone());
+            downloaded++;
+          } else {
+            failed++;
+          }
+        }
+      } catch {
+        failed++;
+      }
+      if ((downloaded + skipped + failed) % 3 === 0 || downloaded + skipped + failed === total) {
+        report(false);
+      }
+    }
+  }
+
+  report(false);
+  await Promise.all(Array.from({ length: workers }, () => worker()));
+  if (runId === activePrewarmId) {
+    report(true);
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(async (cache) => {
@@ -103,22 +231,14 @@ self.addEventListener('install', (event) => {
           await cache.put('/', freshIndex.clone());
           await cache.put('/index.html', freshIndex.clone());
           const html = await freshIndex.text();
-          const matches = [...html.matchAll(/(?:src|href)=["']([^"']*assets\/[^"']+\.(?:js|css))["']/g)];
-          const bundleUrls = matches
-            .map((m) => new URL(m[1], self.location.origin).href)
-            .filter((u) => new URL(u).origin === self.location.origin && !u.includes('.vwa'));
-          if (bundleUrls.length > 0) {
-            await cache.addAll([...new Set(bundleUrls)]);
-          }
+          await cacheBundlesFromHtml(html);
         }
       } catch {}
       await cache.addAll([
         '/manifest.webmanifest',
-        '/icons/cyber-alive-48-0d2fd7ad.png',
-        '/icons/cyber-alive-180-11f41006.png',
-        '/icons/cyber-alive-192-e0bba617.png',
-        '/icons/cyber-alive-512-9fd8aeb0.png',
-        '/icons/cyber-alive-mask-fb9497fd.png',
+        '/icons/icon-192.png',
+        '/icons/icon-512.png',
+        '/icons/apple-touch-icon.png',
       ]).catch(() => {});
     }).catch(() => {})
   );
@@ -134,18 +254,20 @@ self.addEventListener('activate', (event) => {
             (k) =>
               ((k.startsWith('voidwalker-pwa-') || k.startsWith('voidwalker-shell-') || k.startsWith('vw-shell-')) &&
                 k !== SHELL_CACHE) ||
-              (k.startsWith('voidwalker-media-') && k !== MEDIA_CACHE)
+              (k.startsWith('voidwalker-media-') && k !== MEDIA_CACHE) ||
+              (k.startsWith('voidwalker-chunks-') && k !== CHUNKS_CACHE)
           )
           .map((k) => caches.delete(k))
       )
     )
-      .then(() => pruneStaleMediaCache())
+      .then(() => Promise.all([pruneStaleMediaCache(), pruneOldChunksCache()]))
       .then(() => self.clients.claim())
       .then(() =>
         notifyClients({
           type: 'SW_ACTIVATED',
           version: CACHE_VERSION,
           shellCache: SHELL_CACHE,
+          chunksCache: CHUNKS_CACHE,
           offlineReady: true,
         })
       )
@@ -157,6 +279,18 @@ self.addEventListener('message', (event) => {
   if (!data || typeof data !== 'object') return;
   if (data.type === 'SKIP_WAITING') {
     self.skipWaiting();
+    return;
+  }
+  if (data.type === 'CANCEL_PREWARM') {
+    activePrewarmId++;
+    return;
+  }
+  if (data.type === 'PREWARM_ASSETS' && Array.isArray(data.urls)) {
+    const runId = ++activePrewarmId;
+    const job = runPrewarmQueue(data.urls, data.concurrency, data.tag, runId);
+    if (typeof event.waitUntil === 'function') {
+      event.waitUntil(job);
+    }
     return;
   }
   if (data.type === 'GET_STATUS') {
@@ -189,13 +323,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Content-hashed pixel atlases, portraits, manifests, rigs & V2 .vwa ('?v=<sha12>'):
-  // Exact-version Cache-First when '?v=' is present; unversioned assets use Network-First so re-baked .vwa packs NEVER get stuck!
+  // Content-addressed & versioned game assets ('?v=<sha12>', daybar/*.vwc, v2/cast/*.vwc, v2/fit/*.vwc, icons):
+  // Instant 0ms Cache-First from persistent MEDIA_CACHE — never re-download 15MB on repeat launches!
   if (url.pathname.startsWith('/assets/voidwalker/') || url.pathname.startsWith('/icons/')) {
     let bgWrite = null;
+    const immutable = isImmutableMediaUrl(url) || url.pathname.startsWith('/icons/');
     const responsePromise = caches.open(MEDIA_CACHE).then(async (cache) => {
-      if (url.searchParams.has('v')) {
-        latestVersionByPath.set(url.pathname, url.search);
+      if (immutable) {
+        if (url.searchParams.has('v')) {
+          latestVersionByPath.set(url.pathname, url.search);
+        }
         const exact = await cache.match(req);
         if (exact) return exact;
         try {
@@ -205,7 +342,7 @@ self.addEventListener('fetch', (event) => {
             const copy = res.clone();
             bgWrite = cache
               .put(req, copy)
-              .then(() => scheduleStaleMediaPrune())
+              .then(() => { if (url.searchParams.has('v')) scheduleStaleMediaPrune(); })
               .catch(() => {});
           }
           return res;
@@ -215,7 +352,7 @@ self.addEventListener('fetch', (event) => {
           return offlineResponse();
         }
       }
-      // Unversioned fallback (including any unversioned .vwa / icons / manifests): Network-First so updates never serve stale binaries
+      // Unversioned mutable files (e.g. manifests/boards without hash): Stale-While-Revalidate or Network-First
       try {
         const res = await fetch(req);
         const ct = (res.headers.get('content-type') || '').toLowerCase();
@@ -235,16 +372,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Hashed Vite JS/CSS chunks: Cache-First in SHELL_CACHE (NEVER cache HTML 404 fallback as JS/CSS!)
+  // Hashed Vite JS/CSS chunks: Permanent Cache-First in CHUNKS_CACHE (survives across deploys!)
   if (url.pathname.startsWith('/assets/')) {
     event.respondWith(
-      caches.open(SHELL_CACHE).then(async (cache) => {
+      caches.open(CHUNKS_CACHE).then(async (cache) => {
         const cached = await cache.match(req);
         if (cached) return cached;
         try {
           const res = await fetch(req);
           const ct = (res.headers.get('content-type') || '').toLowerCase();
-          if (res && res.ok && !ct.includes('text/html')) cache.put(req, res.clone());
+          if (res && res.ok && !ct.includes('text/html')) {
+            cache.put(req, res.clone()).catch(() => {});
+          }
           return res;
         } catch {
           return offlineResponse();
@@ -254,23 +393,57 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  const fetchReq = req.mode === 'navigate' ? new Request(req.url, { cache: 'reload' }) : req;
+  // Instant-Open Navigation Boot (SPA root '/' or '/index.html' only):
+  // If cached shell exists, race fresh network against 450ms deadline so slow/global/offline
+  // launches open INSTANTLY from disk while silently refreshing HTML + new chunks in background!
+  // Standalone pages (/review.html, /concepts.html, etc.) fall through to Network-First under their own URL.
+  if (req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')) {
+    const bgUpdate = fetch(new Request(req.url, { cache: 'no-cache' }))
+      .then(async (res) => {
+        if (res && res.ok) {
+          const cloneForCache = res.clone();
+          const cloneForParse = res.clone();
+          const shell = await caches.open(SHELL_CACHE);
+          await shell.put('/', cloneForCache.clone());
+          await shell.put('/index.html', cloneForCache);
+          cloneForParse.text().then((html) => cacheBundlesFromHtml(html)).catch(() => {});
+          return res;
+        }
+        return null;
+      })
+      .catch(() => null);
+
+    event.waitUntil(bgUpdate.catch(() => {}));
+    event.respondWith(
+      (async () => {
+        const shell = await caches.open(SHELL_CACHE);
+        const cached = (await shell.match('/')) || (await shell.match('/index.html')) || (await caches.match('/'));
+        if (!cached) {
+          const net = await bgUpdate;
+          return net || offlineResponse();
+        }
+        const fastNet = await Promise.race([
+          bgUpdate,
+          new Promise((resolve) => setTimeout(() => resolve(null), NAV_NETWORK_FAST_RACE_MS)),
+        ]);
+        return fastNet || cached;
+      })()
+    );
+    return;
+  }
+
   event.respondWith(
-    fetch(fetchReq)
+    fetch(req)
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
-          caches.open(SHELL_CACHE).then((cache) => cache.put(req, copy));
+          caches.open(SHELL_CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
         }
         return res;
       })
       .catch(async () => {
         const cached = await caches.match(req);
-        if (cached) return cached;
-        if (req.mode === 'navigate') {
-          return (await caches.match('/')) || (await caches.match('/index.html')) || offlineResponse();
-        }
-        return offlineResponse();
+        return cached || offlineResponse();
       })
   );
 });
