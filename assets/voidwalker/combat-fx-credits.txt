@@ -5,6 +5,9 @@ Effekseer are used under CC0-1.0. Their pinned inputs are in credits.json.
 https://creativecommons.org/publicdomain/zero/1.0/
 
 The following isolated PixelFX effects are sampled and re-inked offline.
+The projectile trails use projectiles/laser-bolt, projectiles/arrow,
+projectiles/plasma-shot and projectiles/energy-disc. See comets.mjs for
+ordered samples, channel separation and input hashes.
 No actors, fonts, demos or gallery backdrops are used.
 https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826
 
