@@ -96,11 +96,12 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-snB8NqDT.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/authenticFirearmGripSpecs-B4fBmqDS.js">
-    <link rel="modulepreload" crossorigin href="/assets/townHero-BjYEX9qK.js">
+    <script type="module" crossorigin src="/assets/index-CH-jVj-3.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/authenticFirearmGripSpecs-Ccv53-E0.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-three-C2YBXWz6.js">
+    <link rel="modulepreload" crossorigin href="/assets/townHero-CHhpd7vc.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-BqH9RPIO.js">
-    <link rel="modulepreload" crossorigin href="/assets/DayBar-z8-55uxM.js">
+    <link rel="modulepreload" crossorigin href="/assets/DayBar-BmArDNwz.js">
     <link rel="stylesheet" crossorigin href="/assets/DayBar-x-yKHb1e.css">
   </head>
   <body>
@@ -132,10 +133,10 @@
         });
         window.addEventListener("load", () => {
           // The edge caches the unversioned worker for four hours. Use the
-          // boot module's immutable Vite hash, with one scope across releases.
+          // entry and worker hashes to cover shell-only releases in one scope.
           const entry = document.querySelector('script[type="module"][src]')?.getAttribute("src") || "";
           const version = /-([A-Za-z0-9_-]{8})\.js$/.exec(entry)?.[1];
-          const worker = version ? "./sw.js?v=" + version + "&shell=d094bc0e90b2" : "./sw.js";
+          const worker = version ? "./sw.js?v=" + version + "&shell=7864563f0e52" : "./sw.js";
           navigator.serviceWorker
             .register(worker, { scope: "./", updateViaCache: "none" })
             .then((reg) => {
