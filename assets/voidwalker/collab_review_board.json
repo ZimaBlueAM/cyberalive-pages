@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
-  "updatedAt": "2026-12-29T04:46:00Z",
+  "updatedAt": "2026-12-29T05:32:00Z",
   "repo": "ZimaBlueAM/dice-source",
   "branch": "feat/voidwalker-action-and-city-expansion",
   "liveUrl": "https://cyberalive.com/review.html",
@@ -2130,6 +2130,36 @@
       "details": "[总控全量落地 · 零测试埋点改动 · 零 5K 特化] 1) 统一 1080p 渲染上限：新增 resolve1080pRenderViewport 将逻辑视口与 backing-store 统一封顶 <=1920x1080（<=2.07M px），超 1080p 屏自动等比缩放后由 CSS 拉伸（允许轻微柔和，toCanvasCoords 保持像素级点击精准），移除 resolveTargetFpsCap 的 5K 自动锁 30 特化分支（保留手动 30 FPS 省电开关）。2) 测试埋点 100% 保留：worldSeedTelemetry.ts / window.__vw* / 探针零改动，并正式写入本板 hardRedlines。3) 冷启动与进图瘦身：首屏 index.html 由 2,202.9 KB (661.1 KB gz) 降至 817.8 KB (277.1 KB gz，-62.9% raw / -58.1% gz)；主游戏可玩包 vendor-three 100% 清零（0 KB，3D 工作台仍经 realtimeGlbBridge 完整可用）；新增 sceneLegacyAtlasBridge 将 Niseko/Jing'an/Campus 4 个非默认旧场景模块懒拆出主包，静态进图总包由 10.98 MB (3.61 MB gz) 降至 10.02 MB (3.39 MB gz)。4) 显存与热循环：12 处离屏 Canvas LRU 淘汰/清空同步 width=height=0 释放 Metal/IOSurface 显存（含 earthGround.terrainSheets <= 6 封顶、streetRoadPages 6 路面、shatteredWall 双画布、jinganReliefChunkCache）；forestWildlifeHerd 改为仅解码当前实际生成的物种（街区省 ~35 MB 解码 GPU 纹理）；OneThumbDuelArena 与 barScene 预烘焙 4 张归一化径向光晕贴图替代每帧 createRadialGradient；poe3MinRunEngine 外提 ctx.font 并移除跳字循环 ctx.save/restore；pwaPrewarmer 3G 弱网并发降为 1，延续玩家优先 Owned-Only 预热（19.8 MB，-90.8%）与靠门 <=22m 战斗房间快速预载（2.08 MB，-76.1%）。后续零损优化队列：VW-1023 (#597/#630 分片 .vwc 省 ~70 MB ROM)、companyRenderer (1.66 MB) 懒拆、5 份动物清单 JSON (1.37 MB) 运行时 fetch 外置、高频中文铭牌精灵缓存。",
       "methodOrSkill": "voidwalker-delivery-accuracy-gate · 保持测试埋点与现有技能管线完整，所有包体与单测均以真实构建产物与 Vitest/Playwright 实测登记。",
       "verification": "npx tsc --noEmit 0 报错；Vitest 13 套 196/196 PASS（含 framePacing120Hz 14/14、pwaAndGlobalFailover 17/17、body113Roster 32/32、poe3MinRunEngine 39/39、campusPropArt/jinganStreetProps/nisekoProps/forestWildlifeHerd/petCompanion/streetRoofStack/realWorldOsmStreamer/earthGround/patrolContact）；deploy_cyberalive.sh --no-push 54 可达 chunk 自检 PASS，静态验证 vendor-three=false、4 旧场景=false、worldSeedTelemetry=true；待同步 cyberalive.com 实机复测。"
+    },
+    {
+      "id": "VW-1025",
+      "author": "antigravity",
+      "timestamp": "2026-12-29T05:32:00Z",
+      "status": "fixed_pending_qa",
+      "area": "online_mmorpg",
+      "title": "方向 B 全栈加固：10 万并发近零成本 MMORPG 联机、P2P Supernode <500ms 自愈、离线防作弊双端防裂脑与跨设备实时推送",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html",
+        "https://edge.cyberalive.com/health",
+        "https://github.com/ZimaBlueAM/dice-source/pull/9"
+      ],
+      "exactFiles": [
+        "infra/vw-edge-hub/src/ledger.ts",
+        "infra/vw-edge-hub/src/index.ts",
+        "src/games/voidwalker/online/cloudSave.ts",
+        "src/games/voidwalker/online/mesh.ts",
+        "src/games/voidwalker/online/aoiShard.ts",
+        "src/games/voidwalker/online/edgeWsTransport.ts",
+        "src/games/voidwalker/online/StreetNetwork.tsx",
+        "src/games/voidwalker/online/mmorpgStressBench.test.ts",
+        "scripts/bench-mmorpg-100k.mjs",
+        "docs/collab-reviews/antigravity-20261229-vw1025-mmorpg-p2p-supernode-and-offline-trust.md",
+        "docs/voidwalker-master-handoff-prompt.md"
+      ],
+      "details": "[总控全量落地 · Edge Hub 实机已部署 · 零埋点改动 · 保持 1080p 上限] 1) 离线租约与结算防裂脑 + 跨设备秒级推送：AccountLedgerCore 新增单调补齐 hydrateFromUpstreamSlot（含 sync_upstream SHA-256 哈希链检查点、并发原子的 prevHash/rev 复核，绝不降级本地更高版本）；AccountLedgerDO 在 /offline-lease 与 /offline-settle 执行前自动从 WORLD_SERVICE/v1/slots 同步真实等级与修订号，彻底消除 Lv.1 空白租约/结算被丢弃裂脑；代理 POST /v1/act 返回 200 后经 ctx.waitUntil 零延迟镜像至 AccountLedgerDO 并推送 slot_updated（离线结算同时附带 offlineReceipt）；ledger.ts 切用轻量 playableHeroIds，Cloudflare Worker 上传体瘦至 218.04 KiB (50.08 KiB gz)，冷启动仅 2 ms；cloudSave.ts 新增 resolveAccountWatchWsUrl，默认全量用户自动直连 wss://edge.cyberalive.com/v1/account-watch（闲置 $0 休眠），升级 receiveSettlement 确定性变基并监听 window online 自动唤醒入账。2) P2P Supernode <500ms 故障自愈：mesh.ts 的 RelayState 追踪中继来源 via，显式断连在 remove() 0 ms 同步驱逐孤儿中继并唤醒 Edge WS / 备选超级节点；静默黑洞掉电由 450 ms 看门狗自动接管（彻底消除旧版 3.8 秒幽灵冻结）；AoiShardDO 与 StreetNetwork 同步上下行 superPeer 能力标记，移动端优先直连桌面超级节点。3) 10 万并发 AOI 分片与边界防抖：aoiShard.ts 新增 160px (~5m) 边界滞回死区 aoiCellWithHysteresis（接入 StreetNetwork，1000 次边界拉扯断连 1000 → 0）与 64 分片环奇数互质无惊群快跳 computeShardOverflowHop；edgeWsTransport.ts 收到 4429 shard_full 改为 35-95 ms 微抖动直跳 0..63 分片（单 50m 热点区块支持 3,840 人）。",
+      "methodOrSkill": "voidwalker-delivery-accuracy-gate · 全量不碰测试埋点与 #5970 锁定原件，保持 1080p 渲染上限；Cloudflare Edge Hub 实机部署并验证 /health 特性列表 + Vitest/10 万并发实测。",
+      "verification": "Cloudflare Edge Hub 已实机上线 edge.cyberalive.com（Version 3e4ac30c-3b11-406a-8147-2e36cd33fb82，Startup 2 ms，/health HTTP 200 含 offline-hydration-v2 / superpeer-roster-hints / shard-64-fast-hop / proxied-act-watch-push）；npx tsc --noEmit 0 报错；Vitest 10 套 88/88 PASS（含 mmorpgStressBench 5/5 覆盖 10 万并发分片、64 分片 4429 快跳、0ms/450ms Supernode 自愈、上游补齐与 10/10 反作弊拦截）；node scripts/bench-mmorpg-100k.mjs 实测 100,000 CCU → 2,257 分片、最大单分片 60 人（均值 44.31）、平均溢出跳数 0.0136、Top-K 0.0208 ms、1000 次边界拉扯断连 0 次。"
     }
   ]
 }
