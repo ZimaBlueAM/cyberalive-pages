@@ -105,11 +105,11 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-YuM-vCy5.js"></script>
+    <script type="module" crossorigin src="/assets/index-egdAt9CO.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/authenticFirearmGripSpecs-CnAv3Wc4.js">
-    <link rel="modulepreload" crossorigin href="/assets/pwaPrewarmer-pUzJTChl.js">
+    <link rel="modulepreload" crossorigin href="/assets/cityRevision-BhyJWjhH.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-BqH9RPIO.js">
-    <link rel="modulepreload" crossorigin href="/assets/DayBar-CdP34quP.js">
+    <link rel="modulepreload" crossorigin href="/assets/DayBar-tWq3Omiv.js">
     <link rel="stylesheet" crossorigin href="/assets/DayBar-CB51eVNK.css">
   </head>
   <body>
@@ -135,6 +135,7 @@
         // A running game keeps its current hashed modules. A new worker may
         // claim several tabs. It must never reload a fight, login or save.
         window.addEventListener("vite:preloadError", (ev) => {
+          if (document.documentElement?.dataset?.vwRunning === "1") return;
           if (!canSafeReload()) return;
           if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
           window.location.reload();
@@ -144,7 +145,7 @@
           // entry and worker hashes to cover shell-only releases in one scope.
           const entry = document.querySelector('script[type="module"][src]')?.getAttribute("src") || "";
           const version = /-([A-Za-z0-9_-]{8})\.js$/.exec(entry)?.[1];
-          const worker = version ? "./sw.js?v=" + version + "&shell=75d789d98f53" : "./sw.js";
+          const worker = version ? "./sw.js?v=" + version + "&shell=21171cd607cc" : "./sw.js";
           navigator.serviceWorker
             .register(worker, { scope: "./", updateViaCache: "none" })
             .then((reg) => {

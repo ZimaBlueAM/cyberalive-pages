@@ -1,5 +1,5 @@
-const CACHE_VERSION = '20261229100010';
-const SHELL_CACHE = 'voidwalker-shell-20261229100010';
+const CACHE_VERSION = '20261229130555';
+const SHELL_CACHE = 'voidwalker-shell-20261229130555';
 const CHUNKS_CACHE = 'voidwalker-chunks-v1';
 const MEDIA_CACHE = 'voidwalker-media-v4';
 const MAX_CHUNKS_ENTRIES = 160;
@@ -320,6 +320,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/live/city/')) return;
 
   if (url.pathname === '/sw.js' || url.pathname === '/combat-preview.html' || url.pathname === '/grip-lab.html' || url.pathname === '/mocap-lab.html' || url.pathname === '/action-lab.html' || url.pathname === '/standard-34-motion-review.html' || url.pathname === '/split-body-630-review.html') {
     event.respondWith(
