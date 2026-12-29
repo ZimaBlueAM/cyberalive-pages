@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
-  "updatedAt": "2026-12-29T05:32:00Z",
+  "updatedAt": "2026-12-29T06:36:00Z",
   "repo": "ZimaBlueAM/dice-source",
   "branch": "feat/voidwalker-action-and-city-expansion",
   "liveUrl": "https://cyberalive.com/review.html",
@@ -2160,6 +2160,35 @@
       "details": "[总控全量落地 · Edge Hub 实机已部署 · 零埋点改动 · 保持 1080p 上限] 1) 离线租约与结算防裂脑 + 跨设备秒级推送：AccountLedgerCore 新增单调补齐 hydrateFromUpstreamSlot（含 sync_upstream SHA-256 哈希链检查点、并发原子的 prevHash/rev 复核，绝不降级本地更高版本）；AccountLedgerDO 在 /offline-lease 与 /offline-settle 执行前自动从 WORLD_SERVICE/v1/slots 同步真实等级与修订号，彻底消除 Lv.1 空白租约/结算被丢弃裂脑；代理 POST /v1/act 返回 200 后经 ctx.waitUntil 零延迟镜像至 AccountLedgerDO 并推送 slot_updated（离线结算同时附带 offlineReceipt）；ledger.ts 切用轻量 playableHeroIds，Cloudflare Worker 上传体瘦至 218.04 KiB (50.08 KiB gz)，冷启动仅 2 ms；cloudSave.ts 新增 resolveAccountWatchWsUrl，默认全量用户自动直连 wss://edge.cyberalive.com/v1/account-watch（闲置 $0 休眠），升级 receiveSettlement 确定性变基并监听 window online 自动唤醒入账。2) P2P Supernode <500ms 故障自愈：mesh.ts 的 RelayState 追踪中继来源 via，显式断连在 remove() 0 ms 同步驱逐孤儿中继并唤醒 Edge WS / 备选超级节点；静默黑洞掉电由 450 ms 看门狗自动接管（彻底消除旧版 3.8 秒幽灵冻结）；AoiShardDO 与 StreetNetwork 同步上下行 superPeer 能力标记，移动端优先直连桌面超级节点。3) 10 万并发 AOI 分片与边界防抖：aoiShard.ts 新增 160px (~5m) 边界滞回死区 aoiCellWithHysteresis（接入 StreetNetwork，1000 次边界拉扯断连 1000 → 0）与 64 分片环奇数互质无惊群快跳 computeShardOverflowHop；edgeWsTransport.ts 收到 4429 shard_full 改为 35-95 ms 微抖动直跳 0..63 分片（单 50m 热点区块支持 3,840 人）。",
       "methodOrSkill": "voidwalker-delivery-accuracy-gate · 全量不碰测试埋点与 #5970 锁定原件，保持 1080p 渲染上限；Cloudflare Edge Hub 实机部署并验证 /health 特性列表 + Vitest/10 万并发实测。",
       "verification": "Cloudflare Edge Hub 已实机上线 edge.cyberalive.com（Version 3e4ac30c-3b11-406a-8147-2e36cd33fb82，Startup 2 ms，/health HTTP 200 含 offline-hydration-v2 / superpeer-roster-hints / shard-64-fast-hop / proxied-act-watch-push）；npx tsc --noEmit 0 报错；Vitest 10 套 88/88 PASS（含 mmorpgStressBench 5/5 覆盖 10 万并发分片、64 分片 4429 快跳、0ms/450ms Supernode 自愈、上游补齐与 10/10 反作弊拦截）；node scripts/bench-mmorpg-100k.mjs 实测 100,000 CCU → 2,257 分片、最大单分片 60 人（均值 44.31）、平均溢出跳数 0.0136、Top-K 0.0208 ms、1000 次边界拉扯断连 0 次。"
+    },
+    {
+      "id": "VW-1026",
+      "author": "antigravity",
+      "timestamp": "2026-12-29T06:36:00Z",
+      "status": "fixed_pending_qa",
+      "area": "online_mobile_resilience",
+      "title": "移动端蜂窝弱网与高丢包全链路抗抖动加固（900ms FEC · 隧道防冻死重锚 · 握手卡死让权 · iOS Safari 唤醒探活）",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html",
+        "https://github.com/ZimaBlueAM/dice-source/pull/9"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/online/mobileNetResilience.ts",
+        "src/games/voidwalker/online/p2pCodec.ts",
+        "src/games/voidwalker/online/motionBuffer.ts",
+        "src/games/voidwalker/online/mesh.ts",
+        "src/games/voidwalker/online/edgeWsTransport.ts",
+        "src/games/voidwalker/online/StreetNetwork.tsx",
+        "src/games/voidwalker/online/gateway.ts",
+        "src/games/voidwalker/online/cloudSave.ts",
+        "src/games/voidwalker/online/mobilePacketLossResilience.test.ts",
+        "docs/collab-reviews/antigravity-20261229-vw1026-mobile-cellular-and-packet-loss-resilience.md",
+        "docs/voidwalker-master-handoff-prompt.md"
+      ],
+      "details": "[总控全量落地 · 零埋点改动 · 保持 1080p 上限] 针对移动端 3G/4G/5G 弱网、电梯/地铁突发丢包与 iOS Safari 缺 navigator.connection 痛点一次性修通 6 处根因：1) 新增 mobileNetResilience.ts（四档网络画像 fast/cellular/lossy/constrained + 基于干净帧底噪的 PacketLossEstimator，iOS Safari 无需 navigator.connection 即可精准识别丢包）。2) p2pCodec.ts 将 vw-bin-2 FEC 历史窗口由 450 ms 拓宽至 900 ms（100% 兼容线上 Edge Hub 48B 封顶），StreetNetwork.tsx 补齐 3 帧 wsFecRing 传入 edgeWs.sendMotion（修复原先 Edge WS 兜底传 undefined 无 FEC 的缺口）。3) MotionBuffer 拼接窗口由 480 ms 扩至 1050 ms；在保持单帧防瞬移拦截前提下，修复 >=1.2s 隧道掉包位移 >450px 导致远程玩家永久冻死 bug（连续 2 帧物理自洽直连包自动重锚）；丢包率升高时自适应放宽直连缓冲（最高 210 ms）与平滑减速滑行（最高 320 ms、严守 <=80px）。4) NearbyMesh 移动端/丢包链路在 run/walk→still 关键停步追加 1 帧 35–45 ms 延迟的 32B 冗余停步回声包（根除停步掉包滑墙）；新增 1.5–1.8s ICE disconnected 宽限恢复（告别旧版 7.5s 挂死）。5) EdgeWsTransport 增加 4.5–5.5s 握手超时看门狗、CONNECTING 超过 1.8s 自动让权 HTTP /v1/beat 零空窗桥接、edge.cyberalive.com 连续 2 次失败交替切至 workers.dev 双源、以及 2s 移动 / 6s 空闲省电自适应 Ping。6) gateway.ts 按网络档位放宽 3G 单跳超时（3.2–3.8s）并为严格幂等接口增加 1 次 180–320ms 抖动微重试；StreetNetwork.tsx 瞬断清屏阈值放宽至 fail>4；cloudSave.ts 与 StreetNetwork.tsx 补齐 iOS visibilitychange + pageshow (bfcache) 唤醒 2.5s 死链探活与自动离线结算入账。",
+      "methodOrSkill": "voidwalker-delivery-accuracy-gate · 全量不碰测试埋点与 #5970 锁定原件，保持 1080p 渲染上限；全链路 35% 高丢包与移动弱网自动化仿真通过。",
+      "verification": "npx tsc --noEmit 0 报错；Vitest 11 套 94/94 PASS（含新增 mobilePacketLossResilience.test.ts 6/6：35% 随机丢包+600ms 电梯连续掉包 900ms FEC 零卡死 <2px 精度、2.2s >450px 隧道 2 帧重锚且保留单帧防瞬移、1.5s ICE 恢复+停步冗余回声、Edge WS 1.8s 让权+4.5s 超时+workers.dev 双源+6s 省电 Ping、蜂窝幂等微重试）；deploy_cyberalive.sh --no-push 构建自检 PASS。"
     }
   ]
 }
