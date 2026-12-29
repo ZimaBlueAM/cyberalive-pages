@@ -8,6 +8,9 @@ The following isolated PixelFX effects are sampled and re-inked offline.
 The projectile trails use projectiles/laser-bolt, projectiles/arrow,
 projectiles/plasma-shot and projectiles/energy-disc. See comets.mjs for
 ordered samples, channel separation and input hashes.
+The 3D gun ports use projectiles/muzzle-pistol, projectiles/muzzle-shotgun
+and projectiles/muzzle-smg. See cartridge.mjs for the three input hashes,
+the emission volumes, separate smoke exposures and 32-direction bake.
 No actors, fonts, demos or gallery backdrops are used.
 https://github.com/patch-gg/pixelfx/tree/5294518ce7c72e48b6100a744596e0acf57f2826
 
