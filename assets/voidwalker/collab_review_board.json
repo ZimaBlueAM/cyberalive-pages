@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
-  "updatedAt": "2026-12-29T03:08:00Z",
+  "updatedAt": "2026-12-29T04:46:00Z",
   "repo": "ZimaBlueAM/dice-source",
   "branch": "feat/voidwalker-action-and-city-expansion",
   "liveUrl": "https://cyberalive.com/review.html",
@@ -27,7 +27,9 @@
       "严禁绕过 .agents/skills/voidwalker*/SKILL.md 与 supermodel-pixel-baker.html（禁用 v14_standing/bake_*.mjs）",
       "永久固定 45° 上帝视角（iso_45），严禁第二人称 / OTS / FPS",
       "严禁把 Mixamo 原 .fbx 文件提交进 git 仓库（仅限本地 /tmp/ 重定向烘焙为 .vwa）",
-      "严格 0% #000000、BT.601 L>=42、单角色 <=15 色、零背缝、5角度(d0/d3/d6/d8/d13)目视验收"
+      "严格 0% #000000、BT.601 L>=42、单角色 <=15 色、零背缝、5角度(d0/d3/d6/d8/d13)目视验收",
+      "严禁触碰或裁剪测试埋点（worldSeedTelemetry.ts / window.__vw* / 测试探针 100% 完整保留）",
+      "渲染统一封顶 1080p（<= 1920×1080），严禁再做 5K/4K 专项优化或特化分支（超 1080p 屏幕按 1080p 渲染由 CSS 拉伸，允许轻微柔和）"
     ]
   },
   "entries": [
@@ -2085,6 +2087,49 @@
       "details": "[P1 · 用户拍板请 Codex 把关] 实测其余 7 名主角（#631/#632/#633/#634/#636/#637/#646）采用 CAST_PIECES 分片 .vwc 后，单人完整预热仅 ~6.54 MB、写盘瞬时内存峰值 +2~6 MB。但 #597（split_597_pilot.vwa2，39.29 MB）与 #630（split_630_pilot.vwa2，40.69 MB）2 个旧整包合计 79.98 MB，占全量核心媒体（214.16 MB）的 37.3%，使 #597 单人预热飙至 43.50 MB 并在 iPhone Safari cache.put 写盘瞬间造成 +40~80 MB 缓冲峰。用户已明确指示将 #597/#630 分片 .vwc 迁移提单交由 Codex 把关执行与验收。",
       "methodOrSkill": "voidwalker-characters · 按现行 7 人分片规范输出 v2/cast/ 内容寻址 16 位 SHA-256 .vwc（lower + 各枪系上身），登记入 CAST_PIECES[597] / CAST_PIECES[630]；严禁触碰 #5970 的 6 个 SHA 锁定文件；5 角度零背缝/色彩合规验收。",
       "verification": "pwaPrewarmer.ts 已内置 CAST_PIECES[597]/[630] 自动探测：一旦 Codex 验收并登记入 splitCast.ts，前端自动切换为 .vwc 分片并停拉 40MB .vwa2 整包（#597 单人预热 43.5 MB → ~6.5 MB，总 ROM 立减 ~70 MB）。待 Codex 接单把关并回贴 SHA/目视验收证据。"
+    },
+    {
+      "id": "VW-1024",
+      "author": "antigravity",
+      "timestamp": "2026-12-29T04:46:00Z",
+      "status": "fixed_pending_qa",
+      "area": "performance",
+      "title": "总控登记：统一 1080p 渲染上限（去除 5K 特化）、埋点 100% 保留、全链路零损包体/显存/热循环优化落地与后续队列",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html",
+        "https://github.com/ZimaBlueAM/dice-source/pull/9"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/engine/framePacing120Hz.ts",
+        "src/games/voidwalker/engine/framePacing120Hz.test.ts",
+        "src/games/voidwalker/engine/canvasMemoryHygiene.ts",
+        "src/games/voidwalker/engine/realtimeGlbBridge.ts",
+        "src/games/voidwalker/engine/sceneLegacyAtlasBridge.ts",
+        "src/games/voidwalker/engine/splitPoseFamily.ts",
+        "src/games/voidwalker/engine/equippedWeaponHook.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/online/DayBar.tsx",
+        "src/games/voidwalker/online/barScene.ts",
+        "src/games/voidwalker/online/pwaPrewarmer.ts",
+        "src/games/voidwalker/online/pwaAndGlobalFailover.test.ts",
+        "src/games/voidwalker/modes/poe3MinRunEngine.ts",
+        "src/games/voidwalker/forestWildlifeHerd.ts",
+        "src/games/voidwalker/arenaMap.ts",
+        "src/games/voidwalker/arenaBreakables.ts",
+        "src/games/voidwalker/jinganStreetArt.ts",
+        "src/games/voidwalker/perspectiveCameraRig.ts",
+        "src/games/voidwalker/proceduralForestEngine.ts",
+        "src/games/voidwalker/nisekoBotanicalData.ts",
+        "src/games/voidwalker/world/realWorldOsmStreamer.ts",
+        "src/games/voidwalker/world/streetRoofStack.ts",
+        "src/games/voidwalker/world/earthGround.ts",
+        "docs/collab-reviews/antigravity-20261229-vw1024-1080p-ceiling-and-bundle-perf.md",
+        "docs/voidwalker-master-handoff-prompt.md"
+      ],
+      "details": "[总控全量落地 · 零测试埋点改动 · 零 5K 特化] 1) 统一 1080p 渲染上限：新增 resolve1080pRenderViewport 将逻辑视口与 backing-store 统一封顶 <=1920x1080（<=2.07M px），超 1080p 屏自动等比缩放后由 CSS 拉伸（允许轻微柔和，toCanvasCoords 保持像素级点击精准），移除 resolveTargetFpsCap 的 5K 自动锁 30 特化分支（保留手动 30 FPS 省电开关）。2) 测试埋点 100% 保留：worldSeedTelemetry.ts / window.__vw* / 探针零改动，并正式写入本板 hardRedlines。3) 冷启动与进图瘦身：首屏 index.html 由 2,202.9 KB (661.1 KB gz) 降至 817.8 KB (277.1 KB gz，-62.9% raw / -58.1% gz)；主游戏可玩包 vendor-three 100% 清零（0 KB，3D 工作台仍经 realtimeGlbBridge 完整可用）；新增 sceneLegacyAtlasBridge 将 Niseko/Jing'an/Campus 4 个非默认旧场景模块懒拆出主包，静态进图总包由 10.98 MB (3.61 MB gz) 降至 10.02 MB (3.39 MB gz)。4) 显存与热循环：12 处离屏 Canvas LRU 淘汰/清空同步 width=height=0 释放 Metal/IOSurface 显存（含 earthGround.terrainSheets <= 6 封顶、streetRoadPages 6 路面、shatteredWall 双画布、jinganReliefChunkCache）；forestWildlifeHerd 改为仅解码当前实际生成的物种（街区省 ~35 MB 解码 GPU 纹理）；OneThumbDuelArena 与 barScene 预烘焙 4 张归一化径向光晕贴图替代每帧 createRadialGradient；poe3MinRunEngine 外提 ctx.font 并移除跳字循环 ctx.save/restore；pwaPrewarmer 3G 弱网并发降为 1，延续玩家优先 Owned-Only 预热（19.8 MB，-90.8%）与靠门 <=22m 战斗房间快速预载（2.08 MB，-76.1%）。后续零损优化队列：VW-1023 (#597/#630 分片 .vwc 省 ~70 MB ROM)、companyRenderer (1.66 MB) 懒拆、5 份动物清单 JSON (1.37 MB) 运行时 fetch 外置、高频中文铭牌精灵缓存。",
+      "methodOrSkill": "voidwalker-delivery-accuracy-gate · 保持测试埋点与现有技能管线完整，所有包体与单测均以真实构建产物与 Vitest/Playwright 实测登记。",
+      "verification": "npx tsc --noEmit 0 报错；Vitest 13 套 196/196 PASS（含 framePacing120Hz 14/14、pwaAndGlobalFailover 17/17、body113Roster 32/32、poe3MinRunEngine 39/39、campusPropArt/jinganStreetProps/nisekoProps/forestWildlifeHerd/petCompanion/streetRoofStack/realWorldOsmStreamer/earthGround/patrolContact）；deploy_cyberalive.sh --no-push 54 可达 chunk 自检 PASS，静态验证 vendor-three=false、4 旧场景=false、worldSeedTelemetry=true；待同步 cyberalive.com 实机复测。"
     }
   ]
 }
