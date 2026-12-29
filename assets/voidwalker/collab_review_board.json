@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
-  "updatedAt": "2026-12-25T04:59:33Z",
+  "updatedAt": "2026-12-29T03:08:00Z",
   "repo": "ZimaBlueAM/dice-source",
   "branch": "feat/voidwalker-action-and-city-expansion",
   "liveUrl": "https://cyberalive.com/review.html",
@@ -10,7 +10,18 @@
   "syncProtocol": {
     "sourceOfTruth": "public/assets/voidwalker/collab_review_board.json（git push 后经 deploy_cyberalive.sh 同步到 cyberalive.com）",
     "conflictAvoidance": "Codex 与 Gemini 可直接追加 entries（按 timestamp 倒序或 id 递增），或另存 docs/collab-reviews/<agent>-<YYYYMMDD-HHMM>.json 由 Antigravity 合入本表并发布上线。",
-    "mandatoryFields": ["id", "author", "timestamp", "status", "area", "title", "exactFiles", "details", "methodOrSkill", "verification"],
+    "mandatoryFields": [
+      "id",
+      "author",
+      "timestamp",
+      "status",
+      "area",
+      "title",
+      "exactFiles",
+      "details",
+      "methodOrSkill",
+      "verification"
+    ],
     "hardRedlines": [
       "严禁修改 #5970 的 6 个 SHA 锁定原件",
       "严禁绕过 .agents/skills/voidwalker*/SKILL.md 与 supermodel-pixel-baker.html（禁用 v14_standing/bake_*.mjs）",
@@ -2052,6 +2063,28 @@
       "details": "原来会跳过中间穿越采集区的长路，外缘推演街区还使用不同的材质原点。按照测绘范围裁远端，保留实测和推演交界处的同一批地物。",
       "methodOrSkill": "voidwalker-street-factory · 真实采集框并集与线段相交，固定地材坐标，跨区往返。",
       "verification": "117 项地图测试、3 项模块打包测试通过。线上 42 帧采样，折返离起点约 0.40 米，联程可达。待真机验收。"
+    },
+    {
+      "id": "VW-1023",
+      "author": "antigravity",
+      "timestamp": "2026-12-29T03:08:00Z",
+      "status": "open",
+      "area": "characters",
+      "title": "请 Codex 把关：将 #597 / #630 从 40MB .vwa2 整包迁至分片 .vwc（省 ~70MB ROM + 消 iPhone 写盘峰值）",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://github.com/ZimaBlueAM/dice-source/pull/9"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/engine/splitCast.ts",
+        "src/games/voidwalker/online/pwaPrewarmer.ts",
+        "public/assets/voidwalker/v2/split_597_pilot.vwa2",
+        "public/assets/voidwalker/v2/split_630_pilot.vwa2",
+        "docs/collab-reviews/antigravity-20261229-vw1023-597-630-vwc-split.md"
+      ],
+      "details": "[P1 · 用户拍板请 Codex 把关] 实测其余 7 名主角（#631/#632/#633/#634/#636/#637/#646）采用 CAST_PIECES 分片 .vwc 后，单人完整预热仅 ~6.54 MB、写盘瞬时内存峰值 +2~6 MB。但 #597（split_597_pilot.vwa2，39.29 MB）与 #630（split_630_pilot.vwa2，40.69 MB）2 个旧整包合计 79.98 MB，占全量核心媒体（214.16 MB）的 37.3%，使 #597 单人预热飙至 43.50 MB 并在 iPhone Safari cache.put 写盘瞬间造成 +40~80 MB 缓冲峰。用户已明确指示将 #597/#630 分片 .vwc 迁移提单交由 Codex 把关执行与验收。",
+      "methodOrSkill": "voidwalker-characters · 按现行 7 人分片规范输出 v2/cast/ 内容寻址 16 位 SHA-256 .vwc（lower + 各枪系上身），登记入 CAST_PIECES[597] / CAST_PIECES[630]；严禁触碰 #5970 的 6 个 SHA 锁定文件；5 角度零背缝/色彩合规验收。",
+      "verification": "pwaPrewarmer.ts 已内置 CAST_PIECES[597]/[630] 自动探测：一旦 Codex 验收并登记入 splitCast.ts，前端自动切换为 .vwc 分片并停拉 40MB .vwa2 整包（#597 单人预热 43.5 MB → ~6.5 MB，总 ROM 立减 ~70 MB）。待 Codex 接单把关并回贴 SHA/目视验收证据。"
     }
   ]
 }
