@@ -2189,6 +2189,50 @@
       "details": "[总控全量落地 · 零埋点改动 · 保持 1080p 上限] 针对移动端 3G/4G/5G 弱网、电梯/地铁突发丢包与 iOS Safari 缺 navigator.connection 痛点一次性修通 6 处根因：1) 新增 mobileNetResilience.ts（四档网络画像 fast/cellular/lossy/constrained + 基于干净帧底噪的 PacketLossEstimator，iOS Safari 无需 navigator.connection 即可精准识别丢包）。2) p2pCodec.ts 将 vw-bin-2 FEC 历史窗口由 450 ms 拓宽至 900 ms（100% 兼容线上 Edge Hub 48B 封顶），StreetNetwork.tsx 补齐 3 帧 wsFecRing 传入 edgeWs.sendMotion（修复原先 Edge WS 兜底传 undefined 无 FEC 的缺口）。3) MotionBuffer 拼接窗口由 480 ms 扩至 1050 ms；在保持单帧防瞬移拦截前提下，修复 >=1.2s 隧道掉包位移 >450px 导致远程玩家永久冻死 bug（连续 2 帧物理自洽直连包自动重锚）；丢包率升高时自适应放宽直连缓冲（最高 210 ms）与平滑减速滑行（最高 320 ms、严守 <=80px）。4) NearbyMesh 移动端/丢包链路在 run/walk→still 关键停步追加 1 帧 35–45 ms 延迟的 32B 冗余停步回声包（根除停步掉包滑墙）；新增 1.5–1.8s ICE disconnected 宽限恢复（告别旧版 7.5s 挂死）。5) EdgeWsTransport 增加 4.5–5.5s 握手超时看门狗、CONNECTING 超过 1.8s 自动让权 HTTP /v1/beat 零空窗桥接、edge.cyberalive.com 连续 2 次失败交替切至 workers.dev 双源、以及 2s 移动 / 6s 空闲省电自适应 Ping。6) gateway.ts 按网络档位放宽 3G 单跳超时（3.2–3.8s）并为严格幂等接口增加 1 次 180–320ms 抖动微重试；StreetNetwork.tsx 瞬断清屏阈值放宽至 fail>4；cloudSave.ts 与 StreetNetwork.tsx 补齐 iOS visibilitychange + pageshow (bfcache) 唤醒 2.5s 死链探活与自动离线结算入账。",
       "methodOrSkill": "voidwalker-delivery-accuracy-gate · 全量不碰测试埋点与 #5970 锁定原件，保持 1080p 渲染上限；全链路 35% 高丢包与移动弱网自动化仿真通过。",
       "verification": "npx tsc --noEmit 0 报错；Vitest 11 套 94/94 PASS（含新增 mobilePacketLossResilience.test.ts 6/6：35% 随机丢包+600ms 电梯连续掉包 900ms FEC 零卡死 <2px 精度、2.2s >450px 隧道 2 帧重锚且保留单帧防瞬移、1.5s ICE 恢复+停步冗余回声、Edge WS 1.8s 让权+4.5s 超时+workers.dev 双源+6s 省电 Ping、蜂窝幂等微重试）；deploy_cyberalive.sh --no-push 构建自检 PASS。"
+    },
+    {
+      "id": "VW-1027",
+      "author": "antigravity",
+      "timestamp": "2026-12-29T15:20:00Z",
+      "status": "fixed_pending_qa",
+      "area": "character_portraits_and_live2d",
+      "title": "全 9 位主角《绝区零》级高清人设图 + 100% MIT 单图自动拆层 Live2D 实时工坊（@ikijs/mcp + @ikijs/engine）",
+      "targetUrls": [
+        "https://cyberalive.com/live2d-gallery.html",
+        "https://cyberalive.com/review.html",
+        "https://github.com/ZimaBlueAM/dice-source/pull/9"
+      ],
+      "exactFiles": [
+        "public/live2d-gallery.html",
+        "public/review.html",
+        "public/assets/voidwalker/live2d/iki-engine.bundle.mjs",
+        "public/assets/voidwalker/live2d/597_feisi.iki",
+        "public/assets/voidwalker/live2d/630_hupo.iki",
+        "public/assets/voidwalker/live2d/631_lanjing.iki",
+        "public/assets/voidwalker/live2d/632_leixi.iki",
+        "public/assets/voidwalker/live2d/636_modie.iki",
+        "public/assets/voidwalker/live2d/634_xingpai.iki",
+        "public/assets/voidwalker/live2d/633_qingchuan.iki",
+        "public/assets/voidwalker/live2d/646_xuanji.iki",
+        "public/assets/voidwalker/live2d/637_lvzhen.iki",
+        "public/assets/voidwalker/portraits/zzz_live2d/597_feisi.webp",
+        "public/assets/voidwalker/portraits/zzz_live2d/630_hupo.webp",
+        "public/assets/voidwalker/portraits/zzz_live2d/631_lanjing.webp",
+        "public/assets/voidwalker/portraits/zzz_live2d/632_leixi.webp",
+        "public/assets/voidwalker/portraits/zzz_live2d/636_modie.webp",
+        "public/assets/voidwalker/portraits/zzz_live2d/634_xingpai.webp",
+        "public/assets/voidwalker/portraits/zzz_live2d/633_qingchuan.webp",
+        "public/assets/voidwalker/portraits/zzz_live2d/646_xuanji.webp",
+        "public/assets/voidwalker/portraits/zzz_live2d/637_lvzhen.webp",
+        "scripts/live2d/rig_all9.mjs",
+        "scripts/live2d/swap_mouth.py",
+        "scripts/live2d/inpaint_body_under_hair.py",
+        "docs/collab-reviews/antigravity-20261229-vw1027-zzz-portraits-and-live2d-pipeline.md",
+        "docs/voidwalker-master-handoff-prompt.md"
+      ],
+      "details": "[总控全量落地 · 0 KB 主包冷启负担 · 100% MIT 免费商用] 1) 为全部 9 名可操作主角（#597 绯丝、#630 琥珀、#631 岚镜、#632 雷汐、#636 墨碟、#634 星拍、#633 晴川、#646 璇玑、#637 律震）生成统一《绝区零》级高清正面无遮挡人设图（864×1152 WebP 9 张合计仅 663 KB），100% 忠实各自原定服饰与非武器都市生活道具（香水瓶/珍奶/600mm镜头/吹风机/黑胶碟/网球拍/高尔夫木杆/钛金悠悠球/便携音响）。2) 横评 2026 六大单图转 Live2D 方案（zeikar/iki MIT、still2rig-psd MIT、live2d-forge MIT WebGPU、psd2live MIT Runtime、See-through SIGGRAPH 2026 GPU、Live2D Cubism 商业授权），锁定零 GPU、零版权费的 zeikar/iki 管线并实跑全量落地：自动去底去白边（含封闭发间空洞）→ 自动拆出 22–26 个独立部件层 + MIT 5 层可开口型（含牙齿/舌头）→ 侧发遮挡服饰自动补绘防转头露底 → 自动绑定 34 个 Live2D 参数、11 组内建表情、10 组骨骼动作与 7–9 组发丝/躯干物理，产出全部 9 个独立按需加载的 .iki 模型（单模 854–1106 KB）。3) 打包 55 KB 零依赖 WebGL2 运行时 iki-engine.bundle.mjs 并上线交互展示工坊 public/live2d-gallery.html（鼠标/触屏实时眼神追踪 + ±30° 转头 + 自动眨眼呼吸 + 语音口型测试 + 原图/动态切换 + .iki 与原图下载），并在 review.html 新增入口卡片。",
+      "methodOrSkill": "voidwalker-delivery-accuracy-gate · 全 9 张原图与 9 套 WebGL2 动态渲染均经 view_file 亲眼目视验收；零埋点改动、零触碰 #5970 锁定文件、保持 1080p 上限。",
+      "verification": "Headless Chrome WebGL2 桌面（1360×920）与 iPhone（390×844）全 9 角色切换/转头/表情/张嘴实测 0 console error / 0 page error；IkiView Y-Up 居中构图与发间空洞二次修补均经 view_file 截图签收；npx tsc --noEmit 0 报错。"
     }
   ]
 }
