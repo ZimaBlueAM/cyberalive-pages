@@ -1,5 +1,5 @@
-const CACHE_VERSION = '20261230034728';
-const SHELL_CACHE = 'voidwalker-shell-20261230034728';
+const CACHE_VERSION = '20261230043342';
+const SHELL_CACHE = 'voidwalker-shell-20261230043342';
 const CHUNKS_CACHE = 'voidwalker-chunks-v1';
 const MEDIA_CACHE = 'voidwalker-media-v4';
 const MAX_CHUNKS_ENTRIES = 160;
@@ -30,7 +30,9 @@ function isImmutableMediaUrl(url) {
     p.startsWith('/assets/voidwalker/v2/hands/') ||
     p.startsWith('/assets/voidwalker/v2/reaction/') ||
     p.startsWith('/assets/voidwalker/mechs/') ||
-    p.startsWith('/assets/voidwalker/baked/')
+    p.startsWith('/assets/voidwalker/baked/') ||
+    p.startsWith('/assets/voidwalker/decor/v1/') ||
+    p.startsWith('/assets/voidwalker/weapons/v1/')
   ) {
     return true;
   }
