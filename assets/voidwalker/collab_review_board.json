@@ -2657,6 +2657,40 @@
       "details": "1) 装备切换体验闭环：武器对比弹窗升级为「当前已装备 vs 选中新武器」双栏卡片 + 6 维绿升红降差值；从武器页或义体页点「更换武器/更换义体」进入物品栏时，穿戴完成自动直返原武器/义体页，并支持一键「← 返回武器/义体」取消返回。2) Boss 杀意与连击提速：压缩全 8 名街区 Boss 出招间隙约 42%（gap 0.58–0.82s），二阶段狂暴系数升至 1.35x、追击提速 1.22x、冲锋伤害 1.42x，开放 #579/#680/#681/#683 二阶段双连冲，全部 7 名非 #683 Boss 新增中距离 4–5 发元素扇形杀招，二阶段重砸落地追加 3 球压力扇与侧翼补砸（保持 #580 金环安全区与破防反击窗口完整）。3) PoE 施法慢弹道与微滞留：在 unifiedBallisticsPipeline.ts 引入零 GC poeSpellFlight 施法弹道模式（速度缩至 260–540 px/s 可读法球区间 + 前 0.16s 二次缓升凝结微滞留 + 无黑边发光法球核心），并同步将 PoE 自动施法节拍放慢至 1.45x（保底 0.36s）。4) 特效原地残留：streetImpact.ts 新增零 GC 16 槽地面元素残痕环（火焰焦环/霜晶/电弧/虚空裂纹/金光，原地残留 1.9–2.7s，严格 0% #000000、BT.601 L>=46）；unifiedBallisticsPipeline.ts 延长命中弹痕焦印至 3.6s（含发光余烬核心）、命中火花 0.38–0.56s、电磁光束 0.44–0.62s、炮口烟雾 0.58–0.92s、音爆环 0.46s。",
       "methodOrSkill": "严格遵守 voidwalker-combat 与 AGENTS.md 铁律：零逐帧堆分配、零 #000000、BT.601 L>=46、零 backdrop-filter。",
       "verification": "npx tsc --noEmit 0 报错；Vitest 10 套件 121/121 PASS（streetDuelPlay 25/25 / streetImpact 4/4 / poe3MinRunEngine / unifiedBallisticsPipeline / firearmBallisticsCollision / isometricSkillVfxLibrary / iosCapsuleHud / equipmentFlow / poeGlobalWorld / heroRoleUltimates）；npm run test:cloud-gate PASS (100/100)。"
+    },
+    {
+      "id": "VW-1040",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T14:22:00Z",
+      "status": "fixed_pending_qa",
+      "area": "release_captain_handoff_incident_atlases_unified_hero_switch_1_2_27",
+      "title": "正式接管发版总控：验收合入 48 张场景怪物重打包图集 + 全角色统一落点/开屏直进上次角色/真零重建原地切人 + 发版 CyberAlive 1.2.27",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html",
+        "https://github.com/ZimaBlueAM/dice-source/issues/11"
+      ],
+      "exactFiles": [
+        "src/hero4dir-main.tsx",
+        "src/games/voidwalker/world/sharedWorldLocation.ts",
+        "src/games/voidwalker/world/sharedWorldLocation.test.ts",
+        "src/games/voidwalker/world/poeWorldLoopEngine.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/ArenaPwaShell.tsx",
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "src/games/voidwalker/selectionStage.test.ts",
+        "src/games/voidwalker/world/incidentArt/sheets.ts",
+        "tools/voidwalker-assets/incident/README.md",
+        "tools/voidwalker-assets/incident/pack.cjs",
+        "tools/voidwalker-assets/incident/rebuild.py",
+        "tools/voidwalker-assets/incident/sources.json",
+        "tools/voidwalker-assets/incident/proof.json",
+        "scripts/check-city-concurrent.mjs",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "按 Codex 交接单（collab/control-handoff-1230，第 316 条授权）正式接手主干与正式站发版：1) 独立验收并合入 collab/codex-incident-atlases-1230（7185b3ea）：31 个场景遭遇实体（18 小怪 + 13 首领）与 17 个投掷物共 48 张无损 WebP 图集、5,232 帧、4,448,022 字节，经 rebuild.py 全量 SHA-256/尺寸/锚点校验与人工 view_file 审图签收；2) 全角色统一世界位置、开屏直进上次角色与真零重建原地切人：新增 sharedWorldLocation.ts 按账号作用域持久化共享站点/街面坐标与最后使用角色，打开游戏跳过 DayBar 选人大厅直接进入上次最后使用的角色与共享位置；移除 <City key={hero}>、<OneThumbDuelArena key={activeHeroId...}> 与 OneThumbDuelArena effect 对 selectedHeroId 的整场重建依赖，新增 swapActiveHeroInPlace 原地实时热换角色/图集/配饰/数值并保留脚下坐标、朝向、镜头、街区、室内房间、NPC 与掉落物（设置内「切换角色」亦直接打开局内「我的→角色」面板）；3) 修复 scripts/check-city-concurrent.mjs 对 R8/R9 .scatter.json 旁路清单的计数断言；4) 基于最新主干 b59a755c（含 VW-1037 礼貌动量绕行、VW-1038 Diablo 物品栏、VW-1039 战斗提速、8-hero Gun-Feel v2）构建并发布 CyberAlive 1.2.27，保持线上城市 R10 与 W28 向后兼容。",
+      "methodOrSkill": "严格执行 docs/voidwalker-control/handoffs/2026-12-30/README.md 交接与发版核检清单（readback / tsc / vitest / cloud-gate / check-city-concurrent / check-city-release / check_cyberalive_shell / Playwright 原地切人零重建实测 / Pages Actions 回读）。",
+      "verification": "rebuild.py 48/48 图集 5,232 帧全绿 + view_file 人工审图签收；tsc --noEmit 0 报错；核心定向测试全绿（含 sharedWorldLocation 3/3、selectionStage 3/3、poeLootProtection 15/15、equipmentFlow 7/7、iosCapsuleHud 4/4、poeGlobalWorld 6/6、metroMapNavigation 14/14、brushPlacementFlow 11/11、politeMomentumAvoidance 4/4 等，已知预算项 diverseUnarmedNpcCrowd 36 NPC 0.15ms 断言保留跟踪）；check-city-concurrent & check-city-release --parallel PASS；cloud-gate PASS (100/100)；check_cyberalive_shell PASS；Playwright 真渲染实测直进上次角色、原地切换 sameCanvasNoRemount=true 与刷新续位全绿并经 view_file 签收；发布 1.2.27 至 https://cyberalive.com/。"
     }
   ]
 }
