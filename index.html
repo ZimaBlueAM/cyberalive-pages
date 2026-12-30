@@ -105,12 +105,12 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-Dlau65OG.js"></script>
+    <script type="module" crossorigin src="/assets/index-CiPuiJc2.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/street-volumes-BoMbP4Vh.js">
     <link rel="modulepreload" crossorigin href="/assets/authenticFirearmGripSpecs-Dh7klS3S.js">
-    <link rel="modulepreload" crossorigin href="/assets/pwaPrewarmer-CcmvHIgz.js">
+    <link rel="modulepreload" crossorigin href="/assets/pwaPrewarmer-LtLz3IRI.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-BqH9RPIO.js">
-    <link rel="modulepreload" crossorigin href="/assets/DayBar-8OdBOA4z.js">
+    <link rel="modulepreload" crossorigin href="/assets/DayBar-BDSk7BBQ.js">
     <link rel="stylesheet" crossorigin href="/assets/DayBar-DiZJL4IE.css">
   </head>
   <body>
@@ -146,7 +146,7 @@
           // entry and worker hashes to cover shell-only releases in one scope.
           const entry = document.querySelector('script[type="module"][src]')?.getAttribute("src") || "";
           const version = /-([A-Za-z0-9_-]{8})\.js$/.exec(entry)?.[1];
-          const worker = version ? "./sw.js?v=" + version + "&shell=3deba1bc9375" : "./sw.js";
+          const worker = version ? "./sw.js?v=" + version + "&shell=58b3ce6490e7" : "./sw.js";
           navigator.serviceWorker
             .register(worker, { scope: "./", updateViaCache: "none" })
             .then((reg) => {

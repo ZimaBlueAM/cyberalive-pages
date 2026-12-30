@@ -2353,6 +2353,50 @@
       "details": "[基于 origin/main 38f24204，保留地铁站口/人行道寻路/地图打车按钮] 1) 顶部摆件画笔/武器靶场条迁入响应式 .ca-playground-bar，横屏右对齐紧贴设置球左侧让出中央街景，竖屏居中于两球之间，Boss 战自动隐藏。2) .ca-nav-pill 横屏紧贴指南针右侧形成单行顶栏，Boss 战退回指南针下方。3) WorldBrushPanel 修复仅判 innerWidth<640 的问题，手机横屏改停靠左侧边缘（右侧留 454px 可点击街景），移除违规 backdropFilter:blur(12px) 并改为纯实色 #0a1620 防透出。4) 角色/星盘/装备/立绘弹窗横屏改为双栏宽版，37 节点星盘与点亮按钮同屏免滚动，装备 6 槽一屏全显，商店/NPC 补齐安全区最大高度与内部滚动。5) 补齐 daybar.css、streetAtlas.css（兼容 .ca-travel-modes/.ca-mode-walk/.ca-mode-cab、约 24 秒单行显示、缩放按钮安全区）、ArenaPwaShell 菜单（去 minHeight:380 溢出）、streetBossMeter.css、metroExpress.css、journeyDock.css（避开居中 .ca-context）、cabDock.css、soulForum.css 的横屏与刘海安全区适配。",
       "methodOrSkill": "Playwright 实机多分辨率（393x852 / 852x393 / 667x375 / 932x430 + 模拟灵动岛左右 59px 与底部 Home 条 35px）零重叠复拍验收；遵守 HC-07 禁 live canvas backdrop-filter blur 与零触碰 admin/ 规范。",
       "verification": "Playwright 4 分辨率+模拟安全区 overlaps=[] oob=[]；Rebase 38f24204 后 npx tsc --noEmit 0 报错；Vitest 5 套件 46/46 PASS；npm run test:cloud-gate PASS (score100=100, consoleError=0, pageError=0)；deploy_cyberalive.sh 发布至 https://cyberalive.com/。"
+    },
+    {
+      "id": "VW-1031",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T07:40:00Z",
+      "status": "fixed_pending_qa",
+      "area": "ios_capsule_ui_vfx_weather",
+      "title": "iOS 底部 5 格胶囊与 3/4 悬浮窗重做 + 24 技能像素特效接入 + 真实日雨反射与室内切断",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/vfx-library.html",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "scripts/deploy_cyberalive.sh",
+        "src/games/voidwalker/ArenaPwaShell.tsx",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/modes/poe3MinRunEngine.ts",
+        "src/games/voidwalker/modes/streetImpact.ts",
+        "src/games/voidwalker/modes/streetImpact.test.ts",
+        "src/games/voidwalker/online/DayBar.tsx",
+        "src/games/voidwalker/online/StreetGlyph.tsx",
+        "src/games/voidwalker/world/AtlasPlot.tsx",
+        "src/games/voidwalker/world/CityControls.tsx",
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "src/games/voidwalker/world/StreetAtlas.tsx",
+        "src/games/voidwalker/world/anfuWetStreet.ts",
+        "src/games/voidwalker/world/anfuWetStreet.test.ts",
+        "src/games/voidwalker/world/cityClimate/streetWeather.ts",
+        "src/games/voidwalker/world/cityClimate/worldWeatherAudit.test.ts",
+        "src/games/voidwalker/world/cityControls.css",
+        "src/games/voidwalker/world/cityLives/SoulForum.tsx",
+        "src/games/voidwalker/world/cityLives/soulForum.css",
+        "src/games/voidwalker/world/decor/WorldBrushPanel.tsx",
+        "src/games/voidwalker/world/iosCapsuleHud.test.ts",
+        "src/games/voidwalker/world/metroExpress.css",
+        "src/games/voidwalker/world/streetAtlas.css",
+        "src/games/voidwalker/world/venueBrowser.ts",
+        "docs/collab-reviews/antigravity-20261230-vw1031-ios-capsule-vfx-weather.md",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "[基于 origin/main c25afa5e] 1) iOS 拇指区底部胶囊（我的｜地图｜放大+｜社交｜设置）全页常驻、高亮按下态与一步直切，所有弹窗统一为固定 75dvh 3/4 悬浮窗，且全部二级菜单（天赋/装备/心愿/立绘/队伍、导航/任务/地点、地面/桌面/墙面/全部、通讯录/心愿/全服/亲历、设置操作条）全部置底；交互按钮（.ca-context 与地铁口）移至底部胶囊右上方对话框胶囊；清除全站实机 OpenStreetMap 归属水印与地图框；设置页精简为登录状态 + 返回选人 + 退出登录/登录账号 + 状态动态操作按钮（进楼战斗或非安全区自动浮现「撤退（放弃战利品）」）。2) PoE 24 款无黑边等距像素特效接入真实街头/机械 Boss 战斗（streetImpact.ts / poe3MinRunEngine.ts，零触碰 VW-COMBAT-1228 锁定文件），修复 deploy_cyberalive.sh 发布 vfx-library.html 与图集。3) VW-AG-WORLD-WEATHER-1228：真实气象站日雨保日光+零GC雨丝、云风驱动水洼/湿路面反射、室内剖切完全切断雨雪与行人伞。",
+      "methodOrSkill": "Playwright iPhone 15 竖屏 (393x852) 与横屏 (852x393) 实机截屏逐张 view_file 核验（含全 5 胶囊页签、交互按钮、/vfx-library.html）；严格遵守 HC-07（零 backdrop-filter: blur）、零触碰 #5970 / admin/ / Codex 锁定文件。",
+      "verification": "Rebase c25afa5e 后 npx tsc --noEmit 0 报错；Vitest 10 套件 63/63 PASS；npm run test:cloud-gate PASS (score100=100, consoleError=0, pageError=0)；deploy_cyberalive.sh 发布至 https://cyberalive.com/ 与 https://cyberalive.com/vfx-library.html（HTTP 200）。"
     }
   ]
 }

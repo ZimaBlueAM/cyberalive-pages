@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Voidwalker · 等距 PoE 技能特效总库 (24 项实盘图集)</title>
+    <style>
+      :root {
+        --bg: #0f141e;
+        --panel: #161d2b;
+        --panel-2: #1c2436;
+        --line: #2b354d;
+        --text: #e6ecf8;
+        --muted: #92a0bc;
+        --accent: #54c8ff;
+        --gold: #ebb84b;
+        --ok: #68c958;
+        --rose: #e46890;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Segoe UI', sans-serif;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .shell {
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 16px 16px 48px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 0.2px;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 4px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .nav-links a {
+        color: var(--text);
+        text-decoration: none;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+      .nav-links a:hover {
+        border-color: var(--accent);
+      }
+      .kpi-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 8px;
+        margin: 14px 0;
+      }
+      .kpi {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+      .kpi .v {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .kpi .k {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .stage-grid {
+        display: grid;
+        grid-template-columns: minmax(320px, 1.15fr) minmax(280px, 0.85fr);
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      @media (max-width: 920px) {
+        .stage-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px;
+      }
+      .canvas-wrap {
+        position: relative;
+        background: #1a2130;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      canvas.pixel {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        display: block;
+      }
+      #stageCanvas {
+        width: 100%;
+        height: 100%;
+      }
+      .controls-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+        align-items: center;
+      }
+      button,
+      select,
+      input[type='search'] {
+        background: var(--panel-2);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 12px;
+        font-family: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      button.active {
+        background: #22354f;
+        border-color: var(--accent);
+        color: #f0f9ff;
+        font-weight: 600;
+      }
+      .phase-bar {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 4px;
+        margin-top: 10px;
+      }
+      .phase-cell {
+        text-align: center;
+        font-size: 10px;
+        padding: 4px 2px;
+        border-radius: 4px;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .phase-cell.on {
+        border-color: var(--gold);
+        color: var(--text);
+        background: #332c1d;
+        font-weight: 700;
+      }
+      .detail-title {
+        margin: 0;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 4px;
+        font-size: 11px;
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        color: var(--text);
+      }
+      .badge.pass {
+        border-color: #3a7c38;
+        color: #b4f5a8;
+        background: #1d3221;
+      }
+      .meta-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 12px;
+      }
+      .meta-table td {
+        padding: 5px 4px;
+        border-bottom: 1px solid #222b3e;
+        vertical-align: top;
+      }
+      .meta-table td:first-child {
+        color: var(--muted);
+        width: 96px;
+        white-space: nowrap;
+      }
+      .swatch-row {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+      }
+      .swatch {
+        width: 24px;
+        height: 18px;
+        border-radius: 3px;
+        border: 1px solid #414d68;
+      }
+      pre.code {
+        margin: 10px 0 0;
+        background: #121722;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 11px;
+        overflow-x: auto;
+        color: #c8f0ff;
+      }
+      .filters {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 14px;
+        display: grid;
+        gap: 8px;
+      }
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .filter-label {
+        font-size: 11px;
+        color: var(--muted);
+        min-width: 58px;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 10px;
+      }
+      .fx-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px;
+        cursor: pointer;
+        transition: border-color 0.12s;
+      }
+      .fx-card:hover {
+        border-color: var(--accent);
+      }
+      .fx-card.selected {
+        border-color: var(--gold);
+        background: #1d2538;
+      }
+      .fx-card canvas {
+        width: 100%;
+        height: auto;
+        background: #1a2130;
+        border-radius: 5px;
+        border: 1px solid #263047;
+      }
+      .fx-name {
+        font-weight: 600;
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      .fx-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 4px;
+      }
+      .fx-tags span {
+        font-size: 10px;
+        color: var(--muted);
+        background: #121826;
+        border: 1px solid #27314a;
+        padding: 1px 5px;
+        border-radius: 3px;
+      }
+      footer {
+        margin-top: 24px;
+        color: var(--muted);
+        font-size: 12px;
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div>
+          <h1>Voidwalker · 等距 PoE 技能特效标准库</h1>
+          <div class="sub">
+            2:1 纯像素等距（1.72m = 112px）· 四维分类（属性 × 载体形态 × 米制范围 × 判定方式）· 8-bit 索引色板一键元素转伤
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="./library.html">← 总资料库</a>
+          <a href="./review.html">验收中心</a>
+          <a href="./assets/voidwalker/vfx_library/isometric_skill_vfx_audit.png" target="_blank">全图审计表 PNG</a>
+          <a href="./assets/voidwalker/vfx_library/isometric_skill_vfx.manifest.json" target="_blank">Manifest JSON</a>
+        </nav>
+      </header>
+
+      <div class="kpi-row" id="kpiRow"></div>
+
+      <section class="stage-grid">
+        <div class="card">
+          <div class="canvas-wrap">
+            <canvas id="stageCanvas" class="pixel" width="384" height="288"></canvas>
+          </div>
+          <div class="phase-bar" id="phaseBar"></div>
+          <div class="controls-row">
+            <button id="btnPlay" class="active" type="button">暂停</button>
+            <button id="btnStep" type="button">下一帧</button>
+            <button id="btnGrid" class="active" type="button">2:1 地面网格</button>
+            <button id="btnScaleRef" class="active" type="button">1.72m 人高标尺</button>
+            <button id="btnGmp" type="button">GMP 多重预览</button>
+            <button id="btnAoe" type="button">+45% 范围</button>
+            <select id="swapElement" aria-label="元素一键换色">
+              <option value="">原生属性色板</option>
+            </select>
+            <select id="fpsSelect" aria-label="播放帧率">
+              <option value="8">8 fps (慢动作检查)</option>
+              <option value="12" selected>12 fps (标准打击)</option>
+              <option value="20">20 fps (快节奏)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card" id="detailPanel">
+          <div class="sub">正在加载 `isometric_skill_vfx.manifest.json`…</div>
+        </div>
+      </section>
+
+      <section class="filters">
+        <div class="filter-row">
+          <span class="filter-label">关键词</span>
+          <input id="searchBox" type="search" placeholder="搜索技能名 / PoE 原型 / 武器类 / 标签（如：撞墙、陨石、Arc、gmp）…" style="flex: 1; min-width: 220px" />
+          <button id="btnReset" type="button">重置筛选</button>
+        </div>
+        <div class="filter-row" id="elementChips"></div>
+        <div class="filter-row" id="carrierChips"></div>
+        <div class="filter-row" id="judgmentChips"></div>
+      </section>
+
+      <section class="cards-grid" id="cardsGrid"></section>
+
+      <footer>
+        数据源：<code>./assets/voidwalker/vfx_library/isometric_skill_vfx.manifest.json</code> · 烘焙器：<code>tools/voidwalker-assets/bake-isometric-skill-vfx.mjs</code> · 运行时引擎：<code>src/games/voidwalker/engine/isometricSkillVfxLibrary.ts</code> · 100% 无黑边（0% #000000 · BT.601 L≥46 · 二值 Alpha）
+      </footer>
+    </div>
+
+    <script>
+      (() => {
+        const MANIFEST_URL = './assets/voidwalker/vfx_library/isometric_skill_vfx.manifest.json';
+        const ATLAS_URL = './assets/voidwalker/vfx_library/isometric_skill_vfx.atlas.png';
+        const INDEXED_URL = './assets/voidwalker/vfx_library/isometric_skill_vfx_indexed.atlas.png';
+
+        const CARRIER_LABELS = {
+          vertical_drop: '天降掉落',
+          ground_circle_aoe: '地面圆圈',
+          sky_pillar: '通天光柱',
+          cone_cleave: '扇形顺劈',
+          line_fissure: '线性裂地',
+          channeled_beam: '引导射线',
+          ballistic_projectile: '弹道投射',
+          chain_arc: '连锁电弧',
+          orbit_aura_vortex: '环身旋风/光环',
+          herald_shatter_burst: '捷光连环爆',
+        };
+        const JUDGMENT_LABELS = {
+          instant_frame: '瞬发帧',
+          telegraph_delayed_burst: '预警延迟爆',
+          sweeping_wavefront: '波前扫掠',
+          persistent_dot_tick: '持续跳字',
+          projectile_collision: '弹道碰撞',
+          chain_topology_bounce: '拓扑连锁',
+        };
+        const PHASE_LABELS = ['预警', '蓄力', '闪核', '维持1', '维持2', '侵蚀1', '侵蚀2', '余烬'];
+
+        const state = {
+          manifest: null,
+          atlasImg: null,
+          indexedImg: null,
+          indexedData: null,
+          selectedId: null,
+          frame: 2,
+          playing: true,
+          fps: 12,
+          showGrid: true,
+          showScaleRef: true,
+          gmpOn: false,
+          aoeOn: false,
+          swapElement: '',
+          filterElement: '',
+          filterCarrier: '',
+          filterJudgment: '',
+          search: '',
+          swapCache: new Map(),
+          miniCanvases: [],
+        };
+
+        const $ = (id) => document.getElementById(id);
+        const stageCanvas = $('stageCanvas');
+        const stageCtx = stageCanvas.getContext('2d');
+        stageCtx.imageSmoothingEnabled = false;
+
+        function hexToRgb(hex) {
+          const n = Number.parseInt(hex.replace('#', ''), 16);
+          return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        }
+
+        function buildSwapRamp(pal) {
+          return [
+            null,
+            hexToRgb(pal.decalResidueHex),
+            hexToRgb(pal.shadowFloorHex),
+            hexToRgb(pal.lowBodyHex),
+            hexToRgb(pal.midEnergyHex),
+            hexToRgb(pal.highEdgeHex),
+            hexToRgb(pal.sparkTripletHex[1]),
+            hexToRgb(pal.contactCoreHex),
+          ];
+        }
+
+        function getSwappedFrameCanvas(entry, frameIdx, targetEl) {
+          const key = `${entry.id}:${frameIdx}:${targetEl}`;
+          if (state.swapCache.has(key)) return state.swapCache.get(key);
+          const { cellWidth: cw, cellHeight: ch } = state.manifest.atlas;
+          const off = document.createElement('canvas');
+          off.width = cw;
+          off.height = ch;
+          const octx = off.getContext('2d');
+          octx.imageSmoothingEnabled = false;
+          const frame = entry.frames[frameIdx];
+          if (!targetEl || !state.indexedData) {
+            octx.drawImage(state.atlasImg, frame.sx, frame.sy, cw, ch, 0, 0, cw, ch);
+          } else {
+            const ramp = buildSwapRamp(state.manifest.elementPalettes[targetEl]);
+            const imgData = octx.createImageData(cw, ch);
+            const src = state.indexedData.data;
+            const aw = state.manifest.atlas.width;
+            for (let y = 0; y < ch; y++) {
+              for (let x = 0; x < cw; x++) {
+                const sOff = ((frame.sy + y) * aw + (frame.sx + x)) * 4;
+                const dOff = (y * cw + x) * 4;
+                if (src[sOff + 3] === 0) continue;
+                const slot = Math.min(7, Math.max(1, Math.round(src[sOff] / 32)));
+                const rgb = ramp[slot];
+                imgData.data[dOff] = rgb[0];
+                imgData.data[dOff + 1] = rgb[1];
+                imgData.data[dOff + 2] = rgb[2];
+                imgData.data[dOff + 3] = 255;
+              }
+            }
+            octx.putImageData(imgData, 0, 0);
+          }
+          if (state.swapCache.size > 260) state.swapCache.clear();
+          state.swapCache.set(key, off);
+          return off;
+        }
+
+        function drawStage() {
+          if (!state.manifest || !state.atlasImg) return;
+          const entry = state.manifest.entries.find((e) => e.id === state.selectedId) || state.manifest.entries[0];
+          if (!entry) return;
+
+          const w = stageCanvas.width;
+          const h = stageCanvas.height;
+          stageCtx.fillStyle = '#1b2230';
+          stageCtx.fillRect(0, 0, w, h);
+
+          // 2:1 isometric ground grid
+          if (state.showGrid) {
+            stageCtx.strokeStyle = '#27324a';
+            stageCtx.lineWidth = 1;
+            const step = 32;
+            for (let x = -h; x <= w + h; x += step) {
+              stageCtx.beginPath();
+              stageCtx.moveTo(x, 0);
+              stageCtx.lineTo(x + h * 2, h);
+              stageCtx.stroke();
+              stageCtx.beginPath();
+              stageCtx.moveTo(x, h);
+              stageCtx.lineTo(x + h * 2, 0);
+              stageCtx.stroke();
+            }
+          }
+
+          const centerX = Math.round(w * 0.5);
+          const centerY = Math.round(h * 0.62);
+
+          // Optional 1.72m (=112px at 1x, shown scaled cleanly to match 128x96 cell)
+          if (state.showScaleRef) {
+            stageCtx.fillStyle = '#36415c';
+            stageCtx.fillRect(centerX - 6, centerY - 46, 12, 30);
+            stageCtx.fillRect(centerX - 5, centerY - 58, 10, 10);
+            stageCtx.fillStyle = '#4e5d7d';
+            stageCtx.fillRect(centerX - 5, centerY - 16, 4, 16);
+            stageCtx.fillRect(centerX + 1, centerY - 16, 4, 16);
+            stageCtx.fillStyle = '#92a0bc';
+            stageCtx.font = '10px monospace';
+            stageCtx.fillText('1.72m', centerX - 14, centerY + 12);
+          }
+
+          const scale = (state.aoeOn ? 2.9 : 2.0);
+          const cw = state.manifest.atlas.cellWidth;
+          const ch = state.manifest.atlas.cellHeight;
+          const dw = Math.round(cw * scale);
+          const dh = Math.round(ch * scale);
+          const px = Math.round(centerX - state.manifest.atlas.pivotX * scale);
+          const py = Math.round(centerY - state.manifest.atlas.pivotY * scale);
+          const srcCanvas = getSwappedFrameCanvas(entry, state.frame, state.swapElement);
+
+          if (state.gmpOn && (entry.carrierForm === 'ballistic_projectile' || entry.carrierForm === 'cone_cleave')) {
+            const angles = [-0.32, -0.16, 0, 0.16, 0.32];
+            for (const ang of angles) {
+              stageCtx.save();
+              stageCtx.translate(centerX, centerY);
+              stageCtx.rotate(ang);
+              stageCtx.drawImage(srcCanvas, -Math.round(state.manifest.atlas.pivotX * scale), -Math.round(state.manifest.atlas.pivotY * scale), dw, dh);
+              stageCtx.restore();
+            }
+          } else {
+            stageCtx.drawImage(srcCanvas, px, py, dw, dh);
+          }
+
+          // Update phase highlight
+          const cells = $('phaseBar').children;
+          for (let i = 0; i < cells.length; i++) {
+            cells[i].classList.toggle('on', i === state.frame);
+          }
+        }
+
+        function renderDetailPanel() {
+          const entry = state.manifest.entries.find((e) => e.id === state.selectedId);
+          if (!entry) return;
+          const effectiveEl = state.swapElement || entry.element;
+          const pal = state.manifest.elementPalettes[effectiveEl];
+          const env = entry.spatialEnvelopeMeters;
+          const sizeBits = [];
+          if (env.radiusM) sizeBits.push(`半径 ${env.radiusM}m`);
+          if (env.lengthM) sizeBits.push(`长度 ${env.lengthM}m`);
+          if (env.widthM) sizeBits.push(`宽度 ${env.widthM}m`);
+          if (env.arcAngleDeg) sizeBits.push(`扇角 ${env.arcAngleDeg}°`);
+          if (env.dropStartAltitudeM) sizeBits.push(`落高 ${env.dropStartAltitudeM}m`);
+          sizeBits.push(`柱/效高 ${env.verticalHeightM}m`);
+
+          const swatches = [
+            pal.decalResidueHex,
+            pal.shadowFloorHex,
+            pal.lowBodyHex,
+            pal.midEnergyHex,
+            pal.highEdgeHex,
+            pal.sparkTripletHex[1],
+            pal.contactCoreHex,
+          ]
+            .map((hex) => `<span class="swatch" title="${hex}" style="background:${hex}"></span>`)
+            .join('');
+
+          const snippet = `compileIsometricSkillVfx('${entry.id}'${
+            state.swapElement || state.aoeOn || state.gmpOn
+              ? `, {\n  ${[
+                  state.aoeOn ? 'aoeRadiusMultiplier: 1.45,' : '',
+                  state.gmpOn ? 'extraProjectiles: 4,' : '',
+                  state.swapElement ? `damageConversionElement: '${state.swapElement}',` : '',
+                ]
+                  .filter(Boolean)
+                  .join('\n  ')}\n}`
+              : ''
+          });`;
+
+          $('detailPanel').innerHTML = `
+            <h2 class="detail-title">
+              <span>${entry.nameCn}</span>
+              <span class="badge pass">QC PASS · ${entry.audit.uniqueOpaqueColors}色 · L≥${entry.audit.minLumaBt601}</span>
+            </h2>
+            <div class="sub"><code>${entry.id}</code> · PoE 原型：${entry.poeReferenceSkill}</div>
+            <table class="meta-table">
+              <tr><td>属性 / 异常</td><td><strong>${pal.labelCn}</strong>（${pal.ailmentCn}）${state.swapElement ? ' · <span style="color:var(--gold)">已 8-bit 一键转伤</span>' : ''}</td></tr>
+              <tr><td>载体形态</td><td><strong>${CARRIER_LABELS[entry.carrierForm] || entry.carrierForm}</strong>（<code>${entry.carrierForm}</code>）</td></tr>
+              <tr><td>判定方式</td><td><strong>${JUDGMENT_LABELS[entry.judgmentMode] || entry.judgmentMode}</strong>（<code>${entry.judgmentMode}</code>）</td></tr>
+              <tr><td>物理米制</td><td>${sizeBits.join(' · ')}（<code>1.72m = 112px</code>）</td></tr>
+              <tr><td>时间包络</td><td>预警 ${entry.timingProfile.telegraphSec}s · 有效 ${entry.timingProfile.activeWindowSec}s · 余烬 ${entry.timingProfile.lingerSec}s</td></tr>
+              <tr><td>适合攻击</td><td>${entry.attackSuitability.summaryCn}</td></tr>
+              <tr><td>契合武器</td><td>${entry.attackSuitability.weaponClasses.map((w) => `<span class="badge">${w}</span>`).join(' ')}</td></tr>
+              <tr><td>开源配方</td><td>${entry.pixelBakingRecipe.openSourceUpstream}</td></tr>
+            </table>
+            <div class="swatch-row">${swatches}</div>
+            <pre class="code">${snippet}</pre>
+          `;
+        }
+
+        function filteredEntries() {
+          const q = state.search.trim().toLowerCase();
+          return state.manifest.entries.filter((e) => {
+            if (state.filterElement && e.element !== state.filterElement) return false;
+            if (state.filterCarrier && e.carrierForm !== state.filterCarrier) return false;
+            if (state.filterJudgment && e.judgmentMode !== state.filterJudgment) return false;
+            if (!q) return true;
+            const hay = [
+              e.id,
+              e.nameCn,
+              e.poeReferenceSkill,
+              e.element,
+              e.carrierForm,
+              e.judgmentMode,
+              e.attackSuitability.summaryCn,
+              ...e.attackSuitability.weaponClasses,
+              ...e.attackSuitability.attackTags,
+            ]
+              .join(' ')
+              .toLowerCase();
+            return hay.includes(q);
+          });
+        }
+
+        function renderCards() {
+          const list = filteredEntries();
+          state.miniCanvases = [];
+          $('cardsGrid').innerHTML = '';
+          for (const e of list) {
+            const card = document.createElement('div');
+            card.className = 'fx-card' + (e.id === state.selectedId ? ' selected' : '');
+            const c = document.createElement('canvas');
+            c.className = 'pixel';
+            c.width = state.manifest.atlas.cellWidth;
+            c.height = state.manifest.atlas.cellHeight;
+            card.appendChild(c);
+            const title = document.createElement('div');
+            title.className = 'fx-name';
+            title.textContent = e.nameCn;
+            card.appendChild(title);
+            const tags = document.createElement('div');
+            tags.className = 'fx-tags';
+            const elPal = state.manifest.elementPalettes[e.element];
+            tags.innerHTML = `<span>${elPal.labelCn}</span><span>${CARRIER_LABELS[e.carrierForm] || e.carrierForm}</span><span>${JUDGMENT_LABELS[e.judgmentMode] || e.judgmentMode}</span>`;
+            card.appendChild(tags);
+            card.onclick = () => {
+              state.selectedId = e.id;
+              renderDetailPanel();
+              renderCards();
+              drawStage();
+            };
+            $('cardsGrid').appendChild(card);
+            state.miniCanvases.push({ entry: e, ctx: c.getContext('2d') });
+          }
+          drawMinis();
+        }
+
+        function drawMinis() {
+          if (!state.atlasImg) return;
+          const cw = state.manifest.atlas.cellWidth;
+          const ch = state.manifest.atlas.cellHeight;
+          for (const item of state.miniCanvases) {
+            const mctx = item.ctx;
+            mctx.imageSmoothingEnabled = false;
+            mctx.fillStyle = '#1a2130';
+            mctx.fillRect(0, 0, cw, ch);
+            const src = getSwappedFrameCanvas(item.entry, state.frame, state.swapElement);
+            mctx.drawImage(src, 0, 0);
+          }
+        }
+
+        function buildChipRow(containerId, label, items, activeVal, onSelect) {
+          const box = $(containerId);
+          box.innerHTML = `<span class="filter-label">${label}</span>`;
+          const allBtn = document.createElement('button');
+          allBtn.type = 'button';
+          allBtn.textContent = '全部';
+          allBtn.className = activeVal === '' ? 'active' : '';
+          allBtn.onclick = () => onSelect('');
+          box.appendChild(allBtn);
+          for (const [val, text] of items) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = text;
+            btn.className = activeVal === val ? 'active' : '';
+            btn.onclick = () => onSelect(val);
+            box.appendChild(btn);
+          }
+        }
+
+        function rebuildFilters() {
+          const palItems = Object.entries(state.manifest.elementPalettes).map(([k, v]) => [k, v.labelCn]);
+          const carrierItems = Object.entries(CARRIER_LABELS);
+          const judgeItems = Object.entries(JUDGMENT_LABELS);
+          buildChipRow('elementChips', '属性', palItems, state.filterElement, (v) => {
+            state.filterElement = v;
+            rebuildFilters();
+            renderCards();
+          });
+          buildChipRow('carrierChips', '载体形态', carrierItems, state.filterCarrier, (v) => {
+            state.filterCarrier = v;
+            rebuildFilters();
+            renderCards();
+          });
+          buildChipRow('judgmentChips', '判定方式', judgeItems, state.filterJudgment, (v) => {
+            state.filterJudgment = v;
+            rebuildFilters();
+            renderCards();
+          });
+        }
+
+        function loadImage(url) {
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = url;
+          });
+        }
+
+        async function boot() {
+          const [manifest, atlasImg, indexedImg] = await Promise.all([
+            fetch(MANIFEST_URL).then((r) => r.json()),
+            loadImage(ATLAS_URL),
+            loadImage(INDEXED_URL),
+          ]);
+          state.manifest = manifest;
+          state.atlasImg = atlasImg;
+          state.indexedImg = indexedImg;
+
+          const tmp = document.createElement('canvas');
+          tmp.width = manifest.atlas.width;
+          tmp.height = manifest.atlas.height;
+          const tctx = tmp.getContext('2d');
+          tctx.drawImage(indexedImg, 0, 0);
+          state.indexedData = tctx.getImageData(0, 0, tmp.width, tmp.height);
+
+          const s = manifest.auditSummary;
+          $('kpiRow').innerHTML = [
+            ['标准特效原型', s.effectCount],
+            ['总烘焙帧数', s.totalFrames],
+            ['图集体积', `${(manifest.atlas.bytes / 1024).toFixed(1)} KB`],
+            ['单效最大色数', `${s.maxUniqueColorsPerEffect} / 15`],
+            ['最低 BT.601 L', s.minLumaBt601],
+            ['死黑/半透明/杂点', `${s.deadBlackPixels} / ${s.semiTransparentPixels} / ${s.isolated1pxSpeckles}`],
+          ]
+            .map(([k, v]) => `<div class="kpi"><div class="v">${v}</div><div class="k">${k}</div></div>`)
+            .join('');
+
+          const sel = $('swapElement');
+          for (const [k, pal] of Object.entries(manifest.elementPalettes)) {
+            const opt = document.createElement('option');
+            opt.value = k;
+            opt.textContent = `转伤色板 → ${pal.labelCn}`;
+            sel.appendChild(opt);
+          }
+
+          $('phaseBar').innerHTML = '';
+          PHASE_LABELS.forEach((lbl, idx) => {
+            const el = document.createElement('div');
+            el.className = 'phase-cell';
+            el.textContent = `${idx}:${lbl}`;
+            el.onclick = () => {
+              state.playing = false;
+              $('btnPlay').textContent = '播放';
+              $('btnPlay').classList.remove('active');
+              state.frame = idx;
+              drawStage();
+              drawMinis();
+            };
+            $('phaseBar').appendChild(el);
+          });
+
+          state.selectedId = manifest.entries[0].id;
+          rebuildFilters();
+          renderDetailPanel();
+          renderCards();
+          drawStage();
+
+          // Expose lightweight telemetry for automated headless QA
+          window.__VOIDWALKER_VFX_LIBRARY__ = {
+            version: 'voidwalker-vfx-library-v1',
+            effectCount: manifest.entries.length,
+            totalFrames: s.totalFrames,
+            auditPassed: s.passed,
+            selectEffect: (id) => {
+              state.selectedId = id;
+              renderDetailPanel();
+              renderCards();
+              drawStage();
+            },
+            setSwapElement: (el) => {
+              state.swapElement = el;
+              $('swapElement').value = el;
+              renderDetailPanel();
+              drawStage();
+              drawMinis();
+            },
+          };
+
+          let lastTs = 0;
+          function loop(ts) {
+            if (state.playing && ts - lastTs >= 1000 / state.fps) {
+              state.frame = (state.frame + 1) % manifest.atlas.cols;
+              lastTs = ts;
+              drawStage();
+              drawMinis();
+            }
+            requestAnimationFrame(loop);
+          }
+          requestAnimationFrame(loop);
+        }
+
+        $('btnPlay').onclick = () => {
+          state.playing = !state.playing;
+          $('btnPlay').textContent = state.playing ? '暂停' : '播放';
+          $('btnPlay').classList.toggle('active', state.playing);
+        };
+        $('btnStep').onclick = () => {
+          state.playing = false;
+          $('btnPlay').textContent = '播放';
+          $('btnPlay').classList.remove('active');
+          state.frame = (state.frame + 1) % 8;
+          drawStage();
+          drawMinis();
+        };
+        $('btnGrid').onclick = () => {
+          state.showGrid = !state.showGrid;
+          $('btnGrid').classList.toggle('active', state.showGrid);
+          drawStage();
+        };
+        $('btnScaleRef').onclick = () => {
+          state.showScaleRef = !state.showScaleRef;
+          $('btnScaleRef').classList.toggle('active', state.showScaleRef);
+          drawStage();
+        };
+        $('btnGmp').onclick = () => {
+          state.gmpOn = !state.gmpOn;
+          $('btnGmp').classList.toggle('active', state.gmpOn);
+          renderDetailPanel();
+          drawStage();
+        };
+        $('btnAoe').onclick = () => {
+          state.aoeOn = !state.aoeOn;
+          $('btnAoe').classList.toggle('active', state.aoeOn);
+          renderDetailPanel();
+          drawStage();
+        };
+        $('swapElement').onchange = (ev) => {
+          state.swapElement = ev.target.value;
+          renderDetailPanel();
+          drawStage();
+          drawMinis();
+        };
+        $('fpsSelect').onchange = (ev) => {
+          state.fps = Number(ev.target.value) || 12;
+        };
+        $('searchBox').oninput = (ev) => {
+          state.search = ev.target.value;
+          renderCards();
+        };
+        $('btnReset').onclick = () => {
+          state.filterElement = '';
+          state.filterCarrier = '';
+          state.filterJudgment = '';
+          state.search = '';
+          $('searchBox').value = '';
+          rebuildFilters();
+          renderCards();
+        };
+
+        boot().catch((err) => {
+          $('detailPanel').innerHTML = `<div style="color:#ff9468">加载失败：${err.message}</div>`;
+        });
+      })();
+    </script>
+  </body>
+</html>
