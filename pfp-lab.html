@@ -2,36 +2,37 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberAlive · 100,000 极简 64×64 像素 PFP 弹卡工坊</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CyberAlive · Veilance × Azuki 48×48 像素头像工坊（10K / 100万池 · 全44角色）</title>
+  <link rel="icon" type="image/png" href="/assets/voidwalker/pfp/cast/597.png" />
   <style>
     :root {
-      --bg: #0e0b1a;
-      --card: #17122b;
-      --card-2: #110d22;
-      --border: rgba(176, 152, 232, 0.28);
-      --fg: #f7f4ff;
-      --muted: #b3a8d4;
-      --lime: #c8ff2c;
-      --lime-ink: #14102b;
-      --cyan: #58ffe5;
+      --bg: #111317;
+      --bg-elev: #181b21;
+      --bg-card: #1d2129;
+      --bg-inset: #13161b;
+      --line: rgba(214, 222, 235, 0.14);
+      --line-strong: rgba(214, 222, 235, 0.28);
+      --fg: #f2f4f8;
+      --muted: #98a2b3;
+      --dim: #6f7888;
+      --accent: #e45d4a;
+      --mint: #5de8d7;
+      --gold: #f0b857;
+      --lime: #d2ff4d;
+      --lime-ink: #14171d;
     }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at top center, #20163d 0%, var(--bg) 56%);
+      background:
+        radial-gradient(900px 420px at 12% -10%, rgba(93, 232, 215, 0.08), transparent 65%),
+        radial-gradient(700px 380px at 90% -15%, rgba(228, 93, 74, 0.09), transparent 62%),
+        var(--bg);
       color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
-    }
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 16px 14px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
     }
     .pixelated {
       image-rendering: -moz-crisp-edges;
@@ -39,14 +40,27 @@
       image-rendering: pixelated;
       image-rendering: crisp-edges;
     }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
     header {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
     .title-row {
       display: flex;
@@ -56,8 +70,9 @@
     }
     h1 {
       margin: 0;
-      font-size: 19px;
-      letter-spacing: -0.01em;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
     .pill {
       display: inline-flex;
@@ -65,16 +80,28 @@
       gap: 5px;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: rgba(53, 41, 87, 0.8);
-      border: 1px solid var(--border);
-      color: #e4dcff;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      color: #d6dde9;
+      white-space: nowrap;
+    }
+    .pill.accent {
+      border-color: rgba(228, 93, 74, 0.45);
+      color: #ff9c8e;
+      background: rgba(228, 93, 74, 0.12);
+    }
+    .pill.mint {
+      border-color: rgba(93, 232, 215, 0.4);
+      color: var(--mint);
+      background: rgba(93, 232, 215, 0.08);
     }
     .sub {
-      margin: 5px 0 0;
+      margin: 0;
       font-size: 12.5px;
       color: var(--muted);
+      line-height: 1.45;
     }
     .head-actions {
       display: flex;
@@ -84,1238 +111,1065 @@
     }
     .back-link {
       text-decoration: none;
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 10px;
       font-size: 12.5px;
       font-weight: 700;
-      background: #271f46;
-      color: var(--cyan);
-      border: 1px solid rgba(88, 255, 229, 0.35);
+      background: var(--bg-card);
+      color: var(--mint);
+      border: 1px solid rgba(93, 232, 215, 0.35);
+      white-space: nowrap;
     }
-    .main-grid {
+    .back-link:hover {
+      border-color: var(--mint);
+    }
+
+    /* Main navigation tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+    }
+    .tab-btn {
+      flex: 1 1 160px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--bg-card);
+      color: var(--fg);
+      border-color: var(--line-strong);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .tab-panel[hidden] { display: none !important; }
+
+    /* Workshop grid */
+    .workshop-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 16px;
       align-items: start;
     }
-    @media (min-width: 900px) {
-      .main-grid {
-        grid-template-columns: 390px minmax(0, 1fr);
+    @media (min-width: 920px) {
+      .workshop-grid {
+        grid-template-columns: 410px minmax(0, 1fr);
       }
     }
     .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
-    .controls-top {
+    .controls-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .gender-group {
+    .seg {
       display: inline-flex;
       padding: 3px;
-      border-radius: 12px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-inset);
+      border: 1px solid var(--line);
       gap: 3px;
     }
-    .gender-btn {
+    .seg button {
       border: 0;
-      border-radius: 9px;
-      padding: 7px 16px;
-      font-size: 13.5px;
+      border-radius: 7px;
+      padding: 6px 11px;
+      min-height: 31px;
+      font-size: 12px;
       font-weight: 800;
+      cursor: pointer;
       background: transparent;
       color: var(--muted);
-      cursor: pointer;
     }
-    .gender-btn.active {
+    .seg button[aria-pressed="true"] {
       background: var(--lime);
       color: var(--lime-ink);
     }
-    .tier-demos {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .tier-btn {
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: #dcd3f7;
+    .pity-chip {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #d6dde9;
+      background: var(--bg-inset);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 5px 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
+      white-space: nowrap;
     }
-    .stage-wrap {
-      perspective: 900px;
-      display: flex;
-      justify-content: center;
-    }
+
     @keyframes cardPop {
-      0% { transform: scale(0.86) rotateY(-16deg) translateY(8px); opacity: 0.5; filter: brightness(1.25); }
-      58% { transform: scale(1.03) rotateY(3deg) translateY(-2px); opacity: 1; filter: brightness(1.06); }
-      100% { transform: scale(1) rotateY(0deg) translateY(0); opacity: 1; filter: brightness(1); }
+      0% { transform: scale(0.92) translateY(4px); opacity: 0.65; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
     }
-    .card-pop { animation: cardPop 0.3s cubic-bezier(0.22, 1.28, 0.36, 1) both; }
-    .pfp-card {
-      width: 100%;
-      max-width: 340px;
-      border-radius: 16px;
+    .stage-card {
+      border-radius: 14px;
       padding: 12px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
-    .card-head {
+    .stage-card.pop {
+      animation: cardPop 0.2s ease-out both;
+    }
+    .stage-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       font-size: 12px;
     }
-    .tier-pill {
+    .tier-badge {
       padding: 2px 9px;
       border-radius: 999px;
       font-weight: 800;
       border: 1px solid currentColor;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.05);
     }
-    .serial {
+    .serial-txt {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       color: var(--muted);
       font-weight: 700;
+      font-size: 11.5px;
     }
-    .canvas-box {
+    .stage-main {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 400px) {
+      .stage-main {
+        grid-template-columns: 138px minmax(0, 1fr);
+        gap: 10px;
+      }
+    }
+    .hero-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #0b0816;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-inset);
     }
-    .canvas-box canvas {
+    .hero-frame canvas {
       width: 100%;
       height: 100%;
       display: block;
     }
-    .overlay-tag {
+    .persona-pill {
       position: absolute;
-      bottom: 8px;
-      padding: 3px 8px;
-      border-radius: 7px;
-      font-size: 11.5px;
+      left: 6px;
+      bottom: 6px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
       font-weight: 700;
-      background: rgba(14, 10, 28, 0.78);
-      color: #fff;
+      background: rgba(17, 19, 23, 0.82);
+      color: #f6f8fb;
       border: 1px solid rgba(255, 255, 255, 0.16);
+      max-width: calc(100% - 12px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .overlay-left { left: 8px; }
-    .overlay-right { right: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-
-    /* Dedicated Tiny-Scale Readability Proof Strip: 24px / 32px / 36px / 48px / 64px */
-    .tiny-strip {
+    .stage-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .scale-strip {
       display: flex;
       align-items: flex-end;
-      justify-content: space-between;
-      gap: 6px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .tiny-cell {
+    .scale-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
-    .tiny-cell canvas {
+    .scale-item canvas,
+    .scale-item img {
       display: block;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: #0b0816;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-inset);
     }
-    .tiny-cell span {
+    .scale-item span {
       font-size: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       color: var(--muted);
     }
+    .traits-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .trait-chip {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      color: #e4e9f2;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .trait-chip.gene {
+      border-color: rgba(93, 232, 215, 0.4);
+      color: var(--mint);
+      background: rgba(93, 232, 215, 0.08);
+    }
     .dna-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .dna-bar code {
-      color: var(--cyan);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 800;
-    }
-    .action-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: 8px;
-    }
-    .btn-primary, .btn-secondary {
-      min-height: 44px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      border: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       gap: 6px;
-      padding: 0 12px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--bg-inset);
+      border: 1px solid var(--line);
     }
-    .btn-primary {
-      background: var(--lime);
-      color: var(--lime-ink);
-      box-shadow: 0 3px 0 #708e1f;
+    .dna-bar label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--dim);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .btn-secondary {
-      background: #312554;
-      color: #f4eeff;
-      border: 1px solid rgba(190, 162, 255, 0.42);
+    .dna-bar input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--mint);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
     }
-    .locked-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 11px;
-      background: #132d2b;
-      border: 1px solid rgba(88, 255, 229, 0.45);
-      font-size: 12px;
-      color: #c2fff5;
-    }
-    .locked-banner.show { display: flex; }
     .mini-btn {
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: #efe9ff;
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 11.5px;
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      color: var(--fg);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
+    .mini-btn:hover { border-color: var(--mint); color: var(--mint); }
+    .btn-roll-main {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #7b9a24;
+    }
+    .btn-roll-main:active { transform: translateY(1px); }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .history-btn {
+      padding: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      border: 1.5px solid var(--line);
+      background: var(--bg-inset);
+      cursor: pointer;
+    }
+    .history-btn.active {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 1px var(--lime);
+    }
+    .history-btn canvas { width: 100%; height: 100%; display: block; }
+
+    /* Right column: layers & batch wall */
     .sec-head {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
-    .sec-head h2 {
-      margin: 0;
-      font-size: 14.5px;
+    .sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--fg);
     }
-    .sec-head p {
-      margin: 3px 0 0;
-      font-size: 12px;
+    .sec-sub {
+      font-size: 11.5px;
       color: var(--muted);
     }
     .layers-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
       gap: 8px;
     }
-    @media (max-width: 520px) {
-      .layers-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    .layer-chip {
+    .layer-card {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 7px;
-      border-radius: 11px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
       min-width: 0;
     }
-    .layer-chip canvas {
-      width: 44px;
-      height: 44px;
+    .layer-card canvas {
+      width: 48px;
+      height: 48px;
       border-radius: 7px;
       flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--line);
     }
     .checker {
       background-image:
-        linear-gradient(45deg, rgba(160, 160, 195, 0.16) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(160, 160, 195, 0.16) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(160, 160, 195, 0.16) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(160, 160, 195, 0.16) 75%);
+        linear-gradient(45deg, rgba(160, 170, 190, 0.16) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(160, 170, 190, 0.16) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(160, 170, 190, 0.16) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(160, 170, 190, 0.16) 75%);
       background-size: 10px 10px;
       background-position: 0 0, 0 5px, 5px -5px, -5px 0;
     }
     .layer-meta {
       min-width: 0;
-      font-size: 11.5px;
-      line-height: 1.35;
-    }
-    .layer-meta .tag { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .layer-meta .val { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .history-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-    @media (min-width: 560px) {
-      .history-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-    }
-    .hist-btn {
-      padding: 0;
-      border-radius: 10px;
-      overflow: hidden;
-      aspect-ratio: 1 / 1;
-      border: 2px solid var(--border);
-      background: var(--card-2);
-      cursor: pointer;
-    }
-    .hist-btn.active { border-color: var(--lime); }
-    .hist-btn canvas { width: 100%; height: 100%; display: block; }
-    .rarity-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      font-size: 12px;
-    }
-    @media (min-width: 640px) {
-      .rarity-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    .rarity-box {
-      padding: 9px 10px;
-      border-radius: 11px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-    }
-    .rarity-box b { display: block; margin-bottom: 3px; }
-    .rarity-box span { color: var(--muted); font-size: 11.5px; }
-    .burst-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-    @media (min-width: 640px) {
-      .burst-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    }
-    .burst-card {
-      text-align: left;
-      padding: 7px;
-      border-radius: 12px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--fg);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .burst-card canvas {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 8px;
-      display: block;
-    }
-    .burst-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       font-size: 11px;
+      line-height: 1.3;
     }
-    .burst-sub {
-      font-size: 10.5px;
-      color: var(--muted);
+    .layer-meta .k { color: var(--muted); font-size: 10px; }
+    .layer-meta .v {
+      color: var(--fg);
+      font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .tiny-wall {
+
+    .batch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
+    }
+    .batch-card {
+      padding: 6px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-align: left;
+      color: inherit;
+    }
+    .batch-card:hover {
+      border-color: var(--lime);
+    }
+    .batch-card canvas {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      display: block;
+      background: var(--bg-inset);
+    }
+    .batch-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+
+    /* Hooks strip */
+    .hooks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .hook-box {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg-inset);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .hook-box strong {
+      display: block;
+      color: var(--fg);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    /* Live 9 & All 44 Cast Galleries */
+    .filter-strip {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
+      gap: 6px;
     }
+    .filter-pill {
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border-color: var(--lime);
+    }
+    .cast-grid-live {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .cast-card-live {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+    .cast-card-live .big-img {
+      width: 112px;
+      height: 112px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-inset);
+      display: block;
+    }
+    .cast-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .cast-id-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cast-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--fg);
+    }
+    .cast-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .cast-grid-all {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 10px;
+    }
+    .cast-card-sm {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cast-card-sm .top-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .cast-card-sm .img-96 {
+      width: 96px;
+      height: 96px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-inset);
+      display: block;
+    }
+    .cast-card-sm .img-mini-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .cast-card-sm .img-24 {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: block;
+    }
+    .cohort-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #d6dde9;
+      border: 1px solid var(--line);
+    }
+    .cohort-badge.live_9 { border-color: rgba(210, 255, 77, 0.45); color: var(--lime); }
+    .cohort-badge.unreleased_17 { border-color: rgba(93, 232, 215, 0.4); color: var(--mint); }
+    .cohort-badge.boss_4 { border-color: rgba(228, 93, 74, 0.55); color: #ff9c8e; }
+    .cohort-badge.residents_14 { border-color: rgba(240, 184, 87, 0.45); color: var(--gold); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div>
+      <div class="brand-col">
         <div class="title-row">
-          <h1>CyberAlive · 100,000 极简 64×64 像素 PFP</h1>
-          <span class="pill">CryptoPunks 3/4 极简轮廓 × 极乐迪斯科光影</span>
-          <span class="pill">9 层实时部件拼装 · 0 预绘全图</span>
+          <h1>CyberAlive · 48×48 像素头像工坊</h1>
+          <span class="pill accent">Veilance × Azuki</span>
+          <span class="pill mint">CA2 · 创世 10K + 100 万池</span>
+          <span class="pill">全 44 角色立绘</span>
         </div>
-        <p class="sub">玩家只选「男 / 女」即可无限随机弹卡组合；纯客户端 12B DNA 实时合成，缩到 24px / 32px 头像圈依然一眼认清人物与稀缺度。</p>
+        <p class="sub">
+          美术级 48×48 无纯黑暖选择性描边 · 单性别 100 万唯一双射组合（男/女共 200 万） · 13 字节 DNA 离线跨端零流同步 · 含已上线 9 主角 + 未上线 21 英雄/Boss + 14 城居 NPC
+        </p>
       </div>
       <div class="head-actions">
-        <span class="pill">典藏保底 <strong id="pityCount">0/30</strong></span>
         <a class="back-link" href="/">← 返回 CyberAlive</a>
       </div>
     </header>
 
-    <div class="main-grid">
-      <!-- Left: Stage + Tiny-Size Proof + Actions -->
-      <section class="panel">
-        <div class="controls-top">
-          <div class="gender-group" role="group" aria-label="选择性别">
-            <button id="btnMale" type="button" class="gender-btn">♂ 男</button>
-            <button id="btnFemale" type="button" class="gender-btn">♀ 女</button>
-          </div>
-          <div class="tier-demos">
-            <button type="button" class="tier-btn" data-force-tier="common">普通</button>
-            <button type="button" class="tier-btn" data-force-tier="rare">稀有</button>
-            <button type="button" class="tier-btn" data-force-tier="epic">史诗</button>
-            <button type="button" class="tier-btn" data-force-tier="iconic">典藏</button>
-          </div>
-        </div>
+    <nav class="tabs-bar" role="tablist" aria-label="工坊视图切换">
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-workshop" data-tab="workshop" aria-selected="true">
+        🎲 10K / 100 万无限随机工坊
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-live9" data-tab="live9" aria-selected="false">
+        ⭐ 已上线 9 位主角（48px）
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-cast44" data-tab="cast44" aria-selected="false">
+        🗂️ 全 44 角色总览（含未上线 + 居民）
+      </button>
+    </nav>
 
-        <div class="stage-wrap">
-          <div id="pfpCard" class="pfp-card">
-            <div class="card-head">
-              <span id="rarityPill" class="tier-pill">普通 · COMMON</span>
-              <span id="serialText" class="serial">CA-M-#000001</span>
+    <!-- TAB 1: MODULAR 10K / 1M WORKSHOP -->
+    <section id="panel-workshop" class="tab-panel" role="tabpanel">
+      <div class="workshop-grid">
+        <div class="panel">
+          <div class="controls-row">
+            <div class="seg" role="group" aria-label="性别选择">
+              <button type="button" id="btn-gender-f" aria-pressed="true">♀ 女</button>
+              <button type="button" id="btn-gender-m" aria-pressed="false">♂ 男</button>
             </div>
-            <div class="canvas-box">
-              <canvas id="mainCanvas" width="64" height="64" class="pixelated"></canvas>
-              <div id="personaTag" class="overlay-tag overlay-left">静默朋克 · ♂</div>
-              <div id="scoreTag" class="overlay-tag overlay-right">R-Score 62</div>
+            <div class="seg" role="group" aria-label="组合池选择">
+              <button type="button" id="btn-pool-all" aria-pressed="true">100万池</button>
+              <button type="button" id="btn-pool-10k" aria-pressed="false">创世10K</button>
+            </div>
+            <span class="pity-chip" id="pity-chip">保底 0/30</span>
+          </div>
+
+          <div class="stage-card" id="stage-card" data-testid="lab-active-card">
+            <div class="stage-head">
+              <span class="tier-badge" id="tier-badge">经典</span>
+              <span class="serial-txt" id="serial-txt">OPEN 1M · ♀ #0000001</span>
             </div>
 
-            <!-- Tiny-Scale Readability Check (24px / 32px / 36px / 48px / 64px) -->
-            <div class="tiny-strip" aria-label="极简小尺寸实测">
-              <div class="tiny-cell">
-                <canvas id="mini24" width="64" height="64" class="pixelated" style="width:24px;height:24px;border-radius:50%;"></canvas>
-                <span>24px</span>
+            <div class="stage-main">
+              <div class="hero-frame">
+                <canvas id="canvas-main" class="pixelated" width="48" height="48"></canvas>
+                <span class="persona-pill" id="persona-pill">冷静锋利 · ♀</span>
               </div>
-              <div class="tiny-cell">
-                <canvas id="mini32" width="64" height="64" class="pixelated" style="width:32px;height:32px;border-radius:50%;"></canvas>
-                <span>32px</span>
-              </div>
-              <div class="tiny-cell">
-                <canvas id="mini36" width="64" height="64" class="pixelated" style="width:36px;height:36px;border-radius:50%;"></canvas>
-                <span>36px</span>
-              </div>
-              <div class="tiny-cell">
-                <canvas id="mini48" width="64" height="64" class="pixelated" style="width:48px;height:48px;border-radius:10px;"></canvas>
-                <span>48px</span>
-              </div>
-              <div class="tiny-cell">
-                <canvas id="mini64" width="64" height="64" class="pixelated" style="width:64px;height:64px;border-radius:10px;"></canvas>
-                <span>64px 1:1</span>
+              <div class="stage-meta">
+                <div class="scale-strip" aria-label="真实游戏缩放实测">
+                  <div class="scale-item">
+                    <canvas id="canvas-48" class="pixelated" width="48" height="48" style="width:48px;height:48px;border-radius:8px"></canvas>
+                    <span>48px 原生</span>
+                  </div>
+                  <div class="scale-item">
+                    <canvas id="canvas-36" class="pixelated" width="48" height="48" style="width:36px;height:36px;border-radius:50%"></canvas>
+                    <span>36px 聊天</span>
+                  </div>
+                  <div class="scale-item">
+                    <canvas id="canvas-24" class="pixelated" width="48" height="48" style="width:24px;height:24px;border-radius:50%"></canvas>
+                    <span>24px HUD</span>
+                  </div>
+                </div>
+                <div class="traits-wrap" id="traits-wrap"></div>
               </div>
             </div>
 
             <div class="dna-bar">
-              <span>联机 12B 基因码</span>
-              <code id="dnaCode">CA1-M-000001</code>
+              <label for="dna-input">DNA</label>
+              <input id="dna-input" type="text" value="" spellcheck="false" autocomplete="off" aria-label="CA2 或 CA1 DNA 编码" />
+              <button type="button" class="mini-btn" id="btn-decode">解码</button>
+              <button type="button" class="mini-btn" id="btn-copy">复制</button>
             </div>
+          </div>
+
+          <button type="button" class="btn-roll-main" id="btn-roll">🎲 无限随机组合（按 Space 也可连抽）</button>
+
+          <div>
+            <div class="sec-head" style="margin-bottom:6px">
+              <span class="sec-title">最近 8 张回溯槽</span>
+              <span class="sec-sub">点图立即恢复</span>
+            </div>
+            <div class="history-grid" id="history-grid"></div>
           </div>
         </div>
 
-        <div class="action-row">
-          <button id="btnRoll" type="button" class="btn-primary">🎲 随机弹卡 [Space]</button>
-          <button id="btnLock" type="button" class="btn-secondary">✓ 设为游戏头像</button>
+        <div class="panel">
+          <div>
+            <div class="sec-head" style="margin-bottom:8px">
+              <span class="sec-title">5 层像素锁定拆解（零错位 · 实时重着色）</span>
+              <span class="sec-sub">背景 + 素体 + 发型 + Veilance 外搭 + 机能配饰</span>
+            </div>
+            <div class="layers-grid" id="layers-grid"></div>
+          </div>
+
+          <div>
+            <div class="sec-head" style="margin-bottom:8px">
+              <span class="sec-title">18 张实时弹卡墙（点击任意头像加载详情）</span>
+              <button type="button" class="mini-btn" id="btn-batch-shuffle">⚡ 再换 18 张</button>
+            </div>
+            <div class="batch-grid" id="batch-grid"></div>
+          </div>
+
+          <div>
+            <div class="sec-head" style="margin-bottom:8px">
+              <span class="sec-title">4 大底层系统埋点（已接入线上主程）</span>
+              <span class="sec-sub">无需重发客户端即可扩展部件目录</span>
+            </div>
+            <div class="hooks-grid">
+              <div class="hook-box">
+                <strong>1. 像素锚点契约 PFP_ANCHORS_48</strong>
+                39 套 48×48 RLE 语义图层，严格 0% 纯黑、BT.601 L≥42，客户端 &lt;0.25ms 同步合成。
+              </div>
+              <div class="hook-box">
+                <strong>2. 13B ASCII DNA 离线跨端同步</strong>
+                32-bit 可逆 Feistel 置换，兼容旧版 CA1 存档无缝迁移至 CA2，零 CDN 图片流量。
+              </div>
+              <div class="hook-box">
+                <strong>3. 社交身份特质标签 pfpContext</strong>
+                自动向社交层暴露墨镜 / 兜帽 / 耳麦 / 创世版 / 英雄原初基因，供警员与 NPC 任务触发。
+              </div>
+              <div class="hook-box">
+                <strong>4. 独立非阻塞埋点 pfpTelemetry</strong>
+                记录随机、切池、装备与基因偏好，与游戏核心测试埋点完全物理隔离。
+              </div>
+            </div>
+          </div>
         </div>
-
-        <div id="lockedBanner" class="locked-banner">
-          <div><strong>已同步至游戏头像！</strong> <span id="lockedInfo"></span></div>
-          <button id="btnCopyDna" type="button" class="mini-btn">复制 DNA</button>
-        </div>
-      </section>
-
-      <!-- Right: 9-Layer Exploded Parts + History + Rarity -->
-      <div style="display:flex;flex-direction:column;gap:16px;">
-        <section class="panel">
-          <div class="sec-head">
-            <div>
-              <h2>真·模块化 9 层像素部件实时叠合</h2>
-              <p>每张头像都是以下 9 个独立透明 64×64 图层实时拼装而成，组合空间超 6 亿，双射映射为每性别 100,000 个独立编号。</p>
-            </div>
-            <span id="rollCounter" class="pill">第 1 抽</span>
-          </div>
-          <div id="layersGrid" class="layers-grid"></div>
-        </section>
-
-        <section class="panel">
-          <div class="sec-head">
-            <h2>最近 8 张回溯槽（刷过头随时点回）</h2>
-            <button id="btnRefresh12" type="button" class="mini-btn">⚡ 再摇 12 连对比</button>
-          </div>
-          <div id="historyTray" class="history-grid"></div>
-        </section>
-
-        <section class="panel">
-          <div class="sec-head">
-            <h2>4 档肉眼可见稀缺度（慷慨掉率 · 缩到 24px 一眼区分）</h2>
-          </div>
-          <div class="rarity-grid">
-            <div class="rarity-box">
-              <b style="color:#94a3b8;">普通 Common · 52%</b>
-              <span>极简纯色卡底 · 干净酷感</span>
-            </div>
-            <div class="rarity-box" style="border-color:rgba(245,158,11,0.45);">
-              <b style="color:#f59e0b;">稀有 Rare · 30%</b>
-              <span>黄昏/细雨/夜巷 · 黑超冷帽叼烟</span>
-            </div>
-            <div class="rarity-box" style="border-color:rgba(56,189,248,0.5);">
-              <b style="color:#38bdf8;">史诗 Epic · 14%</b>
-              <span>霓虹散景 · 丧尸/钛甲 · VR/HUD镜</span>
-            </div>
-            <div class="rarity-box" style="border-color:rgba(251,146,60,0.65);">
-              <b style="color:#fb923c;">典藏 Iconic · 4%</b>
-              <span>极乐金漩/金箔日轮 · 白瓷外星 · 棱镜</span>
-            </div>
-          </div>
-        </section>
       </div>
-    </div>
+    </section>
 
-    <!-- 12-Card Multi-Roll Comparison + 32px Tiny Wall -->
-    <section class="panel">
-      <div class="sec-head">
-        <div>
-          <h2>同池随机 12 连实测 &amp; 32px 聊天小头像墙（点任意头像载入大图）</h2>
-          <p>上方为 12 张随机弹卡，下方为同批 12 张直接缩小至 32px 圆形聊天头像的真实辨识度。</p>
+    <!-- TAB 2: 9 LIVE PLAYABLE HEROES -->
+    <section id="panel-live9" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel">
+        <div class="sec-head">
+          <span class="sec-title">已上线 9 位可操控主角 · 48×48 美术级正脸立绘（≤15 色扁平赛璐珞）</span>
+          <span class="sec-sub">按角色编号索引 · 已同步接入主界面左下角 HUD、选人面板与社交名片</span>
         </div>
-        <button id="btnRefresh12Bottom" type="button" class="mini-btn">🔄 换一组 12 张</button>
+        <div class="cast-grid-live" id="live9-grid"></div>
       </div>
-      <div id="burstGrid" class="burst-grid"></div>
-      <div class="tiny-wall" id="tinyWall" aria-label="32px 小头像群聊墙"></div>
+    </section>
+
+    <!-- TAB 3: ALL 44 CHARACTERS -->
+    <section id="panel-cast44" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel">
+        <div class="sec-head">
+          <span class="sec-title">全 44 位已渲染角色 48×48 头像库</span>
+          <span class="sec-sub">已上线 9 主角 · 未上线 17 都市英雄 · 4 人形 Boss · 8 上海居民 · 6 东京居民</span>
+        </div>
+        <div class="filter-strip" id="cast44-filters" role="group" aria-label="按阵营筛选角色"></div>
+        <div class="cast-grid-all" id="cast44-grid"></div>
+      </div>
     </section>
   </div>
 
+  <script src="/assets/voidwalker/pfp/ca2_lab_bundle.js?v=ca2-48px-v1"></script>
   <script>
-    const S = 64;
-    const POOL = 100000;
-    const INK = [28, 31, 44, 255];
-    const TIER_ORD = { common: 0, rare: 1, epic: 2, iconic: 3 };
-    const TIERS = {
-      common: { key: 'common', zhShort: '普通', zhLabel: '普通 · COMMON', accent: '#94a3b8', glow: '0 0 0 1px rgba(148,163,184,0.45)' },
-      rare:   { key: 'rare',   zhShort: '稀有', zhLabel: '稀有 · RARE',   accent: '#f59e0b', glow: '0 0 0 2px rgba(245,158,11,0.78), 0 0 14px rgba(245,158,11,0.28)' },
-      epic:   { key: 'epic',   zhShort: '史诗', zhLabel: '史诗 · EPIC',   accent: '#38bdf8', glow: '0 0 0 2px rgba(56,189,248,0.88), 0 0 18px rgba(56,189,248,0.42)' },
-      iconic: { key: 'iconic', zhShort: '典藏', zhLabel: '典藏 · ICONIC', accent: '#fb923c', glow: '0 0 0 2px rgba(251,146,60,0.96), 0 0 24px rgba(251,113,45,0.56)' },
-    };
+    (function () {
+      const api = window.CA2_PFP;
+      if (!api) {
+        document.body.innerHTML = '<div style="padding:32px;color:#ff9c8e">CA2 PFP 引擎脚本加载失败，请刷新重试。</div>';
+        return;
+      }
 
-    const BACKDROPS = [
-      { id: 'punk_blue',   name: '经典灰蓝', tier: 'common', mode: 'flat',    c1: [98, 134, 152],  c2: [86, 118, 136],  rim: [190, 232, 246] },
-      { id: 'olive_haze',  name: '梧桐橄榄', tier: 'common', mode: 'flat',    c1: [110, 126, 100], c2: [94, 108, 86],   rim: [212, 234, 182] },
-      { id: 'stone_slate', name: '石库门灰', tier: 'common', mode: 'flat',    c1: [118, 114, 128], c2: [100, 96, 112],  rim: [214, 210, 234] },
-      { id: 'ochre_wall',  name: '老街暖赭', tier: 'common', mode: 'horizon', c1: [148, 116, 92],  c2: [118, 90, 72],   rim: [250, 206, 156] },
-      { id: 'teal_muted',  name: '静安暗青', tier: 'common', mode: 'flat',    c1: [76, 124, 124],  c2: [64, 106, 108],  rim: [152, 242, 236] },
-      { id: 'dusk_steel',  name: '外滩暮蓝', tier: 'common', mode: 'horizon', c1: [84, 106, 134],  c2: [66, 84, 110],   rim: [174, 214, 246] },
-      { id: 'disco_dusk',  name: '极乐黄昏', tier: 'rare',   mode: 'sunset',  c1: [68, 72, 132],   c2: [228, 140, 78],  rim: [255, 202, 118] },
-      { id: 'amber_rain',  name: '钨丝细雨', tier: 'rare',   mode: 'rain',    c1: [122, 98, 64],   c2: [72, 58, 44],    rim: [255, 214, 124] },
-      { id: 'neon_alley',  name: '夜巷剪影', tier: 'rare',   mode: 'city',    c1: [54, 60, 112],   c2: [104, 64, 128],  rim: [112, 240, 255] },
-      { id: 'rust_oil',    name: '油画铁锈', tier: 'rare',   mode: 'brush',   c1: [174, 102, 64],  c2: [84, 52, 62],    rim: [255, 190, 114] },
-      { id: 'crimson_rain',name: '暴雨霓虹', tier: 'epic',   mode: 'bokeh',   c1: [152, 42, 74],   c2: [38, 96, 116],   rim: [96, 250, 255] },
-      { id: 'psyche_teal', name: '心理翠晕', tier: 'epic',   mode: 'brush',   c1: [40, 152, 128],  c2: [68, 44, 108],   rim: [128, 255, 218] },
-      { id: 'vermilion_hq',name: '朱砂审讯', tier: 'epic',   mode: 'bokeh',   c1: [184, 56, 50],   c2: [54, 38, 72],    rim: [255, 134, 102] },
-      { id: 'disco_gold',  name: '极乐金漩', tier: 'iconic', mode: 'swirl',   c1: [246, 174, 54],  c2: [184, 48, 44],   rim: [255, 238, 132] },
-      { id: 'prism_vortex',name: '棱镜心潮', tier: 'iconic', mode: 'swirl',   c1: [52, 224, 216],  c2: [192, 56, 156],  rim: [255, 140, 240] },
-      { id: 'gilded_halo', name: '金箔日轮', tier: 'iconic', mode: 'sundisc', c1: [248, 196, 72],  c2: [48, 62, 102],   rim: [255, 236, 142] },
-    ];
-    const ARCHETYPES = [
-      { id: 'fair',      name: '冷白人肤', tier: 'common', hi: [246, 218, 198], mid: [226, 184, 158], sh: [168, 120, 102], dk: [114, 76, 68],  special: null },
-      { id: 'warm',      name: '暖象牙肤', tier: 'common', hi: [238, 198, 164], mid: [214, 164, 128], sh: [156, 106, 80],  dk: [106, 68, 56],  special: null },
-      { id: 'tan',       name: '小麦肤色', tier: 'common', hi: [218, 168, 126], mid: [188, 134, 98],  sh: [136, 88, 64],   dk: [90, 56, 46],   special: null },
-      { id: 'deep',      name: '深琥珀肤', tier: 'common', hi: [168, 120, 90],  mid: [138, 92, 68],   sh: [96, 60, 48],    dk: [64, 40, 36],   special: null },
-      { id: 'zombie',    name: '朋克丧尸', tier: 'epic',   hi: [176, 218, 158], mid: [136, 184, 124], sh: [88, 128, 86],   dk: [58, 86, 64],   special: 'zombie' },
-      { id: 'titanium',  name: '钛金颧甲', tier: 'epic',   hi: [236, 196, 168], mid: [210, 162, 134], sh: [150, 104, 84],  dk: [98, 66, 58],   special: 'cheek_plate' },
-      { id: 'alien_cer', name: '全息白瓷', tier: 'iconic', hi: [234, 250, 255], mid: [178, 232, 244], sh: [110, 170, 192], dk: [68, 112, 136], special: 'ceramic' },
-    ];
-    const EXPRESSIONS = [
-      { id: 'deadpan',  name: '冷面漠然', persona: '静默朋克',   tier: 'common', brow: 0,  lid: 1, bags: false, glow: false, mouth: 'flat' },
-      { id: 'squint',   name: '锐利斜睨', persona: '安福老猎手', tier: 'common', brow: 1,  lid: 2, bags: false, glow: false, mouth: 'flat' },
-      { id: 'hangover', name: '宿醉倦眼', persona: '极乐失眠者', tier: 'rare',   brow: -1, lid: 2, bags: true,  glow: false, mouth: 'frown' },
-      { id: 'smirk',    name: '挑眉痞笑', persona: '街头赌徒',   tier: 'rare',   brow: 1,  lid: 1, bags: false, glow: false, mouth: 'smirk' },
-      { id: 'scowl',    name: '冷峻紧眉', persona: '夜巡守卫',   tier: 'common', brow: 2,  lid: 1, bags: false, glow: false, mouth: 'frown' },
-      { id: 'wide',     name: '清醒凝视', persona: '赛博观测者', tier: 'common', brow: 0,  lid: 0, bags: false, glow: false, mouth: 'flat' },
-      { id: 'shadowed', name: '烟熏深邃', persona: '午夜迪斯科', tier: 'rare',   brow: 0,  lid: 1, bags: true,  glow: false, mouth: 'smirk' },
-      { id: 'cybereye', name: '发光义眼', persona: '义体觉醒者', tier: 'epic',   brow: 1,  lid: 1, bags: false, glow: true,  mouth: 'smirk' },
-    ];
-    const HAIR_COLORS = [
-      { id: 'ink',     name: '蓝黑', hi: [98, 114, 144],  mid: [54, 62, 82],   sh: [36, 42, 58] },
-      { id: 'coffee',  name: '深棕', hi: [158, 112, 80],  mid: [102, 68, 48],  sh: [64, 44, 36] },
-      { id: 'copper',  name: '橘棕', hi: [232, 134, 72],  mid: [184, 88, 48],  sh: [124, 56, 38] },
-      { id: 'silver',  name: '雾银', hi: [232, 238, 246], mid: [172, 182, 196],sh: [114, 122, 140] },
-      { id: 'crimson', name: '绯红', hi: [226, 102, 88],  mid: [164, 56, 54],  sh: [104, 38, 44] },
-      { id: 'blonde',  name: '金麦', hi: [246, 218, 146], mid: [204, 166, 94], sh: [142, 110, 62] },
-      { id: 'cyan',    name: '电青', hi: [118, 234, 230], mid: [54, 158, 164], sh: [38, 98, 110] },
-    ];
-    const HAIRSTYLES = {
-      M: [
-        { id: 'mohawk', name: '朋克莫西干', tier: 'rare' }, { id: 'wild_punk', name: '狂野炸毛', tier: 'rare' },
-        { id: 'detective', name: '侦探乱发', tier: 'common' }, { id: 'slick_back', name: '油头大背头', tier: 'common' },
-        { id: 'buzz', name: '硬派寸头', tier: 'common' }, { id: 'pompadour', name: '复古飞机头', tier: 'rare' },
-        { id: 'side_part', name: '冷峻偏分', tier: 'common' }, { id: 'wolf_cut', name: '街头狼尾', tier: 'rare' },
-        { id: 'curly_top', name: '蓬松卷发', tier: 'common' }, { id: 'spiky', name: '逆风尖刺', tier: 'rare' },
-        { id: 'undercut', name: '铲青背梳', tier: 'common' }, { id: 'long_rock', name: '披肩摇滚', tier: 'epic' },
-        { id: 'fringe', name: '垂坠碎发', tier: 'common' }, { id: 'bald_shiny', name: '极简光头', tier: 'epic' },
-      ],
-      F: [
-        { id: 'sharp_bob', name: '冷艳波波头', tier: 'common' }, { id: 'messy_bun', name: '凌乱丸子头', tier: 'common' },
-        { id: 'punk_side', name: '铲青大偏分', tier: 'rare' }, { id: 'long_hime', name: '赛博姬发', tier: 'rare' },
-        { id: 'mohawk_f', name: '赛博莫西干', tier: 'epic' }, { id: 'twin_buns', name: '双丸子头', tier: 'rare' },
-        { id: 'long_sleek', name: '垂肩长直', tier: 'common' }, { id: 'pixie', name: '利落精灵短', tier: 'common' },
-        { id: 'french_wav', name: '法式慵懒卷', tier: 'rare' }, { id: 'high_pony', name: '高马尾', tier: 'common' },
-        { id: 'pigtails', name: '双马尾', tier: 'rare' }, { id: 'wild_f', name: '狂野蓬松卷', tier: 'epic' },
-        { id: 'asym_bob', name: '不对称短发', tier: 'common' }, { id: 'shag_cut', name: '层次碎发', tier: 'common' },
-      ],
-    };
-    const OUTFITS = [
-      { id: 'trench',     name: '侦探风衣',   tier: 'common', hi: [176, 144, 108], mid: [138, 108, 78],  sh: [92, 70, 54],   inner: [222, 214, 198], glow: null },
-      { id: 'bomber',     name: '橄榄飞行服', tier: 'common', hi: [122, 142, 108], mid: [88, 106, 78],   sh: [60, 72, 56],   inner: [62, 66, 74],    glow: null },
-      { id: 'leather',    name: '翻领皮衣',   tier: 'rare',   hi: [108, 100, 114], mid: [66, 60, 72],    sh: [44, 40, 50],   inner: [204, 192, 182], glow: null },
-      { id: 'tech_shell', name: '高领机能壳', tier: 'rare',   hi: [102, 118, 136], mid: [66, 78, 94],    sh: [46, 54, 66],   inner: [48, 56, 70],    glow: null },
-      { id: 'turtleneck', name: '粗针高领',   tier: 'common', hi: [110, 118, 134], mid: [74, 82, 98],    sh: [50, 54, 68],   inner: [144, 108, 78],  glow: null },
-      { id: 'blazer',     name: '复古西装',   tier: 'common', hi: [114, 108, 124], mid: [82, 76, 92],    sh: [54, 50, 64],   inner: [232, 228, 222], glow: null },
-      { id: 'crimson_jk', name: '酒红夹克',   tier: 'rare',   hi: [188, 86, 92],   mid: [146, 58, 66],   sh: [94, 40, 48],   inner: [60, 56, 66],    glow: null },
-      { id: 'denim',      name: '水洗丹宁',   tier: 'common', hi: [118, 152, 192], mid: [80, 110, 144],  sh: [54, 74, 100],  inner: [212, 200, 184], glow: null },
-      { id: 'hoodie_top', name: '重磅卫衣',   tier: 'common', hi: [130, 114, 148], mid: [92, 80, 108],   sh: [62, 54, 76],   inner: [58, 52, 70],    glow: null },
-      { id: 'puffer',     name: '羽绒高领',   tier: 'common', hi: [168, 178, 188], mid: [124, 134, 144], sh: [82, 90, 100],  inner: [56, 62, 72],    glow: null },
-      { id: 'cyber_cyan', name: '青光电路领', tier: 'epic',   hi: [94, 108, 126],  mid: [58, 70, 86],    sh: [40, 48, 62],   inner: [44, 50, 64],    glow: [86, 248, 255] },
-      { id: 'cyber_gold', name: '烫金神经领', tier: 'iconic', hi: [104, 90, 98],   mid: [66, 56, 70],    sh: [44, 38, 52],   inner: [50, 44, 56],    glow: [255, 212, 82] },
-    ];
-    const EYEWEAR = [
-      { id: 'none', name: '无镜框', tier: 'common' }, { id: 'punk_shades', name: '经典朋克黑超', tier: 'rare' },
-      { id: 'glasses_3d', name: '红蓝 3D 眼镜', tier: 'epic' }, { id: 'aviator', name: '琥珀飞行员', tier: 'rare' },
-      { id: 'nerd_thick', name: '黑框极客镜', tier: 'common' }, { id: 'round_gold', name: '复古金丝圆镜', tier: 'common' },
-      { id: 'eye_patch', name: '硬核独眼罩', tier: 'rare' }, { id: 'vr_visor', name: '经典 VR 护目', tier: 'epic' },
-      { id: 'cyan_hud', name: '青色HUD单片', tier: 'epic' }, { id: 'prism_shades', name: '彩虹棱镜目镜', tier: 'iconic' },
-      { id: 'holo_visor', name: '透明全息护镜', tier: 'iconic' }, { id: 'laser_eyes', name: '脉冲激光束', tier: 'iconic' },
-    ];
-    const MOUTHS = [
-      { id: 'none', name: '原态嘴型', tier: 'common' }, { id: 'cig', name: '叼烟+像素烟', tier: 'rare' },
-      { id: 'pipe', name: '经典木烟斗', tier: 'rare' }, { id: 'beard_full', name: '侦探胡/红唇', tier: 'common' },
-      { id: 'mustache', name: '大胡子/浆果唇', tier: 'rare' }, { id: 'med_mask', name: '战术半面罩', tier: 'epic' },
-      { id: 'gold_grill', name: '金牙冷笑', tier: 'epic' }, { id: 'bubblegum', name: '霓虹泡泡糖', tier: 'rare' },
-      { id: 'match', name: '咬火柴梗', tier: 'rare' }, { id: 'vape_cyan', name: '电子烟青雾', tier: 'iconic' },
-    ];
-    const HEADWEAR = [
-      { id: 'none', name: '无头饰', tier: 'common' }, { id: 'beanie', name: '朋克粗冷帽', tier: 'common' },
-      { id: 'cap_fwd', name: '街头棒球帽', tier: 'common' }, { id: 'bandana', name: '硬核头巾', tier: 'rare' },
-      { id: 'headphones', name: '监听大耳机', tier: 'rare' }, { id: 'fedora', name: '侦探礼帽', tier: 'epic' },
-      { id: 'beret', name: '复古贝雷帽', tier: 'common' }, { id: 'tiara_crown', name: '像素皇冠', tier: 'iconic' },
-      { id: 'cyber_halo', name: '赛博光环', tier: 'iconic' },
-    ];
-    const DETAILS = [
-      { id: 'none', name: '素净面容', tier: 'common' }, { id: 'gold_chain', name: '粗金链/银链', tier: 'rare' },
-      { id: 'hoop_ear', name: '大银耳环', tier: 'common' }, { id: 'ear_studs', name: '排钉耳骨夹', tier: 'rare' },
-      { id: 'bandaid', name: '鼻梁创可贴', tier: 'rare' }, { id: 'scar_cheek', name: '颧骨刀疤', tier: 'rare' },
-      { id: 'temple_led', name: '颞部接口灯', tier: 'epic' }, { id: 'rain_glint', name: '雨夜颊珠', tier: 'iconic' },
-    ];
+      let gender = 'F';
+      let poolMode = 'all';
+      let pity = 0;
+      let cursor = Math.floor(Math.random() * 880000);
+      let currentSpec = api.resolveCa2BySerial('F', 1);
+      let historyList = [currentSpec];
+      let castFilter = 'all';
 
-    function mulberry32(seed) {
-      let a = seed >>> 0;
-      return () => {
-        a |= 0; a = (a + 0x6d2b79f5) | 0;
-        let t = Math.imul(a ^ (a >>> 15), 1 | a);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      const COHORT_LABELS = {
+        live_9: '已上线主角',
+        unreleased_17: '未上线都市英雄',
+        boss_4: '人形 Boss',
+        residents_14: '城市居民 NPC',
       };
-    }
-    function feistel100k(index, salt) {
-      let x = ((Math.floor(index) % POOL) + POOL) % POOL;
-      do {
-        let L = Math.floor(x / 317), R = x % 317;
-        for (let r = 0; r < 4; r++) {
-          const f = (Math.imul(R * 7919 + salt * 104729 + r * 3571, 2654435761) >>> 16) % 317;
-          const nL = R, nR = (L + f) % 317;
-          L = nL; R = nR;
+
+      const elMain = document.getElementById('canvas-main');
+      const el48 = document.getElementById('canvas-48');
+      const el36 = document.getElementById('canvas-36');
+      const el24 = document.getElementById('canvas-24');
+      const elCard = document.getElementById('stage-card');
+      const elTier = document.getElementById('tier-badge');
+      const elSerial = document.getElementById('serial-txt');
+      const elPersona = document.getElementById('persona-pill');
+      const elTraits = document.getElementById('traits-wrap');
+      const elDna = document.getElementById('dna-input');
+      const elPity = document.getElementById('pity-chip');
+      const elHistory = document.getElementById('history-grid');
+      const elLayers = document.getElementById('layers-grid');
+      const elBatch = document.getElementById('batch-grid');
+
+      function syncSegmented() {
+        document.getElementById('btn-gender-f').setAttribute('aria-pressed', String(gender === 'F'));
+        document.getElementById('btn-gender-m').setAttribute('aria-pressed', String(gender === 'M'));
+        document.getElementById('btn-pool-all').setAttribute('aria-pressed', String(poolMode === 'all'));
+        document.getElementById('btn-pool-10k').setAttribute('aria-pressed', String(poolMode === 'genesis_10k'));
+      }
+
+      function renderStage(spec, animate) {
+        currentSpec = spec;
+        const rendered = api.renderCa2ModularParts(spec);
+        const tier = api.PFP_CA2_TIERS[spec.tier];
+
+        api.paintCa2BufferToCanvas(elMain, rendered.finalBuf);
+        api.paintCa2BufferToCanvas(el48, rendered.finalBuf);
+        api.paintCa2BufferToCanvas(el36, rendered.finalBuf);
+        api.paintCa2BufferToCanvas(el24, rendered.finalBuf);
+
+        elCard.style.boxShadow = tier.glowCss;
+        elCard.dataset.pfpDna = spec.dna;
+        elCard.dataset.pfpTier = spec.tier;
+        elCard.dataset.pfpEdition = spec.edition;
+        if (animate) {
+          elCard.classList.remove('pop');
+          void elCard.offsetWidth;
+          elCard.classList.add('pop');
         }
-        x = L * 317 + R;
-      } while (x >= POOL);
-      return x;
-    }
-    function pickByMax(list, maxTier, rng, bias = 0) {
-      const allowed = list.filter((it) => TIER_ORD[it.tier] <= TIER_ORD[maxTier]);
-      const ws = allowed.map((it) => {
-        const d = TIER_ORD[it.tier];
-        return d === 0 ? 1.0 : d === 1 ? 0.8 + bias * 0.9 : d === 2 ? 0.55 + bias * 1.4 : 0.45 + bias * 2.2;
-      });
-      let r = rng() * ws.reduce((a, b) => a + b, 0);
-      for (let i = 0; i < allowed.length; i++) { r -= ws[i]; if (r <= 0) return allowed[i]; }
-      return allowed[allowed.length - 1];
-    }
-    function resolveBySerial(gender, rawSerial) {
-      const serial = (((Math.floor(rawSerial) - 1) % POOL) + POOL) % POOL + 1;
-      const rng = mulberry32((Math.imul(serial, 2654435761) ^ (gender === 'M' ? 0x517cc1b7 : 0x9e3779b9)) >>> 0);
-      const p = rng() * 100;
-      const tier = p < 52 ? 'common' : p < 82 ? 'rare' : p < 96 ? 'epic' : 'iconic';
-      const bias = tier === 'iconic' ? 1.5 : tier === 'epic' ? 0.95 : tier === 'rare' ? 0.45 : 0;
-      const tBgs = BACKDROPS.filter((b) => b.tier === tier);
-      const backdrop = tBgs[Math.floor(rng() * tBgs.length)];
-      let archetype;
-      if (tier === 'iconic' && rng() < 0.65) archetype = rng() < 0.6 ? ARCHETYPES[6] : ARCHETYPES[5];
-      else if (tier === 'epic' && rng() < 0.46) archetype = rng() < 0.52 ? ARCHETYPES[4] : ARCHETYPES[5];
-      else archetype = ARCHETYPES[Math.floor(rng() * 4)];
-      const expression = pickByMax(EXPRESSIONS, tier, rng, bias);
-      let hair = pickByMax(HAIRSTYLES[gender], tier, rng, bias);
-      if (archetype.special === 'ceramic' && gender === 'M' && rng() < 0.42) hair = HAIRSTYLES.M.find((h) => h.id === 'bald_shiny') || hair;
-      const hairColor = HAIR_COLORS[Math.floor(rng() * HAIR_COLORS.length)];
-      const outfit = pickByMax(OUTFITS, tier, rng, bias);
-      let eyewear;
-      if (tier === 'iconic') { const ic = EYEWEAR.filter((e) => e.tier === 'iconic' || e.tier === 'epic'); eyewear = ic[Math.floor(rng() * ic.length)]; }
-      else if (tier === 'epic' && rng() < 0.8) { const ep = EYEWEAR.filter((e) => e.tier === 'epic' || e.tier === 'rare'); eyewear = ep[Math.floor(rng() * ep.length)]; }
-      else if (rng() < (tier === 'common' ? 0.58 : 0.24)) eyewear = EYEWEAR[0];
-      else eyewear = pickByMax(EYEWEAR.slice(1), tier, rng, bias);
-      let mouth = rng() < (tier === 'common' ? 0.52 : 0.24) ? MOUTHS[0] : pickByMax(MOUTHS.slice(1), tier, rng, bias);
-      if (archetype.special === 'ceramic' && (mouth.id === 'beard_full' || mouth.id === 'mustache')) mouth = MOUTHS[0];
-      let headwear;
-      if (tier === 'iconic' && rng() < 0.52) { const ih = HEADWEAR.filter((h) => h.tier === 'iconic' || h.tier === 'epic'); headwear = ih[Math.floor(rng() * ih.length)]; }
-      else if (rng() < (tier === 'common' ? 0.72 : 0.5)) headwear = HEADWEAR[0];
-      else headwear = pickByMax(HEADWEAR.slice(1), tier, rng, bias);
-      const detail = rng() < (tier === 'common' ? 0.5 : 0.24) ? DETAILS[0] : pickByMax(DETAILS.slice(1), tier, rng, bias);
-      const rarityScore = (tier === 'iconic' ? 92 : tier === 'epic' ? 78 : tier === 'rare' ? 62 : 42) + Math.floor(rng() * 8);
-      const sStr = String(serial).padStart(6, '0');
-      return { gender, serial, dna: `CA1-${gender}-${sStr}`, serialLabel: `CA-${gender}-#${sStr}`, tier, rarityScore, seed: serial, backdrop, archetype, expression, hair, hairColor, outfit, eyewear, mouth, headwear, detail };
-    }
-    function rollRandom(gender, cursor, forcedTier = null, recent = [], pity = 0) {
-      const salt = gender === 'M' ? 19387 : 47293;
-      const target = forcedTier || (pity >= 29 ? 'iconic' : null);
-      let fb = null;
-      const maxSteps = target ? 400 : 12;
-      for (let step = 0; step < maxSteps; step++) {
-        const serial = feistel100k((cursor + step * 733 + 17) % POOL, salt) + 1;
-        const cand = resolveBySerial(gender, serial);
-        if (target && cand.tier !== target) continue;
-        fb = cand;
-        const dup = recent.slice(0, 2).some((p) => {
-          if (p.dna === cand.dna) return true;
-          let same = 0;
-          if (p.backdrop.id === cand.backdrop.id) same++;
-          if (p.hair.id === cand.hair.id) same++;
-          if (p.outfit.id === cand.outfit.id) same++;
-          if (p.eyewear.id === cand.eyewear.id) same++;
-          return same >= 2;
+
+        elTier.textContent = tier.zhLabel;
+        elTier.style.color = tier.accentHex;
+        elSerial.textContent = spec.serialLabel;
+        elPersona.textContent = spec.iris.persona + ' · ' + (spec.gender === 'M' ? '♂' : '♀');
+        elDna.value = spec.dna;
+        elPity.textContent = '保底 ' + pity + '/' + api.PFP_CA2_ICONIC_PITY;
+
+        elTraits.innerHTML = '';
+        const tags = [
+          { txt: spec.edition === 'genesis_10k' ? '创世 10K' : '100万池', gene: false },
+          { txt: spec.hair.name + '·' + spec.hairColor.name, gene: false },
+          { txt: spec.coat.name + '·' + spec.coatColor.name, gene: false },
+        ];
+        if (spec.eyewear.id !== 'none') tags.push({ txt: spec.eyewear.name, gene: false });
+        if (spec.headgear.id !== 'none') tags.push({ txt: spec.headgear.name, gene: false });
+        if (spec.faceMark.id !== 'none') tags.push({ txt: spec.faceMark.name, gene: false });
+        if (spec.traitTags.originResonanceHeroId !== null) {
+          tags.push({ txt: '原初共鸣 #' + spec.traitTags.originResonanceHeroId, gene: true });
+        } else if (spec.traitTags.originHeroIds.length > 0) {
+          tags.push({ txt: '源自 #' + spec.traitTags.originHeroIds.join(' #'), gene: true });
+        }
+        tags.forEach(function (t) {
+          const span = document.createElement('span');
+          span.className = 'trait-chip' + (t.gene ? ' gene' : '');
+          span.textContent = t.txt;
+          elTraits.appendChild(span);
         });
-        if (!dup) return cand;
-      }
-      return fb || resolveBySerial(gender, feistel100k(cursor, salt) + 1);
-    }
 
-    const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
-    const mix = (a, b, t) => a + (b - a) * t;
-    const mixRgb = (a, b, t) => [Math.round(mix(a[0], b[0], t)), Math.round(mix(a[1], b[1], t)), Math.round(mix(a[2], b[2], t))];
-    function hash2(x, y, s) {
-      let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1442695041);
-      n = Math.imul(n ^ (n >>> 13), 1274126177);
-      return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
-    }
-    const createLayer = () => new Uint8ClampedArray(S * S * 4);
-    function px(buf, x, y, rgba) {
-      const ix = Math.round(x), iy = Math.round(y);
-      if (ix < 0 || ix >= S || iy < 0 || iy >= S) return;
-      const p = (iy * S + ix) * 4;
-      const a = rgba[3] / 255;
-      if (a >= 0.99) { buf[p] = rgba[0]; buf[p+1] = rgba[1]; buf[p+2] = rgba[2]; buf[p+3] = 255; }
-      else if (a > 0) {
-        const oa = buf[p+3] / 255, na = a + oa * (1 - a);
-        if (na > 0) {
-          buf[p] = Math.round((rgba[0] * a + buf[p] * oa * (1 - a)) / na);
-          buf[p+1] = Math.round((rgba[1] * a + buf[p+1] * oa * (1 - a)) / na);
-          buf[p+2] = Math.round((rgba[2] * a + buf[p+2] * oa * (1 - a)) / na);
-          buf[p+3] = Math.round(na * 255);
+        // 5 modular layers
+        elLayers.innerHTML = '';
+        rendered.parts.forEach(function (part) {
+          const box = document.createElement('div');
+          box.className = 'layer-card';
+          const cv = document.createElement('canvas');
+          cv.width = api.PFP_CA2_SIZE;
+          cv.height = api.PFP_CA2_SIZE;
+          cv.className = 'pixelated' + (part.opaque ? '' : ' checker');
+          api.paintCa2BufferToCanvas(cv, part.buf);
+          const meta = document.createElement('div');
+          meta.className = 'layer-meta';
+          meta.innerHTML = '<div class="k"></div><div class="v"></div>';
+          meta.querySelector('.k').textContent = part.tag;
+          meta.querySelector('.v').textContent = part.name;
+          meta.querySelector('.v').title = part.name;
+          box.appendChild(cv);
+          box.appendChild(meta);
+          elLayers.appendChild(box);
+        });
+
+        renderHistory();
+      }
+
+      function renderHistory() {
+        elHistory.innerHTML = '';
+        historyList.forEach(function (item) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'history-btn' + (item.dna === currentSpec.dna ? ' active' : '');
+          btn.title = item.serialLabel;
+          const cv = document.createElement('canvas');
+          cv.width = api.PFP_CA2_SIZE;
+          cv.height = api.PFP_CA2_SIZE;
+          cv.className = 'pixelated';
+          api.paintCa2BufferToCanvas(cv, api.renderCa2ToBuffer(item));
+          btn.appendChild(cv);
+          btn.addEventListener('click', function () {
+            gender = item.gender;
+            syncSegmented();
+            renderStage(item, true);
+          });
+          elHistory.appendChild(btn);
+        });
+      }
+
+      function rollOne() {
+        cursor = (cursor + 1 + Math.floor(Math.random() * 19997)) % api.PFP_CA2_POOL_PER_GENDER;
+        const spec = api.rollRandomCa2Pfp(gender, {
+          pool: poolMode,
+          recent: historyList,
+          pity: pity,
+          cursor: cursor,
+        });
+        pity = spec.tier === 'iconic' ? 0 : pity + 1;
+        historyList = [spec].concat(historyList.filter(function (x) { return x.dna !== spec.dna; })).slice(0, 8);
+        renderStage(spec, true);
+      }
+
+      function renderBatchWall() {
+        elBatch.innerHTML = '';
+        const seen = new Set();
+        const items = [];
+        for (let i = 0; i < 18; i++) {
+          cursor = (cursor + 7919 + Math.floor(Math.random() * 31337)) % api.PFP_CA2_POOL_PER_GENDER;
+          const g = i % 2 === 0 ? gender : (gender === 'F' ? 'M' : 'F');
+          const spec = api.rollRandomCa2Pfp(g, { pool: poolMode, recent: items, pity: 0, cursor: cursor });
+          if (seen.has(spec.dna)) continue;
+          seen.add(spec.dna);
+          items.push(spec);
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'batch-card';
+          const tier = api.PFP_CA2_TIERS[spec.tier];
+          const cv = document.createElement('canvas');
+          cv.width = api.PFP_CA2_SIZE;
+          cv.height = api.PFP_CA2_SIZE;
+          cv.className = 'pixelated';
+          api.paintCa2BufferToCanvas(cv, api.renderCa2ToBuffer(spec));
+
+          const meta = document.createElement('div');
+          meta.className = 'batch-meta';
+          const left = document.createElement('span');
+          left.textContent = (spec.gender === 'M' ? '♂' : '♀') + ' #' + String(spec.serial).padStart(poolMode === 'genesis_10k' ? 4 : 6, '0');
+          const right = document.createElement('span');
+          right.textContent = tier.zhShort;
+          right.style.color = tier.accentHex;
+          meta.appendChild(left);
+          meta.appendChild(right);
+
+          card.appendChild(cv);
+          card.appendChild(meta);
+          card.addEventListener('click', function () {
+            gender = spec.gender;
+            syncSegmented();
+            historyList = [spec].concat(historyList.filter(function (x) { return x.dna !== spec.dna; })).slice(0, 8);
+            renderStage(spec, true);
+          });
+          elBatch.appendChild(card);
         }
       }
-    }
-    const rect = (b, x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) px(b, x + i, y + j, c); };
-    const hline = (b, x0, x1, y, c) => { for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) px(b, x, y, c); };
-    function outlineLayer(buf, ink = INK) {
-      const copy = new Uint8ClampedArray(buf);
-      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-        const p = (y * S + x) * 4;
-        if (copy[p+3] > 200) continue;
-        if ((x > 0 && copy[p-4+3] > 200) || (x < S-1 && copy[p+4+3] > 200) || (y > 0 && copy[p-S*4+3] > 200) || (y < S-1 && copy[p+S*4+3] > 200)) {
-          buf[p] = ink[0]; buf[p+1] = ink[1]; buf[p+2] = ink[2]; buf[p+3] = 255;
-        }
-      }
-    }
-    function blitLayer(dst, src) {
-      for (let i = 0; i < dst.length; i += 4) {
-        const sa = src[i+3] / 255;
-        if (sa <= 0) continue;
-        if (sa >= 0.99) { dst[i] = src[i]; dst[i+1] = src[i+1]; dst[i+2] = src[i+2]; dst[i+3] = 255; }
-        else {
-          const da = dst[i+3] / 255, na = sa + da * (1 - sa);
-          dst[i] = Math.round((src[i] * sa + dst[i] * da * (1 - sa)) / na);
-          dst[i+1] = Math.round((src[i+1] * sa + dst[i+1] * da * (1 - sa)) / na);
-          dst[i+2] = Math.round((src[i+2] * sa + dst[i+2] * da * (1 - sa)) / na);
-          dst[i+3] = Math.round(na * 255);
-        }
-      }
-    }
 
-    const HEAD_PROFILE_M = {
-      12:[24,38],13:[22,40],14:[20,41],15:[19,42],16:[18,43],17:[18,43],18:[17,44],
-      19:[17,44],20:[17,44],21:[17,44],22:[17,44],23:[17,45],24:[17,45],
-      25:[17,44],26:[17,44],27:[18,44],28:[18,44],
-      29:[18,45],30:[18,46],31:[18,47],32:[18,47],33:[19,45],
-      34:[19,44],35:[19,44],36:[19,45],37:[20,44],38:[20,44],39:[21,44],
-      40:[21,43],41:[22,44],42:[23,44],43:[25,43],44:[27,42],45:[30,40],
-    };
-    const HEAD_PROFILE_F = {
-      13:[24,38],14:[22,40],15:[20,41],16:[19,42],17:[19,43],18:[18,43],
-      19:[18,43],20:[18,43],21:[18,43],22:[18,43],23:[18,44],24:[18,44],
-      25:[18,43],26:[18,43],27:[19,43],28:[19,43],
-      29:[19,44],30:[19,45],31:[19,46],32:[19,46],33:[20,44],
-      34:[20,43],35:[20,43],36:[20,44],37:[21,43],38:[21,43],39:[22,43],
-      40:[23,42],41:[24,42],42:[26,42],43:[28,41],44:[31,39],
-    };
-
-    function buildLayers(av) {
-      const isM = av.gender === 'M', prof = isM ? HEAD_PROFILE_M : HEAD_PROFILE_F;
-      const bg = av.backdrop, arch = av.archetype, hc = av.hairColor, out = av.outfit, seed = av.seed;
-      const L0 = createLayer();
-      const brng = mulberry32((seed ^ 0x99aa11) >>> 0);
-      const bokehs = Array.from({ length: 6 }, (_, i) => ({ x: 6 + brng() * 52, y: 6 + brng() * 44, r: 4 + brng() * 5, col: i % 2 === 0 ? bg.rim : [255, 118, 138] }));
-      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-        const u = x / S, v = y / S;
-        let col;
-        if (bg.mode === 'flat') col = y > 46 ? bg.c2 : bg.c1;
-        else if (bg.mode === 'horizon') col = y < 38 ? bg.c1 : y < 42 ? mixRgb(bg.c1, bg.c2, 0.5) : bg.c2;
-        else if (bg.mode === 'sunset') col = mixRgb(bg.c1, bg.c2, clamp(Math.floor(v * 4) / 3, 0, 1));
-        else if (bg.mode === 'sundisc') { const d = Math.hypot(x - 31, y - 28); col = d < 20 ? bg.c1 : d < 23 ? bg.rim : y > 44 ? mixRgb(bg.c2, [34, 42, 74], 0.35) : bg.c2; }
-        else if (bg.mode === 'swirl') {
-          const dx = u - 0.48, dy = v - 0.46, d = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
-          const qT = Math.round((Math.sin(ang * 3 + d * 10 + (seed % 7)) * 0.5 + 0.5) * 3) / 3;
-          col = mixRgb(bg.c2, bg.c1, qT);
-          if (d < 0.36) col = mixRgb(col, bg.rim, (0.36 - d) * 1.15);
-        } else if (bg.mode === 'brush') {
-          const qs = Math.round((Math.sin(x * 0.16 + y * 0.1 + Math.sin(y * 0.22 + seed) * 1.6) * 0.5 + 0.5) * 3) / 3;
-          col = mixRgb(bg.c2, bg.c1, qs);
-        } else if (bg.mode === 'bokeh' || bg.mode === 'city') {
-          col = mixRgb(bg.c1, bg.c2, clamp(Math.floor((v * 0.75 + u * 0.25) * 3) / 2, 0, 1));
-          if (bg.mode === 'city') {
-            const ci = Math.floor(x / 8), bh = 16 + Math.floor(hash2(ci, 3, seed) * 20);
-            if (y > S - bh) {
-              col = [Math.round(col[0] * 0.62), Math.round(col[1] * 0.66), Math.round(col[2] * 0.8)];
-              if (x % 8 >= 2 && x % 8 <= 5 && y % 6 === 2 && hash2(ci, Math.floor(y / 6), seed) > 0.52) col = mixRgb(col, bg.rim, 0.78);
-            }
-          }
-          for (const bk of bokehs) { const bd = Math.hypot(x - bk.x, y - bk.y); if (bd < bk.r) col = mixRgb(col, bk.col, bd < bk.r * 0.55 ? 0.52 : 0.28); }
-        } else col = y > 40 ? bg.c2 : bg.c1;
-        if ((bg.mode === 'rain' || bg.mode === 'bokeh') && Math.floor(x + y * 0.35) % 11 === seed % 11 && (y + seed) % 14 < 6) col = mixRgb(col, [238, 246, 252], 0.58);
-        px(L0, x, y, [col[0], col[1], col[2], 255]);
+      function renderLive9Gallery() {
+        const grid = document.getElementById('live9-grid');
+        grid.innerHTML = '';
+        api.CA2_CAST_44.filter(function (c) { return c.cohort === 'live_9'; }).forEach(function (c) {
+          const card = document.createElement('div');
+          card.className = 'cast-card-live';
+          card.innerHTML =
+            '<img class="big-img pixelated" src="' + c.publicPath + '" alt="#' + c.id + '" width="112" height="112" loading="lazy" />' +
+            '<div class="cast-info">' +
+              '<div class="cast-id-row">' +
+                '<span class="cast-id">#' + c.id + '</span>' +
+                '<span class="cohort-badge live_9">' + (c.gender === 'F' ? '♀ 女' : '♂ 男') + ' · 已上线</span>' +
+              '</div>' +
+              '<div class="cast-tag">' + c.visualTagZh + '</div>' +
+              '<div class="scale-strip">' +
+                '<div class="scale-item"><img class="pixelated" src="' + c.publicPath + '" alt="" width="48" height="48" style="width:48px;height:48px;border-radius:7px" /><span>48px</span></div>' +
+                '<div class="scale-item"><img class="pixelated" src="' + c.publicPath + '" alt="" width="24" height="24" style="width:24px;height:24px;border-radius:50%" /><span>24px</span></div>' +
+              '</div>' +
+            '</div>';
+          grid.appendChild(card);
+        });
       }
 
-      const L1 = createLayer();
-      const nx0 = isM ? 21 : 23, nx1 = isM ? 34 : 33;
-      for (let y = 43; y <= 56; y++) for (let x = nx0; x <= nx1; x++) {
-        let c = y < 47 ? arch.sh : x < nx0 + 3 ? arch.sh : x > nx1 - 2 ? arch.hi : arch.mid;
-        if (arch.special === 'ceramic' && y % 3 === 0) c = arch.dk;
-        px(L1, x, y, [c[0], c[1], c[2], 255]);
-      }
-      for (const [ys, [x0, x1]] of Object.entries(prof)) {
-        const y = Number(ys), w = x1 - x0;
-        for (let x = x0; x <= x1; x++) {
-          const t = (x - x0) / Math.max(1, w);
-          let c = x <= x0 + 1 && y >= 15 && y <= 40 ? mixRgb(arch.mid, bg.rim, av.tier === 'iconic' ? 0.72 : av.tier === 'epic' ? 0.56 : av.tier === 'rare' ? 0.42 : 0.24)
-            : t < 0.24 ? arch.sh : (t > 0.74 || (y >= 28 && y <= 33 && x >= 41)) ? arch.hi : arch.mid;
-          if (y === 33 && x >= 41 && x <= 45) c = arch.sh;
-          if (y >= 42 && y <= 44 && x <= x0 + 4) c = arch.sh;
-          if (arch.special === 'cheek_plate' && x <= 29 && y >= 26 && y <= 42 && x + (y - 26) * 0.35 < 31) {
-            c = Math.abs(x + (y - 26) * 0.35 - 30.5) < 1.25 ? [48, 56, 72] : x <= x0 + 2 ? [238, 246, 252] : [186, 200, 216];
-          }
-          if (arch.special === 'ceramic' && ((x === 25 && y >= 19 && y <= 39) || (y === 20 && x >= 21 && x <= 41) || (y === 37 && x >= 25 && x <= 39))) c = [68, 114, 140];
-          px(L1, x, y, [c[0], c[1], c[2], 255]);
-        }
-      }
-      for (let y = 28; y <= 35; y++) for (let x = 16; x <= 19; x++) {
-        if ((y === 28 || y === 35) && x === 16) continue;
-        const c = x === 18 && y >= 30 && y <= 33 ? arch.sh : x === 16 ? mixRgb(arch.mid, bg.rim, 0.42) : arch.mid;
-        px(L1, x, y, [c[0], c[1], c[2], 255]);
-      }
-      outlineLayer(L1);
-
-      const L2 = createLayer();
-      const sL = isM ? 6 : 10, sR = isM ? 52 : 48;
-      for (let y = 49; y < S; y++) {
-        const t = (y - 49) / (S - 49), x0 = Math.round(mix(19, sL, Math.pow(t, 0.55))), x1 = Math.round(mix(39, sR, Math.pow(t, 0.55)));
-        for (let x = x0; x <= x1; x++) {
-          const vGap = Math.max(0, 6.5 - (y - 49) * 0.46);
-          const isInner = Math.abs(x - 31) < vGap && out.id !== 'tech_shell' && out.id !== 'turtleneck';
-          let c = isInner ? out.inner : x < x0 + 3 ? mixRgb(out.mid, bg.rim, 0.36) : x < 23 ? out.sh : x > 38 ? out.hi : out.mid;
-          if (!isInner && Math.abs(Math.abs(x - 31) - (vGap + 2)) < 1.6 && y > 50) c = out.hi;
-          if (out.id === 'turtleneck' && x % 3 === 0 && y < 56) c = out.sh;
-          if (out.id === 'puffer' && (y === 54 || y === 59)) c = out.sh;
-          if ((out.id === 'bomber' || out.id === 'leather') && x === 31 && y > 54) c = [194, 202, 214];
-          if (out.glow && ((x >= 21 && x <= 22 && y > 51) || (x >= 40 && x <= 41 && y > 53) || (y >= 51 && y <= 52 && x >= 21 && x <= 40))) c = out.glow;
-          px(L2, x, y, [c[0], c[1], c[2], 255]);
-        }
-      }
-      if (['trench', 'tech_shell', 'leather', 'cyber_cyan', 'cyber_gold'].includes(out.id)) {
-        const topY = out.id === 'tech_shell' || out.id === 'cyber_gold' ? 44 : 46;
-        for (let y = topY; y <= 52; y++) for (let x = 18; x <= 40; x++) {
-          if ((out.id === 'trench' || out.id === 'leather') && x >= 28 && x <= 35 && y < 50) continue;
-          let c = y === topY ? out.hi : x < 22 ? out.sh : out.mid;
-          if (out.glow && y === topY + 1 && x >= 20 && x <= 38) c = out.glow;
-          px(L2, x, y, [c[0], c[1], c[2], 255]);
-        }
-      }
-      outlineLayer(L2);
-
-      const L3 = createLayer();
-      const exp = av.expression;
-      const irisCol = exp.glow ? [...bg.rim, 255] : arch.special === 'zombie' ? [230, 72, 72, 255] : arch.special === 'ceramic' ? [82, 238, 255, 255] : [38, 42, 58, 255];
-      for (const e of [{ x0: 27, x1: 33, px: 31 }, { x0: 38, x1: 42, px: 41 }]) {
-        rect(L3, e.x0, 27, e.x1 - e.x0 + 1, 2, [242, 244, 248, 255]);
-        rect(L3, e.px - 1, 27, 2, 2, irisCol);
-        px(L3, e.px - 1, 27, exp.glow ? [255, 255, 255, 255] : [228, 240, 252, 255]);
-        hline(L3, e.x0 - 1, e.x1, 26, INK);
-        if (!isM) px(L3, e.x0 - 1, 25, INK);
-        if (exp.lid >= 2) hline(L3, e.x0, e.x1, 27, [...arch.sh, 255]);
-        if (exp.bags) hline(L3, e.x0, e.x1, 30, [...arch.sh, 220]);
-        for (let x = e.x0 - 1; x <= e.x1; x++) {
-          const midE = (e.x0 + e.x1) / 2;
-          const sl = exp.brow === 1 ? (x > midE ? 1 : 0) : exp.brow === 2 ? (x > midE ? 1 : -1) : exp.brow === -1 ? (x < midE ? 1 : 0) : 0;
-          px(L3, x, 23 + sl, [...hc.sh, 255]);
-          if (isM) px(L3, x, 22 + sl, [...hc.mid, 255]);
-        }
-      }
-      hline(L3, 35, 42, 37, INK);
-      hline(L3, 36, 42, 38, isM ? [...arch.sh, 255] : [196, 86, 94, 255]);
-      if (exp.mouth === 'smirk') px(L3, 34, 36, INK);
-      if (exp.mouth === 'frown') px(L3, 34, 38, INK);
-
-      const L4_back = createLayer(), L4_front = createLayer(), hid = av.hair.id;
-      const hatHidesTop = ['beanie', 'cap_fwd', 'fedora', 'beret'].includes(av.headwear.id);
-      const hairPx = (buf, x, y, sm = 0) => {
-        let c = sm === 1 ? hc.hi : sm === -1 ? hc.sh : hc.mid;
-        if (x < 20) c = mixRgb(c, bg.rim, 0.36);
-        else if (y >= 15 && y <= 17 && x >= 22 && x <= 39) c = hc.hi;
-        else if ((x + seed) % 5 === 0) c = hc.sh;
-        px(buf, x, y, [c[0], c[1], c[2], 255]);
-      };
-      if (hid !== 'bald_shiny') {
-        if (['long_sleek', 'long_hime', 'french_wav', 'long_rock', 'sharp_bob', 'asym_bob', 'shag_cut', 'wolf_cut'].includes(hid)) {
-          const endY = ['long_sleek', 'long_hime', 'french_wav', 'long_rock'].includes(hid) ? 62 : 47;
-          for (let y = 15; y <= endY; y++) {
-            const wave = (hid === 'french_wav' || hid === 'wolf_cut') ? Math.round(Math.sin(y * 0.35) * 1.8) : 0;
-            const x0 = 11 + wave - (y > 41 ? 2 : 0), x1 = (hid === 'sharp_bob' || hid === 'long_hime') ? 22 : 20;
-            for (let x = x0; x <= x1; x++) hairPx(L4_back, x, y, x < x0 + 2 ? -1 : 0);
-          }
-          outlineLayer(L4_back);
-        }
-        if (!hatHidesTop && ['messy_bun', 'twin_buns', 'high_pony', 'pigtails'].includes(hid)) {
-          const blobs = hid === 'twin_buns' ? [[15, 12, 6.5], [37, 10, 5.5]] : hid === 'high_pony' ? [[13, 17, 6.5], [10, 26, 5.5], [9, 36, 4.5]] : hid === 'pigtails' ? [[12, 27, 5.5], [11, 39, 5.5], [43, 26, 3.5]] : [[15, 13, 7]];
-          for (const [bx, by, br] of blobs) for (let y = Math.floor(by - br); y <= Math.ceil(by + br); y++) for (let x = Math.floor(bx - br); x <= Math.ceil(bx + br); x++) if (Math.hypot(x - bx, y - by) <= br) hairPx(L4_back, x, y, y < by ? 1 : -1);
-          outlineLayer(L4_back);
-        }
-        if (hid === 'mohawk' || hid === 'mohawk_f') {
-          if (!hatHidesTop) for (let y = 4; y <= 20; y++) for (let x = 25 + Math.round((20 - y) * 0.14); x <= 36 + Math.round(Math.sin(y * 0.65) * 1.6); x++) hairPx(L4_front, x, y, y < 10 ? 1 : 0);
-        } else if (hid === 'buzz') {
-          for (let y = 12; y <= 21; y++) { const sp = prof[y]; if (!sp) continue; for (let x = sp[0]; x <= sp[1]; x++) if (y < 19 || x < 23) hairPx(L4_front, x, y, 0); }
-        } else if (hid === 'wild_punk' || hid === 'wild_f' || hid === 'spiky') {
-          if (!hatHidesTop) for (let y = 5; y <= 22; y++) for (let x = 14; x <= 45; x++) if (y > 9 + Math.sin(x * 0.8 + seed) * 3.8 && Math.hypot((x - 29) / 16.5, (y - 19) / 12.5) < 1.15 && (y < 20 || x < 22)) hairPx(L4_front, x, y, y < 13 ? 1 : 0);
-        } else if (hid === 'pompadour') {
-          if (!hatHidesTop) for (let y = 6; y <= 21; y++) for (let x = 18; x <= 47; x++) if (Math.hypot((x - 33) / 14.5, (y - 13) / 7.5) <= 1.0 || (x < 23 && y < 28 && y > 13)) hairPx(L4_front, x, y, y < 11 ? 1 : 0);
-        } else {
-          const topY = hatHidesTop ? 18 : hid === 'curly_top' ? 7 : 10;
-          for (let y = topY; y <= 38; y++) for (let x = 14; x <= 45; x++) {
-            const inCrown = y <= 21 && Math.hypot((x - 30) / 14.8, (y - 20) / 11) <= 1.06;
-            const bangLine = (hid === 'slick_back' || hid === 'messy_bun' || hid === 'high_pony') ? 18 : (hid === 'sharp_bob' || hid === 'long_hime') ? 22 : 21 + Math.round(Math.sin(x * 0.65 + seed) * 2);
-            const inBang = y >= 17 && y <= bangLine && x >= 21 && x <= 43;
-            const inSideL = x >= 15 && x <= 22 && y >= 16 && y <= ((hid === 'sharp_bob' || hid === 'long_hime') ? 42 : hid === 'punk_side' ? 25 : 32);
-            const inHimeR = hid === 'long_hime' && x >= 41 && x <= 45 && y >= 19 && y <= 39;
-            if ((inCrown && y <= bangLine + 1) || inBang || inSideL || inHimeR) hairPx(L4_front, x, y, y < 15 ? 1 : 0);
-          }
-        }
-        outlineLayer(L4_front);
+      function renderCast44Filters() {
+        const wrap = document.getElementById('cast44-filters');
+        const filters = [
+          { id: 'all', label: '全部 44' },
+          { id: 'live_9', label: '已上线主角 9' },
+          { id: 'unreleased_17', label: '未上线都市英雄 17' },
+          { id: 'boss_4', label: '人形 Boss 4' },
+          { id: 'shanghai', label: '上海居民 8' },
+          { id: 'tokyo', label: '东京居民 6' },
+        ];
+        wrap.innerHTML = '';
+        filters.forEach(function (f) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill';
+          btn.textContent = f.label;
+          btn.setAttribute('aria-pressed', String(castFilter === f.id));
+          btn.addEventListener('click', function () {
+            castFilter = f.id;
+            renderCast44Filters();
+            renderCast44Gallery();
+          });
+          wrap.appendChild(btn);
+        });
       }
 
-      const L5 = createLayer(), ew = av.eyewear.id;
-      if (ew === 'punk_shades') { rect(L5, 25, 25, 9, 5, INK); rect(L5, 36, 25, 8, 5, INK); hline(L5, 19, 44, 26, INK); rect(L5, 27, 26, 2, 2, [168, 188, 214, 255]); rect(L5, 38, 26, 2, 2, [168, 188, 214, 255]); }
-      else if (ew === 'glasses_3d') { rect(L5, 25, 25, 9, 5, [240, 240, 246, 255]); rect(L5, 36, 25, 8, 5, [240, 240, 246, 255]); hline(L5, 19, 44, 26, [240, 240, 246, 255]); rect(L5, 26, 26, 7, 3, [242, 64, 78, 255]); rect(L5, 37, 26, 6, 3, [56, 222, 248, 255]); outlineLayer(L5); }
-      else if (ew === 'aviator') { rect(L5, 25, 25, 9, 6, [212, 168, 86, 255]); rect(L5, 36, 25, 8, 6, [212, 168, 86, 255]); rect(L5, 26, 26, 7, 4, [164, 96, 42, 255]); rect(L5, 37, 26, 6, 4, [164, 96, 42, 255]); rect(L5, 27, 27, 2, 1, [248, 198, 112, 255]); rect(L5, 38, 27, 2, 1, [248, 198, 112, 255]); hline(L5, 19, 44, 26, [212, 168, 86, 255]); outlineLayer(L5); }
-      else if (ew === 'nerd_thick' || ew === 'round_gold') { const fc = ew === 'round_gold' ? [226, 188, 96, 255] : [44, 48, 64, 255]; for (const [x0, x1] of [[25, 33], [36, 43]]) { hline(L5, x0, x1, 25, fc); hline(L5, x0, x1, 30, fc); for (let y = 25; y <= 30; y++) { px(L5, x0, y, fc); px(L5, x1, y, fc); } } hline(L5, 19, 25, 26, fc); hline(L5, 33, 36, 26, fc); }
-      else if (ew === 'eye_patch') { rect(L5, 26, 25, 7, 5, [44, 48, 62, 255]); for (let i = 0; i < 13; i++) px(L5, 18 + i, 21 + Math.floor(i * 0.45), INK); outlineLayer(L5); }
-      else if (ew === 'vr_visor') { rect(L5, 24, 24, 21, 7, [224, 232, 242, 255]); rect(L5, 26, 26, 18, 3, [50, 58, 76, 255]); hline(L5, 27, 42, 27, [92, 244, 255, 255]); hline(L5, 18, 24, 26, [82, 92, 110, 255]); outlineLayer(L5); }
-      else if (ew === 'cyan_hud') { for (let y = 23; y <= 31; y++) for (let x = 25; x <= 34; x++) { const d = Math.hypot(x - 29.5, y - 27); if (d <= 4.6 && d >= 3.1) px(L5, x, y, [132, 250, 255, 255]); else if (d < 3.1 && (x + y) % 2 === 0) px(L5, x, y, [82, 228, 250, 185]); } hline(L5, 18, 25, 27, [96, 120, 142, 255]); }
-      else if (ew === 'prism_shades') { for (let y = 25; y <= 30; y++) for (let x = 24; x <= 45; x++) { if (y === 25 || y === 30 || x === 24 || x === 45) px(L5, x, y, [232, 238, 248, 255]); else { const t = (x - 24) / 21; px(L5, x, y, [Math.round(148 + Math.sin(t * 6.2) * 106), Math.round(148 + Math.sin(t * 6.2 + 2.1) * 106), Math.round(162 + Math.sin(t * 6.2 + 4.2) * 92), 255]); } } hline(L5, 18, 24, 26, [218, 226, 238, 255]); outlineLayer(L5); }
-      else if (ew === 'holo_visor') { for (let y = 24; y <= 30; y++) for (let x = 24; x <= 46; x++) px(L5, x, y, (y === 24 || y === 30 || x === 24 || x === 46) ? [140, 250, 255, 250] : [84, 226, 248, (x + y) % 2 === 0 ? 175 : 100]); hline(L5, 18, 24, 27, [120, 140, 158, 255]); }
-      else if (ew === 'laser_eyes') { hline(L5, 29, 63, 27, [255, 76, 92, 240]); hline(L5, 29, 63, 28, [255, 214, 150, 255]); hline(L5, 40, 63, 27, [255, 255, 255, 255]); }
+      function renderCast44Gallery() {
+        const grid = document.getElementById('cast44-grid');
+        grid.innerHTML = '';
+        const list = api.CA2_CAST_44.filter(function (c) {
+          if (castFilter === 'all') return true;
+          if (castFilter === 'shanghai' || castFilter === 'tokyo') return c.city === castFilter;
+          return c.cohort === castFilter;
+        });
+        list.forEach(function (c) {
+          const card = document.createElement('div');
+          card.className = 'cast-card-sm';
+          const cohortTxt = c.city === 'shanghai' ? '上海居民' : c.city === 'tokyo' ? '东京居民' : COHORT_LABELS[c.cohort];
+          card.innerHTML =
+            '<div class="top-row">' +
+              '<img class="img-96 pixelated" src="' + c.publicPath + '" alt="#' + c.id + '" width="96" height="96" loading="lazy" />' +
+              '<div class="img-mini-col">' +
+                '<img class="img-24 pixelated" src="' + c.publicPath + '" alt="" width="28" height="28" />' +
+                '<span class="cohort-badge ' + c.cohort + '">' + (c.gender === 'F' ? '♀' : '♂') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="cast-id-row">' +
+              '<span class="cast-id">#' + c.id + '</span>' +
+              '<span class="cohort-badge ' + c.cohort + '">' + cohortTxt + '</span>' +
+            '</div>' +
+            '<div class="cast-tag">' + c.visualTagZh + '</div>';
+          grid.appendChild(card);
+        });
+      }
 
-      const L6 = createLayer(), mp = av.mouth.id;
-      if (mp === 'beard_full') { if (isM) { for (let y = 35; y <= 45; y++) { const sp = prof[y]; if (!sp) continue; for (let x = Math.max(sp[0] + 1, 24); x <= sp[1]; x++) if (!(y === 37 && x >= 35 && x <= 41) && (x + y) % 3 !== 0) px(L6, x, y, [...hc.sh, 240]); } } else { hline(L6, 35, 42, 37, [206, 48, 68, 255]); hline(L6, 36, 42, 38, [234, 74, 90, 255]); } }
-      else if (mp === 'mustache') { if (isM) { hline(L6, 34, 44, 35, [...hc.mid, 255]); hline(L6, 33, 45, 36, [...hc.sh, 255]); } else { hline(L6, 35, 42, 37, [152, 42, 88, 255]); hline(L6, 36, 42, 38, [188, 58, 114, 255]); } }
-      else if (mp === 'cig' || mp === 'vape_cyan') {
-        for (let i = 0; i < 10; i++) { const x = 41 + i, y = 38 + Math.floor(i * 0.25); px(L6, x, y, mp === 'vape_cyan' ? (i < 5 ? [68, 76, 92, 255] : [132, 244, 255, 255]) : (i < 3 ? [212, 146, 78, 255] : [242, 240, 234, 255])); px(L6, x, y + 1, INK); }
-        const tipX = 51, tipY = 40;
-        rect(L6, tipX, tipY, 2, 2, mp === 'vape_cyan' ? [98, 250, 255, 255] : [255, 112, 46, 255]);
-        for (let s = 2; s <= 22; s += 2) { const sx = Math.round(tipX + Math.sin(s * 0.42 + seed) * 2.0 + s * 0.12); rect(L6, sx, tipY - s, 2, 2, mp === 'vape_cyan' ? [126, 244, 255, Math.round(mix(220, 64, s / 22))] : [232, 238, 246, Math.round(mix(220, 64, s / 22))]); }
-      } else if (mp === 'pipe') { for (let i = 0; i < 8; i++) { px(L6, 41 + i, 38 + Math.floor(i * 0.45), [114, 70, 46, 255]); px(L6, 41 + i, 39 + Math.floor(i * 0.45), [84, 50, 34, 255]); } rect(L6, 48, 40, 5, 5, [144, 86, 54, 255]); hline(L6, 49, 51, 40, [255, 138, 58, 255]); outlineLayer(L6); }
-      else if (mp === 'match') { for (let i = 0; i < 8; i++) { px(L6, 41 + i, 38 + Math.floor(i * 0.28), i >= 6 ? [226, 62, 54, 255] : [224, 190, 136, 255]); px(L6, 41 + i, 39 + Math.floor(i * 0.28), INK); } }
-      else if (mp === 'gold_grill') { rect(L6, 36, 37, 6, 2, [250, 210, 82, 255]); px(L6, 38, 37, [255, 248, 202, 255]); }
-      else if (mp === 'bubblegum') { for (let y = 34; y <= 43; y++) for (let x = 40; x <= 49; x++) { const d = Math.hypot(x - 44.5, y - 38.5); if (d <= 4.1) px(L6, x, y, d < 1.6 && x < 44 && y < 38 ? [255, 216, 232, 255] : [248, 118, 172, 255]); } outlineLayer(L6); }
-      else if (mp === 'med_mask') { for (let y = 34; y <= 44; y++) { const sp = prof[y]; if (!sp) continue; for (let x = Math.max(sp[0] + 4, 27); x <= sp[1]; x++) px(L6, x, y, x % 3 === 0 && y > 36 && y < 42 ? [76, 86, 102, 255] : [54, 62, 76, 255]); } hline(L6, 19, 28, 33, [68, 76, 92, 255]); outlineLayer(L6); }
-
-      const L7 = createLayer(), hw = av.headwear.id;
-      if (hw === 'beanie') { const bc = av.tier === 'epic' ? [182, 60, 64] : [68, 80, 96]; for (let y = 6; y <= 19; y++) for (let x = 16 + Math.max(0, 13 - y); x <= 44 - Math.max(0, 12 - y); x++) { const r = x % 3 === 0 ? 0.82 : 1.08; px(L7, x, y, [clamp(Math.round(bc[0] * r), 34, 242), clamp(Math.round(bc[1] * r), 34, 242), clamp(Math.round(bc[2] * r), 34, 242), 255]); } outlineLayer(L7); }
-      else if (hw === 'cap_fwd') { rect(L7, 16, 10, 27, 9, [58, 76, 108, 255]); rect(L7, 17, 16, 34, 3, [44, 58, 84, 255]); hline(L7, 19, 41, 11, [98, 122, 158, 255]); outlineLayer(L7); }
-      else if (hw === 'bandana') { rect(L7, 17, 16, 27, 4, [188, 52, 58, 255]); hline(L7, 18, 42, 17, [234, 100, 96, 255]); rect(L7, 11, 18, 6, 3, [164, 44, 52, 255]); rect(L7, 10, 21, 3, 5, [138, 38, 46, 255]); outlineLayer(L7); }
-      else if (hw === 'fedora') { rect(L7, 18, 7, 24, 9, [84, 72, 64, 255]); hline(L7, 18, 41, 14, [202, 144, 72, 255]); rect(L7, 10, 16, 39, 3, [70, 58, 52, 255]); outlineLayer(L7); }
-      else if (hw === 'beret') { for (let y = 8; y <= 18; y++) for (let x = 13; x <= 44; x++) if (Math.hypot((x - 28) / 15, (y - 14) / 5.5) <= 1.0) px(L7, x, y, y < 12 ? [178, 74, 80, 255] : [132, 54, 60, 255]); outlineLayer(L7); }
-      else if (hw === 'headphones') { for (let a = 0; a <= 28; a++) { const ang = Math.PI + (a / 28) * Math.PI, x = 28 + Math.cos(ang) * 15, y = 25 + Math.sin(ang) * 18; if (y < 27) rect(L7, x, y - 1, 2, 2, [96, 108, 128, 255]); } rect(L7, 13, 27, 7, 10, [62, 68, 86, 255]); rect(L7, 15, 29, 3, 6, [...bg.rim, 255]); outlineLayer(L7); }
-      else if (hw === 'tiara_crown') { rect(L7, 20, 11, 21, 4, [246, 202, 68, 255]); for (const cx of [21, 26, 32, 37]) rect(L7, cx, 6, 3, 5, [255, 224, 98, 255]); rect(L7, 28, 12, 2, 2, [242, 66, 86, 255]); rect(L7, 34, 12, 2, 2, [76, 238, 255, 255]); outlineLayer(L7); }
-      else if (hw === 'cyber_halo') { for (let a = 0; a < 40; a++) { if (a > 10 && a < 14) continue; const ang = (a / 40) * Math.PI * 2; rect(L7, 29 + Math.cos(ang) * 14, 6.5 + Math.sin(ang) * 2.5, 2, 2, [255, 222, 96, 255]); } }
-
-      const L8 = createLayer(), dt = av.detail.id;
-      if (dt === 'hoop_ear') { for (let a = 0; a < 18; a++) { const ang = (a / 18) * Math.PI * 2; px(L8, 17 + Math.cos(ang) * 3.2, 37 + Math.sin(ang) * 3.2, [232, 240, 250, 255]); } }
-      else if (dt === 'ear_studs') { rect(L8, 16, 30, 2, 2, [238, 244, 252, 255]); rect(L8, 17, 34, 2, 2, [250, 210, 86, 255]); }
-      else if (dt === 'gold_chain') { for (let x = 22; x <= 38; x++) { const y = Math.round(51 + Math.sin(((x - 22) / 16) * Math.PI) * 5.5); rect(L8, x, y, 1, 2, x % 2 === 0 ? [250, 210, 82, 255] : [202, 156, 56, 255]); px(L8, x, y + 2, INK); } }
-      else if (dt === 'bandaid') { rect(L8, 36, 31, 7, 3, [238, 210, 174, 255]); rect(L8, 38, 31, 3, 3, [250, 236, 212, 255]); outlineLayer(L8); }
-      else if (dt === 'scar_cheek') { for (let i = 0; i < 6; i++) rect(L8, 24 + i, 32 + Math.floor(i * 0.7), 2, 1, [176, 86, 94, 255]); }
-      else if (dt === 'temple_led') { rect(L8, 20, 24, 4, 4, [66, 76, 92, 255]); rect(L8, 21, 25, 2, 2, [92, 250, 255, 255]); }
-      else if (dt === 'rain_glint') { for (const [rx, ry] of [[23, 33], [28, 39], [36, 34], [21, 21], [41, 23]]) { px(L8, rx, ry, [236, 252, 255, 255]); px(L8, rx, ry + 1, [118, 228, 252, 220]); } }
-
-      const finalBuf = createLayer();
-      for (const layer of [L0, L4_back, L2, L1, L3, L4_front, L6, L5, L7, L8]) blitLayer(finalBuf, layer);
-      const L4_preview = createLayer();
-      blitLayer(L4_preview, L4_back); blitLayer(L4_preview, L4_front);
-
-      return {
-        finalBuf,
-        parts: [
-          { tag: 'L0 背景光场', name: av.backdrop.name, tier: av.backdrop.tier, buf: L0, opaque: true },
-          { tag: 'L1 素体物种', name: av.archetype.name, tier: av.archetype.tier, buf: L1 },
-          { tag: 'L2 外套领型', name: av.outfit.name, tier: av.outfit.tier, buf: L2 },
-          { tag: 'L3 眉眼神态', name: av.expression.name, tier: av.expression.tier, buf: L3 },
-          { tag: 'L4 发型廓形', name: `${av.hair.name}·${av.hairColor.name}`, tier: av.hair.tier, buf: L4_preview },
-          { tag: 'L5 眼部装备', name: av.eyewear.name, tier: av.eyewear.tier, buf: L5 },
-          { tag: 'L6 嘴部道具', name: av.mouth.name, tier: av.mouth.tier, buf: L6 },
-          { tag: 'L7 头饰帽型', name: av.headwear.name, tier: av.headwear.tier, buf: L7 },
-          { tag: 'L8 细节痕迹', name: av.detail.name, tier: av.detail.tier, buf: L8 },
-        ],
-      };
-    }
-
-    function paint(canvas, buf) {
-      const ctx = canvas.getContext('2d');
-      const img = ctx.createImageData(S, S);
-      img.data.set(buf);
-      ctx.putImageData(img, 0, 0);
-    }
-
-    let gender = 'M', rollNum = 0, pity = 0, cursor = Math.floor(Math.random() * 88000), current = null;
-    const history = [];
-
-    const els = {
-      btnMale: document.getElementById('btnMale'),
-      btnFemale: document.getElementById('btnFemale'),
-      btnRoll: document.getElementById('btnRoll'),
-      btnLock: document.getElementById('btnLock'),
-      btnCopyDna: document.getElementById('btnCopyDna'),
-      btnRefresh12: document.getElementById('btnRefresh12'),
-      btnRefresh12Bottom: document.getElementById('btnRefresh12Bottom'),
-      pfpCard: document.getElementById('pfpCard'),
-      rarityPill: document.getElementById('rarityPill'),
-      serialText: document.getElementById('serialText'),
-      personaTag: document.getElementById('personaTag'),
-      scoreTag: document.getElementById('scoreTag'),
-      dnaCode: document.getElementById('dnaCode'),
-      pityCount: document.getElementById('pityCount'),
-      rollCounter: document.getElementById('rollCounter'),
-      layersGrid: document.getElementById('layersGrid'),
-      historyTray: document.getElementById('historyTray'),
-      burstGrid: document.getElementById('burstGrid'),
-      tinyWall: document.getElementById('tinyWall'),
-      lockedBanner: document.getElementById('lockedBanner'),
-      lockedInfo: document.getElementById('lockedInfo'),
-      mainCanvas: document.getElementById('mainCanvas'),
-      minis: ['mini24', 'mini32', 'mini36', 'mini48', 'mini64'].map((id) => document.getElementById(id)),
-    };
-
-    function syncGenderUi() {
-      els.btnMale.className = `gender-btn ${gender === 'M' ? 'active' : ''}`;
-      els.btnFemale.className = `gender-btn ${gender === 'F' ? 'active' : ''}`;
-    }
-
-    function showAvatar(av, animate = true) {
-      current = av;
-      const tMeta = TIERS[av.tier];
-      const res = buildLayers(av);
-      if (animate) { els.pfpCard.classList.remove('card-pop'); void els.pfpCard.offsetWidth; els.pfpCard.classList.add('card-pop'); }
-      els.pfpCard.style.boxShadow = tMeta.glow;
-      els.rarityPill.style.color = tMeta.accent;
-      els.rarityPill.textContent = tMeta.zhLabel;
-      els.serialText.textContent = av.serialLabel;
-      els.personaTag.textContent = `${av.expression.persona} · ${av.gender === 'M' ? '♂' : '♀'}`;
-      els.scoreTag.textContent = `R-Score ${av.rarityScore}`;
-      els.dnaCode.textContent = av.dna;
-      els.pityCount.textContent = `${pity}/30`;
-      els.rollCounter.textContent = `第 ${rollNum} 抽`;
-      paint(els.mainCanvas, res.finalBuf);
-      els.minis.forEach((m) => paint(m, res.finalBuf));
-
-      els.layersGrid.innerHTML = '';
-      res.parts.forEach((part) => {
-        const div = document.createElement('div');
-        div.className = 'layer-chip';
-        div.style.borderColor = part.tier === 'common' ? '' : TIERS[part.tier].accent;
-        const c = document.createElement('canvas');
-        c.width = S; c.height = S;
-        c.className = `pixelated ${part.opaque ? '' : 'checker'}`;
-        paint(c, part.buf);
-        const meta = document.createElement('div');
-        meta.className = 'layer-meta';
-        meta.innerHTML = `<div class="tag">${part.tag}</div><div class="val" title="${part.name}">${part.name}</div>`;
-        div.appendChild(c); div.appendChild(meta);
-        els.layersGrid.appendChild(div);
+      // Tabs wiring
+      const tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+      function switchTab(name) {
+        tabBtns.forEach(function (b) {
+          b.setAttribute('aria-selected', String(b.dataset.tab === name));
+        });
+        document.getElementById('panel-workshop').hidden = name !== 'workshop';
+        document.getElementById('panel-live9').hidden = name !== 'live9';
+        document.getElementById('panel-cast44').hidden = name !== 'cast44';
+      }
+      tabBtns.forEach(function (b) {
+        b.addEventListener('click', function () { switchTab(b.dataset.tab); });
       });
-    }
 
-    function renderHistory() {
-      els.historyTray.innerHTML = '';
-      history.slice(0, 8).forEach((av) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = `hist-btn ${current && current.dna === av.dna ? 'active' : ''}`;
-        if (!(current && current.dna === av.dna)) b.style.borderColor = TIERS[av.tier].accent;
-        const c = document.createElement('canvas');
-        c.width = S; c.height = S; c.className = 'pixelated';
-        paint(c, buildLayers(av).finalBuf);
-        b.appendChild(c);
-        b.addEventListener('click', () => { showAvatar(av, true); renderHistory(); });
-        els.historyTray.appendChild(b);
+      // Workshop controls
+      document.getElementById('btn-gender-f').addEventListener('click', function () {
+        gender = 'F'; syncSegmented(); rollOne(); renderBatchWall();
       });
-    }
-
-    function rollNext(forcedTier = null) {
-      rollNum++;
-      cursor = (cursor + 1 + Math.floor(Math.random() * 263)) % POOL;
-      const av = rollRandom(gender, cursor, forcedTier, history, pity);
-      if (av.tier === 'iconic') pity = 0; else if (!forcedTier) pity++;
-      history.unshift(av);
-      if (history.length > 16) history.pop();
-      els.lockedBanner.classList.remove('show');
-      showAvatar(av, true);
-      renderHistory();
-    }
-
-    function renderBurst12() {
-      els.burstGrid.innerHTML = '';
-      els.tinyWall.innerHTML = '<span style="font-size:11.5px;color:#b3a8d4;font-weight:700;">32px 实缩：</span>';
-      const batch = [];
-      for (let i = 0; i < 12; i++) {
-        cursor = (cursor + 29 + Math.floor(Math.random() * 467)) % POOL;
-        batch.unshift(rollRandom(gender, cursor, i === 11 ? 'iconic' : i === 10 ? 'epic' : null, batch, 0));
-      }
-      batch.reverse().forEach((av) => {
-        const buf = buildLayers(av).finalBuf;
-        const tMeta = TIERS[av.tier];
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'burst-card';
-        card.style.boxShadow = tMeta.glow;
-        const c = document.createElement('canvas');
-        c.width = S; c.height = S; c.className = 'pixelated';
-        paint(c, buf);
-        const m = document.createElement('div');
-        m.className = 'burst-meta';
-        m.innerHTML = `<strong style="color:${tMeta.accent}">${tMeta.zhShort}</strong><span class="serial">#${String(av.serial).padStart(6, '0')}</span>`;
-        const sub = document.createElement('div');
-        sub.className = 'burst-sub';
-        sub.textContent = `${av.hair.name}·${av.eyewear.id !== 'none' ? av.eyewear.name : av.headwear.id !== 'none' ? av.headwear.name : av.outfit.name}`;
-        card.appendChild(c); card.appendChild(m); card.appendChild(sub);
-        card.addEventListener('click', () => { rollNum++; history.unshift(av); showAvatar(av, true); renderHistory(); });
-        els.burstGrid.appendChild(card);
-
-        // 32px real shrunk chat avatar wall
-        const tc = document.createElement('canvas');
-        tc.width = S; tc.height = S; tc.className = 'pixelated';
-        tc.style.cssText = `width:32px;height:32px;border-radius:50%;border:2px solid ${tMeta.accent};cursor:pointer;`;
-        tc.title = `${av.dna} · ${tMeta.zhShort}`;
-        paint(tc, buf);
-        tc.addEventListener('click', () => { showAvatar(av, true); renderHistory(); });
-        els.tinyWall.appendChild(tc);
+      document.getElementById('btn-gender-m').addEventListener('click', function () {
+        gender = 'M'; syncSegmented(); rollOne(); renderBatchWall();
       });
-    }
+      document.getElementById('btn-pool-all').addEventListener('click', function () {
+        poolMode = 'all'; syncSegmented(); rollOne(); renderBatchWall();
+      });
+      document.getElementById('btn-pool-10k').addEventListener('click', function () {
+        poolMode = 'genesis_10k'; syncSegmented(); rollOne(); renderBatchWall();
+      });
+      document.getElementById('btn-roll').addEventListener('click', rollOne);
+      document.getElementById('btn-batch-shuffle').addEventListener('click', renderBatchWall);
 
-    function saveDnaToCyberAlive(dna) {
-      try {
-        localStorage.setItem('voidwalker:pfp-dna:v1:guest_play', dna);
-        // Also update any active local account & world accounts stored on this device
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && k.startsWith('voidwalker:pfp-dna:v1:')) localStorage.setItem(k, dna);
+      document.getElementById('btn-decode').addEventListener('click', function () {
+        const raw = elDna.value.trim();
+        const parsed = api.parseCa2OrLegacyDna(raw);
+        if (!parsed) {
+          elDna.style.color = '#ff8b7a';
+          window.setTimeout(function () { elDna.style.color = ''; }, 900);
+          return;
         }
-        const rawStore = localStorage.getItem('voidwalker:accounts:v1');
-        if (rawStore) {
-          const parsed = JSON.parse(rawStore);
-          if (parsed && parsed.activeUserId && parsed.accounts && parsed.accounts[parsed.activeUserId]) {
-            parsed.accounts[parsed.activeUserId].profile.pfpDna = dna;
-            localStorage.setItem('voidwalker:accounts:v1', JSON.stringify(parsed));
-          }
+        const spec = api.resolveCa2BySerial(parsed.gender, parsed.serial);
+        gender = spec.gender;
+        syncSegmented();
+        historyList = [spec].concat(historyList.filter(function (x) { return x.dna !== spec.dna; })).slice(0, 8);
+        renderStage(spec, true);
+      });
+
+      document.getElementById('btn-copy').addEventListener('click', function () {
+        const btn = document.getElementById('btn-copy');
+        try { navigator.clipboard && navigator.clipboard.writeText(currentSpec.dna); } catch (_) {}
+        btn.textContent = '已复制';
+        window.setTimeout(function () { btn.textContent = '复制'; }, 1200);
+      });
+
+      window.addEventListener('keydown', function (e) {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON') return;
+        if (e.code === 'Space' && !document.getElementById('panel-workshop').hidden) {
+          e.preventDefault();
+          rollOne();
         }
-      } catch {}
-    }
+      });
 
-    els.btnMale.addEventListener('click', () => { gender = 'M'; syncGenderUi(); rollNext(); renderBurst12(); });
-    els.btnFemale.addEventListener('click', () => { gender = 'F'; syncGenderUi(); rollNext(); renderBurst12(); });
-    els.btnRoll.addEventListener('click', () => rollNext());
-    els.btnRefresh12.addEventListener('click', renderBurst12);
-    els.btnRefresh12Bottom.addEventListener('click', renderBurst12);
-    document.querySelectorAll('.tier-btn').forEach((b) => b.addEventListener('click', () => rollNext(b.dataset.forceTier)));
-    els.btnLock.addEventListener('click', () => {
-      if (!current) return;
-      saveDnaToCyberAlive(current.dna);
-      els.lockedInfo.textContent = `${current.dna} · ${TIERS[current.tier].zhLabel}`;
-      els.lockedBanner.classList.add('show');
-    });
-    els.btnCopyDna.addEventListener('click', () => {
-      if (!current) return;
-      navigator.clipboard?.writeText(current.dna).catch(() => {});
-      els.btnCopyDna.textContent = '已复制 ✓';
-      setTimeout(() => (els.btnCopyDna.textContent = '复制 DNA'), 1200);
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); rollNext(); }
-    });
-
-    const params = new URLSearchParams(location.search);
-    const paramDna = (params.get('dna') || '').trim().toUpperCase();
-    const m = /^CA1-([MF])-(\d{6})$/.exec(paramDna);
-    if (m && Number(m[2]) >= 1 && Number(m[2]) <= POOL) {
-      gender = m[1];
-      syncGenderUi();
-      rollNum = 1;
-      const initial = resolveBySerial(gender, Number(m[2]));
-      history.unshift(initial);
-      showAvatar(initial, false);
-      renderHistory();
-      renderBurst12();
-    } else {
-      syncGenderUi();
-      rollNext('rare');
-      rollNext('epic');
-      rollNext('iconic');
-      renderBurst12();
-    }
+      // Boot initial state
+      syncSegmented();
+      rollOne();
+      renderBatchWall();
+      renderLive9Gallery();
+      renderCast44Filters();
+      renderCast44Gallery();
+    })();
   </script>
 </body>
 </html>
