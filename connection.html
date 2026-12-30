@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://edge.cyberalive.com https://vw-world-hub-7bec.humble-pony-4880.chatgpt.site https://voidwalker-edge-hub.ops-board-sync.workers.dev; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>连接检查 · CyberAlive</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:#10111c;color:#f2f2f8}
+body{margin:0}main{margin:0 auto;max-width:34rem;padding:max(20px,env(safe-area-inset-top)) 20px max(30px,env(safe-area-inset-bottom))}
+header,li,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-size:14px;font-weight:600;color:#b6aece;margin-bottom:26px}
+a{color:#c5beff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+h1{font-size:26px;line-height:1.25;margin:0 0 12px;font-weight:680}
+p{color:#bbbdd0;font-size:14px;margin:0 0 12px}
+ul{margin:20px 0;padding:4px 16px;list-style:none;border-radius:18px;background:#202132}
+li{min-height:48px;border-bottom:1px solid #37384b;font-size:15px}li:last-child{border:0}
+output{text-align:right;white-space:normal;font-size:14px;color:#b7b9d0;font-variant-numeric:tabular-nums}output[data-good="true"]{color:#74e6bf}output[data-good="false"]{color:#ffbc95}
+button{line-height:1.3;font-family:inherit;font-size:15px;font-weight:600;padding:12px;min-height:48px;flex:1;cursor:pointer;border:none;border-radius:14px;background:#caff52;color:#192217}
+button+button{background:#302e46;color:#f2f2fc}button:disabled{opacity:.55;cursor:default}
+aside{margin-top:17px;font-size:15px}textarea{line-height:1.6;font-family:inherit;font-size:14px;resize:vertical;border:1px solid #595978;border-radius:12px;background:#161723;color:#d6d8e7;box-sizing:border-box;width:100%;margin:10px 0;padding:12px;min-height:110px}
+footer{font-size:13px;color:#9496b4;margin:20px 0 8px}
+@media(max-width:360px){main{padding-left:14px;padding-right:14px}li{font-size:14px}ul{padding:4px 12px}}
+</style>
+<main>
+<header><span>CyberAlive</span><a href="/" id="back">返回游戏 ↗</a></header>
+<h1 id="heading">连接检查</h1>
+<p id="help">分别检查角色资源、城市数据和登录线路。无需登录，结果只显示在这台设备上。</p>
+<ul id="list"></ul>
+<div class="controls"><button id="start">开始检查</button><button id="copy" disabled>复制结果</button></div>
+<aside id="report" role="status" aria-live="polite"></aside>
+<textarea id="plain" readonly hidden aria-label="检测结果"></textarea>
+<footer id="privacy">检查会请求登录准备信息，不会创建账号、调起指纹或读取存档。复制内容只有检测时间、设备支持情况和各项连接结果。</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),en=!/^zh/i.test(navigator.language||'zh'),txt=(zh,other)=>en?other:zh;
+if(en){
+ document.documentElement.lang='en';document.title='Connection check · CyberAlive';
+ el('back').textContent='Back to game ↗';el('heading').textContent='Connection check';
+ el('help').textContent='Check game assets, city data and sign-in routes separately. No sign-in required. Results stay on this device.';
+ el('start').textContent='Run check';el('copy').textContent='Copy results';
+ el('privacy').textContent='Checks request a sign-in challenge without creating an account, opening a biometric prompt or reading saves. The report only includes the time, device support and connection results.';
+ el('plain').ariaLabel='Connection report';
+}
+const hosts=['https://vw-world-hub-7bec.humble-pony-4880.chatgpt.site','https://edge.cyberalive.com','https://voidwalker-edge-hub.ops-board-sync.workers.dev'];
+const passkeys=!!(window.isSecureContext&&window.PublicKeyCredential&&navigator.credentials&&navigator.credentials.get);
+const items=[
+ ['WEB',txt('游戏入口','Game entry'),'/'],
+ ['CAST',txt('角色资源','Character asset'),'/assets/voidwalker/daybar/patrol-597.1142a4fdb91bc8e3.vwc'],
+ ['R',txt('城市数据','City data'),'/live/city/head.json'],
+ ...hosts.map((host,i)=>['A'+(i+1),[txt('登录主线','Sign-in'),txt('备用线路 1','Alternate 1'),txt('备用线路 2','Alternate 2')][i],host+'/v1/options']),
+ ['KEY',txt('通行密钥支持','Passkey support'),null]
+];
+const outputs=items.map(([,name])=>{
+ const row=document.createElement('li'),output=document.createElement('output');
+ row.append(document.createTextNode(name),output);output.textContent='—';el('list').append(row);return output;
+});
+let report='';
+async function check([code,,url],i){
+ const start=performance.now(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
+ const login=code.startsWith('A');
+ let result='OK',detail='';
+ try{
+  if(!url){result=passkeys?'OK':'UNSUPPORTED';detail=passkeys?txt('可用','Supported'):txt('浏览器未提供','Unavailable');}
+  else{
+   const r=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal,
+    ...(login?{method:'POST',headers:{'content-type':'application/json'},body:'{"kind":"get"}'}:{})});
+   if(!r.ok)result='HTTP '+r.status;
+   else if(code==='WEB'){
+    if(!(await r.text()).includes('type="module"'))result='FORMAT';
+   }else if(code==='CAST'){
+    const data=await r.arrayBuffer();
+    if(data.byteLength!==740441)result='FORMAT';
+    else if(!globalThis.crypto?.subtle)result='UNSUPPORTED';
+    else {
+     const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('');
+     if(digest!=='1142a4fdb91bc8e3390fe64f77a64817dff4bd1f4d742ed0f400e3053bca5a3c')result='FORMAT';
+    }
+   }else{
+    const data=await r.json().catch(()=>null);
+    if(login?!data?.settings?.challenge:!Number.isInteger(data?.revision))result='FORMAT';
+   }
+  }
+ }catch{result=controller.signal.aborted?'TIMEOUT':'NETWORK'}
+ finally{clearTimeout(timer)}
+ if(controller.signal.aborted)result='TIMEOUT';
+ const ms=Math.round(performance.now()-start);
+ const label={UNSUPPORTED:txt('无法校验','Not supported'),OK:txt('正常','OK'),TIMEOUT:txt('超时','Timeout'),NETWORK:txt('未连通','Unreachable'),FORMAT:txt('返回异常','Unexpected response')};
+ outputs[i].textContent=detail||((label[result]||result)+(result==='OK'?' · '+ms+' ms':''));
+ outputs[i].dataset.good=String(result==='OK');
+ return {code,result,ms:url?ms:null};
+}
+el('start').onclick=async()=>{
+ el('start').disabled=el('copy').disabled=true;el('plain').hidden=true;el('plain').value='';
+ el('report').textContent=txt('正在检查…','Checking…');
+ for(const o of outputs){delete o.dataset.good;o.textContent='…'}
+ const time=new Date().toISOString();
+ const rows=await Promise.all(items.map(check));
+ report=['CyberAlive · '+time,...rows.map(r=>r.code+' '+r.result+(r.ms===null?'':' '+r.ms+'ms'))].join('\n');
+ const game=rows.slice(0,2).every(r=>r.result==='OK'),login=rows.slice(3,6).some(r=>r.result==='OK');
+ el('report').textContent=rows[1].result==='UNSUPPORTED'?txt('当前浏览器无法校验角色文件。请用 Safari 或 Chrome 打开游戏。','Your browser cannot verify character data. Open the game in Safari or Chrome.'):
+  !game?txt('游戏文件没有完整加载。可切换 Wi-Fi 或移动网络后重试，请保留浏览器数据。','Some game files did not load. Try another network and keep your browser data.'):
+  !login?txt('游戏文件可达，登录线路暂不可用。可以直接选角色试玩，游客进度不会合并。','Game files are reachable but sign-in is unavailable. You can play as a guest. Guest progress does not merge.'):
+  !passkeys?txt('登录线路可达。要用通行密钥，请在系统浏览器打开 cyberalive.com。','Sign-in is reachable. Open cyberalive.com in your system browser for passkeys.'):
+  rows.every(r=>r.result==='OK')?txt('各项响应正常。若仍无法登录，请把结果和卡住的步骤一起反馈。','Checks passed. If sign-in still fails, share the results and the step that failed.'):
+  txt('部分线路异常，仍有可用登录线路。请回到游戏重试。','Some checks failed. A sign-in route is available. Retry in the game.');
+ el('start').textContent=txt('重新检查','Check again');el('copy').textContent=txt('复制结果','Copy results');el('start').disabled=el('copy').disabled=false;
+};
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(report);el('copy').textContent=txt('已复制','Copied')}
+ catch{el('plain').value=report;el('plain').hidden=false;el('plain').select()}
+};
+</script></html>
