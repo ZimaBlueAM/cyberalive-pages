@@ -2604,6 +2604,59 @@
       "details": "新增零逐帧分配的公共算法模块 politeMomentumAvoidance.ts，为全城所有角色（主角、联机同伴、街区居民 NPC、地铁站排队乘客）提供统一的「礼貌动量绕行」：1) 站立/交谈/排队的静止角色（speed < 6px/s）礼让权重为 0，不再被路人或主角挤开；2) 移动角色遇到静止角色时主动承担 100% 绕行，在接触前（comfortR = rA+rB+28px，前瞻 0.78s CPA）提前弧线绕过；3) 双人同在行进时按动量/速度占比分摊绕行（clamp(selfSpd/(selfSpd+otherSpd), 0.25, 0.75)），迎面对向默认各靠右手侧反对称错身，彻底杜绝互相碰撞或左右抽搐；4) 接入街区居民 NPC 间避让、NPC 对主角真实速度避让，以及主角在街面与地铁站内绕行排队人群。",
       "methodOrSkill": "遵守 voidwalker-city-living 零 GC 与防死锁契约（P0-3 480s 单列瓶颈零死锁 + P1-3 雨伞分离全绿）。",
       "verification": "npx tsc --noEmit 0 报错；politeMomentumAvoidance.test.ts 4/4 PASS、metroQueue.test.ts 5/5 PASS、anfuPassages.test.ts 150/150 PASS、realWorldOsmStreamer.test.ts 28/28 PASS、diverseUnarmedNpcCrowd.test.ts 功能与480s防死锁及雨伞全绿；npm run test:cloud-gate PASS (100/100)。"
+    },
+    {
+      "id": "VW-1038",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T13:14:18Z",
+      "status": "fixed_pending_qa",
+      "area": "rpg_diablo_inventory_pixel_badges_stacking",
+      "title": "物品栏 Diablo 稀缺色全覆盖 + 去「全部」按类型直出 + 左下像素等级/右上堆叠数 + 同物自动堆叠",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/PixelMicroBadge.tsx",
+        "src/games/voidwalker/world/SharedInventory.tsx",
+        "src/games/voidwalker/world/sharedInventory.css",
+        "src/games/voidwalker/world/CharacterLoadout.tsx",
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "src/games/voidwalker/world/iosCapsuleHud.test.ts",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "1) 取消「全部」杂项标签，物品栏顶栏直接按类型划分（武器 / 义体 / 12 个义体部位），点开默认直出武器类。2) 武器与义体统一按 Diablo 稀缺色呈现边框与渐变底色（普通白灰 #b8c4d9 / 魔法蓝 #4f9eff / 稀有黄金 #ffd23f / 传奇暗金橙 #ff7a29），并按传奇→稀有→魔法→普通降序排列，彻底修复此前所有武器清一色青蓝边框的问题。3) 新增零模糊整像素 SVG 位图字徽章 PixelMicroBadge.tsx：物品左下角以像素字展示物品等级（L1..L15），右上角以像素字展示堆叠数量（x2..），已装备武器左上角标 E 互不遮挡。4) 完全相同的装备自动堆叠为同一格（同部位/同稀缺/同等级/同底材/同词缀签名），点开悬浮对比窗显示「堆叠 ×N」，穿戴或分解逐件扣除。",
+      "methodOrSkill": "零 #000000、零 backdrop-filter、纯 1x1 整数像素 SVG 字形，兼容线上共享云存与游客背包。",
+      "verification": "npx tsc --noEmit 0 报错；Vitest 4 套件 33/33 PASS（iosCapsuleHud / equipmentFlow / poeGlobalWorld / poeLootProtection）；npm run test:cloud-gate PASS (100/100)。"
+    },
+    {
+      "id": "VW-1039",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T13:33:00Z",
+      "status": "fixed_pending_qa",
+      "area": "combat_pacing_boss_lethality_vfx_linger_swap_return",
+      "title": "切换武器/义体对比直返原页 + Boss 杀意/连击/招式全面提速 + PoE 慢速滞留施法弹道 + 技能特效原地残留",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "src/games/voidwalker/world/SharedInventory.tsx",
+        "src/games/voidwalker/world/CharacterLoadout.tsx",
+        "src/games/voidwalker/world/iosCapsuleHud.test.ts",
+        "src/games/voidwalker/modes/streetDuel.ts",
+        "src/games/voidwalker/modes/poe3MinRunEngine.ts",
+        "src/games/voidwalker/modes/streetImpact.ts",
+        "src/games/voidwalker/modes/streetImpact.test.ts",
+        "src/games/voidwalker/engine/unifiedBallisticsPipeline.ts",
+        "src/games/voidwalker/engine/unifiedBallisticsPipeline.test.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "1) 装备切换体验闭环：武器对比弹窗升级为「当前已装备 vs 选中新武器」双栏卡片 + 6 维绿升红降差值；从武器页或义体页点「更换武器/更换义体」进入物品栏时，穿戴完成自动直返原武器/义体页，并支持一键「← 返回武器/义体」取消返回。2) Boss 杀意与连击提速：压缩全 8 名街区 Boss 出招间隙约 42%（gap 0.58–0.82s），二阶段狂暴系数升至 1.35x、追击提速 1.22x、冲锋伤害 1.42x，开放 #579/#680/#681/#683 二阶段双连冲，全部 7 名非 #683 Boss 新增中距离 4–5 发元素扇形杀招，二阶段重砸落地追加 3 球压力扇与侧翼补砸（保持 #580 金环安全区与破防反击窗口完整）。3) PoE 施法慢弹道与微滞留：在 unifiedBallisticsPipeline.ts 引入零 GC poeSpellFlight 施法弹道模式（速度缩至 260–540 px/s 可读法球区间 + 前 0.16s 二次缓升凝结微滞留 + 无黑边发光法球核心），并同步将 PoE 自动施法节拍放慢至 1.45x（保底 0.36s）。4) 特效原地残留：streetImpact.ts 新增零 GC 16 槽地面元素残痕环（火焰焦环/霜晶/电弧/虚空裂纹/金光，原地残留 1.9–2.7s，严格 0% #000000、BT.601 L>=46）；unifiedBallisticsPipeline.ts 延长命中弹痕焦印至 3.6s（含发光余烬核心）、命中火花 0.38–0.56s、电磁光束 0.44–0.62s、炮口烟雾 0.58–0.92s、音爆环 0.46s。",
+      "methodOrSkill": "严格遵守 voidwalker-combat 与 AGENTS.md 铁律：零逐帧堆分配、零 #000000、BT.601 L>=46、零 backdrop-filter。",
+      "verification": "npx tsc --noEmit 0 报错；Vitest 10 套件 121/121 PASS（streetDuelPlay 25/25 / streetImpact 4/4 / poe3MinRunEngine / unifiedBallisticsPipeline / firearmBallisticsCollision / isometricSkillVfxLibrary / iosCapsuleHud / equipmentFlow / poeGlobalWorld / heroRoleUltimates）；npm run test:cloud-gate PASS (100/100)。"
     }
   ]
 }
