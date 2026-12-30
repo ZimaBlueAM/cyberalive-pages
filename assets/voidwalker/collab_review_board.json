@@ -2233,6 +2233,46 @@
       "details": "[总控全量落地 · 0 KB 主包冷启负担 · 100% MIT 免费商用] 1) 为全部 9 名可操作主角（#597 绯丝、#630 琥珀、#631 岚镜、#632 雷汐、#636 墨碟、#634 星拍、#633 晴川、#646 璇玑、#637 律震）生成统一《绝区零》级高清正面无遮挡人设图（864×1152 WebP 9 张合计仅 663 KB），100% 忠实各自原定服饰与非武器都市生活道具（香水瓶/珍奶/600mm镜头/吹风机/黑胶碟/网球拍/高尔夫木杆/钛金悠悠球/便携音响）。2) 横评 2026 六大单图转 Live2D 方案（zeikar/iki MIT、still2rig-psd MIT、live2d-forge MIT WebGPU、psd2live MIT Runtime、See-through SIGGRAPH 2026 GPU、Live2D Cubism 商业授权），锁定零 GPU、零版权费的 zeikar/iki 管线并实跑全量落地：自动去底去白边（含封闭发间空洞）→ 自动拆出 22–26 个独立部件层 + MIT 5 层可开口型（含牙齿/舌头）→ 侧发遮挡服饰自动补绘防转头露底 → 自动绑定 34 个 Live2D 参数、11 组内建表情、10 组骨骼动作与 7–9 组发丝/躯干物理，产出全部 9 个独立按需加载的 .iki 模型（单模 854–1106 KB）。3) 打包 55 KB 零依赖 WebGL2 运行时 iki-engine.bundle.mjs 并上线交互展示工坊 public/live2d-gallery.html（鼠标/触屏实时眼神追踪 + ±30° 转头 + 自动眨眼呼吸 + 语音口型测试 + 原图/动态切换 + .iki 与原图下载），并在 review.html 新增入口卡片。",
       "methodOrSkill": "voidwalker-delivery-accuracy-gate · 全 9 张原图与 9 套 WebGL2 动态渲染均经 view_file 亲眼目视验收；零埋点改动、零触碰 #5970 锁定文件、保持 1080p 上限。",
       "verification": "Headless Chrome WebGL2 桌面（1360×920）与 iPhone（390×844）全 9 角色切换/转头/表情/张嘴实测 0 console error / 0 page error；IkiView Y-Up 居中构图与发间空洞二次修补均经 view_file 截图签收；npx tsc --noEmit 0 报错。"
+    },
+    {
+      "id": "VW-1028",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T01:10:00Z",
+      "status": "fixed_pending_qa",
+      "area": "backlog_release_and_hot_catalog",
+      "title": "CyberAlive 1.2.7 + City R7 总控积压清零发版：12/12 室内台面热更、2,009 件全波次 32 向图鉴、游戏内 9 人 MIT Live2D 与选角掌心光过渡",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/catalog-live.html",
+        "https://cyberalive.com/live2d-gallery.html",
+        "https://cyberalive.com/live/city/head.json",
+        "https://cyberalive.com/live/city/revisions/7.json",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/indoorDisplays.ts",
+        "src/games/voidwalker/world/decor/homeStock.ts",
+        "src/games/voidwalker/world/decor/homeEditor.ts",
+        "src/games/voidwalker/online/cityFeed.ts",
+        "src/games/voidwalker/online/hotCatalog.ts",
+        "src/games/voidwalker/online/hotCatalog.test.ts",
+        "src/games/voidwalker/online/Live2dHeroStage.tsx",
+        "src/games/voidwalker/online/selectionMotion.ts",
+        "src/games/voidwalker/online/selectionMotion.test.ts",
+        "src/games/voidwalker/online/barScene.ts",
+        "src/games/voidwalker/online/DayBar.tsx",
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "src/games/voidwalker/world/cityControls.css",
+        "scripts/city-cafe-r7.json",
+        "scripts/deploy_cyberalive.sh",
+        "public/catalog-live.html",
+        "public/live2d-gallery.html",
+        "public/review.html",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "[总控清积压统一发版 · 零删除 DELETIONS=0 · 零触碰 admin/ · 100% 兼容 1.2.6 客户端] 1) 全量自动门禁审计 12/29 积压的 174 条资产/武器分支（IHDR/CRC32/RGBA 解压/SHA-256/QA 报告）：172/172 资产包全 PASS（其余 2 条为代码分支），收割 1,585 件场景摆件（Wave 4–9 共 1,120 + V2 共 65 已在 CDN；Wave 10 共 256 + Wave 11 共 144 净增 15.7 MB）及 53 套新武器 424 把（CWPN 368 + POP-WPN 56 净增 6.52 MB），全部按 SHA-256 内容寻址懒加载上线并产出 /live/city/decor-catalog-v1.json、/live/city/weapon-catalog-v1.json 与 32 向交互图鉴页 /catalog-live.html。2) 发布 City R7 热更（live/city/revisions/7.json）：在严格遵守 1.2.6 的 <=12 槽位兼容预算下，从 R6 的 7 件扩充至 12/12 件已验 V2 室内台面摆件（新增 VW-V2-D1-01/D1-03/C4-01/D2-03/A2-02），并通过 city-release.mjs publish & check 校验；同步解除 homeStock.ts 的 8 件硬编码白名单。3) 发布 CyberAlive 1.2.7：将 VW-1027 9 人 MIT WebGL2 Live2D（带 stencil 模板缓冲防剪裁报错）按需懒加载进角色面板「立绘 L2D」页签与头像入口，首屏主包保持 16.08 kB 零膨胀；按 handLight.ts 冰蓝三色在 barScene.ts 补齐 TURN_SECONDS 选角道具掌心像素光显现过渡（静止/减动态零残留），解决 VW-ENTRY-UI-1229 最后一项选角视觉缺口。4) 同步对齐 origin/main 与 codex-city-live-main-1229（消除 105 提交主干分叉），不手改签名中继账本 dispatch-v1.json 以保护 Codex 校验链。",
+      "methodOrSkill": "voidwalker-delivery-accuracy-gate · 7 门禁全过 + 无头 Chromium 桌面(1280×800)/iPhone(390×844) 实测截图经 view_file 亲眼签收；零埋点改动、零触碰 #5970 与 admin/。",
+      "verification": "npx tsc --noEmit 0 报错；Vitest 9 套 66/66 PASS（含新增 hotCatalog.test.ts 与 propMaterializeWave 负对照）；city-release.mjs publish+check R7 PASS；check_cyberalive_shell.mjs 55 可达模块 PASS；Chromium 实测 City R7 生效、四页签单行无折行、Live2D WebGL2 stencil 0 报错、2,009 件图鉴零报错。"
     }
   ]
 }

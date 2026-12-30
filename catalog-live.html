@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <link rel="icon" href="data:," />
+  <title>CyberAlive · 实时热更资产与武器图鉴 (R7)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08121b;
+      --card: #10202e;
+      --border: #2c4a61;
+      --ink: #eef4f7;
+      --muted: #8fb0c7;
+      --accent: #3dd9b5;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 18, 27, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .bar {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #14373c;
+      color: var(--accent);
+      border: 1px solid #2b6e72;
+    }
+    .tabs, .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    button, select, input {
+      background: #132839;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font: inherit;
+    }
+    button { cursor: pointer; }
+    button.active {
+      background: #184e4a;
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    a.back {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 10px;
+      border: 1px solid #2b6e72;
+      border-radius: 8px;
+    }
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+      gap: 10px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, transform 0.12s ease;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .stage {
+      width: 100%;
+      height: 112px;
+      border-radius: 8px;
+      background: radial-gradient(circle at 50% 72%, #1d364a 0%, #0c1924 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    canvas.pixel {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .name {
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .pager {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    dialog {
+      background: #0d1c28;
+      color: var(--ink);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      width: min(460px, 92vw);
+      padding: 16px;
+    }
+    dialog::backdrop {
+      background: rgba(3, 8, 14, 0.72);
+    }
+    .viewer-stage {
+      width: 100%;
+      height: 240px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 50% 72%, #234057 0%, #0b1620 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    .viewer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kv {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 10px;
+    }
+    .kv code {
+      color: #c9eef2;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="title">
+        <span>CyberAlive 热更资产图鉴</span>
+        <span class="badge" id="revBadge">加载中…</span>
+      </div>
+      <div class="tabs">
+        <button id="tabDecor" class="active" type="button">场景与家具</button>
+        <button id="tabWeapons" type="button">赛博/近战/奇幻武器</button>
+        <a class="back" href="./live2d-gallery.html">9人 Live2D</a>
+        <a class="back" href="./">返回游戏</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="meta-row">
+      <div class="filters">
+        <select id="waveSelect" aria-label="波次筛选"><option value="">全部波次</option></select>
+        <select id="mountSelect" aria-label="摆放类型"><option value="">全部类型</option></select>
+        <input id="searchInput" type="search" placeholder="搜索编号/名称/类目…" />
+      </div>
+      <div id="countText">正在拉取 /live/city/ 实时清单…</div>
+    </div>
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <div class="pager">
+      <button id="prevBtn" type="button">上一页</button>
+      <span id="pageText">1 / 1</span>
+      <button id="nextBtn" type="button">下一页</button>
+    </div>
+  </main>
+
+  <dialog id="viewer">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <strong id="vTitle">资产预览</strong>
+      <button id="vClose" type="button">关闭</button>
+    </div>
+    <div class="viewer-stage">
+      <canvas id="vCanvas" class="pixel" width="220" height="220"></canvas>
+    </div>
+    <div class="viewer-controls">
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button id="vLeft" type="button">← 左转</button>
+        <button id="vSpin" type="button">自动 32 向</button>
+        <button id="vRight" type="button">右转 →</button>
+      </div>
+      <span id="vAngle" style="color:var(--accent);font-weight:600;">d04 · 45°</span>
+    </div>
+    <div class="kv" id="vMeta"></div>
+  </dialog>
+
+  <script type="module">
+    const PAGE_SIZE = 48;
+    const state = {
+      mode: 'decor',
+      decor: [],
+      weapons: [],
+      filtered: [],
+      page: 0,
+      wave: '',
+      mount: '',
+      q: '',
+    };
+    const imgCache = new Map();
+
+    const revBadge = document.getElementById('revBadge');
+    const countText = document.getElementById('countText');
+    const grid = document.getElementById('grid');
+    const waveSelect = document.getElementById('waveSelect');
+    const mountSelect = document.getElementById('mountSelect');
+    const searchInput = document.getElementById('searchInput');
+    const pageText = document.getElementById('pageText');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const tabDecor = document.getElementById('tabDecor');
+    const tabWeapons = document.getElementById('tabWeapons');
+    const viewer = document.getElementById('viewer');
+    const vTitle = document.getElementById('vTitle');
+    const vCanvas = document.getElementById('vCanvas');
+    const vAngle = document.getElementById('vAngle');
+    const vMeta = document.getElementById('vMeta');
+    const vSpin = document.getElementById('vSpin');
+
+    let activeItem = null;
+    let activeDir = 4;
+    let spinTimer = 0;
+
+    function loadImg(url) {
+      if (imgCache.has(url)) return imgCache.get(url);
+      const p = new Promise((resolve, reject) => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = url;
+      });
+      imgCache.set(url, p);
+      return p;
+    }
+
+    function drawFrame(canvas, img, cellW, cellH, dir, maxBox) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingEnabled = false;
+      const sx = (dir % 8) * cellW;
+      const sy = Math.floor(dir / 8) * cellH;
+      const scale = Math.max(1, Math.min(4, Math.floor(Math.min(maxBox / cellW, maxBox / cellH))));
+      const dw = cellW * scale;
+      const dh = cellH * scale;
+      ctx.drawImage(
+        img, sx, sy, cellW, cellH,
+        Math.round((canvas.width - dw) / 2),
+        Math.round((canvas.height - dh) / 2),
+        dw, dh,
+      );
+    }
+
+    function populateFilters() {
+      const list = state.mode === 'decor' ? state.decor : state.weapons;
+      const waves = [...new Set(list.map((x) => x.wave))].sort();
+      waveSelect.innerHTML = '<option value="">全部波次 (' + waves.length + ')</option>' +
+        waves.map((w) => `<option value="${w}">${w.toUpperCase()}</option>`).join('');
+      waveSelect.value = state.wave;
+
+      if (state.mode === 'decor') {
+        const mounts = [...new Set(list.map((x) => x.mount))].sort();
+        mountSelect.innerHTML = '<option value="">全部摆放</option>' +
+          mounts.map((m) => `<option value="${m}">${m}</option>`).join('');
+      } else {
+        mountSelect.innerHTML = '<option value="">全部稀有度</option>' +
+          [1, 2, 3, 4].map((t) => `<option value="${t}">T${t}</option>`).join('');
+      }
+      mountSelect.value = state.mount;
+    }
+
+    function applyFilter() {
+      const list = state.mode === 'decor' ? state.decor : state.weapons;
+      const q = state.q.trim().toLowerCase();
+      state.filtered = list.filter((it) => {
+        if (state.wave && it.wave !== state.wave) return false;
+        if (state.mount) {
+          if (state.mode === 'decor' && it.mount !== state.mount) return false;
+          if (state.mode === 'weapons' && String(it.tier) !== state.mount) return false;
+        }
+        if (q) {
+          const hay = `${it.id} ${it.name || ''} ${it.category || ''} ${it.pack || ''} ${it.archetype || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      state.page = 0;
+      renderGrid();
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const card = entry.target;
+        observer.unobserve(card);
+        const it = card.__item;
+        const cv = card.querySelector('canvas');
+        if (!it || !cv) continue;
+        loadImg(it.url).then((im) => {
+          drawFrame(cv, im, it.w, it.h, 4, 102);
+        }).catch(() => {});
+      }
+    }, { rootMargin: '180px' });
+
+    function renderGrid() {
+      const total = state.filtered.length;
+      const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      state.page = Math.min(state.page, pages - 1);
+      const start = state.page * PAGE_SIZE;
+      const slice = state.filtered.slice(start, start + PAGE_SIZE);
+      countText.textContent = `当前显示 ${slice.length} / ${total} 项（全库：${state.decor.length} 场景摆件 + ${state.weapons.length} 把 32 向武器）`;
+      pageText.textContent = `${state.page + 1} / ${pages}`;
+      prevBtn.disabled = state.page <= 0;
+      nextBtn.disabled = state.page >= pages - 1;
+
+      grid.replaceChildren();
+      for (const it of slice) {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.__item = it;
+        const stage = document.createElement('div');
+        stage.className = 'stage';
+        const cv = document.createElement('canvas');
+        cv.className = 'pixel';
+        cv.width = 128;
+        cv.height = 108;
+        stage.appendChild(cv);
+
+        const nm = document.createElement('div');
+        nm.className = 'name';
+        nm.textContent = it.name || it.id;
+
+        const sub = document.createElement('div');
+        sub.className = 'sub';
+        sub.innerHTML = `<span>${it.wave.toUpperCase()}</span><span>${state.mode === 'decor' ? it.mount : ('T' + it.tier + ' · ' + it.slot)}</span>`;
+
+        card.append(stage, nm, sub);
+        card.addEventListener('click', () => openViewer(it));
+        grid.appendChild(card);
+        observer.observe(card);
+      }
+    }
+
+    function renderViewer() {
+      if (!activeItem) return;
+      vAngle.textContent = `d${String(activeDir).padStart(2, '0')} · ${(activeDir * 11.25).toFixed(2)}°`;
+      loadImg(activeItem.url).then((im) => {
+        if (activeItem) drawFrame(vCanvas, im, activeItem.w, activeItem.h, activeDir, 200);
+      }).catch(() => {});
+    }
+
+    function openViewer(it) {
+      activeItem = it;
+      activeDir = 4;
+      vTitle.textContent = `${it.name || it.id} (${it.id})`;
+      const rows = [
+        ['波次', it.wave.toUpperCase()],
+        ['像素格', `${it.w} × ${it.h} px × 32 向`],
+        state.mode === 'decor'
+          ? ['真实尺度', `${it.wMm} × ${it.dMm} × ${it.hMm} mm (${it.mount})`]
+          : ['武器构型', `${it.archetype} · Tier ${it.tier} · ${it.pack}`],
+        ['SHA-256', `<code>${it.sha256}</code>`],
+        ['CDN 路径', `<code>${it.url}</code>`],
+      ];
+      vMeta.innerHTML = rows.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join('');
+      renderViewer();
+      if (!viewer.open) viewer.showModal();
+    }
+
+    function stopSpin() {
+      if (spinTimer) { clearInterval(spinTimer); spinTimer = 0; vSpin.classList.remove('active'); }
+    }
+
+    document.getElementById('vClose').onclick = () => { stopSpin(); viewer.close(); };
+    viewer.addEventListener('close', stopSpin);
+    document.getElementById('vLeft').onclick = () => { activeDir = (activeDir + 31) % 32; renderViewer(); };
+    document.getElementById('vRight').onclick = () => { activeDir = (activeDir + 1) % 32; renderViewer(); };
+    vSpin.onclick = () => {
+      if (spinTimer) { stopSpin(); return; }
+      vSpin.classList.add('active');
+      spinTimer = setInterval(() => { activeDir = (activeDir + 1) % 32; renderViewer(); }, 110);
+    };
+
+    tabDecor.onclick = () => {
+      state.mode = 'decor'; state.wave = ''; state.mount = '';
+      tabDecor.classList.add('active'); tabWeapons.classList.remove('active');
+      populateFilters(); applyFilter();
+    };
+    tabWeapons.onclick = () => {
+      state.mode = 'weapons'; state.wave = ''; state.mount = '';
+      tabWeapons.classList.add('active'); tabDecor.classList.remove('active');
+      populateFilters(); applyFilter();
+    };
+    waveSelect.onchange = () => { state.wave = waveSelect.value; applyFilter(); };
+    mountSelect.onchange = () => { state.mount = mountSelect.value; applyFilter(); };
+    searchInput.oninput = () => { state.q = searchInput.value; applyFilter(); };
+    prevBtn.onclick = () => { if (state.page > 0) { state.page--; renderGrid(); window.scrollTo(0, 0); } };
+    nextBtn.onclick = () => { state.page++; renderGrid(); window.scrollTo(0, 0); };
+
+    async function boot() {
+      const [headRes, decorRes, wpnRes] = await Promise.all([
+        fetch('./live/city/head.json', { cache: 'no-store' }),
+        fetch('./live/city/decor-catalog-v1.json'),
+        fetch('./live/city/weapon-catalog-v1.json'),
+      ]);
+      const head = await headRes.json();
+      const dJson = await decorRes.json();
+      const wJson = await wpnRes.json();
+      revBadge.textContent = `City R${head.revision} · ${dJson.totalItems + wJson.totalWeapons} 件在线`;
+      state.decor = dJson.items.map((r) => ({
+        id: r[0], family: r[1], name: r[2], wave: r[3], category: r[4], mount: r[5],
+        scope: r[6], wMm: r[7], dMm: r[8], hMm: r[9], w: r[10], h: r[11], ax: r[12], foot: r[13],
+        sha256: r[14], url: `${dJson.assetBase}${r[14].slice(0, 20)}.png`,
+      }));
+      state.weapons = wJson.items.map((r) => ({
+        id: r[0], wave: r[1], pack: r[2], slot: r[3], archetype: r[4], tier: r[5],
+        w: r[6], h: r[7], ax: r[8], ay: r[9], sha256: r[10],
+        url: `${wJson.assetBase}${r[10].slice(0, 20)}.png`,
+      }));
+      populateFilters();
+      applyFilter();
+    }
+
+    boot().catch((err) => {
+      revBadge.textContent = '加载失败';
+      countText.textContent = String(err);
+    });
+  </script>
+</body>
+</html>
