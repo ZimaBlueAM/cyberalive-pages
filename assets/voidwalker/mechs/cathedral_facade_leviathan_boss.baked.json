@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "cathedral_facade_leviathan_boss",
+  "code": "MECH-BELFRY-15",
+  "bakedPngFile": "cathedral_facade_leviathan_boss.baked.png",
+  "bakedPngBytes": 233468,
+  "sheetWidth": 1792,
+  "sheetHeight": 2312,
+  "dirCount": 32,
+  "dirsPerRow": 16,
+  "palette15": [
+    [
+      58,
+      56,
+      72
+    ],
+    [
+      64,
+      62,
+      78
+    ],
+    [
+      106,
+      104,
+      124
+    ],
+    [
+      154,
+      152,
+      174
+    ],
+    [
+      52,
+      96,
+      94
+    ],
+    [
+      84,
+      144,
+      138
+    ],
+    [
+      132,
+      196,
+      184
+    ],
+    [
+      134,
+      102,
+      62
+    ],
+    [
+      194,
+      150,
+      86
+    ],
+    [
+      244,
+      210,
+      134
+    ],
+    [
+      150,
+      144,
+      138
+    ],
+    [
+      204,
+      198,
+      188
+    ],
+    [
+      244,
+      238,
+      226
+    ],
+    [
+      112,
+      216,
+      246
+    ],
+    [
+      238,
+      250,
+      255
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 112,
+      "cellH": 112,
+      "pivotX": 56,
+      "pivotY": 74,
+      "intactY": 0,
+      "scrapY": -1
+    },
+    {
+      "partId": "belfry_spire",
+      "cellW": 104,
+      "cellH": 120,
+      "pivotX": 52,
+      "pivotY": 72,
+      "intactY": 224,
+      "scrapY": -1
+    },
+    {
+      "partId": "balcony_socket",
+      "cellW": 86,
+      "cellH": 78,
+      "pivotX": 43,
+      "pivotY": 50,
+      "intactY": 464,
+      "scrapY": -1,
+      "frontOverlayY": 620
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 48,
+      "cellH": 52,
+      "pivotX": 24,
+      "pivotY": 36,
+      "intactY": 1500,
+      "scrapY": -1
+    },
+    {
+      "partId": "upper_belfry",
+      "cellW": 104,
+      "cellH": 120,
+      "pivotX": 52,
+      "pivotY": 72,
+      "intactY": 776,
+      "scrapY": -1
+    },
+    {
+      "partId": "belfry_clock",
+      "cellW": 100,
+      "cellH": 120,
+      "pivotX": 50,
+      "pivotY": 72,
+      "intactY": 1016,
+      "scrapY": -1
+    },
+    {
+      "partId": "gable_crown",
+      "cellW": 100,
+      "cellH": 122,
+      "pivotX": 50,
+      "pivotY": 96,
+      "intactY": 1256,
+      "scrapY": -1
+    },
+    {
+      "partId": "pendulum_axe",
+      "cellW": 92,
+      "cellH": 90,
+      "pivotX": 46,
+      "pivotY": 52,
+      "intactY": 1604,
+      "scrapY": -1
+    },
+    {
+      "partId": "hook_ll",
+      "cellW": 84,
+      "cellH": 78,
+      "pivotX": 42,
+      "pivotY": 46,
+      "intactY": 1784,
+      "scrapY": -1
+    },
+    {
+      "partId": "hook_lr",
+      "cellW": 84,
+      "cellH": 78,
+      "pivotX": 42,
+      "pivotY": 46,
+      "intactY": 1940,
+      "scrapY": -1
+    },
+    {
+      "partId": "hook_ul",
+      "cellW": 84,
+      "cellH": 78,
+      "pivotX": 42,
+      "pivotY": 46,
+      "intactY": 1784,
+      "scrapY": -1
+    },
+    {
+      "partId": "hook_ur",
+      "cellW": 84,
+      "cellH": 78,
+      "pivotX": 42,
+      "pivotY": 46,
+      "intactY": 1940,
+      "scrapY": -1
+    },
+    {
+      "partId": "chime_l0",
+      "cellW": 58,
+      "cellH": 66,
+      "pivotX": 29,
+      "pivotY": 42,
+      "intactY": 2096,
+      "scrapY": -1
+    },
+    {
+      "partId": "chime_r0",
+      "cellW": 58,
+      "cellH": 66,
+      "pivotX": 29,
+      "pivotY": 42,
+      "intactY": 2096,
+      "scrapY": -1
+    },
+    {
+      "partId": "chime_l1",
+      "cellW": 58,
+      "cellH": 66,
+      "pivotX": 29,
+      "pivotY": 42,
+      "intactY": 2096,
+      "scrapY": -1
+    },
+    {
+      "partId": "chime_r1",
+      "cellW": 58,
+      "cellH": 66,
+      "pivotX": 29,
+      "pivotY": 42,
+      "intactY": 2096,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_fl_foot",
+      "cellW": 36,
+      "cellH": 42,
+      "pivotX": 18,
+      "pivotY": 30,
+      "intactY": 2228,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_ml_foot",
+      "cellW": 36,
+      "cellH": 42,
+      "pivotX": 18,
+      "pivotY": 30,
+      "intactY": 2228,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_rl_foot",
+      "cellW": 36,
+      "cellH": 42,
+      "pivotX": 18,
+      "pivotY": 30,
+      "intactY": 2228,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_fr_foot",
+      "cellW": 36,
+      "cellH": 42,
+      "pivotX": 18,
+      "pivotY": 30,
+      "intactY": 2228,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_mr_foot",
+      "cellW": 36,
+      "cellH": 42,
+      "pivotX": 18,
+      "pivotY": 30,
+      "intactY": 2228,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_rr_foot",
+      "cellW": 36,
+      "cellH": 42,
+      "pivotX": 18,
+      "pivotY": 30,
+      "intactY": 2228,
+      "scrapY": -1
+    }
+  ]
+}
