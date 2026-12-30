@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
-  "updatedAt": "2026-12-29T06:36:00Z",
+  "updatedAt": "2026-12-30T02:35:00Z",
   "repo": "ZimaBlueAM/dice-source",
   "branch": "feat/voidwalker-action-and-city-expansion",
   "liveUrl": "https://cyberalive.com/review.html",
@@ -2273,6 +2273,56 @@
       "details": "[总控清积压统一发版 · 零删除 DELETIONS=0 · 零触碰 admin/ · 100% 兼容 1.2.6 客户端] 1) 全量自动门禁审计 12/29 积压的 174 条资产/武器分支（IHDR/CRC32/RGBA 解压/SHA-256/QA 报告）：172/172 资产包全 PASS（其余 2 条为代码分支），收割 1,585 件场景摆件（Wave 4–9 共 1,120 + V2 共 65 已在 CDN；Wave 10 共 256 + Wave 11 共 144 净增 15.7 MB）及 53 套新武器 424 把（CWPN 368 + POP-WPN 56 净增 6.52 MB），全部按 SHA-256 内容寻址懒加载上线并产出 /live/city/decor-catalog-v1.json、/live/city/weapon-catalog-v1.json 与 32 向交互图鉴页 /catalog-live.html。2) 发布 City R7 热更（live/city/revisions/7.json）：在严格遵守 1.2.6 的 <=12 槽位兼容预算下，从 R6 的 7 件扩充至 12/12 件已验 V2 室内台面摆件（新增 VW-V2-D1-01/D1-03/C4-01/D2-03/A2-02），并通过 city-release.mjs publish & check 校验；同步解除 homeStock.ts 的 8 件硬编码白名单。3) 发布 CyberAlive 1.2.7：将 VW-1027 9 人 MIT WebGL2 Live2D（带 stencil 模板缓冲防剪裁报错）按需懒加载进角色面板「立绘 L2D」页签与头像入口，首屏主包保持 16.08 kB 零膨胀；按 handLight.ts 冰蓝三色在 barScene.ts 补齐 TURN_SECONDS 选角道具掌心像素光显现过渡（静止/减动态零残留），解决 VW-ENTRY-UI-1229 最后一项选角视觉缺口。4) 同步对齐 origin/main 与 codex-city-live-main-1229（消除 105 提交主干分叉），不手改签名中继账本 dispatch-v1.json 以保护 Codex 校验链。",
       "methodOrSkill": "voidwalker-delivery-accuracy-gate · 7 门禁全过 + 无头 Chromium 桌面(1280×800)/iPhone(390×844) 实测截图经 view_file 亲眼签收；零埋点改动、零触碰 #5970 与 admin/。",
       "verification": "npx tsc --noEmit 0 报错；Vitest 9 套 66/66 PASS（含新增 hotCatalog.test.ts 与 propMaterializeWave 负对照）；city-release.mjs publish+check R7 PASS；check_cyberalive_shell.mjs 55 可达模块 PASS；Chromium 实测 City R7 生效、四页签单行无折行、Live2D WebGL2 stencil 0 报错、2,009 件图鉴零报错。"
+    },
+    {
+      "id": "VW-1029",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T02:35:00Z",
+      "status": "fixed_pending_qa",
+      "area": "world_scatter_weapon_range_and_visual_fixes",
+      "title": "CyberAlive 1.2.8 正式上线：全球六城 102 处摆件热更 + 安福路真机测试场 & 1,585 件局内画笔 + 424 武器靶场 + 6 项实机视觉/卡死修复",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/weapon-range.html",
+        "https://cyberalive.com/live/city/world-scatter-v1.json",
+        "https://cyberalive.com/catalog-live.html",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "public/live/city/world-scatter-v1.json",
+        "public/weapon-range.html",
+        "public/catalog-live.html",
+        "public/review.html",
+        "public/assets/voidwalker/collab_review_board.json",
+        "scripts/build_world_scatter_v1.mjs",
+        "scripts/deploy_cyberalive.sh",
+        "src/games/voidwalker/world/decor/worldScatter.ts",
+        "src/games/voidwalker/world/decor/worldScatter.test.ts",
+        "src/games/voidwalker/world/decor/WorldBrushPanel.tsx",
+        "src/games/voidwalker/online/weaponRangeLogic.ts",
+        "src/games/voidwalker/online/weaponRangeLogic.test.ts",
+        "src/games/voidwalker/online/cityFeed.ts",
+        "src/games/voidwalker/online/DayBar.tsx",
+        "src/games/voidwalker/ArenaPwaShell.tsx",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/iso2to1WorldEngine.ts",
+        "src/games/voidwalker/engine/castShadow.ts",
+        "src/games/voidwalker/engine/castShadow.test.ts",
+        "src/games/voidwalker/petCompanion.ts",
+        "src/games/voidwalker/world/anfuWalkerSheet.ts",
+        "src/games/voidwalker/voxelPropEngine.ts",
+        "src/games/voidwalker/globalLifestyleProps.ts",
+        "src/games/voidwalker/agentSceneRuntime.ts",
+        "src/games/voidwalker/world/anfuMetroRoom.ts",
+        "src/games/voidwalker/world/anfuMetroRoom.test.ts",
+        "src/games/voidwalker/world/avenue/streetCab.ts",
+        "src/games/voidwalker/world/avenue/streetCab.test.ts",
+        "src/games/voidwalker/world/avenue/CabDock.tsx",
+        "docs/collab-reviews/antigravity-20261230-vw1029-cyberalive-128-world-scatter-weapon-range-and-6-fixes.md"
+      ],
+      "details": "[CyberAlive 1.2.8 · 零删除 DELETIONS=0 · 零触碰 admin/ · 兼容 City R7] 1) 固化用户长期政策「安福路以后都用来做真机测试，所有东西一边做一边上线进来，不够地方就扩容」：生成 /live/city/world-scatter-v1.json（34 KB，schema cyberalive.world-scatter/1，六城共 102 处已验 Wave 4–11 + V2 摆件，其中安福路 32 处、上海西区/静安寺/涩谷/表参道/二世谷各 14 处），按 2:1 精确物理深度插值且视口裁剪 LRU(48) 按需解码；局内新增 1,585 件摆件画笔 WorldBrushPanel（按波次/类型筛选、32 向旋转、点击地面或放到脚边、持久化与一键导出热更补丁 JSON），安福路顶栏居中（天气胶囊正下方零遮挡）挂出「摆件画笔 · 1585」与「424 武器靶场 ↗」。2) 上线 /weapon-range.html 424 把已验新武器（CWPN 368 + POP-WPN 56 全 32 向）× 全 9 位真 .vwa 主角实战靶场（枪械弹道/弹壳/近战弧光、3 木桩+移动靶机、实时 DPS 与掉落池 JSON 导出）。3) 彻底修复用户真机截图反馈的 6 项问题：冬季法国梧桐树冠由 4x4 粗挖孔改写为 1x1 锥形细枯枝+梧桐果球+细碎残叶簇；ActorShadow 新增 shadow_only/body_only 双通道将全部地面投影前置至树干/建筑立面之前绘制杜绝影子穿树干；安福路 2.7m 悬臂遮阳伞按 Z=108/109 拆为阴影/底座立柱/悬空伞盖三层并接入局部半透遮罩；地铁 B1 楼梯扶手改用投影地面线半平面判定消除切断脚踝；OSM 署名条移至右下避让位（right>=86px, bottom=4px）零遮挡头像与聊天气泡；等车离车太近卡死修复（上车/乘车期间主人柴犬移出障碍表、紧贴车门免绕路、boarding 支持取消上车按钮与 2.2s 自动脱离防死锁）。",
+      "methodOrSkill": "voidwalker-delivery-accuracy-gate · 全量 7 门禁签收 + 无头 Chromium 桌面/iPhone 实测与 2x 生产模块像素画板均经 view_file 亲眼目视验收；零埋点改动、零触碰 #5970 与 admin/、保持 1080p 上限与 16.08 kB 首屏主包。",
+      "verification": "npx tsc --noEmit 0 报错；Vitest 10 套件 83/83 PASS（含 globalLifestyleProps 1,152/1,152 Gate-0、worldScatter 10、weaponRangeLogic 7、streetCab 3、castShadow 7、anfuMetroRoom 18、iso2to1WorldEngine 7、anfuSidewalk 3、cityPacks 21、hotCatalog 2）；deploy_cyberalive.sh --build-only PASS（index-*.js 16.08 kB / 6.98 kB gzip，55 可达模块全过）；Chromium 桌面(1440x900/1280x800)与 iPhone(390x844) 全量截图经 view_file 签收 0 404 / 0 遮挡。"
     }
   ]
 }

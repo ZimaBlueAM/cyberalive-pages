@@ -1,0 +1,2960 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#081018" />
+  <link rel="icon" href="data:," />
+  <title>CyberAlive · 424 武器实战靶场 (32向 Firing &amp; Melee Range)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070e15;
+      --panel: #0e1a26;
+      --panel-2: #132333;
+      --card: #10202f;
+      --border: #243d52;
+      --border-hi: #3dd9b5;
+      --ink: #eef5fa;
+      --muted: #8eaac0;
+      --accent: #3dd9b5;
+      --cyan: #38bdf8;
+      --gold: #f59e0b;
+      --melee: #f43f5e;
+      --ranged: #38bdf8;
+      --danger: #fb7185;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 13px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Sticky Compact Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 14, 21, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    .hdr-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      box-shadow: 0 0 10px rgba(61, 217, 181, 0.6);
+      flex: 0 0 auto;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(61, 217, 181, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(61, 217, 181, 0.34);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .pill.warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-link {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .nav-link:hover {
+      border-color: var(--accent);
+      background: #173044;
+    }
+    .nav-link.primary {
+      color: var(--accent);
+      border-color: rgba(61, 217, 181, 0.45);
+    }
+
+    /* Error / Offline Banner */
+    .error-banner {
+      max-width: 1440px;
+      margin: 10px auto 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .error-banner.hidden { display: none; }
+
+    /* Main Workspace Grid */
+    .workspace {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 12px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .stage-col, .arsenal-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* Hero Roster Strip */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .hero-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+    .hero-chip {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 9px 4px 5px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      transition: border-color 0.12s ease, transform 0.12s ease, background 0.12s ease;
+    }
+    .hero-chip:hover {
+      border-color: rgba(255, 255, 255, 0.32);
+      transform: translateY(-1px);
+    }
+    .hero-chip.active {
+      background: #172e40;
+      border-color: var(--hero-accent, var(--accent));
+      box-shadow: 0 0 0 1px var(--hero-accent, var(--accent));
+    }
+    .hero-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      object-fit: cover;
+      object-position: center top;
+      background: #1a2d3d;
+      display: block;
+      flex: 0 0 auto;
+    }
+    .hero-avatar-fallback {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 11px;
+      background: #1b3144;
+      color: var(--ink);
+      flex: 0 0 auto;
+    }
+    .hero-chip-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+    }
+    .hero-chip-name { font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .hero-chip-id {
+      font-size: 10px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Playable Range Stage */
+    .range-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #081119;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    #rangeCanvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      cursor: crosshair;
+      background: #081119;
+    }
+    .canvas-hud-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .hud-tag {
+      background: rgba(7, 14, 21, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #d6ecf7;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Mobile / Touch On-Screen Controls overlaid neatly at bottom corners */
+    .touch-controls {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .stick-pad {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: rgba(10, 22, 33, 0.62);
+      border: 1.5px solid rgba(61, 217, 181, 0.42);
+      position: relative;
+      pointer-events: auto;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stick-pad::after {
+      content: "移动";
+      position: absolute;
+      bottom: 5px;
+      font-size: 9px;
+      color: rgba(142, 170, 192, 0.72);
+      pointer-events: none;
+    }
+    .stick-knob {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #7df5d9, #1b7f70);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      transform: translate(0px, 0px);
+      pointer-events: none;
+    }
+    .fire-pad {
+      pointer-events: auto;
+      touch-action: none;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 2px solid rgba(244, 63, 94, 0.85);
+      background: radial-gradient(circle at 35% 30%, rgba(244, 63, 94, 0.85), rgba(136, 19, 55, 0.82));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(244, 63, 94, 0.38);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+    }
+    .fire-pad:active, .fire-pad.firing {
+      transform: scale(0.94);
+      box-shadow: 0 0 22px rgba(251, 113, 133, 0.75);
+    }
+    .fire-pad small { font-size: 9px; opacity: 0.85; font-weight: 600; }
+
+    /* Controls & Telemetry Rows */
+    button, select, input {
+      background: var(--panel-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font: inherit;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    button:hover:not(:disabled) { border-color: var(--accent); background: #193146; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.active {
+      background: #164844;
+      border-color: var(--accent);
+      color: #eafffa;
+    }
+    button.star-active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--gold);
+      color: #fde68a;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Telemetry + Active Weapon Readout */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .stat-label { font-size: 10px; color: var(--muted); white-space: nowrap; }
+    .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stat-val.accent { color: var(--accent); }
+    .stat-val.gold { color: #fbbf24; }
+
+    .weapon-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .weapon-hud-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+    .weapon-preview-box {
+      width: 64px;
+      height: 54px;
+      border-radius: 9px;
+      background: radial-gradient(circle at 50% 62%, #1b3449 0%, #0a1620 75%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+    canvas.pixel {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .weapon-title {
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .weapon-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .tag.melee { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+    .tag.ranged { background: rgba(56, 189, 248, 0.18); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .tag.tier { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+
+    /* Shortlist Panel */
+    .shortlist-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .shortlist-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    /* Arsenal Filters + Weapon Grid */
+    .filter-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .filter-row.three {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .search-box {
+      width: 100%;
+    }
+    .class-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .arsenal-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .weapon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 2px;
+      scrollbar-width: thin;
+    }
+    .w-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, transform 0.1s ease, background 0.12s ease;
+      text-align: left;
+    }
+    .w-card:hover { border-color: rgba(61, 217, 181, 0.7); background: #14283b; }
+    .w-card.active {
+      border-color: var(--accent);
+      background: #163242;
+      box-shadow: inset 0 0 0 1px rgba(61, 217, 181, 0.45);
+    }
+    .w-stage {
+      height: 68px;
+      border-radius: 7px;
+      background: radial-gradient(circle at 50% 66%, #1c3549 0%, #0a1520 76%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .w-star {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 7px;
+      font-size: 13px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 16, 24, 0.78);
+      border: 1px solid var(--border);
+      color: #93a9bd;
+      z-index: 2;
+    }
+    .w-star.starred {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.7);
+      background: rgba(245, 158, 11, 0.2);
+    }
+    .w-id {
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+    .w-pack {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .w-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 1px;
+    }
+    .pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #0f2c2a;
+      border: 1px solid var(--accent);
+      color: #eafffa;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints (1440×900 desktop -> tablet -> 390×844 mobile) */
+    @media (max-width: 1040px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .weapon-grid {
+        grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+        max-height: 460px;
+      }
+    }
+    @media (max-width: 560px) {
+      header { padding: 7px 10px; }
+      .brand h1 { font-size: 14px; }
+      .nav-link { font-size: 11px; padding: 4px 8px; }
+      .workspace { padding: 8px 8px 24px; gap: 8px; }
+      .panel { padding: 8px; }
+      .telemetry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stat-val { font-size: 14px; }
+      .stick-pad { width: 64px; height: 64px; opacity: 0.86; }
+      .stick-knob { width: 26px; height: 26px; }
+      .fire-pad { width: 54px; height: 54px; font-size: 11px; opacity: 0.88; }
+      .canvas-hud-top { top: 5px; left: 5px; right: 5px; }
+      .hud-tag { font-size: 10px; padding: 3px 6px; }
+      .filter-row.three { grid-template-columns: 1fr 1fr; }
+      .weapon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>CyberAlive · 424 武器实战靶场</h1>
+        <span class="pill" id="revBadge">加载武器库…</span>
+      </div>
+      <nav class="nav-links" aria-label="页面导航">
+        <a class="nav-link primary" href="./">返回主城</a>
+        <a class="nav-link" href="./catalog-live.html">资产图鉴</a>
+        <a class="nav-link" href="./live2d-gallery.html">Live2D工坊</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="error-banner hidden" id="errorBanner" role="alert">
+    <span id="errorText">武器目录加载失败</span>
+    <button id="retryBtn" type="button">重试加载</button>
+  </div>
+
+  <main class="workspace">
+    <!-- Left / Primary Playable Firing & Melee Stage -->
+    <section class="stage-col">
+      <!-- 9 Playable Heroes Strip -->
+      <div class="panel">
+        <div class="hero-strip" id="heroStrip" role="tablist" aria-label="选择参战主角"></div>
+      </div>
+
+      <!-- Canvas2D Isometric 2:1 Firing & Melee Range -->
+      <div class="range-wrap" id="rangeWrap">
+        <canvas id="rangeCanvas" width="640" height="360"></canvas>
+        <div class="canvas-hud-top">
+          <div class="hud-tag" id="hudHeroWeapon">准备就绪 · WASD/摇杆移动 · 点击/空格开火</div>
+          <div class="hud-tag" id="hudDirTag">d00 · 0.0°</div>
+        </div>
+        <div class="touch-controls">
+          <div class="stick-pad" id="stickPad" aria-label="虚拟方向摇杆">
+            <div class="stick-knob" id="stickKnob"></div>
+          </div>
+          <button class="fire-pad" id="firePad" type="button" aria-label="开火或近战攻击">
+            <span id="firePadLabel">开火</span>
+            <small>SPACE</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- Range Action Controls -->
+      <div class="panel toolbar">
+        <div class="btn-group">
+          <button id="btnFireAction" type="button">开火 / 挥砍 (Space)</button>
+          <button id="btnAutoAim" class="active" type="button">自动锁定</button>
+          <button id="btnAutoFire" type="button">自动连发</button>
+          <button id="btnTurntable" type="button">32向旋转台</button>
+          <button id="btnDirPrev" type="button" title="逆时针转 11.25°">← d-1</button>
+          <button id="btnDirNext" type="button" title="顺时针转 11.25°">d+1 →</button>
+        </div>
+        <div class="btn-group">
+          <button id="btnScaleToggle" type="button">武器 1× 原尺</button>
+          <button id="btnAudioToggle" class="active" type="button">音效 开</button>
+          <button id="btnResetStats" type="button">重置统计</button>
+        </div>
+      </div>
+
+      <!-- Live Active Weapon Readout + Star Action -->
+      <div class="panel weapon-hud">
+        <div class="weapon-hud-left">
+          <div class="weapon-preview-box">
+            <canvas id="activeWeaponPreview" class="pixel" width="58" height="48"></canvas>
+          </div>
+          <div style="min-width:0;">
+            <div class="weapon-title">
+              <span id="wTitleText">等待加载 424 武器库…</span>
+              <span class="tag ranged" id="wClassTag">RANGED</span>
+              <span class="tag tier" id="wTierTag">T1</span>
+            </div>
+            <div class="weapon-sub" id="wSubText">请选择任意武器进行 32 向持握与实战打靶测试</div>
+          </div>
+        </div>
+        <button id="btnStarActive" type="button">☆ 加入主线掉落池</button>
+      </div>
+
+      <!-- Rolling DPS & Hit Telemetry -->
+      <div class="telemetry-grid">
+        <div class="stat-box">
+          <span class="stat-label">滚动 DPS (5s)</span>
+          <span class="stat-val accent" id="statDps">0.0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">总伤害</span>
+          <span class="stat-val" id="statTotalDmg">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">命中次数</span>
+          <span class="stat-val" id="statHits">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">暴击率</span>
+          <span class="stat-val gold" id="statCrit">0%</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">最高单击</span>
+          <span class="stat-val gold" id="statPeak">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right / Arsenal Browser + Loot-Pool Shortlist -->
+    <aside class="arsenal-col">
+      <!-- Loot-Pool Shortlist Exporter -->
+      <div class="panel shortlist-bar">
+        <div class="shortlist-title">
+          <span>★ 主线掉落池收藏</span>
+          <span class="pill warn" id="shortlistCountBadge">0 把</span>
+        </div>
+        <div class="btn-group">
+          <button id="btnOnlyStarred" type="button">仅看已选</button>
+          <button id="btnCopyShortlist" type="button">复制 JSON</button>
+          <button id="btnDownloadShortlist" type="button">下载 JSON</button>
+          <button id="btnClearShortlist" type="button">清空</button>
+        </div>
+      </div>
+
+      <!-- 424-Weapon Filter & Lazy Grid -->
+      <div class="panel filter-stack">
+        <input id="searchInput" class="search-box" type="search" placeholder="搜索武器 ID / 包名 / 构型 / 风格 (如 katana, rail, 蜂群)…" />
+        <div class="class-tabs" role="group" aria-label="近战或远程筛选">
+          <button id="clsAll" class="active" type="button">全部 (424)</button>
+          <button id="clsRanged" type="button">远程 RANGED</button>
+          <button id="clsMelee" type="button">近战 MELEE</button>
+        </div>
+        <div class="filter-row three">
+          <select id="waveSelect" aria-label="波次筛选">
+            <option value="">全部波次</option>
+          </select>
+          <select id="tierSelect" aria-label="稀有度阶数筛选">
+            <option value="">全部阶 (T1-T5)</option>
+            <option value="1">T1</option>
+            <option value="2">T2</option>
+            <option value="3">T3</option>
+            <option value="4">T4</option>
+            <option value="5">T5</option>
+          </select>
+          <select id="archSelect" aria-label="构型筛选">
+            <option value="">全部构型</option>
+          </select>
+        </div>
+        <div class="arsenal-meta">
+          <span id="arsenalCountText">加载中…</span>
+          <span id="arsenalWaveHint">点击卡片即刻换装测试</span>
+        </div>
+        <div class="weapon-grid" id="weaponGrid" aria-live="polite"></div>
+        <div class="pager">
+          <button id="prevPageBtn" type="button">上一页</button>
+          <span id="pageInfoText">1 / 1</span>
+          <button id="nextPageBtn" type="button">下一页</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    // =========================================================================
+    // 1. Verified Live Roster & Pure Combat Logic (1-to-1 with weaponRangeLogic.ts)
+    // =========================================================================
+    const HEROES = [
+      { id: 597, slug: '597_feisi',     code: 'FEISI',     name: '绯丝', accent: '#f43f5e' },
+      { id: 630, slug: '630_hupo',      code: 'HUPO',      name: '琥珀', accent: '#f59e0b' },
+      { id: 631, slug: '631_lanjing',   code: 'LANJING',   name: '岚镜', accent: '#94a3b8' },
+      { id: 632, slug: '632_leixi',     code: 'LEIXI',     name: '蕾希', accent: '#eab308' },
+      { id: 633, slug: '633_qingchuan', code: 'QINGCHUAN', name: '青川', accent: '#7dd3fc' },
+      { id: 634, slug: '634_xingpai',   code: 'XINGPAI',   name: '星拍', accent: '#bef264' },
+      { id: 636, slug: '636_modie',     code: 'MODIE',     name: '墨蝶', accent: '#ef4444' },
+      { id: 637, slug: '637_lvzhen',    code: 'LVZHEN',    name: '律振', accent: '#d6b98c' },
+      { id: 646, slug: '646_xuanji',    code: 'XUANJI',    name: '玄霁', accent: '#38bdf8' },
+    ];
+
+    const TWO_PI = Math.PI * 2;
+    const HASH64_RE = /^[0-9a-f]{64}$/;
+    const SAFE_ASSET_BASE_RE = /^\/assets\/[a-zA-Z0-9/_-]+\/$/;
+    const SHORTLIST_STORAGE_KEY = 'cyberalive.weapon-shortlist.v1';
+
+    const SUBSTYLE_SPECS = {
+      slash_fast:  { combatClass: 'melee',  labelZh: '迅影快斩',     baseDamage: 46,  fireRateHz: 3.1,  critChance: 0.24, critMultiplier: 1.85, rangePx: 98,  projectileSpeedPxPerSec: 0,    pelletCount: 1, spreadRad: 0,     arcRad: 1.65, recoilPx: 14, hitstopMs: 36, accentColor: '#3dd9b5' },
+      slash_heavy: { combatClass: 'melee',  labelZh: '重刃裂斩',     baseDamage: 92,  fireRateHz: 1.45, critChance: 0.20, critMultiplier: 2.0,  rangePx: 118, projectileSpeedPxPerSec: 0,    pelletCount: 1, spreadRad: 0,     arcRad: 2.05, recoilPx: 18, hitstopMs: 62, accentColor: '#f43f5e' },
+      polearm:     { combatClass: 'melee',  labelZh: '长柄横扫',     baseDamage: 74,  fireRateHz: 1.85, critChance: 0.18, critMultiplier: 1.9,  rangePx: 134, projectileSpeedPxPerSec: 0,    pelletCount: 1, spreadRad: 0,     arcRad: 1.45, recoilPx: 16, hitstopMs: 50, accentColor: '#38bdf8' },
+      crush:       { combatClass: 'melee',  labelZh: '震荡重击',     baseDamage: 82,  fireRateHz: 1.7,  critChance: 0.16, critMultiplier: 1.95, rangePx: 102, projectileSpeedPxPerSec: 0,    pelletCount: 1, spreadRad: 0,     arcRad: 1.85, recoilPx: 16, hitstopMs: 58, accentColor: '#f59e0b' },
+      gauntlet:    { combatClass: 'melee',  labelZh: '义体拳套',     baseDamage: 56,  fireRateHz: 2.8,  critChance: 0.22, critMultiplier: 1.85, rangePx: 86,  projectileSpeedPxPerSec: 0,    pelletCount: 1, spreadRad: 0,     arcRad: 1.35, recoilPx: 15, hitstopMs: 44, accentColor: '#fb923c' },
+      whip:        { combatClass: 'melee',  labelZh: '鞭索抽击',     baseDamage: 62,  fireRateHz: 2.2,  critChance: 0.22, critMultiplier: 1.9,  rangePx: 148, projectileSpeedPxPerSec: 0,    pelletCount: 1, spreadRad: 0,     arcRad: 1.2,  recoilPx: 12, hitstopMs: 42, accentColor: '#c084fc' },
+      pistol:      { combatClass: 'ranged', labelZh: '战术手枪',     baseDamage: 38,  fireRateHz: 4.0,  critChance: 0.20, critMultiplier: 1.85, rangePx: 420, projectileSpeedPxPerSec: 860,  pelletCount: 1, spreadRad: 0.05,  arcRad: 0,    recoilPx: 6,  hitstopMs: 0,  accentColor: '#fbbf24' },
+      akimbo:      { combatClass: 'ranged', labelZh: '双枪连射',     baseDamage: 28,  fireRateHz: 6.2,  critChance: 0.18, critMultiplier: 1.75, rangePx: 380, projectileSpeedPxPerSec: 820,  pelletCount: 2, spreadRad: 0.11,  arcRad: 0,    recoilPx: 5,  hitstopMs: 0,  accentColor: '#facc15' },
+      smg:         { combatClass: 'ranged', labelZh: '脉冲微冲',     baseDamage: 22,  fireRateHz: 8.5,  critChance: 0.14, critMultiplier: 1.7,  rangePx: 360, projectileSpeedPxPerSec: 840,  pelletCount: 1, spreadRad: 0.12,  arcRad: 0,    recoilPx: 4,  hitstopMs: 0,  accentColor: '#38bdf8' },
+      rifle:       { combatClass: 'ranged', labelZh: '精确步枪',     baseDamage: 68,  fireRateHz: 2.3,  critChance: 0.26, critMultiplier: 2.1,  rangePx: 540, projectileSpeedPxPerSec: 1120, pelletCount: 1, spreadRad: 0.02,  arcRad: 0,    recoilPx: 9,  hitstopMs: 0,  accentColor: '#93c5fd' },
+      shotgun:     { combatClass: 'ranged', labelZh: '霰弹齐射',     baseDamage: 24,  fireRateHz: 1.55, critChance: 0.14, critMultiplier: 1.75, rangePx: 290, projectileSpeedPxPerSec: 780,  pelletCount: 5, spreadRad: 0.34,  arcRad: 0,    recoilPx: 12, hitstopMs: 0,  accentColor: '#fb923c' },
+      minigun:     { combatClass: 'ranged', labelZh: '重机枪倾泻',   baseDamage: 19,  fireRateHz: 11.0, critChance: 0.12, critMultiplier: 1.65, rangePx: 440, projectileSpeedPxPerSec: 940,  pelletCount: 1, spreadRad: 0.14,  arcRad: 0,    recoilPx: 5,  hitstopMs: 0,  accentColor: '#fde047' },
+      railgun:     { combatClass: 'ranged', labelZh: '电磁轨道炮',   baseDamage: 115, fireRateHz: 1.25, critChance: 0.30, critMultiplier: 2.25, rangePx: 620, projectileSpeedPxPerSec: 1550, pelletCount: 1, spreadRad: 0.008, arcRad: 0,    recoilPx: 14, hitstopMs: 0,  accentColor: '#22d3ee' },
+      beam:        { combatClass: 'ranged', labelZh: '义体光束/法能', baseDamage: 54, fireRateHz: 2.9,  critChance: 0.20, critMultiplier: 1.85, rangePx: 460, projectileSpeedPxPerSec: 1300, pelletCount: 1, spreadRad: 0.03,  arcRad: 0,    recoilPx: 6,  hitstopMs: 0,  accentColor: '#a78bfa' },
+      flamer:      { combatClass: 'ranged', labelZh: '烈焰喷射',     baseDamage: 18,  fireRateHz: 8.0,  critChance: 0.10, critMultiplier: 1.6,  rangePx: 250, projectileSpeedPxPerSec: 460,  pelletCount: 3, spreadRad: 0.36,  arcRad: 0,    recoilPx: 3,  hitstopMs: 0,  accentColor: '#f97316' },
+      launcher:    { combatClass: 'ranged', labelZh: '重型火箭炮',   baseDamage: 124, fireRateHz: 1.05, critChance: 0.16, critMultiplier: 1.9,  rangePx: 520, projectileSpeedPxPerSec: 640,  pelletCount: 1, spreadRad: 0.04,  arcRad: 0,    recoilPx: 14, hitstopMs: 0,  accentColor: '#f43f5e' },
+      mortar:      { combatClass: 'ranged', labelZh: '曲射榴弹/灵灯', baseDamage: 108, fireRateHz: 1.2, critChance: 0.18, critMultiplier: 1.9,  rangePx: 480, projectileSpeedPxPerSec: 540,  pelletCount: 1, spreadRad: 0.06,  arcRad: 0,    recoilPx: 11, hitstopMs: 0,  accentColor: '#c084fc' },
+      bow:         { combatClass: 'ranged', labelZh: '赛博光弓',     baseDamage: 78,  fireRateHz: 1.9,  critChance: 0.28, critMultiplier: 2.15, rangePx: 520, projectileSpeedPxPerSec: 1040, pelletCount: 1, spreadRad: 0.015, arcRad: 0,    recoilPx: 7,  hitstopMs: 0,  accentColor: '#34d399' },
+      thrown:      { combatClass: 'ranged', labelZh: '旋刃飞轮',     baseDamage: 52,  fireRateHz: 2.9,  critChance: 0.24, critMultiplier: 1.9,  rangePx: 390, projectileSpeedPxPerSec: 740,  pelletCount: 1, spreadRad: 0.05,  arcRad: 0,    recoilPx: 5,  hitstopMs: 0,  accentColor: '#2dd4bf' },
+      drone:       { combatClass: 'ranged', labelZh: '战术蜂群无人机', baseDamage: 32, fireRateHz: 4.5, critChance: 0.18, critMultiplier: 1.8,  rangePx: 490, projectileSpeedPxPerSec: 720,  pelletCount: 2, spreadRad: 0.22,  arcRad: 0,    recoilPx: 3,  hitstopMs: 0,  accentColor: '#67e8f9' },
+    };
+    const TIER_MULT = { 1: 1.0, 2: 1.28, 3: 1.62, 4: 2.05, 5: 2.55 };
+
+    function normalizeDir32(dir) {
+      if (!Number.isFinite(dir)) return 0;
+      const r = Math.round(dir);
+      return ((r % 32) + 32) % 32;
+    }
+
+    function angleToDir32(angleRad) {
+      if (!Number.isFinite(angleRad)) return 0;
+      const raw = Math.round((-angleRad / TWO_PI) * 32);
+      return ((raw % 32) + 32) % 32;
+    }
+
+    function dir32ToAngleRad(dir32) {
+      const d = normalizeDir32(dir32);
+      let rad = -(d / 32) * TWO_PI;
+      while (rad <= -Math.PI) rad += TWO_PI;
+      while (rad > Math.PI) rad -= TWO_PI;
+      return rad === 0 ? 0 : rad;
+    }
+
+    function dir32ToHeroDir16(dir32) {
+      return Math.round((normalizeDir32(dir32) + 8) / 2) % 16;
+    }
+
+    function resolveSubStyle(archetype, pack, slot) {
+      const arch = String(archetype || '').toLowerCase();
+      const hay = `${String(pack || '').toLowerCase()} ${String(slot || '').toLowerCase()}`;
+      if (hay.includes('drone')) return 'drone';
+      if (hay.includes('chakram')) return 'thrown';
+      if (hay.includes('monowire') || hay.includes('flail') || hay.includes('whip')) return 'whip';
+      if (hay.includes('minigun')) return 'minigun';
+      if (hay.includes('flamer')) return 'flamer';
+      if (hay.includes('rail') || hay.includes('arc-rifle')) return 'railgun';
+      if (hay.includes('sonic') || hay.includes('wrist-pls') || hay.includes('grimoire') || hay.includes('mage-staff') || hay.includes('wandgun')) return 'beam';
+      if (hay.includes('bow')) return 'bow';
+      if (hay.includes('shotgun')) return 'shotgun';
+      if (hay.includes('smg')) return 'smg';
+      if (hay.includes('mortar') || hay.includes('grenade') || hay.includes('lantern')) return 'mortar';
+      if (hay.includes('launcher') || hay.includes('cannon')) return 'launcher';
+      if (hay.includes('akimbo') || hay.includes('dual-pistol')) return 'akimbo';
+      if (hay.includes('pistol')) return 'pistol';
+      if (hay.includes('rifle') || hay.includes('musket')) return 'rifle';
+      if (hay.includes('gauntlet') || hay.includes('gorilla')) return 'gauntlet';
+      if (hay.includes('halberd') || hay.includes('spear') || hay.includes('scythe') || hay.includes('umbrella')) return 'polearm';
+      if (hay.includes('hammer') || hay.includes('tonfa') || hay.includes('bat') || hay.includes('shield') || hay.includes('nunchaku')) return 'crush';
+      if (hay.includes('greatsword') || hay.includes('great-axe') || hay.includes('guitar-axe') || hay.includes('chainsaw')) return 'slash_heavy';
+      if (hay.includes('katana') || hay.includes('karambit') || hay.includes('mantis') || hay.includes('rapier') || hay.includes('wrist-saw') || hay.includes('claw') || hay.includes('hover-blade')) return 'slash_fast';
+      switch (arch) {
+        case 'melee_2h_guard': return 'slash_heavy';
+        case 'cyberware_gauntlet_pair': return 'gauntlet';
+        case 'cyberware_wrist_spool': return 'whip';
+        case 'dual_wield': return 'slash_fast';
+        case 'cyberware_forearm_mount': return 'beam';
+        case '2h_dual_akimbo': return 'akimbo';
+        case '2h_shotgun_pump': return 'shotgun';
+        case '2h_sniper_cheek_weld': return 'rifle';
+        case '2h_shoulder_mount': return 'launcher';
+        case '2h_sky_mortar': return 'mortar';
+        case '2h_top_tote_guide': return 'minigun';
+        default: return arch.includes('melee') ? 'slash_fast' : 'pistol';
+      }
+    }
+
+    function classifyWeaponCombat(w) {
+      const subStyle = resolveSubStyle(w.archetype, w.pack, w.slot);
+      const spec = SUBSTYLE_SPECS[subStyle];
+      const tierKey = Math.max(1, Math.min(5, Math.round(w.tier || 1)));
+      const mult = TIER_MULT[tierKey] || 1.0;
+      const pelletCount = (subStyle === 'thrown' && (w.archetype === '2h_dual_akimbo' || w.pack.includes('dual'))) ? 2 : spec.pelletCount;
+      return {
+        ...spec,
+        subStyle,
+        pelletCount,
+        baseDamage: Math.max(1, Math.round(spec.baseDamage * mult)),
+        critChance: Math.min(0.65, Number((spec.critChance + (tierKey - 1) * 0.025).toFixed(4))),
+        muzzleOffsetPx: Math.max(10, Math.round(Math.max(w.w, w.h) * 0.44)),
+      };
+    }
+
+    // =========================================================================
+    // 2. Pure-JS Lossless .vwa Binary Decoder (exact mirror of action-lab.html)
+    // =========================================================================
+    const VWA_MAGIC = 0x31415756;
+    const utf8Decoder = new TextDecoder();
+    const IS_LE = new Uint8Array(new Uint32Array([0x11223344]).buffer)[0] === 0x44;
+
+    function computeFnv1a32(data) {
+      let h = 0x811c9dc5;
+      for (let i = 0; i < data.length; i++) {
+        h ^= data[i];
+        h = Math.imul(h, 0x01000193);
+      }
+      return h >>> 0;
+    }
+
+    function decompressLzBlock(src, rawLen) {
+      const dst = new Uint8Array(rawLen);
+      let rp = 0, wp = 0;
+      const srcLen = src.length;
+      while (rp < srcLen && wp < rawLen) {
+        const token = src[rp++];
+        let litLen = token >> 4;
+        if (litLen === 15) {
+          let b = 255;
+          while (b === 255 && rp < srcLen) { b = src[rp++]; litLen += b; }
+        }
+        if (litLen > 0) {
+          dst.set(src.subarray(rp, rp + litLen), wp);
+          rp += litLen;
+          wp += litLen;
+        }
+        if (rp >= srcLen || wp >= rawLen) break;
+        const dist = src[rp++] | (src[rp++] << 8);
+        if (dist <= 0 || dist > wp) throw new Error(`VWA LZ dist=${dist}`);
+        let matchLen = (token & 0x0f) + 4;
+        if ((token & 0x0f) === 15) {
+          let b = 255;
+          while (b === 255 && rp < srcLen) { b = src[rp++]; matchLen += b; }
+        }
+        let ref = wp - dist;
+        for (let k = 0; k < matchLen && wp < rawLen; k++) dst[wp++] = dst[ref++];
+      }
+      if (wp !== rawLen) throw new Error(`VWA LZ len mismatch`);
+      return dst;
+    }
+
+    function buildMirrorColorLut(materialGroups) {
+      const lut = new Uint8Array(64);
+      const rampByColor = new Array(16);
+      for (let g = 0; g < materialGroups.length; g++) {
+        const ramp = materialGroups[g];
+        for (const c of [ramp.shadowIdx & 0x0f, ramp.midIdx & 0x0f, ramp.litIdx & 0x0f]) {
+          if (c >= 1 && c <= 15 && !rampByColor[c]) rampByColor[c] = ramp;
+        }
+      }
+      for (let p = 1; p < 64; p++) {
+        const c = p & 0x0f;
+        if (c === 0) continue;
+        const tier = (p >> 4) & 0x03;
+        const ramp = rampByColor[c];
+        if (!ramp || ramp.neutral || tier === 3) { lut[p] = c; continue; }
+        if (tier === 0) lut[p] = ramp.litIdx & 0x0f;
+        else if (tier === 2) lut[p] = ramp.shadowIdx & 0x0f;
+        else if (c === ramp.shadowIdx) lut[p] = ramp.litIdx & 0x0f;
+        else if (c === ramp.litIdx) lut[p] = ramp.shadowIdx & 0x0f;
+        else lut[p] = ramp.midIdx & 0x0f;
+      }
+      return lut;
+    }
+
+    function decodeVwaAtlas(bytes) {
+      const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      if (dv.getUint32(0, true) !== VWA_MAGIC) throw new Error('Bad VWA magic');
+      if (dv.getUint16(4, true) !== 1) throw new Error('Unsupported VWA version');
+      const flags = dv.getUint16(6, true);
+      const halfCircle = (flags & 1) !== 0;
+      const lzCompressed = (flags & 2) !== 0;
+      const cellW = dv.getUint16(8, true);
+      const cellH = dv.getUint16(10, true);
+      const pivotX = dv.getUint16(12, true);
+      const pivotY = dv.getUint16(14, true);
+      const fullDirCount = bytes[16];
+      const storedDirCount = bytes[17];
+      const clipCount = bytes[19];
+      const totalStoredFrames = dv.getUint32(20, true);
+      const rawPayloadLen = dv.getUint32(24, true);
+      const compPayloadLen = dv.getUint32(28, true);
+      const expectedChecksum = dv.getUint32(32, true);
+      const heroId = dv.getUint32(36, true);
+      const metaBytesLen = dv.getUint32(40, true);
+
+      let rp = 44;
+      const palette15 = [];
+      for (let i = 0; i < 15; i++) {
+        palette15.push([bytes[rp++], bytes[rp++], bytes[rp++]]);
+      }
+      const groupCount = bytes[rp++];
+      const materialGroups = [];
+      for (let g = 0; g < groupCount; g++) {
+        const shadowIdx = bytes[rp++], midIdx = bytes[rp++], litIdx = bytes[rp++], pm = bytes[rp++];
+        materialGroups.push({ shadowIdx, midIdx, litIdx, neutral: (pm & 0x80) !== 0 });
+      }
+      const clipByName = new Map();
+      for (let c = 0; c < clipCount; c++) {
+        const nl = bytes[rp++];
+        const name = utf8Decoder.decode(bytes.subarray(rp, rp + nl));
+        rp += nl;
+        const frameCount = dv.getUint16(rp, true); rp += 2;
+        const fps = bytes[rp++];
+        const cf = bytes[rp++];
+        const firstFrameIndex = dv.getUint32(rp, true); rp += 4;
+        clipByName.set(name, { name, frameCount, fps, loop: (cf & 1) !== 0, firstFrameIndex });
+      }
+      const frames = new Array(totalStoredFrames);
+      for (let i = 0; i < totalStoredFrames; i++) {
+        frames[i] = {
+          payloadOffset: dv.getUint32(rp, true),
+          payloadLen: dv.getUint16(rp + 4, true),
+          isXorDelta: (bytes[rp + 6] & 1) !== 0,
+          bboxX: dv.getUint16(rp + 8, true),
+          bboxY: dv.getUint16(rp + 10, true),
+          bboxW: dv.getUint16(rp + 12, true),
+          bboxH: dv.getUint16(rp + 14, true),
+        };
+        rp += 16;
+      }
+      const payloadSlice = bytes.subarray(44 + metaBytesLen, 44 + metaBytesLen + compPayloadLen);
+      const payload = lzCompressed ? decompressLzBlock(payloadSlice, rawPayloadLen) : payloadSlice.slice();
+      if (computeFnv1a32(payload) !== expectedChecksum) throw new Error(`VWA checksum mismatch #${heroId}`);
+
+      const mirrorLut = buildMirrorColorLut(materialGroups);
+      const pal32Normal = new Uint32Array(64);
+      const pal32Mirror = new Uint32Array(64);
+      const pack32 = (r, g, b, a) => IS_LE
+        ? ((a << 24) | (b << 16) | (g << 8) | r) >>> 0
+        : ((r << 24) | (g << 16) | (b << 8) | a) >>> 0;
+      for (let p = 1; p < 64; p++) {
+        const c = p & 0x0f;
+        if (c < 1 || c > 15) continue;
+        const rgb = palette15[c - 1];
+        pal32Normal[p] = pack32(rgb[0], rgb[1], rgb[2], 255);
+        const mc = mirrorLut[p] || c;
+        const mrgb = palette15[mc - 1] || rgb;
+        pal32Mirror[p] = pack32(mrgb[0], mrgb[1], mrgb[2], 255);
+      }
+      return {
+        heroId, cellW, cellH, pivotX, pivotY, fullDirCount, storedDirCount, halfCircle,
+        clipByName, frames, payload, pal32Normal, pal32Mirror,
+        scratch: new Uint8Array(cellW * cellH),
+        lastClip: -1, lastDir: -1, lastFrame: -1,
+      };
+    }
+
+    function decodeRle6RectInto(payload, offset, byteLen, dst, strideW, bx, by, bw, bh, xorMode) {
+      const total = bw * bh;
+      if (!total || !byteLen) return;
+      let rp = offset, end = offset + byteLen, outIdx = 0, curY = by, curX = bx;
+      const endX = bx + bw;
+      while (rp < end && outIdx < total) {
+        const b = payload[rp++];
+        const tag = b & 0xc0;
+        if (tag === 0x00) {
+          if (b !== 0) {
+            const p = curY * strideW + curX;
+            dst[p] = xorMode ? dst[p] ^ b : b;
+          } else if (!xorMode) {
+            dst[curY * strideW + curX] = 0;
+          }
+          outIdx++; curX++;
+          if (curX === endX) { curX = bx; curY++; }
+        } else if (tag === 0x40) {
+          let rem = (b & 0x3f) + 2;
+          if (outIdx + rem > total) rem = total - outIdx;
+          outIdx += rem;
+          if (xorMode) {
+            const adv = (curX - bx) + rem;
+            curY += Math.floor(adv / bw);
+            curX = bx + (adv % bw);
+          } else {
+            while (rem > 0) {
+              const n = Math.min(rem, endX - curX);
+              dst.fill(0, curY * strideW + curX, curY * strideW + curX + n);
+              rem -= n; curX += n;
+              if (curX === endX) { curX = bx; curY++; }
+            }
+          }
+        } else if (tag === 0x80) {
+          let rem = (b & 0x3f) + 2;
+          const sym = payload[rp++];
+          if (outIdx + rem > total) rem = total - outIdx;
+          outIdx += rem;
+          while (rem > 0) {
+            const n = Math.min(rem, endX - curX);
+            const p = curY * strideW + curX;
+            if (xorMode) { for (let k = 0; k < n; k++) dst[p + k] ^= sym; }
+            else dst.fill(sym, p, p + n);
+            rem -= n; curX += n;
+            if (curX === endX) { curX = bx; curY++; }
+          }
+        } else if (b !== 0xff) {
+          const lo = payload[rp++];
+          let rem = (((b & 0x3f) << 8) | lo) + 66;
+          if (outIdx + rem > total) rem = total - outIdx;
+          outIdx += rem;
+          if (xorMode) {
+            const adv = (curX - bx) + rem;
+            curY += Math.floor(adv / bw);
+            curX = bx + (adv % bw);
+          } else {
+            while (rem > 0) {
+              const n = Math.min(rem, endX - curX);
+              dst.fill(0, curY * strideW + curX, curY * strideW + curX + n);
+              rem -= n; curX += n;
+              if (curX === endX) { curX = bx; curY++; }
+            }
+          }
+        } else {
+          const sym = payload[rp++];
+          let rem = payload[rp++] | (payload[rp++] << 8);
+          if (outIdx + rem > total) rem = total - outIdx;
+          outIdx += rem;
+          while (rem > 0) {
+            const n = Math.min(rem, endX - curX);
+            const p = curY * strideW + curX;
+            if (xorMode) { if (sym !== 0) for (let k = 0; k < n; k++) dst[p + k] ^= sym; }
+            else dst.fill(sym, p, p + n);
+            rem -= n; curX += n;
+            if (curX === endX) { curX = bx; curY++; }
+          }
+        }
+      }
+    }
+
+    function decodeVwaFrameToCanvas(atlas, clipName, dirIdx, frameIdx, targetCanvas) {
+      const clip = atlas.clipByName.get(clipName) || atlas.clipByName.get('idle');
+      if (!clip) return false;
+      const fullN = atlas.fullDirCount;
+      const normDir = ((dirIdx % fullN) + fullN) % fullN;
+      const half = fullN >> 1;
+      const mirrored = atlas.halfCircle && normDir > half;
+      const storedDir = mirrored ? fullN - normDir : Math.min(normDir, atlas.storedDirCount - 1);
+      const f = ((frameIdx % clip.frameCount) + clip.frameCount) % clip.frameCount;
+      const trackBase = clip.firstFrameIndex + storedDir * clip.frameCount;
+      const scr = atlas.scratch;
+      const sameTrack = atlas.lastClip === clip.firstFrameIndex && atlas.lastDir === storedDir;
+      if (!(sameTrack && atlas.lastFrame === f)) {
+        let startF = f;
+        if (atlas.frames[trackBase + f].isXorDelta) {
+          if (sameTrack && atlas.lastFrame >= 0 && atlas.lastFrame < f) {
+            let k = f;
+            while (k > atlas.lastFrame && atlas.frames[trackBase + k].isXorDelta) k--;
+            startF = (!atlas.frames[trackBase + k].isXorDelta && k > atlas.lastFrame) ? k : atlas.lastFrame + 1;
+          } else {
+            let k = f;
+            while (k > 0 && atlas.frames[trackBase + k].isXorDelta) k--;
+            startF = k;
+          }
+        }
+        for (let i = startF; i <= f; i++) {
+          const fm = atlas.frames[trackBase + i];
+          if (!fm.isXorDelta) scr.fill(0);
+          if (fm.bboxW > 0 && fm.bboxH > 0) {
+            decodeRle6RectInto(atlas.payload, fm.payloadOffset, fm.payloadLen, scr, atlas.cellW, fm.bboxX, fm.bboxY, fm.bboxW, fm.bboxH, fm.isXorDelta);
+          }
+        }
+        atlas.lastClip = clip.firstFrameIndex;
+        atlas.lastDir = storedDir;
+        atlas.lastFrame = f;
+      }
+      if (targetCanvas.width !== atlas.cellW || targetCanvas.height !== atlas.cellH) {
+        targetCanvas.width = atlas.cellW;
+        targetCanvas.height = atlas.cellH;
+      }
+      const ctx = targetCanvas.getContext('2d');
+      const img = ctx.createImageData(atlas.cellW, atlas.cellH);
+      const out32 = new Uint32Array(img.data.buffer);
+      const pal32 = mirrored ? atlas.pal32Mirror : atlas.pal32Normal;
+      const w = atlas.cellW, h = atlas.cellH;
+      for (let y = 0; y < h; y++) {
+        const row = y * w;
+        for (let x = 0; x < w; x++) {
+          const p = scr[row + (mirrored ? (w - 1 - x) : x)];
+          out32[row + x] = p === 0 ? 0 : pal32[p];
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return true;
+    }
+
+    // =========================================================================
+    // 3. Zero-Sample Web Audio Foley Synthesizer (Lazy Init on First Gesture)
+    // =========================================================================
+    let audioCtx = null;
+    let audioEnabled = true;
+
+    function ensureAudio() {
+      if (!audioEnabled) return null;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    function playCombatSfx(profile, isCrit) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (profile.combatClass === 'melee') {
+        osc.type = profile.subStyle === 'crush' || profile.subStyle === 'gauntlet' ? 'triangle' : 'sawtooth';
+        const baseF = profile.subStyle === 'slash_heavy' ? 190 : 320;
+        osc.frequency.setValueAtTime(baseF * (isCrit ? 1.25 : 1), now);
+        osc.frequency.exponentialRampToValueAtTime(65, now + 0.11);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      } else if (profile.subStyle === 'railgun' || profile.subStyle === 'beam') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.14);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      } else {
+        osc.type = profile.subStyle === 'shotgun' || profile.subStyle === 'launcher' ? 'sawtooth' : 'square';
+        const startF = profile.subStyle === 'minigun' || profile.subStyle === 'smg' ? 460 : 280;
+        osc.frequency.setValueAtTime(startF, now);
+        osc.frequency.exponentialRampToValueAtTime(55, now + 0.08);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+    }
+
+    // =========================================================================
+    // 4. App State & Asset Caches
+    // =========================================================================
+    const PAGE_SIZE = 36;
+    const CANVAS_W = 640;
+    const CANVAS_H = 360;
+    const ARENA_MIN_X = 56;
+    const ARENA_MAX_X = 584;
+    const ARENA_MIN_Y = 128;
+    const ARENA_MAX_Y = 330;
+
+    const imgCache = new Map();
+    const vwaCache = new Map();
+    const heroScratchCanvas = document.createElement('canvas');
+
+    function loadShortlistStorage() {
+      try {
+        const raw = localStorage.getItem(SHORTLIST_STORAGE_KEY);
+        if (!raw) return new Set();
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? new Set(arr.map(String)) : new Set();
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveShortlistStorage(set) {
+      try {
+        localStorage.setItem(SHORTLIST_STORAGE_KEY, JSON.stringify([...set]));
+      } catch {}
+    }
+
+    const state = {
+      weapons: [],
+      filtered: [],
+      page: 0,
+      wave: '',
+      tier: '',
+      archetype: '',
+      combatClass: '',
+      onlyStarred: false,
+      query: '',
+      shortlist: loadShortlistStorage(),
+      selectedHero: HEROES[0],
+      selectedWeapon: null,
+      selectedProfile: null,
+
+      // Range gameplay state
+      heroX: 168,
+      heroY: 238,
+      heroVx: 0,
+      heroVy: 0,
+      aimAngle: 0,
+      aimDir32: 0,
+      pointerX: 390,
+      pointerY: 225,
+      pointerActive: false,
+      autoAim: true,
+      autoFire: false,
+      turntable: false,
+      turntableAccum: 0,
+      weaponScale: 1,
+      keys: new Set(),
+      stickX: 0,
+      stickY: 0,
+      fireHeld: false,
+      fireCooldownSec: 0,
+      hitstopSec: 0,
+      recoilOffset: 0,
+      swingTimerSec: 0,
+      swingDurationSec: 0.22,
+      swingSide: 1,
+      animTimeSec: 0,
+      shakeMag: 0,
+
+      // Entities & VFX
+      targets: [
+        { id: 'dummy_close', label: '近距格斗桩 3m', kind: 'dummy', x: 256, y: 242, baseX: 256, baseY: 242, radius: 18, height: 52, flash: 0, wobble: 0, hits: 0, color: '#3dd9b5' },
+        { id: 'dummy_mid',   label: '中距战术靶 8m', kind: 'dummy', x: 382, y: 198, baseX: 382, baseY: 198, radius: 18, height: 52, flash: 0, wobble: 0, hits: 0, color: '#38bdf8' },
+        { id: 'dummy_long',  label: '远距重甲靶 15m', kind: 'dummy', x: 516, y: 220, baseX: 516, baseY: 220, radius: 20, height: 56, flash: 0, wobble: 0, hits: 0, color: '#f59e0b' },
+        { id: 'drone_patrol', label: '巡航靶机',      kind: 'drone', x: 455, y: 152, baseX: 455, baseY: 152, radius: 16, height: 34, flash: 0, wobble: 0, hits: 0, color: '#c084fc', phase: 0 },
+      ],
+      lastPreviewDir: -1,
+      lastPreviewWeaponId: '',
+      projectiles: [],
+      beams: [],
+      slashes: [],
+      sparks: [],
+      shells: [],
+      floaters: [],
+      muzzleFlashes: [],
+      rings: [],
+      hitRecords: [],
+    };
+
+    // DOM References
+    const revBadge = document.getElementById('revBadge');
+    const errorBanner = document.getElementById('errorBanner');
+    const errorText = document.getElementById('errorText');
+    const retryBtn = document.getElementById('retryBtn');
+    const heroStrip = document.getElementById('heroStrip');
+    const rangeCanvas = document.getElementById('rangeCanvas');
+    const rangeCtx = rangeCanvas.getContext('2d');
+    const hudHeroWeapon = document.getElementById('hudHeroWeapon');
+    const hudDirTag = document.getElementById('hudDirTag');
+    const stickPad = document.getElementById('stickPad');
+    const stickKnob = document.getElementById('stickKnob');
+    const firePad = document.getElementById('firePad');
+    const firePadLabel = document.getElementById('firePadLabel');
+
+    const btnFireAction = document.getElementById('btnFireAction');
+    const btnAutoAim = document.getElementById('btnAutoAim');
+    const btnAutoFire = document.getElementById('btnAutoFire');
+    const btnTurntable = document.getElementById('btnTurntable');
+    const btnDirPrev = document.getElementById('btnDirPrev');
+    const btnDirNext = document.getElementById('btnDirNext');
+    const btnScaleToggle = document.getElementById('btnScaleToggle');
+    const btnAudioToggle = document.getElementById('btnAudioToggle');
+    const btnResetStats = document.getElementById('btnResetStats');
+
+    const activeWeaponPreview = document.getElementById('activeWeaponPreview');
+    const wTitleText = document.getElementById('wTitleText');
+    const wClassTag = document.getElementById('wClassTag');
+    const wTierTag = document.getElementById('wTierTag');
+    const wSubText = document.getElementById('wSubText');
+    const btnStarActive = document.getElementById('btnStarActive');
+
+    const statDps = document.getElementById('statDps');
+    const statTotalDmg = document.getElementById('statTotalDmg');
+    const statHits = document.getElementById('statHits');
+    const statCrit = document.getElementById('statCrit');
+    const statPeak = document.getElementById('statPeak');
+
+    const shortlistCountBadge = document.getElementById('shortlistCountBadge');
+    const btnOnlyStarred = document.getElementById('btnOnlyStarred');
+    const btnCopyShortlist = document.getElementById('btnCopyShortlist');
+    const btnDownloadShortlist = document.getElementById('btnDownloadShortlist');
+    const btnClearShortlist = document.getElementById('btnClearShortlist');
+
+    const searchInput = document.getElementById('searchInput');
+    const clsAll = document.getElementById('clsAll');
+    const clsRanged = document.getElementById('clsRanged');
+    const clsMelee = document.getElementById('clsMelee');
+    const waveSelect = document.getElementById('waveSelect');
+    const tierSelect = document.getElementById('tierSelect');
+    const archSelect = document.getElementById('archSelect');
+    const arsenalCountText = document.getElementById('arsenalCountText');
+    const weaponGrid = document.getElementById('weaponGrid');
+    const prevPageBtn = document.getElementById('prevPageBtn');
+    const nextPageBtn = document.getElementById('nextPageBtn');
+    const pageInfoText = document.getElementById('pageInfoText');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = 0;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function loadImg(url) {
+      if (imgCache.has(url)) return imgCache.get(url);
+      const p = new Promise((resolve, reject) => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => resolve(im);
+        im.onerror = () => reject(new Error(`Image load failed: ${url}`));
+        im.src = url;
+      });
+      imgCache.set(url, p);
+      return p;
+    }
+
+    async function loadHeroVwa(heroId) {
+      if (vwaCache.has(heroId)) return vwaCache.get(heroId);
+      const entry = { status: 'loading', atlas: null };
+      vwaCache.set(heroId, entry);
+      try {
+        const res = await fetch(`./assets/voidwalker/v2/town_${heroId}_v2.vwa`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const buf = await res.arrayBuffer();
+        entry.atlas = decodeVwaAtlas(new Uint8Array(buf));
+        entry.status = 'ready';
+      } catch {
+        entry.status = 'fallback';
+      }
+      return entry;
+    }
+
+    // =========================================================================
+    // 5. Hero Strip & Weapon Browser Rendering
+    // =========================================================================
+    function renderHeroStrip() {
+      heroStrip.replaceChildren();
+      for (const h of HEROES) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hero-chip' + (h.id === state.selectedHero.id ? ' active' : '');
+        btn.style.setProperty('--hero-accent', h.accent);
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(h.id === state.selectedHero.id));
+
+        const img = document.createElement('img');
+        img.className = 'hero-avatar';
+        img.alt = h.name;
+        img.loading = 'lazy';
+        img.src = `./assets/voidwalker/portraits/zzz_live2d/${h.slug}.webp`;
+        img.onerror = () => {
+          const fb = document.createElement('div');
+          fb.className = 'hero-avatar-fallback';
+          fb.style.border = `1px solid ${h.accent}`;
+          fb.textContent = String(h.id);
+          img.replaceWith(fb);
+        };
+
+        const meta = document.createElement('div');
+        meta.className = 'hero-chip-meta';
+        meta.innerHTML = `<span class="hero-chip-name">${h.name}</span><span class="hero-chip-id">#${h.id}</span>`;
+
+        btn.append(img, meta);
+        btn.addEventListener('click', () => selectHero(h));
+        heroStrip.appendChild(btn);
+      }
+    }
+
+    function selectHero(hero) {
+      state.selectedHero = hero;
+      renderHeroStrip();
+      loadHeroVwa(hero.id);
+      updateWeaponHud();
+    }
+
+    function drawWeaponCellToCanvas(canvas, img, w, dir32, maxBox) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingEnabled = false;
+      const d = normalizeDir32(dir32);
+      const sx = (d % 8) * w.w;
+      const sy = Math.floor(d / 8) * w.h;
+      const scale = Math.max(1, Math.min(3, Math.floor(Math.min(maxBox / w.w, maxBox / w.h))));
+      const dw = w.w * scale;
+      const dh = w.h * scale;
+      ctx.drawImage(
+        img, sx, sy, w.w, w.h,
+        Math.round((canvas.width - dw) / 2),
+        Math.round((canvas.height - dh) / 2),
+        dw, dh,
+      );
+    }
+
+    const cardObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const card = entry.target;
+        cardObserver.unobserve(card);
+        const w = card.__weapon;
+        const cv = card.querySelector('canvas');
+        if (!w || !cv) continue;
+        loadImg(w.url).then((im) => drawWeaponCellToCanvas(cv, im, w, 0, 62)).catch(() => {});
+      }
+    }, { rootMargin: '160px' });
+
+    function populateFilters() {
+      const waves = [...new Set(state.weapons.map((w) => w.wave))].sort();
+      waveSelect.innerHTML = `<option value="">全部波次 (${waves.length})</option>` +
+        waves.map((wv) => `<option value="${wv}">${wv.toUpperCase()}</option>`).join('');
+      waveSelect.value = state.wave;
+
+      const archs = [...new Set(state.weapons.map((w) => w.archetype))].sort();
+      archSelect.innerHTML = `<option value="">全部构型 (${archs.length})</option>` +
+        archs.map((a) => `<option value="${a}">${a}</option>`).join('');
+      archSelect.value = state.archetype;
+
+      let meleeCount = 0;
+      let rangedCount = 0;
+      for (const w of state.weapons) {
+        if (w.profile.combatClass === 'melee') meleeCount++;
+        else rangedCount++;
+      }
+      clsAll.textContent = `全部 (${state.weapons.length})`;
+      clsRanged.textContent = `远程 (${rangedCount})`;
+      clsMelee.textContent = `近战 (${meleeCount})`;
+    }
+
+    function applyFilters() {
+      const q = state.query.trim().toLowerCase();
+      state.filtered = state.weapons.filter((w) => {
+        if (state.wave && w.wave !== state.wave) return false;
+        if (state.tier && String(w.tier) !== state.tier) return false;
+        if (state.archetype && w.archetype !== state.archetype) return false;
+        if (state.combatClass && w.profile.combatClass !== state.combatClass) return false;
+        if (state.onlyStarred && !state.shortlist.has(w.id)) return false;
+        if (q) {
+          const hay = `${w.id} ${w.wave} ${w.pack} ${w.slot} ${w.archetype} t${w.tier} ${w.profile.combatClass} ${w.profile.subStyle} ${w.profile.labelZh}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      state.page = 0;
+      renderWeaponGrid();
+    }
+
+    function renderWeaponGrid() {
+      const total = state.filtered.length;
+      const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      state.page = Math.min(state.page, pages - 1);
+      const start = state.page * PAGE_SIZE;
+      const slice = state.filtered.slice(start, start + PAGE_SIZE);
+
+      arsenalCountText.textContent = `匹配 ${total} / ${state.weapons.length} 把武器`;
+      pageInfoText.textContent = `${state.page + 1} / ${pages}`;
+      prevPageBtn.disabled = state.page <= 0;
+      nextPageBtn.disabled = state.page >= pages - 1;
+
+      weaponGrid.replaceChildren();
+      if (slice.length === 0) {
+        const empty = document.createElement('div');
+        empty.style.cssText = 'grid-column:1/-1;padding:24px 8px;text-align:center;color:var(--muted);font-size:12px;';
+        empty.textContent = state.weapons.length === 0 ? '暂无武器数据' : '无匹配武器，请调整筛选条件';
+        weaponGrid.appendChild(empty);
+        return;
+      }
+
+      for (const w of slice) {
+        const card = document.createElement('div');
+        card.className = 'w-card' + (state.selectedWeapon?.id === w.id ? ' active' : '');
+        card.__weapon = w;
+        card.setAttribute('role', 'button');
+        card.tabIndex = 0;
+
+        const starred = state.shortlist.has(w.id);
+        const starBtn = document.createElement('button');
+        starBtn.type = 'button';
+        starBtn.className = 'w-star' + (starred ? ' starred' : '');
+        starBtn.title = starred ? '移出主线掉落池' : '加入主线掉落池';
+        starBtn.textContent = starred ? '★' : '☆';
+        starBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          toggleShortlist(w.id);
+        });
+
+        const stage = document.createElement('div');
+        stage.className = 'w-stage';
+        const cv = document.createElement('canvas');
+        cv.className = 'pixel';
+        cv.width = 92;
+        cv.height = 64;
+        stage.appendChild(cv);
+
+        const idEl = document.createElement('div');
+        idEl.className = 'w-id';
+        idEl.textContent = w.id;
+
+        const packEl = document.createElement('div');
+        packEl.className = 'w-pack';
+        packEl.textContent = `${w.pack} · ${w.profile.labelZh}`;
+
+        const badges = document.createElement('div');
+        badges.className = 'w-badges';
+        badges.innerHTML = `<span class="tag ${w.profile.combatClass}">${w.profile.combatClass === 'melee' ? '近战' : '远程'}</span><span class="tag tier">T${w.tier} · ${w.slot}</span>`;
+
+        card.append(starBtn, stage, idEl, packEl, badges);
+        card.addEventListener('click', () => equipWeapon(w));
+        card.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            equipWeapon(w);
+          }
+        });
+        weaponGrid.appendChild(card);
+        cardObserver.observe(card);
+      }
+    }
+
+    function equipWeapon(w) {
+      state.selectedWeapon = w;
+      state.selectedProfile = w.profile;
+      loadImg(w.url).then((im) => {
+        if (state.selectedWeapon?.id === w.id) {
+          drawWeaponCellToCanvas(activeWeaponPreview, im, w, state.aimDir32, 46);
+        }
+      }).catch(() => {});
+      updateWeaponHud();
+      // Highlight active card without resetting scroll position
+      for (const node of weaponGrid.children) {
+        if (node.__weapon) {
+          node.classList.toggle('active', node.__weapon.id === w.id);
+        }
+      }
+    }
+
+    function updateWeaponHud() {
+      const w = state.selectedWeapon;
+      const p = state.selectedProfile;
+      if (!w || !p) return;
+
+      wTitleText.textContent = `${w.id} (${w.pack})`;
+      wClassTag.textContent = p.combatClass === 'melee' ? `近战 · ${p.labelZh}` : `远程 · ${p.labelZh}`;
+      wClassTag.className = `tag ${p.combatClass}`;
+      wTierTag.textContent = `T${w.tier} · ${w.wave.toUpperCase()}`;
+      wSubText.textContent =
+        `构型 ${w.archetype} · 伤害 ${p.baseDamage}${p.pelletCount > 1 ? '×' + p.pelletCount : ''} · 攻速 ${p.fireRateHz}/s · 射程 ${p.rangePx}px · 格尺 ${w.w}×${w.h} (锚 ${w.ax},${w.ay})`;
+
+      const starred = state.shortlist.has(w.id);
+      btnStarActive.textContent = starred ? '★ 已加入主线掉落池' : '☆ 加入主线掉落池';
+      btnStarActive.classList.toggle('star-active', starred);
+      firePadLabel.textContent = p.combatClass === 'melee' ? '挥砍' : '开火';
+      btnFireAction.textContent = p.combatClass === 'melee' ? '近战挥砍 (Space)' : '开火射击 (Space)';
+      hudHeroWeapon.textContent = `#${state.selectedHero.id} ${state.selectedHero.name} · ${w.id} (${p.labelZh})`;
+    }
+
+    // =========================================================================
+    // 6. Shortlist Management & Export (`cyberalive.weapon-shortlist/1`)
+    // =========================================================================
+    function updateShortlistUi() {
+      shortlistCountBadge.textContent = `${state.shortlist.size} 把`;
+      btnOnlyStarred.classList.toggle('active', state.onlyStarred);
+      if (state.selectedWeapon) {
+        const starred = state.shortlist.has(state.selectedWeapon.id);
+        btnStarActive.textContent = starred ? '★ 已加入主线掉落池' : '☆ 加入主线掉落池';
+        btnStarActive.classList.toggle('star-active', starred);
+      }
+      for (const node of weaponGrid.children) {
+        if (!node.__weapon) continue;
+        const btn = node.querySelector('.w-star');
+        if (!btn) continue;
+        const starred = state.shortlist.has(node.__weapon.id);
+        btn.classList.toggle('starred', starred);
+        btn.textContent = starred ? '★' : '☆';
+      }
+    }
+
+    function toggleShortlist(id) {
+      if (state.shortlist.has(id)) {
+        state.shortlist.delete(id);
+        showToast(`已从主线掉落池移除 ${id}`);
+      } else {
+        state.shortlist.add(id);
+        showToast(`★ 已加入主线掉落池：${id}`);
+      }
+      saveShortlistStorage(state.shortlist);
+      updateShortlistUi();
+      if (state.onlyStarred) applyFilters();
+    }
+
+    function buildShortlistPayload() {
+      const selected = [];
+      for (const w of state.weapons) {
+        if (!state.shortlist.has(w.id)) continue;
+        selected.push({
+          id: w.id,
+          wave: w.wave,
+          pack: w.pack,
+          slot: w.slot,
+          archetype: w.archetype,
+          tier: w.tier,
+          combatClass: w.profile.combatClass,
+          subStyle: w.profile.subStyle,
+          sha256: w.sha256,
+          url: w.url,
+        });
+      }
+      return {
+        schema: 'cyberalive.weapon-shortlist/1',
+        exportedAt: new Date().toISOString(),
+        count: selected.length,
+        weapons: selected,
+      };
+    }
+
+    // =========================================================================
+    // 7. Playable Isometric 2:1 Combat Simulation & VFX Engine
+    // =========================================================================
+    function getHandAnchor() {
+      const angle = state.aimAngle;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      // Isometric oblique hand projection relative to hero ground feet (heroX, heroY)
+      const recoilShift = state.selectedProfile?.combatClass === 'melee'
+        ? state.recoilOffset
+        : -state.recoilOffset;
+      return {
+        x: state.heroX + cos * (11 + recoilShift) - sin * 4,
+        y: state.heroY - 46 + sin * (6 + recoilShift * 0.5),
+      };
+    }
+
+    function findAutoAimTarget() {
+      let best = null;
+      let bestDist = Infinity;
+      const preferClose = state.selectedProfile?.combatClass === 'melee';
+      for (const t of state.targets) {
+        const dx = t.x - state.heroX;
+        const dy = (t.y - 24) - (state.heroY - 44);
+        const dist = Math.hypot(dx, dy);
+        const score = preferClose ? dist : dist + (t.kind === 'drone' ? -15 : 0);
+        if (score < bestDist) {
+          bestDist = score;
+          best = t;
+        }
+      }
+      return best;
+    }
+
+    function registerHit(target, profile, impactX, impactY) {
+      const variance = 0.92 + Math.random() * 0.16;
+      const isCrit = Math.random() < profile.critChance;
+      const damage = Math.max(1, Math.round(profile.baseDamage * variance * (isCrit ? profile.critMultiplier : 1)));
+      const nowMs = performance.now();
+
+      state.hitRecords.push({ timestampMs: nowMs, damage, isCrit, targetId: target.id });
+      if (state.hitRecords.length > 5000) state.hitRecords.splice(0, 1000);
+
+      target.flash = isCrit ? 0.18 : 0.11;
+      target.wobble = (Math.random() < 0.5 ? -1 : 1) * (isCrit ? 8 : 5);
+      target.hits += 1;
+
+      if (isCrit) state.shakeMag = Math.max(state.shakeMag, 4.5);
+
+      state.floaters.push({
+        x: impactX + (Math.random() - 0.5) * 14,
+        y: impactY - 12,
+        vy: isCrit ? -68 : -48,
+        text: isCrit ? `CRIT ${damage}!` : String(damage),
+        color: isCrit ? '#fde047' : '#ffffff',
+        accent: isCrit ? '#f43f5e' : profile.accentColor,
+        isCrit,
+        life: 0,
+        maxLife: isCrit ? 0.95 : 0.72,
+      });
+
+      const sparkCount = isCrit ? 12 : 7;
+      for (let i = 0; i < sparkCount; i++) {
+        const a = Math.random() * TWO_PI;
+        const spd = 45 + Math.random() * 145;
+        state.sparks.push({
+          x: impactX,
+          y: impactY,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 25,
+          color: i % 2 === 0 ? '#ffffff' : (isCrit ? '#fde047' : profile.accentColor),
+          size: isCrit ? 3 : 2,
+          life: 0,
+          maxLife: 0.22 + Math.random() * 0.18,
+        });
+      }
+      return { damage, isCrit };
+    }
+
+    function performAttack() {
+      const w = state.selectedWeapon;
+      const p = state.selectedProfile;
+      if (!w || !p) return;
+
+      const hand = getHandAnchor();
+      const angle = state.aimAngle;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      const scale = state.weaponScale;
+      const muzzleDist = Math.min(48, p.muzzleOffsetPx * scale);
+      const mx = hand.x + cos * muzzleDist;
+      const my = hand.y + sin * muzzleDist * 0.78;
+
+      state.fireCooldownSec = 1 / p.fireRateHz;
+      state.recoilOffset = p.recoilPx * (p.combatClass === 'melee' ? 0.75 : 0.65);
+
+      if (p.combatClass === 'melee') {
+        state.swingDurationSec = Math.max(0.14, Math.min(0.28, 0.42 / p.fireRateHz));
+        state.swingTimerSec = state.swingDurationSec;
+        state.swingSide = -state.swingSide;
+
+        // Subtle step-in lunge along aim vector
+        state.heroX = Math.max(ARENA_MIN_X, Math.min(ARENA_MAX_X, state.heroX + cos * (p.recoilPx * 0.45)));
+        state.heroY = Math.max(ARENA_MIN_Y, Math.min(ARENA_MAX_Y, state.heroY + sin * (p.recoilPx * 0.28)));
+
+        state.slashes.push({
+          x: state.heroX + cos * 14,
+          y: state.heroY - 36 + sin * 8,
+          angle,
+          radius: p.rangePx,
+          arcRad: p.arcRad,
+          side: state.swingSide,
+          subStyle: p.subStyle,
+          color: p.accentColor,
+          life: 0,
+          maxLife: 0.22,
+        });
+
+        if (p.subStyle === 'crush' || p.subStyle === 'gauntlet') {
+          state.rings.push({
+            x: state.heroX + cos * (p.rangePx * 0.55),
+            y: state.heroY + sin * (p.rangePx * 0.32),
+            maxR: p.rangePx * 0.68,
+            color: p.accentColor,
+            life: 0,
+            maxLife: 0.26,
+          });
+        }
+
+        let anyHit = false;
+        let anyCrit = false;
+        for (const t of state.targets) {
+          const dx = t.x - state.heroX;
+          const dy = t.y - state.heroY;
+          const dist = Math.hypot(dx, dy);
+          if (dist > p.rangePx + t.radius) continue;
+          const targetAng = Math.atan2(dy, dx);
+          let diff = targetAng - angle;
+          while (diff > Math.PI) diff -= TWO_PI;
+          while (diff < -Math.PI) diff += TWO_PI;
+          if (Math.abs(diff) <= p.arcRad * 0.6 || dist < 44) {
+            const res = registerHit(t, p, t.x, t.y - t.height * 0.55);
+            anyHit = true;
+            if (res.isCrit) anyCrit = true;
+          }
+        }
+        if (anyHit) {
+          state.hitstopSec = p.hitstopMs / 1000;
+          state.shakeMag = Math.max(state.shakeMag, p.subStyle === 'slash_heavy' || p.subStyle === 'crush' ? 5.2 : 2.8);
+        }
+        playCombatSfx(p, anyCrit);
+        return;
+      }
+
+      // Ranged combat execution
+      state.muzzleFlashes.push({
+        x: mx,
+        y: my,
+        angle,
+        size: p.subStyle === 'shotgun' || p.subStyle === 'launcher' ? 14 : 9,
+        color: p.accentColor,
+        life: 0,
+        maxLife: 0.08,
+      });
+
+      // Brass casing particle for ballistic weapons
+      if (['pistol', 'akimbo', 'smg', 'rifle', 'shotgun', 'minigun'].includes(p.subStyle)) {
+        const perp = angle + Math.PI * 0.5;
+        state.shells.push({
+          x: hand.x,
+          y: hand.y,
+          vx: Math.cos(perp) * (35 + Math.random() * 28),
+          vy: -45 - Math.random() * 30,
+          floorY: state.heroY + 2,
+          life: 0,
+          maxLife: 0.65,
+        });
+      }
+
+      // Instant-hit raycast style for railgun & cyberware beam
+      if (p.subStyle === 'railgun' || p.subStyle === 'beam') {
+        const spread = (Math.random() - 0.5) * p.spreadRad;
+        const rayAng = angle + spread;
+        const rCos = Math.cos(rayAng);
+        const rSin = Math.sin(rayAng);
+        let endX = mx + rCos * p.rangePx;
+        let endY = my + rSin * p.rangePx;
+        let anyCrit = false;
+
+        // Check targets sorted by distance along ray
+        const hits = [];
+        for (const t of state.targets) {
+          const tx = t.x;
+          const ty = t.y - t.height * 0.5;
+          const vx = tx - mx;
+          const vy = ty - my;
+          const proj = vx * rCos + vy * rSin;
+          if (proj < 0 || proj > p.rangePx) continue;
+          const perpDist = Math.abs(vx * -rSin + vy * rCos);
+          if (perpDist <= t.radius + 10) {
+            hits.push({ t, proj, hx: mx + rCos * proj, hy: my + rSin * proj });
+          }
+        }
+        hits.sort((a, b) => a.proj - b.proj);
+        const hitSlice = p.subStyle === 'railgun' ? hits : hits.slice(0, 1);
+        for (const h of hitSlice) {
+          const res = registerHit(h.t, p, h.hx, h.hy);
+          if (res.isCrit) anyCrit = true;
+        }
+        if (p.subStyle === 'beam' && hitSlice.length > 0) {
+          endX = hitSlice[0].hx;
+          endY = hitSlice[0].hy;
+        }
+        state.beams.push({
+          x1: mx,
+          y1: my,
+          x2: endX,
+          y2: endY,
+          color: p.accentColor,
+          width: p.subStyle === 'railgun' ? 5 : 4,
+          isRail: p.subStyle === 'railgun',
+          life: 0,
+          maxLife: p.subStyle === 'railgun' ? 0.24 : 0.16,
+        });
+        state.shakeMag = Math.max(state.shakeMag, p.subStyle === 'railgun' ? 4.2 : 1.8);
+        playCombatSfx(p, anyCrit);
+        return;
+      }
+
+      // Projectile weapons (pistol, akimbo, smg, rifle, shotgun, minigun, flamer, launcher, mortar, bow, thrown, drone)
+      for (let i = 0; i < p.pelletCount; i++) {
+        const fan = p.pelletCount > 1
+          ? ((i / (p.pelletCount - 1)) - 0.5) * p.spreadRad + (Math.random() - 0.5) * (p.spreadRad * 0.25)
+          : (Math.random() - 0.5) * p.spreadRad;
+        const shotAng = angle + fan;
+        const lateral = p.pelletCount === 2 ? (i === 0 ? -5 : 5) : 0;
+        const px = mx - Math.sin(angle) * lateral;
+        const py = my + Math.cos(angle) * lateral;
+        const spd = p.projectileSpeedPxPerSec * (p.subStyle === 'flamer' ? (0.85 + Math.random() * 0.35) : 1);
+
+        state.projectiles.push({
+          x: px,
+          y: py,
+          prevX: px,
+          prevY: py,
+          vx: Math.cos(shotAng) * spd,
+          vy: Math.sin(shotAng) * spd,
+          traveled: 0,
+          maxRange: p.rangePx,
+          profile: p,
+          subStyle: p.subStyle,
+          color: p.accentColor,
+          spin: 0,
+          arcZ: 0,
+          vz: p.subStyle === 'mortar' ? 140 : (p.subStyle === 'launcher' ? 45 : 0),
+          homing: p.subStyle === 'drone',
+          splashR: (p.subStyle === 'launcher' || p.subStyle === 'mortar') ? 54 : 0,
+        });
+      }
+      state.shakeMag = Math.max(state.shakeMag, p.subStyle === 'shotgun' || p.subStyle === 'launcher' ? 3.5 : 1.1);
+      playCombatSfx(p, false);
+    }
+
+    function updateTelemetryUi(nowMs) {
+      const windowMs = 5000;
+      const cutoff = nowMs - windowMs;
+      let totalDmg = 0;
+      let critCount = 0;
+      let peak = 0;
+      let winDmg = 0;
+      let earliestWin = Infinity;
+      const hits = state.hitRecords;
+
+      for (let i = 0; i < hits.length; i++) {
+        const h = hits[i];
+        totalDmg += h.damage;
+        if (h.isCrit) critCount++;
+        if (h.damage > peak) peak = h.damage;
+        if (h.timestampMs >= cutoff && h.timestampMs <= nowMs) {
+          winDmg += h.damage;
+          if (h.timestampMs < earliestWin) earliestWin = h.timestampMs;
+        }
+      }
+      let dps = 0;
+      if (winDmg > 0 && Number.isFinite(earliestWin)) {
+        const spanSec = Math.max(1, Math.min(windowMs, nowMs - earliestWin) / 1000);
+        dps = winDmg / spanSec;
+      }
+
+      statDps.textContent = dps.toFixed(1);
+      statTotalDmg.textContent = totalDmg.toLocaleString();
+      statHits.textContent = String(hits.length);
+      statCrit.textContent = hits.length > 0 ? `${Math.round((critCount / hits.length) * 100)}%` : '0%';
+      statPeak.textContent = peak.toLocaleString();
+    }
+
+    // =========================================================================
+    // 8. Frame Simulation & Pixel-Art Canvas2D Renderer
+    // =========================================================================
+    function stepSimulation(dt, nowMs) {
+      if (state.hitstopSec > 0) {
+        state.hitstopSec = Math.max(0, state.hitstopSec - dt);
+        return;
+      }
+      state.animTimeSec += dt;
+      state.shakeMag = Math.max(0, state.shakeMag - dt * 22);
+      state.recoilOffset = Math.max(0, state.recoilOffset - dt * 52);
+      if (state.swingTimerSec > 0) state.swingTimerSec = Math.max(0, state.swingTimerSec - dt);
+      if (state.fireCooldownSec > 0) state.fireCooldownSec = Math.max(0, state.fireCooldownSec - dt);
+
+      // Hero movement (WASD / Arrows + mobile stick)
+      let mx = state.stickX;
+      let my = state.stickY;
+      if (state.keys.has('KeyA') || state.keys.has('ArrowLeft')) mx -= 1;
+      if (state.keys.has('KeyD') || state.keys.has('ArrowRight')) mx += 1;
+      if (state.keys.has('KeyW') || state.keys.has('ArrowUp')) my -= 1;
+      if (state.keys.has('KeyS') || state.keys.has('ArrowDown')) my += 1;
+      const mag = Math.hypot(mx, my);
+      const speed = state.keys.has('ShiftLeft') || state.keys.has('ShiftRight') ? 170 : 122;
+      if (mag > 0.08) {
+        const nx = mx / Math.max(1, mag);
+        const ny = my / Math.max(1, mag);
+        state.heroVx = nx * speed;
+        state.heroVy = ny * speed * 0.68; // 2:1 isometric depth foreshortening
+        state.heroX = Math.max(ARENA_MIN_X, Math.min(ARENA_MAX_X, state.heroX + state.heroVx * dt));
+        state.heroY = Math.max(ARENA_MIN_Y, Math.min(ARENA_MAX_Y, state.heroY + state.heroVy * dt));
+      } else {
+        state.heroVx = 0;
+        state.heroVy = 0;
+      }
+
+      // Patrol drone figure-8 movement
+      for (const t of state.targets) {
+        if (t.flash > 0) t.flash = Math.max(0, t.flash - dt);
+        t.wobble *= Math.pow(0.001, dt);
+        if (t.kind === 'drone') {
+          t.phase += dt * 1.15;
+          t.x = 445 + Math.cos(t.phase) * 112;
+          t.y = 158 + Math.sin(t.phase * 2) * 26;
+        }
+      }
+
+      // Aim direction resolution: Turntable -> Auto-Aim -> Mouse Reticle
+      if (state.turntable) {
+        state.turntableAccum += dt;
+        if (state.turntableAccum >= 0.095) {
+          state.turntableAccum = 0;
+          state.aimDir32 = (state.aimDir32 + 1) % 32;
+          state.aimAngle = dir32ToAngleRad(state.aimDir32);
+        }
+      } else if (state.autoAim && !state.pointerActive) {
+        const tgt = findAutoAimTarget();
+        if (tgt) {
+          state.aimAngle = Math.atan2((tgt.y - tgt.height * 0.45) - (state.heroY - 44), tgt.x - state.heroX);
+          state.aimDir32 = angleToDir32(state.aimAngle);
+        }
+      } else if (state.pointerActive) {
+        state.aimAngle = Math.atan2(state.pointerY - (state.heroY - 44), state.pointerX - state.heroX);
+        state.aimDir32 = angleToDir32(state.aimAngle);
+      }
+
+      hudDirTag.textContent = `d${String(state.aimDir32).padStart(2, '0')} · ${(state.aimDir32 * 11.25).toFixed(1)}°`;
+      if (state.selectedWeapon?.__loadedImg && (state.lastPreviewDir !== state.aimDir32 || state.lastPreviewWeaponId !== state.selectedWeapon.id)) {
+        state.lastPreviewDir = state.aimDir32;
+        state.lastPreviewWeaponId = state.selectedWeapon.id;
+        drawWeaponCellToCanvas(activeWeaponPreview, state.selectedWeapon.__loadedImg, state.selectedWeapon, state.aimDir32, 46);
+      }
+
+      // Firing
+      if ((state.fireHeld || state.autoFire || state.keys.has('Space')) && state.fireCooldownSec <= 0) {
+        performAttack();
+      }
+
+      // Update projectiles
+      for (let i = state.projectiles.length - 1; i >= 0; i--) {
+        const pr = state.projectiles[i];
+        pr.prevX = pr.x;
+        pr.prevY = pr.y;
+
+        if (pr.homing) {
+          const tgt = findAutoAimTarget();
+          if (tgt) {
+            const desired = Math.atan2((tgt.y - tgt.height * 0.5) - pr.y, tgt.x - pr.x);
+            const cur = Math.atan2(pr.vy, pr.vx);
+            let diff = desired - cur;
+            while (diff > Math.PI) diff -= TWO_PI;
+            while (diff < -Math.PI) diff += TWO_PI;
+            const spd = Math.hypot(pr.vx, pr.vy);
+            const nextAng = cur + Math.max(-5.5 * dt, Math.min(5.5 * dt, diff));
+            pr.vx = Math.cos(nextAng) * spd;
+            pr.vy = Math.sin(nextAng) * spd;
+          }
+        }
+
+        const stepX = pr.vx * dt;
+        const stepY = pr.vy * dt;
+        pr.x += stepX;
+        pr.y += stepY;
+        pr.traveled += Math.hypot(stepX, stepY);
+        pr.spin += dt * 22;
+        if (pr.vz !== 0 || pr.arcZ > 0) {
+          pr.arcZ = Math.max(0, pr.arcZ + pr.vz * dt);
+          pr.vz -= 360 * dt;
+        }
+
+        let exploded = false;
+        for (const t of state.targets) {
+          const ty = t.y - t.height * 0.5;
+          if (Math.hypot(pr.x - t.x, (pr.y - pr.arcZ * 0.35) - ty) <= t.radius + 7) {
+            if (pr.splashR > 0) {
+              state.rings.push({ x: pr.x, y: pr.y, maxR: pr.splashR, color: pr.color, life: 0, maxLife: 0.28 });
+              for (const st of state.targets) {
+                if (Math.hypot(st.x - pr.x, (st.y - st.height * 0.5) - pr.y) <= pr.splashR + st.radius) {
+                  registerHit(st, pr.profile, st.x, st.y - st.height * 0.5);
+                }
+              }
+              state.shakeMag = Math.max(state.shakeMag, 5.5);
+            } else {
+              registerHit(t, pr.profile, pr.x, pr.y);
+            }
+            exploded = true;
+            break;
+          }
+        }
+
+        if (exploded || pr.traveled >= pr.maxRange || pr.x < -20 || pr.x > CANVAS_W + 20 || pr.y < -20 || pr.y > CANVAS_H + 20) {
+          if (!exploded && pr.splashR > 0) {
+            state.rings.push({ x: pr.x, y: pr.y, maxR: pr.splashR, color: pr.color, life: 0, maxLife: 0.26 });
+          }
+          state.projectiles.splice(i, 1);
+        }
+      }
+
+      // Decay VFX arrays
+      const tickList = (arr, fn) => {
+        for (let i = arr.length - 1; i >= 0; i--) {
+          arr[i].life += dt;
+          if (fn) fn(arr[i]);
+          if (arr[i].life >= arr[i].maxLife) arr.splice(i, 1);
+        }
+      };
+      tickList(state.beams);
+      tickList(state.slashes);
+      tickList(state.muzzleFlashes);
+      tickList(state.rings);
+      tickList(state.sparks, (s) => { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 240 * dt; });
+      tickList(state.shells, (s) => {
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.vy += 320 * dt;
+        if (s.y > s.floorY) { s.y = s.floorY; s.vy *= -0.35; s.vx *= 0.6; }
+      });
+      tickList(state.floaters, (f) => { f.y += f.vy * dt; f.vy *= 0.94; });
+
+      updateTelemetryUi(nowMs);
+    }
+
+    function drawIsometricRangeBg(ctx) {
+      // Tactical obsidian gradient backdrop
+      const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
+      grad.addColorStop(0, '#071019');
+      grad.addColorStop(0.32, '#0c1b29');
+      grad.addColorStop(1, '#091520');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+      // Upper tactical backstop wall
+      ctx.fillStyle = '#0e2030';
+      ctx.fillRect(0, 0, CANVAS_W, 104);
+      ctx.fillStyle = '#183247';
+      ctx.fillRect(0, 98, CANVAS_W, 6);
+      ctx.fillStyle = '#3dd9b5';
+      ctx.fillRect(0, 103, CANVAS_W, 2);
+
+      // Backstop range lane banners (strictly non-overlapping across lanes)
+      ctx.font = 'bold 10px ui-monospace, monospace';
+      ctx.fillStyle = 'rgba(142, 170, 192, 0.58)';
+      ctx.fillText('SECTOR-09 // 32-DIR LAB', 14, 92);
+      ctx.fillStyle = 'rgba(61, 217, 181, 0.62)';
+      ctx.fillText('3m CLOSE', 236, 92);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.62)';
+      ctx.fillText('8m MID', 366, 92);
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.62)';
+      ctx.fillText('15m HEAVY', 494, 92);
+
+      // Crisp 2:1 isometric diamond floor grid (tile 64×32)
+      ctx.strokeStyle = 'rgba(61, 217, 181, 0.11)';
+      ctx.lineWidth = 1;
+      const tileW = 64;
+      const tileH = 32;
+      ctx.beginPath();
+      for (let gx = -6; gx <= 16; gx++) {
+        const x0 = gx * tileW;
+        ctx.moveTo(x0, 106);
+        ctx.lineTo(x0 + (CANVAS_H - 106) * 2, CANVAS_H);
+        ctx.moveTo(x0, 106);
+        ctx.lineTo(x0 - (CANVAS_H - 106) * 2, CANVAS_H);
+      }
+      ctx.stroke();
+
+      // Firing box hazard line
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.24)';
+      for (let y = 114; y < CANVAS_H - 10; y += 16) {
+        ctx.fillRect(216, y, 3, 9);
+      }
+      // Distance range bands
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+      ctx.beginPath();
+      ctx.moveTo(334, 106); ctx.lineTo(334, CANVAS_H);
+      ctx.moveTo(466, 106); ctx.lineTo(466, CANVAS_H);
+      ctx.stroke();
+    }
+
+    function drawTargetEntity(ctx, t) {
+      const tx = Math.round(t.x + t.wobble);
+      const ty = Math.round(t.y);
+      const flash = t.flash > 0;
+
+      // Ground isometric shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.44)';
+      ctx.beginPath();
+      ctx.ellipse(tx, ty + 2, t.radius + 2, Math.round((t.radius + 2) * 0.46), 0, 0, TWO_PI);
+      ctx.fill();
+
+      if (t.kind === 'drone') {
+        const hoverY = ty - 28 + Math.round(Math.sin(state.animTimeSec * 6) * 3);
+        // Thruster exhaust
+        ctx.fillStyle = flash ? '#ffffff' : '#38bdf8';
+        ctx.fillRect(tx - 10, hoverY + 8, 4, 4 + Math.round(Math.random() * 3));
+        ctx.fillRect(tx + 6, hoverY + 8, 4, 4 + Math.round(Math.random() * 3));
+        // Chassis
+        ctx.fillStyle = flash ? '#ffffff' : '#243a4d';
+        ctx.fillRect(tx - 15, hoverY - 7, 30, 14);
+        ctx.fillStyle = flash ? '#ffffff' : '#4a6b85';
+        ctx.fillRect(tx - 13, hoverY - 9, 26, 4);
+        // Rotor arms
+        ctx.fillStyle = flash ? '#ffffff' : '#94a3b8';
+        ctx.fillRect(tx - 21, hoverY - 5, 6, 3);
+        ctx.fillRect(tx + 15, hoverY - 5, 6, 3);
+        // Glowing purple/cyan optic core
+        ctx.fillStyle = flash ? '#fde047' : t.color;
+        ctx.fillRect(tx - 5, hoverY - 3, 10, 6);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(tx - 2, hoverY - 1, 4, 2);
+      } else {
+        // Armored pixel training dummy
+        const baseC = flash ? '#ffffff' : '#263b4d';
+        const plateC = flash ? '#ffffff' : '#415f78';
+        const trimC = flash ? '#fde047' : t.color;
+        // Stand pole & base
+        ctx.fillStyle = flash ? '#ffffff' : '#1b2c3b';
+        ctx.fillRect(tx - 12, ty - 5, 24, 6);
+        ctx.fillRect(tx - 3, ty - 22, 6, 18);
+        // Armored torso
+        ctx.fillStyle = baseC;
+        ctx.fillRect(tx - 13, ty - 42, 26, 24);
+        ctx.fillStyle = plateC;
+        ctx.fillRect(tx - 11, ty - 40, 22, 18);
+        // Bullseye core
+        ctx.fillStyle = trimC;
+        ctx.fillRect(tx - 6, ty - 36, 12, 10);
+        ctx.fillStyle = '#09141f';
+        ctx.fillRect(tx - 4, ty - 34, 8, 6);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(tx - 2, ty - 32, 4, 2);
+        // Head sensor dome
+        ctx.fillStyle = baseC;
+        ctx.fillRect(tx - 8, ty - 54, 16, 11);
+        ctx.fillStyle = trimC;
+        ctx.fillRect(tx - 5, ty - 50, 10, 3);
+      }
+
+      // Label tag
+      ctx.font = 'bold 9px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(220, 240, 250, 0.8)';
+      ctx.fillText(t.label, tx, ty + 14);
+      ctx.textAlign = 'start';
+    }
+
+    function drawFallbackHero(ctx, hx, hy, accent) {
+      // Crisp pixel-art tactical operative fallback while VWA loads or if offline
+      ctx.fillStyle = '#1b2938';
+      ctx.fillRect(hx - 10, hy - 34, 8, 32);
+      ctx.fillRect(hx + 2, hy - 34, 8, 32);
+      ctx.fillStyle = '#2b3f54';
+      ctx.fillRect(hx - 13, hy - 66, 26, 34);
+      ctx.fillStyle = accent;
+      ctx.fillRect(hx - 11, hy - 62, 22, 6);
+      ctx.fillStyle = '#f2d0bd';
+      ctx.fillRect(hx - 8, hy - 82, 16, 16);
+      ctx.fillStyle = '#182230';
+      ctx.fillRect(hx - 9, hy - 86, 18, 8);
+    }
+
+    function drawHeroAndWeapon(ctx) {
+      const hx = Math.round(state.heroX);
+      const hy = Math.round(state.heroY);
+      const moving = Math.hypot(state.heroVx, state.heroVy) > 5;
+      const running = Math.hypot(state.heroVx, state.heroVy) > 135;
+
+      // Ground isometric contact shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+      ctx.beginPath();
+      ctx.ellipse(hx, hy + 2, 20, 9, 0, 0, TWO_PI);
+      ctx.fill();
+
+      // Subtle melee reach preview ring when equipping a melee weapon
+      if (state.selectedProfile?.combatClass === 'melee') {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.24)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.ellipse(hx, hy, state.selectedProfile.rangePx, state.selectedProfile.rangePx * 0.52, 0, 0, TWO_PI);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const heroDir16 = dir32ToHeroDir16(state.aimDir32);
+      const vwaEntry = vwaCache.get(state.selectedHero.id);
+
+      const drawHeroBody = () => {
+        if (vwaEntry && vwaEntry.status === 'ready' && vwaEntry.atlas) {
+          const atlas = vwaEntry.atlas;
+          const clipName = running ? 'run' : (moving ? 'walk' : 'idle');
+          const clip = atlas.clipByName.get(clipName) || atlas.clipByName.get('idle');
+          const fps = clip ? clip.fps : 6;
+          const frameIdx = Math.floor(state.animTimeSec * fps);
+          if (decodeVwaFrameToCanvas(atlas, clipName, heroDir16, frameIdx, heroScratchCanvas)) {
+            ctx.drawImage(
+              heroScratchCanvas,
+              Math.round(hx - atlas.pivotX),
+              Math.round(hy - atlas.pivotY),
+            );
+            return;
+          }
+        }
+        drawFallbackHero(ctx, hx, hy, state.selectedHero.accent);
+      };
+
+      const drawEquippedWeapon = () => {
+        const w = state.selectedWeapon;
+        if (!w) return;
+        const pImg = imgCache.get(w.url);
+        if (!pImg) return;
+        // Draw synchronously once resolved (cached on weapon object)
+        const im = w.__loadedImg;
+        if (!im) {
+          pImg.then((loaded) => { w.__loadedImg = loaded; }).catch(() => {});
+          return;
+        }
+        let drawDir = state.aimDir32;
+        if (state.swingTimerSec > 0 && state.selectedProfile?.combatClass === 'melee') {
+          const t = 1 - state.swingTimerSec / state.swingDurationSec;
+          const swingDelta = Math.round(((t - 0.5) * 6) * state.swingSide);
+          drawDir = normalizeDir32(state.aimDir32 + swingDelta);
+        }
+        const hand = getHandAnchor();
+        const sx = (drawDir % 8) * w.w;
+        const sy = Math.floor(drawDir / 8) * w.h;
+        const sc = state.weaponScale;
+        ctx.drawImage(
+          im,
+          sx, sy, w.w, w.h,
+          Math.round(hand.x - w.ax * sc),
+          Math.round(hand.y - w.ay * sc),
+          Math.round(w.w * sc),
+          Math.round(w.h * sc),
+        );
+      };
+
+      // Depth ordering: weapon behind torso only when facing straight North (d06..d10)
+      const weaponBehind = state.aimDir32 >= 6 && state.aimDir32 <= 10;
+      if (weaponBehind) {
+        drawEquippedWeapon();
+        drawHeroBody();
+      } else {
+        drawHeroBody();
+        drawEquippedWeapon();
+      }
+    }
+
+    function renderFrame() {
+      const ctx = rangeCtx;
+      ctx.imageSmoothingEnabled = false;
+      ctx.save();
+      if (state.shakeMag > 0.2) {
+        ctx.translate(
+          Math.round((Math.random() - 0.5) * state.shakeMag * 2),
+          Math.round((Math.random() - 0.5) * state.shakeMag * 2),
+        );
+      }
+
+      drawIsometricRangeBg(ctx);
+
+      // Ground shockwave rings
+      for (const r of state.rings) {
+        const u = r.life / r.maxLife;
+        const rad = 8 + (r.maxR - 8) * u;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, 1 - u);
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(Math.round(r.x), Math.round(r.y), rad, rad * 0.5, 0, 0, TWO_PI);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Subtle aim sightline to reticle / locked target
+      const hand = getHandAnchor();
+      const aimLen = state.selectedProfile?.combatClass === 'melee'
+        ? state.selectedProfile.rangePx
+        : 220;
+      const aimEndX = hand.x + Math.cos(state.aimAngle) * aimLen;
+      const aimEndY = hand.y + Math.sin(state.aimAngle) * aimLen;
+      ctx.save();
+      ctx.strokeStyle = state.selectedProfile?.combatClass === 'melee'
+        ? 'rgba(244, 63, 94, 0.26)'
+        : 'rgba(61, 217, 181, 0.22)';
+      ctx.setLineDash([4, 5]);
+      ctx.beginPath();
+      ctx.moveTo(Math.round(hand.x), Math.round(hand.y));
+      ctx.lineTo(Math.round(aimEndX), Math.round(aimEndY));
+      ctx.stroke();
+      ctx.restore();
+
+      // Depth-sorted entities (Hero + 4 Targets by ground Y)
+      const actors = [
+        { y: state.heroY, draw: () => drawHeroAndWeapon(ctx) },
+        ...state.targets.map((t) => ({ y: t.y, draw: () => drawTargetEntity(ctx, t) })),
+      ];
+      actors.sort((a, b) => a.y - b.y);
+      for (const a of actors) a.draw();
+
+      // Brass shell casings
+      ctx.fillStyle = '#fbbf24';
+      for (const sh of state.shells) {
+        ctx.fillRect(Math.round(sh.x), Math.round(sh.y), 2, 2);
+      }
+
+      // Melee crescent slash arcs & whip filaments
+      for (const sl of state.slashes) {
+        const u = sl.life / sl.maxLife;
+        const alpha = Math.max(0, 1 - u);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        if (sl.subStyle === 'whip') {
+          const tipX = sl.x + Math.cos(sl.angle) * sl.radius;
+          const tipY = sl.y + Math.sin(sl.angle) * sl.radius * 0.72;
+          const ctrlX = (sl.x + tipX) * 0.5 - Math.sin(sl.angle) * 26 * sl.side * (1 - u);
+          const ctrlY = (sl.y + tipY) * 0.5 + Math.cos(sl.angle) * 20 * sl.side * (1 - u);
+          ctx.strokeStyle = sl.color;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(sl.x, sl.y);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+          ctx.stroke();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        } else {
+          const startA = sl.angle - sl.arcRad * 0.5;
+          const endA = sl.angle + sl.arcRad * 0.5;
+          ctx.strokeStyle = sl.color;
+          ctx.lineWidth = Math.max(2, (1 - u) * 11);
+          ctx.beginPath();
+          ctx.arc(Math.round(sl.x), Math.round(sl.y), sl.radius * (0.74 + u * 0.22), startA, endA);
+          ctx.stroke();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = Math.max(1, (1 - u) * 3.5);
+          ctx.beginPath();
+          ctx.arc(Math.round(sl.x), Math.round(sl.y), sl.radius * (0.79 + u * 0.22), startA + 0.12, endA - 0.12);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Beams & Railgun traces
+      for (const bm of state.beams) {
+        const u = bm.life / bm.maxLife;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, 1 - u);
+        ctx.strokeStyle = bm.color;
+        ctx.lineWidth = bm.width * (1.2 - u * 0.6);
+        ctx.beginPath();
+        ctx.moveTo(bm.x1, bm.y1);
+        ctx.lineTo(bm.x2, bm.y2);
+        ctx.stroke();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(1, bm.width * 0.35);
+        ctx.stroke();
+        if (bm.isRail) {
+          for (let k = 1; k <= 4; k++) {
+            const frac = k / 5;
+            const rx = bm.x1 + (bm.x2 - bm.x1) * frac;
+            const ry = bm.y1 + (bm.y2 - bm.y1) * frac;
+            ctx.strokeStyle = '#67e8f9';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(rx, ry, 4 + u * 10, 0, TWO_PI);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      // Active Projectiles
+      for (const pr of state.projectiles) {
+        const py = pr.y - pr.arcZ * 0.35;
+        if (pr.subStyle === 'flamer') {
+          ctx.fillStyle = pr.traveled < 90 ? '#fef08a' : (pr.traveled < 160 ? '#fb923c' : '#ef4444');
+          const sz = Math.round(5 + pr.traveled * 0.035);
+          ctx.fillRect(Math.round(pr.x - sz / 2), Math.round(py - sz / 2), sz, sz);
+        } else if (pr.subStyle === 'thrown') {
+          ctx.save();
+          ctx.translate(Math.round(pr.x), Math.round(py));
+          ctx.rotate(pr.spin);
+          ctx.strokeStyle = pr.color;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 6, 0, TWO_PI);
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(-2, -6, 4, 2);
+          ctx.restore();
+        } else {
+          ctx.strokeStyle = pr.color;
+          ctx.lineWidth = pr.subStyle === 'launcher' || pr.subStyle === 'mortar' ? 4 : 2.5;
+          ctx.beginPath();
+          ctx.moveTo(Math.round(pr.prevX), Math.round(pr.prevY - pr.arcZ * 0.35));
+          ctx.lineTo(Math.round(pr.x), Math.round(py));
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(Math.round(pr.x - 1.5), Math.round(py - 1.5), 3, 3);
+        }
+      }
+
+      // Muzzle flashes
+      for (const mf of state.muzzleFlashes) {
+        const u = 1 - mf.life / mf.maxLife;
+        const r = Math.max(3, Math.round(mf.size * u));
+        ctx.fillStyle = mf.color;
+        ctx.fillRect(Math.round(mf.x - r), Math.round(mf.y - r * 0.5), r * 2, r);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(Math.round(mf.x - r * 0.5), Math.round(mf.y - r * 0.35), r, Math.max(2, Math.round(r * 0.7)));
+      }
+
+      // Impact sparks
+      for (const sp of state.sparks) {
+        ctx.fillStyle = sp.color;
+        ctx.fillRect(Math.round(sp.x), Math.round(sp.y), sp.size, sp.size);
+      }
+
+      // Crosshair reticle when pointer active
+      if (state.pointerActive && !state.turntable) {
+        const rx = Math.round(state.pointerX);
+        const ry = Math.round(state.pointerY);
+        ctx.strokeStyle = '#3dd9b5';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(rx, ry, 7, 0, TWO_PI);
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(rx - 1, ry - 1, 2, 2);
+      }
+
+      // Floating pixel damage numbers
+      ctx.textAlign = 'center';
+      for (const fl of state.floaters) {
+        const u = fl.life / fl.maxLife;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, 1 - u * u);
+        ctx.font = fl.isCrit ? '900 13px ui-monospace, monospace' : '800 11px ui-monospace, monospace';
+        ctx.fillStyle = '#050b11';
+        ctx.fillText(fl.text, Math.round(fl.x) + 1, Math.round(fl.y) + 1);
+        ctx.fillStyle = fl.color;
+        ctx.fillText(fl.text, Math.round(fl.x), Math.round(fl.y));
+        ctx.restore();
+      }
+      ctx.textAlign = 'start';
+      ctx.restore();
+    }
+
+    let lastFrameTs = performance.now();
+    function loop(ts) {
+      const dt = Math.min(0.05, Math.max(0.001, (ts - lastFrameTs) / 1000));
+      lastFrameTs = ts;
+      stepSimulation(dt, ts);
+      renderFrame();
+      requestAnimationFrame(loop);
+    }
+
+    // =========================================================================
+    // 9. Input Wiring (Mouse, Touch Thumbstick, Keyboard, UI Buttons)
+    // =========================================================================
+    function canvasPointFromEvent(ev) {
+      const rect = rangeCanvas.getBoundingClientRect();
+      return {
+        x: ((ev.clientX - rect.left) / Math.max(1, rect.width)) * CANVAS_W,
+        y: ((ev.clientY - rect.top) / Math.max(1, rect.height)) * CANVAS_H,
+      };
+    }
+
+    rangeCanvas.addEventListener('pointermove', (ev) => {
+      const pt = canvasPointFromEvent(ev);
+      state.pointerX = pt.x;
+      state.pointerY = pt.y;
+      state.pointerActive = true;
+    });
+    rangeCanvas.addEventListener('pointerleave', () => {
+      state.pointerActive = false;
+      state.fireHeld = false;
+    });
+    rangeCanvas.addEventListener('pointerdown', (ev) => {
+      if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+      ensureAudio();
+      const pt = canvasPointFromEvent(ev);
+      state.pointerX = pt.x;
+      state.pointerY = pt.y;
+      state.pointerActive = true;
+      if (state.turntable) {
+        state.turntable = false;
+        btnTurntable.classList.remove('active');
+      }
+      state.fireHeld = true;
+      if (state.fireCooldownSec <= 0) performAttack();
+    });
+    window.addEventListener('pointerup', () => {
+      state.fireHeld = false;
+      firePad.classList.remove('firing');
+    });
+
+    // Mobile Virtual Thumbstick
+    let stickPointerId = null;
+    function updateStick(ev) {
+      const rect = stickPad.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const maxR = rect.width * 0.34;
+      let dx = ev.clientX - cx;
+      let dy = ev.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) {
+        dx = (dx / dist) * maxR;
+        dy = (dy / dist) * maxR;
+      }
+      state.stickX = dx / maxR;
+      state.stickY = dy / maxR;
+      stickKnob.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    }
+    stickPad.addEventListener('pointerdown', (ev) => {
+      ev.stopPropagation();
+      stickPointerId = ev.pointerId;
+      stickPad.setPointerCapture(ev.pointerId);
+      updateStick(ev);
+    });
+    stickPad.addEventListener('pointermove', (ev) => {
+      if (ev.pointerId !== stickPointerId) return;
+      ev.stopPropagation();
+      updateStick(ev);
+    });
+    const resetStick = (ev) => {
+      if (ev.pointerId !== stickPointerId) return;
+      stickPointerId = null;
+      state.stickX = 0;
+      state.stickY = 0;
+      stickKnob.style.transform = 'translate(0px, 0px)';
+    };
+    stickPad.addEventListener('pointerup', resetStick);
+    stickPad.addEventListener('pointercancel', resetStick);
+
+    // Mobile Fire Button
+    firePad.addEventListener('pointerdown', (ev) => {
+      ev.stopPropagation();
+      ensureAudio();
+      state.fireHeld = true;
+      firePad.classList.add('firing');
+      if (state.fireCooldownSec <= 0) performAttack();
+    });
+    firePad.addEventListener('pointerup', (ev) => {
+      ev.stopPropagation();
+      state.fireHeld = false;
+      firePad.classList.remove('firing');
+    });
+    firePad.addEventListener('pointercancel', () => {
+      state.fireHeld = false;
+      firePad.classList.remove('firing');
+    });
+
+    // Keyboard movement & fire (ignored while typing in search input)
+    window.addEventListener('keydown', (ev) => {
+      if (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'SELECT' || ev.target.tagName === 'TEXTAREA')) return;
+      if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(ev.code)) {
+        ev.preventDefault();
+      }
+      if (ev.code === 'Space') ensureAudio();
+      state.keys.add(ev.code);
+    });
+    window.addEventListener('keyup', (ev) => {
+      state.keys.delete(ev.code);
+    });
+
+    // Action Toolbar Events
+    btnFireAction.addEventListener('click', () => { ensureAudio(); performAttack(); });
+    btnAutoAim.addEventListener('click', () => {
+      state.autoAim = !state.autoAim;
+      btnAutoAim.classList.toggle('active', state.autoAim);
+      if (state.autoAim) { state.pointerActive = false; state.turntable = false; btnTurntable.classList.remove('active'); }
+    });
+    btnAutoFire.addEventListener('click', () => {
+      ensureAudio();
+      state.autoFire = !state.autoFire;
+      btnAutoFire.classList.toggle('active', state.autoFire);
+    });
+    btnTurntable.addEventListener('click', () => {
+      state.turntable = !state.turntable;
+      btnTurntable.classList.toggle('active', state.turntable);
+      if (state.turntable) state.pointerActive = false;
+    });
+    const stepDir = (delta) => {
+      state.turntable = false;
+      state.autoAim = false;
+      state.pointerActive = false;
+      btnTurntable.classList.remove('active');
+      btnAutoAim.classList.remove('active');
+      state.aimDir32 = normalizeDir32(state.aimDir32 + delta);
+      state.aimAngle = dir32ToAngleRad(state.aimDir32);
+      if (state.selectedWeapon?.__loadedImg) {
+        drawWeaponCellToCanvas(activeWeaponPreview, state.selectedWeapon.__loadedImg, state.selectedWeapon, state.aimDir32, 46);
+      }
+    };
+    btnDirPrev.addEventListener('click', () => stepDir(-1));
+    btnDirNext.addEventListener('click', () => stepDir(1));
+
+    btnScaleToggle.addEventListener('click', () => {
+      state.weaponScale = state.weaponScale === 1 ? 2 : 1;
+      btnScaleToggle.textContent = state.weaponScale === 2 ? '武器 2× 特写' : '武器 1× 原尺';
+      btnScaleToggle.classList.toggle('active', state.weaponScale === 2);
+    });
+    btnAudioToggle.addEventListener('click', () => {
+      audioEnabled = !audioEnabled;
+      btnAudioToggle.textContent = audioEnabled ? '音效 开' : '音效 关';
+      btnAudioToggle.classList.toggle('active', audioEnabled);
+    });
+    btnResetStats.addEventListener('click', () => {
+      state.hitRecords = [];
+      for (const t of state.targets) t.hits = 0;
+      updateTelemetryUi(performance.now());
+      showToast('已重置打靶统计');
+    });
+
+    btnStarActive.addEventListener('click', () => {
+      if (state.selectedWeapon) toggleShortlist(state.selectedWeapon.id);
+    });
+    btnOnlyStarred.addEventListener('click', () => {
+      state.onlyStarred = !state.onlyStarred;
+      updateShortlistUi();
+      applyFilters();
+    });
+    btnCopyShortlist.addEventListener('click', async () => {
+      const json = JSON.stringify(buildShortlistPayload(), null, 2);
+      try {
+        await navigator.clipboard.writeText(json);
+        showToast(`已复制 ${state.shortlist.size} 把武器 JSON (cyberalive.weapon-shortlist/1)`);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = json;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(`已复制 ${state.shortlist.size} 把武器 JSON`);
+      }
+    });
+    btnDownloadShortlist.addEventListener('click', () => {
+      const payload = buildShortlistPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cyberalive-weapon-shortlist.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`已下载 ${payload.count} 把武器 JSON`);
+    });
+    btnClearShortlist.addEventListener('click', () => {
+      if (state.shortlist.size === 0) return;
+      state.shortlist.clear();
+      saveShortlistStorage(state.shortlist);
+      updateShortlistUi();
+      if (state.onlyStarred) applyFilters();
+      showToast('已清空掉落池收藏');
+    });
+
+    // Arsenal Filter Events
+    const setClassTab = (cls) => {
+      state.combatClass = cls;
+      clsAll.classList.toggle('active', cls === '');
+      clsRanged.classList.toggle('active', cls === 'ranged');
+      clsMelee.classList.toggle('active', cls === 'melee');
+      applyFilters();
+    };
+    clsAll.addEventListener('click', () => setClassTab(''));
+    clsRanged.addEventListener('click', () => setClassTab('ranged'));
+    clsMelee.addEventListener('click', () => setClassTab('melee'));
+    waveSelect.addEventListener('change', () => { state.wave = waveSelect.value; applyFilters(); });
+    tierSelect.addEventListener('change', () => { state.tier = tierSelect.value; applyFilters(); });
+    archSelect.addEventListener('change', () => { state.archetype = archSelect.value; applyFilters(); });
+    searchInput.addEventListener('input', () => { state.query = searchInput.value; applyFilters(); });
+    prevPageBtn.addEventListener('click', () => { if (state.page > 0) { state.page--; renderWeaponGrid(); } });
+    nextPageBtn.addEventListener('click', () => { state.page++; renderWeaponGrid(); });
+
+    // =========================================================================
+    // 10. Boot Catalog & Initial Hero
+    // =========================================================================
+    async function bootCatalog() {
+      errorBanner.classList.add('hidden');
+      revBadge.textContent = '加载武器库…';
+      try {
+        const res = await fetch('./live/city/weapon-catalog-v1.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status} (${res.url})`);
+        const data = await res.json();
+        if (data?.schema !== 'cyberalive.weapon-catalog/1' || !Array.isArray(data.items)) {
+          throw new Error('weapon-catalog-v1.json schema 校验失败');
+        }
+        const assetBase = typeof data.assetBase === 'string' && SAFE_ASSET_BASE_RE.test(data.assetBase)
+          ? data.assetBase
+          : '/assets/voidwalker/weapons/v1/';
+        const parsed = [];
+        for (const r of data.items) {
+          if (!Array.isArray(r) || r.length < 11) continue;
+          const sha256 = String(r[10] || '').toLowerCase();
+          if (!HASH64_RE.test(sha256)) continue;
+          const entry = {
+            id: String(r[0]),
+            wave: String(r[1]),
+            pack: String(r[2]),
+            slot: String(r[3]),
+            archetype: String(r[4]),
+            tier: Number(r[5]),
+            w: Number(r[6]),
+            h: Number(r[7]),
+            ax: Number(r[8]),
+            ay: Number(r[9]),
+            sha256,
+            url: `${assetBase}${sha256.slice(0, 20)}.png`,
+          };
+          entry.profile = classifyWeaponCombat(entry);
+          parsed.push(entry);
+        }
+        state.weapons = parsed;
+        revBadge.textContent = `${parsed.length} 武器在线 · 32向`;
+        populateFilters();
+        applyFilters();
+        updateShortlistUi();
+
+        // Deep-link support: ?weapon=<id>&hero=<id>
+        const params = new URLSearchParams(location.search);
+        const reqHero = Number(params.get('hero'));
+        if (reqHero) {
+          const foundHero = HEROES.find((h) => h.id === reqHero);
+          if (foundHero) selectHero(foundHero);
+        }
+        const reqWeapon = params.get('weapon');
+        const initialWeapon = (reqWeapon && parsed.find((x) => x.id === reqWeapon))
+          || parsed.find((x) => x.id === 'VW-CWPN-W11A-T4')
+          || parsed.find((x) => x.pack.includes('rail') || x.pack.includes('katana'))
+          || parsed[0];
+        if (initialWeapon) equipWeapon(initialWeapon);
+      } catch (err) {
+        revBadge.textContent = '离线 / 目录未就绪';
+        errorText.textContent = `无法加载 /live/city/weapon-catalog-v1.json（${err?.message || err}）。请确认本地已同步 live/city 目录，或在线访问 https://cyberalive.com/weapon-range.html。`;
+        errorBanner.classList.remove('hidden');
+        arsenalCountText.textContent = '武器库离线';
+      }
+    }
+
+    retryBtn.addEventListener('click', bootCatalog);
+
+    // Initialize stage immediately (non-blocking)
+    renderHeroStrip();
+    loadHeroVwa(state.selectedHero.id);
+    updateShortlistUi();
+    bootCatalog();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
