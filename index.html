@@ -28,6 +28,14 @@
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="CyberAlive" />
     <style>
+      /* Match device text rendering, including form controls, portals and
+         SVG labels. Only the artwork uses nearest-neighbour sampling. */
+      :root { --ca-native-font: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+      body, body *, body *::before, body *::after {
+        font-family: var(--ca-native-font) !important;
+      }
+      input, textarea, button, select { letter-spacing: normal; }
+
       *,
       *::before,
       *::after {
@@ -68,7 +76,7 @@
         justify-content: center;
         gap: 14px;
         color: #eec98d;
-        font-family: "Songti SC", "STSong", Georgia, serif;
+        font-family: var(--ca-native-font);
       }
       .vw-boot-crest svg {
         animation: vwBootPulse 1.8s ease-in-out infinite;
@@ -105,12 +113,12 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-CiPuiJc2.js"></script>
+    <script type="module" crossorigin src="/assets/index-51tcmWDE.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/street-volumes-BoMbP4Vh.js">
     <link rel="modulepreload" crossorigin href="/assets/authenticFirearmGripSpecs-Dh7klS3S.js">
-    <link rel="modulepreload" crossorigin href="/assets/pwaPrewarmer-LtLz3IRI.js">
+    <link rel="modulepreload" crossorigin href="/assets/pwaPrewarmer-CIvHftQg.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-BqH9RPIO.js">
-    <link rel="modulepreload" crossorigin href="/assets/DayBar-BDSk7BBQ.js">
+    <link rel="modulepreload" crossorigin href="/assets/DayBar-hx8cOURG.js">
     <link rel="stylesheet" crossorigin href="/assets/DayBar-DiZJL4IE.css">
   </head>
   <body>
@@ -146,7 +154,7 @@
           // entry and worker hashes to cover shell-only releases in one scope.
           const entry = document.querySelector('script[type="module"][src]')?.getAttribute("src") || "";
           const version = /-([A-Za-z0-9_-]{8})\.js$/.exec(entry)?.[1];
-          const worker = version ? "./sw.js?v=" + version + "&shell=58b3ce6490e7" : "./sw.js";
+          const worker = version ? "./sw.js?v=" + version + "&shell=fea17ce8d67b" : "./sw.js";
           navigator.serviceWorker
             .register(worker, { scope: "./", updateViaCache: "none" })
             .then((reg) => {

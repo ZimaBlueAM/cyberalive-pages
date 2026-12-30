@@ -1,5 +1,5 @@
-const CACHE_VERSION = '20261230074539';
-const SHELL_CACHE = 'voidwalker-shell-20261230074539';
+const CACHE_VERSION = '20261230075452';
+const SHELL_CACHE = 'voidwalker-shell-20261230075452';
 const CHUNKS_CACHE = 'voidwalker-chunks-v1';
 const MEDIA_CACHE = 'voidwalker-media-v4';
 const MAX_CHUNKS_ENTRIES = 160;
@@ -9,6 +9,15 @@ const latestVersionByPath = new Map();
 let stalePruneTimer = null;
 let stalePruneRunning = false;
 let activePrewarmId = 0;
+
+// A late background download must not replace a foreground pose or a
+// verified repair. Only in-flight prewarms hold a ticket, never a body.
+const posePrewarms = new Map();
+function isPoseMedia(url) {
+  const p = url.pathname;
+  return (p.startsWith('/assets/voidwalker/v2/') || p.startsWith('/assets/voidwalker/daybar/')) &&
+    (p.endsWith('.vwc') || p.endsWith('.vwa'));
+}
 
 function offlineResponse() {
   return new Response('Offline', {
@@ -165,6 +174,7 @@ async function runPrewarmQueue(urls, concurrency, tag, runId) {
       .map((u) => {
         try {
           const parsed = new URL(String(u), self.location.origin);
+          if (isPoseMedia(parsed) && parsed.searchParams.has('poseRetry')) return null;
           return parsed.origin === self.location.origin ? parsed.href : null;
         } catch {
           return null;
@@ -200,6 +210,8 @@ async function runPrewarmQueue(urls, concurrency, tag, runId) {
       const parsed = new URL(target);
       const isMedia = parsed.pathname.startsWith('/assets/voidwalker/') || parsed.pathname.startsWith('/icons/');
       const targetCache = isMedia ? mediaCache : chunksCache;
+      const ticket = isPoseMedia(parsed) ? {} : null;
+      if (ticket) posePrewarms.set(parsed.pathname, ticket);
       try {
         const hit = await targetCache.match(target);
         if (hit) {
@@ -207,15 +219,26 @@ async function runPrewarmQueue(urls, concurrency, tag, runId) {
         } else {
           const res = await fetch(target);
           const ct = (res.headers.get('content-type') || '').toLowerCase();
-          if (res && res.ok && !ct.includes('text/html')) {
-            await targetCache.put(target, res.clone());
-            downloaded++;
+          if (res && res.ok && (!ticket || res.status === 200) && !ct.includes('text/html')) {
+            // fetch resolves at headers. Check ownership again only after the
+            // final byte so a stalled stream cannot clobber a repaired key.
+            const body = ticket ? await res.blob() : null;
+            if (ticket && await targetCache.match(target)) {
+              skipped++;
+            } else if (ticket && (runId !== activePrewarmId || posePrewarms.get(parsed.pathname) !== ticket)) {
+              failed++;
+            } else {
+              await targetCache.put(target, body ? new Response(body) : res.clone());
+              downloaded++;
+            }
           } else {
             failed++;
           }
         }
       } catch {
         failed++;
+      } finally {
+        if (ticket && posePrewarms.get(parsed.pathname) === ticket) posePrewarms.delete(parsed.pathname);
       }
       if ((downloaded + skipped + failed) % 3 === 0 || downloaded + skipped + failed === total) {
         report(false);
@@ -339,17 +362,31 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/assets/voidwalker/') || url.pathname.startsWith('/icons/')) {
     let bgWrite = null;
     const immutable = isImmutableMediaUrl(url) || url.pathname.startsWith('/icons/');
-    const responsePromise = caches.open(MEDIA_CACHE).then(async (cache) => {
+    const pose = isPoseMedia(url);
+    if (pose) {
+      posePrewarms.delete(url.pathname);
+      // The client validates this body and replaces the exact original
+      // entry. Never cache its transient URL or fall back across versions.
+      if (url.searchParams.has('poseRetry') || req.cache === 'no-store') {
+        event.respondWith(fetch(new Request(req, { cache: 'no-store' })));
+        return;
+      }
+    }
+    const responsePromise = (async () => {
+      let cache;
+      try { cache = await caches.open(MEDIA_CACHE); } catch { return fetch(req); }
       if (immutable) {
         if (url.searchParams.has('v')) {
           latestVersionByPath.set(url.pathname, url.search);
         }
-        const exact = await cache.match(req);
+        let exact;
+        try { exact = await cache.match(req); } catch { return fetch(req); }
         if (exact) return exact;
         try {
           const res = await fetch(req);
           const ct = (res.headers.get('content-type') || '').toLowerCase();
-          if (res && res.ok && !ct.includes('text/html')) {
+          if (res && res.ok && (!pose || res.status === 200) && !ct.includes('text/html')) {
+            if (pose) posePrewarms.delete(url.pathname);
             const copy = res.clone();
             bgWrite = cache
               .put(req, copy)
@@ -397,7 +434,7 @@ self.addEventListener('fetch', (event) => {
         if (cached) return cached;
         return offlineResponse();
       }
-    });
+    })();
     event.respondWith(responsePromise);
     event.waitUntil(responsePromise.then(() => bgWrite).catch(() => {}));
     return;
