@@ -2505,6 +2505,46 @@
       "details": "1) 取消主/副武器区分，全界面收束为单一武器槽；2) 「武器」专有 Tab 顶部为 360° 可拖欣赏的 3D 棚拍 PBR 武器展台，中部展示六维枪械属性与改装词缀，底部提供「升级武器」「微调武器」「更换武器」（点击直达物品栏武器筛选）；3) 「义体」专有 Tab 改为人体白模装备栏（按角色自动区分男/女白模），身体 6 处解剖部位设置凹槽连线至两侧槽位卡（义眼光学/神经芯片/表皮护甲/手臂义体/循环血泵/腿部肌腱），底部提供「升级义体」「微调义体」「更换义体」（直达物品栏对应部位筛选）；4) 「物品栏」独立成底部第 5 个 Tab，内含全部/武器/义体筛选，支持直接点选武器或义体装备、暂存领取、账号仓库与分解，并与 71 节点天赋计数对齐。零触碰角色翻滚资产、#5970 与 admin/。",
       "methodOrSkill": "120Hz iOS GPU 安全契约（零 backdrop-filter / 零 box-shadow / 零 #000000），100% 兼容 online/rules.ts 与 cloudSave.ts。",
       "verification": "npx tsc --noEmit 0 报错；Vitest 5 套件 25/25 PASS（含 iosCapsuleHud 新增单武器/男女白模凹槽/独立物品栏测试）；npm run test:cloud-gate PASS (100/100, 0 console/page error)；deploy_cyberalive.sh 发布至 https://cyberalive.com/。"
+    },
+    {
+      "id": "VW-1035",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T12:19:23Z",
+      "status": "fixed_pending_qa",
+      "area": "equipment_compare_constellation_metro_queue_city_selector",
+      "title": "仅武器配件微调 + 方块物品栏悬浮窗双向对比 + 匀距放大天赋盘 + 去选人脚下等级 + 地铁有序排队/对话优先胶囊/自动排队登车/城市完成度筛选",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/online/DayBar.tsx",
+        "src/games/voidwalker/engine/firearmSockets.ts",
+        "src/games/voidwalker/world/CyberwareBodyRack.tsx",
+        "src/games/voidwalker/world/CharacterLoadout.tsx",
+        "src/games/voidwalker/world/SharedInventory.tsx",
+        "src/games/voidwalker/world/sharedInventory.css",
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "src/games/voidwalker/modes/poeFirearmSkillTree.ts",
+        "src/games/voidwalker/world/InfiniteConstellationCanvas.tsx",
+        "src/games/voidwalker/world/metroQueue.ts",
+        "src/games/voidwalker/world/anfuMetroRoom.ts",
+        "src/games/voidwalker/world/anfuPassages.ts",
+        "src/games/voidwalker/world/MetroExpress.tsx",
+        "src/games/voidwalker/world/metroExpress.css",
+        "src/games/voidwalker/world/cityTransit/JourneyDock.tsx",
+        "src/games/voidwalker/world/cityTransit/journeyDock.css",
+        "src/games/voidwalker/ArenaPwaShell.tsx",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/world/iosCapsuleHud.test.ts",
+        "src/games/voidwalker/combat/heroRoleUltimates.test.ts",
+        "src/games/voidwalker/world/MetroExpress.test.tsx",
+        "src/games/voidwalker/world/metroQueue.test.ts",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "1) 义体不可微调（移除重铸义体按钮，仅保留升级/更换），仅武器保留配件微调（枪机/瞄准镜/枪口消音器组线）。2) 物品栏保持方块网格可见，点击物品以居中悬浮弹窗展示详情，并对武器与义体均提供与当前已装备的双向数值对比（六维条/DPS与EHP差值）。3) 天赋盘核心圈层距统一为 56 等距步进，默认缩放提高至 1.08 方便大拇指点选。4) 选人界面移除角色脚下 Lv.X 等级标签。5) 地铁站全面重构：NPC 单列笔直排队且不被主角横向挤散（含主角与排队乘客足底软分离）；站内支持与排队乘客交谈且对话胶囊优先级高于乘车按钮；乘车按钮统一为右下角对话胶囊风格且与单人联程不再重叠；选定站点后主角自动过闸走到站台队列排队，列车开门后随乘客一同走入车厢；彻底取消沦陷区/野外包装，全部 700 站均作为开放城市直达，支持「最近去过（本地记忆）→ 热门城市（按完成度排行，东京·表参道优化版 98% 居首，安福路 95%、涩谷 90% 紧随）→ 国家/城市/具体站点级联筛选」。",
+      "methodOrSkill": "兼容 origin/main 12 槽义体与 475 节点无限星海画布，严守零 backdrop-filter / 零 box-shadow / 零 #000000 铁律。",
+      "verification": "npx tsc --noEmit 0 报错；Vitest 9 个受影响套件 216/216 PASS（iosCapsuleHud / equipmentFlow / poeGlobalWorld / poeLootProtection / heroRoleUltimates / MetroExpress / metroQueue / anfuMetroRoom / anfuPassages）；npm run test:cloud-gate PASS (100/100)；deploy_cyberalive.sh 发布至 https://cyberalive.com/。"
     }
   ]
 }
