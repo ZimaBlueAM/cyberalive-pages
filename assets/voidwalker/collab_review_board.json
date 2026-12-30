@@ -2480,6 +2480,31 @@
       "details": "1) 战斗操控闭环：默认移动/待机自动远程射击、疯狂点按切 3 段近战连击、长按原地举盾蓄力防御（52%–68% 职业减伤 + 无黑边像素护盾罩与蓄力环）松手释放六大职业专属大招（治疗·治愈星阵 / 坦克·铁壁震荡波 / 弓手·贯星齐射 / 刺客·影袭瞬斩 / 辅助·全队共振光环 / 均衡·破阵新星），覆盖全部 9 名可用角色。2) 非手枪全枪械分级后坐力（手枪保持轻/零后坐、双脚钉地不滑步）+ 场内任意实体物件真实像素 6 块「七零八落」散架成怪（零灵魂光晕/外星蜘蛛腿）。3) 装备精简聚焦为「实装枪械 + 赛博朋克 6 系统义体（手臂义体/义眼光学/表皮护甲/腿部肌腱/神经芯片/循环血泵）」，军火库默认聚焦枪械；在「我的 → 武器与义体」顶部内置 360° 可拖动 3D 枪械检视台（三点式光滑 PBR 摄影棚打光：展厅聚光/霓虹冷光/暮金金属 + 缩放/自转/击发试演/主副枪切换/6 维属性条）。4) 天赋图扩容至 71 节点（6 个双路汇合终极节点 + 4 个三路汇合终极终点），接入四向自由惯性拖动与缩放的无限星海画布，支持单点免费洗点与一键免费全洗。零触碰角色翻滚资产、#5970 与 admin/。",
       "methodOrSkill": "Rebase cdbe76f0 后实跑 tsc / Vitest / cloud-gate 全绿，不破坏既有 cloudSave / patrolLedger / rules 合约。",
       "verification": "npx tsc --noEmit 0 报错；Vitest 7 套件 52/52 PASS（heroRoleUltimates / poeGlobalWorld / iosCapsuleHud / roomMimics / patrolLedger / buildingHunt / cyberFirearms）；npm run test:cloud-gate PASS (100/100, 0 console/page error)；deploy_cyberalive.sh 发布至 https://cyberalive.com/。"
+    },
+    {
+      "id": "VW-1034",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T11:01:00Z",
+      "status": "fixed_pending_qa",
+      "area": "single_weapon_3d_tab_whitemodel_cyberware_inventory",
+      "title": "单武器专有 3D 展示 Tab（升级/微调/更换）+ 男女白模身体凹槽义体栏 + 独立物品栏 Tab",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/WeaponStudioViewer3D.tsx",
+        "src/games/voidwalker/world/CyberwareBodyRack.tsx",
+        "src/games/voidwalker/world/CharacterLoadout.tsx",
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "src/games/voidwalker/world/cityControls.css",
+        "src/games/voidwalker/world/iosCapsuleHud.test.ts",
+        "src/games/voidwalker/ArenaPwaShell.tsx",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "1) 取消主/副武器区分，全界面收束为单一武器槽；2) 「武器」专有 Tab 顶部为 360° 可拖欣赏的 3D 棚拍 PBR 武器展台，中部展示六维枪械属性与改装词缀，底部提供「升级武器」「微调武器」「更换武器」（点击直达物品栏武器筛选）；3) 「义体」专有 Tab 改为人体白模装备栏（按角色自动区分男/女白模），身体 6 处解剖部位设置凹槽连线至两侧槽位卡（义眼光学/神经芯片/表皮护甲/手臂义体/循环血泵/腿部肌腱），底部提供「升级义体」「微调义体」「更换义体」（直达物品栏对应部位筛选）；4) 「物品栏」独立成底部第 5 个 Tab，内含全部/武器/义体筛选，支持直接点选武器或义体装备、暂存领取、账号仓库与分解，并与 71 节点天赋计数对齐。零触碰角色翻滚资产、#5970 与 admin/。",
+      "methodOrSkill": "120Hz iOS GPU 安全契约（零 backdrop-filter / 零 box-shadow / 零 #000000），100% 兼容 online/rules.ts 与 cloudSave.ts。",
+      "verification": "npx tsc --noEmit 0 报错；Vitest 5 套件 25/25 PASS（含 iosCapsuleHud 新增单武器/男女白模凹槽/独立物品栏测试）；npm run test:cloud-gate PASS (100/100, 0 console/page error)；deploy_cyberalive.sh 发布至 https://cyberalive.com/。"
     }
   ]
 }
