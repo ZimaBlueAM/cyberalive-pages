@@ -2323,6 +2323,36 @@
       "details": "[CyberAlive 1.2.8 · 零删除 DELETIONS=0 · 零触碰 admin/ · 兼容 City R7] 1) 固化用户长期政策「安福路以后都用来做真机测试，所有东西一边做一边上线进来，不够地方就扩容」：生成 /live/city/world-scatter-v1.json（34 KB，schema cyberalive.world-scatter/1，六城共 102 处已验 Wave 4–11 + V2 摆件，其中安福路 32 处、上海西区/静安寺/涩谷/表参道/二世谷各 14 处），按 2:1 精确物理深度插值且视口裁剪 LRU(48) 按需解码；局内新增 1,585 件摆件画笔 WorldBrushPanel（按波次/类型筛选、32 向旋转、点击地面或放到脚边、持久化与一键导出热更补丁 JSON），安福路顶栏居中（天气胶囊正下方零遮挡）挂出「摆件画笔 · 1585」与「424 武器靶场 ↗」。2) 上线 /weapon-range.html 424 把已验新武器（CWPN 368 + POP-WPN 56 全 32 向）× 全 9 位真 .vwa 主角实战靶场（枪械弹道/弹壳/近战弧光、3 木桩+移动靶机、实时 DPS 与掉落池 JSON 导出）。3) 彻底修复用户真机截图反馈的 6 项问题：冬季法国梧桐树冠由 4x4 粗挖孔改写为 1x1 锥形细枯枝+梧桐果球+细碎残叶簇；ActorShadow 新增 shadow_only/body_only 双通道将全部地面投影前置至树干/建筑立面之前绘制杜绝影子穿树干；安福路 2.7m 悬臂遮阳伞按 Z=108/109 拆为阴影/底座立柱/悬空伞盖三层并接入局部半透遮罩；地铁 B1 楼梯扶手改用投影地面线半平面判定消除切断脚踝；OSM 署名条移至右下避让位（right>=86px, bottom=4px）零遮挡头像与聊天气泡；等车离车太近卡死修复（上车/乘车期间主人柴犬移出障碍表、紧贴车门免绕路、boarding 支持取消上车按钮与 2.2s 自动脱离防死锁）。",
       "methodOrSkill": "voidwalker-delivery-accuracy-gate · 全量 7 门禁签收 + 无头 Chromium 桌面/iPhone 实测与 2x 生产模块像素画板均经 view_file 亲眼目视验收；零埋点改动、零触碰 #5970 与 admin/、保持 1080p 上限与 16.08 kB 首屏主包。",
       "verification": "npx tsc --noEmit 0 报错；Vitest 10 套件 83/83 PASS（含 globalLifestyleProps 1,152/1,152 Gate-0、worldScatter 10、weaponRangeLogic 7、streetCab 3、castShadow 7、anfuMetroRoom 18、iso2to1WorldEngine 7、anfuSidewalk 3、cityPacks 21、hotCatalog 2）；deploy_cyberalive.sh --build-only PASS（index-*.js 16.08 kB / 6.98 kB gzip，55 可达模块全过）；Chromium 桌面(1440x900/1280x800)与 iPhone(390x844) 全量截图经 view_file 签收 0 404 / 0 遮挡。"
+    },
+    {
+      "id": "VW-1030",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T05:40:00Z",
+      "status": "fixed_pending_qa",
+      "area": "iphone_landscape_ui_and_safe_area",
+      "title": "iPhone 横竖屏 HUD、弹窗与安全区全面适配上线（基于 38f24204）",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/ArenaPwaShell.tsx",
+        "src/games/voidwalker/online/daybar.css",
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "src/games/voidwalker/world/avenue/cabDock.css",
+        "src/games/voidwalker/world/cityControls.css",
+        "src/games/voidwalker/world/cityLives/soulForum.css",
+        "src/games/voidwalker/world/cityTransit/journeyDock.css",
+        "src/games/voidwalker/world/decor/WorldBrushPanel.tsx",
+        "src/games/voidwalker/world/metroExpress.css",
+        "src/games/voidwalker/world/streetAtlas.css",
+        "src/games/voidwalker/world/streetBossMeter.css",
+        "docs/collab-reviews/antigravity-20261230-vw1030-iphone-landscape-ui-adaptation.md",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "[基于 origin/main 38f24204，保留地铁站口/人行道寻路/地图打车按钮] 1) 顶部摆件画笔/武器靶场条迁入响应式 .ca-playground-bar，横屏右对齐紧贴设置球左侧让出中央街景，竖屏居中于两球之间，Boss 战自动隐藏。2) .ca-nav-pill 横屏紧贴指南针右侧形成单行顶栏，Boss 战退回指南针下方。3) WorldBrushPanel 修复仅判 innerWidth<640 的问题，手机横屏改停靠左侧边缘（右侧留 454px 可点击街景），移除违规 backdropFilter:blur(12px) 并改为纯实色 #0a1620 防透出。4) 角色/星盘/装备/立绘弹窗横屏改为双栏宽版，37 节点星盘与点亮按钮同屏免滚动，装备 6 槽一屏全显，商店/NPC 补齐安全区最大高度与内部滚动。5) 补齐 daybar.css、streetAtlas.css（兼容 .ca-travel-modes/.ca-mode-walk/.ca-mode-cab、约 24 秒单行显示、缩放按钮安全区）、ArenaPwaShell 菜单（去 minHeight:380 溢出）、streetBossMeter.css、metroExpress.css、journeyDock.css（避开居中 .ca-context）、cabDock.css、soulForum.css 的横屏与刘海安全区适配。",
+      "methodOrSkill": "Playwright 实机多分辨率（393x852 / 852x393 / 667x375 / 932x430 + 模拟灵动岛左右 59px 与底部 Home 条 35px）零重叠复拍验收；遵守 HC-07 禁 live canvas backdrop-filter blur 与零触碰 admin/ 规范。",
+      "verification": "Playwright 4 分辨率+模拟安全区 overlaps=[] oob=[]；Rebase 38f24204 后 npx tsc --noEmit 0 报错；Vitest 5 套件 46/46 PASS；npm run test:cloud-gate PASS (score100=100, consoleError=0, pageError=0)；deploy_cyberalive.sh 发布至 https://cyberalive.com/。"
     }
   ]
 }
