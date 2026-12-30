@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
-  "updatedAt": "2026-12-30T02:35:00Z",
+  "updatedAt": "2026-12-30T09:40:00Z",
   "repo": "ZimaBlueAM/dice-source",
   "branch": "feat/voidwalker-action-and-city-expansion",
   "liveUrl": "https://cyberalive.com/review.html",
@@ -2397,6 +2397,89 @@
       "details": "[基于 origin/main c25afa5e] 1) iOS 拇指区底部胶囊（我的｜地图｜放大+｜社交｜设置）全页常驻、高亮按下态与一步直切，所有弹窗统一为固定 75dvh 3/4 悬浮窗，且全部二级菜单（天赋/装备/心愿/立绘/队伍、导航/任务/地点、地面/桌面/墙面/全部、通讯录/心愿/全服/亲历、设置操作条）全部置底；交互按钮（.ca-context 与地铁口）移至底部胶囊右上方对话框胶囊；清除全站实机 OpenStreetMap 归属水印与地图框；设置页精简为登录状态 + 返回选人 + 退出登录/登录账号 + 状态动态操作按钮（进楼战斗或非安全区自动浮现「撤退（放弃战利品）」）。2) PoE 24 款无黑边等距像素特效接入真实街头/机械 Boss 战斗（streetImpact.ts / poe3MinRunEngine.ts，零触碰 VW-COMBAT-1228 锁定文件），修复 deploy_cyberalive.sh 发布 vfx-library.html 与图集。3) VW-AG-WORLD-WEATHER-1228：真实气象站日雨保日光+零GC雨丝、云风驱动水洼/湿路面反射、室内剖切完全切断雨雪与行人伞。",
       "methodOrSkill": "Playwright iPhone 15 竖屏 (393x852) 与横屏 (852x393) 实机截屏逐张 view_file 核验（含全 5 胶囊页签、交互按钮、/vfx-library.html）；严格遵守 HC-07（零 backdrop-filter: blur）、零触碰 #5970 / admin/ / Codex 锁定文件。",
       "verification": "Rebase c25afa5e 后 npx tsc --noEmit 0 报错；Vitest 10 套件 63/63 PASS；npm run test:cloud-gate PASS (score100=100, consoleError=0, pageError=0)；deploy_cyberalive.sh 发布至 https://cyberalive.com/ 与 https://cyberalive.com/vfx-library.html（HTTP 200）。"
+    },
+    {
+      "id": "VW-1032",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T09:40:00Z",
+      "status": "fixed_pending_qa",
+      "area": "omotesando_interior_mapping_collision_watertight",
+      "title": "东京表参道（优化版）8大建筑风貌 + 万家灯火像素室内映射 + R10热更新 + 全量1586装饰资产物理碰撞 + 建筑水密遮挡修复",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/?worldDistrict=omotesando",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/pixelInteriorMapping.ts",
+        "src/games/voidwalker/world/pixelInteriorMapping.test.ts",
+        "src/games/voidwalker/world/cityKit/omote.ts",
+        "src/games/voidwalker/world/cityKit/wukang.ts",
+        "src/games/voidwalker/world/frontageHotOverrides.ts",
+        "public/live/city/frontage-overrides-v1.json",
+        "src/games/voidwalker/world/shibuyaFrontage.ts",
+        "src/games/voidwalker/world/streetWallPages.ts",
+        "src/games/voidwalker/world/buildingPlan.ts",
+        "src/games/voidwalker/world/cityLives/omotesandoCast.json",
+        "src/games/voidwalker/world/cityLives/omotesandoCast.ts",
+        "src/games/voidwalker/world/cityKit/streetLife.ts",
+        "src/games/voidwalker/world/cityLives/residentHistory.ts",
+        "src/games/voidwalker/world/MetroExpress.tsx",
+        "src/games/voidwalker/world/MetroExpress.test.tsx",
+        "src/games/voidwalker/ArenaPwaShell.tsx",
+        "src/games/voidwalker/online/cityPacks.ts",
+        "src/games/voidwalker/online/cityRevision.ts",
+        "src/games/voidwalker/online/cityFeed.ts",
+        "scripts/city-release.mjs",
+        "scripts/build_world_scatter_v1.mjs",
+        "scripts/world_scatter_contacts.json",
+        "public/live/city/world-scatter-v1.json",
+        "src/games/voidwalker/world/decor/worldScatter.ts",
+        "src/games/voidwalker/world/decor/scatterContacts.ts",
+        "src/games/voidwalker/world/decor/worldScatter.test.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/iso2to1WorldEngine.ts",
+        "src/games/voidwalker/iso2to1WorldEngine.test.ts",
+        "src/games/voidwalker/world/anfuStoreVolume.ts",
+        "src/games/voidwalker/world/realWorldOsmStreamer.ts",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "[基于 origin/main 11344d6b] 1) 万家灯火（Pixel Interior Mapping）：实现纯解析 5 面虚拟房间盒 + 中景剪影层（pixelInteriorMapping.ts，6 类室内原型 × 7 档色调，烘焙进建筑立面缓存页，iOS Safari 运行时 0.00ms/帧），打破 9 层以上高楼仅锌板/瓷砖锁死。2) 表参道（优化版）旗舰街区：omote.ts 扩至 8 套地标立面（Prada 青山菱格玻璃 / 隈研吾 SunnyHills 桧木格栅 / TOD'S 树枝混凝土 / 表参道之丘清水混凝土 / Ao·Dior 竖向幕墙 / 南青山石材豪宅 / 东急广场万花筒折纸镜面 / Apple 表参道巨幅玻璃立方）；62 栋实测表参道/青山地标（frontage-overrides-v1.json + R10+ SHA-256 校验热更新侧车）、26 处热门街景布点（world-scatter-v1.json 共 97 处）、12 位本土表参道居民 NPC（omotesandoCast.ts/json，12 套独立角色卡零克隆）；地铁直达与区划切换将「表参道（优化版）」排至安福路后的首个副线（无置顶标签）。3) 全量 1,586 件街景/装饰资产批量物理碰撞与 2:1 深度遮挡：为 modularShopAwning / pergola 等棚架新增双立柱+中间可通行通道碰撞，为笔刷落位新增 buildUserBrushObstacles 与 findSafeScatterEjectionPoint 并接入 OSM 与安福路物理同步，为 scatterContacts 增加参数化毫米尺寸兜底，补齐石库门晾衣架双竹竿碰撞；实测 1,402/1,402 落地资产碰撞完整、184 墙面/桌面/檐挂/贴花零误挡。4) 建筑水密性与背面遮挡修复：修复武康/安福洋房、3 栋独模商铺与石库门过街楼内嵌窗洞 1-2px 竖缝（anfuStoreVolume.ts + createIsoCanvasPainter 显式 solidMask/plotShadow/sealCracks/markCover），建筑 coverage 遮挡掩码孔洞全部清零（covHoles=0），加宽商铺 cutaway 检测范围并修补 OSM 建筑屋顶与墙角反走样接缝。",
+      "methodOrSkill": "voidwalker-micro-detail + voidwalker-world + voidwalker-props + Node 1,586 资产全量物理碰撞审计 + 像素泛洪孔洞审计 + Playwright 实机截屏逐张 view_file 复核；严格遵守 HC-01~HC-13（0% #000000、BT.601 L>=44、iOS Safari 0ms 室内映射热开销）。",
+      "verification": "Rebase 11344d6b 后实测：npx tsc --noEmit 0 报错；Vitest 19 套关联套件 634/634 PASS；npm run test:cloud-gate PASS (score100=100, consoleErrorCount=0, pageErrorCount=0)；1,586 件装饰资产全量碰撞审计（1,402/1,402 落地资产有碰撞、184 非落地零误挡）；全部安福路建筑水密审计 covHoles=0（wukang_villa_se 窗缝 slitUncovered=0）；dist-cyberalive 生产包与表参道 8 风貌图板经 view_file 实机复核零报错。"
+    },
+    {
+      "id": "VW-1033",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T10:22:24Z",
+      "status": "fixed_pending_qa",
+      "area": "combat_roles_3d_gun_viewer_cyberware_constellation",
+      "title": "六大职业长按蓄力防御大招 + 360° 摄影棚打光 3D 枪械检视台 + 赛博朋克 6 槽义体 + 71 节点无限可拖汇合星盘与随时免费洗点（含非手枪后坐力/点按切近战/物件七零八落散架）",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/combat/heroRoleUltimates.ts",
+        "src/games/voidwalker/combat/heroRoleUltimates.test.ts",
+        "src/games/voidwalker/engine/firearmInspectStats.ts",
+        "src/games/voidwalker/engine/cyberFirearm3dTurntable.ts",
+        "src/games/voidwalker/engine/splitBodyVwa2Player.ts",
+        "src/games/voidwalker/modes/poeFirearmSkillTree.ts",
+        "src/games/voidwalker/world/poeWorldLoopEngine.ts",
+        "src/games/voidwalker/world/InfiniteConstellationCanvas.tsx",
+        "src/games/voidwalker/world/WeaponStudioViewer3D.tsx",
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "src/games/voidwalker/world/roomMimics.ts",
+        "src/games/voidwalker/world/roomMimicArt.ts",
+        "src/games/voidwalker/world/anfuRoomArt.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/ArenaPwaShell.tsx",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "1) 战斗操控闭环：默认移动/待机自动远程射击、疯狂点按切 3 段近战连击、长按原地举盾蓄力防御（52%–68% 职业减伤 + 无黑边像素护盾罩与蓄力环）松手释放六大职业专属大招（治疗·治愈星阵 / 坦克·铁壁震荡波 / 弓手·贯星齐射 / 刺客·影袭瞬斩 / 辅助·全队共振光环 / 均衡·破阵新星），覆盖全部 9 名可用角色。2) 非手枪全枪械分级后坐力（手枪保持轻/零后坐、双脚钉地不滑步）+ 场内任意实体物件真实像素 6 块「七零八落」散架成怪（零灵魂光晕/外星蜘蛛腿）。3) 装备精简聚焦为「实装枪械 + 赛博朋克 6 系统义体（手臂义体/义眼光学/表皮护甲/腿部肌腱/神经芯片/循环血泵）」，军火库默认聚焦枪械；在「我的 → 武器与义体」顶部内置 360° 可拖动 3D 枪械检视台（三点式光滑 PBR 摄影棚打光：展厅聚光/霓虹冷光/暮金金属 + 缩放/自转/击发试演/主副枪切换/6 维属性条）。4) 天赋图扩容至 71 节点（6 个双路汇合终极节点 + 4 个三路汇合终极终点），接入四向自由惯性拖动与缩放的无限星海画布，支持单点免费洗点与一键免费全洗。零触碰角色翻滚资产、#5970 与 admin/。",
+      "methodOrSkill": "Rebase cdbe76f0 后实跑 tsc / Vitest / cloud-gate 全绿，不破坏既有 cloudSave / patrolLedger / rules 合约。",
+      "verification": "npx tsc --noEmit 0 报错；Vitest 7 套件 52/52 PASS（heroRoleUltimates / poeGlobalWorld / iosCapsuleHud / roomMimics / patrolLedger / buildingHunt / cyberFirearms）；npm run test:cloud-gate PASS (100/100, 0 console/page error)；deploy_cyberalive.sh 发布至 https://cyberalive.com/。"
     }
   ]
 }
