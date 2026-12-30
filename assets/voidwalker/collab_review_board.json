@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
-  "updatedAt": "2026-12-30T09:40:00Z",
+  "updatedAt": "2026-12-30T15:48:18.671Z",
   "repo": "ZimaBlueAM/dice-source",
   "branch": "feat/voidwalker-action-and-city-expansion",
   "liveUrl": "https://cyberalive.com/review.html",
@@ -2725,6 +2725,24 @@
       "details": "1) 60 种世界热门猫狗独立建模与离线烘焙：保留既有赤柴犬（dog_shiba）与橘白街猫（cat_street），新建程序化 3D 雕塑骨架工厂 worldDogBreeds3d.mjs（39 犬）与 worldCatBreeds3d.mjs（19 猫），按品种独立构建肩高米制（0.19m 吉娃娃/曼基康至 0.80m 大丹犬，严格锚定 1.72m=112px）、10 类耳型、8 类尾型、7 类被毛围脖/胡须/垂裙/褶皱与真实 3D 斑纹（大麦町斑点、蓝陨石、三花、重点色、虎斑、玫瑰豹纹、圣伯纳雪山木桶等），全部离线烘焙 16 向 × 6 动作（idle/sit/happy/walk/trot/run）无黑边图集至 public/assets/voidwalker/pets/，58/58 全部通过 Gate A2（<=14 色、BT.601 L>=44、0% #000000、二值 Alpha）与 Gate A9（饱和度<=0.52、过曝白=0%、1px 孤噪<=5.5%）。2) 最多 3 宠同时随行小队：petCompanion.ts 支持懒加载 60 品种图集（零首包体积膨胀）、左翼/右翼/后卫三槽位 V 型编队跟脚、同队宠物间礼貌防叠绕行（MIN_SPACING=30px）、4 态自然行为（follow_heel / idle_settle / affection_emote / combat_evade）、零阻挡主角/弹道、乘车/跨区同步与 localStorage 持久化。3) 底部胶囊「我的」新增「宠物」页签（PetCompanionPanel.tsx）：顶部 3 宠随行小队槽位 + 「摸摸全队 ♥」互动 + 16 向可拖动实机像素预览台（6 动作切换）+ 猫/狗分类、迷你~巨型体型筛选与中英文搜索。",
       "methodOrSkill": "voidwalker-animals & voidwalker-street-pets Track P 规范（Gate A1–A9 全绿、单只单 drawImage、零逐帧 GC、零 backdrop-filter）。",
       "verification": "58/58 新品种离线烘焙 Gate A2+A9 0 失败并完成 58 品种成图视觉复核；npx tsc --noEmit 0 报错；Vitest 6 套件 47/47 PASS（petCompanion / petFetch / petSafety / anfuStreetPets / iosCapsuleHud / poeGlobalWorld）；npm run test:cloud-gate PASS (100/100)。"
+    }
+  ],
+  "items": [
+    {
+      "id": "VW-1042",
+      "status": "VERIFIED_DEPLOYED",
+      "owner": "Antigravity",
+      "timestamp": "2026-12-30T15:48:18.671Z",
+      "title": "底部主菜单激活态自动转为关闭按钮并移除浮窗冗余叉号",
+      "summary": "移除角色浮窗底栏及地图/社交/添加素材/浮动设置浮窗内冗余关闭×按钮；底部 5 个主导航按钮在激活态自动切换为带清晰边框的 × 关闭图标，再次点击直接关闭当前浮窗，6 个角色二级页签完整铺满底栏。"
+    },
+    {
+      "id": "VW-1043",
+      "status": "VERIFIED_DEPLOYED",
+      "owner": "Antigravity",
+      "timestamp": "2026-12-30T15:48:18.671Z",
+      "title": "世界猫狗三维解剖/步态深度打磨 + 金吉拉 & 全猫 66 种常见毛色 + 宠物实体碰撞体积零穿模",
+      "summary": "重构猫狗三段式真实四足骨骼与解析 IK（前肢真后屈肘+腕部折爪、后肢肌感前屈膝+后折飞节+趾行跖骨）；区分猫步肩胛滑行/稳头/摆臀/弹性波浪尾与狗步欢快点头/晃耳/短腿扭臀/前趴撒娇；新增金吉拉（银/金/银影/金影）并为全部 21 种猫配置 66 种常见毛色（含阿比原色/小鹿色/肉桂红/蓝等）与 104 份重烘图集（Gate A2+A9 100% PASS）；实装宠物↔宠物、宠物↔主角、宠物↔居民/NPC/街猫/墙体硬物理碰撞分离求解器。"
     }
   ]
 }
