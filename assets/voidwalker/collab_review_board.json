@@ -2691,6 +2691,40 @@
       "details": "按 Codex 交接单（collab/control-handoff-1230，第 316 条授权）正式接手主干与正式站发版：1) 独立验收并合入 collab/codex-incident-atlases-1230（7185b3ea）：31 个场景遭遇实体（18 小怪 + 13 首领）与 17 个投掷物共 48 张无损 WebP 图集、5,232 帧、4,448,022 字节，经 rebuild.py 全量 SHA-256/尺寸/锚点校验与人工 view_file 审图签收；2) 全角色统一世界位置、开屏直进上次角色与真零重建原地切人：新增 sharedWorldLocation.ts 按账号作用域持久化共享站点/街面坐标与最后使用角色，打开游戏跳过 DayBar 选人大厅直接进入上次最后使用的角色与共享位置；移除 <City key={hero}>、<OneThumbDuelArena key={activeHeroId...}> 与 OneThumbDuelArena effect 对 selectedHeroId 的整场重建依赖，新增 swapActiveHeroInPlace 原地实时热换角色/图集/配饰/数值并保留脚下坐标、朝向、镜头、街区、室内房间、NPC 与掉落物（设置内「切换角色」亦直接打开局内「我的→角色」面板）；3) 修复 scripts/check-city-concurrent.mjs 对 R8/R9 .scatter.json 旁路清单的计数断言；4) 基于最新主干 b59a755c（含 VW-1037 礼貌动量绕行、VW-1038 Diablo 物品栏、VW-1039 战斗提速、8-hero Gun-Feel v2）构建并发布 CyberAlive 1.2.27，保持线上城市 R10 与 W28 向后兼容。",
       "methodOrSkill": "严格执行 docs/voidwalker-control/handoffs/2026-12-30/README.md 交接与发版核检清单（readback / tsc / vitest / cloud-gate / check-city-concurrent / check-city-release / check_cyberalive_shell / Playwright 原地切人零重建实测 / Pages Actions 回读）。",
       "verification": "rebuild.py 48/48 图集 5,232 帧全绿 + view_file 人工审图签收；tsc --noEmit 0 报错；核心定向测试全绿（含 sharedWorldLocation 3/3、selectionStage 3/3、poeLootProtection 15/15、equipmentFlow 7/7、iosCapsuleHud 4/4、poeGlobalWorld 6/6、metroMapNavigation 14/14、brushPlacementFlow 11/11、politeMomentumAvoidance 4/4 等，已知预算项 diverseUnarmedNpcCrowd 36 NPC 0.15ms 断言保留跟踪）；check-city-concurrent & check-city-release --parallel PASS；cloud-gate PASS (100/100)；check_cyberalive_shell PASS；Playwright 真渲染实测直进上次角色、原地切换 sameCanvasNoRemount=true 与刷新续位全绿并经 view_file 签收；发布 1.2.27 至 https://cyberalive.com/。"
+    },
+    {
+      "id": "VW-1041",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T15:00:00Z",
+      "status": "fixed_pending_qa",
+      "area": "world_pet_companions_60_breeds_3pet_squad",
+      "title": "首批全球最热门 60 种猫狗宠物（40 犬 + 20 猫）独立 3D 建模离线烘焙 + 3 宠组队随行礼貌绕行 + 底部「我的 → 宠物」图鉴",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "tools/pixel-engine/rigs/worldDogBreeds3d.mjs",
+        "tools/pixel-engine/rigs/worldCatBreeds3d.mjs",
+        "tools/pixel-engine/bake_pets_batch.mjs",
+        "tools/pixel-engine/baker.html",
+        "src/games/voidwalker/specs/pet_companions.spec.json",
+        "src/games/voidwalker/petCompanion.ts",
+        "src/games/voidwalker/petCompanion.test.ts",
+        "src/games/voidwalker/world/PetCompanionPanel.tsx",
+        "src/games/voidwalker/world/petCompanionPanel.css",
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "src/games/voidwalker/world/cityControls.css",
+        "src/games/voidwalker/world/iosCapsuleHud.test.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "scripts/deploy_cyberalive.sh",
+        "public/assets/voidwalker/pets/*.atlas.png",
+        "public/assets/voidwalker/pets/*.manifest.json",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "1) 60 种世界热门猫狗独立建模与离线烘焙：保留既有赤柴犬（dog_shiba）与橘白街猫（cat_street），新建程序化 3D 雕塑骨架工厂 worldDogBreeds3d.mjs（39 犬）与 worldCatBreeds3d.mjs（19 猫），按品种独立构建肩高米制（0.19m 吉娃娃/曼基康至 0.80m 大丹犬，严格锚定 1.72m=112px）、10 类耳型、8 类尾型、7 类被毛围脖/胡须/垂裙/褶皱与真实 3D 斑纹（大麦町斑点、蓝陨石、三花、重点色、虎斑、玫瑰豹纹、圣伯纳雪山木桶等），全部离线烘焙 16 向 × 6 动作（idle/sit/happy/walk/trot/run）无黑边图集至 public/assets/voidwalker/pets/，58/58 全部通过 Gate A2（<=14 色、BT.601 L>=44、0% #000000、二值 Alpha）与 Gate A9（饱和度<=0.52、过曝白=0%、1px 孤噪<=5.5%）。2) 最多 3 宠同时随行小队：petCompanion.ts 支持懒加载 60 品种图集（零首包体积膨胀）、左翼/右翼/后卫三槽位 V 型编队跟脚、同队宠物间礼貌防叠绕行（MIN_SPACING=30px）、4 态自然行为（follow_heel / idle_settle / affection_emote / combat_evade）、零阻挡主角/弹道、乘车/跨区同步与 localStorage 持久化。3) 底部胶囊「我的」新增「宠物」页签（PetCompanionPanel.tsx）：顶部 3 宠随行小队槽位 + 「摸摸全队 ♥」互动 + 16 向可拖动实机像素预览台（6 动作切换）+ 猫/狗分类、迷你~巨型体型筛选与中英文搜索。",
+      "methodOrSkill": "voidwalker-animals & voidwalker-street-pets Track P 规范（Gate A1–A9 全绿、单只单 drawImage、零逐帧 GC、零 backdrop-filter）。",
+      "verification": "58/58 新品种离线烘焙 Gate A2+A9 0 失败并完成 58 品种成图视觉复核；npx tsc --noEmit 0 报错；Vitest 6 套件 47/47 PASS（petCompanion / petFetch / petSafety / anfuStreetPets / iosCapsuleHud / poeGlobalWorld）；npm run test:cloud-gate PASS (100/100)。"
     }
   ]
 }
