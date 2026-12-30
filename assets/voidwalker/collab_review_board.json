@@ -2545,6 +2545,65 @@
       "details": "1) 义体不可微调（移除重铸义体按钮，仅保留升级/更换），仅武器保留配件微调（枪机/瞄准镜/枪口消音器组线）。2) 物品栏保持方块网格可见，点击物品以居中悬浮弹窗展示详情，并对武器与义体均提供与当前已装备的双向数值对比（六维条/DPS与EHP差值）。3) 天赋盘核心圈层距统一为 56 等距步进，默认缩放提高至 1.08 方便大拇指点选。4) 选人界面移除角色脚下 Lv.X 等级标签。5) 地铁站全面重构：NPC 单列笔直排队且不被主角横向挤散（含主角与排队乘客足底软分离）；站内支持与排队乘客交谈且对话胶囊优先级高于乘车按钮；乘车按钮统一为右下角对话胶囊风格且与单人联程不再重叠；选定站点后主角自动过闸走到站台队列排队，列车开门后随乘客一同走入车厢；彻底取消沦陷区/野外包装，全部 700 站均作为开放城市直达，支持「最近去过（本地记忆）→ 热门城市（按完成度排行，东京·表参道优化版 98% 居首，安福路 95%、涩谷 90% 紧随）→ 国家/城市/具体站点级联筛选」。",
       "methodOrSkill": "兼容 origin/main 12 槽义体与 475 节点无限星海画布，严守零 backdrop-filter / 零 box-shadow / 零 #000000 铁律。",
       "verification": "npx tsc --noEmit 0 报错；Vitest 9 个受影响套件 216/216 PASS（iosCapsuleHud / equipmentFlow / poeGlobalWorld / poeLootProtection / heroRoleUltimates / MetroExpress / metroQueue / anfuMetroRoom / anfuPassages）；npm run test:cloud-gate PASS (100/100)；deploy_cyberalive.sh 发布至 https://cyberalive.com/。"
+    },
+    {
+      "id": "VW-1036",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T12:22:00Z",
+      "status": "fixed_pending_qa",
+      "area": "world_brush_zero_button_map_war_autowalk_dialogue_camera",
+      "title": "世界资产零按钮放置/32向定角/长按删改 + 地图真实战区发现与自动寻路全修复 + 极乐迪斯科近景视角与全 NPC 对话拉近特写",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/decor/brushPlacementFlow.ts",
+        "src/games/voidwalker/world/decor/brushPlacementFlow.test.ts",
+        "src/games/voidwalker/world/decor/WorldBrushFloatingHud.tsx",
+        "src/games/voidwalker/world/decor/brushCanvasOverlay.ts",
+        "src/games/voidwalker/world/decor/WorldBrushPanel.tsx",
+        "src/games/voidwalker/world/decor/worldScatter.ts",
+        "src/games/voidwalker/world/wayfinding.ts",
+        "src/games/voidwalker/world/streetPosition.ts",
+        "src/games/voidwalker/world/walkingRoute.ts",
+        "src/games/voidwalker/world/anfuPassages.ts",
+        "src/games/voidwalker/world/groundNavRouteArt.ts",
+        "src/games/voidwalker/world/AtlasPlot.tsx",
+        "src/games/voidwalker/world/StreetAtlas.tsx",
+        "src/games/voidwalker/world/streetAtlas.css",
+        "src/games/voidwalker/world/metroMapNavigation.test.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/ArenaPwaShell.tsx",
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "src/games/voidwalker/world/cityLives/ResidentDialog.tsx",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "1) Swarm 并发交付零按钮世界资产布置流：点击目录卡片即自动收起抽屉进入全屏可见区域落点（placing），轻点任意可见地面即锁点进入 32 向罗盘定角（orienting，支持屏幕拖拽/点击指向、微调滑条、重选位置与随时取消/ESC/右键取消），落地后长按 480ms 触发删改确认与 3.5s 撤销提示。2) 地图真实战区发现与追踪自动寻路修复：无需先接 NPC 心愿即可在 AtlasPlot（高优先不剔除 data-war-pin）与 StreetAtlas「战斗」页直出实时敌群/Boss 巢穴/多处异常战门与首屏可见的「沦陷战区 · 街区实时战争（乘地铁直达）」横向速选条（含一键走去最近地铁站）；修复楼内战斗追踪被重置为 browse、planHuntWalk 误拒可达门口、goToNearestMetro 未真正自动行走、路缘起点 clearance 过严与 OSM 街区多段自动续走中断，新增无黑边猩红战区地面导引线（BT.601 L>=149）。3) 镜头拉近与全 NPC 对话特写兼容：日常街景默认焦距由 BASE_WORLD_ZOOM 0.90 提升至 1.12（拉近 24.4%，保持 1x1 原生像素与 CityWalkCamera iso_45 契约）；无缝兼容 fe95f6cf 街头居民过肩特写（直接轻点画布 NPC 亦同步拉起过肩定格），其余店长/常驻居民/室内对话平滑推近至 1.42x 特写并置于底部对话卡上方黄金框内。4) 同步确认表参道（优化版）已于线上热更 R10 与 1.2.19 主包就位，地铁「热门城市」按完成度居第一位（98%）。",
+      "methodOrSkill": "3-way Swarm 零冲突协作 + Rebase 75836cd2 无缝融合过肩对话与城市地铁队列 + 无头 Chromium Playwright 截图签收；严守 AGENTS.md 0% #000000、BT.601 L>=44、零 backdrop-filter 铁律。",
+      "verification": "npx tsc --noEmit 0 报错；核心 Vitest 套件全绿（含 brushPlacementFlow / cityWalkCamera / metroMapNavigation / streetConversation / MetroExpress / iosCapsuleHud）；npm run test:cloud-gate PASS (100/100, 0 console/page error)；Playwright 真渲染零 pageError 并经 view_file 审图签收；deploy_cyberalive.sh 发布至 https://cyberalive.com/。"
+    },
+    {
+      "id": "VW-1037",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T13:02:30Z",
+      "status": "fixed_pending_qa",
+      "area": "universal_polite_momentum_avoidance",
+      "title": "全角色统一礼貌动量绕行算法（静止不挤、行进提前弧线绕行、迎面靠右防抖、覆盖主角/街区NPC/地铁排队）",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/engine/politeMomentumAvoidance.ts",
+        "src/games/voidwalker/engine/politeMomentumAvoidance.test.ts",
+        "src/games/voidwalker/world/diverseUnarmedNpcCrowd.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "新增零逐帧分配的公共算法模块 politeMomentumAvoidance.ts，为全城所有角色（主角、联机同伴、街区居民 NPC、地铁站排队乘客）提供统一的「礼貌动量绕行」：1) 站立/交谈/排队的静止角色（speed < 6px/s）礼让权重为 0，不再被路人或主角挤开；2) 移动角色遇到静止角色时主动承担 100% 绕行，在接触前（comfortR = rA+rB+28px，前瞻 0.78s CPA）提前弧线绕过；3) 双人同在行进时按动量/速度占比分摊绕行（clamp(selfSpd/(selfSpd+otherSpd), 0.25, 0.75)），迎面对向默认各靠右手侧反对称错身，彻底杜绝互相碰撞或左右抽搐；4) 接入街区居民 NPC 间避让、NPC 对主角真实速度避让，以及主角在街面与地铁站内绕行排队人群。",
+      "methodOrSkill": "遵守 voidwalker-city-living 零 GC 与防死锁契约（P0-3 480s 单列瓶颈零死锁 + P1-3 雨伞分离全绿）。",
+      "verification": "npx tsc --noEmit 0 报错；politeMomentumAvoidance.test.ts 4/4 PASS、metroQueue.test.ts 5/5 PASS、anfuPassages.test.ts 150/150 PASS、realWorldOsmStreamer.test.ts 28/28 PASS、diverseUnarmedNpcCrowd.test.ts 功能与480s防死锁及雨伞全绿；npm run test:cloud-gate PASS (100/100)。"
     }
   ]
 }
