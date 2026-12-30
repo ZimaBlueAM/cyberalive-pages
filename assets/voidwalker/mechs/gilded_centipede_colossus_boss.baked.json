@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "gilded_centipede_colossus_boss",
+  "code": "MECH-CENTIPEDE-14",
+  "bakedPngFile": "gilded_centipede_colossus_boss.baked.png",
+  "bakedPngBytes": 177530,
+  "sheetWidth": 1792,
+  "sheetHeight": 1708,
+  "dirCount": 32,
+  "dirsPerRow": 16,
+  "palette15": [
+    [
+      54,
+      44,
+      58
+    ],
+    [
+      62,
+      50,
+      64
+    ],
+    [
+      98,
+      78,
+      94
+    ],
+    [
+      142,
+      114,
+      128
+    ],
+    [
+      138,
+      52,
+      68
+    ],
+    [
+      196,
+      74,
+      84
+    ],
+    [
+      240,
+      120,
+      108
+    ],
+    [
+      136,
+      94,
+      58
+    ],
+    [
+      196,
+      142,
+      78
+    ],
+    [
+      244,
+      204,
+      122
+    ],
+    [
+      148,
+      138,
+      144
+    ],
+    [
+      208,
+      196,
+      194
+    ],
+    [
+      246,
+      238,
+      232
+    ],
+    [
+      244,
+      152,
+      60
+    ],
+    [
+      255,
+      224,
+      118
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 112,
+      "cellH": 108,
+      "pivotX": 56,
+      "pivotY": 74,
+      "intactY": 0,
+      "scrapY": -1
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 42,
+      "cellH": 48,
+      "pivotX": 21,
+      "pivotY": 34,
+      "intactY": 216,
+      "scrapY": -1
+    },
+    {
+      "partId": "waist_collar",
+      "cellW": 82,
+      "cellH": 74,
+      "pivotX": 41,
+      "pivotY": 50,
+      "intactY": 312,
+      "scrapY": -1,
+      "frontOverlayY": 460
+    },
+    {
+      "partId": "karma_wheel",
+      "cellW": 96,
+      "cellH": 112,
+      "pivotX": 48,
+      "pivotY": 90,
+      "intactY": 608,
+      "scrapY": -1
+    },
+    {
+      "partId": "mandible_l",
+      "cellW": 82,
+      "cellH": 76,
+      "pivotX": 41,
+      "pivotY": 50,
+      "intactY": 832,
+      "scrapY": -1
+    },
+    {
+      "partId": "mandible_r",
+      "cellW": 82,
+      "cellH": 76,
+      "pivotX": 41,
+      "pivotY": 50,
+      "intactY": 984,
+      "scrapY": -1
+    },
+    {
+      "partId": "rib_l0",
+      "cellW": 58,
+      "cellH": 56,
+      "pivotX": 29,
+      "pivotY": 38,
+      "intactY": 1136,
+      "scrapY": -1
+    },
+    {
+      "partId": "rib_r0",
+      "cellW": 58,
+      "cellH": 56,
+      "pivotX": 29,
+      "pivotY": 38,
+      "intactY": 1248,
+      "scrapY": -1
+    },
+    {
+      "partId": "rib_l1",
+      "cellW": 58,
+      "cellH": 56,
+      "pivotX": 29,
+      "pivotY": 38,
+      "intactY": 1136,
+      "scrapY": -1
+    },
+    {
+      "partId": "rib_r1",
+      "cellW": 58,
+      "cellH": 56,
+      "pivotX": 29,
+      "pivotY": 38,
+      "intactY": 1248,
+      "scrapY": -1
+    },
+    {
+      "partId": "rib_l2",
+      "cellW": 58,
+      "cellH": 56,
+      "pivotX": 29,
+      "pivotY": 38,
+      "intactY": 1136,
+      "scrapY": -1
+    },
+    {
+      "partId": "rib_r2",
+      "cellW": 58,
+      "cellH": 56,
+      "pivotX": 29,
+      "pivotY": 38,
+      "intactY": 1248,
+      "scrapY": -1
+    },
+    {
+      "partId": "spine_0",
+      "cellW": 54,
+      "cellH": 58,
+      "pivotX": 27,
+      "pivotY": 42,
+      "intactY": 1360,
+      "scrapY": -1
+    },
+    {
+      "partId": "spine_1",
+      "cellW": 54,
+      "cellH": 58,
+      "pivotX": 27,
+      "pivotY": 42,
+      "intactY": 1360,
+      "scrapY": -1
+    },
+    {
+      "partId": "spine_2",
+      "cellW": 54,
+      "cellH": 58,
+      "pivotX": 27,
+      "pivotY": 42,
+      "intactY": 1360,
+      "scrapY": -1
+    },
+    {
+      "partId": "spine_3",
+      "cellW": 64,
+      "cellH": 78,
+      "pivotX": 32,
+      "pivotY": 62,
+      "intactY": 1476,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_fl_foot",
+      "cellW": 32,
+      "cellH": 38,
+      "pivotX": 16,
+      "pivotY": 28,
+      "intactY": 1632,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_ml_foot",
+      "cellW": 32,
+      "cellH": 38,
+      "pivotX": 16,
+      "pivotY": 28,
+      "intactY": 1632,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_rl_foot",
+      "cellW": 32,
+      "cellH": 38,
+      "pivotX": 16,
+      "pivotY": 28,
+      "intactY": 1632,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_fr_foot",
+      "cellW": 32,
+      "cellH": 38,
+      "pivotX": 16,
+      "pivotY": 28,
+      "intactY": 1632,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_mr_foot",
+      "cellW": 32,
+      "cellH": 38,
+      "pivotX": 16,
+      "pivotY": 28,
+      "intactY": 1632,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_rr_foot",
+      "cellW": 32,
+      "cellH": 38,
+      "pivotX": 16,
+      "pivotY": 28,
+      "intactY": 1632,
+      "scrapY": -1
+    }
+  ]
+}
