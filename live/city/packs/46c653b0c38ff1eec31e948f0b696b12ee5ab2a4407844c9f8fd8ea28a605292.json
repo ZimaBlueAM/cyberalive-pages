@@ -1,0 +1,627 @@
+{
+  "schema": "cyberalive.frontage-overrides/1",
+  "version": 2,
+  "updatedAt": "2026-12-30T08:50:00Z",
+  "entries": [
+    {
+      "osmId": "way_1576326567",
+      "district": "omotesando",
+      "style": 0,
+      "cladding": "zinc",
+      "word": "PRADA AOYAMA",
+      "labelCn": "表参道 · 普拉达青山菱格玻璃旗舰店",
+      "interiorUse": "office",
+      "litBias": 0.44
+    },
+    {
+      "osmId": "way_139228593",
+      "district": "omotesando",
+      "style": 1,
+      "cladding": "cypress",
+      "word": "SUNNYHILLS",
+      "labelCn": "表参道 · 隈研吾微热山丘杉木馆",
+      "interiorUse": "office",
+      "litBias": 0.46
+    },
+    {
+      "osmId": "way_96350541",
+      "district": "omotesando",
+      "style": 2,
+      "cladding": "lime",
+      "word": "TODS OMOTE",
+      "labelCn": "表参道 · TODS 混凝土树枝馆",
+      "interiorUse": "office",
+      "litBias": 0.38
+    },
+    {
+      "osmId": "way_96350546",
+      "district": "omotesando",
+      "style": 3,
+      "cladding": "lime",
+      "word": "OMOTE HILLS",
+      "labelCn": "表参道之丘 · 安藤忠雄清水画廊",
+      "interiorUse": "office",
+      "litBias": 0.42
+    },
+    {
+      "osmId": "way_96350548",
+      "district": "omotesando",
+      "style": 4,
+      "cladding": "tile",
+      "word": "GYRE DIOR",
+      "labelCn": "表参道 · GYRE 迪奥光肋旗舰塔",
+      "interiorUse": "office",
+      "litBias": 0.44
+    },
+    {
+      "osmId": "way_139228588",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "brick",
+      "word": "BLUE BOTTLE",
+      "labelCn": "南青山 · 蓝瓶手冲咖啡馆",
+      "interiorUse": "home",
+      "litBias": 0.5
+    },
+    {
+      "osmId": "way_139228602",
+      "district": "omotesando",
+      "style": 1,
+      "cladding": "cypress",
+      "word": "CAT STREET",
+      "labelCn": "表参道 · 猫街杉木买手店",
+      "interiorUse": "home",
+      "litBias": 0.4
+    },
+    {
+      "osmId": "way_96350568",
+      "district": "omotesando",
+      "style": 7,
+      "cladding": "zinc",
+      "word": "APPLE OMOTE",
+      "labelCn": "表参道 · Apple 全玻璃旗舰馆",
+      "interiorUse": "office",
+      "litBias": 0.48
+    },
+    {
+      "osmId": "way_139228616",
+      "district": "omotesando",
+      "style": 6,
+      "cladding": "tile",
+      "word": "TOKYU PLAZA",
+      "labelCn": "表参道 · 东急广场万花筒馆",
+      "interiorUse": "office",
+      "litBias": 0.46
+    },
+    {
+      "osmId": "way_139228618",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "lime",
+      "word": "AOYAMA MAISON",
+      "labelCn": "南青山 · 表参道洋房公寓",
+      "interiorUse": "home",
+      "litBias": 0.52
+    },
+    {
+      "osmId": "way_96350535",
+      "district": "omotesando",
+      "style": 0,
+      "cladding": "zinc",
+      "word": "DIOR OMOTE",
+      "labelCn": "表参道 · 迪奥玻璃概念馆",
+      "interiorUse": "office",
+      "litBias": 0.4
+    },
+    {
+      "osmId": "way_139228594",
+      "district": "omotesando",
+      "style": 6,
+      "cladding": "lime",
+      "word": "TOKYU HARAKADO",
+      "labelCn": "表参道 · 东急原角棱镜广场",
+      "interiorUse": "office",
+      "litBias": 0.44
+    },
+    {
+      "osmId": "way_139228612",
+      "district": "omotesando",
+      "style": 7,
+      "cladding": "zinc",
+      "word": "MIU MIU AOYAMA",
+      "labelCn": "南青山 · Miu Miu 极简玻璃旗舰店",
+      "interiorUse": "office",
+      "litBias": 0.44
+    },
+    {
+      "osmId": "way_140116450",
+      "district": "omotesando",
+      "style": 1,
+      "cladding": "cypress",
+      "word": "ISSEY MIYAKE",
+      "labelCn": "南青山 · 三宅一生木构概念店",
+      "interiorUse": "office",
+      "litBias": 0.4
+    },
+    {
+      "osmId": "way_140116466",
+      "district": "omotesando",
+      "style": 3,
+      "cladding": "lime",
+      "word": "COMME GARCONS",
+      "labelCn": "南青山 · 川久保玲清水旗舰店",
+      "interiorUse": "office",
+      "litBias": 0.42
+    },
+    {
+      "osmId": "way_139228626",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "brick",
+      "word": "RALPHS COFFEE",
+      "labelCn": "表参道 · Ralphs Coffee 露台馆",
+      "interiorUse": "home",
+      "litBias": 0.48
+    },
+    {
+      "osmId": "way_140116483",
+      "district": "omotesando",
+      "style": 2,
+      "cladding": "lime",
+      "word": "YOHJI AOYAMA",
+      "labelCn": "南青山 · 山本耀司雕塑立面馆",
+      "interiorUse": "office",
+      "litBias": 0.36
+    },
+    {
+      "osmId": "way_96350530",
+      "district": "omotesando",
+      "style": 4,
+      "cladding": "tile",
+      "word": "CELINE OMOTE",
+      "labelCn": "表参道 · Celine 竖肋石材旗舰店",
+      "interiorUse": "office",
+      "litBias": 0.4
+    },
+    {
+      "osmId": "way_96350577",
+      "district": "omotesando",
+      "style": 7,
+      "cladding": "zinc",
+      "word": "LOEWE CASA",
+      "labelCn": "表参道 · Casa Loewe 光庭概念馆",
+      "interiorUse": "office",
+      "litBias": 0.42
+    },
+    {
+      "osmId": "way_139228605",
+      "district": "omotesando",
+      "style": 1,
+      "cladding": "cypress",
+      "word": "YOSHIKAWA",
+      "labelCn": "表参道 · 吉川木构选物馆",
+      "interiorUse": "home",
+      "litBias": 0.38
+    },
+    {
+      "osmId": "way_139228620",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "cypress",
+      "word": "KOFFEE MAMEYA",
+      "labelCn": "表参道 · Koffee Mameya 手冲工坊",
+      "interiorUse": "home",
+      "litBias": 0.46
+    },
+    {
+      "osmId": "way_139400517",
+      "district": "omotesando",
+      "style": 4,
+      "cladding": "zinc",
+      "word": "MOMA DESIGN",
+      "labelCn": "表参道 · MoMA 设计商店大楼",
+      "interiorUse": "office",
+      "litBias": 0.44
+    },
+    {
+      "osmId": "way_139228582",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "brick",
+      "word": "CAFE KITSUNE",
+      "labelCn": "南青山 · Cafe Kitsune 庭院咖啡",
+      "interiorUse": "home",
+      "litBias": 0.48
+    },
+    {
+      "osmId": "way_139400509",
+      "district": "omotesando",
+      "style": 7,
+      "cladding": "zinc",
+      "word": "APPLE AOYAMA",
+      "labelCn": "表参道 · Apple 青山光立方馆",
+      "interiorUse": "office",
+      "litBias": 0.46
+    },
+    {
+      "osmId": "way_140116636",
+      "district": "omotesando",
+      "style": 6,
+      "cladding": "tile",
+      "word": "BAPE AOYAMA",
+      "labelCn": "青山 · BAPE 棱镜潮流空间",
+      "interiorUse": "office",
+      "litBias": 0.42
+    },
+    {
+      "osmId": "way_96350525",
+      "district": "omotesando",
+      "style": 3,
+      "cladding": "lime",
+      "word": "ACNE STUDIOS",
+      "labelCn": "南青山 · Acne Studios 清水展厅",
+      "interiorUse": "office",
+      "litBias": 0.4
+    },
+    {
+      "osmId": "way_139400501",
+      "district": "omotesando",
+      "style": 2,
+      "cladding": "lime",
+      "word": "NEZU GALLERY",
+      "labelCn": "南青山 · 根津美术风雅馆",
+      "interiorUse": "office",
+      "litBias": 0.36
+    },
+    {
+      "osmId": "way_1425315575",
+      "district": "omotesando",
+      "style": 1,
+      "cladding": "cypress",
+      "word": "PORTER OMOTE",
+      "labelCn": "表参道 · Porter 吉田包旗舰店",
+      "interiorUse": "home",
+      "litBias": 0.42
+    },
+    {
+      "osmId": "way_139228580",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "brick",
+      "word": "AOYAMA FLOWER",
+      "labelCn": "表参道 · 青山花市温室茶馆",
+      "interiorUse": "home",
+      "litBias": 0.5
+    },
+    {
+      "osmId": "way_139085674",
+      "district": "omotesando",
+      "style": 4,
+      "cladding": "tile",
+      "word": "STELLA OMOTE",
+      "labelCn": "表参道 · Stella 精品百货楼",
+      "interiorUse": "office",
+      "litBias": 0.4
+    },
+    {
+      "osmId": "way_96350520",
+      "district": "omotesando",
+      "style": 6,
+      "cladding": "zinc",
+      "word": "KITH TOKYO",
+      "labelCn": "表参道 · Kith 棱镜潮流概念店",
+      "interiorUse": "office",
+      "litBias": 0.44
+    },
+    {
+      "osmId": "way_96350566",
+      "district": "omotesando",
+      "style": 4,
+      "cladding": "zinc",
+      "word": "PALACIO",
+      "labelCn": "表参道 · 青山帕拉西奥大厦",
+      "interiorUse": "office",
+      "litBias": 0.42
+    },
+    {
+      "osmId": "way_139228635",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "cypress",
+      "word": "OMOTE KOFFEE",
+      "labelCn": "表参道 · 古民家炭焙咖啡屋",
+      "interiorUse": "home",
+      "litBias": 0.48
+    },
+    {
+      "osmId": "way_139400495",
+      "district": "omotesando",
+      "style": 3,
+      "cladding": "lime",
+      "word": "KIMIJIMA HALL",
+      "labelCn": "南青山 · 君岛设计大楼",
+      "interiorUse": "office",
+      "litBias": 0.36
+    },
+    {
+      "osmId": "way_139400518",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "brick",
+      "word": "SANYODO",
+      "labelCn": "表参道 · 山阳堂书店",
+      "interiorUse": "home",
+      "litBias": 0.48
+    },
+    {
+      "osmId": "way_139400503",
+      "district": "omotesando",
+      "style": 4,
+      "cladding": "tile",
+      "word": "WORKS AOYAMA",
+      "labelCn": "南青山 · Works 创意办公楼",
+      "interiorUse": "office",
+      "litBias": 0.38
+    },
+    {
+      "osmId": "way_139228604",
+      "district": "omotesando",
+      "style": 1,
+      "cladding": "cypress",
+      "word": "KAPITAL KOUNT",
+      "labelCn": "表参道 · Kapital 丹宁木工坊",
+      "interiorUse": "home",
+      "litBias": 0.4
+    },
+    {
+      "osmId": "way_139228586",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "lime",
+      "word": "MAISON MARGIELA",
+      "labelCn": "表参道 · Margiela 白色画廊屋",
+      "interiorUse": "home",
+      "litBias": 0.46
+    },
+    {
+      "osmId": "way_139400520",
+      "district": "omotesando",
+      "style": 7,
+      "cladding": "cypress",
+      "word": "AESOP AOYAMA",
+      "labelCn": "南青山 · Aesop 橡木玻璃概念店",
+      "interiorUse": "office",
+      "litBias": 0.44
+    },
+    {
+      "osmId": "way_96350538",
+      "district": "omotesando",
+      "style": 2,
+      "cladding": "lime",
+      "word": "BOSS OMOTE",
+      "labelCn": "表参道 · 树冠骨架设计大楼",
+      "interiorUse": "office",
+      "litBias": 0.38
+    },
+    {
+      "osmId": "way_139400500",
+      "district": "omotesando",
+      "style": 3,
+      "cladding": "lime",
+      "word": "MATSUMOTO",
+      "labelCn": "南青山 · 松本设计大楼",
+      "interiorUse": "office",
+      "litBias": 0.34
+    },
+    {
+      "osmId": "way_96350557",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "brick",
+      "word": "AOYAMA TERRACE",
+      "labelCn": "南青山 · 露台轻食公寓",
+      "interiorUse": "home",
+      "litBias": 0.52
+    },
+    {
+      "osmId": "way_96350574",
+      "district": "omotesando",
+      "style": 0,
+      "cladding": "zinc",
+      "word": "CARTIER OMOTE",
+      "labelCn": "表参道 · 晶格珠宝旗舰馆",
+      "interiorUse": "office",
+      "litBias": 0.42
+    },
+    {
+      "osmId": "way_96350579",
+      "district": "omotesando",
+      "style": 1,
+      "cladding": "cypress",
+      "word": "HUMAN MADE",
+      "labelCn": "表参道 · 复古木构潮牌馆",
+      "interiorUse": "home",
+      "litBias": 0.42
+    },
+    {
+      "osmId": "way_139400523",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "brick",
+      "word": "BREAD ESPRESSO",
+      "labelCn": "表参道 · 面包与浓缩咖啡屋",
+      "interiorUse": "home",
+      "litBias": 0.5
+    },
+    {
+      "osmId": "way_96350527",
+      "district": "omotesando",
+      "style": 4,
+      "cladding": "zinc",
+      "word": "LOUIS OMOTE",
+      "labelCn": "表参道 · 叠箱光幕旗舰大厦",
+      "interiorUse": "office",
+      "litBias": 0.44
+    },
+    {
+      "osmId": "way_96350540",
+      "district": "omotesando",
+      "style": 6,
+      "cladding": "tile",
+      "word": "GYRE GALLERY",
+      "labelCn": "表参道 · GYRE 棱镜画廊副馆",
+      "interiorUse": "office",
+      "litBias": 0.4
+    },
+    {
+      "osmId": "way_139400514",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "cypress",
+      "word": "LE LABO AOYAMA",
+      "labelCn": "南青山 · Le Labo 手工调香屋",
+      "interiorUse": "home",
+      "litBias": 0.46
+    },
+    {
+      "osmId": "way_139400525",
+      "district": "omotesando",
+      "style": 1,
+      "cladding": "cypress",
+      "word": "KIDDY LAND",
+      "labelCn": "表参道 · Kiddy Land 潮玩馆",
+      "interiorUse": "home",
+      "litBias": 0.44
+    },
+    {
+      "osmId": "way_139400505",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "brick",
+      "word": "SHOZO COFFEE",
+      "labelCn": "北青山 · Shozo 手冲咖啡铺",
+      "interiorUse": "home",
+      "litBias": 0.48
+    },
+    {
+      "osmId": "way_209692980",
+      "district": "omotesando",
+      "style": 4,
+      "cladding": "zinc",
+      "word": "AO AOYAMA",
+      "labelCn": "表参道 · Ao 青山水晶塔",
+      "interiorUse": "office",
+      "litBias": 0.48
+    },
+    {
+      "osmId": "way_140087598",
+      "district": "omotesando",
+      "style": 3,
+      "cladding": "lime",
+      "word": "SPIRAL",
+      "labelCn": "表参道 · Spiral 青山艺术中心",
+      "interiorUse": "office",
+      "litBias": 0.46
+    },
+    {
+      "osmId": "way_96354459",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "cypress",
+      "word": "SHOZO TOKYO",
+      "labelCn": "北青山 · SHOZO TOKYO 咖啡杂货",
+      "interiorUse": "home",
+      "litBias": 0.48
+    },
+    {
+      "osmId": "way_140116553",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "brick",
+      "word": "AOYAMA MANSION",
+      "labelCn": "南青山 · 第一公寓住宅楼",
+      "interiorUse": "home",
+      "litBias": 0.56
+    },
+    {
+      "osmId": "way_140116633",
+      "district": "omotesando",
+      "style": 3,
+      "cladding": "tile",
+      "word": "313 AOYAMA",
+      "labelCn": "南青山 · 313 艺术大厦",
+      "interiorUse": "office",
+      "litBias": 0.38
+    },
+    {
+      "osmId": "way_140116568",
+      "district": "omotesando",
+      "style": 4,
+      "cladding": "zinc",
+      "word": "ZENKODO TOWER",
+      "labelCn": "表参道 · 善光堂高层大厦",
+      "interiorUse": "office",
+      "litBias": 0.44
+    },
+    {
+      "osmId": "way_96351448",
+      "district": "omotesando",
+      "style": 4,
+      "cladding": "tile",
+      "word": "KAWASHIMA BLDG",
+      "labelCn": "表参道 · 川岛高层办公塔",
+      "interiorUse": "office",
+      "litBias": 0.44
+    },
+    {
+      "osmId": "way_140008964",
+      "district": "omotesando",
+      "style": 4,
+      "cladding": "zinc",
+      "word": "MARUSHIN",
+      "labelCn": "南青山 · 丸新写字楼",
+      "interiorUse": "office",
+      "litBias": 0.44
+    },
+    {
+      "osmId": "way_138671945",
+      "district": "omotesando",
+      "style": 5,
+      "cladding": "lime",
+      "word": "SEVEN HEIGHTS",
+      "labelCn": "青山 · 七号高层住宅楼",
+      "interiorUse": "home",
+      "litBias": 0.58
+    },
+    {
+      "osmId": "way_138932378",
+      "district": "omotesando",
+      "style": 4,
+      "cladding": "tile",
+      "word": "OSAKI SQ",
+      "labelCn": "表参道 · 大崎广场大厦",
+      "interiorUse": "office",
+      "litBias": 0.38
+    },
+    {
+      "osmId": "way_527545882",
+      "district": "omotesando",
+      "style": 1,
+      "cladding": "cypress",
+      "word": "URBAN TERRACE",
+      "labelCn": "青山 · 都市露台公寓",
+      "interiorUse": "home",
+      "litBias": 0.52
+    },
+    {
+      "osmId": "way_96368998",
+      "district": "omotesando",
+      "style": 0,
+      "cladding": "zinc",
+      "word": "AOYAMA EYES",
+      "labelCn": "表参道 · 青山之眼画廊",
+      "interiorUse": "office",
+      "litBias": 0.42
+    }
+  ]
+}
