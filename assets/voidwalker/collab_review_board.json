@@ -2804,6 +2804,14 @@
       "timestamp": "2026-12-30T23:07:30.000Z",
       "title": "街头出怪醒目预警 + 室外/室内体积区分 + 三层建筑高度外墙盘踞 Boss「檐脊噬楼 · 骨钟巨魅」(9.61m)",
       "summary": "1) 街头出怪立体多层级预警（streetEncounter.ts）：解锁室外地面双环地震裂纹预警印记 + 屏幕边缘高对比脉冲警戒条与指向徽章 + 街头怪群倒计时条 + 建筑/街头首领身高预警卡片，且室外首领预警起始即提前鸣响警报音效。2) 室外与室内体型分级（machineGuardians.ts / mechPainter.ts / plantShade.ts）：新增 guardianArenaScale 与 guardianHeight(key, indoor)，街头开放区域 Boss 渲染与足底投影明显大于室内紧凑空间，不破坏物理碰撞隔离与全部既有单测。3) 9.61m 三层建筑高度外墙盘踞 Boss「檐脊噬楼 · 骨钟巨魅」(MECH-BELFRY-15 / cathedral_facade_leviathan_boss)：挂载最后 1 处重复站位 683（上海交响乐团·复兴乐声沦陷广场，实现全 8 站位 8 位完全独立 Boss）；离线 3D 体积雕塑烘焙 12 组建筑钟楼零件 × 32 向无黑边图集（1792×2312、14 色、BT.601 L>=64、0% #000000、0 孤噪）、5 族 3D 倒地翻滚库（belfry-fall-0d9bb362850c9dc5.vwc）与 43 姿态 × 32 向二楼铸铁阳台驾驶员库（belfry-gesture-a42e71988d6e3c91.vwc）；实装真实建筑外墙吸附与横向攀移系统（guardian/facadePerch.ts）及墙面裂隙/高空锚链/落灰 1×1 像素特效，搭配 2.65× 超高霸体（抗 7 连散弹、需 8 连持续火力破韧）与四套高空坠钟/檐爪/钟摆断楼招式。"
+    },
+    {
+      "id": "VW-1046",
+      "status": "VERIFIED_DEPLOYED",
+      "owner": "Antigravity",
+      "timestamp": "2026-12-30T23:43:00.000Z",
+      "title": "四层幕墙高度霓虹广告巨兽「幕墙噬霓 · 霓虹巨蛟」(9.73m) + 霓虹幕墙吸附/屋檐压迫影特效 + 普通街头机械怪室外/室内体型分级",
+      "summary": "1) 新增第 9 位独立机械守护者 & 第 2 位建筑高度外墙盘踞巨兽「幕墙噬霓 · 霓虹巨蛟」(MECH-NEON-HYDRA-16 / billboard / neon_facade_hydra_boss，站位 684，实高 9.73m 四层幕墙级)：保留既有全部 8 位独立 Boss，挂载东京涩谷道玄坂霓虹幕墙沦陷大厦（tyo_lair_684_shibuya_neon_facade）并接入全球 9 Boss 街区轮换（STREET_MACHINES / GLOBAL_BOSS_ROTATION）。2) 离线 3D 体积雕塑烘焙 12 组幕墙灯牌/天台高压线圈/维修吊臂零件 × 32 向无黑边图集（1792×2328、14 色、BT.601 L>=66、0% #000000、0 孤噪）、5 族 3D 倒地翻滚库（billboard-fall-786ca7fd4ec9b34c.vwc）与 43 姿态 × 32 向天台猫道驾驶员库（billboard-gesture-e7fb2c9a7168f579.vwc）；具备 2.75× 极高霸体（抗 7 连散弹、需 8 连持续火力破韧）与四套高压幕墙招式（招牌坠街/高压幕墙斩/吊臂狂扫/天台电索阵）+ 二阶段黑电过载变奏 + 双绞盘回拉。3) 升级 facadePerch.ts 支持 neon_curtain 幕墙主题与建筑巨兽屋檐压迫投地影（玻璃裂纹 + 6 根高空带电火花导线 + 霓虹碎屑雨，零 #000000）。4) 常规街头机械怪（poeMechanicalRender.ts / OneThumbDuelArena.tsx）同步实装室外/室内体型分级（重装傀儡 1.22× 街头 vs 0.88× 室内，轻型机械体 1.08× 街头 vs 0.92× 室内）。全门禁通过：tsc 0 报错、51 套件 538/538 PASS、verify.mjs 30 套件 508/508 + 9 Boss 216 用例矩阵 0 问题（ms50=0.583ms）、cloud-gate PASS (100/100)。"
     }
   ]
 }

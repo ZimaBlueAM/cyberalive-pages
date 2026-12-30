@@ -1,0 +1,262 @@
+{
+  "schemaVersion": "voidwalker-mech-monster-v1",
+  "modelId": "neon_facade_hydra_boss",
+  "code": "MECH-NEON-HYDRA-16",
+  "bakedPngFile": "neon_facade_hydra_boss.baked.png",
+  "bakedPngBytes": 217137,
+  "sheetWidth": 1792,
+  "sheetHeight": 2328,
+  "dirCount": 32,
+  "dirsPerRow": 16,
+  "palette15": [
+    [
+      54,
+      62,
+      82
+    ],
+    [
+      58,
+      66,
+      88
+    ],
+    [
+      94,
+      106,
+      134
+    ],
+    [
+      142,
+      158,
+      186
+    ],
+    [
+      150,
+      82,
+      56
+    ],
+    [
+      212,
+      126,
+      72
+    ],
+    [
+      248,
+      186,
+      104
+    ],
+    [
+      154,
+      54,
+      116
+    ],
+    [
+      220,
+      76,
+      162
+    ],
+    [
+      255,
+      148,
+      214
+    ],
+    [
+      138,
+      154,
+      166
+    ],
+    [
+      188,
+      208,
+      218
+    ],
+    [
+      234,
+      246,
+      252
+    ],
+    [
+      78,
+      226,
+      246
+    ],
+    [
+      228,
+      252,
+      255
+    ]
+  ],
+  "parts": [
+    {
+      "partId": "chassis",
+      "cellW": 112,
+      "cellH": 112,
+      "pivotX": 56,
+      "pivotY": 74,
+      "intactY": 0,
+      "scrapY": -1
+    },
+    {
+      "partId": "truss_mid",
+      "cellW": 108,
+      "cellH": 120,
+      "pivotX": 54,
+      "pivotY": 72,
+      "intactY": 224,
+      "scrapY": -1
+    },
+    {
+      "partId": "catwalk_socket",
+      "cellW": 86,
+      "cellH": 78,
+      "pivotX": 43,
+      "pivotY": 50,
+      "intactY": 464,
+      "scrapY": -1,
+      "frontOverlayY": 620
+    },
+    {
+      "partId": "energy_core",
+      "cellW": 48,
+      "cellH": 52,
+      "pivotX": 24,
+      "pivotY": 36,
+      "intactY": 1508,
+      "scrapY": -1
+    },
+    {
+      "partId": "neon_spine",
+      "cellW": 104,
+      "cellH": 122,
+      "pivotX": 52,
+      "pivotY": 72,
+      "intactY": 776,
+      "scrapY": -1
+    },
+    {
+      "partId": "upper_billboard",
+      "cellW": 112,
+      "cellH": 120,
+      "pivotX": 56,
+      "pivotY": 72,
+      "intactY": 1020,
+      "scrapY": -1
+    },
+    {
+      "partId": "rooftop_coil",
+      "cellW": 104,
+      "cellH": 124,
+      "pivotX": 52,
+      "pivotY": 98,
+      "intactY": 1260,
+      "scrapY": -1
+    },
+    {
+      "partId": "crane_l",
+      "cellW": 88,
+      "cellH": 82,
+      "pivotX": 44,
+      "pivotY": 48,
+      "intactY": 1612,
+      "scrapY": -1
+    },
+    {
+      "partId": "crane_r",
+      "cellW": 88,
+      "cellH": 82,
+      "pivotX": 44,
+      "pivotY": 48,
+      "intactY": 1776,
+      "scrapY": -1
+    },
+    {
+      "partId": "sign_l0",
+      "cellW": 64,
+      "cellH": 76,
+      "pivotX": 32,
+      "pivotY": 48,
+      "intactY": 1940,
+      "scrapY": -1
+    },
+    {
+      "partId": "sign_r0",
+      "cellW": 64,
+      "cellH": 76,
+      "pivotX": 32,
+      "pivotY": 48,
+      "intactY": 2092,
+      "scrapY": -1
+    },
+    {
+      "partId": "sign_l1",
+      "cellW": 64,
+      "cellH": 76,
+      "pivotX": 32,
+      "pivotY": 48,
+      "intactY": 1940,
+      "scrapY": -1
+    },
+    {
+      "partId": "sign_r1",
+      "cellW": 64,
+      "cellH": 76,
+      "pivotX": 32,
+      "pivotY": 48,
+      "intactY": 2092,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_fl_foot",
+      "cellW": 38,
+      "cellH": 42,
+      "pivotX": 19,
+      "pivotY": 30,
+      "intactY": 2244,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_ml_foot",
+      "cellW": 38,
+      "cellH": 42,
+      "pivotX": 19,
+      "pivotY": 30,
+      "intactY": 2244,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_rl_foot",
+      "cellW": 38,
+      "cellH": 42,
+      "pivotX": 19,
+      "pivotY": 30,
+      "intactY": 2244,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_fr_foot",
+      "cellW": 38,
+      "cellH": 42,
+      "pivotX": 19,
+      "pivotY": 30,
+      "intactY": 2244,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_mr_foot",
+      "cellW": 38,
+      "cellH": 42,
+      "pivotX": 19,
+      "pivotY": 30,
+      "intactY": 2244,
+      "scrapY": -1
+    },
+    {
+      "partId": "leg_rr_foot",
+      "cellW": 38,
+      "cellH": 42,
+      "pivotX": 19,
+      "pivotY": 30,
+      "intactY": 2244,
+      "scrapY": -1
+    }
+  ]
+}
