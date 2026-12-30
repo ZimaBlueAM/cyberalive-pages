@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
-  "updatedAt": "2026-12-30T15:48:18.671Z",
+  "updatedAt": "2026-12-30T17:38:00Z",
   "repo": "ZimaBlueAM/dice-source",
   "branch": "feat/voidwalker-action-and-city-expansion",
   "liveUrl": "https://cyberalive.com/review.html",
@@ -2725,6 +2725,51 @@
       "details": "1) 60 种世界热门猫狗独立建模与离线烘焙：保留既有赤柴犬（dog_shiba）与橘白街猫（cat_street），新建程序化 3D 雕塑骨架工厂 worldDogBreeds3d.mjs（39 犬）与 worldCatBreeds3d.mjs（19 猫），按品种独立构建肩高米制（0.19m 吉娃娃/曼基康至 0.80m 大丹犬，严格锚定 1.72m=112px）、10 类耳型、8 类尾型、7 类被毛围脖/胡须/垂裙/褶皱与真实 3D 斑纹（大麦町斑点、蓝陨石、三花、重点色、虎斑、玫瑰豹纹、圣伯纳雪山木桶等），全部离线烘焙 16 向 × 6 动作（idle/sit/happy/walk/trot/run）无黑边图集至 public/assets/voidwalker/pets/，58/58 全部通过 Gate A2（<=14 色、BT.601 L>=44、0% #000000、二值 Alpha）与 Gate A9（饱和度<=0.52、过曝白=0%、1px 孤噪<=5.5%）。2) 最多 3 宠同时随行小队：petCompanion.ts 支持懒加载 60 品种图集（零首包体积膨胀）、左翼/右翼/后卫三槽位 V 型编队跟脚、同队宠物间礼貌防叠绕行（MIN_SPACING=30px）、4 态自然行为（follow_heel / idle_settle / affection_emote / combat_evade）、零阻挡主角/弹道、乘车/跨区同步与 localStorage 持久化。3) 底部胶囊「我的」新增「宠物」页签（PetCompanionPanel.tsx）：顶部 3 宠随行小队槽位 + 「摸摸全队 ♥」互动 + 16 向可拖动实机像素预览台（6 动作切换）+ 猫/狗分类、迷你~巨型体型筛选与中英文搜索。",
       "methodOrSkill": "voidwalker-animals & voidwalker-street-pets Track P 规范（Gate A1–A9 全绿、单只单 drawImage、零逐帧 GC、零 backdrop-filter）。",
       "verification": "58/58 新品种离线烘焙 Gate A2+A9 0 失败并完成 58 品种成图视觉复核；npx tsc --noEmit 0 报错；Vitest 6 套件 47/47 PASS（petCompanion / petFetch / petSafety / anfuStreetPets / iosCapsuleHud / poeGlobalWorld）；npm run test:cloud-gate PASS (100/100)。"
+    },
+    {
+      "id": "VW-1045",
+      "author": "antigravity",
+      "timestamp": "2026-12-30T17:38:00Z",
+      "status": "fixed_pending_qa",
+      "area": "omotesando_boutiques_street_atlas_incident_atlases_1_2_30",
+      "title": "CyberAlive 1.2.30：表参道 12 套小而美临街精品店铺 + 地图一键直达表参道（优化版）+ 48 张场景遭遇图集按店懒加载实装",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html",
+        "https://github.com/ZimaBlueAM/dice-source/issues/11"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/cityKit/omoteBoutique.ts",
+        "src/games/voidwalker/world/cityKit/omoteBoutique.test.ts",
+        "src/games/voidwalker/world/anfuSpriteStackCity.ts",
+        "src/games/voidwalker/world/cityKit/lettering.ts",
+        "src/games/voidwalker/world/cityKit/shop.ts",
+        "src/games/voidwalker/world/cityKit/canopy.ts",
+        "src/games/voidwalker/world/cityKit/localPaving.ts",
+        "src/games/voidwalker/world/shibuyaPlantStack.ts",
+        "src/games/voidwalker/world/shibuyaStreetAssets.ts",
+        "src/games/voidwalker/world/scatterOrigin.ts",
+        "src/games/voidwalker/world/decor/worldScatterHot.test.ts",
+        "src/games/voidwalker/world/anfuWalkerSheet.ts",
+        "src/games/voidwalker/world/StreetAtlas.tsx",
+        "src/games/voidwalker/world/streetAtlas.css",
+        "src/games/voidwalker/world/MetroExpress.tsx",
+        "src/games/voidwalker/world/MetroExpress.test.tsx",
+        "src/games/voidwalker/world/metroMapNavigation.test.ts",
+        "src/games/voidwalker/world/incidentArt/incidentAtlasRuntime.ts",
+        "src/games/voidwalker/world/incidentArt/incidentAtlasRuntime.test.ts",
+        "src/games/voidwalker/world/cityIncident.ts",
+        "src/games/voidwalker/world/roomMimics.ts",
+        "src/games/voidwalker/world/roomMimicArt.ts",
+        "src/games/voidwalker/world/anfuPassages.ts",
+        "src/games/voidwalker/modes/poe3MinRunEngine.ts",
+        "src/games/voidwalker/modes/skills/combatDepth.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "1) 表参道临街一楼 12 套小而美精品店铺体系（omoteBoutique.ts）：面向表参道全线临街底商新增 12 套 64×112 独立手绘 1×1 无黑边像素精品店门面（手冲咖啡烘焙、微热山丘甜点橱窗、青翠花艺温室、奢品买手陈列、独立艺术书店、香氛药房、桧木暖帘抹茶屋、黑胶试听屋、光学眼镜腕表画廊、球鞋概念墙、器物陶瓷与意式冰淇淋档口），支持可进门门店左右双侧 fullVitrine 联动并保留破窗破坏回退；全量通过 <=15 色、0% #000000、BT.601 L>=46 与零孔洞校验且走 LRU 缓存（运行时 0.00ms/帧）。2) 表参道旗舰风貌精修：lettering.ts 补齐 3×5 微型拉丁建筑字库（恢复 SUNNYHILLS / PRADA / DIOR / BLUE BOTTLE 等最长 16 字符门头铭牌）；移除表参道店铺的理发剪刀图标并换装精品徽标与多样顶棚配色；localPaving.ts 提亮为东京暖香槟花岗岩人行道；scatterOrigin.ts 校准表参道 B4 基准坐标恢复 R10 26 件精选街景摆件；anfuWalkerSheet.ts + OneThumbDuelArena.tsx 根除未就绪行人的幽灵脚底影并预热多元人群；shibuyaPlantStack.ts + shibuyaStreetAssets.ts + OneThumbDuelArena.tsx 补齐表参道冬夜榉木香槟金微灯串与沿街橱窗/大道均匀暖光池。3) 地图直达表参道：StreetAtlas.tsx 新增「热门精修街区 · 乘地铁直达」精选条，首张高亮卡片「东京 · 表参道（优化版）」（精修 98% · 乘地铁）点击后自动步行去最近地铁站并预选表参道（无瞬移作弊）。4) 48 张 Codex 场景遭遇图集按店懒加载实装（incidentAtlasRuntime.ts）：严格按进店店铺类型仅拉取 4–6 张对应 .webp 图集（街面 0 预热、出店即释放）、单向阶段机（S0→S1→S2↔S3→S4）、道具独占与零旁白文本。",
+      "methodOrSkill": "AGENTS.md 铁律 1–6 + 13 条硬约束；无头 Chromium SwiftShader 真实日景/夜景/移动端地图/进店遭遇多维截图经 view_file 逐张签收；基于最新主干 36fa401a（含 VW-1042~1044）零冲突变基发版。",
+      "verification": "omoteBoutique / lettering / anfuSpriteStackCity / regionalStreetTrees / incidentAtlasRuntime / worldScatterHot / metroMapNavigation / MetroExpress / mechCentipedeColossus / petCompanion / iosCapsuleHud 全绿；npx tsc --noEmit 0 报错；npm run test:cloud-gate PASS (100/100)；check-city-concurrent & check-city-release --parallel PASS；check_cyberalive_shell PASS；Playwright CDP 实机验收表参道日景 12 精品店、SUNNYHILLS 门头、夜景榉木香槟金灯饰、无幽灵行人、地图直达表参道、以及进店懒加载 6 张遭遇 .webp（街面 0 请求）全部经 view_file 签收；同步发布 CyberAlive 1.2.30（保持 R10 / W28）。"
     }
   ],
   "items": [
