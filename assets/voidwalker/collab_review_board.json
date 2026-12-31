@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
-  "updatedAt": "2026-12-31T06:55:51Z",
+  "updatedAt": "2026-12-31T07:44:29Z",
   "repo": "ZimaBlueAM/dice-source",
   "branch": "feat/voidwalker-action-and-city-expansion",
   "liveUrl": "https://cyberalive.com/review.html",
@@ -2864,6 +2864,45 @@
       "details": "1) 将仓库已打包但此前未挂载的 4 只 E259 场景 Boss（G7B 时械执刑者 / G8B 双臂机械师 / G11B 闸门铁卫 / G12B 铁骑圣母）及 9 份 16 向投掷物 WebP 图集正式接入 INCIDENT_VENUE_PROFILES（13 场所全覆盖 48/48 图集、13 只 Boss G1B–G13B、17 份投掷物、18 只小怪，零不可达资源）。2) 严格保持按单场所懒加载（G7B 7 张，其余 4–6 张）与离场立即释放，pwaPrewarmer.ts 零预热。3) 修复室内 Boss 渲染优先级：activeIncident && enemy.archetype === \"boss\" 优先绘制已就绪的 E259 图集并仅在 ready 绘制成功后写入 enemy.incidentSheetId，解码期间回退 drawStreetMachine（室外街道无 activeIncident，继续使用 9 只机械巨兽）；同步跳过室内 E259 Boss 脚底的室外机械阴影 plantShade/remains。4) 补齐 machine_cast 阶段 S2<->S3 切换与蓄力后撤(-4px)/出击前探(+7px)/收势(+2px)/待机呼吸(±1.5px) 动作表现，接入 drawIncidentSeedThrowable 让室内 Boss 投掷专属 16 向场景物件，并通过 getIncidentBossMeta 在血条 HUD 展示对应 E259 Boss 名称与称号（室外机械 Boss 保持原名）。5) 更新 streetEncounter.test.ts 源码契约断言并扩展 incidentAtlasRuntime.test.ts 覆盖 48/48 图集、4 新场所路由/懒加载/释放、machine_cast 动效、投掷物渲染与 HUD 映射。",
       "methodOrSkill": "按需分段核查 + 严格最小白名单改动 + 零新烘焙复用主干已验证 48 张 E259 WebP 图集；坚守 45° 视角、零 #000000、零旁白文本、单场所懒加载与室外 9 Boss 无回归。",
       "verification": "12/12 定向 Vitest 套件全绿（135/135 tests PASS, 0 fail/skip：incidentAtlasRuntime 11、cityIncident 18、streetHunt 3、streetDuelPlay 25、mechComet 9、mechPlantShade 2、mechBattle 12、mechBelfryFacadeBoss 4、mechBillboardFacadeBoss 3、streetEncounter 20、combatDepth 12、roomMimics 16）；随后执行 CyberAlive 1.2.32 六项标准预检链（tsc、test:cloud-gate、check-city-concurrent、check-city-release --parallel、deploy_cyberalive.sh --no-push、check_cyberalive_shell）全绿后上线并实机回读。"
+    },
+    {
+      "id": "VW-1049",
+      "author": "antigravity",
+      "timestamp": "2026-12-31T07:44:29Z",
+      "status": "fixed_pending_qa",
+      "area": "map_list_bento_autonav_multiquest_boss_hotupdate_1_2_33",
+      "title": "CyberAlive 1.2.33：地图/列表双模式与统一分类筛选 + 便当卡片直达自动导航（追踪/前往→走路或打车）+ 多任务并行 + Boss 热更新管线",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html",
+        "https://cyberalive.com/live/city/boss-catalog-v1.json",
+        "https://github.com/ZimaBlueAM/dice-source/issues/11"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/poeWorldLoopEngine.ts",
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "src/games/voidwalker/world/cityLives/SoulForum.tsx",
+        "src/games/voidwalker/world/cityLives/residentWishes.test.ts",
+        "src/games/voidwalker/world/AtlasPlot.tsx",
+        "src/games/voidwalker/world/StreetAtlas.tsx",
+        "src/games/voidwalker/world/streetAtlas.css",
+        "src/games/voidwalker/world/metroMapNavigation.test.ts",
+        "src/games/voidwalker/world/bossHotCatalog.ts",
+        "src/games/voidwalker/world/bossHotCatalog.test.ts",
+        "src/games/voidwalker/world/incidentArt/incidentAtlasRuntime.ts",
+        "src/games/voidwalker/world/machineGuardians.ts",
+        "src/games/voidwalker/world/worldCombatEcology.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/online/cityFeed.ts",
+        "src/games/voidwalker/online/cityRevision.ts",
+        "src/games/voidwalker/online/cityPacks.ts",
+        "public/live/city/boss-catalog-v1.json",
+        "scripts/boss-release.mjs",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "1) 多任务并行（POE_MAX_ACTIVE_QUESTS=6）：支持同时接取并并行推进最多 6 个居民委托、独立按 questId 交付领奖，保持 activeQuest 与 activeQuests 兼容同步且不破坏历史存档读取字节稳定性（poeLootProtection 全绿）；同步更新 SoulForum 心愿板与 NPC 对话。2) 地图模式 / 列表模式双模式与统一筛选：底部栏切换地图模式 ↔ 列表模式；顶部统一「全部 / 战斗 / 任务 / 地铁 / 商店」筛选条联动 SVG 地图图层与便当列表。3) 便当卡片直达自动导航：每个目的地显示为紧凑 Bento 行，直接提供「追踪」与「前往」，点击「前往」在卡片内弹出「走路过去 / 打车过去」二选一；用标题右侧小图标替代占空间的大标签（易/普/难/极难度徽标、任务可交付 ✓ 绿标与 x/y 进度），并在战斗楼栋副标题直接显示对应 E259 首领名，保留「随机一场」与全部既有测试钩子。4) Boss 热更新能力（cyberalive.boss-catalog/1）：新增 bossHotCatalog.ts、public/live/city/boss-catalog-v1.json 与 scripts/boss-release.mjs，接入 CityPacks revisions/N.bosses.json 可选 sidecar（firstBossRevision=11，完全兼容 R10）、incidentAtlasRuntime、machineGuardians 与 worldCombatEcology，支持免发版热新增 E259 Boss/投掷物/场所映射、热调参室外机械 Boss 及热增室外 Boss 领地，严格校验同源路径、SHA-256、<=4096×4096 与零 #000000（BT.601 L>=42）。",
+      "methodOrSkill": "复用 frontageHotOverrides + CityPacks sidecar 架构与 48/48 E259 图集；零 backdrop-filter、零 #000000、pwaPrewarmer.ts 零预热、R10 完全兼容。",
+      "verification": "boss-release.mjs check public/live/city/boss-catalog-v1.json OK；17/17 定向 Vitest 套件全绿（157/157 tests PASS，含 bossHotCatalog、residentWishes 多任务、metroMapNavigation 地图/列表便当导航、iosCapsuleHud、poeLootProtection、cityPacks、incidentAtlasRuntime 等）；随后执行 CyberAlive 1.2.33 六项标准预检链全绿后上线并实机回读。"
     }
   ],
   "items": [
