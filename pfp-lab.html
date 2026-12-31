@@ -436,7 +436,7 @@
     }
     .layers-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: 8px;
     }
     .layer-card {
@@ -518,7 +518,7 @@
     /* Hooks strip */
     .hooks-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 8px;
     }
     .hook-box {
@@ -666,13 +666,13 @@
     <header>
       <div class="brand-col">
         <div class="title-row">
-          <h1>CyberAlive · 48×48 像素头像工坊</h1>
+          <h1>CyberAlive · 48×48 零穿模像素头像工坊</h1>
           <span class="pill accent">Veilance × Azuki</span>
-          <span class="pill mint">CA2 · 创世 10K + 100 万池</span>
+          <span class="pill mint">CA3 · 8大基底 × 800万池</span>
           <span class="pill">全 44 角色立绘</span>
         </div>
         <p class="sub">
-          美术级 48×48 无纯黑暖选择性描边 · 玩家总账号可无限随机抽头像（单性别 100 万 / 创世 10K，13B DNA 零流同步）· 全部可控制主角固定使用专属 48×48 立绘头像（含未上线 21 英雄/Boss + 14 城居 NPC）
+          线上原生 48×48 柔和选择性描边手绘像素风 · 8 大异构基底（女青/男青/正太/萝莉/老男/壮汉/长辈女/御姐）× 10 肤色 × 12 眼 × 12 嘴 × 真前后分层发 · 背景 100% 不占随机与稀有度 · 数学级 0 穿模
         </p>
       </div>
       <div class="head-actions">
@@ -682,7 +682,7 @@
 
     <nav class="tabs-bar" role="tablist" aria-label="工坊视图切换">
       <button type="button" class="tab-btn" role="tab" id="tab-btn-workshop" data-tab="workshop" aria-selected="true">
-        🎲 10K / 100 万无限随机工坊
+        🎲 CA3 48×48 零穿模无限随机工坊
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-btn-live9" data-tab="live9" aria-selected="false">
         ⭐ 已上线 9 位主角（48px）
@@ -692,32 +692,30 @@
       </button>
     </nav>
 
-    <!-- TAB 1: MODULAR 10K / 1M WORKSHOP -->
+    <!-- TAB 1: NATIVE 48x48 ZERO-CLIP CA3 WORKSHOP -->
     <section id="panel-workshop" class="tab-panel" role="tabpanel">
       <div class="workshop-grid">
         <div class="panel">
           <div class="controls-row">
-            <div class="seg" role="group" aria-label="性别选择">
-              <button type="button" id="btn-gender-f" aria-pressed="true">♀ 女</button>
-              <button type="button" id="btn-gender-m" aria-pressed="false">♂ 男</button>
-            </div>
             <div class="seg" role="group" aria-label="组合池选择">
-              <button type="button" id="btn-pool-all" aria-pressed="true">100万池</button>
+              <button type="button" id="btn-pool-all" aria-pressed="true">800万全池</button>
               <button type="button" id="btn-pool-10k" aria-pressed="false">创世10K</button>
             </div>
             <span class="pity-chip" id="pity-chip">保底 0/30</span>
           </div>
 
+          <div class="filter-strip" id="arch-filters" role="group" aria-label="选择8大人物基底"></div>
+
           <div class="stage-card" id="stage-card" data-testid="lab-active-card">
             <div class="stage-head">
-              <span class="tier-badge" id="tier-badge">经典</span>
-              <span class="serial-txt" id="serial-txt">OPEN 1M · ♀ #0000001</span>
+              <span class="tier-badge" id="tier-badge">普通</span>
+              <span class="serial-txt" id="serial-txt">CA3-FY-#000001</span>
             </div>
 
             <div class="stage-main">
               <div class="hero-frame">
                 <canvas id="canvas-main" class="pixelated" width="48" height="48"></canvas>
-                <span class="persona-pill" id="persona-pill">冷静锋利 · ♀</span>
+                <span class="persona-pill" id="persona-pill">女青年 · 静谧审视</span>
               </div>
               <div class="stage-meta">
                 <div class="scale-strip" aria-label="真实游戏缩放实测">
@@ -738,9 +736,14 @@
               </div>
             </div>
 
+            <div class="controls-row" style="justify-content:space-between;margin-top:2px">
+              <span style="font-size:11px;color:#9ea9be">画布底色（纯展示，不占随机/不计稀有度）</span>
+              <div class="filter-strip" id="backdrop-filters" role="group" aria-label="画布底色切换"></div>
+            </div>
+
             <div class="dna-bar">
               <label for="dna-input">DNA</label>
-              <input id="dna-input" type="text" value="" spellcheck="false" autocomplete="off" aria-label="CA2 或 CA1 DNA 编码" />
+              <input id="dna-input" type="text" value="" spellcheck="false" autocomplete="off" aria-label="CA3 / CA2 / CA1 DNA 编码" />
               <button type="button" class="mini-btn" id="btn-decode">解码</button>
               <button type="button" class="mini-btn" id="btn-copy">复制</button>
             </div>
@@ -760,15 +763,15 @@
         <div class="panel">
           <div>
             <div class="sec-head" style="margin-bottom:8px">
-              <span class="sec-title">5 层像素锁定拆解（零错位 · 实时重着色）</span>
-              <span class="sec-sub">背景 + 素体 + 发型 + Veilance 外搭 + 机能配饰</span>
+              <span class="sec-title">6 层前后分层零穿模拆解（线上原生 48×48 锁定）</span>
+              <span class="sec-sub">Z1 后发 · Z3 异构素体 · Z4 独立五官 · Z5 分层穿搭 · Z8 前发 · Z9 零穿模配饰</span>
             </div>
             <div class="layers-grid" id="layers-grid"></div>
           </div>
 
           <div>
             <div class="sec-head" style="margin-bottom:8px">
-              <span class="sec-title">18 张实时弹卡墙（点击任意头像加载详情）</span>
+              <span class="sec-title">18 张同底色实时弹卡墙（零背景干扰 · 纯凭人设辨识）</span>
               <button type="button" class="mini-btn" id="btn-batch-shuffle">⚡ 再换 18 张</button>
             </div>
             <div class="batch-grid" id="batch-grid"></div>
@@ -776,25 +779,25 @@
 
           <div>
             <div class="sec-head" style="margin-bottom:8px">
-              <span class="sec-title">4 大底层系统埋点（已接入线上主程）</span>
-              <span class="sec-sub">无需重发客户端即可扩展部件目录</span>
+              <span class="sec-title">4 大底层零穿模与一源双投契约（CA3-48 / CharacterGenomeV3）</span>
+              <span class="sec-sub">线上原生 48×48 手绘风格零漂移 · 直连 Phase 2 3D 全身小人</span>
             </div>
             <div class="hooks-grid">
               <div class="hook-box">
-                <strong>1. 像素锚点契约 PFP_ANCHORS_48</strong>
-                39 套 48×48 RLE 语义图层，严格 0% 纯黑、BT.601 L≥42，客户端 &lt;0.25ms 同步合成。
+                <strong>1. 10 层真前后分层 + hatCutMask</strong>
+                清洗现网 39 张手绘底板残像素，Z1 后发置于衣领后，戴帽/兜帽时自动裁除帽沿上发冠，数学级 0 穿模。
               </div>
               <div class="hook-box">
-                <strong>2. 13B ASCII DNA 离线跨端同步</strong>
-                32-bit 可逆 Feistel 置换，兼容旧版 CA1 存档无缝迁移至 CA2，零 CDN 图片流量。
+                <strong>2. 8 大基底 × 10 肤色 × 独立 48px 五官</strong>
+                对齐线上 44 角色立绘笔触（正太#135/萝莉#145/老男#127/壮汉#146/长辈女#91008），彻底填平眼部孔洞。
               </div>
               <div class="hook-box">
-                <strong>3. 社交身份特质标签 pfpContext</strong>
-                自动向社交层暴露墨镜 / 兜帽 / 耳麦 / 创世版 / 英雄原初基因，供警员与 NPC 任务触发。
+                <strong>3. 背景 100% 移出 DNA 与稀有度</strong>
+                纯平涂画廊暖纸默认底，聚焦人物本身辨识度；14B ASCII DNA 支持 800 万无碰撞置换，无缝迁移 CA1/CA2。
               </div>
               <div class="hook-box">
-                <strong>4. 独立非阻塞埋点 pfpTelemetry</strong>
-                记录随机、切池、装备与基因偏好，与游戏核心测试埋点完全物理隔离。
+                <strong>4. 统一一源双投 Schema（对接 3D 烘焙）</strong>
+                8 基底直连 Phase 2 Blender 白模与 5×3 调色板槽位，后续零返工直接驱动街景百人千面 NPC。
               </div>
             </div>
           </div>
@@ -826,20 +829,21 @@
     </section>
   </div>
 
-  <script src="/assets/voidwalker/pfp/ca2_lab_bundle.js?v=ca2-48px-v1"></script>
+  <script src="/assets/voidwalker/pfp/ca2_lab_bundle.js?v=ca3-48px-v1"></script>
   <script>
     (function () {
-      const api = window.CA2_PFP;
-      if (!api) {
-        document.body.innerHTML = '<div style="padding:32px;color:#ff9c8e">CA2 PFP 引擎脚本加载失败，请刷新重试。</div>';
+      const api = window.CA3_PFP || window.CA2_PFP;
+      if (!api || !api.resolveCa3BySerial) {
+        document.body.innerHTML = '<div style="padding:32px;color:#ff9c8e">CA3-48 PFP 引擎脚本加载失败，请刷新重试。</div>';
         return;
       }
 
-      let gender = 'F';
+      let archetypeFilter = 'all';
       let poolMode = 'all';
+      let studioBackdrop = 'studio_warm_paper';
       let pity = 0;
       let cursor = Math.floor(Math.random() * 880000);
-      let currentSpec = api.resolveCa2BySerial('F', 1);
+      let currentSpec = api.resolveCa3BySerial('female_youth', 1);
       let historyList = [currentSpec];
       let castFilter = 'all';
 
@@ -865,27 +869,79 @@
       const elLayers = document.getElementById('layers-grid');
       const elBatch = document.getElementById('batch-grid');
 
+      function getRenderOpts() {
+        return studioBackdrop ? { backdropId: studioBackdrop } : undefined;
+      }
+
       function syncSegmented() {
-        document.getElementById('btn-gender-f').setAttribute('aria-pressed', String(gender === 'F'));
-        document.getElementById('btn-gender-m').setAttribute('aria-pressed', String(gender === 'M'));
         document.getElementById('btn-pool-all').setAttribute('aria-pressed', String(poolMode === 'all'));
         document.getElementById('btn-pool-10k').setAttribute('aria-pressed', String(poolMode === 'genesis_10k'));
       }
 
+      function renderArchFilters() {
+        const wrap = document.getElementById('arch-filters');
+        wrap.innerHTML = '';
+        const list = [{ id: 'all', label: '全部 8 基底' }].concat(
+          api.CA3_ARCHETYPES.map(function (a) { return { id: a.id, label: a.zhShort }; })
+        );
+        list.forEach(function (item) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill';
+          btn.textContent = item.label;
+          btn.setAttribute('aria-pressed', String(archetypeFilter === item.id));
+          btn.addEventListener('click', function () {
+            archetypeFilter = item.id;
+            renderArchFilters();
+            rollOne();
+            renderBatchWall();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderBackdropFilters() {
+        const wrap = document.getElementById('backdrop-filters');
+        wrap.innerHTML = '';
+        const list = [{ id: null, label: '自动柔和' }].concat(
+          api.CA3_STUDIO_BACKDROPS.filter(function (b) { return !b.transparent; }).map(function (b) {
+            return { id: b.id, label: b.name };
+          })
+        );
+        list.forEach(function (item) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill';
+          btn.style.padding = '3px 8px';
+          btn.style.fontSize = '10.5px';
+          btn.textContent = item.label;
+          btn.setAttribute('aria-pressed', String(studioBackdrop === item.id));
+          btn.addEventListener('click', function () {
+            studioBackdrop = item.id;
+            renderBackdropFilters();
+            renderStage(currentSpec, false);
+            renderBatchWall();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
       function renderStage(spec, animate) {
         currentSpec = spec;
-        const rendered = api.renderCa2ModularParts(spec);
-        const tier = api.PFP_CA2_TIERS[spec.tier];
+        const opts = getRenderOpts();
+        const rendered = api.renderCa3ModularParts(spec, opts);
+        const tier = api.PFP_CA3_TIERS[spec.tier];
 
-        api.paintCa2BufferToCanvas(elMain, rendered.finalBuf);
-        api.paintCa2BufferToCanvas(el48, rendered.finalBuf);
-        api.paintCa2BufferToCanvas(el36, rendered.finalBuf);
-        api.paintCa2BufferToCanvas(el24, rendered.finalBuf);
+        api.paintCa3BufferToCanvas(elMain, rendered.finalBuf);
+        api.paintCa3BufferToCanvas(el48, rendered.finalBuf);
+        api.paintCa3BufferToCanvas(el36, rendered.finalBuf);
+        api.paintCa3BufferToCanvas(el24, rendered.finalBuf);
 
         elCard.style.boxShadow = tier.glowCss;
         elCard.dataset.pfpDna = spec.dna;
         elCard.dataset.pfpTier = spec.tier;
         elCard.dataset.pfpEdition = spec.edition;
+        elCard.dataset.pfpArchetype = spec.archetype.id;
         if (animate) {
           elCard.classList.remove('pop');
           void elCard.offsetWidth;
@@ -895,19 +951,20 @@
         elTier.textContent = tier.zhLabel;
         elTier.style.color = tier.accentHex;
         elSerial.textContent = spec.serialLabel;
-        elPersona.textContent = spec.iris.persona + ' · ' + (spec.gender === 'M' ? '♂' : '♀');
+        elPersona.textContent = spec.archetype.zhName + ' · ' + spec.iris.persona;
         elDna.value = spec.dna;
-        elPity.textContent = '保底 ' + pity + '/' + api.PFP_CA2_ICONIC_PITY;
+        elPity.textContent = '保底 ' + pity + '/' + api.PFP_CA3_ICONIC_PITY;
 
         elTraits.innerHTML = '';
         const tags = [
-          { txt: spec.edition === 'genesis_10k' ? '创世 10K' : '100万池', gene: false },
-          { txt: spec.hair.name + '·' + spec.hairColor.name, gene: false },
-          { txt: spec.coat.name + '·' + spec.coatColor.name, gene: false },
+          { txt: spec.archetype.zhName + ' · ' + spec.skin.name, gene: false },
+          { txt: spec.eyeShape.name + ' · ' + spec.mouthShape.name, gene: false },
+          { txt: spec.hairFront.name + '×' + spec.hairBack.name + '·' + spec.hairColor.name, gene: false },
+          { txt: spec.outfit.name + '·' + spec.outfitPalette.name, gene: false },
         ];
+        if (spec.facialHair.id !== 'none') tags.push({ txt: spec.facialHair.name, gene: false });
         if (spec.eyewear.id !== 'none') tags.push({ txt: spec.eyewear.name, gene: false });
-        if (spec.headgear.id !== 'none') tags.push({ txt: spec.headgear.name, gene: false });
-        if (spec.faceMark.id !== 'none') tags.push({ txt: spec.faceMark.name, gene: false });
+        if (spec.headwear.id !== 'none') tags.push({ txt: spec.headwear.name, gene: false });
         if (spec.traitTags.originResonanceHeroId !== null) {
           tags.push({ txt: '原初共鸣 #' + spec.traitTags.originResonanceHeroId, gene: true });
         } else if (spec.traitTags.originHeroIds.length > 0) {
@@ -920,16 +977,16 @@
           elTraits.appendChild(span);
         });
 
-        // 5 modular layers
+        // 6 split-hair zero-clip modular layers
         elLayers.innerHTML = '';
         rendered.parts.forEach(function (part) {
           const box = document.createElement('div');
           box.className = 'layer-card';
           const cv = document.createElement('canvas');
-          cv.width = api.PFP_CA2_SIZE;
-          cv.height = api.PFP_CA2_SIZE;
+          cv.width = api.PFP_CA3_SIZE;
+          cv.height = api.PFP_CA3_SIZE;
           cv.className = 'pixelated' + (part.opaque ? '' : ' checker');
-          api.paintCa2BufferToCanvas(cv, part.buf);
+          api.paintCa3BufferToCanvas(cv, part.buf);
           const meta = document.createElement('div');
           meta.className = 'layer-meta';
           meta.innerHTML = '<div class="k"></div><div class="v"></div>';
@@ -946,20 +1003,19 @@
 
       function renderHistory() {
         elHistory.innerHTML = '';
+        const opts = getRenderOpts();
         historyList.forEach(function (item) {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'history-btn' + (item.dna === currentSpec.dna ? ' active' : '');
-          btn.title = item.serialLabel;
+          btn.title = item.serialLabel + ' · ' + item.archetype.zhName;
           const cv = document.createElement('canvas');
-          cv.width = api.PFP_CA2_SIZE;
-          cv.height = api.PFP_CA2_SIZE;
+          cv.width = api.PFP_CA3_SIZE;
+          cv.height = api.PFP_CA3_SIZE;
           cv.className = 'pixelated';
-          api.paintCa2BufferToCanvas(cv, api.renderCa2ToBuffer(item));
+          api.paintCa3BufferToCanvas(cv, api.renderCa3ToBuffer(item, opts));
           btn.appendChild(cv);
           btn.addEventListener('click', function () {
-            gender = item.gender;
-            syncSegmented();
             renderStage(item, true);
           });
           elHistory.appendChild(btn);
@@ -967,8 +1023,9 @@
       }
 
       function rollOne() {
-        cursor = (cursor + 1 + Math.floor(Math.random() * 19997)) % api.PFP_CA2_POOL_PER_GENDER;
-        const spec = api.rollRandomCa2Pfp(gender, {
+        cursor = (cursor + 1 + Math.floor(Math.random() * 19997)) % api.PFP_CA3_POOL_PER_ARCHETYPE;
+        const spec = api.rollRandomCa3Pfp({
+          archetype: archetypeFilter,
           pool: poolMode,
           recent: historyList,
           pity: pity,
@@ -983,10 +1040,20 @@
         elBatch.innerHTML = '';
         const seen = new Set();
         const items = [];
+        const wallOpts = { backdropId: studioBackdrop || 'studio_warm_paper' };
         for (let i = 0; i < 18; i++) {
-          cursor = (cursor + 7919 + Math.floor(Math.random() * 31337)) % api.PFP_CA2_POOL_PER_GENDER;
-          const g = i % 2 === 0 ? gender : (gender === 'F' ? 'M' : 'F');
-          const spec = api.rollRandomCa2Pfp(g, { pool: poolMode, recent: items, pity: 0, cursor: cursor });
+          cursor = (cursor + 7919 + Math.floor(Math.random() * 31337)) % api.PFP_CA3_POOL_PER_ARCHETYPE;
+          const arch =
+            archetypeFilter === 'all'
+              ? api.CA3_ARCHETYPES[i % api.CA3_ARCHETYPES.length].id
+              : archetypeFilter;
+          const spec = api.rollRandomCa3Pfp({
+            archetype: arch,
+            pool: poolMode,
+            recent: items,
+            pity: 0,
+            cursor: cursor,
+          });
           if (seen.has(spec.dna)) continue;
           seen.add(spec.dna);
           items.push(spec);
@@ -994,17 +1061,17 @@
           const card = document.createElement('button');
           card.type = 'button';
           card.className = 'batch-card';
-          const tier = api.PFP_CA2_TIERS[spec.tier];
+          const tier = api.PFP_CA3_TIERS[spec.tier];
           const cv = document.createElement('canvas');
-          cv.width = api.PFP_CA2_SIZE;
-          cv.height = api.PFP_CA2_SIZE;
+          cv.width = api.PFP_CA3_SIZE;
+          cv.height = api.PFP_CA3_SIZE;
           cv.className = 'pixelated';
-          api.paintCa2BufferToCanvas(cv, api.renderCa2ToBuffer(spec));
+          api.paintCa3BufferToCanvas(cv, api.renderCa3ToBuffer(spec, wallOpts));
 
           const meta = document.createElement('div');
           meta.className = 'batch-meta';
           const left = document.createElement('span');
-          left.textContent = (spec.gender === 'M' ? '♂' : '♀') + ' #' + String(spec.serial).padStart(poolMode === 'genesis_10k' ? 4 : 6, '0');
+          left.textContent = spec.archetype.zhShort + ' · ' + spec.eyeShape.shortTag;
           const right = document.createElement('span');
           right.textContent = tier.zhShort;
           right.style.color = tier.accentHex;
@@ -1014,8 +1081,6 @@
           card.appendChild(cv);
           card.appendChild(meta);
           card.addEventListener('click', function () {
-            gender = spec.gender;
-            syncSegmented();
             historyList = [spec].concat(historyList.filter(function (x) { return x.dna !== spec.dna; })).slice(0, 8);
             renderStage(spec, true);
           });
@@ -1116,12 +1181,6 @@
       });
 
       // Workshop controls
-      document.getElementById('btn-gender-f').addEventListener('click', function () {
-        gender = 'F'; syncSegmented(); rollOne(); renderBatchWall();
-      });
-      document.getElementById('btn-gender-m').addEventListener('click', function () {
-        gender = 'M'; syncSegmented(); rollOne(); renderBatchWall();
-      });
       document.getElementById('btn-pool-all').addEventListener('click', function () {
         poolMode = 'all'; syncSegmented(); rollOne(); renderBatchWall();
       });
@@ -1133,15 +1192,13 @@
 
       document.getElementById('btn-decode').addEventListener('click', function () {
         const raw = elDna.value.trim();
-        const parsed = api.parseCa2OrLegacyDna(raw);
+        const parsed = api.parseCa3OrLegacyDna(raw);
         if (!parsed) {
           elDna.style.color = '#ff8b7a';
           window.setTimeout(function () { elDna.style.color = ''; }, 900);
           return;
         }
-        const spec = api.resolveCa2BySerial(parsed.gender, parsed.serial);
-        gender = spec.gender;
-        syncSegmented();
+        const spec = api.resolveCa3BySerial(parsed.archetypeId, parsed.serial);
         historyList = [spec].concat(historyList.filter(function (x) { return x.dna !== spec.dna; })).slice(0, 8);
         renderStage(spec, true);
       });
@@ -1164,6 +1221,8 @@
 
       // Boot initial state
       syncSegmented();
+      renderArchFilters();
+      renderBackdropFilters();
       rollOne();
       renderBatchWall();
       renderLive9Gallery();
