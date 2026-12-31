@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
-  "updatedAt": "2026-12-31T07:44:29Z",
+  "updatedAt": "2026-12-31T08:23:23Z",
   "repo": "ZimaBlueAM/dice-source",
   "branch": "feat/voidwalker-action-and-city-expansion",
   "liveUrl": "https://cyberalive.com/review.html",
@@ -2903,6 +2903,52 @@
       "details": "1) 多任务并行（POE_MAX_ACTIVE_QUESTS=6）：支持同时接取并并行推进最多 6 个居民委托、独立按 questId 交付领奖，保持 activeQuest 与 activeQuests 兼容同步且不破坏历史存档读取字节稳定性（poeLootProtection 全绿）；同步更新 SoulForum 心愿板与 NPC 对话。2) 地图模式 / 列表模式双模式与统一筛选：底部栏切换地图模式 ↔ 列表模式；顶部统一「全部 / 战斗 / 任务 / 地铁 / 商店」筛选条联动 SVG 地图图层与便当列表。3) 便当卡片直达自动导航：每个目的地显示为紧凑 Bento 行，直接提供「追踪」与「前往」，点击「前往」在卡片内弹出「走路过去 / 打车过去」二选一；用标题右侧小图标替代占空间的大标签（易/普/难/极难度徽标、任务可交付 ✓ 绿标与 x/y 进度），并在战斗楼栋副标题直接显示对应 E259 首领名，保留「随机一场」与全部既有测试钩子。4) Boss 热更新能力（cyberalive.boss-catalog/1）：新增 bossHotCatalog.ts、public/live/city/boss-catalog-v1.json 与 scripts/boss-release.mjs，接入 CityPacks revisions/N.bosses.json 可选 sidecar（firstBossRevision=11，完全兼容 R10）、incidentAtlasRuntime、machineGuardians 与 worldCombatEcology，支持免发版热新增 E259 Boss/投掷物/场所映射、热调参室外机械 Boss 及热增室外 Boss 领地，严格校验同源路径、SHA-256、<=4096×4096 与零 #000000（BT.601 L>=42）。",
       "methodOrSkill": "复用 frontageHotOverrides + CityPacks sidecar 架构与 48/48 E259 图集；零 backdrop-filter、零 #000000、pwaPrewarmer.ts 零预热、R10 完全兼容。",
       "verification": "boss-release.mjs check public/live/city/boss-catalog-v1.json OK；17/17 定向 Vitest 套件全绿（157/157 tests PASS，含 bossHotCatalog、residentWishes 多任务、metroMapNavigation 地图/列表便当导航、iosCapsuleHud、poeLootProtection、cityPacks、incidentAtlasRuntime 等）；随后执行 CyberAlive 1.2.33 六项标准预检链全绿后上线并实机回读。"
+    },
+    {
+      "id": "VW-1050",
+      "author": "antigravity",
+      "timestamp": "2026-12-31T08:17:48Z",
+      "status": "fixed_pending_qa",
+      "area": "map_list_strict_separation_1_2_34",
+      "title": "CyberAlive 1.2.34：地图模式与列表模式彻底互斥（地图零列表 / 列表零地图）",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html",
+        "https://github.com/ZimaBlueAM/dice-source/issues/11"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/AtlasPlot.tsx",
+        "src/games/voidwalker/world/StreetAtlas.tsx",
+        "src/games/voidwalker/world/streetAtlas.css",
+        "src/games/voidwalker/world/metroMapNavigation.test.ts",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "1) 彻底拆分地图模式与列表模式：StreetAtlas 改为 1×1 单格容器严格互斥渲染。地图模式 100% 铺满 SVG 街区地图，顶部仅悬浮标题、地区/天气徽标、统一分类筛选条与战斗子筛选（保留「随机一场」与进行中战斗撤回），选中目标时底部仅浮出单张可关闭的精简导航卡（ca-map-pin-card，支持难度/可交付徽标、交付、追踪、自动走过去、打车过去与分步路线），不渲染任何搜索框、Bento 列表、快捷地铁条、热门街区或战区芯片。2) 列表模式 100% 铺满搜索框、分类筛选、快捷地铁、Bento 目的地列表、热门街区、战区芯片与署名页脚，不渲染任何地图画布、缩放控件或浮动目标卡。3) AtlasPlot 新增可选 topInset/bottomInset 参数以适配全幅地图顶部悬浮条与底部单卡安全区，同时保留既有直接调用方默认行为与零 backdrop-filter / 零 #000000 红线。",
+      "methodOrSkill": "严格互斥视图渲染 + 可选安全区 inset 参数 + 保留 iosCapsuleHud 与 R10/W28 全部既有契约。",
+      "verification": "6/6 定向 Vitest 套件全绿（58/58 tests PASS，含地图/列表严格互斥断言）；随 CyberAlive 1.2.34 六步标准预检链一并验证上线。"
+    },
+    {
+      "id": "VW-1051",
+      "author": "antigravity",
+      "timestamp": "2026-12-31T08:23:23Z",
+      "status": "fixed_pending_qa",
+      "area": "spherical_3d_skill_tree_1_2_34",
+      "title": "CyberAlive 1.2.34：3D 同心球壳天赋星盘（内核向外逐层展开、等距分布、3D 无死锁滚动）",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html",
+        "https://github.com/ZimaBlueAM/dice-source/issues/11"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/sphericalSkillTree3d.ts",
+        "src/games/voidwalker/world/sphericalSkillTree3d.test.ts",
+        "src/games/voidwalker/world/InfiniteConstellationCanvas.tsx",
+        "src/games/voidwalker/world/PoeMinimalMobileHud.tsx",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "1) 新增 sphericalSkillTree3d.ts，将 475 个天赋节点确定性映射至 6 层同心球壳（内核 L0=1 节点 R=0、1层 L1=6 正八面体节点 R=96、2层=33 R=204、3层=77 R=312、4层=139 R=420、表层 L5=219 R=528 含全部 4 个 Throne 终极节点）。径向层距恒定 108，各球壳通过 Fibonacci 黄金角晶格 + 局部库仑排斥弛豫实现均距 ~135.3–135.9 的均匀间距，再经邻接局部性贪心分配与 3 轮确定性 2-opt 缩短连边。2) 升级 InfiniteConstellationCanvas.tsx 为 3D 四元数轨迹球滚动星盘（零万向节死锁 + 惯性滚动 + 双指/滚轮缩放 + 点选自动旋正至正前方并推进层级），支持右侧径向深度轨（向外 / 表4321核 / 向内）在内核与表层间穿梭，自动将前景外层球壳淡出虚化以免遮挡内核。3) PoeMinimalMobileHud.tsx 节点确认弹窗新增层级徽标（如 内核 · L0 / 2层 · L2 / 表层 · L5）。坚守零 #000000 与零 backdrop-filter 红线，保留全部既有 data-testid 契约。",
+      "methodOrSkill": "Fibonacci 球面晶格 + Coulomb 弛豫 + 2-opt + 四元数 SLERP 轨迹球 + 深度剥离渲染。",
+      "verification": "待执行 9 套件定向 Vitest（含 sphericalSkillTree3d 等距/半径/四元数几何不变量断言）与 CyberAlive 1.2.34 六步标准预检链，上线后回读验证并回写 Issue #11。"
     }
   ],
   "items": [

@@ -42,7 +42,7 @@ if(en){
  el('privacy').textContent='Checks request a sign-in challenge without creating an account, opening a biometric prompt or reading saves. The report only includes the time, device support and connection results.';
  el('plain').ariaLabel='Connection report';
 }
-const hosts=['https://vw-world-hub-7bec.humble-pony-4880.chatgpt.site','https://edge.cyberalive.com','https://voidwalker-edge-hub.ops-board-sync.workers.dev'];
+const hosts=['https://edge.cyberalive.com','https://voidwalker-edge-hub.ops-board-sync.workers.dev'];
 const passkeys=!!(window.isSecureContext&&window.PublicKeyCredential&&navigator.credentials&&navigator.credentials.get);
 const items=[
  ['WEB',txt('游戏入口','Game entry'),'/'],
