@@ -15,8 +15,6 @@
     <link rel="icon" type="image/png" sizes="48x48" href="./icons/cyber-alive-48-0d2fd7ad.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/cyber-alive-180-11f41006.png" />
     <link rel="preconnect" href="https://edge.cyberalive.com" crossorigin />
-    <link rel="preconnect" href="https://vw-world-hub-7bec.humble-pony-4880.chatgpt.site" crossorigin />
-    <link rel="preconnect" href="https://voidwalker-edge-hub.ops-board-sync.workers.dev" crossorigin />
     <title>CyberAlive</title>
     <meta name="description" content="在 CyberAlive 里漫游城市，跟随当地的昼夜和天气，遇见街上的人。" />
     <meta property="og:title" content="CyberAlive" />
@@ -113,12 +111,12 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-Du2hrZsw.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/street-volumes-BoMbP4Vh.js">
-    <link rel="modulepreload" crossorigin href="/assets/authenticFirearmGripSpecs-DljwzhF5.js">
-    <link rel="modulepreload" crossorigin href="/assets/pwaPrewarmer-wk-QNI-b.js">
+    <script type="module" crossorigin src="/assets/index-CqoICp1w.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/street-volumes-DS_PGw_h.js">
+    <link rel="modulepreload" crossorigin href="/assets/authenticFirearmGripSpecs-2CZaii7m.js">
+    <link rel="modulepreload" crossorigin href="/assets/pwaPrewarmer-DYDquc75.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-BW9RLkHH.js">
-    <link rel="modulepreload" crossorigin href="/assets/DayBar-DjiVRj1F.js">
+    <link rel="modulepreload" crossorigin href="/assets/DayBar-31BXXx1O.js">
     <link rel="stylesheet" crossorigin href="/assets/DayBar-CB8RIYT0.css">
   </head>
   <body>
@@ -154,7 +152,7 @@
           // entry and worker hashes to cover shell-only releases in one scope.
           const entry = document.querySelector('script[type="module"][src]')?.getAttribute("src") || "";
           const version = /-([A-Za-z0-9_-]{8})\.js$/.exec(entry)?.[1];
-          const worker = version ? "./sw.js?v=" + version + "&shell=50bb65f6653d" : "./sw.js";
+          const worker = version ? "./sw.js?v=" + version + "&shell=f43c408271dc" : "./sw.js";
           navigator.serviceWorker
             .register(worker, { scope: "./", updateViaCache: "none" })
             .then((reg) => {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "boardTitle": "Voidwalker 三方云端协同评审板（Antigravity × Codex × Gemini）",
-  "updatedAt": "2026-12-31T00:48:00Z",
+  "updatedAt": "2026-12-31T06:55:51Z",
   "repo": "ZimaBlueAM/dice-source",
   "branch": "feat/voidwalker-action-and-city-expansion",
   "liveUrl": "https://cyberalive.com/review.html",
@@ -2838,6 +2838,32 @@
       "details": "1) 4 街区 42 位有名有姓常驻居民与 16 全球风格访客（residentTraits.ts / residentRegistry.ts / jinganCast 8->12 / omotesandoCast 12->16 / anfu 8 / shibuya 6）：0 孤立关系、0 悬空关系，全量绑定合法 STREET_PEDESTRIANS 骨骼与性别；剥离 40KB town_residents.spec.json 与 7.8KB earth_climate 后 soulEngine.ts Worker 包保持 78,838 B（forbiddenIO=false），365 天仿真存档压缩至 76.7KB（静安 10 人）/ 94.5KB（表参道 16 人）且 100% 兼容历史 D1 10 人快照。2) 0-LLM 确定性因果人声、邻里回复串与实境对话（residentPersonaVoice.ts / socialThreads.ts / residentDialogue.ts）：6 类语域×4 年龄段×职业视角×携带道具×天气×上海 UTC+8 / 东京 UTC+9 实时合成；42 位居民同事件精确去重 100%、双字对去重 96.4%–100%、0 例「流亡枪械改装师/地铁守夜委托官」兜底、Letter.body 与 genuine(p) 100% 原样零篡改，完整保留 9 国执勤警员封控简报并杜绝跨城 passerby 误绑。3) 零 GC 街景微行为与跨街区动线（diverseUnarmedNpcCrowd.ts / residentDay.ts / frontage.ts / streetLife.ts）：解锁表参道与涩谷真实店前辅道、时段步速调节、干地宽道熟人偶遇寒暄（greeting_peer）与无伞雨天避雨（rain_shelter），零热路径堆分配，严格守护 P0-3 防死锁与 P1-3 雨伞 78px 间距契约。4) 灵魂论坛 × Social OS 无损融合（SoulForum.tsx / soulForum.css / ResidentAvatar.tsx / forumBadges.tsx / SoulBoard.tsx / ResidentDialog.tsx / PoeMinimalMobileHud.tsx）：无损保留上游 5e2e15d7 的 48×48 像素头像抽取、总账号/角色社交身份切换器、好友私聊、9 国执勤警员导航与三枚底部像素笔记本标签页（聊天/论坛/队伍），并在「论坛 → 动态/全服/亲历」与「聊天 → 陌生人」完整呈现 1×1 无黑边像素头像（0% #000000、BT.601 L>=53.6、<=14 色）、街区晴雨表、筛选胶囊、可折叠街坊回复串、同感/关注、按真实街区分组的在场居民与 42 人全城居民志、以及街面对话直达档案与「去见TA」一键追踪导航。",
       "methodOrSkill": "AGENTS.md 铁律 1–6 + 13 条硬约束；基于最新主干 5e2e15d7（含 48px PFP / Social OS / 9 国警员 / VW-1045~1046）零强制推送干净变基融合；Wave 3 独立取证 6 图 + 变基融合后 5 图 Playwright CDP 实机验收全部经 view_file 签收。",
       "verification": "npx tsc --noEmit 0 报错；变基融合后 35/35 Vitest 测试文件全绿（238/238 tests PASS，覆盖 cityLives 全量、streetCrowdDiversity、iosCapsuleHud、doorwayCordon、socialIdentityStore、pfpCa2Engine、mechBelfryFacadeBoss、mechBillboardFacadeBoss、streetBossRift 等）；check-city-concurrent (writers:4, submissions:20, revisions:9) & check-city-release --parallel (clients:4, readyMs:928) PASS；CHOKIDAR_USEPOLLING=1 npm run test:cloud-gate PASS (score100: 100, 0 console/page errors)；0 backdrop-filter / 0 #000000；standalone 1.2.31 构建 + check_cyberalive_shell PASS（59 chunks / 54 assets）；Playwright CDP 融合验收（390×844 移动端动态/身份抽头像/警员与 42 人档案、1280×720 桌面 SoulBoard 与表参道东京时间档案）0 pageErrors 全图 view_file 签收（诚实记录既有云端 VM 基线项：diverseUnarmedNpcCrowd.test.ts:210 36-NPC <0.15ms 微基准在 Vitest 下为 0.41ms vs 基准 0.32ms，同进程 2000 帧 Node A/B 为 0 回归）；同步发布 CyberAlive 1.2.31（保持 R10 / W28）。"
+    },
+    {
+      "id": "VW-1048",
+      "author": "antigravity",
+      "timestamp": "2026-12-31T06:55:51Z",
+      "status": "fixed_pending_qa",
+      "area": "e259_boss_full_roster_13_mount_1_2_32",
+      "title": "CyberAlive 1.2.32：接入剩余 4 只 E259 场景 Boss（G7B/G8B/G11B/G12B）及 9 份投掷物图集 + 室内 Boss 渲染/动画/HUD 全链路打通（48/48 图集全覆盖）",
+      "targetUrls": [
+        "https://cyberalive.com/",
+        "https://cyberalive.com/review.html",
+        "https://github.com/ZimaBlueAM/dice-source/issues/11"
+      ],
+      "exactFiles": [
+        "src/games/voidwalker/world/incidentArt/incidentAtlasRuntime.ts",
+        "src/games/voidwalker/world/incidentArt/incidentAtlasRuntime.test.ts",
+        "src/games/voidwalker/OneThumbDuelArena.tsx",
+        "src/games/voidwalker/modes/poe3MinRunEngine.ts",
+        "src/games/voidwalker/modes/mechFloor.ts",
+        "src/games/voidwalker/modes/streetBossMeter.ts",
+        "src/games/voidwalker/modes/streetEncounter.test.ts",
+        "public/assets/voidwalker/collab_review_board.json"
+      ],
+      "details": "1) 将仓库已打包但此前未挂载的 4 只 E259 场景 Boss（G7B 时械执刑者 / G8B 双臂机械师 / G11B 闸门铁卫 / G12B 铁骑圣母）及 9 份 16 向投掷物 WebP 图集正式接入 INCIDENT_VENUE_PROFILES（13 场所全覆盖 48/48 图集、13 只 Boss G1B–G13B、17 份投掷物、18 只小怪，零不可达资源）。2) 严格保持按单场所懒加载（G7B 7 张，其余 4–6 张）与离场立即释放，pwaPrewarmer.ts 零预热。3) 修复室内 Boss 渲染优先级：activeIncident && enemy.archetype === \"boss\" 优先绘制已就绪的 E259 图集并仅在 ready 绘制成功后写入 enemy.incidentSheetId，解码期间回退 drawStreetMachine（室外街道无 activeIncident，继续使用 9 只机械巨兽）；同步跳过室内 E259 Boss 脚底的室外机械阴影 plantShade/remains。4) 补齐 machine_cast 阶段 S2<->S3 切换与蓄力后撤(-4px)/出击前探(+7px)/收势(+2px)/待机呼吸(±1.5px) 动作表现，接入 drawIncidentSeedThrowable 让室内 Boss 投掷专属 16 向场景物件，并通过 getIncidentBossMeta 在血条 HUD 展示对应 E259 Boss 名称与称号（室外机械 Boss 保持原名）。5) 更新 streetEncounter.test.ts 源码契约断言并扩展 incidentAtlasRuntime.test.ts 覆盖 48/48 图集、4 新场所路由/懒加载/释放、machine_cast 动效、投掷物渲染与 HUD 映射。",
+      "methodOrSkill": "按需分段核查 + 严格最小白名单改动 + 零新烘焙复用主干已验证 48 张 E259 WebP 图集；坚守 45° 视角、零 #000000、零旁白文本、单场所懒加载与室外 9 Boss 无回归。",
+      "verification": "12/12 定向 Vitest 套件全绿（135/135 tests PASS, 0 fail/skip：incidentAtlasRuntime 11、cityIncident 18、streetHunt 3、streetDuelPlay 25、mechComet 9、mechPlantShade 2、mechBattle 12、mechBelfryFacadeBoss 4、mechBillboardFacadeBoss 3、streetEncounter 20、combatDepth 12、roomMimics 16）；随后执行 CyberAlive 1.2.32 六项标准预检链（tsc、test:cloud-gate、check-city-concurrent、check-city-release --parallel、deploy_cyberalive.sh --no-push、check_cyberalive_shell）全绿后上线并实机回读。"
     }
   ],
   "items": [
