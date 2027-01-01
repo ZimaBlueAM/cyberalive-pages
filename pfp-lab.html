@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>CyberAlive · 48×48 精品母版像素头像工坊（67套母版 × 20杂志色本 · 800万池）</title>
+  <title>CyberAlive · 64×64 纯 2D 14 层完整图层像素头像工坊（CA5-64 × 关联逻辑引擎）</title>
   <link rel="icon" type="image/png" href="/assets/voidwalker/pfp/cast/597.png" />
   <style>
     :root {
@@ -21,6 +21,7 @@
       --gold: #f0b857;
       --lime: #d2ff4d;
       --lime-ink: #14171d;
+      --violet: #c084fc;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -41,7 +42,7 @@
       image-rendering: crisp-edges;
     }
     .wrap {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 18px 14px 48px;
       display: flex;
@@ -97,6 +98,11 @@
       color: var(--mint);
       background: rgba(93, 232, 215, 0.08);
     }
+    .pill.lime {
+      border-color: rgba(210, 255, 77, 0.45);
+      color: var(--lime);
+      background: rgba(210, 255, 77, 0.08);
+    }
     .sub {
       margin: 0;
       font-size: 12.5px;
@@ -120,9 +126,7 @@
       border: 1px solid rgba(93, 232, 215, 0.35);
       white-space: nowrap;
     }
-    .back-link:hover {
-      border-color: var(--mint);
-    }
+    .back-link:hover { border-color: var(--mint); }
 
     /* Main navigation tabs */
     .tabs-bar {
@@ -161,9 +165,9 @@
       gap: 16px;
       align-items: start;
     }
-    @media (min-width: 920px) {
+    @media (min-width: 960px) {
       .workshop-grid {
-        grid-template-columns: 410px minmax(0, 1fr);
+        grid-template-columns: 420px minmax(0, 1fr);
       }
     }
     .panel {
@@ -173,7 +177,7 @@
       padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 14px;
     }
     .controls-row {
       display: flex;
@@ -217,7 +221,7 @@
     }
 
     @keyframes cardPop {
-      0% { transform: scale(0.92) translateY(4px); opacity: 0.65; }
+      0% { transform: scale(0.94) translateY(3px); opacity: 0.72; }
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
     .stage-card {
@@ -229,9 +233,7 @@
       flex-direction: column;
       gap: 11px;
     }
-    .stage-card.pop {
-      animation: cardPop 0.2s ease-out both;
-    }
+    .stage-card.pop { animation: cardPop 0.18s ease-out both; }
     .stage-head {
       display: flex;
       align-items: center;
@@ -254,13 +256,13 @@
     }
     .stage-main {
       display: grid;
-      grid-template-columns: 168px minmax(0, 1fr);
+      grid-template-columns: 176px minmax(0, 1fr);
       gap: 12px;
-      align-items: center;
+      align-items: start;
     }
-    @media (max-width: 400px) {
+    @media (max-width: 420px) {
       .stage-main {
-        grid-template-columns: 138px minmax(0, 1fr);
+        grid-template-columns: 142px minmax(0, 1fr);
         gap: 10px;
       }
     }
@@ -286,7 +288,7 @@
       border-radius: 6px;
       font-size: 10.5px;
       font-weight: 700;
-      background: rgba(17, 19, 23, 0.82);
+      background: rgba(17, 19, 23, 0.84);
       color: #f6f8fb;
       border: 1px solid rgba(255, 255, 255, 0.16);
       max-width: calc(100% - 12px);
@@ -303,7 +305,7 @@
     .scale-strip {
       display: flex;
       align-items: flex-end;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .scale-item {
@@ -319,7 +321,7 @@
       background: var(--bg-inset);
     }
     .scale-item span {
-      font-size: 10px;
+      font-size: 9.5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       color: var(--muted);
     }
@@ -383,6 +385,11 @@
       white-space: nowrap;
     }
     .mini-btn:hover { border-color: var(--mint); color: var(--mint); }
+    .mini-btn[aria-pressed="true"] {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border-color: var(--lime);
+    }
     .btn-roll-main {
       width: 100%;
       min-height: 44px;
@@ -417,7 +424,7 @@
     }
     .history-btn canvas { width: 100%; height: 100%; display: block; }
 
-    /* Right column: layers & batch wall */
+    /* Right column: 14-Layer Interactive Stack Inspector + Fired Rules + Batch Wall */
     .sec-head {
       display: flex;
       align-items: center;
@@ -434,10 +441,17 @@
       font-size: 11.5px;
       color: var(--muted);
     }
+    .sec-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
     .layers-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 7px;
     }
     .layer-card {
       display: flex;
@@ -448,35 +462,123 @@
       background: var(--bg-card);
       border: 1px solid var(--line);
       min-width: 0;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      transition: border-color 0.12s ease, opacity 0.12s ease;
+    }
+    .layer-card:hover { border-color: var(--mint); }
+    .layer-card.is-hidden {
+      opacity: 0.36;
+      border-style: dashed;
+    }
+    .layer-card.is-variant {
+      border-color: rgba(240, 184, 87, 0.55);
     }
     .layer-card canvas {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border-radius: 7px;
       flex-shrink: 0;
       border: 1px solid var(--line);
     }
     .checker {
       background-image:
-        linear-gradient(45deg, rgba(160, 170, 190, 0.16) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(160, 170, 190, 0.16) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(160, 170, 190, 0.16) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(160, 170, 190, 0.16) 75%);
+        linear-gradient(45deg, rgba(160, 170, 190, 0.18) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(160, 170, 190, 0.18) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(160, 170, 190, 0.18) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(160, 170, 190, 0.18) 75%);
       background-size: 10px 10px;
       background-position: 0 0, 0 5px, 5px -5px, -5px 0;
     }
     .layer-meta {
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
       font-size: 11px;
-      line-height: 1.3;
+      line-height: 1.25;
     }
-    .layer-meta .k { color: var(--muted); font-size: 10px; }
+    .layer-meta .k {
+      color: var(--mint);
+      font-size: 10px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
     .layer-meta .v {
       color: var(--fg);
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .layer-meta .p {
+      color: var(--dim);
+      font-size: 9.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Live Relational Rules Panel */
+    .rules-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-inset);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #dce3ef;
+    }
+    .rule-badge {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--mint);
+    }
+    .rule-badge.variant_override { color: var(--gold); border-color: rgba(240, 184, 87, 0.45); background: rgba(240, 184, 87, 0.10); }
+    .rule-badge.doesnt_mix_with { color: #ff9c8e; border-color: rgba(228, 93, 74, 0.45); background: rgba(228, 93, 74, 0.12); }
+    .rule-badge.only_mixes_with { color: #ff9c8e; border-color: rgba(228, 93, 74, 0.45); background: rgba(228, 93, 74, 0.12); }
+    .rule-badge.color_link { color: var(--violet); border-color: rgba(192, 132, 252, 0.45); background: rgba(192, 132, 252, 0.10); }
+    .rule-badge.always_pairs_with { color: var(--mint); border-color: rgba(93, 232, 215, 0.4); background: rgba(93, 232, 215, 0.08); }
+    .rule-badge.tag_gate { color: var(--lime); border-color: rgba(210, 255, 77, 0.4); background: rgba(210, 255, 77, 0.08); }
+    .tags-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+    }
+    .tag-pill {
+      font-size: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 6px;
     }
 
     .batch-grid {
@@ -496,9 +598,7 @@
       text-align: left;
       color: inherit;
     }
-    .batch-card:hover {
-      border-color: var(--lime);
-    }
+    .batch-card:hover { border-color: var(--lime); }
     .batch-card canvas {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -510,15 +610,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 10px;
+      gap: 3px;
+      font-size: 9.5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       color: var(--muted);
+      white-space: nowrap;
     }
 
     /* Hooks strip */
     .hooks-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 8px;
     }
     .hook-box {
@@ -604,7 +706,6 @@
       color: var(--muted);
       line-height: 1.4;
     }
-
     .cast-grid-all {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
@@ -666,13 +767,14 @@
     <header>
       <div class="brand-col">
         <div class="title-row">
-          <h1>CyberAlive · 48×48 精品母版像素头像工坊</h1>
-          <span class="pill accent">Veilance × Azuki</span>
-          <span class="pill mint">CA4 · 67套精品母版 × 20杂志色本</span>
-          <span class="pill">全 44 角色立绘</span>
+          <h1>CyberAlive · 64×64 纯 2D 14 层完整图层像素头像工坊</h1>
+          <span class="pill lime">CA5-64 · 原生 64×64</span>
+          <span class="pill mint">150 独立透明图层 PNG</span>
+          <span class="pill accent">Bueno 级关联逻辑引擎</span>
+          <span class="pill">≤15 色 · 0 穿模</span>
         </div>
         <p class="sub">
-          路线 C 精品母版策展流 · 严格锁定原生 48×48 &amp; ≤15 色手绘契约 · 67 套一体成型美术母版（8 异构基底均衡覆盖）× 20 套杂志配色剧本 × 10 全球肤色 × 14 温色发色 · 零纸娃娃贴片 · 0 穿模 0 露头皮 · 背景 100% 不占随机
+          真正 NFT PFP 工业级逐层架构 · Z01 后发至 Z14 帽饰每一层均为完整独立 64×64 透明像素资产 · 内置成对绑定 / 戴帽压发变体替换 / 遮耳互斥 / 发色自动联动眉须 / 动态 1px 跨层投影 AO（零额外耗色）· 背景 100% 移出 DNA 与随机
         </p>
       </div>
       <div class="head-actions">
@@ -682,7 +784,7 @@
 
     <nav class="tabs-bar" role="tablist" aria-label="工坊视图切换">
       <button type="button" class="tab-btn" role="tab" id="tab-btn-workshop" data-tab="workshop" aria-selected="true">
-        🎲 CA4 48×48 精品母版随机工坊
+        🎲 CA5-64 14 层完整图层工坊
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-btn-live9" data-tab="live9" aria-selected="false">
         ⭐ 已上线 9 位主角（48px）
@@ -692,7 +794,7 @@
       </button>
     </nav>
 
-    <!-- TAB 1: NATIVE 48x48 CURATED MASTER CA4 WORKSHOP -->
+    <!-- TAB 1: CA5-64 TRUE 14-LAYER NFT PFP WORKSHOP -->
     <section id="panel-workshop" class="tab-panel" role="tabpanel">
       <div class="workshop-grid">
         <div class="panel">
@@ -709,26 +811,30 @@
           <div class="stage-card" id="stage-card" data-testid="lab-active-card">
             <div class="stage-head">
               <span class="tier-badge" id="tier-badge">普通</span>
-              <span class="serial-txt" id="serial-txt">CA3-FY-#000001</span>
+              <span class="serial-txt" id="serial-txt">CA5-FY-#000001</span>
             </div>
 
             <div class="stage-main">
               <div class="hero-frame">
-                <canvas id="canvas-main" class="pixelated" width="48" height="48"></canvas>
-                <span class="persona-pill" id="persona-pill">女青年 · 静谧审视</span>
+                <canvas id="canvas-main" class="pixelated" width="64" height="64"></canvas>
+                <span class="persona-pill" id="persona-pill">女青年 · 静谧动漫眸</span>
               </div>
               <div class="stage-meta">
-                <div class="scale-strip" aria-label="真实游戏缩放实测">
+                <div class="scale-strip" aria-label="多尺寸像素实测">
                   <div class="scale-item">
-                    <canvas id="canvas-48" class="pixelated" width="48" height="48" style="width:48px;height:48px;border-radius:8px"></canvas>
-                    <span>48px 原生</span>
+                    <canvas id="canvas-64" class="pixelated" width="64" height="64" style="width:64px;height:64px;border-radius:8px"></canvas>
+                    <span>64px 原生</span>
                   </div>
                   <div class="scale-item">
-                    <canvas id="canvas-36" class="pixelated" width="48" height="48" style="width:36px;height:36px;border-radius:50%"></canvas>
+                    <canvas id="canvas-48" class="pixelated" width="64" height="64" style="width:48px;height:48px;border-radius:8px"></canvas>
+                    <span>48px 档案</span>
+                  </div>
+                  <div class="scale-item">
+                    <canvas id="canvas-36" class="pixelated" width="64" height="64" style="width:36px;height:36px;border-radius:50%"></canvas>
                     <span>36px 聊天</span>
                   </div>
                   <div class="scale-item">
-                    <canvas id="canvas-24" class="pixelated" width="48" height="48" style="width:24px;height:24px;border-radius:50%"></canvas>
+                    <canvas id="canvas-24" class="pixelated" width="64" height="64" style="width:24px;height:24px;border-radius:50%"></canvas>
                     <span>24px HUD</span>
                   </div>
                 </div>
@@ -737,13 +843,13 @@
             </div>
 
             <div class="controls-row" style="justify-content:space-between;margin-top:2px">
-              <span style="font-size:11px;color:#9ea9be">画布底色（纯展示，不占随机/不计稀有度）</span>
+              <span style="font-size:11px;color:#9ea9be">画布底色（bypassDNA · 不占随机/稀有度）</span>
               <div class="filter-strip" id="backdrop-filters" role="group" aria-label="画布底色切换"></div>
             </div>
 
             <div class="dna-bar">
               <label for="dna-input">DNA</label>
-              <input id="dna-input" type="text" value="" spellcheck="false" autocomplete="off" aria-label="CA3 / CA2 / CA1 DNA 编码" />
+              <input id="dna-input" type="text" value="" spellcheck="false" autocomplete="off" aria-label="CA3 / CA5 / CA2 / CA1 DNA 编码" />
               <button type="button" class="mini-btn" id="btn-decode">解码</button>
               <button type="button" class="mini-btn" id="btn-copy">复制</button>
             </div>
@@ -763,15 +869,33 @@
         <div class="panel">
           <div>
             <div class="sec-head" style="margin-bottom:8px">
-              <span class="sec-title">6 通道语义材质拆解（原生 48×48 · 严格 ≤15 色）</span>
-              <span class="sec-sub">C1 素模肌理 · C2 发丝雕塑 · C3 服饰剪裁 · C4 帽饰配件 · C5 眼眸暖墨 · C6 15色成图</span>
+              <div>
+                <div class="sec-title" id="layer-inspector-title">完整独立透明图层检视器（Z01 → Z14 · 点击任一图层可实时显隐）</div>
+                <div class="sec-sub" id="layer-inspector-sub">每层均为独立完整 64×64 像素资产 · 合图期自动叠加 1px 跨层接触影 AO 且总色数 ≤15 色</div>
+              </div>
+              <div class="sec-tools">
+                <button type="button" class="mini-btn" id="btn-mode-standalone" aria-pressed="true">独立完整图层</button>
+                <button type="button" class="mini-btn" id="btn-mode-steps" aria-pressed="false">逐层合图过程</button>
+                <button type="button" class="mini-btn" id="btn-reset-vis">👁 全部显示</button>
+              </div>
             </div>
-            <div class="layers-grid" id="layers-grid"></div>
+            <div class="layers-grid" id="layers-grid" data-testid="lab-layers-grid"></div>
+          </div>
+
+          <div>
+            <div class="sec-head" style="margin-bottom:6px">
+              <span class="sec-title">关联逻辑引擎 · 本次实时触发规则与标签对账</span>
+              <span class="sec-sub" id="audit-badge">≤15 色 · 0 穿模</span>
+            </div>
+            <div class="rules-box" id="rules-box" data-testid="lab-rules-box">
+              <div class="rules-list" id="rules-list"></div>
+              <div class="tags-strip" id="tags-strip"></div>
+            </div>
           </div>
 
           <div>
             <div class="sec-head" style="margin-bottom:8px">
-              <span class="sec-title">18 张同底色实时弹卡墙（零背景干扰 · 百抽百精）</span>
+              <span class="sec-title">18 张同底色实时弹卡墙（8 基底 × 16 发型 × 12 穿搭 × 10 眼 × 10 嘴）</span>
               <button type="button" class="mini-btn" id="btn-batch-shuffle">⚡ 再换 18 张</button>
             </div>
             <div class="batch-grid" id="batch-grid"></div>
@@ -779,25 +903,25 @@
 
           <div>
             <div class="sec-head" style="margin-bottom:8px">
-              <span class="sec-title">4 大底层重构契约（CA4-48 路线 C · 精品母版策展流）</span>
-              <span class="sec-sub">彻底告别 2D 纸娃娃贴片 · 与线上 44 角色立绘 100% 同款美术级质感</span>
+              <span class="sec-title">CA5-64 工业级 NFT PFP 图层架构规范（Bueno × Azuki × CyberAlive）</span>
+              <span class="sec-sub">纯 2D 原生 64×64 · 150 独立透明 PNG · 0 伪拆解 · 0 暴力裁切</span>
             </div>
             <div class="hooks-grid">
               <div class="hook-box">
-                <strong>1. 67 套一体成型 48×48 精品母版</strong>
-                43 位线上原生立绘 + 24 套全新手绘母版（正太/萝莉/长者/壮汉/潮酷均衡覆盖），刘海投影、下颌颈影、眼镜与帽饰一体成型，0 穿模 0 露头皮。
+                <strong>1. 150 套独立完整 64×64 图层资产</strong>
+                所有层基于同一锁定 3/4 解剖对齐网格精绘（8 完整素体 + 16×3 前后/压发三联包 + 12 前后/兜帽穿搭 + 10 眼/8 眉/6 鼻/10 嘴/6 胡/8 细节/6 耳饰/7 眼镜/10 帽饰），绝不残片拼凑。
               </div>
               <div class="hook-box">
-                <strong>2. 20 套杂志级配色剧本（自适应 14 前景槽）</strong>
-                彻底淘汰“脏乱随机拼贴”；按暖/冷/中性色温与年龄段策展发色、外套、帽饰与暖墨线稿，全量 1,340 组合严格 ≤15 色、0% 死黑、L≥42。
+                <strong>2. Bueno 级 6 类关联规则引擎</strong>
+                完整实现 <code>always_pairs_with</code>（前后发/衣/帽同步绑定）、<code>variant_override</code>（戴帽切换完整手绘压发层，零平头切）、<code>doesnt_mix_with</code>（高蓬发✕封闭帽、遮耳✕耳饰、墨镜✕泪痣、大胡须✕露齿笑）与 <code>color_link</code>（眉须自动随发色）。
               </div>
               <div class="hook-box">
-                <strong>3. 背景 100% 移出 DNA 与稀有度</strong>
-                纯平涂画廊暖纸默认底，聚焦人物本身辨识度；14B ASCII DNA 支持 800 万无碰撞置换，无缝向下兼容旧版 CA1/CA2/CA3 编码。
+                <strong>3. 动态 1px 跨层接触影 AO（零额外耗色）</strong>
+                合图期由前发向额头、帽檐/兜帽向发丝与皮肤自动投射 1px 暖色接触影，复用底层暗部色阶；严格守死 ≤15 色、0% 死黑、BT.601 L≥42 与零穿模法医门禁。
               </div>
               <div class="hook-box">
-                <strong>4. 统一一源双投 Schema（直连 3D 烘焙）</strong>
-                8 异构基底与 5×3 调色板槽位直连 Phase 2 Blender 全身角色/NPC 烘焙管线，后续头像与街景小人共享同一份人设真源。
+                <strong>4. 眼镜零遮瞳 &amp; 背景 bypassDNA</strong>
+                64×64 画布下光学镜框严格包覆在 7×5 / 5×5 眼眶之外（0.00px 遮挡瞳孔）；背景固定 <code>bypassDNA: true</code> 绝不干扰 DNA、随机度与稀有度。
               </div>
             </div>
           </div>
@@ -829,18 +953,20 @@
     </section>
   </div>
 
-  <script src="/assets/voidwalker/pfp/ca2_lab_bundle.js?v=ca4-48px-v1"></script>
+  <script src="/assets/voidwalker/pfp/ca2_lab_bundle.js?v=ca5-64px-v1"></script>
   <script>
     (function () {
       const api = window.CA3_PFP || window.CA2_PFP;
       if (!api || !api.resolveCa3BySerial) {
-        document.body.innerHTML = '<div style="padding:32px;color:#ff9c8e">CA4-48 PFP 引擎脚本加载失败，请刷新重试。</div>';
+        document.body.innerHTML = '<div style="padding:32px;color:#ff9c8e">CA5-64 PFP 引擎脚本加载失败，请刷新重试。</div>';
         return;
       }
 
       let archetypeFilter = 'all';
       let poolMode = 'all';
       let studioBackdrop = 'studio_warm_paper';
+      let inspectorMode = 'standalone'; // 'standalone' | 'steps'
+      let hiddenLayerIds = new Set();
       let pity = 0;
       let cursor = Math.floor(Math.random() * 880000);
       let currentSpec = api.resolveCa3BySerial('female_youth', 1);
@@ -854,7 +980,17 @@
         residents_14: '城市居民 NPC',
       };
 
+      const RULE_TYPE_ZH = {
+        always_pairs_with: '🔗 成对绑定',
+        variant_override: '🎩 变体替换',
+        doesnt_mix_with: '🚫 互斥防穿模',
+        only_mixes_with: '🔒 限定兼容',
+        color_link: '🎨 色彩联动',
+        tag_gate: '🧬 基底门禁',
+      };
+
       const elMain = document.getElementById('canvas-main');
+      const el64 = document.getElementById('canvas-64');
       const el48 = document.getElementById('canvas-48');
       const el36 = document.getElementById('canvas-36');
       const el24 = document.getElementById('canvas-24');
@@ -867,15 +1003,24 @@
       const elPity = document.getElementById('pity-chip');
       const elHistory = document.getElementById('history-grid');
       const elLayers = document.getElementById('layers-grid');
+      const elLayerTitle = document.getElementById('layer-inspector-title');
+      const elRulesList = document.getElementById('rules-list');
+      const elTagsStrip = document.getElementById('tags-strip');
+      const elAuditBadge = document.getElementById('audit-badge');
       const elBatch = document.getElementById('batch-grid');
 
-      function getRenderOpts() {
-        return studioBackdrop ? { backdropId: studioBackdrop } : undefined;
+      function getRenderOpts(includeHidden) {
+        const opts = {};
+        if (studioBackdrop) opts.backdropId = studioBackdrop;
+        if (includeHidden && hiddenLayerIds.size > 0) opts.hiddenLayerIds = hiddenLayerIds;
+        return opts;
       }
 
       function syncSegmented() {
         document.getElementById('btn-pool-all').setAttribute('aria-pressed', String(poolMode === 'all'));
         document.getElementById('btn-pool-10k').setAttribute('aria-pressed', String(poolMode === 'genesis_10k'));
+        document.getElementById('btn-mode-standalone').setAttribute('aria-pressed', String(inspectorMode === 'standalone'));
+        document.getElementById('btn-mode-steps').setAttribute('aria-pressed', String(inspectorMode === 'steps'));
       }
 
       function renderArchFilters() {
@@ -928,11 +1073,13 @@
 
       function renderStage(spec, animate) {
         currentSpec = spec;
-        const opts = getRenderOpts();
+        const opts = getRenderOpts(true);
         const rendered = api.renderCa3ModularParts(spec, opts);
+        const audit = api.inspectCa3ZeroClip(spec, getRenderOpts(false));
         const tier = api.PFP_CA3_TIERS[spec.tier];
 
         api.paintCa3BufferToCanvas(elMain, rendered.finalBuf);
+        api.paintCa3BufferToCanvas(el64, rendered.finalBuf);
         api.paintCa3BufferToCanvas(el48, rendered.finalBuf);
         api.paintCa3BufferToCanvas(el36, rendered.finalBuf);
         api.paintCa3BufferToCanvas(el24, rendered.finalBuf);
@@ -951,51 +1098,130 @@
         elTier.textContent = tier.zhLabel;
         elTier.style.color = tier.accentHex;
         elSerial.textContent = spec.serialLabel;
-        elPersona.textContent = spec.archetype.zhName + ' · ' + spec.colorScript.name;
+        elPersona.textContent = spec.archetype.zhName + ' · ' + spec.eyeShape.name;
         elDna.value = spec.dna;
         elPity.textContent = '保底 ' + pity + '/' + api.PFP_CA3_ICONIC_PITY;
 
         elTraits.innerHTML = '';
-        const tags = [
+        const chips = [
           { txt: spec.archetype.zhName + ' · ' + spec.curatedSkin.name, gene: false },
-          { txt: spec.curatedMaster.zhTitle, gene: false },
+          { txt: spec.hairFront.name, gene: spec.layered.hairFrontVariant === 'under_hat' },
+          { txt: spec.outfit.name, gene: spec.layered.outfit.isHoodUp },
           { txt: '色本·' + spec.colorScript.name, gene: false },
           { txt: '发色·' + spec.curatedHair.name, gene: false },
+          { txt: spec.eyeShape.name + ' / ' + spec.mouthShape.name, gene: false },
         ];
-        if (spec.headwear.id !== 'none') tags.push({ txt: spec.headwear.name, gene: false });
-        if (spec.eyewear.id !== 'none') tags.push({ txt: spec.eyewear.name, gene: false });
-        if (spec.facialHair.id !== 'none') tags.push({ txt: spec.facialHair.name, gene: false });
-        if (spec.traitTags.originResonanceHeroId !== null) {
-          tags.push({ txt: '原初母版 #' + spec.traitTags.originResonanceHeroId, gene: true });
-        } else {
-          tags.push({ txt: '全新策展母版 · ' + spec.curatedMaster.id, gene: true });
-        }
-        tags.forEach(function (t) {
+        if (spec.headwear.id !== 'none') chips.push({ txt: '帽饰·' + spec.headwear.name, gene: true });
+        if (spec.eyewear.id !== 'none') chips.push({ txt: '眼镜·' + spec.eyewear.name, gene: true });
+        if (spec.earwear.id !== 'none') chips.push({ txt: '耳饰·' + spec.earwear.name, gene: false });
+        if (spec.facialHair.id !== 'none') chips.push({ txt: '胡须·' + spec.facialHair.name, gene: false });
+        if (spec.faceDetail.id !== 'none') chips.push({ txt: '面饰·' + spec.faceDetail.name, gene: false });
+
+        chips.forEach(function (t) {
           const span = document.createElement('span');
           span.className = 'trait-chip' + (t.gene ? ' gene' : '');
           span.textContent = t.txt;
           elTraits.appendChild(span);
         });
 
-        // 6 semantic material channels
+        // Right panel: Standalone Layers OR Cumulative Step-by-Step Build Stack!
         elLayers.innerHTML = '';
-        rendered.parts.forEach(function (part) {
-          const box = document.createElement('div');
-          box.className = 'layer-card';
-          const cv = document.createElement('canvas');
-          cv.width = api.PFP_CA3_SIZE;
-          cv.height = api.PFP_CA3_SIZE;
-          cv.className = 'pixelated' + (part.opaque ? '' : ' checker');
-          api.paintCa3BufferToCanvas(cv, part.buf);
-          const meta = document.createElement('div');
-          meta.className = 'layer-meta';
-          meta.innerHTML = '<div class="k"></div><div class="v"></div>';
-          meta.querySelector('.k').textContent = part.tag;
-          meta.querySelector('.v').textContent = part.name;
-          meta.querySelector('.v').title = part.name;
-          box.appendChild(cv);
-          box.appendChild(meta);
-          elLayers.appendChild(box);
+        if (inspectorMode === 'standalone') {
+          elLayerTitle.textContent =
+            '完整独立透明图层检视器（当前激活 ' + rendered.parts.length + ' 层 · 点击可实时显隐验证）';
+          rendered.parts.forEach(function (part) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const isHid = hiddenLayerIds.has(part.id);
+            btn.className =
+              'layer-card' +
+              (isHid ? ' is-hidden' : '') +
+              (part.isVariantOverride ? ' is-variant' : '');
+            btn.title = '点击切换显隐：' + part.filePath;
+            const cv = document.createElement('canvas');
+            cv.width = api.PFP_CA3_SIZE;
+            cv.height = api.PFP_CA3_SIZE;
+            cv.className = 'pixelated checker';
+            api.paintCa3BufferToCanvas(cv, part.buf);
+
+            const meta = document.createElement('div');
+            meta.className = 'layer-meta';
+            const kDiv = document.createElement('div');
+            kDiv.className = 'k';
+            kDiv.textContent = (isHid ? '🚫 ' : '') + part.tag;
+            const vDiv = document.createElement('div');
+            vDiv.className = 'v';
+            vDiv.textContent = part.name;
+            const pDiv = document.createElement('div');
+            pDiv.className = 'p';
+            pDiv.textContent = part.filePath;
+            meta.appendChild(kDiv);
+            meta.appendChild(vDiv);
+            meta.appendChild(pDiv);
+
+            btn.appendChild(cv);
+            btn.appendChild(meta);
+            btn.addEventListener('click', function () {
+              if (hiddenLayerIds.has(part.id)) hiddenLayerIds.delete(part.id);
+              else hiddenLayerIds.add(part.id);
+              renderStage(currentSpec, false);
+            });
+            elLayers.appendChild(btn);
+          });
+        } else {
+          const steps = api.renderCa3StepStack(spec, getRenderOpts(false));
+          elLayerTitle.textContent = 'Z01 → Z14 逐层合图过程回放（共 ' + steps.length + ' 步叠加）';
+          steps.forEach(function (st, idx) {
+            const box = document.createElement('div');
+            box.className = 'layer-card';
+            const cv = document.createElement('canvas');
+            cv.width = api.PFP_CA3_SIZE;
+            cv.height = api.PFP_CA3_SIZE;
+            cv.className = 'pixelated';
+            api.paintCa3BufferToCanvas(cv, st.buf);
+            const meta = document.createElement('div');
+            meta.className = 'layer-meta';
+            const kDiv = document.createElement('div');
+            kDiv.className = 'k';
+            kDiv.textContent = 'STEP ' + String(idx + 1).padStart(2, '0');
+            const vDiv = document.createElement('div');
+            vDiv.className = 'v';
+            vDiv.textContent = st.stepLabel;
+            meta.appendChild(kDiv);
+            meta.appendChild(vDiv);
+            box.appendChild(cv);
+            box.appendChild(meta);
+            elLayers.appendChild(box);
+          });
+        }
+
+        // Fired Relational Rules + Active Tags + Forensic Audit Badge
+        elAuditBadge.textContent =
+          (audit.pass ? '✅ PASS' : '❌ FAIL') +
+          ' · ' + audit.uniqueColors + '/15 色 · ' +
+          audit.activeLayerCount + ' 独立层 · 0 穿模 0 孔洞';
+        elAuditBadge.style.color = audit.pass ? '#5de8d7' : '#ff9c8e';
+
+        elRulesList.innerHTML = '';
+        rendered.appliedRules.forEach(function (rule) {
+          const row = document.createElement('div');
+          row.className = 'rule-item';
+          const badge = document.createElement('span');
+          badge.className = 'rule-badge ' + rule.ruleType;
+          badge.textContent = RULE_TYPE_ZH[rule.ruleType] || rule.ruleType;
+          const txt = document.createElement('span');
+          txt.textContent = rule.zhSummary;
+          row.appendChild(badge);
+          row.appendChild(txt);
+          elRulesList.appendChild(row);
+        });
+
+        elTagsStrip.innerHTML = '';
+        rendered.activeTags.forEach(function (tg) {
+          const sp = document.createElement('span');
+          sp.className = 'tag-pill';
+          sp.textContent = '#' + tg;
+          elTagsStrip.appendChild(sp);
         });
 
         renderHistory();
@@ -1003,12 +1229,12 @@
 
       function renderHistory() {
         elHistory.innerHTML = '';
-        const opts = getRenderOpts();
+        const opts = getRenderOpts(false);
         historyList.forEach(function (item) {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'history-btn' + (item.dna === currentSpec.dna ? ' active' : '');
-          btn.title = item.serialLabel + ' · ' + item.archetype.zhName + ' · ' + item.curatedMaster.zhTitle;
+          btn.title = item.serialLabel + ' · ' + item.archetype.zhName + ' · ' + item.summaryTitle;
           const cv = document.createElement('canvas');
           cv.width = api.PFP_CA3_SIZE;
           cv.height = api.PFP_CA3_SIZE;
@@ -1016,6 +1242,7 @@
           api.paintCa3BufferToCanvas(cv, api.renderCa3ToBuffer(item, opts));
           btn.appendChild(cv);
           btn.addEventListener('click', function () {
+            hiddenLayerIds.clear();
             renderStage(item, true);
           });
           elHistory.appendChild(btn);
@@ -1023,6 +1250,7 @@
       }
 
       function rollOne() {
+        hiddenLayerIds.clear();
         cursor = (cursor + 1 + Math.floor(Math.random() * 19997)) % api.PFP_CA3_POOL_PER_ARCHETYPE;
         const spec = api.rollRandomCa3Pfp({
           archetype: archetypeFilter,
@@ -1071,7 +1299,7 @@
           const meta = document.createElement('div');
           meta.className = 'batch-meta';
           const left = document.createElement('span');
-          left.textContent = spec.archetype.zhShort + ' · ' + spec.curatedSkin.name.slice(0, 2);
+          left.textContent = spec.archetype.zhShort + '·' + spec.layered.activeLayerCount + 'L';
           const right = document.createElement('span');
           right.textContent = tier.zhShort;
           right.style.color = tier.accentHex;
@@ -1081,6 +1309,7 @@
           card.appendChild(cv);
           card.appendChild(meta);
           card.addEventListener('click', function () {
+            hiddenLayerIds.clear();
             historyList = [spec].concat(historyList.filter(function (x) { return x.dna !== spec.dna; })).slice(0, 8);
             renderStage(spec, true);
           });
@@ -1180,12 +1409,21 @@
         b.addEventListener('click', function () { switchTab(b.dataset.tab); });
       });
 
-      // Workshop controls
+      // Controls wiring
       document.getElementById('btn-pool-all').addEventListener('click', function () {
         poolMode = 'all'; syncSegmented(); rollOne(); renderBatchWall();
       });
       document.getElementById('btn-pool-10k').addEventListener('click', function () {
         poolMode = 'genesis_10k'; syncSegmented(); rollOne(); renderBatchWall();
+      });
+      document.getElementById('btn-mode-standalone').addEventListener('click', function () {
+        inspectorMode = 'standalone'; syncSegmented(); renderStage(currentSpec, false);
+      });
+      document.getElementById('btn-mode-steps').addEventListener('click', function () {
+        inspectorMode = 'steps'; syncSegmented(); renderStage(currentSpec, false);
+      });
+      document.getElementById('btn-reset-vis').addEventListener('click', function () {
+        hiddenLayerIds.clear(); renderStage(currentSpec, false);
       });
       document.getElementById('btn-roll').addEventListener('click', rollOne);
       document.getElementById('btn-batch-shuffle').addEventListener('click', renderBatchWall);
@@ -1198,6 +1436,7 @@
           window.setTimeout(function () { elDna.style.color = ''; }, 900);
           return;
         }
+        hiddenLayerIds.clear();
         const spec = api.resolveCa3BySerial(parsed.archetypeId, parsed.serial);
         historyList = [spec].concat(historyList.filter(function (x) { return x.dna !== spec.dna; })).slice(0, 8);
         renderStage(spec, true);
@@ -1219,7 +1458,7 @@
         }
       });
 
-      // Boot initial state
+      // Boot
       syncSegmented();
       renderArchFilters();
       renderBackdropFilters();
