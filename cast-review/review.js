@@ -1,7 +1,8 @@
 const KEY = 'cyberalive-b4-review-628bfe57-v1';
 const VERSION = '1.2.44';
 const SOURCE = '628bfe575b8e52c012a53ffb4b77596c95b97f2a';
-const statuses = { todo: '待审', ok: '通过', fix: '需调整' };
+const reviewStatuses = { todo: '待审', ok: '通过', fix: '需调整' };
+const statuses = { ...reviewStatuses, hold: '待重做' };
 const groupNames = { resident: '居民档案', hero: '可控角色档案' };
 const ui = {
   groups: [...document.querySelectorAll('[data-group]')],
@@ -45,9 +46,9 @@ function loadReviews() {
   return {};
 }
 
-const state = { all: [], filtered: [], active: '', group: 'all', view: 'portrait', reviews: loadReviews() };
+const state = { all: [], filtered: [], active: '', group: 'all', view: 'both', reviews: loadReviews() };
 const personKey = person => person.group + ':' + person.id;
-const statusOf = person => state.reviews[personKey(person)]?.status ?? 'todo';
+const statusOf = person => person.qualityHold ? 'hold' : state.reviews[personKey(person)]?.status ?? 'todo';
 const labelForSex = value => ({F: '女', M: '男'})[value] ?? (value || '待核');
 
 function readHash() {
@@ -93,7 +94,8 @@ function renderProgress() {
   ui.progress.max = state.all.length || 1;
   ui.progress.value = accepted + needsFix;
   ui.progressLabel.textContent = (accepted + needsFix) + ' / ' + state.all.length;
-  ui.breakdown.textContent = accepted + ' 通过 · ' + needsFix + ' 需调整';
+  const held = state.all.filter(person => statusOf(person) === 'hold').length;
+  ui.breakdown.textContent = accepted + ' 通过 · ' + needsFix + ' 需调整' + (held ? ' · ' + held + ' 待重做' : '');
   ui.export.disabled = !Object.keys(state.reviews).length;
 }
 
@@ -101,6 +103,7 @@ function save(person, update) {
   const key = personKey(person);
   const old = state.reviews[key] ?? {};
   const record = { status: 'todo', note: '', ...old, ...update };
+  if (person.qualityHold && record.status === 'ok') record.status = 'fix';
   if (record.status === 'todo' && !record.note.trim()) {
     delete state.reviews[key];
   } else {
@@ -251,13 +254,38 @@ function artFigure(person) {
       image: person.sprite, description: person.spriteLabel || person.spriteKind || '游戏像素资源'}
   ];
   const available = options.filter((option, i) => i === 0 || option.image);
+  if (person.portrait && person.sprite) available.unshift({key: 'both', name: '同时看'});
+  function placeImage(option, holder) {
+    const image = element('img');
+    image.alt = person.label + ' · ' + option.name;
+    image.src = option.image;
+    image.addEventListener('error', () => {
+      holder.classList.add('empty');
+      image.replaceWith(element('span', '', '无法读取原图'));
+      original.hidden = true;
+    }, { once: true });
+    holder.append(image);
+  }
   function show(option) {
     state.view = option.key;
     for (const toggle of views.querySelectorAll('button')) {
       toggle.setAttribute('aria-pressed', String(toggle.value === option.key));
     }
     stage.replaceChildren();
-    stage.classList.toggle('empty', !option.image);
+    stage.classList.toggle('paired', option.key === 'both');
+    stage.classList.toggle('empty', option.key !== 'both' && !option.image);
+    if (option.key === 'both') {
+      label.textContent = [options[0].description, options[1].description].join(' · ');
+      figure.setAttribute('aria-label', person.label + ' · 头像和像素小人');
+      for (const view of options) {
+        const panel = element('div', 'art-pair-item');
+        placeImage(view, panel);
+        panel.append(element('span', 'pair-label', view.name));
+        stage.append(panel);
+      }
+      original.hidden = true;
+      return;
+    }
     label.textContent = option.description;
     figure.setAttribute('aria-label', person.label + ' · ' + option.description);
     if (!option.image) {
@@ -265,15 +293,7 @@ function artFigure(person) {
       original.hidden = true;
       return;
     }
-    const image = element('img');
-    image.alt = person.label + ' · ' + option.name;
-    image.src = option.image;
-    image.addEventListener('error', () => {
-      stage.classList.add('empty');
-      image.replaceWith(element('span', '', '无法读取原图'));
-      original.hidden = true;
-    }, { once: true });
-    stage.append(image);
+    placeImage(option, stage);
     original.href = option.image;
     original.hidden = false;
   }
@@ -371,6 +391,7 @@ function reviewBox(person) {
   feedback.setAttribute('aria-live', 'polite');
   const initial = statusOf(person);
   function mark(status, advance) {
+    if (person.qualityHold && status === 'ok') return;
     const index = state.filtered.findIndex(row => personKey(row) === personKey(person));
     const next = state.filtered[index + 1];
     save(person, { status, note: note.value });
@@ -388,11 +409,12 @@ function reviewBox(person) {
     feedback.textContent = saved ? '备注已保存' : '当前浏览器无法保存。可导出评审。';
   });
   const reset = button('重设为待审', 'button inline', () => mark('todo', false));
-  reset.hidden = initial === 'todo';
+  reset.hidden = initial === 'todo' || initial === 'hold';
   const last = state.filtered.at(-1) === person;
-  actions.append(feedback, reset,
-    button('需调整', 'button mark-fix', () => mark('fix', false)),
-    button(last ? '通过' : '通过并看下一位', 'button primary', () => mark('ok', !last)));
+  const approve = button(person.qualityHold ? '待重做复验' : last ? '通过' : '通过并看下一位',
+    'button primary', () => mark('ok', !last));
+  approve.disabled = Boolean(person.qualityHold);
+  actions.append(feedback, reset, button('需调整', 'button mark-fix', () => mark('fix', false)), approve);
   block.append(title, note, actions);
   return block;
 }
@@ -420,13 +442,23 @@ function renderPerson(person) {
   top.append(type, adjacent);
   const layout = element('div', 'record-layout');
   layout.append(artFigure(person), recordDetails(person));
-  ui.inspector.replaceChildren(top, layout, reviewBox(person));
+  const content = [top];
+  if (person.qualityHold) {
+    const hold = element('aside', 'quality-hold');
+    const peer = element('a', '', '看对照 · ' + person.qualityHold.peerName);
+    peer.href = '#resident/' + person.qualityHold.peerId;
+    hold.append(element('strong', '', '相似度退回'), element('span', '', person.qualityHold.reason), peer);
+    content.push(hold);
+  }
+  ui.inspector.replaceChildren(...content, layout, reviewBox(person));
 }
 
 function exportReviews() {
-  const records = state.all.filter(person => state.reviews[personKey(person)]).map(person => ({
-    id: person.id, name: person.label, group: person.group, ...state.reviews[personKey(person)]
-  }));
+  const records = state.all.filter(person => state.reviews[personKey(person)]).map(person => {
+    const record = state.reviews[personKey(person)];
+    return { id: person.id, name: person.label, group: person.group, ...record,
+      status: person.qualityHold && record.status === 'ok' ? 'fix' : record.status };
+  });
   const content = { release: VERSION, sourceRevision: SOURCE, exportedAt: new Date().toISOString(), records };
   const url = URL.createObjectURL(new Blob([JSON.stringify(content, null, 2)], {type: 'application/json'}));
   const link = element('a');
@@ -462,12 +494,19 @@ importFile.addEventListener('change', async () => {
     if (!state.all.length || file.size > 2_000_000) throw new Error('unavailable');
     const review = JSON.parse(await file.text());
     if (review.sourceRevision !== SOURCE || !Array.isArray(review.records)) throw new Error('mismatch');
-    const eligible = new Set(state.all.map(personKey));
+    const eligible = new Map(state.all.map(person => [personKey(person), person]));
     const incoming = Object.create(null);
+    const retired = new Set(['hero:651','hero:652','hero:655','hero:656','hero:657','hero:658']);
+    let skipped = 0;
     for (const row of review.records) {
-      if (!row || !eligible.has(personKey(row)) || !Object.hasOwn(statuses, row.status)
+      if (row && retired.has(personKey(row))) {
+        skipped++;
+        continue;
+      }
+      if (!row || !eligible.has(personKey(row)) || !Object.hasOwn(reviewStatuses, row.status)
         || typeof row.note !== 'string' || row.note.length > 8000) throw new Error('invalid record');
-      incoming[personKey(row)] = { status: row.status, note: row.note,
+      const person = eligible.get(personKey(row));
+      incoming[personKey(row)] = { status: person.qualityHold && row.status === 'ok' ? 'fix' : row.status, note: row.note,
         updatedAt: typeof row.updatedAt === 'string' ? row.updatedAt : new Date().toISOString() };
     }
     const imported = Object.entries(incoming).filter(([key, row]) =>
@@ -477,7 +516,7 @@ importFile.addEventListener('change', async () => {
     state.reviews = merged;
     renderProgress();
     applyFilter();
-    notifyImport('已导入 ' + imported.length + ' 条评审。');
+    notifyImport('已导入 ' + imported.length + ' 条评审。' + (skipped ? '已跳过 ' + skipped + ' 条退役角色评审。' : ''));
   } catch {
     notifyImport('无法导入。请选择 B4 1.2.44 人物审核导出的 JSON。');
   }
@@ -524,7 +563,7 @@ try {
   for (const item of document.querySelectorAll('[data-count]')) item.textContent = counters[item.dataset.count];
   const keys = new Set(state.all.map(personKey));
   state.reviews = Object.fromEntries(Object.entries(state.reviews).filter(([key, review]) =>
-    keys.has(key) && review && Object.hasOwn(statuses, review.status) && typeof review.note === 'string'));
+    keys.has(key) && review && Object.hasOwn(reviewStatuses, review.status) && typeof review.note === 'string'));
   renderProgress();
   applyFilter(readHash() || 'resident:291001');
 } catch (error) {

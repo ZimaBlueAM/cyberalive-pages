@@ -222,3 +222,19 @@ footer { padding-block: 15px 28px; display: flex; justify-content: space-between
   .wordmark { font-size: 15px; gap: 5px; }
   .seal { width: 27px; height: 27px; }
 }
+
+.quality-hold { display: flex; align-items: start; flex-wrap: wrap; gap: 6px 10px; padding: 9px 12px; border: 1px solid #dfc9ad; border-radius: 9px; font-size: 13px; color: var(--amber); background: var(--amber-bg); }
+.quality-hold a { font-weight: 650; white-space: nowrap; }
+.status.hold { color: var(--amber); background: var(--amber-bg); }
+.dot.hold { background: #b87735; box-shadow: 0 0 0 2px #f8ecda; }
+
+.portrait-space.paired { height: auto; aspect-ratio: auto; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding-block: 15px 11px; min-height: 180px; align-content: center; }
+.art-pair-item { min-width: 0; display: grid; justify-items: center; gap: 7px; }
+.portrait-space .art-pair-item img { width: 100%; height: 135px; object-position: center bottom; }
+.pair-label { font-size: 11px; font-weight: 650; color: var(--teal-deep); }
+@media (max-width: 720px) {
+  .portrait-space.paired { grid-template-columns: 1fr; min-height: 0; gap: 7px; padding: 7px; }
+  .portrait-space .art-pair-item img { height: 100px; }
+  .portrait-space .art-pair-item:nth-child(2) img { height: 87px; }
+  .view-controls { width: 100%; }
+}
