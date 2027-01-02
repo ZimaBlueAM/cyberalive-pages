@@ -238,3 +238,8 @@ footer { padding-block: 15px 28px; display: flex; justify-content: space-between
   .portrait-space .art-pair-item:nth-child(2) img { height: 87px; }
   .view-controls { width: 100%; }
 }
+
+.portrait-space { overflow: hidden; }
+.portrait-space:not(.paired) > img { position: absolute; inset: 7%; width: 86%; height: 86%; max-width: none; max-height: none; }
+.legacy-body-note { display: flex; align-items: start; flex-wrap: wrap; gap: 5px 10px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; color: var(--soft); background: #f7f8f3; }
+.legacy-body-note a { font-weight: 650; }

@@ -450,6 +450,13 @@ function renderPerson(person) {
     hold.append(element('strong', '', '相似度退回'), element('span', '', person.qualityHold.reason), peer);
     content.push(hold);
   }
+  if (person.bodyComparison) {
+    const note = element('aside', 'legacy-body-note');
+    const peer = element('a', '', '看同一站姿 · ' + person.bodyComparison.peerName);
+    peer.href = '#resident/' + person.bodyComparison.peerId;
+    note.append(element('span', '', person.bodyComparison.bodyNote), peer);
+    content.push(note);
+  }
   ui.inspector.replaceChildren(...content, layout, reviewBox(person));
 }
 
