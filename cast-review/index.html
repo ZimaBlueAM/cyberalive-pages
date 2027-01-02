@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>人物审核 · CyberAlive</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="review.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="wordmark"><span class="seal" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>CyberAlive</span></div>
+      <div class="top-actions">
+      <a class="button quiet back-admin" href="/admin/">返回总控</a>
+      <label class="button quiet import-review" for="import-file" tabindex="0">导入评审</label>
+      <input type="file" id="import-file" class="visually-hidden" accept="application/json,.json" tabindex="-1">
+      <button class="button quiet download" type="button" id="export" disabled><span aria-hidden="true">↓</span> 导出评审</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <p class="location"><span class="signal" aria-hidden="true"></span> 表参道 B4</p>
+        <h1>人物审核</h1>
+        <p class="subtitle">逐个核对人物 ID、半胸像与背景。</p>
+      </div>
+      <div class="meter">
+        <div class="meter-line"><span>审核进度</span><strong id="progress-label">—</strong></div>
+        <progress id="progress" max="1" value="0" aria-label="审核进度"></progress>
+        <div id="progress-breakdown" class="meter-caption">&nbsp;</div>
+      </div>
+    </div>
+
+    <section class="workspace" aria-label="审核台">
+      <div class="toolbar">
+        <div role="group" class="groups" aria-label="人物范围">
+          <button type="button" data-group="all" aria-pressed="true">全部 <span data-count="all"></span></button>
+          <button type="button" data-group="resident" aria-pressed="false">居民 <span data-count="resident"></span></button>
+          <button type="button" data-group="hero" aria-pressed="false">可控角色 <span data-count="hero"></span></button>
+        </div>
+
+        <div class="filters">
+          <label class="search"><span class="magnifier" aria-hidden="true"></span><span class="visually-hidden">搜索人物</span><input id="query" type="search" placeholder="搜索姓名、ID、职业" autocomplete="off"></label>
+          <label class="select"><span class="visually-hidden">审核状态</span><select id="status-filter" aria-label="审核状态">
+            <option value="all">全部状态</option>
+            <option value="todo">待审</option>
+            <option value="ok">通过</option>
+            <option value="fix">需调整</option>
+          </select></label>
+          <button class="button list-switch" id="list-switch" type="button" aria-controls="roster" aria-expanded="false">打开名单</button>
+        </div>
+      </div>
+
+      <div class="review-grid">
+        <aside id="roster" class="roster">
+          <div class="list-title">
+            <b>审核名单</b>
+            <span id="result-count" aria-live="polite">正在读取</span>
+          </div>
+          <ul id="roster-list" class="roster-list" aria-label="人物名单"></ul>
+        </aside>
+        <article class="inspector" aria-label="人物详情" id="inspector">
+          <p class="placeholder" id="loading" role="status">正在读取游戏角色档案…</p>
+        </article>
+      </div>
+    </section>
+    <footer><span>游戏资料 · B4 1.2.44</span><span>评审标记与备注保存在当前浏览器</span></footer>
+    <p id="import-status" class="import-status" role="status" aria-live="polite" hidden></p>
+    <p id="announcement" class="visually-hidden" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
