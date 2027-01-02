@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "voidwalker-zzz-duo-dressed-pixel-qa-v1",
+  "generatedAt": "2027-01-02T11:32:12.197Z",
+  "bakerCellSize": 224,
+  "metricContract": {
+    "refHeightM": 1.72,
+    "refPixels": 112,
+    "pxPerM": 65.116279,
+    "cameraElevationDeg": 21,
+    "zeroWeaponFeel": true,
+    "minAdultAgeYears": 18,
+    "referenceHeroId": 597,
+    "referenceHeightM": 1.7413
+  },
+  "characters": {
+    "671": {
+      "heroId": 671,
+      "slug": "zzz_duo_671_tangling",
+      "dressedGlb": "tools/voidwalker-assets/whitemodels/zzz_duo/zzz_duo_671_tangling_dressed.glb",
+      "bakerPalette15Hex": [
+        "#7a344c",
+        "#c44d6e",
+        "#f08ca4",
+        "#5c4f7a",
+        "#9d8fc2",
+        "#d8cef0",
+        "#c78f82",
+        "#e8b8a8",
+        "#fae0d4",
+        "#332f45",
+        "#4d4766",
+        "#726a91",
+        "#4fa8b8",
+        "#8de0eb",
+        "#e8c56b"
+      ],
+      "fingerCurlAudit": {
+        "passed": true,
+        "digitCount": 10
+      },
+      "angles": [
+        {
+          "d": 0,
+          "label": "正面 d0",
+          "file": "art/pixel-671-sig-d0.png",
+          "w": 40,
+          "h": 96
+        },
+        {
+          "d": 2,
+          "label": "前斜 d2",
+          "file": "art/pixel-671-sig-d2.png",
+          "w": 36,
+          "h": 98
+        },
+        {
+          "d": 4,
+          "label": "侧面 d4",
+          "file": "art/pixel-671-sig-d4.png",
+          "w": 32,
+          "h": 96
+        },
+        {
+          "d": 6,
+          "label": "后斜 d6",
+          "file": "art/pixel-671-sig-d6.png",
+          "w": 40,
+          "h": 95
+        },
+        {
+          "d": 8,
+          "label": "背面 d8",
+          "file": "art/pixel-671-sig-d8.png",
+          "w": 40,
+          "h": 93
+        }
+      ],
+      "strip5angleQa": {
+        "passed": true,
+        "uniqueOpaqueColors": 15,
+        "deadBlackPixels": 0,
+        "minOpaqueLuma": 50.7,
+        "hardFailures": []
+      },
+      "motions1x": "art/pixel-671-motions-1x.png",
+      "motions2x": "art/pixel-671-motions-2x.png",
+      "motionKeys": [
+        {
+          "key": "signature_idle",
+          "label": "待机",
+          "sourceKind": "embedded",
+          "gltfClip": "signature_idle"
+        },
+        {
+          "key": "walk",
+          "label": "行走",
+          "sourceKind": "mixamo",
+          "gltfClip": "walk"
+        },
+        {
+          "key": "run",
+          "label": "奔跑",
+          "sourceKind": "mixamo",
+          "gltfClip": "run"
+        },
+        {
+          "key": "walk_stop",
+          "label": "急停",
+          "sourceKind": "embedded",
+          "gltfClip": "walk_stop_inplace"
+        },
+        {
+          "key": "roll",
+          "label": "翻滚",
+          "sourceKind": "ual1",
+          "gltfClip": "Roll"
+        },
+        {
+          "key": "hit",
+          "label": "受击",
+          "sourceKind": "ual1",
+          "gltfClip": "Hit_Chest"
+        },
+        {
+          "key": "getup",
+          "label": "起身",
+          "sourceKind": "ual2",
+          "gltfClip": "LayToIdle"
+        }
+      ],
+      "motionStripQa": {
+        "passed": true,
+        "uniqueOpaqueColors": 15,
+        "deadBlackPixels": 0,
+        "minOpaqueLuma": 50.7,
+        "hardFailures": []
+      }
+    },
+    "672": {
+      "heroId": 672,
+      "slug": "zzz_duo_672_yuepan",
+      "dressedGlb": "tools/voidwalker-assets/whitemodels/zzz_duo/zzz_duo_672_yuepan_dressed.glb",
+      "bakerPalette15Hex": [
+        "#7a5230",
+        "#ba7c3e",
+        "#e6ae65",
+        "#303547",
+        "#4a536b",
+        "#7885a3",
+        "#a66d56",
+        "#cc9278",
+        "#ebbc9e",
+        "#343947",
+        "#4f576b",
+        "#747f96",
+        "#9ca6b8",
+        "#d6e0f0",
+        "#f0c46c"
+      ],
+      "fingerCurlAudit": {
+        "passed": true,
+        "digitCount": 10
+      },
+      "angles": [
+        {
+          "d": 0,
+          "label": "正面 d0",
+          "file": "art/pixel-672-sig-d0.png",
+          "w": 56,
+          "h": 121
+        },
+        {
+          "d": 2,
+          "label": "前斜 d2",
+          "file": "art/pixel-672-sig-d2.png",
+          "w": 50,
+          "h": 123
+        },
+        {
+          "d": 4,
+          "label": "侧面 d4",
+          "file": "art/pixel-672-sig-d4.png",
+          "w": 33,
+          "h": 124
+        },
+        {
+          "d": 6,
+          "label": "后斜 d6",
+          "file": "art/pixel-672-sig-d6.png",
+          "w": 48,
+          "h": 124
+        },
+        {
+          "d": 8,
+          "label": "背面 d8",
+          "file": "art/pixel-672-sig-d8.png",
+          "w": 56,
+          "h": 121
+        }
+      ],
+      "strip5angleQa": {
+        "passed": true,
+        "uniqueOpaqueColors": 15,
+        "deadBlackPixels": 0,
+        "minOpaqueLuma": 53.56,
+        "hardFailures": []
+      },
+      "motions1x": "art/pixel-672-motions-1x.png",
+      "motions2x": "art/pixel-672-motions-2x.png",
+      "motionKeys": [
+        {
+          "key": "signature_idle",
+          "label": "待机",
+          "sourceKind": "embedded",
+          "gltfClip": "signature_idle"
+        },
+        {
+          "key": "walk",
+          "label": "行走",
+          "sourceKind": "mixamo",
+          "gltfClip": "walk"
+        },
+        {
+          "key": "run",
+          "label": "奔跑",
+          "sourceKind": "mixamo",
+          "gltfClip": "run"
+        },
+        {
+          "key": "walk_stop",
+          "label": "急停",
+          "sourceKind": "embedded",
+          "gltfClip": "walk_stop_inplace"
+        },
+        {
+          "key": "roll",
+          "label": "翻滚",
+          "sourceKind": "ual1",
+          "gltfClip": "Roll"
+        },
+        {
+          "key": "hit",
+          "label": "受击",
+          "sourceKind": "ual1",
+          "gltfClip": "Hit_Chest"
+        },
+        {
+          "key": "getup",
+          "label": "起身",
+          "sourceKind": "ual2",
+          "gltfClip": "LayToIdle"
+        }
+      ],
+      "motionStripQa": {
+        "passed": true,
+        "uniqueOpaqueColors": 15,
+        "deadBlackPixels": 0,
+        "minOpaqueLuma": 53.56,
+        "hardFailures": []
+      }
+    }
+  },
+  "lineup": {
+    "width1x": 252,
+    "height1x": 137,
+    "cellW": 84,
+    "cellH": 137,
+    "avgPxPerM": 62.13,
+    "items": [
+      {
+        "id": "671",
+        "name": "林糖铃",
+        "heightM": 1.52,
+        "pixelH": 96
+      },
+      {
+        "id": "597",
+        "name": "绯丝 (现役基准)",
+        "heightM": 1.7413,
+        "pixelH": 108,
+        "rawSourcePixelH": 211
+      },
+      {
+        "id": "672",
+        "name": "周岳磐",
+        "heightM": 1.98,
+        "pixelH": 121
+      }
+    ]
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "schemaVersion": "voidwalker-zzz-duo-stage1-v1",
+  "stage": "stage1_whitemodel_and_dossier_review",
+  "controlCenterRef": {
+    "ledgerBranch": "collab/vw-control-ledger",
+    "ledgerCommit": "1575211ec",
+    "peopleSpec": "docs/voidwalker-control/console/reference/VW-PRODUCTION-PIPELINES-0102/PEOPLE.md",
+    "motionSourcesSpec": "docs/voidwalker-control/console/reference/VW-PRODUCTION-PIPELINES-0102/MOTION-SOURCES.md",
+    "admissionSpec": "docs/voidwalker-control/console/reference/VW-ASSET-ADMISSION-0102/README.md",
+    "personFoundationSpec": "docs/voidwalker-control/console/reference/VW-PERSON-FOUNDATION-0102/README.md",
+    "personSocialRulesSpec": "docs/voidwalker-control/console/reference/VW-PERSON-SOCIAL-RULES-0102/README.md",
+    "worldRulebookPeopleSpec": "docs/voidwalker-control/console/reference/VW-WORLD-RULEBOOK-0102/guide/PEOPLE.md",
+    "std34Spec": "src/games/voidwalker/specs/standard_34_human_motions.spec.json"
+  },
+  "metricContract": {
+    "refHeightM": 1.72,
+    "refPixels": 112,
+    "pxPerM": 65.116279,
+    "cameraElevationDeg": 21,
+    "zeroWeaponFeel": true,
+    "minAdultAgeYears": 18,
+    "referenceHeroId": 597,
+    "referenceHeightM": 1.7413
+  },
+  "pixelContract": {
+    "maxOpaqueColors": 15,
+    "outlinePx": 0,
+    "allowDeadBlack": false,
+    "minBt601Luma": 42,
+    "paletteMinBt601Luma": 44,
+    "minRampLumaDelta": 38,
+    "orphanSpecklePxMax": 0,
+    "binaryAlphaOnly": true
+  },
+  "externalReferences": {
+    "crayonHumans": {
+      "repo": "hyp3rclaw/crayon-humans",
+      "commit": "981ae1af7c30320dabbd6199372987884667cacc",
+      "toolLicense": "Apache-2.0",
+      "clip": "walk-stop",
+      "sourceMotion": "CMU 16_33 (commercial embed permitted, no standalone resale)",
+      "attribution": "Made with Crayon Humans tooling (Apache-2.0); CMU Mocap"
+    },
+    "boocaAllSports": {
+      "repo": "marcohildebrandmh-ops/booca-all-sports",
+      "commit": "e373472cfe7cc2fc778bafc977fcfb6d501e31ff",
+      "license": "Apache-2.0 (code) / CC BY 4.0 (motions & muscle data)",
+      "benchmarkClips": ["la_stopp", "kniebeuge"],
+      "attribution": "Motions and muscle data: Booca All Sports, booca.org, CC BY 4.0"
+    },
+    "ajianMotion": {
+      "version": "v6.5.0",
+      "usageBoundary": "kinematics_methodology_reference_only_zero_code_models_or_clips"
+    }
+  },
+  "forearmHelpers": {
+    "rollNearElbowFraction": 0.3,
+    "rollNearWristFraction": 0.65,
+    "auditElbowFlexDeg": 44,
+    "auditWristSweepDeg": [-70, 0, 70],
+    "crossSectionFractions": [0.16, 0.29, 0.52, 0.73, 0.88],
+    "lbsMinCollapseReductionPct": 50,
+    "lbsMaxWristDropPct": 2.5,
+    "dqMaxAreaDropPct": 2.5,
+    "maxWristDriftMm": 0.05
+  },
+  "motionBankBinding": {
+    "totalStd34Slots": 34,
+    "sharedMotherSlots": 33,
+    "personalitySlot": 34,
+    "ualCombatChassisClips": 48,
+    "sources": [
+      "standard_34_human_motions.spec.json (01..33 shared + 34 bespoke signature_idle)",
+      "tools/voidwalker-assets/vendor/mixamo_xbot_locomotion.glb (idle/walk/run unarmed mother)",
+      "tools/voidwalker-assets/vendor/UAL1_Standard.glb + UAL2_Standard.glb + ual_cc0_std34_supplement.glb (CC0 48-action chassis)",
+      "Crayon Humans CMU 16_33 walk-stop (continuous deceleration + active palm-normal fingers)",
+      "Booca All Sports la_stopp & kniebeuge (CC BY 4.0 kinematic benchmarks)"
+    ],
+    "slots34": [
+      { "slot": 1, "id": "idle", "category": "daily_locomotion", "source": "signature_idle / mixamo:idle" },
+      { "slot": 2, "id": "stroll", "category": "daily_locomotion", "source": "mixamo:walk (distinct slow gait)" },
+      { "slot": 3, "id": "walk", "category": "daily_locomotion", "source": "mixamo:walk" },
+      { "slot": 4, "id": "jog", "category": "daily_locomotion", "source": "mixamo:run (medium lean)" },
+      { "slot": 5, "id": "sprint", "category": "daily_locomotion", "source": "ual1:Sprint_Loop" },
+      { "slot": 6, "id": "brake", "category": "daily_locomotion", "source": "embedded:walk_stop_inplace (CMU 16_33)" },
+      { "slot": 7, "id": "pivot", "category": "daily_locomotion", "source": "ual1:Idle_Loop (pivot step)" },
+      { "slot": 8, "id": "equip_prop", "category": "combat_locomotion", "source": "ual1:Interact" },
+      { "slot": 9, "id": "holster_prop", "category": "combat_locomotion", "source": "ual1:Interact" },
+      { "slot": 10, "id": "combat_idle", "category": "combat_locomotion", "source": "ual1:Idle_Loop" },
+      { "slot": 11, "id": "combat_move_fwd", "category": "combat_locomotion", "source": "ual1:Walk_Loop" },
+      { "slot": 12, "id": "combat_move_bwd", "category": "combat_locomotion", "source": "ual1:Walk_Loop" },
+      { "slot": 13, "id": "combat_strafe_left", "category": "combat_locomotion", "source": "ual1:Walk_Loop" },
+      { "slot": 14, "id": "combat_strafe_right", "category": "combat_locomotion", "source": "ual1:Walk_Loop" },
+      { "slot": 15, "id": "directional_dodge", "category": "active_dodge", "source": "ual1:Roll" },
+      { "slot": 16, "id": "hit_light", "category": "hit_physics_feedback", "source": "ual1:Hit_Chest" },
+      { "slot": 17, "id": "stagger", "category": "hit_physics_feedback", "source": "ual1:Hit_Head" },
+      { "slot": 18, "id": "launch", "category": "hit_physics_feedback", "source": "ual2:Jump_Start (airLift=0)" },
+      { "slot": 19, "id": "airborne", "category": "hit_physics_feedback", "source": "ual1:Jump_Loop (airLift=0)" },
+      { "slot": 20, "id": "wall_bounce", "category": "hit_physics_feedback", "source": "ual1:Hit_Chest (airLift=0)" },
+      { "slot": 21, "id": "ground_bounce", "category": "hit_physics_feedback", "source": "ual1:Death01" },
+      { "slot": 22, "id": "knockdown", "category": "hit_physics_feedback", "source": "ual1:Death01" },
+      { "slot": 23, "id": "get_up", "category": "hit_physics_feedback", "source": "ual2:LayToIdle" },
+      { "slot": 24, "id": "air_recovery", "category": "hit_physics_feedback", "source": "ual1:Roll" },
+      { "slot": 25, "id": "death", "category": "hit_physics_feedback", "source": "ual1:Death01" },
+      { "slot": 26, "id": "interact_push", "category": "urban_interaction", "source": "ual1:Push_Loop" },
+      { "slot": 27, "id": "interact_pull", "category": "urban_interaction", "source": "ual1:Interact" },
+      { "slot": 28, "id": "interact_pickup", "category": "urban_interaction", "source": "ual1:PickUp_Table" },
+      { "slot": 29, "id": "interact_place", "category": "urban_interaction", "source": "ual1:PickUp_Table" },
+      { "slot": 30, "id": "sit_enter", "category": "urban_interaction", "source": "ual2:Sitting_Enter" },
+      { "slot": 31, "id": "sit_idle", "category": "urban_interaction", "source": "ual2:Sitting_Idle_Loop" },
+      { "slot": 32, "id": "sit_exit", "category": "urban_interaction", "source": "ual2:Sitting_Exit" },
+      { "slot": 33, "id": "vault", "category": "urban_interaction", "source": "ual1:Jump_Start" },
+      { "slot": 34, "id": "signature_idle", "category": "character_personality", "source": "embedded:signature_idle" }
+    ]
+  },
+  "characters": [
+    {
+      "heroId": 671,
+      "id": "671",
+      "slug": "zzz_duo_671_tangling",
+      "nameCn": "林糖铃",
+      "nameEn": "Lin Tangling",
+      "archetypeCn": "绝区零风娇俏双马尾成年女主（19岁 · 6.3头）",
+      "gender": "F",
+      "ageYears": 19,
+      "targetHeightM": 1.52,
+      "targetHeads": 6.3,
+      "baseId": "zzz_wm_596_petite_plush",
+      "baseGlbPath": "tools/voidwalker-assets/whitemodels/zzz_curvy/zzz_wm_596_petite_plush.glb",
+      "whitemodelOutGlb": "tools/voidwalker-assets/whitemodels/zzz_duo/zzz_duo_671_tangling_whitemodel.glb",
+      "skeletonFamily": "vroid_zzz_curvy",
+      "dualModeRole": {
+        "npc": {
+          "city": "shanghai",
+          "district": "安福路-乌鲁木齐中路黑胶音像角",
+          "occupation": "夜间采样混音师与街声采集员",
+          "shift": "14:00–22:30",
+          "locomotionPersona": "youth_bouncy",
+          "dailyRoutine": ["咖啡窗口外带冰燕麦", "黑胶店调试卡带采样器", "路边蹲点录法桐风声与有轨电车铃", "夜晚帮周岳磐核对音箱箱体清单"],
+          "poiKinds": ["vinyl_shop", "cafe_storefront", "gallery_plaza"]
+        },
+        "playable": {
+          "roleArchetype": "敏捷节奏控场 / 动能音波突进",
+          "dodgeArchetypeId": "cartwheel",
+          "propId": "oversized_retro_cassette_boompad",
+          "propLabelCn": "1.45× 复古便携卡带节拍采样箱",
+          "propOversizeScale": 1.45,
+          "loadKg": 2.6,
+          "carryArchetype": "waist_console_operate",
+          "combatCarryArchetype": "diagonal_strum_cradle",
+          "superpowerVfx": "霓虹青紫节拍脉冲环与低音滑步残影（100%纯生活器物，零武器感）",
+          "cadencePattern": "2s"
+        }
+      },
+      "signatureIdle": {
+        "id": "tangling_contrapposto_hip_pop_peace",
+        "labelCn": "反身顶胯·轻扶耳麦俏皮待机",
+        "inspirations": ["IMG_2271", "IMG_2273"],
+        "descriptionCn": "右腿承重、骨盆右移 +3.2cm 并倾斜 +7° 形成鲜明 S 型反弓，左膝俏皮内扣微踮，左手叉胯支撑轮廓，右手轻抬至耳际扶住监听耳机并微偏头 +9°。",
+        "pelvisShiftXCm": 3.2,
+        "pelvisTiltDeg": 7.0,
+        "headTiltDeg": 9.0,
+        "loopFrames": 6,
+        "fps": 6
+      },
+      "gdSculptParams": {
+        "jawFrac": -0.06,
+        "cheekFrac": 0.05,
+        "chinDownMM": -1.5,
+        "chinOutMM": 1.0,
+        "eyeOutMM": 1.4,
+        "eyeTiltMM": 1.2,
+        "noseUpMM": 0.6,
+        "tipOutMM": 1.0,
+        "bridgeFrac": -0.04,
+        "browOutMM": 1.2,
+        "mouthFrac": -0.04,
+        "mouthUpMM": 1.0,
+        "templeMM": 1.5,
+        "waistFrac": -0.04,
+        "thoraxFrac": 0.02
+      },
+      "stage2Style": {
+        "brandDirection": ["ZZZ Pop Tech", "Harajuku Street", "Acubi"],
+        "outfitLabelCn": "珊瑚莓短款机能 Bolero 夹克 + 炭紫百褶裙裤 + 青荷光带耳机 + 厚底拼接松糕靴",
+        "hairPresetId": "twin_buns_braids",
+        "hairLabelCn": "高束蓬松双马尾（银丁香冷紫→浅薰衣草高光）",
+        "drapePresetId": "waist_sash",
+        "weaponTags": [],
+        "ca2HairId": "f_twintails",
+        "ca2CoatId": "cropped_layered",
+        "ca2Cover": "studio",
+        "ca2Glasses": "none",
+        "ca2Mark": "mark_cheek_bandaid",
+        "ca2Ornament": "receiver",
+        "ca2Jaw": "taper",
+        "ca2Bridge": "short",
+        "ca2Brow": "bright",
+        "ca2Mouth": "bow",
+        "eyeStyleId": "bright_cyan_teal",
+        "irisHex": "#52c4d4",
+        "palette15": [
+          "#5c4f7a", "#9d8fc2", "#d8cef0",
+          "#7a344c", "#c44d6e", "#f08ca4",
+          "#332f45", "#4d4766", "#726a91",
+          "#c78f82", "#e8b8a8", "#fae0d4",
+          "#4fa8b8", "#8de0eb", "#e8c56b"
+        ],
+        "paletteLabels": [
+          "发影·深丁香", "发中·银薰衣草", "发亮·冰雾紫",
+          "衣影·梅子红", "衣中·珊瑚莓", "衣亮·樱粉高光",
+          "裙影·炭青紫", "裙中·暮烟紫", "裙亮·灰藤紫",
+          "肤影·暖桃棕", "肤中·粉瓷肌", "肤亮·奶油瓷",
+          "饰品·青瓷蓝", "光带·冰青", "五金·淡香槟金"
+        ]
+      },
+      "identity": {
+        "seed": 20270671,
+        "birthId": "birth-zzz-duo-671",
+        "bornOn": "2007-08-19",
+        "originCity": "杭州西湖区",
+        "currentDistrict": "安福路-乌鲁木齐中路",
+        "occupation": "黑胶采样混音师 / 街声采集员",
+        "shift": "14:00–22:30",
+        "hobby": "改造复古随身听、收集雨夜街声磁带、夜市淘拼贴贴纸",
+        "wish": "用 365 盘城市街声磁带剪出一张能让整条安福路跟着点头的新专辑",
+        "responsibility": "维护音像角公放采样台、给街坊活动打节拍伴奏",
+        "personalIntro": "林糖铃（19岁·1.52m·6.3头身成年女），生于杭州，现居安福路黑胶角二楼。嘴上总嫌周岳磐搬箱子太吵，其实每次夜市收摊都会多留一盘录了雨声和烘焙炉风声的卡带挂在他工位把手上。随身背着 1.45× 改装复古卡带采样箱，用节拍脉冲和低音滑步在城市穿梭。",
+        "circleId": "circle:sound",
+        "circleLabel": "独立音像与街声圈",
+        "temperamentGrid": {
+          "ruleAxis": "autonomous",
+          "careAxis": "others_first",
+          "labelCn": "随性 · 护短"
+        },
+        "lifeAbilities": {
+          "conversation": 4,
+          "observation": 5,
+          "craft": 4,
+          "stamina": 3,
+          "insight": 4
+        },
+        "lifePath": [
+          { "year": 2007, "age": 0, "stage": "birth", "event": "夏末台风前夜生于杭州老巷诊所，哭声刚好压过窗外收音机报时", "evidenceTag": "birth-registry" },
+          { "year": 2013, "age": 6, "stage": "childhood", "event": "拆开外公的旧双卡录音机，第一次用橡皮筋缠好磁带轮让歌重新转起来", "evidenceTag": "childhood-memory" },
+          { "year": 2019, "age": 12, "stage": "adolescence", "event": "在二手市集买到第一台故障便携采样器，开始录雨棚滴水与地铁关门音", "evidenceTag": "hobby-log" },
+          { "year": 2023, "age": 16, "stage": "training", "event": "入读声学与数字媒体中专方向，独立完成校园夜跑节奏混音带", "evidenceTag": "school-archive" },
+          { "year": 2025, "age": 18, "stage": "career", "event": "满18岁后独自来到上海安福路，在黑胶与音像角担任午后/夜间混音学徒", "evidenceTag": "employment-start" },
+          { "year": 2026, "age": 18, "stage": "turning_point", "event": "断电停雨夜，周岳磐扛来备用蓄电音箱帮她保住了第一次街头试听会", "evidenceTag": "witness-log" },
+          { "year": 2027, "age": 19, "stage": "present", "event": "作为双模候选人活跃于黑胶角，筹备城市四季街声专辑《365盘》", "evidenceTag": "residence-current" }
+        ]
+      }
+    },
+    {
+      "heroId": 672,
+      "id": "672",
+      "slug": "zzz_duo_672_yuepan",
+      "nameCn": "周岳磐",
+      "nameEn": "Zhou Yuepan",
+      "archetypeCn": "绝区零风高壮宽肩重肌成年男（29岁 · 8.6头）",
+      "gender": "M",
+      "ageYears": 29,
+      "targetHeightM": 1.98,
+      "targetHeads": 8.6,
+      "baseId": "mh_wm_520_h90_m_heavy",
+      "baseGlbPath": "tools/voidwalker-assets/whitemodels/mh_matrix/mh_wm_520_h90_m_heavy.glb",
+      "whitemodelOutGlb": "tools/voidwalker-assets/whitemodels/zzz_duo/zzz_duo_672_yuepan_whitemodel.glb",
+      "skeletonFamily": "makehuman_mpfb2",
+      "dualModeRole": {
+        "npc": {
+          "city": "shanghai",
+          "district": "安福路-面包坊与音像角货运坪",
+          "occupation": "重型音频功放与烘焙炉硬件技师",
+          "shift": "08:00–17:30",
+          "locomotionPersona": "colossus_heavy",
+          "dailyRoutine": ["早间巡检面包店冷柜门轨与烤箱温控", "搬运 22kg 铝制功放航空箱到黑胶角", "午后坐在长椅边修焊接线并喝美式", "傍晚接应林糖铃收工归档器材"],
+          "poiKinds": ["cafe_storefront", "vinyl_shop", "metro_entrance"]
+        },
+        "playable": {
+          "roleArchetype": "重装抗压前锋 / 重力震荡护场",
+          "dodgeArchetypeId": "backstep_slide",
+          "propId": "heavy_alloy_amp_flightcase_22kg",
+          "propLabelCn": "1.45× 工业铝制功放航空箱（22kg）",
+          "propOversizeScale": 1.45,
+          "loadKg": 22.0,
+          "carryArchetype": "one_hand_suitcase_hang",
+          "combatCarryArchetype": "two_hand_heavy_low_carry",
+          "superpowerVfx": "琥珀金低频重力波与沉重接地裂纹尘烟（100%纯生活器物，零武器感）",
+          "cadencePattern": "3s"
+        }
+      },
+      "signatureIdle": {
+        "id": "yuepan_wide_heroic_neck_crack_stand",
+        "labelCn": "宽距重装·松领活动颈肩英雄站姿",
+        "inspirations": ["IMG_2274", "IMG_2275", "4DBC8809"],
+        "descriptionCn": "双脚宽距约 0.46m 稳扎地面，左脚微前 15°、右髋承重、挺胸 +5° 撑起倒三角肩背，右手上抬自然搭在锁骨与领口处微转活动肩颈，左手拇指轻钩腰带侧方，头部 -10° 沉稳俯视。",
+        "stanceWidthM": 0.46,
+        "chestLiftDeg": 5.0,
+        "headTiltDeg": -10.0,
+        "loopFrames": 6,
+        "fps": 6
+      },
+      "gdSculptParams": {
+        "jawFrac": 0.24,
+        "cheekFrac": 0.14,
+        "chinDownMM": 2.5,
+        "chinOutMM": 4.5,
+        "eyeOutMM": 1.5,
+        "eyeTiltMM": -0.8,
+        "noseUpMM": 1.5,
+        "tipOutMM": 3.0,
+        "bridgeFrac": 0.12,
+        "browOutMM": 6.5,
+        "mouthFrac": 0.10,
+        "mouthUpMM": -0.5,
+        "templeMM": -2.0,
+        "waistFrac": -0.05,
+        "thoraxFrac": 0.12
+      },
+      "stage2Style": {
+        "brandDirection": ["ZZZ Industrial Workwear", "Maillard Workwear", "Carhartt WIP"],
+        "outfitLabelCn": "琥珀赭重磅工装长风衣 + 深石板紧身背心与宽腿工装裤 + 颈挂监听耳机 + 钢头工装靴",
+        "hairPresetId": "short_crop_tactical",
+        "hairLabelCn": "硬朗背梳短寸（冷靛蓝灰→钢青色高光）",
+        "drapePresetId": "trench_coat_tail",
+        "weaponTags": [],
+        "ca2HairId": "m_slick_pomp",
+        "ca2CoatId": "heavy_trench",
+        "ca2Cover": "neck",
+        "ca2Glasses": "none",
+        "ca2Mark": "none",
+        "ca2Ornament": "none",
+        "ca2Jaw": "angular",
+        "ca2Bridge": "high",
+        "ca2Brow": "level",
+        "ca2Mouth": "calm",
+        "eyeStyleId": "fierce_amber_gold",
+        "irisHex": "#e0a642",
+        "palette15": [
+          "#303547", "#4a536b", "#7885a3",
+          "#7a5230", "#ba7c3e", "#e6ae65",
+          "#343947", "#4f576b", "#747f96",
+          "#a66d56", "#cc9278", "#ebbc9e",
+          "#9ca6b8", "#d6e0f0", "#f0c46c"
+        ],
+        "paletteLabels": [
+          "发影·深靛灰", "发中·冷钢蓝", "发亮·霜雾蓝",
+          "衣影·深胡桃赭", "衣中·琥珀卡其", "衣亮·暖麦金",
+          "裤影·炭石墨", "裤中·冷石板", "裤亮·浅青灰",
+          "肤影·深麦铜", "肤中·暖古铜", "肤亮·阳光小麦",
+          "五金·冷钢银", "高光·亮铝白", "点缀·黄铜扣"
+        ]
+      },
+      "identity": {
+        "seed": 20270672,
+        "birthId": "birth-zzz-duo-672",
+        "bornOn": "1997-11-04",
+        "originCity": "山东青岛",
+        "currentDistrict": "安福路-面包坊与音像角",
+        "occupation": "重型音频功放与烘焙炉硬件技师",
+        "shift": "08:00–17:30",
+        "hobby": "修旧功放与咖啡烘豆机、码头负重徒步、周末炖排骨",
+        "wish": "让街区里每一台老冷柜、烤箱和功放都能安稳再转十年",
+        "responsibility": "重型电器故障巡检与林糖铃演出器材安全搬运",
+        "personalIntro": "周岳磐（29岁·1.98m·8.6头身重肌成年男），生于青岛港口家庭，现驻扎安福路做重型音频与烘焙硬件维修。沉默可靠、肩宽能替人挡雨，习惯单手拎着 22kg 铝制功放航空箱穿街过巷，看起来不好惹，其实随身工具包侧袋总塞着两张糖纸和一块干毛巾。",
+        "circleId": "circle:workshop",
+        "circleLabel": "机电维修与重器工匠圈",
+        "temperamentGrid": {
+          "ruleAxis": "by_rule",
+          "careAxis": "others_first",
+          "labelCn": "笃实 · 护航"
+        },
+        "lifeAbilities": {
+          "conversation": 2,
+          "observation": 4,
+          "craft": 5,
+          "stamina": 5,
+          "insight": 3
+        },
+        "lifePath": [
+          { "year": 1997, "age": 0, "stage": "birth", "event": "深秋生于青岛船坞家属院，出生体重足有四点二公斤", "evidenceTag": "birth-registry" },
+          { "year": 2005, "age": 8, "stage": "childhood", "event": "跟着轮机长父亲在维修车间递扳手，认全了公制套筒与保险丝规格", "evidenceTag": "childhood-memory" },
+          { "year": 2013, "age": 16, "stage": "adolescence", "event": "进校赛艇队负责艇库保养与力量训练，练出厚实宽阔的肩背骨架", "evidenceTag": "school-archive" },
+          { "year": 2016, "age": 19, "stage": "training", "event": "取得电气机电与音频功放维护技师资格证", "evidenceTag": "training-cert" },
+          { "year": 2020, "age": 23, "stage": "career", "event": "转赴上海承接老街咖啡馆烘豆机、面包店冷柜与现场功放维护", "evidenceTag": "employment-start" },
+          { "year": 2026, "age": 28, "stage": "turning_point", "event": "台风停电夜徒步两公里扛来 22kg 蓄电航空箱，救下林糖铃首次露天试听会", "evidenceTag": "witness-log" },
+          { "year": 2027, "age": 29, "stage": "present", "event": "常驻安福路担任街区硬件技师与双模护卫候选人，兼职帮林糖铃调试箱体", "evidenceTag": "residence-current" }
+        ]
+      }
+    }
+  ]
+}

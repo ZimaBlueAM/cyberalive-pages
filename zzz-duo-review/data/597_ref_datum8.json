@@ -1,0 +1,60 @@
+{
+  "label": "597_ref",
+  "heightMeters": 1.7413,
+  "headHeightMeters": 0.2122,
+  "actualHeadRatio": 8.21,
+  "shoulderSpanMeters": 0.2279,
+  "waistWidthMeters": 0.1974,
+  "hipWidthMeters": 0.3385,
+  "waistToHipRatio": 0.583,
+  "datumLines": [
+    {
+      "key": "crown",
+      "labelCn": "头顶 Crown",
+      "meters": 1.7413,
+      "pct": 100.0
+    },
+    {
+      "key": "shoulder",
+      "labelCn": "肩峰 Shoulder",
+      "meters": 1.4413,
+      "pct": 82.77
+    },
+    {
+      "key": "bust",
+      "labelCn": "胸线 Bust/Chest",
+      "meters": 1.3403,
+      "pct": 76.97
+    },
+    {
+      "key": "waist",
+      "labelCn": "腰线 Waist",
+      "meters": 1.1631,
+      "pct": 66.8
+    },
+    {
+      "key": "hip",
+      "labelCn": "臀线 Hip/Glute",
+      "meters": 1.0155,
+      "pct": 58.32
+    },
+    {
+      "key": "crotch",
+      "labelCn": "裆底 Crotch",
+      "meters": 0.9373,
+      "pct": 53.83
+    },
+    {
+      "key": "knee",
+      "labelCn": "膝线 Knee",
+      "meters": 0.5422,
+      "pct": 31.14
+    },
+    {
+      "key": "ground",
+      "labelCn": "脚底 Ground",
+      "meters": 0.0,
+      "pct": 0.0
+    }
+  ]
+}

@@ -1,0 +1,790 @@
+{
+  "schemaVersion": "voidwalker-zzz-duo-dossiers-v1",
+  "generatedAt": "2027-01-02T10:30:14.027Z",
+  "externalReferences": {
+    "crayonHumans": {
+      "repo": "hyp3rclaw/crayon-humans",
+      "commit": "981ae1af7c30320dabbd6199372987884667cacc",
+      "toolLicense": "Apache-2.0",
+      "clip": "walk-stop",
+      "sourceMotion": "CMU 16_33 (commercial embed permitted, no standalone resale)",
+      "attribution": "Made with Crayon Humans tooling (Apache-2.0); CMU Mocap"
+    },
+    "boocaAllSports": {
+      "repo": "marcohildebrandmh-ops/booca-all-sports",
+      "commit": "e373472cfe7cc2fc778bafc977fcfb6d501e31ff",
+      "license": "Apache-2.0 (code) / CC BY 4.0 (motions & muscle data)",
+      "benchmarkClips": [
+        "la_stopp",
+        "kniebeuge"
+      ],
+      "attribution": "Motions and muscle data: Booca All Sports, booca.org, CC BY 4.0"
+    },
+    "ajianMotion": {
+      "version": "v6.5.0",
+      "usageBoundary": "kinematics_methodology_reference_only_zero_code_models_or_clips"
+    }
+  },
+  "characters": [
+    {
+      "heroId": 671,
+      "slug": "zzz_duo_671_tangling",
+      "portraitFile": "public/assets/voidwalker/zzz_duo/portrait48_671_tangling.png",
+      "portraitSha256": "3893f8b3a086f435e8844a03ae42e4439dc054a0b239fa7bcf923185fc497e63",
+      "portraitAudit": {
+        "width": 48,
+        "height": 48,
+        "opaquePixels": 1254,
+        "uniqueOpaqueColors": 14,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "minBt601Luma": 50.7,
+        "isolated1pxSpeckles": 0,
+        "bleedPixels": 0,
+        "passed": true
+      },
+      "shaderQaPortrait": {
+        "passed": true,
+        "uniqueOpaqueColors": 14,
+        "deadBlackPixels": 0,
+        "minOpaqueLuma": 50.7
+      },
+      "replayHash": "lp-01877ecc",
+      "replayDeterministic": true,
+      "privacyCheck": {
+        "publicOmitsPrivateRecord": true,
+        "publicOmitsFullLifePath": true,
+        "publicOmitsBornOn": true,
+        "unknownDistinctFromZero": true
+      },
+      "publicView": {
+        "scope": "public",
+        "personId": "vw-person-671",
+        "portraitId": "vw-portrait-671-ca2",
+        "appearanceKey": "app-346aaa87",
+        "heroId": 671,
+        "slug": "zzz_duo_671_tangling",
+        "nameCn": "林糖铃",
+        "nameEn": "Lin Tangling",
+        "gender": "F",
+        "ageYears": 19,
+        "targetHeightM": 1.52,
+        "targetHeads": 6.3,
+        "personalIntro": "林糖铃（19岁·1.52m·6.3头身成年女），生于杭州，现居安福路黑胶角二楼。嘴上总嫌周岳磐搬箱子太吵，其实每次夜市收摊都会多留一盘录了雨声和烘焙炉风声的卡带挂在他工位把手上。随身背着 1.45× 改装复古卡带采样箱，用节拍脉冲和低音滑步在城市穿梭。",
+        "temperamentGrid": {
+          "ruleAxis": "autonomous",
+          "careAxis": "others_first",
+          "labelCn": "随性 · 护短"
+        },
+        "abilities": {
+          "life": {
+            "conversation": 4,
+            "observation": 5,
+            "craft": 4,
+            "stamina": 3,
+            "insight": 4
+          },
+          "combat": {
+            "body": 0,
+            "nerve": 0,
+            "cortex": 0,
+            "resolve": 0,
+            "status": "draft_unassigned"
+          }
+        },
+        "talentBoards": {
+          "id": "board-671-v1",
+          "version": "1.0",
+          "origin": "杭州西湖区",
+          "unlocked": [],
+          "points": 0
+        },
+        "socialReputation": [
+          {
+            "circleId": "circle:sound",
+            "circleLabel": "独立音像与街声圈",
+            "recognition": 12,
+            "standing": 0,
+            "sourceEvents": [
+              "vinyl-showcase-2026"
+            ],
+            "updatedDay": "2027-01-02",
+            "ruleVersion": "vw-social-v1"
+          },
+          {
+            "circleId": "circle:high_finance",
+            "circleLabel": "陆家嘴高管与投资圈",
+            "recognition": "unknown",
+            "standing": "unknown",
+            "sourceEvents": [],
+            "updatedDay": "2027-01-02",
+            "ruleVersion": "vw-social-v1"
+          }
+        ],
+        "lifePathHash": "lp-01877ecc",
+        "dualModeRole": {
+          "npc": {
+            "city": "shanghai",
+            "district": "安福路-乌鲁木齐中路黑胶音像角",
+            "occupation": "夜间采样混音师与街声采集员",
+            "shift": "14:00–22:30",
+            "locomotionPersona": "youth_bouncy",
+            "dailyRoutine": [
+              "咖啡窗口外带冰燕麦",
+              "黑胶店调试卡带采样器",
+              "路边蹲点录法桐风声与有轨电车铃",
+              "夜晚帮周岳磐核对音箱箱体清单"
+            ],
+            "poiKinds": [
+              "vinyl_shop",
+              "cafe_storefront",
+              "gallery_plaza"
+            ]
+          },
+          "playable": {
+            "roleArchetype": "敏捷节奏控场 / 动能音波突进",
+            "dodgeArchetypeId": "cartwheel",
+            "propId": "oversized_retro_cassette_boompad",
+            "propLabelCn": "1.45× 复古便携卡带节拍采样箱",
+            "propOversizeScale": 1.45,
+            "loadKg": 2.6,
+            "carryArchetype": "waist_console_operate",
+            "combatCarryArchetype": "diagonal_strum_cradle",
+            "superpowerVfx": "霓虹青紫节拍脉冲环与低音滑步残影（100%纯生活器物，零武器感）",
+            "cadencePattern": "2s"
+          }
+        },
+        "signatureIdle": {
+          "id": "tangling_contrapposto_hip_pop_peace",
+          "labelCn": "反身顶胯·轻扶耳麦俏皮待机",
+          "inspirations": [
+            "IMG_2271",
+            "IMG_2273"
+          ],
+          "descriptionCn": "右腿承重、骨盆右移 +3.2cm 并倾斜 +7° 形成鲜明 S 型反弓，左膝俏皮内扣微踮，左手叉胯支撑轮廓，右手轻抬至耳际扶住监听耳机并微偏头 +9°。",
+          "pelvisShiftXCm": 3.2,
+          "pelvisTiltDeg": 7,
+          "headTiltDeg": 9,
+          "loopFrames": 6,
+          "fps": 6
+        },
+        "appearanceCoupling": {
+          "ca2HairId": "f_twintails",
+          "ca2CoatId": "cropped_layered",
+          "ca2Cover": "studio",
+          "palette15": [
+            "#5c4f7a",
+            "#9d8fc2",
+            "#d8cef0",
+            "#7a344c",
+            "#c44d6e",
+            "#f08ca4",
+            "#332f45",
+            "#4d4766",
+            "#726a91",
+            "#c78f82",
+            "#e8b8a8",
+            "#fae0d4",
+            "#4fa8b8",
+            "#8de0eb",
+            "#e8c56b"
+          ],
+          "irisHex": "#52c4d4",
+          "weaponTags": []
+        },
+        "lifePathCount": 7
+      },
+      "ownerView": {
+        "scope": "owner",
+        "personId": "vw-person-671",
+        "portraitId": "vw-portrait-671-ca2",
+        "appearanceKey": "app-346aaa87",
+        "heroId": 671,
+        "slug": "zzz_duo_671_tangling",
+        "nameCn": "林糖铃",
+        "nameEn": "Lin Tangling",
+        "gender": "F",
+        "ageYears": 19,
+        "targetHeightM": 1.52,
+        "targetHeads": 6.3,
+        "personalIntro": "林糖铃（19岁·1.52m·6.3头身成年女），生于杭州，现居安福路黑胶角二楼。嘴上总嫌周岳磐搬箱子太吵，其实每次夜市收摊都会多留一盘录了雨声和烘焙炉风声的卡带挂在他工位把手上。随身背着 1.45× 改装复古卡带采样箱，用节拍脉冲和低音滑步在城市穿梭。",
+        "temperamentGrid": {
+          "ruleAxis": "autonomous",
+          "careAxis": "others_first",
+          "labelCn": "随性 · 护短"
+        },
+        "abilities": {
+          "life": {
+            "conversation": 4,
+            "observation": 5,
+            "craft": 4,
+            "stamina": 3,
+            "insight": 4
+          },
+          "combat": {
+            "body": 0,
+            "nerve": 0,
+            "cortex": 0,
+            "resolve": 0,
+            "status": "draft_unassigned"
+          }
+        },
+        "talentBoards": {
+          "id": "board-671-v1",
+          "version": "1.0",
+          "origin": "杭州西湖区",
+          "unlocked": [],
+          "points": 0
+        },
+        "socialReputation": [
+          {
+            "circleId": "circle:sound",
+            "circleLabel": "独立音像与街声圈",
+            "recognition": 12,
+            "standing": 0,
+            "sourceEvents": [
+              "vinyl-showcase-2026"
+            ],
+            "updatedDay": "2027-01-02",
+            "ruleVersion": "vw-social-v1"
+          },
+          {
+            "circleId": "circle:high_finance",
+            "circleLabel": "陆家嘴高管与投资圈",
+            "recognition": "unknown",
+            "standing": "unknown",
+            "sourceEvents": [],
+            "updatedDay": "2027-01-02",
+            "ruleVersion": "vw-social-v1"
+          }
+        ],
+        "lifePathHash": "lp-01877ecc",
+        "dualModeRole": {
+          "npc": {
+            "city": "shanghai",
+            "district": "安福路-乌鲁木齐中路黑胶音像角",
+            "occupation": "夜间采样混音师与街声采集员",
+            "shift": "14:00–22:30",
+            "locomotionPersona": "youth_bouncy",
+            "dailyRoutine": [
+              "咖啡窗口外带冰燕麦",
+              "黑胶店调试卡带采样器",
+              "路边蹲点录法桐风声与有轨电车铃",
+              "夜晚帮周岳磐核对音箱箱体清单"
+            ],
+            "poiKinds": [
+              "vinyl_shop",
+              "cafe_storefront",
+              "gallery_plaza"
+            ]
+          },
+          "playable": {
+            "roleArchetype": "敏捷节奏控场 / 动能音波突进",
+            "dodgeArchetypeId": "cartwheel",
+            "propId": "oversized_retro_cassette_boompad",
+            "propLabelCn": "1.45× 复古便携卡带节拍采样箱",
+            "propOversizeScale": 1.45,
+            "loadKg": 2.6,
+            "carryArchetype": "waist_console_operate",
+            "combatCarryArchetype": "diagonal_strum_cradle",
+            "superpowerVfx": "霓虹青紫节拍脉冲环与低音滑步残影（100%纯生活器物，零武器感）",
+            "cadencePattern": "2s"
+          }
+        },
+        "signatureIdle": {
+          "id": "tangling_contrapposto_hip_pop_peace",
+          "labelCn": "反身顶胯·轻扶耳麦俏皮待机",
+          "inspirations": [
+            "IMG_2271",
+            "IMG_2273"
+          ],
+          "descriptionCn": "右腿承重、骨盆右移 +3.2cm 并倾斜 +7° 形成鲜明 S 型反弓，左膝俏皮内扣微踮，左手叉胯支撑轮廓，右手轻抬至耳际扶住监听耳机并微偏头 +9°。",
+          "pelvisShiftXCm": 3.2,
+          "pelvisTiltDeg": 7,
+          "headTiltDeg": 9,
+          "loopFrames": 6,
+          "fps": 6
+        },
+        "appearanceCoupling": {
+          "ca2HairId": "f_twintails",
+          "ca2CoatId": "cropped_layered",
+          "ca2Cover": "studio",
+          "palette15": [
+            "#5c4f7a",
+            "#9d8fc2",
+            "#d8cef0",
+            "#7a344c",
+            "#c44d6e",
+            "#f08ca4",
+            "#332f45",
+            "#4d4766",
+            "#726a91",
+            "#c78f82",
+            "#e8b8a8",
+            "#fae0d4",
+            "#4fa8b8",
+            "#8de0eb",
+            "#e8c56b"
+          ],
+          "irisHex": "#52c4d4",
+          "weaponTags": []
+        },
+        "bornOn": "2007-08-19",
+        "lifePath": [
+          {
+            "year": 2007,
+            "age": 0,
+            "stage": "birth",
+            "event": "夏末台风前夜生于杭州老巷诊所，哭声刚好压过窗外收音机报时",
+            "evidenceTag": "birth-registry"
+          },
+          {
+            "year": 2013,
+            "age": 6,
+            "stage": "childhood",
+            "event": "拆开外公的旧双卡录音机，第一次用橡皮筋缠好磁带轮让歌重新转起来",
+            "evidenceTag": "childhood-memory"
+          },
+          {
+            "year": 2019,
+            "age": 12,
+            "stage": "adolescence",
+            "event": "在二手市集买到第一台故障便携采样器，开始录雨棚滴水与地铁关门音",
+            "evidenceTag": "hobby-log"
+          },
+          {
+            "year": 2023,
+            "age": 16,
+            "stage": "training",
+            "event": "入读声学与数字媒体中专方向，独立完成校园夜跑节奏混音带",
+            "evidenceTag": "school-archive"
+          },
+          {
+            "year": 2025,
+            "age": 18,
+            "stage": "career",
+            "event": "满18岁后独自来到上海安福路，在黑胶与音像角担任午后/夜间混音学徒",
+            "evidenceTag": "employment-start"
+          },
+          {
+            "year": 2026,
+            "age": 18,
+            "stage": "turning_point",
+            "event": "断电停雨夜，周岳磐扛来备用蓄电音箱帮她保住了第一次街头试听会",
+            "evidenceTag": "witness-log"
+          },
+          {
+            "year": 2027,
+            "age": 19,
+            "stage": "present",
+            "event": "作为双模候选人活跃于黑胶角，筹备城市四季街声专辑《365盘》",
+            "evidenceTag": "residence-current"
+          }
+        ],
+        "privateRecord": {
+          "birthId": "birth-zzz-duo-671",
+          "seed": 20270671,
+          "accountBalanceCny": 4620,
+          "accountLedger": [
+            {
+              "id": "acc-671-01",
+              "kind": "opening",
+              "amount": 2000,
+              "source": "stage1-opening",
+              "day": "2026-12-01"
+            },
+            {
+              "id": "acc-671-02",
+              "kind": "fixed-wage",
+              "amount": 2620,
+              "source": "夜间采样混音师与街声采集员",
+              "day": "2027-01-01"
+            }
+          ],
+          "privateNotes": "在工具箱夹层藏了一盘录有周岳磐修烤箱哼歌的彩蛋磁带（仅本人可见）。"
+        }
+      }
+    },
+    {
+      "heroId": 672,
+      "slug": "zzz_duo_672_yuepan",
+      "portraitFile": "public/assets/voidwalker/zzz_duo/portrait48_672_yuepan.png",
+      "portraitSha256": "54f387a3349e60a11a8da7ce8af3bd9aff3c62367e87eae61386a8e46fcf9d17",
+      "portraitAudit": {
+        "width": 48,
+        "height": 48,
+        "opaquePixels": 1086,
+        "uniqueOpaqueColors": 12,
+        "deadBlackPixels": 0,
+        "semiTransparentPixels": 0,
+        "minBt601Luma": 53.56,
+        "isolated1pxSpeckles": 0,
+        "bleedPixels": 0,
+        "passed": true
+      },
+      "shaderQaPortrait": {
+        "passed": true,
+        "uniqueOpaqueColors": 12,
+        "deadBlackPixels": 0,
+        "minOpaqueLuma": 53.56
+      },
+      "replayHash": "lp-bf308175",
+      "replayDeterministic": true,
+      "privacyCheck": {
+        "publicOmitsPrivateRecord": true,
+        "publicOmitsFullLifePath": true,
+        "publicOmitsBornOn": true,
+        "unknownDistinctFromZero": true
+      },
+      "publicView": {
+        "scope": "public",
+        "personId": "vw-person-672",
+        "portraitId": "vw-portrait-672-ca2",
+        "appearanceKey": "app-8cc3c866",
+        "heroId": 672,
+        "slug": "zzz_duo_672_yuepan",
+        "nameCn": "周岳磐",
+        "nameEn": "Zhou Yuepan",
+        "gender": "M",
+        "ageYears": 29,
+        "targetHeightM": 1.98,
+        "targetHeads": 8.6,
+        "personalIntro": "周岳磐（29岁·1.98m·8.6头身重肌成年男），生于青岛港口家庭，现驻扎安福路做重型音频与烘焙硬件维修。沉默可靠、肩宽能替人挡雨，习惯单手拎着 22kg 铝制功放航空箱穿街过巷，看起来不好惹，其实随身工具包侧袋总塞着两张糖纸和一块干毛巾。",
+        "temperamentGrid": {
+          "ruleAxis": "by_rule",
+          "careAxis": "others_first",
+          "labelCn": "笃实 · 护航"
+        },
+        "abilities": {
+          "life": {
+            "conversation": 2,
+            "observation": 4,
+            "craft": 5,
+            "stamina": 5,
+            "insight": 3
+          },
+          "combat": {
+            "body": 0,
+            "nerve": 0,
+            "cortex": 0,
+            "resolve": 0,
+            "status": "draft_unassigned"
+          }
+        },
+        "talentBoards": {
+          "id": "board-672-v1",
+          "version": "1.0",
+          "origin": "山东青岛",
+          "unlocked": [],
+          "points": 0
+        },
+        "socialReputation": [
+          {
+            "circleId": "circle:workshop",
+            "circleLabel": "机电维修与重器工匠圈",
+            "recognition": 18,
+            "standing": 8,
+            "sourceEvents": [
+              "bakery-oven-fix-2026"
+            ],
+            "updatedDay": "2027-01-02",
+            "ruleVersion": "vw-social-v1"
+          },
+          {
+            "circleId": "circle:high_finance",
+            "circleLabel": "陆家嘴高管与投资圈",
+            "recognition": "unknown",
+            "standing": "unknown",
+            "sourceEvents": [],
+            "updatedDay": "2027-01-02",
+            "ruleVersion": "vw-social-v1"
+          }
+        ],
+        "lifePathHash": "lp-bf308175",
+        "dualModeRole": {
+          "npc": {
+            "city": "shanghai",
+            "district": "安福路-面包坊与音像角货运坪",
+            "occupation": "重型音频功放与烘焙炉硬件技师",
+            "shift": "08:00–17:30",
+            "locomotionPersona": "colossus_heavy",
+            "dailyRoutine": [
+              "早间巡检面包店冷柜门轨与烤箱温控",
+              "搬运 22kg 铝制功放航空箱到黑胶角",
+              "午后坐在长椅边修焊接线并喝美式",
+              "傍晚接应林糖铃收工归档器材"
+            ],
+            "poiKinds": [
+              "cafe_storefront",
+              "vinyl_shop",
+              "metro_entrance"
+            ]
+          },
+          "playable": {
+            "roleArchetype": "重装抗压前锋 / 重力震荡护场",
+            "dodgeArchetypeId": "backstep_slide",
+            "propId": "heavy_alloy_amp_flightcase_22kg",
+            "propLabelCn": "1.45× 工业铝制功放航空箱（22kg）",
+            "propOversizeScale": 1.45,
+            "loadKg": 22,
+            "carryArchetype": "one_hand_suitcase_hang",
+            "combatCarryArchetype": "two_hand_heavy_low_carry",
+            "superpowerVfx": "琥珀金低频重力波与沉重接地裂纹尘烟（100%纯生活器物，零武器感）",
+            "cadencePattern": "3s"
+          }
+        },
+        "signatureIdle": {
+          "id": "yuepan_wide_heroic_neck_crack_stand",
+          "labelCn": "宽距重装·松领活动颈肩英雄站姿",
+          "inspirations": [
+            "IMG_2274",
+            "IMG_2275",
+            "4DBC8809"
+          ],
+          "descriptionCn": "双脚宽距约 0.46m 稳扎地面，左脚微前 15°、右髋承重、挺胸 +5° 撑起倒三角肩背，右手上抬自然搭在锁骨与领口处微转活动肩颈，左手拇指轻钩腰带侧方，头部 -10° 沉稳俯视。",
+          "stanceWidthM": 0.46,
+          "chestLiftDeg": 5,
+          "headTiltDeg": -10,
+          "loopFrames": 6,
+          "fps": 6
+        },
+        "appearanceCoupling": {
+          "ca2HairId": "m_slick_pomp",
+          "ca2CoatId": "heavy_trench",
+          "ca2Cover": "neck",
+          "palette15": [
+            "#303547",
+            "#4a536b",
+            "#7885a3",
+            "#7a5230",
+            "#ba7c3e",
+            "#e6ae65",
+            "#343947",
+            "#4f576b",
+            "#747f96",
+            "#a66d56",
+            "#cc9278",
+            "#ebbc9e",
+            "#9ca6b8",
+            "#d6e0f0",
+            "#f0c46c"
+          ],
+          "irisHex": "#e0a642",
+          "weaponTags": []
+        },
+        "lifePathCount": 7
+      },
+      "ownerView": {
+        "scope": "owner",
+        "personId": "vw-person-672",
+        "portraitId": "vw-portrait-672-ca2",
+        "appearanceKey": "app-8cc3c866",
+        "heroId": 672,
+        "slug": "zzz_duo_672_yuepan",
+        "nameCn": "周岳磐",
+        "nameEn": "Zhou Yuepan",
+        "gender": "M",
+        "ageYears": 29,
+        "targetHeightM": 1.98,
+        "targetHeads": 8.6,
+        "personalIntro": "周岳磐（29岁·1.98m·8.6头身重肌成年男），生于青岛港口家庭，现驻扎安福路做重型音频与烘焙硬件维修。沉默可靠、肩宽能替人挡雨，习惯单手拎着 22kg 铝制功放航空箱穿街过巷，看起来不好惹，其实随身工具包侧袋总塞着两张糖纸和一块干毛巾。",
+        "temperamentGrid": {
+          "ruleAxis": "by_rule",
+          "careAxis": "others_first",
+          "labelCn": "笃实 · 护航"
+        },
+        "abilities": {
+          "life": {
+            "conversation": 2,
+            "observation": 4,
+            "craft": 5,
+            "stamina": 5,
+            "insight": 3
+          },
+          "combat": {
+            "body": 0,
+            "nerve": 0,
+            "cortex": 0,
+            "resolve": 0,
+            "status": "draft_unassigned"
+          }
+        },
+        "talentBoards": {
+          "id": "board-672-v1",
+          "version": "1.0",
+          "origin": "山东青岛",
+          "unlocked": [],
+          "points": 0
+        },
+        "socialReputation": [
+          {
+            "circleId": "circle:workshop",
+            "circleLabel": "机电维修与重器工匠圈",
+            "recognition": 18,
+            "standing": 8,
+            "sourceEvents": [
+              "bakery-oven-fix-2026"
+            ],
+            "updatedDay": "2027-01-02",
+            "ruleVersion": "vw-social-v1"
+          },
+          {
+            "circleId": "circle:high_finance",
+            "circleLabel": "陆家嘴高管与投资圈",
+            "recognition": "unknown",
+            "standing": "unknown",
+            "sourceEvents": [],
+            "updatedDay": "2027-01-02",
+            "ruleVersion": "vw-social-v1"
+          }
+        ],
+        "lifePathHash": "lp-bf308175",
+        "dualModeRole": {
+          "npc": {
+            "city": "shanghai",
+            "district": "安福路-面包坊与音像角货运坪",
+            "occupation": "重型音频功放与烘焙炉硬件技师",
+            "shift": "08:00–17:30",
+            "locomotionPersona": "colossus_heavy",
+            "dailyRoutine": [
+              "早间巡检面包店冷柜门轨与烤箱温控",
+              "搬运 22kg 铝制功放航空箱到黑胶角",
+              "午后坐在长椅边修焊接线并喝美式",
+              "傍晚接应林糖铃收工归档器材"
+            ],
+            "poiKinds": [
+              "cafe_storefront",
+              "vinyl_shop",
+              "metro_entrance"
+            ]
+          },
+          "playable": {
+            "roleArchetype": "重装抗压前锋 / 重力震荡护场",
+            "dodgeArchetypeId": "backstep_slide",
+            "propId": "heavy_alloy_amp_flightcase_22kg",
+            "propLabelCn": "1.45× 工业铝制功放航空箱（22kg）",
+            "propOversizeScale": 1.45,
+            "loadKg": 22,
+            "carryArchetype": "one_hand_suitcase_hang",
+            "combatCarryArchetype": "two_hand_heavy_low_carry",
+            "superpowerVfx": "琥珀金低频重力波与沉重接地裂纹尘烟（100%纯生活器物，零武器感）",
+            "cadencePattern": "3s"
+          }
+        },
+        "signatureIdle": {
+          "id": "yuepan_wide_heroic_neck_crack_stand",
+          "labelCn": "宽距重装·松领活动颈肩英雄站姿",
+          "inspirations": [
+            "IMG_2274",
+            "IMG_2275",
+            "4DBC8809"
+          ],
+          "descriptionCn": "双脚宽距约 0.46m 稳扎地面，左脚微前 15°、右髋承重、挺胸 +5° 撑起倒三角肩背，右手上抬自然搭在锁骨与领口处微转活动肩颈，左手拇指轻钩腰带侧方，头部 -10° 沉稳俯视。",
+          "stanceWidthM": 0.46,
+          "chestLiftDeg": 5,
+          "headTiltDeg": -10,
+          "loopFrames": 6,
+          "fps": 6
+        },
+        "appearanceCoupling": {
+          "ca2HairId": "m_slick_pomp",
+          "ca2CoatId": "heavy_trench",
+          "ca2Cover": "neck",
+          "palette15": [
+            "#303547",
+            "#4a536b",
+            "#7885a3",
+            "#7a5230",
+            "#ba7c3e",
+            "#e6ae65",
+            "#343947",
+            "#4f576b",
+            "#747f96",
+            "#a66d56",
+            "#cc9278",
+            "#ebbc9e",
+            "#9ca6b8",
+            "#d6e0f0",
+            "#f0c46c"
+          ],
+          "irisHex": "#e0a642",
+          "weaponTags": []
+        },
+        "bornOn": "1997-11-04",
+        "lifePath": [
+          {
+            "year": 1997,
+            "age": 0,
+            "stage": "birth",
+            "event": "深秋生于青岛船坞家属院，出生体重足有四点二公斤",
+            "evidenceTag": "birth-registry"
+          },
+          {
+            "year": 2005,
+            "age": 8,
+            "stage": "childhood",
+            "event": "跟着轮机长父亲在维修车间递扳手，认全了公制套筒与保险丝规格",
+            "evidenceTag": "childhood-memory"
+          },
+          {
+            "year": 2013,
+            "age": 16,
+            "stage": "adolescence",
+            "event": "进校赛艇队负责艇库保养与力量训练，练出厚实宽阔的肩背骨架",
+            "evidenceTag": "school-archive"
+          },
+          {
+            "year": 2016,
+            "age": 19,
+            "stage": "training",
+            "event": "取得电气机电与音频功放维护技师资格证",
+            "evidenceTag": "training-cert"
+          },
+          {
+            "year": 2020,
+            "age": 23,
+            "stage": "career",
+            "event": "转赴上海承接老街咖啡馆烘豆机、面包店冷柜与现场功放维护",
+            "evidenceTag": "employment-start"
+          },
+          {
+            "year": 2026,
+            "age": 28,
+            "stage": "turning_point",
+            "event": "台风停电夜徒步两公里扛来 22kg 蓄电航空箱，救下林糖铃首次露天试听会",
+            "evidenceTag": "witness-log"
+          },
+          {
+            "year": 2027,
+            "age": 29,
+            "stage": "present",
+            "event": "常驻安福路担任街区硬件技师与双模护卫候选人，兼职帮林糖铃调试箱体",
+            "evidenceTag": "residence-current"
+          }
+        ],
+        "privateRecord": {
+          "birthId": "birth-zzz-duo-672",
+          "seed": 20270672,
+          "accountBalanceCny": 12850,
+          "accountLedger": [
+            {
+              "id": "acc-672-01",
+              "kind": "opening",
+              "amount": 6000,
+              "source": "stage1-opening",
+              "day": "2026-12-01"
+            },
+            {
+              "id": "acc-672-02",
+              "kind": "fixed-wage",
+              "amount": 6850,
+              "source": "重型音频功放与烘焙炉硬件技师",
+              "day": "2027-01-01"
+            }
+          ],
+          "privateNotes": "记账本里记着给林糖铃备用耳机买海绵耳罩的开支（仅本人可见）。"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "label": "672_Zhou Yuepan",
+  "heightMeters": 1.98,
+  "headHeightMeters": 0.2206,
+  "actualHeadRatio": 8.97,
+  "shoulderSpanMeters": 0.4095,
+  "waistWidthMeters": 0.3518,
+  "hipWidthMeters": 0.3845,
+  "waistToHipRatio": 0.915,
+  "datumLines": [
+    {
+      "key": "crown",
+      "labelCn": "头顶 Crown",
+      "meters": 1.98,
+      "pct": 100.0
+    },
+    {
+      "key": "shoulder",
+      "labelCn": "肩峰 Shoulder",
+      "meters": 1.6189,
+      "pct": 81.76
+    },
+    {
+      "key": "bust",
+      "labelCn": "胸线 Bust/Chest",
+      "meters": 1.3566,
+      "pct": 68.52
+    },
+    {
+      "key": "waist",
+      "labelCn": "腰线 Waist",
+      "meters": 1.2534,
+      "pct": 63.3
+    },
+    {
+      "key": "hip",
+      "labelCn": "臀线 Hip/Glute",
+      "meters": 1.0896,
+      "pct": 55.03
+    },
+    {
+      "key": "crotch",
+      "labelCn": "裆底 Crotch",
+      "meters": 1.0435,
+      "pct": 52.7
+    },
+    {
+      "key": "knee",
+      "labelCn": "膝线 Knee",
+      "meters": 0.6003,
+      "pct": 30.32
+    },
+    {
+      "key": "ground",
+      "labelCn": "脚底 Ground",
+      "meters": 0.0,
+      "pct": 0.0
+    }
+  ]
+}

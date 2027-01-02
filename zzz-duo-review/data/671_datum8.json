@@ -1,0 +1,60 @@
+{
+  "label": "671_Lin Tangling",
+  "heightMeters": 1.52,
+  "headHeightMeters": 0.2438,
+  "actualHeadRatio": 6.23,
+  "shoulderSpanMeters": 0.1927,
+  "waistWidthMeters": 0.1797,
+  "hipWidthMeters": 0.3002,
+  "waistToHipRatio": 0.599,
+  "datumLines": [
+    {
+      "key": "crown",
+      "labelCn": "头顶 Crown",
+      "meters": 1.52,
+      "pct": 100.0
+    },
+    {
+      "key": "shoulder",
+      "labelCn": "肩峰 Shoulder",
+      "meters": 1.199,
+      "pct": 78.88
+    },
+    {
+      "key": "bust",
+      "labelCn": "胸线 Bust/Chest",
+      "meters": 1.1133,
+      "pct": 73.24
+    },
+    {
+      "key": "waist",
+      "labelCn": "腰线 Waist",
+      "meters": 0.965,
+      "pct": 63.49
+    },
+    {
+      "key": "hip",
+      "labelCn": "臀线 Hip/Glute",
+      "meters": 0.8409,
+      "pct": 55.32
+    },
+    {
+      "key": "crotch",
+      "labelCn": "裆底 Crotch",
+      "meters": 0.7744,
+      "pct": 50.95
+    },
+    {
+      "key": "knee",
+      "labelCn": "膝线 Knee",
+      "meters": 0.449,
+      "pct": 29.54
+    },
+    {
+      "key": "ground",
+      "labelCn": "脚底 Ground",
+      "meters": 0.0,
+      "pct": 0.0
+    }
+  ]
+}

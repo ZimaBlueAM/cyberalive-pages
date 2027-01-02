@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f6f0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2319483e'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%23c6e7c9'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23f6ce91'/%3E%3C/svg%3E">
+  <title>新角色审型 · #671 林糖铃 &amp; #672 周岳磐 · CyberAlive</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="review.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="wordmark">
+        <span class="seal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>CyberAlive · 新角色审型</span>
+      </div>
+      <nav class="top-actions" aria-label="导航">
+        <a class="button" href="/admin/">← 返回总控</a>
+        <a class="button" href="/cast-review/">表参道 B4 ↗</a>
+        <button class="button primary" type="button" id="export-btn">↓ 导出评审 JSON</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="heading">
+      <div>
+        <p class="location"><span class="signal" aria-hidden="true"></span>总控审型台 · 像素结果 + 3D 背后原模 + 白模母体溯源</p>
+        <h1>#671 林糖铃 &amp; #672 周岳磐</h1>
+        <p class="subtitle">
+          同屏直看每位新角色的 <strong>48×48 耦合头像</strong>、<strong>彩色像素烘焙精灵</strong>（5 视角 + 7 动作）、
+          <strong>素体白模与母体文件名溯源</strong>、以及<strong>像素背后的彩色 3D 穿衣原模</strong>。点击任意图片可放大检视。
+        </p>
+      </div>
+      <div class="meter">
+        <div class="meter-line"><span>本页审型进度</span><strong id="progress-text">0 / 2</strong></div>
+        <div class="meter-note" id="meter-note">仅评审草稿，未改动线上游戏 PWA 与 #5970 基线。</div>
+      </div>
+    </section>
+
+    <div class="scope-strip" aria-label="契约指标">
+      <span class="pill ok">统一米制 1.72m = 112px</span>
+      <span class="pill ok">15 色无黑边 · L≥42 · 0px 描边</span>
+      <span class="pill ok">二值 Alpha · 0 杂点</span>
+      <span class="pill ok">成年角色 · weaponTags: [] 零武器</span>
+      <span class="pill warn">状态：审型预览（暂未合入线上游戏）</span>
+    </div>
+
+    <section class="panel" aria-label="同地面像素身高基准对比">
+      <div class="panel-head">
+        <div>
+          <h2>同地面像素对比 · #671 | #597（现役）| #672</h2>
+          <span class="hint">基于同一物理米制与共享脚底地平线直接像素烘焙，直观对比娇小/基准/高壮体格差。</span>
+        </div>
+        <div class="seg" role="group" aria-label="对比缩放">
+          <button type="button" data-lineup-zoom="1x" aria-pressed="false">1× 原像素</button>
+          <button type="button" data-lineup-zoom="3x" aria-pressed="true">3× 放大</button>
+        </div>
+      </div>
+      <div class="lineup-stage fit" id="lineup-stage">
+        <img id="lineup-img" class="px" src="art/pixel-lineup-671-597-672-3x.png" alt="#671 林糖铃、#597 绯丝、#672 周岳磐同地面像素身高对比">
+        <div class="lineup-labels" id="lineup-labels"></div>
+      </div>
+    </section>
+
+    <section id="characters-root" aria-label="角色四联拆解卡片"></section>
+
+    <section class="panel">
+      <details class="posters-details">
+        <summary>
+          <span>展开查看 4 张 Stage-1 工程法医海报（三视图 / 专属待机 / 前臂手脚防塌陷 / 档案总览）</span>
+          <span class="pill">点击展开 ▾</span>
+        </summary>
+        <div class="posters-grid">
+          <figure class="poster-card">
+            <img src="art/zzz_duo_stage1_3view_8datum_sheet.png" alt="三视图与8项人体基准尺对照海报" loading="lazy" data-zoom="1">
+            <figcaption>1. 三视图 + 1.72m=112px 标尺 + 8 项人体基准对比（#671 / #597 / #672）</figcaption>
+          </figure>
+          <figure class="poster-card">
+            <img src="art/zzz_duo_stage1_signature_idle_sheet.png" alt="专属待机多视角海报" loading="lazy" data-zoom="1">
+            <figcaption>2. 专属潮流待机多视角验证（反身顶胯耳麦 / 宽距松领活动肩颈，0mm 脚底误差）</figcaption>
+          </figure>
+          <figure class="poster-card">
+            <img src="art/zzz_duo_stage1_forearm_hands_feet_audit.png" alt="前臂辅助骨与手脚掌法向审计海报" loading="lazy" data-zoom="1">
+            <figcaption>3. 前臂辅助骨抗拧塌（LBS 腕部塌陷降低 82%–86%）与 CMU 16_33 急停手脚掌审计</figcaption>
+          </figure>
+          <figure class="poster-card">
+            <img src="art/zzz_duo_stage1_character_dossier_and_portraits.png" alt="耦合头像与人生路径总览海报" loading="lazy" data-zoom="1">
+            <figcaption>4. 48×48 CA2 耦合头像、15 色 OLED 色板与完整人生路径档案总览</figcaption>
+          </figure>
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      <span>数据来源：collab/ag-zzz-duo-stage1-0102 · supermodel-pixel-baker.html · Blender 5.2 LTS</span>
+      <span>开源致谢：Crayon Humans (Apache-2.0) / CMU Mocap · Booca All Sports (Apache-2.0 / CC BY 4.0) · 零毛玻璃高斯模糊</span>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片放大检视">
+    <div class="lightbox-bar">
+      <span id="lightbox-title">图片预览</span>
+      <button type="button" class="button" id="lightbox-close">关闭 (Esc)</button>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" alt="">
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+</body>
+</html>

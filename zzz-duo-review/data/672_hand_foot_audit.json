@@ -1,0 +1,164 @@
+{
+  "sourceClip": "Crayon Humans walk-stop (CMU 16_33, 981ae1af)",
+  "walkStop": {
+    "frames": 127,
+    "fps": 60,
+    "useHelpers": true,
+    "staticFingers": false,
+    "grounded": true,
+    "hands": {
+      "l": {
+        "index": {
+          "proximalAngleMinDeg": 22.345,
+          "proximalAngleMaxDeg": 26.929,
+          "fingerThirdJointTravelMm": 6.601
+        },
+        "middle": {
+          "proximalAngleMinDeg": 25.783,
+          "proximalAngleMaxDeg": 30.367,
+          "fingerThirdJointTravelMm": 7.999
+        },
+        "ring": {
+          "proximalAngleMinDeg": 29.221,
+          "proximalAngleMaxDeg": 33.805,
+          "fingerThirdJointTravelMm": 6.793
+        },
+        "pinky": {
+          "proximalAngleMinDeg": 32.659,
+          "proximalAngleMaxDeg": 37.242,
+          "fingerThirdJointTravelMm": 4.256
+        },
+        "thumb": {
+          "proximalAngleMinDeg": 4.011,
+          "proximalAngleMaxDeg": 4.011,
+          "fingerThirdJointTravelMm": 0.0
+        }
+      },
+      "r": {
+        "index": {
+          "proximalAngleMinDeg": 21.772,
+          "proximalAngleMaxDeg": 26.356,
+          "fingerThirdJointTravelMm": 6.583
+        },
+        "middle": {
+          "proximalAngleMinDeg": 26.356,
+          "proximalAngleMaxDeg": 30.94,
+          "fingerThirdJointTravelMm": 7.98
+        },
+        "ring": {
+          "proximalAngleMinDeg": 29.794,
+          "proximalAngleMaxDeg": 34.377,
+          "fingerThirdJointTravelMm": 6.783
+        },
+        "pinky": {
+          "proximalAngleMinDeg": 32.659,
+          "proximalAngleMaxDeg": 37.242,
+          "fingerThirdJointTravelMm": 4.242
+        },
+        "thumb": {
+          "proximalAngleMinDeg": 4.011,
+          "proximalAngleMaxDeg": 4.011,
+          "fingerThirdJointTravelMm": 0.001
+        }
+      }
+    },
+    "palmInwardDotMin": 0.5708,
+    "elbowInnerAngleDeg": {
+      "lMin": 144.7,
+      "lMax": 157.93,
+      "rMin": 140.94,
+      "rMax": 158.68
+    },
+    "barefootSoleContactErrMm": {
+      "min": -1.0,
+      "max": 1.762,
+      "absMax": 1.762
+    }
+  },
+  "walkCasual": {
+    "frames": 77,
+    "fps": 60,
+    "useHelpers": true,
+    "staticFingers": false,
+    "grounded": true,
+    "hands": {
+      "l": {
+        "index": {
+          "proximalAngleMinDeg": 21.772,
+          "proximalAngleMaxDeg": 27.502,
+          "fingerThirdJointTravelMm": 6.6
+        },
+        "middle": {
+          "proximalAngleMinDeg": 25.783,
+          "proximalAngleMaxDeg": 30.367,
+          "fingerThirdJointTravelMm": 7.999
+        },
+        "ring": {
+          "proximalAngleMinDeg": 29.221,
+          "proximalAngleMaxDeg": 33.805,
+          "fingerThirdJointTravelMm": 6.793
+        },
+        "pinky": {
+          "proximalAngleMinDeg": 32.659,
+          "proximalAngleMaxDeg": 37.242,
+          "fingerThirdJointTravelMm": 4.256
+        },
+        "thumb": {
+          "proximalAngleMinDeg": 4.011,
+          "proximalAngleMaxDeg": 4.011,
+          "fingerThirdJointTravelMm": 0.0
+        }
+      },
+      "r": {
+        "index": {
+          "proximalAngleMinDeg": 21.772,
+          "proximalAngleMaxDeg": 26.356,
+          "fingerThirdJointTravelMm": 6.583
+        },
+        "middle": {
+          "proximalAngleMinDeg": 26.356,
+          "proximalAngleMaxDeg": 30.94,
+          "fingerThirdJointTravelMm": 7.979
+        },
+        "ring": {
+          "proximalAngleMinDeg": 29.794,
+          "proximalAngleMaxDeg": 34.377,
+          "fingerThirdJointTravelMm": 6.783
+        },
+        "pinky": {
+          "proximalAngleMinDeg": 32.659,
+          "proximalAngleMaxDeg": 37.242,
+          "fingerThirdJointTravelMm": 4.242
+        },
+        "thumb": {
+          "proximalAngleMinDeg": 4.011,
+          "proximalAngleMaxDeg": 4.011,
+          "fingerThirdJointTravelMm": 0.0
+        }
+      }
+    },
+    "palmInwardDotMin": 0.5905,
+    "elbowInnerAngleDeg": {
+      "lMin": 151.29,
+      "lMax": 159.48,
+      "rMin": 143.99,
+      "rMax": 160.75
+    },
+    "barefootSoleContactErrMm": {
+      "min": -1.0,
+      "max": 1.744,
+      "absMax": 1.744
+    }
+  },
+  "signatureIdle": {
+    "frames": 12,
+    "fps": 12,
+    "barefootSoleErrAbsMaxMm": 0.0,
+    "elbowInnerAngleDeg": {
+      "lMin": 101.34,
+      "lMax": 101.34,
+      "rMin": 36.26,
+      "rMax": 38.05
+    }
+  }
+}

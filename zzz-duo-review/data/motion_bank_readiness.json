@@ -1,0 +1,1444 @@
+{
+  "schemaVersion": "voidwalker-zzz-duo-motion-readiness-v1",
+  "generatedAt": "2027-01-02T10:30:14.305Z",
+  "bakerPath": "tools/voidwalker-assets/supermodel-pixel-baker.html",
+  "totalStd34Slots": 34,
+  "sharedMotherSlots": 33,
+  "personalitySlot": 34,
+  "ualCombatChassisClips": 48,
+  "characters": {
+    "671": {
+      "heroId": 671,
+      "slug": "zzz_duo_671_tangling",
+      "rigGlb": "tools/voidwalker-assets/whitemodels/zzz_duo/zzz_duo_671_tangling_whitemodel.glb",
+      "baseRig": "makehuman_cc0",
+      "embeddedClips": [
+        "A_TPose",
+        "walk_stop_cmu16_33",
+        "walk_stop_inplace",
+        "walk_casual",
+        "signature_idle"
+      ],
+      "fingerCurlAudit": {
+        "passed": true,
+        "isMH": true,
+        "isVroidNegZ": false,
+        "digitCount": 10,
+        "minDotPalm": 0.00683,
+        "results": [
+          {
+            "side": "r",
+            "digit": "index",
+            "axis": "z",
+            "curlSign": -1,
+            "locZ": [
+              0,
+              0,
+              -1
+            ],
+            "curlDelta": [
+              0.00242,
+              -0.01242,
+              0.00028
+            ],
+            "dotPalm": 0.01242,
+            "ok": true
+          },
+          {
+            "side": "r",
+            "digit": "middle",
+            "axis": "z",
+            "curlSign": -1,
+            "locZ": [
+              0,
+              0,
+              -1
+            ],
+            "curlDelta": [
+              0.00398,
+              -0.0177,
+              0
+            ],
+            "dotPalm": 0.0177,
+            "ok": true
+          },
+          {
+            "side": "r",
+            "digit": "ring",
+            "axis": "z",
+            "curlSign": -1,
+            "locZ": [
+              0,
+              0,
+              -1
+            ],
+            "curlDelta": [
+              0.00514,
+              -0.01903,
+              -0.00022
+            ],
+            "dotPalm": 0.01903,
+            "ok": true
+          },
+          {
+            "side": "r",
+            "digit": "pinky",
+            "axis": "z",
+            "curlSign": -1,
+            "locZ": [
+              0,
+              0,
+              -1
+            ],
+            "curlDelta": [
+              0.00645,
+              -0.02018,
+              -0.00037
+            ],
+            "dotPalm": 0.02018,
+            "ok": true
+          },
+          {
+            "side": "r",
+            "digit": "thumb",
+            "axis": "z",
+            "curlSign": -1,
+            "locZ": [
+              0,
+              0,
+              -1
+            ],
+            "curlDelta": [
+              0.00474,
+              -0.00683,
+              0.00412
+            ],
+            "dotPalm": 0.00683,
+            "ok": true
+          },
+          {
+            "side": "l",
+            "digit": "index",
+            "axis": "z",
+            "curlSign": 1,
+            "locZ": [
+              0,
+              0,
+              -1
+            ],
+            "curlDelta": [
+              -0.00242,
+              -0.01242,
+              0.00028
+            ],
+            "dotPalm": 0.01242,
+            "ok": true
+          },
+          {
+            "side": "l",
+            "digit": "middle",
+            "axis": "z",
+            "curlSign": 1,
+            "locZ": [
+              0,
+              0,
+              -1
+            ],
+            "curlDelta": [
+              -0.00398,
+              -0.0177,
+              0
+            ],
+            "dotPalm": 0.0177,
+            "ok": true
+          },
+          {
+            "side": "l",
+            "digit": "ring",
+            "axis": "z",
+            "curlSign": 1,
+            "locZ": [
+              0,
+              0,
+              -1
+            ],
+            "curlDelta": [
+              -0.00514,
+              -0.01903,
+              -0.00022
+            ],
+            "dotPalm": 0.01903,
+            "ok": true
+          },
+          {
+            "side": "l",
+            "digit": "pinky",
+            "axis": "z",
+            "curlSign": 1,
+            "locZ": [
+              0,
+              0,
+              -1
+            ],
+            "curlDelta": [
+              -0.00645,
+              -0.02018,
+              -0.00037
+            ],
+            "dotPalm": 0.02018,
+            "ok": true
+          },
+          {
+            "side": "l",
+            "digit": "thumb",
+            "axis": "z",
+            "curlSign": 1,
+            "locZ": [
+              0,
+              0,
+              -1
+            ],
+            "curlDelta": [
+              -0.00474,
+              -0.00683,
+              0.00412
+            ],
+            "dotPalm": 0.00683,
+            "ok": true
+          }
+        ]
+      },
+      "bakedPreviews": [
+        {
+          "key": "signature_idle",
+          "label": "Slot34 Signature",
+          "clipId": "casual_signature_idle",
+          "sourceKind": "embedded",
+          "gltfClip": "signature_idle",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "signature_idle_d0_f0.png",
+                "w": 57,
+                "h": 98,
+                "offX": -28,
+                "offY": -89
+              },
+              {
+                "file": "signature_idle_d0_f1.png",
+                "w": 57,
+                "h": 98,
+                "offX": -28,
+                "offY": -89
+              },
+              {
+                "file": "signature_idle_d0_f2.png",
+                "w": 57,
+                "h": 98,
+                "offX": -28,
+                "offY": -89
+              },
+              {
+                "file": "signature_idle_d0_f3.png",
+                "w": 57,
+                "h": 98,
+                "offX": -28,
+                "offY": -89
+              }
+            ],
+            "d4": [
+              {
+                "file": "signature_idle_d4_f0.png",
+                "w": 57,
+                "h": 96,
+                "offX": -28,
+                "offY": -87
+              },
+              {
+                "file": "signature_idle_d4_f1.png",
+                "w": 57,
+                "h": 96,
+                "offX": -28,
+                "offY": -87
+              },
+              {
+                "file": "signature_idle_d4_f2.png",
+                "w": 57,
+                "h": 96,
+                "offX": -28,
+                "offY": -87
+              },
+              {
+                "file": "signature_idle_d4_f3.png",
+                "w": 57,
+                "h": 96,
+                "offX": -28,
+                "offY": -87
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "key": "walk",
+          "label": "Mixamo Walk",
+          "clipId": "town_walk",
+          "sourceKind": "mixamo",
+          "gltfClip": "walk",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "walk_d0_f0.png",
+                "w": 57,
+                "h": 97,
+                "offX": -28,
+                "offY": -88
+              },
+              {
+                "file": "walk_d0_f1.png",
+                "w": 57,
+                "h": 95,
+                "offX": -28,
+                "offY": -86
+              },
+              {
+                "file": "walk_d0_f2.png",
+                "w": 57,
+                "h": 96,
+                "offX": -28,
+                "offY": -87
+              },
+              {
+                "file": "walk_d0_f3.png",
+                "w": 57,
+                "h": 95,
+                "offX": -28,
+                "offY": -86
+              }
+            ],
+            "d4": [
+              {
+                "file": "walk_d4_f0.png",
+                "w": 57,
+                "h": 96,
+                "offX": -28,
+                "offY": -87
+              },
+              {
+                "file": "walk_d4_f1.png",
+                "w": 57,
+                "h": 94,
+                "offX": -28,
+                "offY": -85
+              },
+              {
+                "file": "walk_d4_f2.png",
+                "w": 57,
+                "h": 96,
+                "offX": -28,
+                "offY": -87
+              },
+              {
+                "file": "walk_d4_f3.png",
+                "w": 57,
+                "h": 94,
+                "offX": -28,
+                "offY": -85
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "key": "run",
+          "label": "Mixamo Run",
+          "clipId": "town_run",
+          "sourceKind": "mixamo",
+          "gltfClip": "run",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "run_d0_f0.png",
+                "w": 57,
+                "h": 88,
+                "offX": -28,
+                "offY": -79
+              },
+              {
+                "file": "run_d0_f1.png",
+                "w": 57,
+                "h": 87,
+                "offX": -28,
+                "offY": -78
+              },
+              {
+                "file": "run_d0_f2.png",
+                "w": 57,
+                "h": 88,
+                "offX": -28,
+                "offY": -79
+              },
+              {
+                "file": "run_d0_f3.png",
+                "w": 57,
+                "h": 88,
+                "offX": -28,
+                "offY": -79
+              }
+            ],
+            "d4": [
+              {
+                "file": "run_d4_f0.png",
+                "w": 57,
+                "h": 91,
+                "offX": -28,
+                "offY": -82
+              },
+              {
+                "file": "run_d4_f1.png",
+                "w": 61,
+                "h": 90,
+                "offX": -32,
+                "offY": -81
+              },
+              {
+                "file": "run_d4_f2.png",
+                "w": 57,
+                "h": 90,
+                "offX": -28,
+                "offY": -81
+              },
+              {
+                "file": "run_d4_f3.png",
+                "w": 57,
+                "h": 91,
+                "offX": -28,
+                "offY": -82
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "key": "walk_stop_inplace",
+          "label": "CMU 16_33 Stop",
+          "clipId": "casual_walk_stop_inplace",
+          "sourceKind": "embedded",
+          "gltfClip": "walk_stop_inplace",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "walk_stop_inplace_d0_f0.png",
+                "w": 57,
+                "h": 94,
+                "offX": -28,
+                "offY": -85
+              },
+              {
+                "file": "walk_stop_inplace_d0_f1.png",
+                "w": 57,
+                "h": 95,
+                "offX": -28,
+                "offY": -86
+              },
+              {
+                "file": "walk_stop_inplace_d0_f2.png",
+                "w": 57,
+                "h": 97,
+                "offX": -28,
+                "offY": -88
+              },
+              {
+                "file": "walk_stop_inplace_d0_f3.png",
+                "w": 57,
+                "h": 97,
+                "offX": -28,
+                "offY": -88
+              }
+            ],
+            "d4": [
+              {
+                "file": "walk_stop_inplace_d4_f0.png",
+                "w": 57,
+                "h": 94,
+                "offX": -28,
+                "offY": -85
+              },
+              {
+                "file": "walk_stop_inplace_d4_f1.png",
+                "w": 57,
+                "h": 95,
+                "offX": -28,
+                "offY": -86
+              },
+              {
+                "file": "walk_stop_inplace_d4_f2.png",
+                "w": 57,
+                "h": 97,
+                "offX": -28,
+                "offY": -88
+              },
+              {
+                "file": "walk_stop_inplace_d4_f3.png",
+                "w": 57,
+                "h": 96,
+                "offX": -28,
+                "offY": -87
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "key": "roll",
+          "label": "UAL1 Roll",
+          "clipId": "roll",
+          "sourceKind": "ual1",
+          "gltfClip": "Roll",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "roll_d0_f0.png",
+                "w": 57,
+                "h": 68,
+                "offX": -28,
+                "offY": -59
+              },
+              {
+                "file": "roll_d0_f1.png",
+                "w": 57,
+                "h": 71,
+                "offX": -28,
+                "offY": -62
+              },
+              {
+                "file": "roll_d0_f2.png",
+                "w": 57,
+                "h": 64,
+                "offX": -28,
+                "offY": -55
+              },
+              {
+                "file": "roll_d0_f3.png",
+                "w": 57,
+                "h": 94,
+                "offX": -28,
+                "offY": -85
+              }
+            ],
+            "d4": [
+              {
+                "file": "roll_d4_f0.png",
+                "w": 57,
+                "h": 72,
+                "offX": -28,
+                "offY": -63
+              },
+              {
+                "file": "roll_d4_f1.png",
+                "w": 85,
+                "h": 54,
+                "offX": -56,
+                "offY": -45
+              },
+              {
+                "file": "roll_d4_f2.png",
+                "w": 57,
+                "h": 67,
+                "offX": -28,
+                "offY": -58
+              },
+              {
+                "file": "roll_d4_f3.png",
+                "w": 57,
+                "h": 95,
+                "offX": -28,
+                "offY": -86
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "key": "hit",
+          "label": "UAL1 Hit",
+          "clipId": "hit",
+          "sourceKind": "ual1",
+          "gltfClip": "Hit_Chest",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "hit_d0_f0.png",
+                "w": 57,
+                "h": 97,
+                "offX": -28,
+                "offY": -88
+              },
+              {
+                "file": "hit_d0_f1.png",
+                "w": 57,
+                "h": 97,
+                "offX": -28,
+                "offY": -88
+              },
+              {
+                "file": "hit_d0_f2.png",
+                "w": 57,
+                "h": 96,
+                "offX": -28,
+                "offY": -87
+              },
+              {
+                "file": "hit_d0_f3.png",
+                "w": 57,
+                "h": 95,
+                "offX": -28,
+                "offY": -86
+              }
+            ],
+            "d4": [
+              {
+                "file": "hit_d4_f0.png",
+                "w": 57,
+                "h": 93,
+                "offX": -28,
+                "offY": -84
+              },
+              {
+                "file": "hit_d4_f1.png",
+                "w": 57,
+                "h": 94,
+                "offX": -28,
+                "offY": -85
+              },
+              {
+                "file": "hit_d4_f2.png",
+                "w": 57,
+                "h": 95,
+                "offX": -28,
+                "offY": -86
+              },
+              {
+                "file": "hit_d4_f3.png",
+                "w": 57,
+                "h": 95,
+                "offX": -28,
+                "offY": -86
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "key": "getup",
+          "label": "UAL2 GetUp",
+          "clipId": "getup",
+          "sourceKind": "ual2",
+          "gltfClip": "LayToIdle",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "getup_d0_f0.png",
+                "w": 57,
+                "h": 41,
+                "offX": -28,
+                "offY": -25
+              },
+              {
+                "file": "getup_d0_f1.png",
+                "w": 57,
+                "h": 55,
+                "offX": -28,
+                "offY": -45
+              },
+              {
+                "file": "getup_d0_f2.png",
+                "w": 57,
+                "h": 68,
+                "offX": -28,
+                "offY": -59
+              },
+              {
+                "file": "getup_d0_f3.png",
+                "w": 57,
+                "h": 95,
+                "offX": -28,
+                "offY": -86
+              }
+            ],
+            "d4": [
+              {
+                "file": "getup_d4_f0.png",
+                "w": 98,
+                "h": 25,
+                "offX": -41,
+                "offY": -16
+              },
+              {
+                "file": "getup_d4_f1.png",
+                "w": 66,
+                "h": 52,
+                "offX": -28,
+                "offY": -43
+              },
+              {
+                "file": "getup_d4_f2.png",
+                "w": 57,
+                "h": 73,
+                "offX": -28,
+                "offY": -64
+              },
+              {
+                "file": "getup_d4_f3.png",
+                "w": 57,
+                "h": 95,
+                "offX": -28,
+                "offY": -86
+              }
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "stripQa": {
+        "d0": {
+          "passed": true,
+          "uniqueOpaqueColors": 4,
+          "deadBlackPixels": 0,
+          "minOpaqueLuma": 117.93
+        },
+        "d4": {
+          "passed": true,
+          "uniqueOpaqueColors": 4,
+          "deadBlackPixels": 0,
+          "minOpaqueLuma": 117.93
+        }
+      }
+    },
+    "672": {
+      "heroId": 672,
+      "slug": "zzz_duo_672_yuepan",
+      "rigGlb": "tools/voidwalker-assets/whitemodels/zzz_duo/zzz_duo_672_yuepan_whitemodel.glb",
+      "baseRig": "makehuman_cc0",
+      "embeddedClips": [
+        "A_TPose",
+        "walk_stop_cmu16_33",
+        "walk_stop_inplace",
+        "walk_casual",
+        "signature_idle"
+      ],
+      "fingerCurlAudit": {
+        "passed": true,
+        "isMH": true,
+        "isVroidNegZ": false,
+        "digitCount": 10,
+        "minDotPalm": 0.00837,
+        "results": [
+          {
+            "side": "r",
+            "digit": "index",
+            "axis": "z",
+            "curlSign": 1,
+            "locZ": [
+              0,
+              0,
+              1
+            ],
+            "curlDelta": [
+              0.00938,
+              -0.01512,
+              0.00031
+            ],
+            "dotPalm": 0.01512,
+            "ok": true
+          },
+          {
+            "side": "r",
+            "digit": "middle",
+            "axis": "z",
+            "curlSign": 1,
+            "locZ": [
+              0,
+              0,
+              1
+            ],
+            "curlDelta": [
+              0.01551,
+              -0.02267,
+              0
+            ],
+            "dotPalm": 0.02267,
+            "ok": true
+          },
+          {
+            "side": "r",
+            "digit": "ring",
+            "axis": "z",
+            "curlSign": 1,
+            "locZ": [
+              0,
+              0,
+              1
+            ],
+            "curlDelta": [
+              0.01737,
+              -0.02289,
+              -0.00021
+            ],
+            "dotPalm": 0.02289,
+            "ok": true
+          },
+          {
+            "side": "r",
+            "digit": "pinky",
+            "axis": "z",
+            "curlSign": 1,
+            "locZ": [
+              0,
+              0,
+              1
+            ],
+            "curlDelta": [
+              0.01572,
+              -0.01426,
+              -0.00021
+            ],
+            "dotPalm": 0.01426,
+            "ok": true
+          },
+          {
+            "side": "r",
+            "digit": "thumb",
+            "axis": "z",
+            "curlSign": 1,
+            "locZ": [
+              0,
+              0,
+              1
+            ],
+            "curlDelta": [
+              0.01125,
+              -0.00837,
+              0.00371
+            ],
+            "dotPalm": 0.00837,
+            "ok": true
+          },
+          {
+            "side": "l",
+            "digit": "index",
+            "axis": "z",
+            "curlSign": -1,
+            "locZ": [
+              0,
+              0,
+              1
+            ],
+            "curlDelta": [
+              -0.00938,
+              -0.01512,
+              0.00031
+            ],
+            "dotPalm": 0.01512,
+            "ok": true
+          },
+          {
+            "side": "l",
+            "digit": "middle",
+            "axis": "z",
+            "curlSign": -1,
+            "locZ": [
+              0,
+              0,
+              1
+            ],
+            "curlDelta": [
+              -0.01551,
+              -0.02267,
+              0
+            ],
+            "dotPalm": 0.02267,
+            "ok": true
+          },
+          {
+            "side": "l",
+            "digit": "ring",
+            "axis": "z",
+            "curlSign": -1,
+            "locZ": [
+              0,
+              0,
+              1
+            ],
+            "curlDelta": [
+              -0.01737,
+              -0.02289,
+              -0.00021
+            ],
+            "dotPalm": 0.02289,
+            "ok": true
+          },
+          {
+            "side": "l",
+            "digit": "pinky",
+            "axis": "z",
+            "curlSign": -1,
+            "locZ": [
+              0,
+              0,
+              1
+            ],
+            "curlDelta": [
+              -0.01572,
+              -0.01426,
+              -0.00021
+            ],
+            "dotPalm": 0.01426,
+            "ok": true
+          },
+          {
+            "side": "l",
+            "digit": "thumb",
+            "axis": "z",
+            "curlSign": -1,
+            "locZ": [
+              0,
+              0,
+              1
+            ],
+            "curlDelta": [
+              -0.01125,
+              -0.00837,
+              0.00371
+            ],
+            "dotPalm": 0.00837,
+            "ok": true
+          }
+        ]
+      },
+      "bakedPreviews": [
+        {
+          "key": "signature_idle",
+          "label": "Slot34 Signature",
+          "clipId": "casual_signature_idle",
+          "sourceKind": "embedded",
+          "gltfClip": "signature_idle",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "signature_idle_d0_f0.png",
+                "w": 57,
+                "h": 121,
+                "offX": -28,
+                "offY": -112
+              },
+              {
+                "file": "signature_idle_d0_f1.png",
+                "w": 57,
+                "h": 121,
+                "offX": -28,
+                "offY": -112
+              },
+              {
+                "file": "signature_idle_d0_f2.png",
+                "w": 57,
+                "h": 121,
+                "offX": -28,
+                "offY": -112
+              },
+              {
+                "file": "signature_idle_d0_f3.png",
+                "w": 57,
+                "h": 122,
+                "offX": -28,
+                "offY": -113
+              }
+            ],
+            "d4": [
+              {
+                "file": "signature_idle_d4_f0.png",
+                "w": 57,
+                "h": 122,
+                "offX": -28,
+                "offY": -113
+              },
+              {
+                "file": "signature_idle_d4_f1.png",
+                "w": 57,
+                "h": 122,
+                "offX": -28,
+                "offY": -113
+              },
+              {
+                "file": "signature_idle_d4_f2.png",
+                "w": 57,
+                "h": 122,
+                "offX": -28,
+                "offY": -113
+              },
+              {
+                "file": "signature_idle_d4_f3.png",
+                "w": 57,
+                "h": 122,
+                "offX": -28,
+                "offY": -113
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "key": "walk",
+          "label": "Mixamo Walk",
+          "clipId": "town_walk",
+          "sourceKind": "mixamo",
+          "gltfClip": "walk",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "walk_d0_f0.png",
+                "w": 57,
+                "h": 121,
+                "offX": -28,
+                "offY": -112
+              },
+              {
+                "file": "walk_d0_f1.png",
+                "w": 57,
+                "h": 119,
+                "offX": -28,
+                "offY": -110
+              },
+              {
+                "file": "walk_d0_f2.png",
+                "w": 57,
+                "h": 120,
+                "offX": -28,
+                "offY": -111
+              },
+              {
+                "file": "walk_d0_f3.png",
+                "w": 57,
+                "h": 119,
+                "offX": -28,
+                "offY": -110
+              }
+            ],
+            "d4": [
+              {
+                "file": "walk_d4_f0.png",
+                "w": 57,
+                "h": 122,
+                "offX": -28,
+                "offY": -113
+              },
+              {
+                "file": "walk_d4_f1.png",
+                "w": 72,
+                "h": 121,
+                "offX": -31,
+                "offY": -112
+              },
+              {
+                "file": "walk_d4_f2.png",
+                "w": 57,
+                "h": 121,
+                "offX": -28,
+                "offY": -112
+              },
+              {
+                "file": "walk_d4_f3.png",
+                "w": 70,
+                "h": 120,
+                "offX": -30,
+                "offY": -111
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "key": "run",
+          "label": "Mixamo Run",
+          "clipId": "town_run",
+          "sourceKind": "mixamo",
+          "gltfClip": "run",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "run_d0_f0.png",
+                "w": 57,
+                "h": 104,
+                "offX": -28,
+                "offY": -95
+              },
+              {
+                "file": "run_d0_f1.png",
+                "w": 57,
+                "h": 106,
+                "offX": -28,
+                "offY": -95
+              },
+              {
+                "file": "run_d0_f2.png",
+                "w": 57,
+                "h": 105,
+                "offX": -28,
+                "offY": -96
+              },
+              {
+                "file": "run_d0_f3.png",
+                "w": 57,
+                "h": 103,
+                "offX": -28,
+                "offY": -94
+              }
+            ],
+            "d4": [
+              {
+                "file": "run_d4_f0.png",
+                "w": 68,
+                "h": 111,
+                "offX": -28,
+                "offY": -102
+              },
+              {
+                "file": "run_d4_f1.png",
+                "w": 88,
+                "h": 112,
+                "offX": -42,
+                "offY": -103
+              },
+              {
+                "file": "run_d4_f2.png",
+                "w": 65,
+                "h": 112,
+                "offX": -28,
+                "offY": -103
+              },
+              {
+                "file": "run_d4_f3.png",
+                "w": 82,
+                "h": 108,
+                "offX": -37,
+                "offY": -99
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "key": "walk_stop_inplace",
+          "label": "CMU 16_33 Stop",
+          "clipId": "casual_walk_stop_inplace",
+          "sourceKind": "embedded",
+          "gltfClip": "walk_stop_inplace",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "walk_stop_inplace_d0_f0.png",
+                "w": 57,
+                "h": 118,
+                "offX": -28,
+                "offY": -109
+              },
+              {
+                "file": "walk_stop_inplace_d0_f1.png",
+                "w": 57,
+                "h": 119,
+                "offX": -28,
+                "offY": -110
+              },
+              {
+                "file": "walk_stop_inplace_d0_f2.png",
+                "w": 57,
+                "h": 120,
+                "offX": -28,
+                "offY": -111
+              },
+              {
+                "file": "walk_stop_inplace_d0_f3.png",
+                "w": 57,
+                "h": 122,
+                "offX": -28,
+                "offY": -113
+              }
+            ],
+            "d4": [
+              {
+                "file": "walk_stop_inplace_d4_f0.png",
+                "w": 65,
+                "h": 118,
+                "offX": -28,
+                "offY": -109
+              },
+              {
+                "file": "walk_stop_inplace_d4_f1.png",
+                "w": 62,
+                "h": 120,
+                "offX": -28,
+                "offY": -111
+              },
+              {
+                "file": "walk_stop_inplace_d4_f2.png",
+                "w": 57,
+                "h": 121,
+                "offX": -28,
+                "offY": -112
+              },
+              {
+                "file": "walk_stop_inplace_d4_f3.png",
+                "w": 57,
+                "h": 121,
+                "offX": -28,
+                "offY": -112
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "key": "roll",
+          "label": "UAL1 Roll",
+          "clipId": "roll",
+          "sourceKind": "ual1",
+          "gltfClip": "Roll",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "roll_d0_f0.png",
+                "w": 62,
+                "h": 75,
+                "offX": -33,
+                "offY": -65
+              },
+              {
+                "file": "roll_d0_f1.png",
+                "w": 57,
+                "h": 90,
+                "offX": -28,
+                "offY": -81
+              },
+              {
+                "file": "roll_d0_f2.png",
+                "w": 65,
+                "h": 67,
+                "offX": -36,
+                "offY": -58
+              },
+              {
+                "file": "roll_d0_f3.png",
+                "w": 57,
+                "h": 116,
+                "offX": -28,
+                "offY": -107
+              }
+            ],
+            "d4": [
+              {
+                "file": "roll_d4_f0.png",
+                "w": 63,
+                "h": 82,
+                "offX": -28,
+                "offY": -73
+              },
+              {
+                "file": "roll_d4_f1.png",
+                "w": 104,
+                "h": 68,
+                "offX": -75,
+                "offY": -59
+              },
+              {
+                "file": "roll_d4_f2.png",
+                "w": 76,
+                "h": 74,
+                "offX": -28,
+                "offY": -65
+              },
+              {
+                "file": "roll_d4_f3.png",
+                "w": 57,
+                "h": 118,
+                "offX": -28,
+                "offY": -109
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "key": "hit",
+          "label": "UAL1 Hit",
+          "clipId": "hit",
+          "sourceKind": "ual1",
+          "gltfClip": "Hit_Chest",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "hit_d0_f0.png",
+                "w": 57,
+                "h": 123,
+                "offX": -28,
+                "offY": -114
+              },
+              {
+                "file": "hit_d0_f1.png",
+                "w": 57,
+                "h": 122,
+                "offX": -28,
+                "offY": -113
+              },
+              {
+                "file": "hit_d0_f2.png",
+                "w": 57,
+                "h": 117,
+                "offX": -28,
+                "offY": -108
+              },
+              {
+                "file": "hit_d0_f3.png",
+                "w": 57,
+                "h": 115,
+                "offX": -28,
+                "offY": -106
+              }
+            ],
+            "d4": [
+              {
+                "file": "hit_d4_f0.png",
+                "w": 57,
+                "h": 119,
+                "offX": -28,
+                "offY": -110
+              },
+              {
+                "file": "hit_d4_f1.png",
+                "w": 57,
+                "h": 119,
+                "offX": -28,
+                "offY": -110
+              },
+              {
+                "file": "hit_d4_f2.png",
+                "w": 57,
+                "h": 118,
+                "offX": -28,
+                "offY": -109
+              },
+              {
+                "file": "hit_d4_f3.png",
+                "w": 57,
+                "h": 118,
+                "offX": -28,
+                "offY": -109
+              }
+            ]
+          },
+          "passed": true
+        },
+        {
+          "key": "getup",
+          "label": "UAL2 GetUp",
+          "clipId": "getup",
+          "sourceKind": "ual2",
+          "gltfClip": "LayToIdle",
+          "frameCount": 4,
+          "dirs": {
+            "d0": [
+              {
+                "file": "getup_d0_f0.png",
+                "w": 57,
+                "h": 58,
+                "offX": -28,
+                "offY": -37
+              },
+              {
+                "file": "getup_d0_f1.png",
+                "w": 68,
+                "h": 63,
+                "offX": -32,
+                "offY": -49
+              },
+              {
+                "file": "getup_d0_f2.png",
+                "w": 66,
+                "h": 77,
+                "offX": -33,
+                "offY": -67
+              },
+              {
+                "file": "getup_d0_f3.png",
+                "w": 57,
+                "h": 116,
+                "offX": -28,
+                "offY": -107
+              }
+            ],
+            "d4": [
+              {
+                "file": "getup_d4_f0.png",
+                "w": 125,
+                "h": 32,
+                "offX": -51,
+                "offY": -23
+              },
+              {
+                "file": "getup_d4_f1.png",
+                "w": 77,
+                "h": 62,
+                "offX": -28,
+                "offY": -53
+              },
+              {
+                "file": "getup_d4_f2.png",
+                "w": 62,
+                "h": 87,
+                "offX": -28,
+                "offY": -78
+              },
+              {
+                "file": "getup_d4_f3.png",
+                "w": 57,
+                "h": 118,
+                "offX": -28,
+                "offY": -109
+              }
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "stripQa": {
+        "d0": {
+          "passed": true,
+          "uniqueOpaqueColors": 4,
+          "deadBlackPixels": 0,
+          "minOpaqueLuma": 117.93
+        },
+        "d4": {
+          "passed": true,
+          "uniqueOpaqueColors": 4,
+          "deadBlackPixels": 0,
+          "minOpaqueLuma": 117.93
+        }
+      }
+    }
+  },
+  "pageErrors": [
+    "console.error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "testSide": "right",
+  "elbowFlexionDegrees": 44,
+  "helpersPerForearm": [
+    {
+      "fractionElbowToWrist": 0.3,
+      "boneName": "J_Helper_R_ForearmRoll30"
+    },
+    {
+      "fractionElbowToWrist": 0.65,
+      "boneName": "J_Helper_R_ForearmRoll65"
+    }
+  ],
+  "crossSectionFractions": [
+    0.16,
+    0.29,
+    0.52,
+    0.73,
+    0.88
+  ],
+  "linearBlend": {
+    "preserveVolume": false,
+    "maxAreaDropPctSingleBone": 0.73,
+    "maxAreaDropPctDistributed": 3.42,
+    "maxWristDropPctSingleBone": 0.73,
+    "maxWristDropPctDistributed": 0.1,
+    "wristCollapseReductionPct": 86.3,
+    "metrics": {
+      "singleBone": {
+        "-70": {
+          "degrees": -70,
+          "crossSectionAreaMm2": [
+            2167.4,
+            2341.6,
+            1621.1,
+            1069.6,
+            869.3
+          ],
+          "changeFromNeutralPct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.71
+          ]
+        },
+        "0": {
+          "degrees": 0,
+          "crossSectionAreaMm2": [
+            2167.4,
+            2341.6,
+            1621.1,
+            1069.6,
+            875.5
+          ],
+          "changeFromNeutralPct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "70": {
+          "degrees": 70,
+          "crossSectionAreaMm2": [
+            2167.4,
+            2341.6,
+            1621.1,
+            1069.6,
+            869.1
+          ],
+          "changeFromNeutralPct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.73
+          ]
+        }
+      },
+      "distributed": {
+        "-70": {
+          "degrees": -70,
+          "crossSectionAreaMm2": [
+            2163.8,
+            2266.6,
+            1596.6,
+            1057.0,
+            874.9
+          ],
+          "wristPositionDeltaMm_vsSingleBone": 0.0,
+          "wristOrientationDeltaDeg_vsSingleBone": 0.0,
+          "changeFromNeutralPct": [
+            -0.17,
+            -3.2,
+            -1.51,
+            -1.18,
+            -0.07
+          ]
+        },
+        "0": {
+          "degrees": 0,
+          "crossSectionAreaMm2": [
+            2167.4,
+            2341.6,
+            1621.1,
+            1069.6,
+            875.5
+          ],
+          "wristPositionDeltaMm_vsSingleBone": 0.0,
+          "wristOrientationDeltaDeg_vsSingleBone": 0.0,
+          "changeFromNeutralPct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "70": {
+          "degrees": 70,
+          "crossSectionAreaMm2": [
+            2162.6,
+            2261.6,
+            1585.3,
+            1056.4,
+            874.6
+          ],
+          "wristPositionDeltaMm_vsSingleBone": 0.0,
+          "wristOrientationDeltaDeg_vsSingleBone": 0.0,
+          "changeFromNeutralPct": [
+            -0.22,
+            -3.42,
+            -2.21,
+            -1.23,
+            -0.1
+          ]
+        }
+      }
+    }
+  },
+  "dualQuaternion": {
+    "preserveVolume": true,
+    "maxAreaDropPctSingleBone": 0.03,
+    "maxAreaDropPctDistributed": 0.24,
+    "maxWristDropPctSingleBone": 0.03,
+    "maxWristDropPctDistributed": 0.01,
+    "wristCollapseReductionPct": 66.7,
+    "metrics": {
+      "singleBone": {
+        "-70": {
+          "degrees": -70,
+          "crossSectionAreaMm2": [
+            2169.7,
+            2343.8,
+            1622.2,
+            1069.6,
+            875.5
+          ],
+          "changeFromNeutralPct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "0": {
+          "degrees": 0,
+          "crossSectionAreaMm2": [
+            2169.7,
+            2343.8,
+            1622.2,
+            1069.6,
+            875.5
+          ],
+          "changeFromNeutralPct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "70": {
+          "degrees": 70,
+          "crossSectionAreaMm2": [
+            2169.7,
+            2343.8,
+            1622.2,
+            1069.6,
+            875.2
+          ],
+          "changeFromNeutralPct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.03
+          ]
+        }
+      },
+      "distributed": {
+        "-70": {
+          "degrees": -70,
+          "crossSectionAreaMm2": [
+            2170.1,
+            2344.0,
+            1625.3,
+            1068.9,
+            875.7
+          ],
+          "wristPositionDeltaMm_vsSingleBone": 0.0,
+          "wristOrientationDeltaDeg_vsSingleBone": 0.0,
+          "changeFromNeutralPct": [
+            0.02,
+            0.01,
+            0.19,
+            -0.07,
+            0.02
+          ]
+        },
+        "0": {
+          "degrees": 0,
+          "crossSectionAreaMm2": [
+            2169.7,
+            2343.8,
+            1622.2,
+            1069.6,
+            875.5
+          ],
+          "wristPositionDeltaMm_vsSingleBone": 0.0,
+          "wristOrientationDeltaDeg_vsSingleBone": 0.0,
+          "changeFromNeutralPct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "70": {
+          "degrees": 70,
+          "crossSectionAreaMm2": [
+            2169.2,
+            2341.5,
+            1618.3,
+            1068.3,
+            875.4
+          ],
+          "wristPositionDeltaMm_vsSingleBone": 0.0,
+          "wristOrientationDeltaDeg_vsSingleBone": 0.0,
+          "changeFromNeutralPct": [
+            -0.02,
+            -0.1,
+            -0.24,
+            -0.12,
+            -0.01
+          ]
+        }
+      }
+    }
+  },
+  "unweightedVerts": 0,
+  "weightTransfersByMesh": {
+    "MH_BODY_SKIN": 1738,
+    "MH_FACE_SKIN": 0
+  }
+}
