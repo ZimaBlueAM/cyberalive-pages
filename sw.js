@@ -1,5 +1,5 @@
-const CACHE_VERSION = '20270101185941';
-const SHELL_CACHE = 'voidwalker-shell-20270101185941';
+const CACHE_VERSION = '20270102085942';
+const SHELL_CACHE = 'voidwalker-shell-20270102085942';
 const CHUNKS_CACHE = 'voidwalker-chunks-v1';
 const MEDIA_CACHE = 'voidwalker-media-v4';
 const MAX_CHUNKS_ENTRIES = 160;
@@ -9,6 +9,58 @@ const latestVersionByPath = new Map();
 let stalePruneTimer = null;
 let stalePruneRunning = false;
 let activePrewarmId = 0;
+let skipWaitingInFlight = null;
+let activationReason = 'activate';
+
+function isTrustedMessageEvent(event) {
+  if (!event) return false;
+  if (
+    typeof event.origin === 'string' &&
+    event.origin.length > 0 &&
+    event.origin !== self.location.origin
+  ) {
+    return false;
+  }
+  const srcUrl = event.source && typeof event.source.url === 'string' ? event.source.url : '';
+  if (srcUrl) {
+    try {
+      const parsed = new URL(srcUrl);
+      if (parsed.origin !== self.location.origin) return false;
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+function replyToMessage(event, payload) {
+  try {
+    if (event.ports && event.ports[0] && typeof event.ports[0].postMessage === 'function') {
+      event.ports[0].postMessage(payload);
+      return;
+    }
+    if (event.source && typeof event.source.postMessage === 'function') {
+      event.source.postMessage(payload);
+    }
+  } catch {}
+}
+
+function requestSkipWaiting(reason) {
+  if (reason) activationReason = reason;
+  if (skipWaitingInFlight) return skipWaitingInFlight;
+  let result;
+  try {
+    result = typeof self.skipWaiting === 'function' ? self.skipWaiting() : undefined;
+  } catch {
+    return Promise.resolve();
+  }
+  skipWaitingInFlight = Promise.resolve(result)
+    .catch(() => {})
+    .finally(() => {
+      skipWaitingInFlight = null;
+    });
+  return skipWaitingInFlight;
+}
 
 // A late background download must not replace a foreground pose or a
 // verified repair. Only in-flight prewarms hold a ticket, never a body.
@@ -273,45 +325,88 @@ self.addEventListener('install', (event) => {
         '/icons/cyber-alive-512-9fd8aeb0.png',
         '/icons/cyber-alive-mask-fb9497fd.png',
       ]).catch(() => {});
-    }).catch(() => {})
+    }).catch(() => {}).then(() => requestSkipWaiting('install'))
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter(
-            (k) =>
-              ((k.startsWith('voidwalker-pwa-') || k.startsWith('voidwalker-shell-') || k.startsWith('vw-shell-')) &&
-                k !== SHELL_CACHE) ||
-              (k.startsWith('voidwalker-media-') && k !== MEDIA_CACHE) ||
-              (k.startsWith('voidwalker-chunks-') && k !== CHUNKS_CACHE)
-          )
-          .map((k) => caches.delete(k))
-      )
-    )
-      .then(() => Promise.all([pruneStaleMediaCache(), pruneOldChunksCache()]))
-      .then(() => self.clients.claim())
-      .then(() =>
-        notifyClients({
-          type: 'SW_ACTIVATED',
-          version: CACHE_VERSION,
-          shellCache: SHELL_CACHE,
-          chunksCache: CHUNKS_CACHE,
-          offlineReady: true,
-        })
-      )
+    (async () => {
+      const prunePromise = Promise.all([pruneStaleMediaCache(), pruneOldChunksCache()]).catch(() => {});
+      try {
+        const keys = await caches.keys();
+        await Promise.all(
+          keys
+            .filter(
+              (k) =>
+                ((k.startsWith('voidwalker-pwa-') || k.startsWith('voidwalker-shell-') || k.startsWith('vw-shell-')) &&
+                  k !== SHELL_CACHE) ||
+                (k.startsWith('voidwalker-media-') && k !== MEDIA_CACHE) ||
+                (k.startsWith('voidwalker-chunks-') && k !== CHUNKS_CACHE)
+            )
+            .map((k) => caches.delete(k).catch(() => false))
+        );
+      } catch {}
+      if (self.clients && typeof self.clients.claim === 'function') {
+        try {
+          await self.clients.claim();
+        } catch {}
+      }
+      await notifyClients({
+        type: 'SW_ACTIVATED',
+        version: CACHE_VERSION,
+        shellCache: SHELL_CACHE,
+        chunksCache: CHUNKS_CACHE,
+        mediaCache: MEDIA_CACHE,
+        offlineReady: true,
+        reason: activationReason,
+      });
+      await prunePromise;
+    })()
   );
 });
 
 self.addEventListener('message', (event) => {
+  if (!isTrustedMessageEvent(event)) return;
   const data = event.data;
   if (!data || typeof data !== 'object') return;
   if (data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
+    const expectedVersion =
+      typeof data.expectedVersion === 'string' && data.expectedVersion.length > 0
+        ? data.expectedVersion
+        : typeof data.version === 'string' && data.version.length > 0
+          ? data.version
+          : null;
+    if (
+      expectedVersion &&
+      CACHE_VERSION !== '__VW_CACHE_' + 'VERSION__' &&
+      expectedVersion !== CACHE_VERSION
+    ) {
+      replyToMessage(event, {
+        type: 'SKIP_WAITING_ACK',
+        accepted: false,
+        reason: 'version-mismatch',
+        version: CACHE_VERSION,
+        expectedVersion,
+      });
+      return;
+    }
+    const reason =
+      typeof data.reason === 'string' && data.reason.length > 0
+        ? data.reason
+        : 'client-request';
+    const skipPromise = requestSkipWaiting(reason).then(() => {
+      replyToMessage(event, {
+        type: 'SKIP_WAITING_ACK',
+        accepted: true,
+        reason,
+        version: CACHE_VERSION,
+        shellCache: SHELL_CACHE,
+      });
+    });
+    if (typeof event.waitUntil === 'function') {
+      event.waitUntil(skipPromise);
+    }
     return;
   }
   if (data.type === 'CANCEL_PREWARM') {
@@ -328,11 +423,7 @@ self.addEventListener('message', (event) => {
   }
   if (data.type === 'GET_STATUS') {
     const reply = collectSwStatus().then((status) => {
-      if (event.ports && event.ports[0]) {
-        event.ports[0].postMessage(status);
-      } else if (event.source && typeof event.source.postMessage === 'function') {
-        event.source.postMessage(status);
-      }
+      replyToMessage(event, status);
     });
     if (typeof event.waitUntil === 'function') {
       event.waitUntil(reply);

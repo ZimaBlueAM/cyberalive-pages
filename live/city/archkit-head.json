@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "updatedAt": "2027-01-02T08:47:00Z",
+  "archkit32": {
+    "manifestHash": "ccfca8f9ddfd",
+    "atlases": {
+      "wall_cream_bay": "3bf035080a18",
+      "wall_cream_corner": "feb998df05e9",
+      "wall_terracotta_bay": "e7063f6bb13b",
+      "trim_mint_cornice": "cf7014a40613",
+      "win_stadium_sash": "e3ad05c3e29f",
+      "win_heritage_rect": "e9bf56c57b05",
+      "balcony_cantilever": "015b876c392d",
+      "pod_corner_bay": "4e04e00ac6cf",
+      "shop_timber_awning": "bd13f9e3ba9d",
+      "retro_crt_display": "c71d8714bb3f",
+      "roof_hvac_duct": "6d533b7ccdc4",
+      "bridge_glass_tube": "ea339fcb6efe",
+      "bridge_steel_walk": "6807117f7c9c",
+      "street_mint_kiosk": "4e6980c4d478"
+    }
+  },
+  "roomprops32": {
+    "manifestHash": "a7cbaba2b3b8",
+    "atlases": {
+      "cyber_sleep_pod_bed": "a5b15f8a2ee4",
+      "hologram_turntable_console": "e8c8529e9779",
+      "gravity_boots_rack": "fb1165c97917",
+      "retro_cyber_workstation": "5aad9a1bde48",
+      "neural_visor_dock": "8548116ec479",
+      "oscilloscope_shelf_unit": "4e0e4a9a73fb",
+      "tube_tv_media_bay": "e765866b6f9b",
+      "modular_pod_sofa_table": "9a1d184c5c6d",
+      "domestic_bot_charger": "3ae31c973c83",
+      "retro_espresso_synth_bar": "fa6afaa221f9",
+      "capsule_fridge_dispenser": "9db1181739e2",
+      "vending_snack_terminal": "392e49b466c6",
+      "climate_air_scrubber": "6d6fe01c0c2f",
+      "wall_chrono_transit_board": "7690f8ebb993"
+    }
+  }
+}

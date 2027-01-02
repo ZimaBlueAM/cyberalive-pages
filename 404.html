@@ -111,12 +111,12 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-BCo7ifNv.js"></script>
+    <script type="module" crossorigin src="/assets/index-DgarXlFj.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/street-volumes-BDZrr7Wa.js">
-    <link rel="modulepreload" crossorigin href="/assets/authenticFirearmGripSpecs-rFquCDHQ.js">
-    <link rel="modulepreload" crossorigin href="/assets/pwaPrewarmer-CcIRIDHM.js">
+    <link rel="modulepreload" crossorigin href="/assets/authenticFirearmGripSpecs-BkTLdtvt.js">
+    <link rel="modulepreload" crossorigin href="/assets/pwaPrewarmer-B0Q42lQp.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-BW9RLkHH.js">
-    <link rel="modulepreload" crossorigin href="/assets/DayBar-DC0e-33m.js">
+    <link rel="modulepreload" crossorigin href="/assets/DayBar-CeUSoKR4.js">
     <link rel="modulepreload" crossorigin href="/assets/moveIn-C-a9pja8.js">
     <link rel="stylesheet" crossorigin href="/assets/DayBar-B7S5LJ44.css">
   </head>
@@ -153,13 +153,34 @@
           // entry and worker hashes to cover shell-only releases in one scope.
           const entry = document.querySelector('script[type="module"][src]')?.getAttribute("src") || "";
           const version = /-([A-Za-z0-9_-]{8})\.js$/.exec(entry)?.[1];
-          const worker = version ? "./sw.js?v=" + version + "&shell=c1bc66f5c6cb" : "./sw.js";
+          const worker = version ? "./sw.js?v=" + version + "&shell=c30a8e24be37" : "./sw.js";
           navigator.serviceWorker
             .register(worker, { scope: "./", updateViaCache: "none" })
             .then((reg) => {
+              const trySkipWaiting = (sw) => {
+                if (!sw || typeof sw.postMessage !== "function") return;
+                if (document.documentElement?.dataset?.vwRunning === "1") return;
+                try {
+                  sw.postMessage({ type: "SKIP_WAITING" });
+                } catch {}
+              };
+              if (reg.waiting) {
+                trySkipWaiting(reg.waiting);
+              }
+              if (typeof reg.addEventListener === "function") {
+                reg.addEventListener("updatefound", () => {
+                  const nw = reg.installing;
+                  if (!nw || typeof nw.addEventListener !== "function") return;
+                  nw.addEventListener("statechange", () => {
+                    if (nw.state === "installed" && navigator.serviceWorker.controller) {
+                      trySkipWaiting(reg.waiting || nw);
+                    }
+                  });
+                });
+              }
               let lastCheck = Date.now();
               document.addEventListener("visibilitychange", () => {
-                if (document.visibilityState === "visible" && Date.now() - lastCheck > 300000) {
+                if (document.visibilityState === "visible" && Date.now() - lastCheck > 60000) {
                   lastCheck = Date.now();
                   reg.update().catch(() => {});
                 }
